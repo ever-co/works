@@ -10,8 +10,8 @@ import { getWorkStats } from '@/app/actions/dashboard/works';
 import { pluginsAPI } from '@/lib/api/plugins';
 import { onboardingAPI } from '@/lib/api/onboarding';
 import { changelogAPI } from '@/lib/api/changelog';
-import { ONBOARDING_DEFAULT_STATE } from '@ever-works/contracts/api';
-import type { OnboardingCatalogResponse, OnboardingStateResponse } from '@ever-works/contracts/api';
+import { termsAPI } from '@/lib/api/terms';
+import type { OnboardingCatalogResponse } from '@ever-works/contracts/api';
 import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
@@ -39,19 +39,12 @@ const FALLBACK_CATALOG: OnboardingCatalogResponse = {
     plugins: [],
 };
 
-const FALLBACK_STATE: OnboardingStateResponse = {
-    completedAt: null,
-    dismissedAt: null,
-    state: ONBOARDING_DEFAULT_STATE,
-};
-
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-    const user = await getAuthFromCookie();
+    const [user, locale] = await Promise.all([getAuthFromCookie(), getLocale()]);
 
     if (!user) {
         // Security: defense-in-depth redirect — ensures unauthenticated requests
         // are sent to login even if the proxy middleware matcher is misconfigured.
-        const locale = await getLocale();
         redirect({ href: ROUTES.AUTH_LOGIN, locale });
         // Unreachable at runtime (`redirect()` throws). Present so the type
         // checker narrows `user` to non-null below — next-intl's `redirect`
@@ -68,6 +61,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         apiVersion,
         jobRuntimeConfigured,
         changelogUnreadCount,
+        termsNotice,
         // APW-11 — the App Launcher's switch, computed ONCE for the whole
         // dashboard shell: the API's `features.appLauncherEnabled` AND, when
         // PostHog is configured, the `app-launcher` flag for this person.
@@ -76,9 +70,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
         // instead of each asking again.
         appLauncherEnabled,
         // The licence and the members of a self-hosted installation, for its
-        // owners and administrators only: the members notice and the setup
-        // wizard's "Connect to Ever Platform" card. `null` for everyone else
-        // and on any failure, and then neither is shown.
+        // owners and administrators only: the setup wizard's "Connect to Ever
+        // Platform" card. `null` for everyone else and on any failure, and then
+        // the card is not shown.
         licenceSummary,
     ] = await Promise.all([
         authAPI.getFreshProfile().catch(() => null),
@@ -87,7 +81,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             totalWorks: 0,
         })),
         pluginsAPI.list().catch(() => ({ plugins: [] as UserPlugin[], total: 0 })),
-        onboardingAPI.getState().catch(() => FALLBACK_STATE),
+        onboardingAPI.getState().catch(() => null),
         onboardingAPI.getCatalog().catch(() => FALLBACK_CATALOG),
         // Build/release identity of the API — fetched once here (cached
         // 5 min) and surfaced in the footer. Returns null on failure;
@@ -101,6 +95,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         // top-bar badge. Fetched once per shell render; null on any failure
         // so the control renders with no badge and the shell never degrades.
         changelogAPI.unreadCount().catch(() => null),
+        termsAPI.pendingNotice(locale),
         isAppLauncherEnabled(user.id),
         everConnectAPI.licenceSummaryIfAvailable(),
     ]);
@@ -115,7 +110,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
     const hasGithubConnected =
         profile?.oauthTokens?.some((token) => token.provider === 'github') ?? false;
-    const onboardingTotalWorks = statsResponse.success ? statsResponse.totalWorks : 0;
+    let onboardingTotalWorks: number | null = null;
+    if (statsResponse.success) {
+        onboardingTotalWorks = statsResponse.totalWorks;
+    }
     const onboardingPlugins = pluginsResponse.plugins
         .filter((plugin) => plugin.uiHints?.includeInOnboarding)
         .sort(
@@ -163,6 +161,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             saveAccountStrip={saveAccountStrip}
             licenceSummary={licenceSummary}
             changelogUnreadCount={changelogUnreadCount}
+            termsNotice={termsNotice}
             appLauncherEnabled={appLauncherEnabled}
             fleetHubEnabled={isFleetHubEnabled()}
             fleetMachineFactsEnabled={isFleetMachineFactsEnabled()}

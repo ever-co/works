@@ -16,6 +16,7 @@ import {
     type EverIdLocalClientKind,
 } from '@/lib/auth/ever-id';
 import { cn } from '@/lib/utils';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface EverIdAdminSettingsFormProps {
     settings: EverIdAdminSettings;
@@ -135,6 +136,7 @@ const ROW_FIELDSET_CLASS = 'm-0 min-w-0 border-0 p-0';
  */
 export function EverIdAdminSettingsForm({ settings, onSaved }: EverIdAdminSettingsFormProps) {
     const t = useTranslations('dashboard.settings.admin.everId.settings');
+    const answerOf = useAnswerOf();
     const baseId = useId();
     const headingId = `${baseId}-heading`;
     const displayNameHelpId = `${baseId}-display-name-help`;
@@ -225,7 +227,7 @@ export function EverIdAdminSettingsForm({ settings, onSaved }: EverIdAdminSettin
         }
 
         startSaving(async () => {
-            const result = await saveEverIdSettings(patch);
+            const result = await answerOf(saveEverIdSettings(patch), { canRepeat: true });
             if (!result.success) {
                 setError(result.error);
                 return;

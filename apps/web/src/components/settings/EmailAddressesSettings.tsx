@@ -19,6 +19,8 @@ import {
     setEmailAddressDisabledAction,
 } from '@/app/actions/email-addresses';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { usePageRows } from '@/lib/hooks/use-page-rows';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import type { EmailAddress } from '@/lib/api/email-addresses';
 import { AddEmailAddressWizard } from './AddEmailAddressWizard';
 
@@ -31,7 +33,8 @@ import { AddEmailAddressWizard } from './AddEmailAddressWizard';
  * from it), disable / enable, and remove.
  */
 interface Props {
-    initialAddresses: EmailAddress[];
+    /** `null` when the list could not be read. */
+    initialAddresses: EmailAddress[] | null;
     /** Public API origin, for the inbound webhook URL the wizard shows. */
     apiOrigin: string;
 }
@@ -45,7 +48,8 @@ function toggleLabelKey(row: EmailAddress): 'actions.enable' | 'actions.disable'
 
 export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
     const t = useTranslations('notifications-v2.emails');
-    const [addresses, setAddresses] = useState(initialAddresses);
+    const { rows: addresses, setRows: setAddresses, isMissing } = usePageRows(initialAddresses);
+    const hasNoAddresses = !isMissing && addresses.length === 0;
     const [wizardOpen, setWizardOpen] = useState(false);
     const [removeTarget, setRemoveTarget] = useState<EmailAddress | null>(null);
     const [busyId, setBusyId] = useState<string | null>(null);
@@ -117,13 +121,15 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
                 </Button>
             </header>
 
-            {addresses.length === 0 ? (
+            {isMissing && <PageListLoadFailed list="emailAddresses" />}
+            {hasNoAddresses && (
                 <div className="rounded-lg border border-dashed p-8 text-center">
                     <p className="text-sm text-muted-foreground">
                         {t.rich('empty', { strong: (chunks) => <strong>{chunks}</strong> })}
                     </p>
                 </div>
-            ) : (
+            )}
+            {addresses.length > 0 && (
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                         <thead className="border-b text-muted-foreground">

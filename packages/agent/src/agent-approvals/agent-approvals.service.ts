@@ -19,6 +19,13 @@ import {
     type AgentActionProposalStatus,
 } from '../entities/agent-action-proposal.entity';
 import { Agent } from '../entities/agent.entity';
+import { approvalDecisionIsFinal } from './final-decision';
+import { isOverdueHeldAction, isWaitingHeldAction, type HeldActionColumns } from './held-action';
+import {
+    HeldActionChangedException,
+    HeldActionCheckService,
+    HeldActionOverdueException,
+} from './held-action-check.service';
 import { requiresIndividualDecision } from './individual-decision';
 // Leaf token file — no runtime graph (see inbox-producer.port.ts).
 import { INBOX_PRODUCER, type InboxProducer } from '../inbox/inbox-producer.port';
@@ -31,6 +38,11 @@ import { AutonomyGrantService } from '../safety/autonomy-grant.service';
 import { RISK_SCORER } from './risk-scorer';
 import { toAgentActionProposalDto, type AgentActionProposalDto } from './types';
 import { AgentActionProposalDecidedEvent } from './agent-action-proposal-decided.event';
+
+export interface DecideProposalOptions {
+    /** The `staleReason` the person has just confirmed, for an action the trust ladder stopped. */
+    confirmedChange?: string | null;
+}
 
 /**
  * Create-proposal input — the writable subset an Agent (or the
@@ -61,6 +73,8 @@ export interface CreateAgentActionProposalInput {
      * exactly as before.
      */
     humanDecisionRequired?: boolean;
+    /** An action the trust ladder stopped: its approval carries it out. PLATFORM-SUPPLIED ONLY. */
+    held?: HeldActionColumns;
 }
 
 export interface ListAgentActionProposalsFilter {
@@ -106,6 +120,8 @@ export class AgentApprovalsService {
         // decision and the resolved rung decides — the ladder can never make
         // an Agent more autonomous than its guardrails already allow.
         @Optional() private readonly ladder?: AutonomyGrantService,
+        // Absent = an approval of a stopped action does not ask what changed since.
+        @Optional() private readonly heldCheck?: HeldActionCheckService,
     ) {}
 
     /**
@@ -203,6 +219,8 @@ export class AgentApprovalsService {
             decidedVia: null,
             createdAt: now,
             updatedAt: now,
+            ...(input.held ?? {}),
+            executionState: input.held ? 'pending' : 'not_required',
         });
         if (decision === 'auto_approve' && !input.humanDecisionRequired) {
             // Auto-decided rows keep decidedById null — no human made
@@ -216,6 +234,7 @@ export class AgentApprovalsService {
             row.status = 'rejected';
             row.decidedAt = now;
             row.decidedVia = 'guardrail';
+            if (input.held) row.executionState = 'discarded';
         }
         const saved = await this.proposals.save(row);
         // Inbox mirror — PENDING proposals only (a guardrail-decided row
@@ -339,8 +358,8 @@ export class AgentApprovalsService {
 
     /**
      * Approve or reject a PENDING proposal. Idempotent guard:
-     * re-deciding an already-decided proposal throws 409 (the decision
-     * is final for this increment; re-opening is not modelled).
+     * re-deciding an already-decided proposal throws 409 (only
+     * {@link reopenDecision} makes one wait again).
      *
      * The decision is a compare-and-set (`UPDATE … WHERE status =
      * 'pending'`), not a read-then-save: two people deciding the same
@@ -353,11 +372,16 @@ export class AgentApprovalsService {
         userId: string,
         id: string,
         decision: 'approved' | 'rejected',
+        options: DecideProposalOptions = {},
     ): Promise<AgentActionProposalDto> {
         if (decision !== 'approved' && decision !== 'rejected') {
             throw new BadRequestException(`Invalid decision: ${decision}`);
         }
         const row = await this.requireOwned(userId, id);
+        if (decision === 'approved' && isWaitingHeldAction(row)) {
+            if (isOverdueHeldAction(row)) throw new HeldActionOverdueException();
+            await this.requireUnchanged(row, options.confirmedChange ?? null);
+        }
         if (row.status !== 'pending' || !(await this.claimDecision(row, userId, decision))) {
             const current =
                 row.status !== 'pending'
@@ -370,6 +394,56 @@ export class AgentApprovalsService {
         this.emitDecided(row);
         await this.closeInboxMirror(row.id, decision, userId);
         return toAgentActionProposalDto(row);
+    }
+
+    /** FR-26: when something changed since, the person looks again and confirms that change. */
+    private async requireUnchanged(
+        row: AgentActionProposal,
+        confirmedChange: string | null,
+    ): Promise<void> {
+        const change = (await this.heldCheck?.changeSince(row)) ?? null;
+        if (!change || change === confirmedChange) return;
+        await this.proposals.update(
+            { id: row.id, status: 'pending' },
+            { staleReason: change, updatedAt: new Date() },
+        );
+        throw new HeldActionChangedException(change);
+    }
+
+    /**
+     * The owner took back their own decision (My Decisions, Undo): the proposal
+     * waits again. Refused with a 409 once the decision set something off that
+     * cannot be called back, and for a decision somebody else made. The Inbox
+     * item keeps what was withdrawn. No decision event: nothing was decided.
+     */
+    async reopenDecision(userId: string, id: string): Promise<AgentActionProposalDto> {
+        const row = await this.requireOwned(userId, id);
+        if (row.status === 'pending') return toAgentActionProposalDto(row);
+        if (approvalDecisionIsFinal(row)) {
+            throw new ConflictException(`Proposal ${id} was already acted on.`);
+        }
+        const now = new Date();
+        const result = await this.proposals.update(
+            { id, userId, status: row.status, decidedById: userId, decidedVia: 'user' },
+            {
+                status: 'pending',
+                decidedById: null,
+                decidedAt: null,
+                decidedVia: null,
+                updatedAt: now,
+            },
+        );
+        if ((result.affected ?? 0) === 0) {
+            throw new ConflictException(`Proposal ${id} was not decided by you.`);
+        }
+        return toAgentActionProposalDto({
+            ...row,
+            status: 'pending',
+            decidedById: null,
+            decidedAt: null,
+            decidedVia: null,
+            updatedAt: now,
+        });
     }
 
     /**
@@ -480,6 +554,8 @@ export class AgentApprovalsService {
         decision: 'approved' | 'rejected',
         now: Date = new Date(),
     ): Promise<boolean> {
+        const isThrownAway = decision === 'rejected' && isWaitingHeldAction(row);
+        const executionState = isThrownAway ? 'discarded' : row.executionState;
         const result = await this.proposals.update(
             { id: row.id, userId, status: 'pending' },
             {
@@ -488,9 +564,11 @@ export class AgentApprovalsService {
                 decidedAt: now,
                 decidedVia: 'user',
                 updatedAt: now,
+                ...(isThrownAway ? { executionState } : {}),
             },
         );
         if ((result.affected ?? 0) === 0) return false;
+        row.executionState = executionState;
         row.status = decision;
         row.decidedById = userId;
         row.decidedAt = now;
@@ -550,3 +628,4 @@ function clampLimit(limit?: number): number {
 // The rule lives in a leaf module (the integration API's inbox relay applies it
 // too); re-exported here for every existing importer.
 export { requiresIndividualDecision } from './individual-decision';
+export { approvalDecisionIsFinal } from './final-decision';

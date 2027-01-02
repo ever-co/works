@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { GitPullRequestArrow } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -16,6 +16,8 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { requestAppChangeAction } from '@/app/actions/dashboard/app-changes';
 
 /** The longest request the API accepts (`EvolveWorkDto.request`). */
@@ -54,7 +56,16 @@ type Outcome =
           awaitingOwner: boolean;
           cloudPushOff: boolean;
       }
-    | { kind: 'refused'; errorKey: AppChangeErrorKey };
+    | { kind: 'refused'; errorKey: AppChangeErrorKey }
+    | { kind: 'lost'; text: string };
+
+export interface RequestChangeDialogProps {
+    workId: string;
+    /** What the field holds when the dialog opens, for the person to edit before sending. */
+    initialText?: string;
+    /** Draws another button than **Request a change**; it calls `open`. */
+    renderTrigger?: (open: () => void) => ReactNode;
+}
 
 /**
  * APW-08 T27 (`RequestChangeDialog`) — **Request a change** on the App Work overview: one text
@@ -62,8 +73,14 @@ type Outcome =
  * was refused, by the API's own code). The Agent is resolved by the platform's rule (APW-08 T25);
  * a member's request is held for the owner, and the operator's change switch answers `switchOff`.
  */
-export function RequestChangeDialog({ workId }: { workId: string }) {
+export function RequestChangeDialog({
+    workId,
+    initialText = '',
+    renderTrigger,
+}: RequestChangeDialogProps) {
     const t = useTranslations('dashboard.workDetail.appChange');
+    const tLost = useTranslations('common.lostStart');
+    const answerOf = useAnswerOf();
     const [open, setOpen] = useState(false);
     const [text, setText] = useState('');
     const [pending, setPending] = useState(false);
@@ -71,6 +88,12 @@ export function RequestChangeDialog({ workId }: { workId: string }) {
 
     const trimmed = text.trim();
     const canSubmit = trimmed.length > 0 && trimmed.length <= APP_CHANGE_REQUEST_MAX && !pending;
+
+    const openDialog = () => {
+        // A text the person already wrote and did not send is kept.
+        if (trimmed.length === 0) setText(initialText);
+        setOpen(true);
+    };
 
     const close = () => {
         setOpen(false);
@@ -82,7 +105,7 @@ export function RequestChangeDialog({ workId }: { workId: string }) {
         if (!canSubmit) return;
         setPending(true);
         try {
-            const result = await requestAppChangeAction(workId, trimmed);
+            const result = await answerOf(requestAppChangeAction(workId, trimmed));
             if (result.success && result.data) {
                 setOutcome({
                     kind: 'filed',
@@ -91,6 +114,8 @@ export function RequestChangeDialog({ workId }: { workId: string }) {
                     awaitingOwner: result.data.awaitingOwner === true,
                     cloudPushOff: (result.data.warnings ?? []).includes('cloudPushOff'),
                 });
+            } else if (isLostAnswer(result)) {
+                setOutcome({ kind: 'lost', text: result.error });
             } else {
                 setOutcome({ kind: 'refused', errorKey: appChangeErrorKey(result.code) });
             }
@@ -101,16 +126,20 @@ export function RequestChangeDialog({ workId }: { workId: string }) {
 
     return (
         <>
-            <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => setOpen(true)}
-                data-testid="app-change-open"
-            >
-                <GitPullRequestArrow className="h-3.5 w-3.5" aria-hidden="true" />
-                {t('button')}
-            </Button>
+            {renderTrigger ? (
+                renderTrigger(openDialog)
+            ) : (
+                <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={openDialog}
+                    data-testid="app-change-open"
+                >
+                    <GitPullRequestArrow className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t('button')}
+                </Button>
+            )}
 
             {open && (
                 <Dialog open onOpenChange={(next) => (next ? undefined : close())}>
@@ -165,7 +194,7 @@ export function RequestChangeDialog({ workId }: { workId: string }) {
                                         onChange={(event) => setText(event.target.value)}
                                         placeholder={t('placeholder')}
                                         maxLength={APP_CHANGE_REQUEST_MAX}
-                                        rows={5}
+                                        rows={initialText ? 12 : 5}
                                         disabled={pending}
                                         data-testid="app-change-text"
                                     />
@@ -185,6 +214,20 @@ export function RequestChangeDialog({ workId }: { workId: string }) {
                                             data-code={outcome.errorKey}
                                         >
                                             {t(`errors.${outcome.errorKey}`)}
+                                        </p>
+                                    )}
+                                    {outcome?.kind === 'lost' && (
+                                        <p
+                                            role="alert"
+                                            className="text-sm text-red-600 dark:text-red-400"
+                                        >
+                                            {outcome.text} {tLost('mayHaveStarted')}{' '}
+                                            <Link
+                                                href={ROUTES.DASHBOARD_TASKS}
+                                                className="underline"
+                                            >
+                                                {tLost('look')}
+                                            </Link>
                                         </p>
                                     )}
                                 </div>

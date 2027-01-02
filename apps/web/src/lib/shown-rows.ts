@@ -1,5 +1,7 @@
 /** `?shown=200` in the address: how many rows of a long list are on the page. */
 export const SHOWN_ROWS_PARAM = 'shown';
+/** `?status=blocked` in the address of a tab of Tasks: the status its list is narrowed to. */
+export const TASK_STATUS_PARAM = 'status';
 
 /** The most rows the lists accept in one read. */
 const READ_LIMIT = 200;

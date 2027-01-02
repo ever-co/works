@@ -5,13 +5,14 @@ import { WorkList } from '@/components/works/WorkList';
 import { WorkProposalsSection } from '@/components/dashboard/WorkProposalsSection';
 import { MissionsPreviewSection } from '@/components/missions';
 import { EmptyState } from '@/components/common/EmptyState';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import { GET_WORK_LIST_LIMIT, ROUTES } from '@/lib/constants';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { FolderKanban, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import type { Work } from '@/lib/api';
-import type { WorkProposal } from '@/lib/api/work-proposals';
+import type { WorkProposal, WorkProposalsRefreshStatus } from '@/lib/api/work-proposals';
 import type { Mission } from '@/lib/api/missions';
 import { RecentTasks } from '@/components/dashboard/RecentTasks';
 import { AgentsPreviewSection } from '@/components/dashboard/AgentsPreviewSection';
@@ -33,15 +34,19 @@ import type { AttentionItem, SoonRunItem } from '@/components/dashboard/dashboar
 interface DashboardClientProps {
     user: AuthUser;
     initialWorks: Work[];
-    totalWorks: number;
-    totalItems: number;
-    activeWebsites: number;
+    /** The Works could not be read, so an empty `initialWorks` does not mean "none". */
+    isWorksLoadFailed: boolean;
+    /** The totals are `null` when they could not be read. */
+    totalWorks: number | null;
+    totalItems: number | null;
+    activeWebsites: number | null;
     /** Phase 2 PR F — Dashboard tiles for Missions/Ideas/Works v6 spec §5.1. */
-    totalMissions: number;
-    totalIdeas: number;
+    totalMissions: number | null;
+    totalIdeas: number | null;
     initialProposals: WorkProposal[];
     initiallyResearching: boolean;
     initiallyCanRefresh: boolean;
+    initialRefreshDisabledReason?: WorkProposalsRefreshStatus['refreshDisabledReason'];
     autoStartProposals: boolean;
     /** Phase 6 PR S - Missions preview block. */
     initialMissions: Mission[];
@@ -97,6 +102,8 @@ interface DashboardClientProps {
      */
     teamsTotal?: number;
     attentionItems?: AttentionItem[];
+    /** Every schedule that stopped without a person, also those without a card. */
+    stoppedSchedules?: number;
     soonItems?: SoonRunItem[];
     soonTotal?: number;
     /**
@@ -124,6 +131,7 @@ interface DashboardClientProps {
 export default function DashboardClient({
     user,
     initialWorks,
+    isWorksLoadFailed,
     totalWorks,
     totalItems,
     activeWebsites,
@@ -132,6 +140,7 @@ export default function DashboardClient({
     initialProposals,
     initiallyResearching,
     initiallyCanRefresh,
+    initialRefreshDisabledReason,
     autoStartProposals,
     initialMissions,
     initialAllIdeas,
@@ -147,6 +156,7 @@ export default function DashboardClient({
     initialApprovals = [],
     teamsTotal,
     attentionItems = [],
+    stoppedSchedules = 0,
     homeSummary = null,
     jobRuntimeConfigured = null,
     disabledKinds = [],
@@ -155,6 +165,7 @@ export default function DashboardClient({
     const router = useRouter();
     const t = useTranslations('dashboard');
     const hasWorks = initialWorks.length > 0;
+    const hasMoreWorks = totalWorks !== null && totalWorks > 5;
 
     return (
         <div className="w-full">
@@ -170,6 +181,7 @@ export default function DashboardClient({
             <HomeMorningStack
                 summary={homeSummary}
                 attentionItems={attentionItems}
+                stoppedSchedules={stoppedSchedules}
                 jobRuntimeConfigured={jobRuntimeConfigured}
                 disabledKinds={disabledKinds}
                 workspaceStats={
@@ -232,9 +244,10 @@ export default function DashboardClient({
                             initialProposals={initialProposals}
                             initiallyResearching={initiallyResearching}
                             initiallyCanRefresh={initiallyCanRefresh}
+                            initialRefreshDisabledReason={initialRefreshDisabledReason}
                             username={user.username}
                             autoStart={autoStartProposals}
-                            totalIdeas={totalIdeas}
+                            totalIdeas={totalIdeas ?? undefined}
                             showAllStatuses
                             matchedWorkIds={matchedWorkIds}
                         />
@@ -263,7 +276,7 @@ export default function DashboardClient({
                                     <Plus className="w-3.5 h-3.5" />
                                     {t('works.add')}
                                 </Link>
-                                {totalWorks > 5 && (
+                                {hasMoreWorks && (
                                     <Link
                                         href={ROUTES.DASHBOARD_WORKS}
                                         className="text-xs font-medium text-primary hover:underline whitespace-nowrap"
@@ -273,9 +286,11 @@ export default function DashboardClient({
                                 )}
                             </div>
                         </div>
-                        {hasWorks ? (
+                        {isWorksLoadFailed && <PageListLoadFailed list="works" />}
+                        {hasWorks && (
                             <WorkList initialWorks={initialWorks} showLimit={GET_WORK_LIST_LIMIT} />
-                        ) : (
+                        )}
+                        {!hasWorks && !isWorksLoadFailed && (
                             <EmptyState
                                 title={t('works.empty.title')}
                                 description={t('works.empty.description')}

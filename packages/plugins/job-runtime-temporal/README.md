@@ -10,7 +10,7 @@ Temporal `IJobRuntimeProvider` plugin for the Ever Works platform.
 | Category     | `job-runtime`                                                                                                        |
 | Capabilities | `job-runtime-enqueue`, `job-runtime-cancel`, `job-runtime-status`, `job-runtime-schedule`, `job-runtime-bind-tenant` |
 | Runtime id   | `temporal` (selected via `EVER_WORKS_JOB_RUNTIME=temporal`)                                                          |
-| License      | AGPL-3.0                                                                                                             |
+| License      | Apache-2.0                                                                                                           |
 | Built-in     | yes                                                                                                                  |
 | Auto-enable  | no                                                                                                                   |
 
@@ -124,4 +124,4 @@ pnpm --filter @ever-works/job-runtime-temporal-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

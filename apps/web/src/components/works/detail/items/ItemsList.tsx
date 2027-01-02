@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl';
 import { Grid as GridIcon, List as ListIcon, ListChecks } from 'lucide-react';
 import { BulkItemsBar } from './BulkItemsBar';
 import { ItemCard, type ItemPicking } from './ItemCard';
+import { useItemWords } from './item-words';
 import { useItemsContext } from './ItemsContext';
 import { useItemSelection, type ItemSelection } from './use-item-selection';
 import { getCategoryName, getCategoryNames } from '@/lib/utils/items';
@@ -29,7 +30,7 @@ interface ItemsListProps {
     addItemRef?: React.RefObject<((item: ItemData) => void) | null>;
 }
 
-// Estimated heights for virtualization
+// Heights of rows that are not drawn yet. A drawn row counts with its own height.
 const GRID_ROW_HEIGHT = 200; // Approximate height for grid cards
 const LIST_ITEM_HEIGHT = 80; // Approximate height for list items
 const GAP = 16; // Gap between items (gap-4 = 16px)
@@ -73,7 +74,8 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
     const [scrollContainer, setScrollContainer] = useState<HTMLElement | null>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const columns = useColumnCount(viewMode);
-    const { canEdit } = useItemsContext();
+    const { canEdit, itemsName = 'items' } = useItemsContext();
+    const words = useItemWords(itemsName);
     const selection = useItemSelection();
     const clearSelection = selection.clear;
 
@@ -212,7 +214,7 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
                 <div className="flex-1">
                     <Input
                         type="text"
-                        placeholder={t('searchPlaceholder')}
+                        placeholder={words.search}
                         value={searchQuery}
                         onChange={(e) => handleSearch(e.target.value)}
                         variant="form"
@@ -259,12 +261,12 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
             {/* Items Count */}
             <div className="flex items-center justify-between">
                 <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                    {t('showing', { current: filteredItems.length, total: items.length })}
+                    {words.showing({ current: filteredItems.length, total: items.length })}
                 </p>
                 {canEdit && !selection.isSelecting && (
                     <Button variant="ghost" size="sm" onClick={selection.start}>
                         <ListChecks className="w-4 h-4" />
-                        <span className="ms-2">{t('selectSeveral.start')}</span>
+                        {t('selectSeveral.start')}
                     </Button>
                 )}
             </div>
@@ -283,11 +285,13 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
             {filteredItems.length === 0 ? (
                 <div className="text-center py-12">
                     <p className="text-text-secondary dark:text-text-secondary-dark">
-                        {t('noMatch')}
+                        {words.noMatch}
                     </p>
                 </div>
             ) : (
                 <VirtualizedItemsList
+                    // The virtualizer keeps the row heights it knows until the number of rows changes
+                    key={viewMode}
                     items={filteredItems}
                     viewMode={viewMode}
                     columns={columns}
@@ -365,7 +369,8 @@ function VirtualizedItemsList({
     const rowVirtualizer = useVirtualizer({
         count: rows.length,
         getScrollElement: () => scrollContainer,
-        estimateSize: () => (viewMode === 'list' ? LIST_ITEM_HEIGHT + GAP : GRID_ROW_HEIGHT + GAP),
+        estimateSize: () => (viewMode === 'list' ? LIST_ITEM_HEIGHT : GRID_ROW_HEIGHT),
+        gap: GAP,
         overscan: 5, // Render 5 extra rows above/below viewport
         scrollMargin,
     });
@@ -380,11 +385,12 @@ function VirtualizedItemsList({
                 return (
                     <div
                         key={virtualRow.key}
+                        ref={rowVirtualizer.measureElement}
                         data-index={virtualRow.index}
                         className={cn(
                             'absolute top-0 start-0 w-full',
                             viewMode === 'grid'
-                                ? 'grid @sm/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4'
+                                ? 'grid grid-cols-1 @sm/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4'
                                 : '',
                         )}
                         style={{

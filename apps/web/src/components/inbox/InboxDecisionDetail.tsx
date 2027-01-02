@@ -19,13 +19,21 @@ import {
     decisionConfidencePercent,
     type InboxDecision,
     type InboxReplyOutcome,
+    type InboxUndoOutcome,
 } from '@/lib/api/inbox.shared';
 import type { AgentActionRiskFlag } from '@/lib/api/agent-approvals';
+import { replyToHeldActionAction } from '@/app/actions/dashboard/inbox';
+import { HeldActionCard, useHeldActionApproveLabel } from '@/components/approvals/HeldActionCard';
+import { isHeldActionOver } from '@/components/approvals/held-action.shared';
+import type { ReplyInboxInput } from '@/lib/api/inbox';
 import { InboxAnswerSummary } from './InboxAnswerSummary';
+import { InboxAnswerUndo } from './InboxAnswerUndo';
 import { InboxFleetSource } from './InboxFleetSource';
 import { InboxIntegrationSource } from './InboxIntegrationSource';
 import { InboxSessionSource } from './InboxSessionSource';
 import { InboxReplyComposer } from './InboxReplyComposer';
+import { InboxWithdrawnAnswers } from './InboxWithdrawnAnswers';
+import { useHeldAction } from './use-held-action';
 
 /** What happened to the work behind an answer given in this session. */
 export type DecisionOutcomeKey =
@@ -41,6 +49,7 @@ interface InboxDecisionDetailProps {
     onNext: (() => void) | null;
     onSendingChange: (sending: boolean) => void;
     onReplied: (outcome: InboxReplyOutcome) => void;
+    onUndone: (outcome: InboxUndoOutcome) => void;
     /** This decision is being archived or restored right now. */
     archiving: boolean;
     /** A decision is being archived or answered: one change at a time. */
@@ -81,6 +90,7 @@ export function InboxDecisionDetail({
     onNext,
     onSendingChange,
     onReplied,
+    onUndone,
     archiving,
     archiveBlocked,
     onSetArchived,
@@ -93,6 +103,33 @@ export function InboxDecisionDetail({
     const confidence = decisionConfidencePercent(context.confidence);
     // An answered decision can be archived afterwards: its answer stays on it.
     const hasAnswer = decision.status === 'answered' || Boolean(decision.answeredAt);
+
+    const approveLabel = useHeldActionApproveLabel();
+    const { proposal: held, isUnreadable, reload } = useHeldAction(decision.proposalId ?? null);
+    // Its own line says what became of the action, so "no run was waiting" adds nothing.
+    const shownOutcome = held && outcome === 'none' ? null : outcome;
+
+    const sendHeldAnswer = async (answer: ReplyInboxInput) => {
+        const isApproval = answer.optionId === 'approve';
+        const confirmedChange = isApproval ? held?.staleReason : null;
+        try {
+            const reply = await replyToHeldActionAction(decision.id, {
+                ...answer,
+                ...(confirmedChange ? { confirmedChange } : {}),
+            });
+            return reply.ok ? reply.outcome : null;
+        } finally {
+            reload();
+        }
+    };
+
+    // Its card says that nobody answered in time, so there is nothing left to choose.
+    const isAnswerable = !held || !isHeldActionOver(held);
+
+    const heldAnswer = held && {
+        send: sendHeldAnswer,
+        optionLabels: { approve: approveLabel(held) },
+    };
 
     return (
         <div className="space-y-5" data-testid="decision-detail">
@@ -192,7 +229,7 @@ export function InboxDecisionDetail({
                             className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                             data-testid="decision-task-link"
                         >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                             {context.taskTitle
                                 ? `${tDecisions('detail.openTask')}: ${context.taskTitle}`
                                 : tDecisions('detail.openTask')}
@@ -204,7 +241,7 @@ export function InboxDecisionDetail({
                             className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                             data-testid="decision-mission-link"
                         >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                             {tDecisions('detail.openMission')}
                         </Link>
                     )}
@@ -232,6 +269,28 @@ export function InboxDecisionDetail({
                     {decision.body}
                 </p>
             </section>
+
+            {isUnreadable && decision.status === 'open' && (
+                <div
+                    role="alert"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-danger"
+                    data-testid="decision-held-unreadable"
+                >
+                    <p>{tApprovals('held.unreadable')}</p>
+                    <Button variant="secondary" size="sm" onClick={reload}>
+                        {tApprovals('held.readAgain')}
+                    </Button>
+                </div>
+            )}
+
+            {held && (
+                <section data-testid="decision-held-action">
+                    <h3 className="text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
+                        {tApprovals('held.heading')}
+                    </h3>
+                    <HeldActionCard proposal={held} />
+                </section>
+            )}
 
             {context.attempted.length > 0 && (
                 <section data-testid="decision-attempted">
@@ -275,25 +334,25 @@ export function InboxDecisionDetail({
                 </section>
             )}
 
-            {outcome && (
+            {shownOutcome && (
                 <div
                     className={cn(
                         'rounded-lg border px-4 py-3 text-sm',
-                        outcome === 'failed'
+                        shownOutcome === 'failed'
                             ? 'border-red-200 bg-red-50 text-red-800 dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-300'
                             : 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-200',
                     )}
                     data-testid="decision-outcome"
-                    data-outcome={outcome}
+                    data-outcome={shownOutcome}
                 >
                     <p>
-                        {outcome === 'resumed'
+                        {shownOutcome === 'resumed'
                             ? agentName
                                 ? tDecisions('resolution.resumed', { agent: agentName })
                                 : tDecisions('resolution.resumedUnnamed')
-                            : tDecisions(`resolution.${outcome}`)}
+                            : tDecisions(`resolution.${shownOutcome}`)}
                     </p>
-                    {outcome === 'failed' && context.taskId && (
+                    {shownOutcome === 'failed' && context.taskId && (
                         <Link
                             href={ROUTES.DASHBOARD_TASK(context.taskId)}
                             className="mt-2 inline-flex items-center gap-1 text-xs font-medium underline"
@@ -304,6 +363,8 @@ export function InboxDecisionDetail({
                     )}
                 </div>
             )}
+
+            <InboxWithdrawnAnswers item={decision} />
 
             {decision.status === 'open' && (
                 <>
@@ -317,13 +378,16 @@ export function InboxDecisionDetail({
                                 : tDecisions('detail.pendingOneUnnamed')}
                         </p>
                     )}
-                    <InboxReplyComposer
-                        key={decision.id}
-                        item={decision}
-                        requireReason
-                        onSendingChange={onSendingChange}
-                        onReplied={onReplied}
-                    />
+                    {isAnswerable && (
+                        <InboxReplyComposer
+                            key={decision.id}
+                            item={decision}
+                            requireReason
+                            onSendingChange={onSendingChange}
+                            onReplied={onReplied}
+                            {...heldAnswer}
+                        />
+                    )}
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border dark:border-border-dark pt-4">
                         <Button
                             variant="secondary"
@@ -348,6 +412,16 @@ export function InboxDecisionDetail({
             )}
 
             {hasAnswer && <InboxAnswerSummary item={decision} />}
+
+            {decision.status === 'answered' && (
+                <InboxAnswerUndo
+                    key={`${decision.id}:${decision.answeredAt}`}
+                    item={decision}
+                    agentName={agentName}
+                    onSendingChange={onSendingChange}
+                    onUndone={onUndone}
+                />
+            )}
 
             {decision.status === 'archived' && (
                 <div

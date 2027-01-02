@@ -1,7 +1,6 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { AgentIdleBehavior, type Agent } from '../entities/agent.entity';
 import type { AgentRun } from '../entities/agent-run.entity';
-import { ownershipScopeOf, type OwnershipScope } from '../database/ownership-scope';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
 import { AgentRunLogRepository } from '../database/repositories/agent-run-log.repository';
@@ -9,18 +8,21 @@ import {
     AccountBudgetGuardService,
     toAccountBudgetExceeded,
 } from '../budgets/account-budget-guard.service';
+import {
+    BudgetExceededException,
+    type BudgetExceededDetails,
+} from '../budgets/budget-exceeded.exception';
 import type { UserBudgetSummary } from '../budgets/budget.service';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { PluginUsageRepository } from '../database/repositories/plugin-usage.repository';
-import {
-    SkillBindingRepository,
-    type ResolvedSkill,
-} from '../database/repositories/skill-binding.repository';
+import { SkillBindingRepository } from '../database/repositories/skill-binding.repository';
 import { SkillRepository } from '../database/repositories/skill.repository';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import { buildInvokedSkillBlock, parseSlashInvocation } from '../skills/skill-invocation';
 import { ActivityLogService } from '../activity-log/activity-log.service';
+import { runActivityKey } from '../activity-log/run-activity-key';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import { earliestEntryOf, runActivityEntry } from './agent-run-activity';
 import {
     PromptAssemblerService,
     estimateTokens,
@@ -28,11 +30,35 @@ import {
     type AgentRunKind,
 } from './prompt-assembler.service';
 import {
+    DEFAULT_SKILL_CONTEXT_TOKENS,
+    loadRunSkills,
+    PROMPT_RECENT_RUNS,
+    recentRunsForPrompt,
+} from './run-prompt-inputs';
+import {
+    appendedPart,
+    isPreview,
+    NO_RUN_LOG,
+    NO_SKILLS,
+    PREVIEW_RUN_ID,
+    promptSkill,
+    toolDefinition,
+    withStandingFiles,
+    withoutVerdictTool,
+    type AppendedPart,
+    type BuiltPrompt,
+    type ResolvedRunSkills,
+    type RunLogWriter,
+    type RunNowPreview,
+    type ToolOffer,
+} from './run-prompt';
+import {
     readTaskWorkIds,
     RUN_TASK_READER,
     type RunTask,
     type RunTaskReader,
 } from './run-task-works';
+import { memoryFactRunLogRow } from './memory-fact-run-log';
 import { RunScopeDescriptionService } from './run-scope-description.service';
 import {
     ATTACHED_FILE_READER,
@@ -55,7 +81,7 @@ import {
 } from './agent-run-post-processor';
 import { AgentToolService, type AgentToolDescriptor } from './agent-tool.service';
 // Safety rails (AW-24) — the leaf port, so this file gains no runtime graph.
-import { SAFETY_GATE, type SafetyGate } from '../safety/safety-gate.port';
+import { SAFETY_GATE, type SafetyGate, type SafetyGateVerdict } from '../safety/safety-gate.port';
 // A leaf (contracts only): which tools an observe-only heartbeat keeps.
 import { classifyAction } from '../safety/action-category';
 import {
@@ -72,18 +98,19 @@ import {
 } from '../services/memory-fact-recall.service';
 import { VisionContextService } from '../services/vision-context.service';
 import { createAgentRunAbortSource } from './agent-run-abort';
+import { modelCallFailureCode } from './run-failure-code';
 // Tool-grant matrix (G4) + grant-aware skill activation (G12). Leaf
 // modules with type-only / contracts-only imports — no runtime graph is
 // pulled into `agents/`.
 import { TOOL_GRANT_ENFORCER, type ToolGrantEnforcer } from '../policy/tool-grant.enforcer';
-import { filterSkillsByToolGrants } from '../policy/skill-activation';
 import { withRunSuppression } from '../skills/skill-readiness.ladder';
-import { fitSkillsToTokenBudget } from '../skills/skill-budget';
+import { fitSkillsToTokenBudget, type SkillBudgetFit } from '../skills/skill-budget';
 import type { AttachedFile } from '../utils/attached-files';
 import { isGenerationCancelledError } from '../utils/generation-cancellation.utils';
 import { redactSecrets } from '../utils/secret-scan';
 // FL-19 P2 — a held fleet act files a Decision. A LEAF module (contracts only), so the
 // run loop does not gain the fleet module's runtime graph.
+import { HeldActionService, type HeldAction } from '../agent-approvals/held-action.service';
 import { FLEET_HELD_CALL_FILER, type FleetHeldCallFiler } from '../fleet/fleet-held-call';
 import { fenceUntrusted, neutralizeUntrustedLine } from '../utils/untrusted-content';
 // Session detail (Feature K) — timeline capture: redacted, size-capped
@@ -97,13 +124,16 @@ import {
     FILES_TOUCHED_CAP,
     type RunCaptureState,
 } from './run-capture';
-import { filterToolNamesBySubAgentScope, type SubAgentScope } from '@ever-works/contracts';
+import {
+    filterToolNamesBySubAgentScope,
+    type RunFailureCode,
+    type SubAgentScope,
+} from '@ever-works/contracts';
 // Pure leaf (type-only imports of its own) — no runtime graph, no cycle.
 import {
     AGENT_REVIEW_BRIEF_MISSING,
     isAgentReviewBriefMessage,
     isAgentReviewRunScope,
-    SUBMIT_TASK_REVIEW_TOOL,
 } from '../tasks-domain/task-agent-review';
 // APW-08 T47 (FR-69) — leaf files (contracts, the action classifier, the Nest logger).
 import {
@@ -231,6 +261,8 @@ export interface AgentRunSafetySubject {
     organizationId: string | null;
     /** FL-19 — the Agent's display name, for the Decision a held fleet act files. */
     agentName?: string | null;
+    /** The run's Task, for a stopped action that is done later on. */
+    taskId?: string | null;
 }
 
 export interface AgentRunBudgetCheck {
@@ -288,6 +320,8 @@ export interface AgentRunExecuteResult {
     };
     /** Number of model round-trips the tool loop performed (1 = no tool calls). */
     toolLoopIterations?: number;
+    /** The spending cap that refused a model call after the run had started. */
+    budgetStop?: BudgetExceededDetails;
 }
 
 /**
@@ -431,6 +465,8 @@ export class AgentRunService {
         @Optional()
         @Inject(ATTACHED_FILE_READER)
         private readonly attachedFiles?: AttachedFileReader,
+        // AW-24: keeps what the trust ladder stopped. Unbound: it is stopped and nothing is kept.
+        @Optional() private readonly heldActions?: HeldActionService,
     ) {}
 
     /** APW-08 T43 — the evolve-loop events over the App Works sanitizer (built on first use). */
@@ -517,7 +553,6 @@ export class AgentRunService {
                     },
                 })
                 .catch(() => undefined);
-            await this.logRunEnded(context, agent, message);
             return {
                 runId: context.runId,
                 status: 'dispatch-failed',
@@ -548,13 +583,7 @@ export class AgentRunService {
                 .catch(() => undefined);
             // The feed line says the AGENT reached its limit: untrue for the account's cap,
             // which its owner is told about once by a notification.
-            if (!isAccountStop) {
-                await this.logActivity({
-                    userId: agent.userId,
-                    agentId: agent.id,
-                    actionType: ActivityActionType.AGENT_BUDGET_EXCEEDED,
-                });
-            }
+            if (!isAccountStop) await this.logBudgetStop(context.runId, agent);
             return { runId: context.runId, status: 'budget-blocked', budgetCheck };
         }
 
@@ -563,6 +592,54 @@ export class AgentRunService {
         // memory failures must never prevent the run from happening.
         const memorySessionId = await this.tryOpenMemorySession(context, agent);
 
+        const built = await this.buildPrompt(context, agent, memorySessionId);
+        return this.runWithPrompt(context, agent, built, memorySessionId, budgetCheck);
+    }
+
+    /**
+     * What "Run now" would send to the model at this moment (agents/spec.md
+     * 5.10), or `null` when the Agent is not this person's. It calls no model,
+     * opens no connection to a tool server and writes nothing: no run, no log,
+     * no activity, no use of a fact.
+     */
+    async previewRunNow(agentId: string, userId: string): Promise<RunNowPreview | null> {
+        const agent = await this.agents.findById(agentId);
+        if (!agent || agent.userId !== userId) return null;
+
+        const context: AgentRunContext = {
+            runId: PREVIEW_RUN_ID,
+            agentId,
+            userId,
+            kind: 'heartbeat',
+        };
+        const built = await this.buildPrompt(context, agent, null);
+        const offer = await this.offerTools(context, agent, built.observeOnly, new Set());
+        const tools = withoutVerdictTool(offer.tools);
+        const standingFiles = await this.filesToNameTo(context, agent, offer, tools);
+        const appended = [...built.appended];
+        if (standingFiles) appended.push(appendedPart('files', standingFiles));
+        return {
+            agent,
+            prompt: {
+                ...built.prompt,
+                systemMessage: withStandingFiles(built.prompt.systemMessage, standingFiles),
+            },
+            appended,
+            skills: built.skills,
+            tools: tools.map(toolDefinition),
+            factsAreChosenLater: built.factsAreChosenLater,
+        };
+    }
+
+    /**
+     * What a run is sent. "Run now" and its preview both come through here, so
+     * the two cannot differ.
+     */
+    private async buildPrompt(
+        context: AgentRunContext,
+        agent: Agent,
+        memorySessionId: string | null,
+    ): Promise<BuiltPrompt> {
         // 2. Load assembly inputs in parallel. Phase 10 adds Skills
         // resolution alongside the cheap inputs. Scope-description
         // loaders land in Phase 14 (Mission tab strip). PR-6 adds the
@@ -570,9 +647,9 @@ export class AgentRunService {
         const runTask = await this.readRunTask(context);
         const [recentRuns, recentActivityRows, resolvedSkills, companyVision, scopeDescription] =
             await Promise.all([
-                this.runs.findByAgent(agent.id, 5, 0).catch(() => []),
+                this.runs.findByAgent(agent.id, PROMPT_RECENT_RUNS, 0).catch(() => []),
                 this.findRecentActivityForAgent(agent.userId, agent.id).catch(() => []),
-                this.resolveSkillsForRun(agent, context.runId).catch(() => []),
+                this.resolveSkillsForRun(agent, context.runId).catch(() => NO_SKILLS),
                 this.visionContext
                     ? this.visionContext.resolveForUser(agent.userId).catch(() => null)
                     : Promise.resolve(null),
@@ -584,9 +661,9 @@ export class AgentRunService {
         // are already priority-sorted (lower = higher); we keep the
         // front of the array and drop from the back, emitting one
         // WARN run-log row per dropped Skill (spec §10.4 + plan §10).
-        const skillsForPrompt = this.selectSkillsWithinBudget(
-            resolvedSkills,
-            agent.maxSkillContextTokens ?? 4000,
+        const { kept: skillsForPrompt, dropped: skillsWithoutRoom } = this.selectSkillsWithinBudget(
+            resolvedSkills.active,
+            agent.maxSkillContextTokens ?? DEFAULT_SKILL_CONTEXT_TOKENS,
             context.runId,
         );
 
@@ -607,15 +684,10 @@ export class AgentRunService {
             scopeContext: joinScopeContext(context.scopeContext, scopeDescription),
             advancedPrompts: null, // Phase 7.5+ wires WorkAdvancedPrompts on Work-scoped Agents
             recentActivity: recentActivityRows,
-            recentRuns: recentRuns.map((r: any) => ({
-                at:
-                    (r.startedAt ?? r.createdAt ?? new Date()).toISOString?.() ??
-                    String(r.startedAt ?? r.createdAt),
-                status: r.status,
-                summary: r.summary ?? null,
-            })),
+            recentRuns: recentRunsForPrompt(recentRuns),
             outputSchemaName: context.outputSchemaName,
         });
+        const appended: AppendedPart[] = [];
 
         // PR-6 (review §23.5) — company-vision segment, appended to the
         // assembled system message so every Agent run knows the active
@@ -640,6 +712,7 @@ export class AgentRunService {
             ].join('\n');
             prompt.systemMessage = `${prompt.systemMessage}\n\n${visionBlock}`;
             prompt.totalSystemTokens = estimateTokens(prompt.systemMessage);
+            appended.push(appendedPart('company-vision', visionBlock));
         }
 
         // 3a'. APW-08 T18 — an App Work Task run is told the App rules as they are at the base
@@ -756,10 +829,11 @@ export class AgentRunService {
 
         // 3b'. AW-07 — the facts a person saved on the Memory page. Appended
         // after assembly for the same reasons as the blocks above.
-        const factsBlock = await this.recallMemoryFacts(context, agent, runTask);
-        if (factsBlock) {
-            prompt.systemMessage = `${prompt.systemMessage}\n\n${factsBlock}`;
+        const facts = await this.recallMemoryFacts(context, agent, runTask);
+        if (facts?.block) {
+            prompt.systemMessage = `${prompt.systemMessage}\n\n${facts.block}`;
             prompt.totalSystemTokens = estimateTokens(prompt.systemMessage);
+            appended.push(appendedPart('memory-facts', facts.block));
         }
 
         // 3c. Invocation slugs (slash commands) — when a chat message
@@ -846,9 +920,30 @@ export class AgentRunService {
             }
         }
 
+        return {
+            prompt,
+            observeOnly,
+            appended,
+            skills: [
+                ...skillsForPrompt.map((skill) => promptSkill(skill, 'included')),
+                ...skillsWithoutRoom.map(({ skill }) => promptSkill(skill, 'no-room')),
+                ...resolvedSkills.suppressed.map((skill) => promptSkill(skill, 'no-tools')),
+            ],
+            includedSkills: skillsForPrompt,
+            factsAreChosenLater: facts?.matching === 'later',
+        };
+    }
+
+    private async runWithPrompt(
+        context: AgentRunContext,
+        agent: Agent,
+        { prompt, observeOnly, includedSkills }: BuiltPrompt,
+        memorySessionId: string | null,
+        budgetCheck: AgentRunBudgetCheck,
+    ): Promise<AgentRunExecuteResult> {
         // 3a. SKILL_INVOKED activity — one row per Skill that made it
         // into the system message (spec §10.5).
-        for (const s of skillsForPrompt) {
+        for (const s of includedSkills) {
             void this.logActivity({
                 userId: agent.userId,
                 agentId: agent.id,
@@ -976,6 +1071,7 @@ export class AgentRunService {
                 {
                     errored: true,
                     errorMessage: dispatchResult.errorMessage,
+                    failureCode: dispatchResult.failureCode,
                 },
                 memorySessionId,
                 agent,
@@ -991,6 +1087,7 @@ export class AgentRunService {
                 },
                 finalizeResult,
                 toolLoopIterations: dispatchResult.iterations,
+                budgetStop: dispatchResult.budgetStop,
             };
         }
 
@@ -1046,6 +1143,47 @@ export class AgentRunService {
                 }`,
             );
         }
+    }
+
+    /** The tools of a run, before the loop adds or withholds any for its own steps. */
+    private async offerTools(
+        context: AgentRunContext,
+        agent: Agent,
+        observeOnly: boolean,
+        editsThisRunByFile: Set<string>,
+    ): Promise<ToolOffer> {
+        // Works-security (2026-10-18) — a reply to a Conversation message the
+        // Agent's OWNER sent. Every other run (Task, heartbeat, Task chat,
+        // delegated) is the agent acting on its own.
+        const ownerChatTurn =
+            context.kind === 'chat' &&
+            typeof context.conversationMessageId === 'string' &&
+            context.conversationMessageId.length > 0 &&
+            context.userId === agent.userId;
+        // APW-08 T47 (FR-69) — classified BEFORE the tools are resolved, from platform rows.
+        const appWorkTask = this.toolService
+            ? await this.classifyAppWorkRun(context, agent, ownerChatTurn)
+            : false;
+        const taskWorkIds = await this.readWorksOfTask(context);
+        const resolvedDescriptors: AgentToolDescriptor[] = this.toolService
+            ? await this.resolveToolsForRun(
+                  agent,
+                  context.runId,
+                  editsThisRunByFile,
+                  context.delegationScope,
+                  context.missionId,
+                  context.taskId,
+                  ownerChatTurn,
+                  appWorkTask,
+                  taskWorkIds,
+                  context.conversationMessageId,
+              )
+            : [];
+        let tools = resolvedDescriptors;
+        if (observeOnly) {
+            tools = this.keepObserveTools(resolvedDescriptors, context.runId);
+        }
+        return { tools, appWorkTask, taskWorkIds };
     }
 
     /**
@@ -1109,8 +1247,11 @@ export class AgentRunService {
         /** The run's own spend cap stopped the loop before its next model call. */
         runBudgetReached?: boolean;
         errorMessage?: string;
+        failureCode?: RunFailureCode;
         outcome: AgentRunOutcome;
         iterations: number;
+        /** Set when a spending cap refused the call that failed. */
+        budgetStop?: BudgetExceededDetails;
     }> {
         const TOOL_LOOP_MAX_ITERATIONS = 10;
         const abort = createAgentRunAbortSource({
@@ -1119,37 +1260,8 @@ export class AgentRunService {
             readStatus: (id) => this.runs.findById(id).then((r) => r?.status ?? null),
         });
         const editsThisRunByFile = new Set<string>();
-        // Works-security (2026-10-18) — a reply to a Conversation message the
-        // Agent's OWNER sent. Every other run (Task, heartbeat, Task chat,
-        // delegated) is the agent acting on its own.
-        const ownerChatTurn =
-            context.kind === 'chat' &&
-            typeof context.conversationMessageId === 'string' &&
-            context.conversationMessageId.length > 0 &&
-            context.userId === agent.userId;
-        // APW-08 T47 (FR-69) — classified BEFORE the tools are resolved, from platform rows.
-        const appWorkTask = this.toolService
-            ? await this.classifyAppWorkRun(context, agent, ownerChatTurn)
-            : false;
-        const taskWorkIds = await this.readWorksOfTask(context);
-        const resolvedDescriptors: AgentToolDescriptor[] = this.toolService
-            ? await this.resolveToolsForRun(
-                  agent,
-                  context.runId,
-                  editsThisRunByFile,
-                  context.delegationScope,
-                  context.missionId,
-                  context.taskId,
-                  ownerChatTurn,
-                  appWorkTask,
-                  taskWorkIds,
-                  context.conversationMessageId,
-              )
-            : [];
-        let baseDescriptors = resolvedDescriptors;
-        if (observeOnly) {
-            baseDescriptors = this.keepObserveTools(resolvedDescriptors, context.runId);
-        }
+        const offer = await this.offerTools(context, agent, observeOnly, editsThisRunByFile);
+        const { appWorkTask, tools: baseDescriptors } = offer;
         // Virtual transitionTask descriptor — only exposed on `task`
         // kind runs. It captures the model's transition intent rather
         // than doing the transition itself (that runs through
@@ -1180,7 +1292,7 @@ export class AgentRunService {
         // review to answer, and the tool would refuse it anyway.
         const scopedBaseDescriptors = reviewRun
             ? baseDescriptors
-            : baseDescriptors.filter((descriptor) => descriptor.name !== SUBMIT_TASK_REVIEW_TOOL);
+            : withoutVerdictTool(baseDescriptors);
         // APW-08 T47 (FR-69) — the dispatch re-check. `AgentToolService` already filtered an
         // App Work run's list; this is the last look before the model sees it, so a path that
         // widened the list after the policy ran (a tool service without the policy, a future
@@ -1212,22 +1324,11 @@ export class AgentRunService {
                   }),
               ]
             : scopedBaseDescriptors;
-        const toolDefs = toolDescriptors.map((d) => ({
-            name: d.name,
-            description: d.description,
-            parameters: d.parameters as unknown as Record<string, unknown>,
-        }));
+        const toolDefs = toolDescriptors.map(toolDefinition);
         const descriptorByName = new Map(toolDescriptors.map((d) => [d.name, d]));
 
-        const standingFiles = await this.describeStandingFiles(toolDescriptors, {
-            agentId: agent.id,
-            userId: agent.userId,
-            workId: agent.workId,
-            taskId: context.taskId,
-            taskWorkIds,
-            isAppWorkRun: appWorkTask,
-        });
-        const systemMessage = [prompt.systemMessage, standingFiles].filter(Boolean).join('\n\n');
+        const standingFiles = await this.filesToNameTo(context, agent, offer, toolDescriptors);
+        const systemMessage = withStandingFiles(prompt.systemMessage, standingFiles);
         const messages: AgentAiMessage[] = [
             { role: 'system', content: systemMessage },
             { role: 'user', content: prompt.userMessage },
@@ -1235,6 +1336,7 @@ export class AgentRunService {
 
         const runCapCents = runBudgetCapCents(context.budgetCapCents);
         let iterations = 0;
+        let isCallingModel = false;
         let assistantText: string | null = null;
         let lastFinishReason: 'stop' | 'length' | 'tool_calls' | 'content_filter' | null = null;
         // FU-1 review fix (greptile P2): track whether the last round
@@ -1378,6 +1480,7 @@ export class AgentRunService {
                     await this.captureMessage(context.runId, capture, 'user', injected);
                 }
 
+                isCallingModel = true;
                 const round = await this.aiDispatch!.dispatch({
                     abortSignal: abort.signal,
                     messages,
@@ -1397,6 +1500,7 @@ export class AgentRunService {
                         providerOverride: agent.aiProviderId ?? undefined,
                     },
                 });
+                isCallingModel = false;
 
                 lastFinishReason = round.finishReason;
                 lastRoundHadToolCalls = round.toolCalls.length > 0;
@@ -1474,6 +1578,7 @@ export class AgentRunService {
                             tenantId: agent.tenantId ?? null,
                             organizationId: agent.organizationId ?? null,
                             agentName: agent.name ?? null,
+                            taskId: context.taskId ?? null,
                         },
                     );
                     // Security (prompt-injection): tool results frequently
@@ -1556,8 +1661,10 @@ export class AgentRunService {
             return {
                 errored: true,
                 errorMessage,
+                failureCode: isCallingModel ? modelCallFailureCode(errorMessage) : undefined,
                 outcome: { errored: true, errorMessage },
                 iterations,
+                budgetStop: err instanceof BudgetExceededException ? err.details : undefined,
             };
         } finally {
             // Session detail (Feature K) — persist the touched-file list on
@@ -2003,11 +2110,20 @@ export class AgentRunService {
                     );
                 }
             }
+            const kept = decisionId
+                ? null
+                : await this.keepHeldAction(runId, call, subject, verdict);
             return {
                 held: true,
                 reason: verdict.summary,
                 category: verdict.category,
                 rung: verdict.rung,
+                ...(kept
+                    ? {
+                          decisionId: kept.decisionId,
+                          hint: 'kept for the owner in My Decisions with exactly this content; once they approve it, the platform does it. Do not call it again and do not work around it: go on with the rest of the work',
+                      }
+                    : {}),
                 ...(decisionId
                     ? {
                           decisionId,
@@ -2027,6 +2143,36 @@ export class AgentRunService {
             rung: verdict.rung,
             retryable: false,
         };
+    }
+
+    /**
+     * AW-24 FR-21: a stopped message, commit or pull request waits with its content for the owner.
+     * Anything that can't be kept stays stopped as before.
+     */
+    private async keepHeldAction(
+        runId: string,
+        call: AgentAiToolCall,
+        subject: AgentRunSafetySubject,
+        verdict: SafetyGateVerdict,
+    ): Promise<HeldAction | null> {
+        if (!this.heldActions) return null;
+        try {
+            return await this.heldActions.hold({
+                userId: subject.userId,
+                agentId: subject.agentId,
+                runId,
+                taskId: subject.taskId ?? null,
+                tool: call.name,
+                args: call.args,
+                category: verdict.category,
+                railId: verdict.railId,
+                rung: verdict.rung,
+            });
+        } catch (err) {
+            const reason = err instanceof Error ? err.message : String(err);
+            this.logger.warn(`Stopped "${call.name}" of run ${runId} was not kept: ${reason}`);
+            return null;
+        }
     }
 
     // ── Session detail (Feature K) — timeline capture helpers ─────────
@@ -2179,6 +2325,16 @@ export class AgentRunService {
         return { summary };
     }
 
+    /** Without a code of its own the failure is sorted from its text where it is written. */
+    private async writeFailure(runId: string, outcome: AgentRunOutcome): Promise<void> {
+        const message = outcome.errorMessage ?? 'Agent run errored';
+        if (outcome.failureCode) {
+            await this.runs.markFailed(runId, message, outcome.failureCode);
+            return;
+        }
+        await this.runs.markFailed(runId, message);
+    }
+
     /**
      * Agents/Skills/Tasks PR #1017 — Phase 15.5.
      *
@@ -2233,11 +2389,8 @@ export class AgentRunService {
         }
 
         if (outcome.errored) {
-            await this.runs
-                .markFailed(context.runId, outcome.errorMessage ?? 'Agent run errored')
-                .catch(() => undefined);
+            await this.writeFailure(context.runId, outcome).catch(() => undefined);
             await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
-            await this.logRunEnded(context, agent, outcome.errorMessage ?? 'Agent run errored');
             return { runId: context.runId, status: 'failed' };
         }
 
@@ -2281,11 +2434,6 @@ export class AgentRunService {
                     .markFailed(context.runId, 'The reply could not be stored in the Conversation')
                     .catch(() => undefined);
                 await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
-                await this.logRunEnded(
-                    context,
-                    agent,
-                    'The reply could not be stored in the Conversation',
-                );
                 return { runId: context.runId, status: 'failed' };
             }
         }
@@ -2301,8 +2449,6 @@ export class AgentRunService {
             await this.markAwaitingInput(context.runId, true);
         }
         await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
-
-        await this.logRunEnded(context, agent, null, summary);
 
         let finishedTaskStatus: string | undefined;
 
@@ -2425,6 +2571,7 @@ export class AgentRunService {
             const result = await this.taskFinisher.finishTask({
                 userId: context.userId,
                 taskId,
+                agentId: context.agentId,
                 to,
                 force,
             });
@@ -2647,20 +2794,24 @@ export class AgentRunService {
         }
     }
 
-    /** AW-07 FR-19..24: the block of facts for this run, or `''` when there is none to add. */
+    /** AW-07 FR-19..24: the facts for this run, or `null` for an Agent that gets none. */
     private async recallMemoryFacts(
         context: AgentRunContext,
         agent: Agent,
         task: RunTask | null,
-    ): Promise<string> {
-        if (!this.memoryFacts || agent.memoryRecallEnabled === false) return '';
+    ): Promise<MemoryFactRecall | null> {
+        if (!this.memoryFacts || agent.memoryRecallEnabled === false) return null;
         const query = this.textToMatchFactsWith(context, agent, task);
+        // Matching by meaning calls a model, and a preview counts no use of a fact.
+        if (isPreview(context.runId)) {
+            return this.memoryFacts.recall({ agent, query, pinnedOnly: true });
+        }
         const recall = await this.memoryFacts.recall({ agent, query });
         if (recall.factIds.length > 0 && !(await this.isRepeatedAttempt(context.runId))) {
             await this.memoryFacts.countUse(recall.factIds, agent.userId);
         }
         await this.recordMemoryFactRecall(context.runId, recall);
-        return recall.block;
+        return recall;
     }
 
     /** A run whose quality gate was red executes again under the same id: still one run. */
@@ -2685,28 +2836,8 @@ export class AgentRunService {
         return [task.title, task.description].filter(Boolean).join('\n');
     }
 
-    /** Counts and ids only: the run log never repeats what a fact says. */
     private async recordMemoryFactRecall(runId: string, recall: MemoryFactRecall): Promise<void> {
-        const incomplete = recall.status === 'failed' || recall.matching === 'timeout';
-        await this.runLogs
-            .append({
-                runId,
-                level: incomplete ? 'WARN' : 'INFO',
-                step: 'memory-recall',
-                message: describeMemoryFactRecall(recall),
-                metadata: {
-                    source: 'facts',
-                    status: recall.status,
-                    matching: recall.matching,
-                    pinned: recall.pinnedCount,
-                    matched: recall.matchedCount,
-                    leftOut: recall.leftOutCount,
-                    approxTokens: recall.approxTokens,
-                    factIds: recall.factIds,
-                    ...(recall.reason ? { reason: recall.reason } : {}),
-                },
-            })
-            .catch(() => undefined);
+        await this.runLogs.append(memoryFactRunLogRow(runId, recall)).catch(() => undefined);
     }
 
     private async readRunTask(context: AgentRunContext): Promise<RunTask | null> {
@@ -2716,6 +2847,24 @@ export class AgentRunService {
         } catch {
             return null;
         }
+    }
+
+    private async filesToNameTo(
+        context: AgentRunContext,
+        agent: Agent,
+        offer: ToolOffer,
+        tools: readonly AgentToolDescriptor[],
+    ): Promise<string | null> {
+        return this.describeStandingFiles(tools, {
+            agentId: agent.id,
+            agentMissionId: agent.missionId,
+            agentIdeaId: agent.ideaId,
+            userId: agent.userId,
+            workId: agent.workId,
+            taskId: context.taskId,
+            taskWorkIds: offer.taskWorkIds,
+            isAppWorkRun: offer.appWorkTask,
+        });
     }
 
     /** Null too for a run that has no tool to open them with. Never throws. */
@@ -2763,7 +2912,7 @@ export class AgentRunService {
         this.logger.log(
             `Run ${runId}: App Work Task tool policy withheld ${denied.length} tool(s) (${summary}).`,
         );
-        void this.runLogs
+        void this.logsOf(runId)
             ?.append({
                 runId,
                 level: 'WARN',
@@ -2849,6 +2998,7 @@ export class AgentRunService {
             ...(appWorkTask ? { appWorkTask: true } : {}),
             ...(taskWorkIds ? { taskWorkIds } : {}),
             ...(conversationMessageId ? { conversationMessageId } : {}),
+            ...(isPreview(runId) ? { withoutToolServers: true } : {}),
         };
         if (typeof service.resolveGrantedTools !== 'function') {
             return this.applyDelegationScope(
@@ -2874,7 +3024,7 @@ export class AgentRunService {
             });
         }
         for (const decision of refused) {
-            void this.runLogs
+            void this.logsOf(runId)
                 ?.append({
                     runId,
                     level: 'WARN',
@@ -2903,6 +3053,7 @@ export class AgentRunService {
     private async isObserveOnlyHeartbeat(context: AgentRunContext, agent: Agent): Promise<boolean> {
         if (context.kind !== 'heartbeat') return false;
         if (agent.idleBehavior !== AgentIdleBehavior.OBSERVE) return false;
+        if (isPreview(context.runId)) return false;
         try {
             const run = await this.runs.findById(context.runId);
             if (run?.triggerKind !== 'heartbeat') return false;
@@ -3007,39 +3158,19 @@ export class AgentRunService {
      * tools — the overwhelming majority — are unaffected, as is every
      * install with no grant rows (the default matrix grants `*`).
      */
-    private async resolveSkillsForRun(
-        agent: Agent,
-        runId?: string,
-    ): Promise<
-        Array<{
-            slug: string;
-            body: string;
-            priority: number;
-            files?: Array<{ filename: string; kind: string; sizeBytes: number }>;
-        }>
-    > {
-        if (!this.skillBindings) return [];
-        const rows: ResolvedSkill[] = await this.skillBindings.resolveActive({
-            userId: agent.userId,
-            agentId: agent.id,
-            workId: agent.workId ?? undefined,
-            missionId: agent.missionId ?? undefined,
-            ideaId: agent.ideaId ?? undefined,
-            forAgentRun: true,
-        });
-        const candidates = rows.map(({ binding, skill }) => ({
-            skillId: skill.id,
-            slug: skill.slug,
-            body: skill.instructionsMd,
-            priority: binding.priority,
-            allowedTools: skill.frontmatter?.allowedTools ?? null,
-        }));
-
-        const grants = await this.resolveGrantsForSkills(agent);
-        const { active, suppressed } = filterSkillsByToolGrants(candidates, grants);
+    private async resolveSkillsForRun(agent: Agent, runId?: string): Promise<ResolvedRunSkills> {
+        const { active, suppressed } = await loadRunSkills(
+            {
+                bindings: this.skillBindings,
+                files: this.skillFiles,
+                grants: this.toolGrants,
+                warn: (message) => this.logger.warn(message),
+            },
+            agent,
+        );
 
         for (const entry of suppressed) {
-            void this.runLogs
+            void this.logsOf(runId)
                 ?.append({
                     runId: runId ?? 'no-run',
                     level: 'WARN',
@@ -3057,6 +3188,7 @@ export class AgentRunService {
             // Skills shelf (FR-32) — reflect the suppression onto the Skill's
             // cached readiness so the shelf badges it. Best-effort, same
             // posture as the log line above: this must never fail a run.
+            if (isPreview(runId)) continue;
             void this.recordSkillSuppression(
                 agent,
                 entry.skill.skillId,
@@ -3064,40 +3196,10 @@ export class AgentRunService {
             ).catch(() => undefined);
         }
 
-        // Skill files feature — attach the per-skill companion-file
-        // manifest (one batched query). Best-effort: a failed lookup
-        // degrades to "no manifest", never to a failed run.
-        let filesBySkillId = new Map<
-            string,
-            Array<{ filename: string; kind: string; sizeBytes: number }>
-        >();
-        if (this.skillFiles && active.length > 0) {
-            try {
-                const fileRows = await this.skillFiles.findBySkillIds(
-                    active.map((entry) => entry.skillId),
-                    agent.userId,
-                );
-                filesBySkillId = fileRows.reduce((map, file) => {
-                    const list = map.get(file.skillId) ?? [];
-                    list.push({
-                        filename: file.filename,
-                        kind: file.kind,
-                        sizeBytes: file.sizeBytes,
-                    });
-                    map.set(file.skillId, list);
-                    return map;
-                }, filesBySkillId);
-            } catch (err) {
-                this.logger.warn(
-                    `Skill-file manifest lookup failed for agent ${agent.id}; skills inject without manifests: ${err}`,
-                );
-            }
-        }
-
-        return active.map(({ skillId, slug, body, priority }) => {
-            const files = filesBySkillId.get(skillId);
-            return files ? { slug, body, priority, files } : { slug, body, priority };
-        });
+        return {
+            active,
+            suppressed: suppressed.map(({ skill }) => ({ slug: skill.slug, body: skill.body })),
+        };
     }
 
     /**
@@ -3122,32 +3224,6 @@ export class AgentRunService {
     }
 
     /**
-     * Resolve the grant matrix for skill activation, or `null` when no
-     * enforcer is wired (which leaves every skill active).
-     *
-     * Never throws: a failed lookup must not take the run's skills away.
-     */
-    private async resolveGrantsForSkills(agent: Agent) {
-        if (!this.toolGrants) return null;
-        try {
-            return await this.toolGrants.resolve({
-                userId: agent.userId,
-                agentId: agent.id,
-                workId: agent.workId ?? null,
-                organizationId: agent.organizationId ?? null,
-                tenantId: agent.tenantId ?? null,
-            });
-        } catch (err) {
-            this.logger.warn(
-                `Agent ${agent.id}: tool-grant resolution failed during skill activation; all bound skills stay active: ${
-                    err instanceof Error ? err.message : String(err)
-                }`,
-            );
-            return null;
-        }
-    }
-
-    /**
      * Skills feature — Phase 10.4. Greedy fit-into-budget — keep
      * skills in priority order (lower = higher) until the next one
      * would push the bundle over the per-Agent
@@ -3161,11 +3237,10 @@ export class AgentRunService {
         resolved: T[],
         capTokens: number,
         runId: string,
-    ): T[] {
-        if (resolved.length === 0) return [];
-        const { kept, dropped } = fitSkillsToTokenBudget(resolved, capTokens);
-        for (const { skill, skillTokens, usedTokens } of dropped) {
-            void this.runLogs
+    ): SkillBudgetFit<T> {
+        const fit = fitSkillsToTokenBudget(resolved, capTokens);
+        for (const { skill, skillTokens, usedTokens } of fit.dropped) {
+            void this.logsOf(runId)
                 ?.append({
                     runId,
                     level: 'WARN',
@@ -3181,7 +3256,7 @@ export class AgentRunService {
                 })
                 .catch(() => undefined);
         }
-        return kept;
+        return fit;
     }
 
     /**
@@ -3276,6 +3351,12 @@ export class AgentRunService {
         }
     }
 
+    /** Where a run writes its log. A preview keeps none. */
+    private logsOf(runId: string | undefined): RunLogWriter {
+        if (isPreview(runId)) return NO_RUN_LOG;
+        return this.runLogs;
+    }
+
     /** AW-04 FR-53. A scheduled run writes only how it ended, as it always did. */
     private async logRunStarted(context: AgentRunContext, agent: Agent): Promise<void> {
         const run = await this.readRunForActivity(context.runId);
@@ -3283,85 +3364,53 @@ export class AgentRunService {
         await this.logRunEntry(context, agent, run, 'started');
     }
 
-    /** AW-04 FR-53 and FR-54: `errorMessage` is `null` for a run that did its work. */
-    private async logRunEnded(
-        context: AgentRunContext,
-        agent: Agent | null | undefined,
-        errorMessage: string | null,
-        summary: string | null = null,
-    ): Promise<void> {
-        const failed = errorMessage !== null;
-        const run = await this.readRunForActivity(context.runId);
-        if (isScheduledRun(context, run)) {
-            await this.logActivity({
-                userId: context.userId,
-                agentId: context.agentId,
-                actionType: failed
-                    ? ActivityActionType.AGENT_HEARTBEAT_FAILED
-                    : ActivityActionType.AGENT_HEARTBEAT_COMPLETED,
-                status: failed ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
-                ownership: agent ? ownershipScopeOf(agent) : undefined,
-                details: {
-                    runId: context.runId,
-                    ...(failed ? { errorMessage } : { summary }),
-                },
-            });
-            return;
-        }
-        if (!agent) return;
-        // Cancelled while the last answer was on its way: the person stopped it, it did not finish.
-        if (run?.status === 'cancelled') return;
-        if (failed) {
-            await this.logRunEntry(context, agent, run, 'failed', { errorMessage });
-            return;
-        }
-        await this.logRunEntry(context, agent, run, 'completed');
-    }
-
     /**
      * One entry when a run starts and one when it ends. A job that is retried,
      * and a run that executes again after a red quality gate, reach this twice
-     * for the same run: the key keeps the first entry (AW-04 FR-56). The person
-     * and the Organization come from the Agent, since a run has no request
-     * (FR-55).
+     * for the same run: the key keeps the first entry (AW-04 FR-56). How a run
+     * ended is written by `AgentRunActivityListener`, from the run's own row;
+     * here only what that row does not say.
      */
     private async logRunEntry(
         context: AgentRunContext,
         agent: Agent,
         run: AgentRun | null,
-        phase: RunActivityPhase,
+        phase: 'started' | 'failed',
         details: Record<string, unknown> = {},
     ): Promise<void> {
         if (!this.activityLog) return;
-        const { actionType, words } = RUN_ACTIVITY[phase];
         const moment = phase === 'started' ? 'started' : 'ended';
+        const subject = {
+            id: context.runId,
+            triggerKind: run?.triggerKind ?? context.kind,
+            taskId: context.taskId,
+        };
+        const entry = {
+            ...runActivityEntry(agent, subject, phase, details),
+            ingestEventId: runActivityKey(context.runId, moment),
+        };
         try {
-            await this.activityLog.logOnce(
-                {
-                    userId: agent.userId,
-                    tenantId: agent.tenantId ?? null,
-                    organizationId: agent.organizationId ?? null,
-                    actorKind: 'agent',
-                    actorAgentId: agent.id,
-                    actorLabel: agent.name,
-                    action: actionType,
-                    actionType,
-                    status: phase === 'failed' ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
-                    summary: `${agent.name} ${words}`,
-                    details: {
-                        ...details,
-                        runId: context.runId,
-                        triggerKind: run?.triggerKind ?? context.kind,
-                        ...(context.taskId ? { taskId: context.taskId } : {}),
-                        resourceType: 'agent',
-                        resourceId: agent.id,
-                    },
-                    ingestEventId: `run:${context.runId}:${moment}`,
-                },
-                earliestEntryOf(run),
-            );
+            await this.activityLog.logOnce(entry, earliestEntryOf(run));
         } catch (err) {
-            this.logger.warn(`Run ${context.runId}: "${words}" was not logged: ${err}`);
+            this.logger.warn(`Run ${context.runId}: that it ${moment} was not logged: ${err}`);
+        }
+    }
+
+    /** A refused run ends as "reached its budget limit", in place of a plain failure. */
+    private async logBudgetStop(runId: string, agent: Agent): Promise<void> {
+        if (!this.activityLog) return;
+        const actionType = ActivityActionType.AGENT_BUDGET_EXCEEDED;
+        try {
+            await this.activityLog.logRunEnd(runId, {
+                userId: agent.userId,
+                action: actionType,
+                actionType,
+                status: ActivityStatus.COMPLETED,
+                summary: `agent ${agent.id} — ${actionType}`,
+                details: { runId, resourceType: 'agent', resourceId: agent.id },
+            });
+        } catch (err) {
+            this.logger.warn(`Run ${runId}: its budget stop was not logged: ${err}`);
         }
     }
 
@@ -3380,13 +3429,6 @@ export class AgentRunService {
         skillId?: string;
         actionType: ActivityActionType;
         details?: Record<string, unknown>;
-        // Schedules P2 — heartbeat-run coverage needs a FAILED variant so a
-        // failed scheduled run doesn't masquerade as COMPLETED in the
-        // Activity status summary cards. Defaults to COMPLETED so every
-        // existing caller is unchanged.
-        status?: ActivityStatus;
-        /** AW-04 FR-55: a worker has no request that says whose Organization this is. */
-        ownership?: OwnershipScope;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -3397,10 +3439,9 @@ export class AgentRunService {
             const resourceId = args.skillId ?? args.agentId;
             await this.activityLog.log({
                 userId: args.userId,
-                ...(args.ownership ?? {}),
                 action: args.actionType,
                 actionType: args.actionType,
-                status: args.status ?? ActivityStatus.COMPLETED,
+                status: ActivityStatus.COMPLETED,
                 summary: `${resourceType} ${resourceId} — ${args.actionType}`,
                 details: { ...(args.details ?? {}), resourceType, resourceId },
             });
@@ -3412,28 +3453,10 @@ export class AgentRunService {
 
 // ── Helpers ────────────────────────────────────────────────────────
 
-type RunActivityPhase = 'started' | 'completed' | 'failed';
-
-const RUN_ACTIVITY: Record<RunActivityPhase, { actionType: ActivityActionType; words: string }> = {
-    started: { actionType: ActivityActionType.AGENT_RUN_STARTED, words: 'started a run' },
-    completed: { actionType: ActivityActionType.AGENT_RUN_COMPLETED, words: 'finished a run' },
-    failed: { actionType: ActivityActionType.AGENT_RUN_FAILED, words: 'had a run fail' },
-};
-
-/** Room for a database that rounds the times it stores. */
-const RUN_ENTRY_SLACK_MS = 60_000;
-
 /** Run now sends the same message as the schedule: only the run itself says who asked for it. */
 function isScheduledRun(context: AgentRunContext, run: AgentRun | null): boolean {
     if (context.kind !== 'heartbeat') return false;
     return !run?.triggerKind || run.triggerKind === 'heartbeat';
-}
-
-/** No entry of a run is older than the run. */
-function earliestEntryOf(run: AgentRun | null): Date | undefined {
-    if (!run?.createdAt) return undefined;
-    const created = new Date(run.createdAt).getTime();
-    return new Date(created - RUN_ENTRY_SLACK_MS);
 }
 
 /** The line a caller sends comes first and stays as it is: the tools use its ids. */
@@ -3443,17 +3466,6 @@ function joinScopeContext(
 ): string | null {
     const parts = [sent, description].filter(Boolean);
     return parts.length > 0 ? parts.join('\n\n') : null;
-}
-
-function describeMemoryFactRecall(recall: MemoryFactRecall): string {
-    switch (recall.status) {
-        case 'failed':
-            return `Memory facts could not be read (run continues): ${recall.reason}.`;
-        case 'empty':
-            return 'Memory facts: none pinned and none matched, a note says so.';
-        default:
-            return `Memory facts added: ${recall.pinnedCount} pinned, ${recall.matchedCount} matched, ${recall.leftOutCount} left out (~${recall.approxTokens} tokens).`;
-    }
 }
 
 /**

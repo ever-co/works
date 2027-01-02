@@ -2,19 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { fitsContentRun, type SkillCaptureStatus } from '@ever-works/contracts';
 import {
     ArrowLeft,
     Bot,
     Briefcase,
     Building2,
-    Check,
-    ChevronDown,
     FileText,
     Lightbulb,
     Link2,
     Paperclip,
     Plus,
-    Search,
     Slash,
     Sparkles,
     Target,
@@ -26,8 +24,23 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
+import {
+    attachedPlaces,
+    extraRow,
+    isReadByContentRuns,
+    missingUse,
+    rowIdsForContentUse,
+    withContentUse,
+    withoutExtraRow,
+    withPlaceRestored,
+    type AttachedPlace,
+} from '@/components/skills/attached-places';
+import { ContentUseBox } from '@/components/skills/ContentUseBox';
 import { SkillMarkdownEditor } from '@/components/skills/SkillMarkdownEditor';
+import { SkillBindingTargetPicker } from '@/components/skills/SkillBindingTargetPicker';
 import { SkillReadinessPanel } from '@/components/skills/SkillReadinessPanel';
+import { SkillReviewBanner, isSkillWritten } from '@/components/skills/SkillReviewBanner';
+import { SkillUpdateNotice } from '@/components/skills/SkillUpdateNotice';
 import { useBindingTargetNames } from '@/components/skills/use-binding-target-names';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -40,12 +53,12 @@ import type {
     SkillFileKind,
 } from '@/lib/api/skills';
 import {
-    createBindingAction,
+    attachSkillAction,
     deleteBindingAction,
     deleteSkillAction,
     deleteSkillFileAction,
-    loadBindingTargetOptionsAction,
     saveSkillCommandAction,
+    updateBindingAction,
     updateSkillAction,
     type SkillCommandRefusal,
 } from '@/app/actions/skills';
@@ -86,13 +99,18 @@ export function SkillDetailClient({
     skill,
     initialBindings,
     initialFiles = [],
+    captureStatus = null,
 }: {
     skill: Skill;
     initialBindings: SkillBinding[];
     initialFiles?: SkillFile[];
+    /** Where the draft stands, for a Skill that waits for a review. */
+    captureStatus?: SkillCaptureStatus | null;
 }) {
     const t = useTranslations('dashboard.skillsPage.detail');
     const OwnerTypeIcon = TARGET_TYPE_ICONS[skill.ownerType];
+    const awaitsReview = skill.reviewState === 'proposed';
+    const isWritten = !awaitsReview || isSkillWritten(captureStatus);
 
     return (
         <div className="max-w-screen-2xl mx-auto p-6 space-y-6">
@@ -142,13 +160,32 @@ export function SkillDetailClient({
                 </div>
             </header>
 
-            {/* Skills shelf — readiness, requirements and provenance, added
-                above every pre-existing section; nothing below moves. */}
-            <SkillReadinessPanel skill={skill} />
-            <InvocationSlugSection skill={skill} />
-            <BodyEditor skill={skill} />
-            <FilesSection skillId={skill.id} initialFiles={initialFiles} />
-            <BindingsPanel skillId={skill.id} initialBindings={initialBindings} />
+            {awaitsReview ? (
+                <SkillReviewBanner
+                    skill={skill}
+                    isAttached={initialBindings.length > 0}
+                    initialStatus={captureStatus}
+                />
+            ) : null}
+            {/* A draft that is still being written has nothing to edit yet. */}
+            {isWritten ? (
+                <>
+                    {/* Skills shelf — readiness, requirements and provenance, added
+                        above every pre-existing section; nothing below moves. */}
+                    <SkillUpdateNotice skill={skill} />
+                    <SkillReadinessPanel key={skill.reviewState ?? 'live'} skill={skill} />
+                    <InvocationSlugSection skill={skill} />
+                    {/* The key starts the editor again with the new text after an update from the
+                        catalog. Without it the next keystroke would save the old text over it. */}
+                    <BodyEditor key={skill.sourceCatalogVersion} skill={skill} />
+                    <FilesSection skillId={skill.id} initialFiles={initialFiles} />
+                    <BindingsPanel
+                        skillId={skill.id}
+                        initialBindings={initialBindings}
+                        isTooLongForContent={!fitsContentRun(skill.instructionsMd)}
+                    />
+                </>
+            ) : null}
             <DangerZone skillId={skill.id} />
         </div>
     );
@@ -573,16 +610,22 @@ const BIND_TO_ICONS: Record<string, ReactNode> = Object.fromEntries(
 function BindingsPanel({
     skillId,
     initialBindings,
+    isTooLongForContent,
 }: {
     skillId: string;
     initialBindings: SkillBinding[];
+    isTooLongForContent: boolean;
 }) {
     const t = useTranslations('dashboard.skillsPage.detail');
     const tNumbers = useTranslations('dashboard.plugins');
     const [bindings, setBindings] = useState(initialBindings);
+    // A repair above attaches the Skill too, and the page is then read again.
+    useEffect(() => setBindings(initialBindings), [initialBindings]);
     const [targetType, setTargetType] = useState<SkillBindingTargetType>('tenant');
     const [targetId, setTargetId] = useState('');
     const [priority, setPriority] = useState<FieldNumber>(DEFAULT_PRIORITY);
+    const [isForContent, setIsForContent] = useState(false);
+    const [busyId, setBusyId] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
 
@@ -597,41 +640,88 @@ function BindingsPanel({
             return;
         }
         setError(null);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const created = await createBindingAction(skillId, {
-                        targetType,
-                        targetId: targetType === 'tenant' ? null : targetId.trim(),
-                        priority: allowedPriority(priority),
-                    });
-                    setBindings((prev) => [...prev, created]);
-                    setTargetId('');
-                } catch (err) {
-                    setError(readableErrorMessage(err, t('bindFailed')));
+        const input: Parameters<typeof attachSkillAction>[1] = {
+            targetType,
+            targetId: targetType === 'tenant' ? null : targetId.trim(),
+            priority: allowedPriority(priority),
+        };
+        if (isForContent && isReadByContentRuns(targetType)) input.injectIntoGenerator = true;
+        startTransition(async () => {
+            try {
+                const result = await attachSkillAction(skillId, input);
+                if (!result.success) {
+                    setError(t('alreadyAttached'));
+                    return;
                 }
-            })();
+                // The page may have been read again by now, with the new binding in it.
+                setBindings((prev) => [
+                    ...prev.filter((b) => b.id !== result.binding.id),
+                    result.binding,
+                ]);
+                setTargetId('');
+            } catch (err) {
+                setError(readableErrorMessage(err, t('bindFailed')));
+            }
         });
     };
 
-    const handleDelete = (bindingId: string) => {
+    const handleDelete = (place: AttachedPlace) => {
+        const ids = place.rows.map((row) => row.id);
+        const removed = new Set<string>();
         const before = bindings;
-        setBindings((prev) => prev.filter((b) => b.id !== bindingId));
+        setBindings((prev) => prev.filter((b) => !ids.includes(b.id)));
         void (async () => {
             try {
-                await deleteBindingAction(bindingId);
+                for (const id of ids) {
+                    await deleteBindingAction(id);
+                    removed.add(id);
+                }
             } catch (err) {
-                setBindings(before);
+                setBindings(before.filter((b) => !removed.has(b.id)));
                 setError(readableErrorMessage(err, t('unbindFailed')));
             }
         })();
     };
 
-    const sorted = useMemo(() => [...bindings].sort((a, b) => a.priority - b.priority), [bindings]);
+    /** Shows the change at once, and the state before when it could not be saved. */
+    const changePlace = async (
+        place: AttachedPlace,
+        changed: SkillBinding[],
+        save: () => Promise<void>,
+    ) => {
+        setBusyId(place.binding.id);
+        setError(null);
+        setBindings(changed);
+        try {
+            await save();
+        } catch (err) {
+            setBindings((current) => withPlaceRestored(current, place));
+            setError(readableErrorMessage(err, t('bindingChangeFailed')));
+        } finally {
+            setBusyId(null);
+        }
+    };
+
+    const handleContentUse = (place: AttachedPlace, isUsed: boolean) => {
+        const ids = rowIdsForContentUse(place, isUsed);
+        void changePlace(place, withContentUse(bindings, ids, isUsed), async () => {
+            for (const id of ids) await updateBindingAction(id, { injectIntoGenerator: isUsed });
+        });
+    };
+
+    const handleRemoveOne = (place: AttachedPlace) => {
+        const use = missingUse(place);
+        void changePlace(place, withoutExtraRow(bindings, place), async () => {
+            if (use) await updateBindingAction(place.binding.id, use);
+            await deleteBindingAction(extraRow(place).id);
+        });
+    };
+
+    const places = useMemo(() => attachedPlaces(bindings), [bindings]);
     const targetNames = useBindingTargetNames(bindings);
 
     return (
-        // `id` is the Skills shelf's "Attach it" anchor (additive).
+        // `id` is the anchor of links to the bindings.
         <section
             id="skill-bindings"
             className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5 space-y-3 scroll-mt-6"
@@ -642,58 +732,88 @@ function BindingsPanel({
                     {t('bindings')}
                 </h2>
                 <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark">
-                    {sorted.length}
+                    {places.length}
                 </span>
             </div>
             <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
                 {t('bindingHelper')}
             </p>
-            {sorted.length === 0 ? (
+            {places.length === 0 ? (
                 <div className="rounded-lg border border-dashed border-border/60 dark:border-border-dark/60 px-4 py-6 text-center">
                     <p className="text-xs text-text-muted">{t('noBindings')}</p>
                 </div>
             ) : (
                 <ul className="space-y-2">
-                    {sorted.map((b) => {
+                    {places.map((place) => {
+                        const b = place.binding;
+                        const isBusy = busyId === b.id;
+                        const isContentUseOffered = isReadByContentRuns(b.targetType);
+                        const isTwice = place.rows.length > 1;
                         const TypeIcon = TARGET_TYPE_ICONS[b.targetType];
                         return (
                             <li
                                 key={b.id}
-                                className="flex items-center justify-between gap-3 rounded-lg border border-border/40 dark:border-border-dark/40 bg-surface-secondary/30 dark:bg-surface-secondary-dark/30 px-3 py-2 text-xs"
+                                className="space-y-2 rounded-lg border border-border/40 dark:border-border-dark/40 bg-surface-secondary/30 dark:bg-surface-secondary-dark/30 px-3 py-2 text-xs"
                             >
-                                <span className="flex items-center gap-2 min-w-0 flex-wrap">
-                                    <span className="inline-flex items-center gap-1 uppercase tracking-wide text-[10px] font-medium px-1.5 py-0.5 rounded-md border border-border/40 dark:border-border-dark/40 bg-card dark:bg-card-primary-dark text-text-secondary dark:text-text-secondary-dark">
-                                        <TypeIcon className="w-3 h-3" />
-                                        {t(b.targetType)}
-                                    </span>
-                                    {b.targetId && (
-                                        <BindingTargetLabel
-                                            name={targetNames.get(b.targetId)}
-                                            targetId={b.targetId}
-                                        />
-                                    )}
-                                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-info/10 text-info border border-info/20">
-                                        {t('priority')} {b.priority}
-                                    </span>
-                                    {!b.injectIntoAgent && (
-                                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-warning/10 text-warning border border-warning/20">
-                                            {t('agentOff')}
+                                <div className="flex items-center justify-between gap-3">
+                                    <span className="flex items-center gap-2 min-w-0 flex-wrap">
+                                        <span className="inline-flex items-center gap-1 uppercase tracking-wide text-[10px] font-medium px-1.5 py-0.5 rounded-md border border-border/40 dark:border-border-dark/40 bg-card dark:bg-card-primary-dark text-text-secondary dark:text-text-secondary-dark">
+                                            <TypeIcon className="w-3 h-3" />
+                                            {t(b.targetType)}
                                         </span>
-                                    )}
-                                    {b.injectIntoGenerator && (
-                                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-success/10 text-success border border-success/20">
-                                            {t('generatorOn')}
+                                        {b.targetId && (
+                                            <BindingTargetLabel
+                                                name={targetNames.get(b.targetId)}
+                                                targetId={b.targetId}
+                                            />
+                                        )}
+                                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-info/10 text-info border border-info/20">
+                                            {t('priority')} {b.priority}
                                         </span>
-                                    )}
-                                </span>
-                                <button
-                                    type="button"
-                                    onClick={() => handleDelete(b.id)}
-                                    className="shrink-0 p-1.5 rounded-md text-text-muted hover:text-danger hover:bg-danger/10 transition-colors"
-                                    aria-label={t('removeBinding')}
-                                >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                </button>
+                                        {!b.injectIntoAgent && (
+                                            <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-warning/10 text-warning border border-warning/20">
+                                                {t('agentOff')}
+                                            </span>
+                                        )}
+                                        {b.injectIntoGenerator && (
+                                            <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-success/10 text-success border border-success/20">
+                                                {t('generatorOn')}
+                                            </span>
+                                        )}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleDelete(place)}
+                                        disabled={isBusy}
+                                        className="shrink-0 p-1.5 rounded-md text-text-muted hover:text-danger hover:bg-danger/10 transition-colors disabled:opacity-50"
+                                        aria-label={t('removeBinding')}
+                                    >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                </div>
+                                {isContentUseOffered && (
+                                    <ContentUseBox
+                                        checked={b.injectIntoGenerator}
+                                        disabled={isBusy}
+                                        isTooLong={isTooLongForContent}
+                                        onChange={(isUsed) => handleContentUse(place, isUsed)}
+                                    />
+                                )}
+                                {isTwice && (
+                                    <div className="flex flex-wrap items-center gap-2 text-text-secondary dark:text-text-secondary-dark">
+                                        <span>
+                                            {t('attachedTimes', { count: place.rows.length })}
+                                        </span>
+                                        <Button
+                                            size="sm"
+                                            variant="secondary"
+                                            onClick={() => handleRemoveOne(place)}
+                                            disabled={isBusy}
+                                        >
+                                            {t('removeOne')}
+                                        </Button>
+                                    </div>
+                                )}
                             </li>
                         );
                     })}
@@ -780,6 +900,16 @@ function BindingsPanel({
                         <Plus className="w-3.5 h-3.5 me-1" />
                         {pending ? t('adding') : t('add')}
                     </Button>
+                    {isReadByContentRuns(targetType) && (
+                        <div className="@md/main:col-span-4">
+                            <ContentUseBox
+                                checked={isForContent}
+                                disabled={pending}
+                                isTooLong={isTooLongForContent}
+                                onChange={setIsForContent}
+                            />
+                        </div>
+                    )}
                 </form>
             </div>
             {error && (
@@ -788,222 +918,6 @@ function BindingsPanel({
                 </p>
             )}
         </section>
-    );
-}
-
-/**
- * FU-8 — searchable target picker. Replaces the raw UUID textbox with
- * a combobox that loads the user's own entities for the chosen
- * targetType: one input that shows the selected option and filters
- * the dropdown as you type (arrow keys + Enter to pick, Escape to
- * close). Tenant scope auto-fills (no picker needed); agent /
- * mission / idea / work load via the existing list endpoints.
- *
- * Falls back to a plain text input when the list endpoint isn't
- * available or returns nothing — operators with paginated lists
- * larger than the first page can still paste a UUID directly.
- */
-function SkillBindingTargetPicker({
-    targetType,
-    value,
-    onChange,
-}: {
-    targetType: SkillBindingTargetType;
-    value: string;
-    onChange: (v: string) => void;
-}) {
-    type Option = { id: string; label: string };
-    const t = useTranslations('dashboard.skillsPage.detail.picker');
-    const [options, setOptions] = useState<Option[]>([]);
-    const [loading, setLoading] = useState(false);
-    const [loadFailed, setLoadFailed] = useState(false);
-    const [open, setOpen] = useState(false);
-    const [query, setQuery] = useState('');
-    const [activeIndex, setActiveIndex] = useState(0);
-    const listRef = useRef<HTMLUListElement | null>(null);
-    // FU-8 review fix (greptile P2): stash `onChange` in a ref so the
-    // effect doesn't re-fire (or worse, infinite-loop) when a parent
-    // passes an inline arrow function. The effect should only re-run
-    // on `targetType` changes — the callback identity is incidental.
-    const onChangeRef = useRef(onChange);
-    useEffect(() => {
-        onChangeRef.current = onChange;
-    }, [onChange]);
-
-    useEffect(() => {
-        setOpen(false);
-        setQuery('');
-        setActiveIndex(0);
-        if (targetType === 'tenant') {
-            setOptions([]);
-            onChangeRef.current('');
-            return;
-        }
-        let cancelled = false;
-        setLoading(true);
-        setLoadFailed(false);
-        void (async () => {
-            try {
-                // FU-8 post-CI fix: route through a server action
-                // instead of importing the server-only API clients
-                // (`agentsAPI` / `missionsAPI` / `workProposalsAPI` /
-                // `workAPI`) directly. Importing them here pulls
-                // `import 'server-only'` into the client bundle and
-                // breaks the Next.js build.
-                const next = await loadBindingTargetOptionsAction(targetType);
-                if (!cancelled) setOptions(next);
-            } catch {
-                if (!cancelled) setLoadFailed(true);
-            } finally {
-                if (!cancelled) setLoading(false);
-            }
-        })();
-        return () => {
-            cancelled = true;
-        };
-    }, [targetType]);
-
-    // Keep the keyboard-highlighted option visible while arrowing
-    // through a list longer than the dropdown's max height.
-    useEffect(() => {
-        listRef.current
-            ?.querySelector('[data-active="true"]')
-            ?.scrollIntoView({ block: 'nearest' });
-    }, [activeIndex, open]);
-
-    if (targetType === 'tenant') {
-        return (
-            <div className="flex items-center gap-1.5 h-8 px-2 rounded-lg border border-border/40 dark:border-border-dark/40 bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-xs text-text-muted">
-                <Building2 className="w-3.5 h-3.5 shrink-0" />
-                {t('workspaceWide')}
-            </div>
-        );
-    }
-
-    if (loadFailed || (!loading && options.length === 0)) {
-        return (
-            <Input
-                id="skill-binding-target"
-                variant="form"
-                type="text"
-                value={value}
-                onChange={(e) => onChange(e.target.value)}
-                placeholder={loadFailed ? t('pasteUuid') : t('noOptionsPasteUuid')}
-                autoComplete="off"
-                spellCheck={false}
-                className="h-8 px-2 text-xs font-mono"
-                data-testid="skill-binding-target-picker"
-            />
-        );
-    }
-
-    const normalized = query.trim().toLowerCase();
-    const filtered =
-        normalized.length === 0
-            ? options
-            : options.filter((o) => o.label.toLowerCase().includes(normalized));
-    const selected = options.find((o) => o.id === value);
-
-    const select = (o: Option) => {
-        onChange(o.id);
-        setOpen(false);
-        setQuery('');
-    };
-
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            if (!open) setOpen(true);
-            else setActiveIndex((i) => Math.min(i + 1, filtered.length - 1));
-        } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            setActiveIndex((i) => Math.max(i - 1, 0));
-        } else if (e.key === 'Enter') {
-            if (open && filtered[activeIndex]) {
-                e.preventDefault();
-                select(filtered[activeIndex]);
-            }
-        } else if (e.key === 'Escape') {
-            setOpen(false);
-        }
-    };
-
-    return (
-        <div
-            className="relative"
-            onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
-            }}
-        >
-            <Search className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
-            <Input
-                id="skill-binding-target"
-                variant="form"
-                type="text"
-                role="combobox"
-                aria-expanded={open}
-                aria-controls="skill-binding-target-listbox"
-                aria-autocomplete="list"
-                autoComplete="off"
-                spellCheck={false}
-                value={open ? query : (selected?.label ?? '')}
-                onFocus={() => {
-                    setOpen(true);
-                    setQuery('');
-                    setActiveIndex(0);
-                }}
-                onChange={(e) => {
-                    setQuery(e.target.value);
-                    setOpen(true);
-                    setActiveIndex(0);
-                }}
-                onKeyDown={handleKeyDown}
-                placeholder={selected ? selected.label : t('searchPlaceholder')}
-                className="h-8 ps-7 pe-7 text-xs"
-                data-testid="skill-binding-target-picker"
-            />
-            <ChevronDown
-                className={`absolute end-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none transition-transform ${open ? 'rotate-180' : ''}`}
-            />
-            {open && (
-                <ul
-                    id="skill-binding-target-listbox"
-                    role="listbox"
-                    ref={listRef}
-                    className="absolute z-50 mt-1 w-full max-h-56 overflow-auto rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark shadow-lg p-1"
-                >
-                    {loading ? (
-                        <li className="px-2 py-1.5 text-xs text-text-muted">{t('loading')}</li>
-                    ) : filtered.length === 0 ? (
-                        <li className="px-2 py-1.5 text-xs text-text-muted">{t('noMatches')}</li>
-                    ) : (
-                        filtered.map((o, i) => (
-                            <li key={o.id} role="option" aria-selected={o.id === value}>
-                                <button
-                                    type="button"
-                                    data-active={i === activeIndex}
-                                    onMouseDown={(e) => e.preventDefault()}
-                                    onClick={() => select(o)}
-                                    onMouseEnter={() => setActiveIndex(i)}
-                                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-start text-xs transition-colors ${
-                                        i === activeIndex
-                                            ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark'
-                                            : 'text-text-secondary dark:text-text-secondary-dark'
-                                    }`}
-                                >
-                                    <span dir="auto" className="truncate">
-                                        {o.label}
-                                    </span>
-                                    {o.id === value && (
-                                        <Check className="w-3.5 h-3.5 shrink-0 text-success" />
-                                    )}
-                                </button>
-                            </li>
-                        ))
-                    )}
-                </ul>
-            )}
-        </div>
     );
 }
 

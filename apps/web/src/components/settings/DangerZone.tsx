@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { ROUTES } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
 import type { AccountDeletionPreview } from '@/lib/api/account-deletion';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Link } from '@/i18n/navigation';
 import { AccountDeletionSummary } from './AccountDeletionSummary';
 
@@ -26,13 +27,14 @@ export function DangerZone({ user, notice }: DangerZoneProps) {
     const [preview, setPreview] = useState<AccountDeletionPreview | null>(null);
     const [previewError, setPreviewError] = useState('');
     const t = useTranslations('dashboard.dangerZone');
+    const answerOf = useAnswerOf();
     // Case-insensitive, like the server check.
     const emailMatches = confirmEmail.trim().toLowerCase() === user.email.trim().toLowerCase();
 
     const openDeleteConfirm = () => {
         setShowDeleteConfirm(true);
         setPreviewError('');
-        void getMyAccountDeletionPreview().then((result) => {
+        void answerOf(getMyAccountDeletionPreview(), { canRepeat: true }).then((result) => {
             if (result.success) {
                 setPreview(result.data);
             } else {

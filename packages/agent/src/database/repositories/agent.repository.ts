@@ -17,11 +17,13 @@ import {
     AgentScope,
     AgentStatus,
     type AgentHaltDetail,
+    type AgentScorecardSource,
     type AgentTarget,
 } from '../../entities/agent.entity';
 import { AgentMembership } from '../../entities/agent-membership.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
+import { countForScorecards } from './agent-scorecard-counts.query';
 import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
 import { recurringTaskDriverIds, whereActiveRecurringTemplate } from './recurring-task-drivers';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
@@ -116,6 +118,21 @@ export class AgentRepository {
         return this.repository.find({
             where: { userId, id: In(unique) },
             select: ['id', 'userId', 'name', 'status', 'avatarMode'],
+        });
+    }
+
+    /**
+     * The name and the owner of each of these Agents, whoever owns them: for rows that belong to the
+     * person who asks. An Agent that was deleted is left out.
+     */
+    async findNamesByIds(
+        ids: readonly string[],
+    ): Promise<Array<Pick<Agent, 'id' | 'name' | 'userId'>>> {
+        const unique = [...new Set(ids)];
+        if (unique.length === 0) return [];
+        return this.repository.find({
+            select: { id: true, name: true, userId: true },
+            where: { id: In(unique) },
         });
     }
 
@@ -222,6 +239,27 @@ export class AgentRepository {
             where: branches.map((branch) => ({
                 ...branch,
                 lane: In([...lanes]),
+                status: Not(AgentStatus.ARCHIVED),
+            })),
+            order: { createdAt: 'ASC' },
+        });
+    }
+
+    /**
+     * The person's own Agents in this workspace that were made from one of these ready-made ones,
+     * oldest first. Archived ones are left out: they take no new Tasks.
+     */
+    async findByUserAndTemplateSlugs(
+        userId: string,
+        templateSlugs: readonly string[],
+        ownershipScope?: OwnershipScope,
+    ): Promise<Agent[]> {
+        if (templateSlugs.length === 0) return [];
+        const branches = ownershipWhere<Agent>(userId, ownershipScope);
+        return this.repository.find({
+            where: branches.map((branch) => ({
+                ...branch,
+                templateSlug: In([...templateSlugs]),
                 status: Not(AgentStatus.ARCHIVED),
             })),
             order: { createdAt: 'ASC' },
@@ -427,7 +465,9 @@ export class AgentRepository {
         }
 
         const total = await qb.getCount();
-        qb.orderBy('agent.updatedAt', 'DESC')
+        // Agents saved in the same moment need the id as well: without it one of them can
+        // be on two pages of "Load more" and another on none.
+        qb.orderBy({ 'agent.updatedAt': 'DESC', 'agent.id': 'DESC' })
             .take(filter.limit ?? 50)
             .skip(filter.offset ?? 0);
         const rows = await qb.getMany();
@@ -570,6 +610,15 @@ export class AgentRepository {
         agentIds: readonly string[],
     ): Promise<Map<string, LatestEndedAgentRun>> {
         return findLatestEndedRunsByAgent(this.repository.manager, agentIds);
+    }
+
+    /** The numbers behind the counted metrics of Agent scorecards. See {@link countForScorecards}. */
+    async countForScorecards(
+        source: AgentScorecardSource,
+        agentIds: readonly string[],
+        window: { from: Date; to: Date },
+    ): Promise<Map<string, number>> {
+        return countForScorecards(this.repository.manager, source, agentIds, window);
     }
 
     async save(agent: Agent): Promise<Agent> {

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { readScopedTasks } from '@/lib/api/scoped-tasks';
+import { readScopedTasks, type ScopedTasksAddress } from '@/lib/api/scoped-tasks';
 import { missionsAPI } from '@/lib/api/missions';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
 
@@ -33,24 +33,22 @@ export default async function MissionTasksTabPage({
     searchParams,
 }: {
     params: Promise<{ id: string }>;
-    searchParams?: Promise<{ shown?: string | string[] }>;
+    searchParams?: Promise<ScopedTasksAddress>;
 }) {
     const { id } = await params;
     const query = (await searchParams) ?? {};
 
     // Mirrors `/missions/[id]`: resolve the Mission, 404 when it does not
-    // resolve. `missionsAPI.get` maps every failure to null, so a
-    // malformed id (400 from ParseUUIDPipe), an unknown id (404) and
-    // another user's id (the endpoint is owner-scoped) all land here —
-    // and all three are 404s, which is what the Overview tab of this very
-    // same Mission already answers for them.
+    // resolve. `missionsAPI.get` answers null for a malformed id (400 from
+    // ParseUUIDPipe), an unknown id (404) and another user's id (the
+    // endpoint is owner-scoped), and all three are 404s, which is what the
+    // Overview tab of this very same Mission already answers for them. A
+    // read that failed throws, and the error page offers to try again.
     const mission = await missionsAPI.get(id);
 
     if (!mission) {
         // Logged, not swallowed: an unresolvable id is a 404 the operator
-        // should still be able to see in the logs. (`serverFetch` already
-        // console.errors every non-404 API response, so a transient
-        // failure behind this null is recorded too.)
+        // should still be able to see in the logs.
         console.warn(
             `[missions/[id]/tasks] no Mission resolves for id "${id}" — rendering not-found`,
         );
@@ -65,7 +63,7 @@ export default async function MissionTasksTabPage({
     const result = await readScopedTasks(
         { missionId: id },
         { includeRun: true, includeDecisions: true },
-        query.shown,
+        query,
     );
 
     return (

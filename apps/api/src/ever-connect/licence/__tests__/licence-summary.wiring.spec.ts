@@ -139,8 +139,8 @@ describe('the licence summary, wired through Nest', () => {
         await expect(controller.summary({ userId: 'operator' } as never)).resolves.toMatchObject({
             connected: true,
             licence: { ids: ['EVER-WORKS-SB-1A2B3C4D'], planCode: 'business', tier: 'paid' },
-            members: { used: 31, covered: 25 },
-            state: 'over',
+            members: { used: 31, covered: null },
+            state: 'covered',
             connectAction: 'none',
             links: { addMembers: 'https://app.ever.co/o/acme/billing' },
         });

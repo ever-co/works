@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { CollapsibleCard } from '@/components/ui/collapsible-card';
 import { Save, Check, AlertCircle, Server } from 'lucide-react';
 import { updatePluginSettings } from '@/app/actions/plugins';
+import { BringInOlderItems } from '@/components/plugins/BringInOlderItems';
 import {
     EventSourceFailureLabel,
     EventSourceFailureNotice,
@@ -23,6 +24,7 @@ import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
 import { PluginSaveError } from '@/lib/plugin-save-error';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 // Security: `plugin.uiHints.setupLink.url` originates from an untrusted
 // plugin manifest and is typed as a plain string with no protocol
@@ -60,6 +62,7 @@ export function PluginSettingsInline({
 }: PluginSettingsInlineProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
+    const answerOf = useAnswerOf();
     const { capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
@@ -83,7 +86,9 @@ export function PluginSettingsInline({
             settings?: Record<string, unknown>;
             secretSettings?: Record<string, unknown>;
         }) => {
-            const result = await updatePluginSettings(plugin.pluginId, data);
+            const result = await answerOf(updatePluginSettings(plugin.pluginId, data), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 throw new PluginSaveError(result);
             }
@@ -110,7 +115,7 @@ export function PluginSettingsInline({
                 };
             }
         },
-        [plugin.pluginId],
+        [answerOf, plugin.pluginId],
     );
 
     const {
@@ -332,6 +337,8 @@ export function PluginSettingsInline({
                         hasConnection={hasOAuth || hasDeviceAuth}
                     />
                 )}
+
+                <BringInOlderItems plugin={plugin} />
             </div>
         </CollapsibleCard>
     );

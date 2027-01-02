@@ -44,8 +44,8 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done. Each task names the concr
 
 ## P3 — `/new` chips + custom merge + search-at-scale
 
-- [ ] P3-1 `NewPageClient.tsx` — second, smaller template-chip line below the type chips, filtered by `chipType`, only when ≥1 blueprint; reuse `fetchWorkTemplateCatalog` from `/new/page.tsx`.
-- [ ] P3-2 `/new` submit — carry chosen blueprint slug as `?template=<slug>` into `CHIP_TO_CANVAS_ROUTE` alongside `?mode=ai&kind=<workKind>` (reuse `initialTemplateId` plumbing).
+- [x] P3-1 `NewPageClient.tsx` — second, smaller template-chip line below the type chips, filtered by `chipType`, only when ≥1 blueprint; reuse `fetchWorkTemplateCatalog` from `/new/page.tsx`.
+- [x] P3-2 `/new` submit — carry chosen blueprint slug as `?template=<slug>` into `CHIP_TO_CANVAS_ROUTE` alongside `?mode=ai&kind=<workKind>` (reuse `initialTemplateId` plumbing).
 - [ ] P3-3 Custom-first merge — `[...customRows, ...repoBlueprints]` deduped by id in both Create-Work surfaces; custom rows from `listTemplatesForUser('work'|'website', userId)`; group "Your templates" / "Blueprints".
 - [ ] P3-4 Default preselection — honor `UserTemplatePreference` → blueprint `default:true` → `classic`.
 - [ ] P3-5 Search-at-scale — autocomplete grouping, `featured` pinning, tag/category facets, dedupe + stable ordering, empty/loading states; verify against a large synthetic manifest.

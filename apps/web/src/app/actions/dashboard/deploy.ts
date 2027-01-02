@@ -1,6 +1,7 @@
 'use server';
 
 import { workAPI, websiteAPI, deployAPI } from '@/lib/api';
+import { ApiResponseError } from '@/lib/api/server-api';
 import type { RuntimeEnvVarState } from '@/lib/api/plugins-capabilities/deploy';
 import { getAuthFromCookie } from '@/lib/auth';
 import { redirect } from 'next/navigation';
@@ -8,6 +9,8 @@ import { ROUTES } from '@/lib/constants';
 import { getTranslations } from 'next-intl/server';
 import { checkGitProviderConnection } from './oauth';
 import { revalidatePath } from 'next/cache';
+import { deployStartRefusalKey } from '@/lib/works/deploy-start-refusal';
+import { websiteRollbackRefusalKey } from '@/lib/works/website-rollback-refusal';
 
 export async function deploy(workId: string, teamScope?: string) {
     const user = await getAuthFromCookie();
@@ -43,12 +46,64 @@ export async function deploy(workId: string, teamScope?: string) {
             error: response.status === 'error' ? response.message : null,
         };
     } catch (error) {
+        // A deployment that did not start is in the history of the page too. When the API is down,
+        // reading the page again would put "not found" in its place.
+        const isRefusal = error instanceof ApiResponseError && error.statusCode < 500;
+        if (isRefusal) {
+            revalidatePath(ROUTES.DASHBOARD_WORK_DEPLOY(workId));
+        }
         console.error('Deploy error:', error);
+        const refusalKey = deployStartRefusalKey(error);
+        if (refusalKey) {
+            return {
+                success: false,
+                data: null,
+                error: t(`startRefused.${refusalKey}`),
+                // A template without a start file for the provider will not have one next time.
+                canTryAgain: refusalKey !== 'startFileUnknown',
+            };
+        }
         return {
             success: false,
             data: null,
             error: error instanceof Error ? error.message : t('deployFailed'),
         };
+    }
+}
+
+/** Puts the website back to the version of an earlier deployment. */
+export async function goBackToDeployment(workId: string, deploymentId: string) {
+    const user = await getAuthFromCookie();
+    if (!user) {
+        redirect(ROUTES.AUTH_LOGIN);
+    }
+
+    const t = await getTranslations('actions.deploy');
+
+    try {
+        await deployAPI.rollback(workId, deploymentId);
+        revalidatePath(ROUTES.DASHBOARD_WORK_DEPLOY(workId));
+        return { success: true as const };
+    } catch (error) {
+        // As for a deployment: one that did not start is in the history of the page too.
+        const isRefusal = error instanceof ApiResponseError && error.statusCode < 500;
+        if (isRefusal) {
+            revalidatePath(ROUTES.DASHBOARD_WORK_DEPLOY(workId));
+        }
+        console.error('Website rollback error:', error);
+        const rollbackKey = websiteRollbackRefusalKey(error);
+        if (rollbackKey) {
+            return { success: false as const, error: t(`goBack.${rollbackKey}`) };
+        }
+        const startKey = deployStartRefusalKey(error);
+        if (startKey) {
+            return { success: false as const, error: t(`startRefused.${startKey}`) };
+        }
+        // Without a refusal the website may be going back already. The error says to look first.
+        if (!isRefusal && error instanceof Error) {
+            return { success: false as const, error: error.message };
+        }
+        return { success: false as const, error: t('goBack.failed') };
     }
 }
 

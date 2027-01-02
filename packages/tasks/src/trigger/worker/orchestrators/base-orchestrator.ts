@@ -1,8 +1,12 @@
 import { Logger, Optional } from '@nestjs/common';
 import { Work, User, GenerateStatusType } from '@ever-works/agent/entities';
 import { WorkOperationsService } from '@ever-works/agent/work-operations';
-import { NotificationService } from '@ever-works/agent/notifications';
-import { classifyGenerationError, notifyForClassifiedError } from '@ever-works/agent/services';
+import { NotificationService, type GenerationOperation } from '@ever-works/agent/notifications';
+import {
+    tellGenerationFailed,
+    tellGenerationSucceeded,
+    type GenerationNotice,
+} from '@ever-works/agent/services';
 import { calculateDurationSeconds } from '@ever-works/agent/utils';
 
 export type OrchestratorTerminalOptions = {
@@ -13,11 +17,14 @@ export type OrchestratorTerminalOptions = {
 
 export type OrchestratorFailureOptions = OrchestratorTerminalOptions & {
     errorMessage: string;
+    /** Whoever started the run. Given, they hear about a run that died without saying so. */
+    user?: User;
 };
 
 export abstract class BaseOrchestrator {
     protected abstract readonly logger: Logger;
     protected abstract readonly operationLabel: string;
+    protected readonly operation: GenerationOperation = 'generation';
 
     constructor(
         protected readonly workOperations: WorkOperationsService,
@@ -47,6 +54,7 @@ export abstract class BaseOrchestrator {
         historyId,
         historyStartedAt,
         errorMessage,
+        user,
     }: OrchestratorFailureOptions): Promise<void> {
         // Always attempt to write the terminal state for both work and history.
         // We cannot rely on work.status === ERROR implying history.status === ERROR:
@@ -66,6 +74,13 @@ export abstract class BaseOrchestrator {
         });
 
         await this.workOperations.emitGenerationCompleted(work.id);
+
+        // `run` sets the work to ERROR and tells the person itself. Still GENERATING means that it
+        // never got there: the worker was killed, or it ran out of time.
+        const hasDiedSilently = work.generateStatus?.status === GenerateStatusType.GENERATING;
+        if (user && hasDiedSilently) {
+            await this.handleErrorNotification(new Error(errorMessage), user, work);
+        }
     }
 
     async handleCancellation({
@@ -91,21 +106,21 @@ export abstract class BaseOrchestrator {
     }
 
     protected async handleErrorNotification(error: unknown, user: User, work: Work): Promise<void> {
-        if (!this.notificationService) {
-            return;
-        }
+        await tellGenerationFailed(this.noticeFor(user, work), error);
+    }
 
-        const classification = classifyGenerationError(error);
+    protected async handleSuccessNotification(user: User, work: Work): Promise<void> {
+        await tellGenerationSucceeded(this.noticeFor(user, work));
+    }
 
-        if (classification.type !== 'unknown') {
-            await notifyForClassifiedError(
-                this.notificationService,
-                user.id,
-                work.id,
-                work.name,
-                classification,
-            );
-        }
+    private noticeFor(user: User, work: Work): GenerationNotice {
+        return {
+            notificationService: this.notificationService,
+            logger: this.logger,
+            user,
+            work,
+            operation: this.operation,
+        };
     }
 
     private async recordTerminalState(opts: {

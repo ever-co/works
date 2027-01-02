@@ -15,6 +15,7 @@ import {
     canGoBackToStart,
     isNeverAvailable,
     isNotEnforcedYet,
+    isStillGranted,
     readinessOf,
     workspaceChoice,
 } from './ladder.shared';
@@ -86,15 +87,15 @@ export function TrustLadderTable({
 
     const promote = async () => {
         if (!promotion) return;
-        await setRung(promotion.entry.category, promotion.rung);
-        setPromotion(null);
+        const isSaved = await setRung(promotion.entry.category, promotion.rung);
+        if (isSaved) setPromotion(null);
     };
 
     const goBack = async () => {
         const grantId = goingBack?.grantId;
         if (!goingBack || !grantId) return;
-        await change(goingBack.category, () => revertSafetyRungAction(grantId));
-        setGoingBack(null);
+        const isSaved = await change(goingBack.category, () => revertSafetyRungAction(grantId));
+        if (isSaved) setGoingBack(null);
     };
 
     return (
@@ -134,7 +135,7 @@ export function TrustLadderTable({
                     onCancel={() => setPromotion(null)}
                 />
             )}
-            {goingBack && (
+            {goingBack && isStillGranted(ladder, goingBack) && (
                 <GoBackDialog
                     entry={goingBack}
                     saving={isSaving}
@@ -180,7 +181,8 @@ function WorkspaceRungStatus({
             {!locked && notEnforcedYet && (
                 <Button
                     size="sm"
-                    variant="secondary"
+                    variant="ghost"
+                    className="border border-border dark:border-border-dark"
                     disabled={disabled}
                     onClick={() => onChoose(entry.rung)}
                     data-testid={`enforce-${entry.category}`}

@@ -143,6 +143,8 @@ Opening a document at **`/works/:id/kb/<class>/<slug>.md`** gives you the three-
 
 The editor is WYSIWYG over a Markdown round-trip — what is persisted stays Markdown, so the Git diff stays readable. It autosaves 800 ms after your last keystroke and shows a "Saved" pill. Two banners matter: a **conflict** banner when someone else changed the document underneath you (reload, then re-apply, or **Keep my version** to save yours over theirs), and a **locked** banner when the document is locked `full` and the save was refused.
 
+Any other save that fails shows **Not saved** with **Try again**; if you were signed out, it also has **Sign in again**, which opens a new tab. What you typed stays in the editor, and the page asks before you leave it with a text that was refused. The same goes for the title above the editor: a refused title stays in the field.
+
 ### How to: link one document to another
 
 1. In the body, type `[[` followed by part of a title. A popover lists matching documents in this Work.
@@ -247,7 +249,7 @@ Every rate is nullable and renders as **"Not measurable yet"** when it cannot be
 
 Retrieval assembles one `<kb>…</kb>` block, in a fixed priority order, and it is worth knowing because it explains most "why did it ignore my document" questions:
 
-1. **Always-injected** — every active `brand`, `legal`, `style` and `glossary` document, regardless of the question. Per-Work overrides live on the Work's KB retrieval config.
+1. **Always-injected** — every active `brand`, `legal`, `style` and `glossary` document, regardless of the question. The `legal` and `style` documents of your organization follow the Work's own, up to 8,000 characters, unless the Work says otherwise under **Company documents** on its Knowledge Base page. Per-Work overrides live on the Work's KB retrieval config.
 2. **Accepted decisions** — grouped into their own labelled section with a status prefix on each heading.
 3. **Query-retrieved** — the top hits for the actual question, ranked by Reciprocal Rank Fusion over a lexical search and a pgvector similarity search, so a lexical miss and a semantic miss have to happen together for a document to be dropped.
 

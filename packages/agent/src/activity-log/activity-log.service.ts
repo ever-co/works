@@ -3,9 +3,11 @@ import { WorkGenerationHistoryRepository } from '../database/repositories/work-g
 import { ActivityLogRepository } from '../database/repositories/activity-log.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { AgentRepository } from '../database/repositories/agent.repository';
+import type { OwnershipScope } from '../database/ownership-scope';
 import { formatGenerationCountsSummary, formatStoredActivitySummary } from './activity-log-summary';
 import { isUuid, storableActorLabel, withDerivedActor } from './feed-actor';
 import { analyticsActivityOf } from './analytics-activity';
+import { runActivityKey } from './run-activity-key';
 import {
     ActivityActionType,
     ActivityStatus,
@@ -134,6 +136,35 @@ export class ActivityLogService {
             since,
         );
         return existing ?? this.log(entry);
+    }
+
+    /**
+     * Write how a run ended. A run has one such record, whoever writes it: the
+     * person who cancelled it, or the run itself. A later end replaces the one
+     * before and moves to now; the same end told twice only adds its details.
+     */
+    async logRunEnd(
+        runId: string,
+        entry: CreateActivityLogDto,
+        since?: Date,
+    ): Promise<ActivityLog> {
+        const ingestEventId = runActivityKey(runId, 'ended');
+        const existing = await this.repository.findByUserAndIngestEventId(
+            entry.userId,
+            ingestEventId,
+            since,
+        );
+        if (!existing) return this.log({ ...entry, ingestEventId });
+        if (existing.actionType === entry.actionType) {
+            const details = { ...existing.details, ...entry.details };
+            return (await this.repository.update(existing.id, { details })) ?? existing;
+        }
+        const latest = await this.withActorLabel(withDerivedActor(entry));
+        const moved = { ...latest, createdAt: new Date() };
+        const replaced = await this.repository.update(existing.id, moved);
+        if (!replaced) return existing;
+        this.dispatchAnalytics(replaced);
+        return replaced;
     }
 
     /**
@@ -434,6 +465,23 @@ export class ActivityLogService {
     }
 
     /**
+     * What everybody did to one record. The caller checks first that the reader may open it; see
+     * {@link ActivityLogRepository.findResourceEventsForReader} for the rows this leaves out.
+     */
+    async findResourceEventsForReader(options: {
+        readerId: string;
+        ownerId: string;
+        scope: OwnershipScope;
+        since: Date;
+        resourceType: string;
+        resourceId: string;
+        limit?: number;
+        offset?: number;
+    }): Promise<{ activities: ActivityLog[]; total: number }> {
+        return this.repository.findResourceEventsForReader(options);
+    }
+
+    /**
      * The records that name one Mission (`details.missionId`), newest first.
      * User-scoped; the caller checks first that the Mission is this user's.
      */
@@ -457,6 +505,34 @@ export class ActivityLogService {
 
     async findById(id: string): Promise<ActivityLog | null> {
         return this.repository.findById(id);
+    }
+
+    /** The entries of one `action` a person wrote since a moment, newest first. */
+    async findRecentByAction(options: {
+        userId: string;
+        action: string;
+        since: Date;
+        limit: number;
+    }): Promise<ActivityLog[]> {
+        return this.repository.findRecentByAction(options);
+    }
+
+    /** True for the one caller that renamed the entry. */
+    async changeAction(options: {
+        id: string;
+        userId: string;
+        from: string;
+        to: string;
+    }): Promise<boolean> {
+        return this.repository.changeAction(options);
+    }
+
+    /** Rewrites what an entry says about itself, once its work is finished. */
+    async updateEntry(
+        id: string,
+        data: { summary: string; details: Record<string, unknown> },
+    ): Promise<ActivityLog | null> {
+        return this.repository.update(id, data);
     }
 
     async findByIdAndUserId(id: string, userId: string): Promise<ActivityLog | null> {

@@ -31,7 +31,6 @@ import {
     ActivityActionType,
     ActivityStatus,
     DeploymentEnvironment,
-    DeploymentTriggerSource,
     type Work,
 } from '@ever-works/agent/entities';
 import { DeployWorkDto, RollbackDto } from './dto/deploy.dto';
@@ -42,6 +41,13 @@ import { SubdomainResponseDto, UpdateSubdomainDto } from './dto/subdomain.dto';
 import { TemplateRedeployResponseDto } from './dto/template-redeploy.dto';
 import { ManagedSubdomainService } from './managed-subdomain.service';
 import { SiteRebuildService } from './site-rebuild.service';
+import { WebsiteRollbackService } from './website-rollback.service';
+import {
+    DEPLOY_START_REFUSED_CODE,
+    isCommitNotAccepted,
+    workflowStartRefusalText,
+    type WorkflowStartRefusal,
+} from './workflow-start-refusal';
 import {
     EverWorksDbProvisionService,
     summarizeDbProvisionError,
@@ -60,6 +66,35 @@ import {
  */
 function platformDomainNotAllowed(root: string): BadRequestException {
     return new BadRequestException(platformDomainNotAllowedBody(root));
+}
+
+/**
+ * The 400 for a deploy GitHub refused to start while the website kept its pages. A screen says it in
+ * its own language by `code` and `reason`; `message` carries the same for every other client.
+ */
+function deployStartRefused(what: string, refusal: WorkflowStartRefusal): BadRequestException {
+    return new BadRequestException({
+        status: 'error',
+        code: DEPLOY_START_REFUSED_CODE,
+        reason: refusal.reason,
+        message: `${what} ${workflowStartRefusalText(refusal)}`,
+    });
+}
+
+/** The website's own workflow file is older than going back to a version, and so is its template's. */
+export const WEBSITE_START_FILE_TOO_OLD_CODE = 'website_start_file_too_old';
+
+function rollbackRefused(refusal: WorkflowStartRefusal): BadRequestException {
+    if (!isCommitNotAccepted(refusal)) {
+        return deployStartRefused('Failed to dispatch rollback workflow.', refusal);
+    }
+    return new BadRequestException({
+        status: 'error',
+        code: WEBSITE_START_FILE_TOO_OLD_CODE,
+        message:
+            "This website's start file is too old for this: it can only deploy the newest version. " +
+            'Your website was not changed.',
+    });
 }
 
 /**
@@ -120,6 +155,7 @@ export class DeployController {
         private readonly userRepository: UserRepository,
         private readonly dbProvisionService: EverWorksDbProvisionService,
         private readonly siteRebuildService: SiteRebuildService,
+        private readonly websiteRollback: WebsiteRollbackService,
     ) {}
 
     /**
@@ -302,12 +338,15 @@ export class DeployController {
             });
         }
 
-        const { dispatched, deploymentId } = await this.deployService.deploy(
-            id,
-            isCreator ? auth.userId : work.user.id,
-            { teamScope: deployDto.teamScope },
-        );
+        const { dispatched, deploymentId, refusal, addedStartFiles } =
+            await this.deployService.deploy(id, isCreator ? auth.userId : work.user.id, {
+                teamScope: deployDto.teamScope,
+                requestedByUserId: auth.userId,
+            });
 
+        if (refusal) {
+            throw deployStartRefused(`Failed to initiate ${providerName} deployment.`, refusal);
+        }
         if (!dispatched) {
             throw new BadRequestException({
                 status: 'error',
@@ -322,6 +361,9 @@ export class DeployController {
             deploymentId,
         );
 
+        const summary = `Triggered deployment for ${work.name} via ${providerName}`;
+        const addedFiles = addedStartFiles?.join(', ');
+        const fileNote = addedFiles ? `. Added to the website's repository: ${addedFiles}` : '';
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -329,7 +371,7 @@ export class DeployController {
                 actionType: ActivityActionType.DEPLOYMENT,
                 action: 'work.deployed',
                 status: ActivityStatus.COMPLETED,
-                summary: `Triggered deployment for ${work.name} via ${providerName}`,
+                summary: `${summary}${fileNote}`,
             })
             .catch(() => {});
 
@@ -340,6 +382,7 @@ export class DeployController {
             owner: work.getRepoOwner('website'),
             repository: `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
             message: 'Deployment started',
+            ...(addedStartFiles ? { addedStartFiles } : {}),
         };
     }
 
@@ -1165,10 +1208,24 @@ export class DeployController {
     @Post('/works/:id/rollback')
     @ApiOperation({
         summary: 'Roll back to a previous deployment',
-        description: 'Redeploys the commit/branch of a previous production deployment',
+        description:
+            'Puts the website back to the version (commit) of a previous production deployment. ' +
+            'Items and texts of the Work stay as they are, and the next normal deployment uses ' +
+            'the newest version again.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Rollback initiated' })
+    @ApiResponse({
+        status: 400,
+        description:
+            'Nothing was started: the deployment does not say which version it was ' +
+            '(`deployment_version_unknown`), the website can only deploy its newest version ' +
+            '(`website_start_file_too_old`), or GitHub refused the start',
+    })
+    @ApiResponse({
+        status: 409,
+        description: 'A deployment of this website is still running (`deployment_in_progress`)',
+    })
     async rollback(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', new ParseUUIDPipe()) id: string,
@@ -1206,21 +1263,22 @@ export class DeployController {
             });
         }
 
-        const { dispatched, deploymentId } = await this.deployService.deploy(
-            id,
-            isCreator ? auth.userId : work.user.id,
-            {
-                environment: DeploymentEnvironment.PRODUCTION,
-                branch: target.branch,
-                commitSha: target.commitSha,
-                triggerSource: DeploymentTriggerSource.MANUAL,
-            },
-        );
+        const { dispatched, deploymentId, refusal } = await this.websiteRollback.start({
+            workId: id,
+            target,
+            deployUserId: deployCredentialsUserId(auth, work, isCreator),
+            requestedByUserId: auth.userId,
+        });
 
+        if (refusal) {
+            throw rollbackRefused(refusal);
+        }
         if (!dispatched) {
             throw new BadRequestException({
                 status: 'error',
-                message: 'Failed to dispatch rollback workflow.',
+                code: 'rollback_not_started',
+                message:
+                    'The website could not go back to this version. The deployment history says why.',
             });
         }
 

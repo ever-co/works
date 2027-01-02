@@ -306,7 +306,7 @@ describe('TasksController — integration principal (EW-P1-2)', () => {
             OWNER,
             TASK,
             'done',
-            { force: false },
+            { force: false, actorUserId: null },
             scope,
         );
         expect(service.transition).not.toHaveBeenCalled();

@@ -16,6 +16,7 @@ import type {
     InitiateConnectionRequest,
 } from '@/lib/api/plugins-capabilities/composio';
 import { isValidRedirectUrl } from '@/lib/utils';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface ComposioConnectionsPanelProps {
     /** Optional callback URL Composio should redirect to after OAuth completes. */
@@ -57,6 +58,7 @@ function isNewConnectionActive(
  */
 export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPanelProps) {
     const t = useTranslations('dashboard.plugins.composio.connections');
+    const answerOf = useAnswerOf();
     const [toolkits, setToolkits] = useState<ComposioToolkit[]>([]);
     const [accounts, setAccounts] = useState<ComposioConnectedAccount[]>([]);
     const [loading, setLoading] = useState(true);
@@ -78,23 +80,26 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
     }, [accounts]);
 
     const refreshAccounts = useCallback(async () => {
-        const result = await listComposioConnectedAccounts();
+        const result = await answerOf(listComposioConnectedAccounts(), { canRepeat: true });
         if (result.success && result.data) {
             setAccounts(result.data);
             return result.data;
         }
         if (!result.success) setError(result.error ?? t('loadAccountsFailed'));
         return [] as ComposioConnectedAccount[];
-    }, [t]);
+    }, [answerOf, t]);
 
     const refreshAll = useCallback(async () => {
         setLoading(true);
         setError(null);
-        const [tk, _accs] = await Promise.all([listComposioToolkits(200), refreshAccounts()]);
+        const [tk, _accs] = await Promise.all([
+            answerOf(listComposioToolkits(200), { canRepeat: true }),
+            refreshAccounts(),
+        ]);
         if (tk.success && tk.data) setToolkits(tk.data);
         else if (!tk.success) setError(tk.error ?? t('loadToolkitsFailed'));
         setLoading(false);
-    }, [refreshAccounts, t]);
+    }, [answerOf, refreshAccounts, t]);
 
     useEffect(() => {
         void refreshAll();
@@ -143,7 +148,9 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                 request.allowMultiple = true;
             }
             try {
-                const result = await initiateComposioConnection(request);
+                const result = await answerOf(initiateComposioConnection(request), {
+                    canRepeat: true,
+                });
                 if (!result.success || !result.data) {
                     setError(result.error ?? t('connectFailed'));
                     return;
@@ -164,7 +171,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                 setConnectingSlug(null);
             }
         },
-        [authConfigBySlug, callbackUrl, startPolling, t],
+        [answerOf, authConfigBySlug, callbackUrl, startPolling, t],
     );
 
     if (loading) {

@@ -21,7 +21,10 @@ vi.mock('@/i18n/navigation', () => ({
         </a>
     ),
     useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+    usePathname: () => '/agents',
 }));
+
+vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams() }));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
@@ -72,16 +75,31 @@ describe('AgentsList — header actions', () => {
 
 describe('AgentsList without an Agent to show', () => {
     it('says that the Agents could not be read, not that there are none', () => {
-        render(<AgentsList agents={[]} loadFailed />);
+        render(<AgentsList agents={[]} failed />);
 
-        expect(screen.getByRole('alert')).toHaveTextContent('agents');
-        expect(screen.queryByText('empty.title')).toBeNull();
+        expect(screen.getByRole('alert')).toHaveTextContent('agentshint');
+        expect(screen.queryByText('title', { selector: 'p' })).toBeNull();
     });
 
     it('still says that there are none when that is so', () => {
         render(<AgentsList agents={[]} />);
 
-        expect(screen.getByText('empty.title')).toBeInTheDocument();
+        expect(screen.getByText('title', { selector: 'p' })).toBeInTheDocument();
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('says that nobody shared one, without asking for a first Agent', () => {
+        render(<AgentsList agents={[]} view="shared" />);
+
+        expect(screen.getByText('emptyShared.title')).toBeInTheDocument();
+        expect(screen.getByText('emptyShared.subtitle')).toBeInTheDocument();
+        expect(screen.queryByText('empty.title')).toBeNull();
+    });
+
+    it('does not say that nobody shared one when the list could not be read', () => {
+        render(<AgentsList agents={[]} view="shared" failed />);
+
+        expect(screen.getByRole('alert')).toBeInTheDocument();
+        expect(screen.queryByText('emptyShared.title')).toBeNull();
     });
 });

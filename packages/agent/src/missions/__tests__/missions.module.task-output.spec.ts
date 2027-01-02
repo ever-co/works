@@ -16,6 +16,7 @@ import { Agent } from '../../entities/agent.entity';
 import { Task } from '../../entities/task.entity';
 import { MissionTaskPlannerService } from '../mission-task-planner.service';
 import { MissionsModule } from '../missions.module';
+import { NotificationsModule } from '../../notifications/notifications.module';
 
 /**
  * APW-08 T35 — the Mission tick's Task branch injects the Task repository and the planner
@@ -35,6 +36,11 @@ describe('MissionsModule — the Task branch is wired (APW-08 T35)', () => {
         expect(tokens).toContain(getRepositoryToken(Task));
         // Review of #3061 — MissionsService checks a Task output's Agent through it.
         expect(tokens).toContain(getRepositoryToken(Agent));
+    });
+
+    it('imports the notifications, so a Mission that stops can tell its owner', () => {
+        const imports = Reflect.getMetadata(MODULE_METADATA.IMPORTS, MissionsModule) as unknown[];
+        expect(imports).toContain(NotificationsModule);
     });
 
     it('provides the planner', () => {

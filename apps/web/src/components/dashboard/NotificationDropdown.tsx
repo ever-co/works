@@ -13,32 +13,46 @@ import {
     dismissNotification,
 } from '@/app/actions/notifications';
 import { toast } from 'sonner';
-import { Bell } from 'lucide-react';
+import { Bell, BellOff } from 'lucide-react';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { Tooltip } from '@/components/ui/tooltip';
 import { NotificationItem } from '@/components/notifications/NotificationItem';
+import { useNotificationWords } from '@/components/notifications/notification-words';
+import { countsAsUnread } from '@/components/notifications/counts-as-unread';
 import { isSafeNavTarget } from '@/components/notifications/safe-nav-target';
 import {
     announceNotificationsChange,
     onNotificationsChange,
 } from '@/components/notifications/notifications-changed';
+import { notificationsHref } from '@/components/notifications/notifications-view';
 import { HeaderCountBadge } from './HeaderCountBadge';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface NotificationDropdownProps {
     className?: string;
 }
 
 const POLL_INTERVAL = 30000; // 30 seconds
+const LATEST_NOTIFICATIONS = { limit: 20 };
+const LATEST_MUTED_NOTIFICATIONS = { ...LATEST_NOTIFICATIONS, silentOnly: true };
 
 export function NotificationDropdown({ className }: NotificationDropdownProps) {
     const t = useTranslations('dashboard.header');
     const tPage = useTranslations('dashboard.notificationsPage');
+    const tMuted = useTranslations('dashboard.mutedNotifications');
     const tCommon = useTranslations('common.ui');
+    const wordsOf = useNotificationWords();
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const [unreadCount, setUnreadCount] = useState(0);
     const [isLoading, setIsLoading] = useState(false);
+    const [showsMuted, setShowsMuted] = useState(false);
+    // The filter on screen, for an answer that arrives after it was changed.
+    const showsMutedRef = useRef(false);
+    const [hasReadFailed, setHasReadFailed] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     // EW-602: track unread count and last-seen notification id across polls so
@@ -51,15 +65,21 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
 
     const fetchNotifications = useCallback(async () => {
         try {
-            const result = await getNotifications({ limit: 20 });
+            const result = await getNotifications(
+                showsMuted ? LATEST_MUTED_NOTIFICATIONS : LATEST_NOTIFICATIONS,
+            );
+            if (showsMutedRef.current !== showsMuted) return;
+            const wasRead = result.success && result.notifications !== undefined;
+            setHasReadFailed(!wasRead);
             if (result.success && result.notifications) {
                 setNotifications(result.notifications);
             }
         } catch (error) {
             console.error('Failed to fetch notifications:', error);
-            toast.error(t('notifications.fetchFailed'));
+            if (showsMutedRef.current !== showsMuted) return;
+            setHasReadFailed(true);
         }
-    }, [t]);
+    }, [showsMuted]);
 
     // Returns the freshly-fetched count so the polling effect can compare
     // previous-vs-current without racing the React commit (the
@@ -105,12 +125,13 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
             for (const n of newOnes.reverse()) {
                 if (n.category !== 'ai_credits' || n.isRead) continue;
                 const fire = n.type === 'error' ? toast.error : toast.warning;
-                fire(n.title, { description: n.message });
+                const words = wordsOf(n);
+                fire(words.title, { description: words.message });
             }
         } catch (error) {
             console.error('Failed to fetch notifications for toast surfacing:', error);
         }
-    }, []);
+    }, [wordsOf]);
 
     // Initial load and polling
     useEffect(() => {
@@ -137,21 +158,32 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         [fetchUnreadCount],
     );
 
+    const loadNotifications = useCallback(async () => {
+        setIsLoading(true);
+        try {
+            await fetchNotifications();
+        } finally {
+            if (showsMutedRef.current === showsMuted) setIsLoading(false);
+        }
+    }, [fetchNotifications, showsMuted]);
+
     // Fetch notifications when dropdown opens
     useEffect(() => {
-        if (isOpen) {
-            const loadNotifications = async () => {
-                setIsLoading(true);
-                try {
-                    await fetchNotifications();
-                } finally {
-                    setIsLoading(false);
-                }
-            };
+        if (isOpen) void loadNotifications();
+    }, [isOpen, loadNotifications]);
 
-            void loadNotifications();
-        }
-    }, [isOpen, fetchNotifications]);
+    const showMuted = (muted: boolean) => {
+        if (muted === showsMutedRef.current) return;
+        showsMutedRef.current = muted;
+        setShowsMuted(muted);
+        setNotifications([]);
+        setHasReadFailed(false);
+    };
+
+    const toggleOpen = () => {
+        setIsOpen(!isOpen);
+        showMuted(false);
+    };
 
     // Close dropdown when clicking outside
     useEffect(() => {
@@ -171,37 +203,58 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     }, [isOpen]);
 
     const handleMarkAsRead = async (notificationId: string) => {
-        const result = await markNotificationAsRead(notificationId);
+        const result = await answerOf(markNotificationAsRead(notificationId), { canRepeat: true });
         if (result.success) {
             setNotifications((prev) =>
                 prev.map((n) => (n.id === notificationId ? { ...n, isRead: true } : n)),
             );
-            setUnreadCount((prev) => Math.max(0, prev - 1));
+            const notification = notifications.find((n) => n.id === notificationId);
+            if (!notification?.isSilent) {
+                setUnreadCount((prev) => Math.max(0, prev - 1));
+            }
             announceNotificationsChange('bell', { kind: 'read', id: notificationId });
         }
     };
 
     const handleMarkAllAsRead = async () => {
-        const result = await markAllNotificationsAsRead();
+        const result = await answerOf(markAllNotificationsAsRead(), { canRepeat: true });
         if (result.success) {
             setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
             setUnreadCount(0);
             announceNotificationsChange('bell', { kind: 'allRead' });
+        } else if (result.error) {
+            toast.error(result.error);
         }
     };
 
     const handleDismiss = async (notificationId: string) => {
-        const result = await dismissNotification(notificationId);
+        const result = await answerOf(dismissNotification(notificationId), { canRepeat: true });
         if (result.success) {
             setNotifications((prev) => prev.filter((n) => n.id !== notificationId));
             const notification = notifications.find((n) => n.id === notificationId);
-            if (notification && !notification.isRead) {
+            if (notification && countsAsUnread(notification)) {
                 setUnreadCount((prev) => Math.max(0, prev - 1));
             }
             announceNotificationsChange('bell', { kind: 'dismissed', id: notificationId });
         } else {
             toast.error(result.error || t('notifications.dismissFailed'));
         }
+    };
+
+    const allNotificationsHref = notificationsHref({
+        unreadOnly: false,
+        category: null,
+        mutedOnly: showsMuted,
+    });
+
+    // After a failure the line about it stays while the list is read again.
+    const showsSpinner = isLoading && !hasReadFailed;
+    const isEmpty = !isLoading && !hasReadFailed && notifications.length === 0;
+    const showsRows = !showsSpinner && notifications.length > 0;
+
+    const emptyText = (): string => {
+        if (showsMuted) return tMuted('empty');
+        return t('notifications.empty');
     };
 
     const handleNavigate = (url: string) => {
@@ -216,7 +269,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
             <Tooltip content={t('notifications.title')} position="bottom">
                 <button
                     type="button"
-                    onClick={() => setIsOpen(!isOpen)}
+                    onClick={toggleOpen}
                     aria-label={t('notifications.title')}
                     aria-expanded={isOpen}
                     className={cn(
@@ -242,7 +295,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                         'border border-border dark:border-border-dark',
                     )}
                 >
-                    <div className="flex items-center justify-between p-4 border-b border-border dark:border-border-dark">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 p-4 border-b border-border dark:border-border-dark">
                         <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                             {t('notifications.title')}
                             {unreadCount > 0 && (
@@ -251,32 +304,58 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                 </span>
                             )}
                         </h3>
-                        {unreadCount > 0 && (
+                        <div className="flex items-center gap-3">
+                            {unreadCount > 0 && (
+                                <button
+                                    onClick={handleMarkAllAsRead}
+                                    className="text-xs text-primary dark:text-primary-dark hover:underline"
+                                >
+                                    {t('notifications.markAllRead')}
+                                </button>
+                            )}
                             <button
-                                onClick={handleMarkAllAsRead}
-                                className="text-xs text-primary dark:text-primary-dark hover:underline"
+                                type="button"
+                                aria-pressed={showsMuted}
+                                onClick={() => showMuted(!showsMuted)}
+                                className={cn(
+                                    'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs cursor-pointer',
+                                    showsMuted
+                                        ? 'border-primary text-primary dark:border-primary-dark dark:text-primary-dark'
+                                        : 'border-border text-text-secondary hover:bg-surface dark:border-border-dark dark:text-text-secondary-dark dark:hover:bg-white/4',
+                                )}
                             >
-                                {t('notifications.markAllRead')}
+                                <BellOff className="h-3 w-3" aria-hidden="true" />
+                                {tMuted('filter')}
                             </button>
-                        )}
+                        </div>
                     </div>
 
                     <div className="max-h-96 overflow-y-auto">
-                        {isLoading ? (
+                        {hasReadFailed && (
+                            <LoadFailedNotice
+                                text={t('notifications.fetchFailed')}
+                                onRetry={() => void loadNotifications()}
+                                isRetrying={isLoading}
+                                className="rounded-none border-x-0 border-t-0"
+                            />
+                        )}
+                        {showsSpinner && (
                             <div className="p-8 flex items-center justify-center">
                                 <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                             </div>
-                        ) : notifications.length === 0 ? (
+                        )}
+                        {isEmpty && (
                             <div className="p-8 text-center">
                                 <Bell
                                     className="w-12 h-12 mx-auto text-text-muted dark:text-text-muted-dark mb-3"
                                     strokeWidth={1.5}
                                 />
                                 <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                                    {t('notifications.empty')}
+                                    {emptyText()}
                                 </p>
                             </div>
-                        ) : (
+                        )}
+                        {showsRows && (
                             <div className="divide-y divide-border dark:divide-border-dark">
                                 {notifications.map((notification) => (
                                     <NotificationItem
@@ -286,6 +365,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                         onDismiss={handleDismiss}
                                         onNavigate={handleNavigate}
                                         dismissLabel={tCommon('dismiss')}
+                                        mutedLabel={tMuted('badge')}
                                     />
                                 ))}
                             </div>
@@ -295,10 +375,10 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                     {/* AW-13 — the way from the bell to choosing what reaches you. */}
                     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border p-2 dark:border-border-dark">
                         <a
-                            href={ROUTES.DASHBOARD_NOTIFICATIONS}
+                            href={allNotificationsHref}
                             onClick={(e) => {
                                 e.preventDefault();
-                                handleNavigate(ROUTES.DASHBOARD_NOTIFICATIONS);
+                                handleNavigate(allNotificationsHref);
                             }}
                             className="text-xs text-primary dark:text-primary-dark hover:underline"
                         >

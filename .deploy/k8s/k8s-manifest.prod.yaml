@@ -102,6 +102,10 @@ spec:
               value: https://app.ever.works
             - name: API_URL
               value: https://api.ever.works
+            # The MCP server people connect their assistant to: Settings, API Keys
+            # shows it, and the agent card names it.
+            - name: PUBLIC_MCP_URL
+              value: https://mcp.ever.works
             - name: ALLOWED_ORIGINS
               value: https://app.ever.works,https://api.ever.works
             - name: AUTH_SECRET

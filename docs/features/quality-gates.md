@@ -60,6 +60,8 @@ When a required check is red, the run does not fail; the Agent is handed the fai
 
 When the budget is spent, the Task stops with the gate red and the failure recorded, rather than looping forever. The budget is also consulted against the Task's spend guardrails, so an expensive iterate loop stops when the budget does.
 
+On an [isolated Task](./task-isolation.md#when-a-run-does-not-end-well) in the cloud, what the Agent changed is still saved on the Task's branch. No pull request is opened and the Task does not move to _In review_; the next run goes on from the saved work.
+
 ## Every pull request the platform opens, not just the Agent's
 
 Agent Task runs are not the only place Ever Works opens a pull request. Item

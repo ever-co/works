@@ -1,6 +1,8 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import {
     AgentExportService,
+    COPY_MEMBERSHIPS_NOT_SAVED_WARNING,
+    MEMBERSHIPS_NOT_SAVED_WARNING,
     SCHEDULE_KEPT_WARNING,
     SCHEDULE_NOT_IMPORTED_WARNING,
     SCHEDULE_TOO_LONG_KEPT_WARNING,
@@ -14,7 +16,7 @@ import {
     AgentScope,
     AgentStatus,
 } from '../../entities/agent.entity';
-import type { Agent } from '../../entities/agent.entity';
+import type { Agent, AgentTarget } from '../../entities/agent.entity';
 import { ActivityActionType } from '../../entities/activity-log.types';
 import { computeNextHeartbeat } from '../heartbeat-cron';
 
@@ -138,6 +140,36 @@ describe('AgentExportService', () => {
             agents.findByIdAndUser.mockResolvedValueOnce(makeAgent());
             const env = await svc.exportOne('u1', 'src-a');
             expect('memoryRecallEnabled' in env.model).toBe(false);
+        });
+
+        it('leaves every id of the workspace out of a portable file', async () => {
+            agents.findByIdAndUser.mockResolvedValueOnce(
+                makeAgent({
+                    targets: [{ type: 'work', id: 'work-1' }],
+                    avatarMode: AgentAvatarMode.IMAGE,
+                    avatarImageUploadId: 'upload-1',
+                }),
+            );
+
+            const env = await svc.exportOne('u1', 'src-a', undefined, { portable: true });
+
+            const text = JSON.stringify(env);
+            for (const id of ['src-a', 'u1', 'work-1', 'upload-1']) {
+                expect(text).not.toContain(`"${id}"`);
+            }
+            expect('targets' in env.runtime).toBe(false);
+            expect(env.avatar.mode).toBe(AgentAvatarMode.INITIALS);
+            expect(env.files.soulMd).toBe('# Who I am\nThe boss.');
+        });
+
+        it('refuses a portable file with a key in the capabilities text', async () => {
+            const withKey = makeAgent({ capabilities: `Use sk-ant-${'a1B2'.repeat(12)}` });
+            agents.findByIdAndUser.mockResolvedValue(withKey);
+
+            await expect(
+                svc.exportOne('u1', 'src-a', undefined, { portable: true }),
+            ).rejects.toThrow(BadRequestException);
+            await expect(svc.exportOne('u1', 'src-a')).resolves.toBeDefined();
         });
     });
 
@@ -303,6 +335,90 @@ describe('AgentExportService', () => {
                 'existing-ceo',
                 expect.objectContaining({ soulMd: '# Hi' }),
             );
+        });
+
+        it('keeps the assignments of an overwritten Agent when the file carries none', async () => {
+            const existing = makeAgent({
+                id: 'existing-ceo',
+                targets: [{ type: 'work', id: 'work-1' }],
+            });
+            agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+            agents.findByIdAndUser.mockResolvedValueOnce(existing);
+            const env = baseEnvelope();
+            delete env.runtime.targets;
+
+            await svc.importOne('u1', env, { onConflict: 'overwrite' });
+
+            const [, patch] = agents.updateById.mock.calls[0];
+            expect('targets' in patch).toBe(false);
+        });
+
+        describe('the teams an overwritten Agent belongs to', () => {
+            const SPRING = { type: 'mission', id: 'mission-spring' } as const;
+
+            function overwriteWith(targets: AgentExportEnvelope['runtime']['targets']) {
+                const existing = makeAgent({ id: 'existing-ceo' });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                env.runtime.targets = targets;
+                return svc.importOne('u1', env, { onConflict: 'overwrite' });
+            }
+
+            it('follow the file', async () => {
+                const res = await overwriteWith([SPRING, { type: 'wildcard' }] as AgentTarget[]);
+
+                expect(memberships.replaceForAgent).toHaveBeenCalledWith('existing-ceo', [
+                    { targetType: 'mission', targetId: 'mission-spring' },
+                ]);
+                expect(res).toMatchObject({ warnings: [], leftOut: [] });
+            });
+
+            it('are left with an empty list, and stay when the file names none', async () => {
+                await overwriteWith([]);
+                expect(memberships.replaceForAgent).toHaveBeenCalledWith('existing-ceo', []);
+
+                memberships.replaceForAgent.mockClear();
+                await overwriteWith(undefined);
+                expect(memberships.replaceForAgent).not.toHaveBeenCalled();
+            });
+
+            it('are named in the result when they could not be saved', async () => {
+                memberships.replaceForAgent.mockRejectedValueOnce(new Error('timeout'));
+
+                const res = await overwriteWith([SPRING]);
+
+                expect(res.conflictResolution).toBe('overwritten');
+                expect(res.warnings).toEqual([MEMBERSHIPS_NOT_SAVED_WARNING]);
+                expect(res.leftOut).toEqual(['memberships']);
+            });
+        });
+
+        it('does not tell to replace the Agent a renamed copy was kept apart from', async () => {
+            agents.findByUserIdAndSlug
+                .mockResolvedValueOnce(makeAgent({ id: 'existing-ceo' }))
+                .mockResolvedValueOnce(null);
+            agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a', slug: 'ceo-2' }));
+            memberships.replaceForAgent.mockRejectedValueOnce(new Error('timeout'));
+            const env = baseEnvelope();
+            env.runtime.targets = [{ type: 'mission', id: 'mission-spring' }];
+
+            const res = await svc.importOne('u1', env, { onConflict: 'rename' });
+
+            expect(res.conflictResolution).toBe('renamed');
+            expect(res.warnings).toEqual([COPY_MEMBERSHIPS_NOT_SAVED_WARNING]);
+            expect(res.leftOut).toEqual(['memberships']);
+        });
+
+        it('creates an Agent without assignments from a file that carries none', async () => {
+            agents.findByUserIdAndSlug.mockResolvedValue(null);
+            agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+            const env = baseEnvelope();
+            delete env.runtime.targets;
+
+            await svc.importOne('u1', env);
+
+            expect(agents.create).toHaveBeenCalledWith(expect.objectContaining({ targets: null }));
         });
 
         describe('a schedule with no upcoming time', () => {

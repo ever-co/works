@@ -4,7 +4,9 @@ import { useCallback, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { deleteKbDocumentAction } from '@/app/actions/works/kb-document';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { KbDeleteConfirmDialog } from './KbDeleteConfirmDialog';
 
 interface KbTreeDocRowProps {
@@ -34,6 +36,7 @@ interface KbTreeDocRowProps {
  */
 export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps) {
     const t = useTranslations('dashboard.workDetail.kb.delete');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -42,12 +45,15 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
     const onDelete = useCallback(() => {
         setError(null);
         startTransition(async () => {
-            const result = await deleteKbDocumentAction({
-                workId,
-                docId: doc.id,
-                path: doc.path,
-            });
+            const result = await answerOf(
+                deleteKbDocumentAction({
+                    workId,
+                    docId: doc.id,
+                    path: doc.path,
+                }),
+            );
             if (result.success) {
+                noteLibraryChange();
                 setConfirmOpen(false);
                 // Refresh the server-rendered tree so the row disappears.
                 // `useRouter` from `@/i18n/navigation` keeps the locale
@@ -57,7 +63,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                 setError(result.error ?? t('errorFallback'));
             }
         });
-    }, [router, t, workId, doc.id, doc.path]);
+    }, [answerOf, router, t, workId, doc.id, doc.path]);
 
     const title = doc.title || doc.path;
 

@@ -38,7 +38,12 @@ import type {
     KbDocumentStatus,
 } from '@ever-works/contracts';
 import { KbDocumentContextMenu } from './KbDocumentContextMenu';
-import { filterInherited, KbInheritedGroup, useInheritedDocuments } from './KbInheritedGroup';
+import {
+    filterInherited,
+    KbInheritedGroup,
+    useInheritedDocuments,
+    useInheritedSearch,
+} from './KbInheritedGroup';
 import { KbSourceBadge } from './KbSourceBadge';
 
 /**
@@ -69,8 +74,13 @@ export interface KbTreePanelProps {
      * effect's dependency array picks up the change.
      */
     refreshKey?: number;
-    /** Shows "New document" above the tree. Only for people who may edit the Work. */
+    /**
+     * Shows "New document" above the tree. Only for people who may edit the Work: the empty tree
+     * tells everybody else that they can read here.
+     */
     canCreateDocument?: boolean;
+    /** The Work's choice about company documents: another one loads their list again. */
+    companyDocumentsKey?: string;
 }
 
 type Tab = 'kb' | 'originals' | 'agentMemory';
@@ -103,6 +113,7 @@ export function KbTreePanel({
     currentDocPath,
     refreshKey,
     canCreateDocument = false,
+    companyDocumentsKey = '',
 }: KbTreePanelProps) {
     const t = useTranslations('dashboard.workDetail.kb');
     const [tab, setTab] = useState<Tab>('kb');
@@ -176,6 +187,9 @@ export function KbTreePanel({
 
     const filtersActive =
         classFilter.length > 0 || sourceFilter.length > 0 || debouncedSearch.length > 0;
+    const noDocumentsLabel = canCreateDocument
+        ? t('panes.tree.empty')
+        : t('workbench.forViewers.tree');
 
     // A renamed document moves in place: the tree is fetched here, not by the
     // server component `router.refresh()` re-renders, so the row is updated
@@ -197,19 +211,24 @@ export function KbTreePanel({
     );
 
     const grouped = useMemo(() => groupByClass(documents), [documents]);
-    const inherited = useInheritedDocuments(workId, `${refreshKey ?? 0}-${createdCount}`);
+    const inherited = useInheritedDocuments(
+        workId,
+        `${refreshKey ?? 0}-${createdCount}-${companyDocumentsKey}`,
+    );
     const inheritedRows = useMemo(
         () =>
             filterInherited(inherited.documents, {
                 classes: classFilter,
                 sources: sourceFilter,
-                search: debouncedSearch,
                 ownPaths: new Set(documents.map((doc) => doc.path)),
             }),
-        [inherited.documents, classFilter, sourceFilter, debouncedSearch, documents],
+        [inherited.documents, classFilter, sourceFilter, documents],
     );
-    // "No documents match" beside a matching document of the Organization would be wrong.
-    const onlyInheritedMatches = filtersActive && inheritedRows.length > 0;
+    const inheritedSearch = useInheritedSearch(workId, debouncedSearch, inheritedRows);
+    // "No documents match" beside a matching document of the Organization would be
+    // wrong, and before its documents are searched nobody knows.
+    const inheritedMayMatch = inheritedSearch.rows.length > 0 || inheritedSearch.searching;
+    const onlyInheritedMatches = filtersActive && inheritedMayMatch;
     // Memory upgrades M8 — how many documents are waiting for review.
     // Derived from the list this panel already fetched (the KB list is
     // unfiltered, so `proposed` docs are in it) — zero extra requests.
@@ -230,7 +249,8 @@ export function KbTreePanel({
 
     return (
         <div data-testid="kb-workbench-tree" className="flex h-full flex-col" data-work-id={workId}>
-            <header className="flex items-center gap-1 border-b border-border px-3 py-2 dark:border-border-dark">
+            {/* The pane is at most 280px wide beside the document: the row wraps. */}
+            <header className="flex flex-wrap items-center gap-1 border-b border-border px-3 py-2 dark:border-border-dark">
                 <h2 className="sr-only">{t('workbench.title')}</h2>
                 <TreeTab
                     label={t('workbench.tab.kb')}
@@ -267,7 +287,7 @@ export function KbTreePanel({
                         'ms-auto inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors',
                         proposedCount > 0
                             ? 'text-amber-700 hover:bg-amber-500/10 dark:text-amber-300'
-                            : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-muted-dark/70 dark:hover:bg-card-primary-dark/40',
+                            : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                     )}
                 >
                     <ShieldQuestion className="h-3.5 w-3.5" aria-hidden="true" />
@@ -345,9 +365,7 @@ export function KbTreePanel({
                             loading={loading}
                             failed={loadFailed}
                             grouped={grouped}
-                            emptyLabel={
-                                filtersActive ? t('facets.noMatches') : t('panes.tree.empty')
-                            }
+                            emptyLabel={filtersActive ? t('facets.noMatches') : noDocumentsLabel}
                             hideEmpty={onlyInheritedMatches}
                             currentDocPath={currentDocPath ?? null}
                             activeClass={activeClass}
@@ -363,13 +381,19 @@ export function KbTreePanel({
                         />
                         <KbInheritedGroup
                             workId={workId}
-                            documents={inheritedRows}
+                            documents={inheritedSearch.rows}
                             failed={inherited.failed}
+                            searching={inheritedSearch.searching}
+                            textSearchFailed={inheritedSearch.failed}
                             currentDocPath={currentDocPath ?? null}
                         />
                     </>
                 ) : tab === 'originals' ? (
-                    <KbOriginalsPanel workId={workId} refreshToken={refreshKey} />
+                    <KbOriginalsPanel
+                        workId={workId}
+                        refreshToken={refreshKey}
+                        canUpload={canCreateDocument}
+                    />
                 ) : (
                     <AgentMemoryPanel workId={workId} compact />
                 )}
@@ -421,7 +445,7 @@ function KbTab({
         return (
             <p
                 data-testid="kb-workbench-tree-loading"
-                className="px-2 py-1 text-xs text-text-muted dark:text-text-muted-dark/60"
+                className="px-2 py-1 text-xs text-text-muted dark:text-text-secondary-dark/80"
             >
                 …
             </p>
@@ -442,7 +466,7 @@ function KbTab({
         return (
             <p
                 data-testid="kb-workbench-tree-empty"
-                className="px-2 py-1 text-sm text-text-muted dark:text-text-muted-dark/60"
+                className="px-2 py-1 text-sm text-text-muted dark:text-text-secondary-dark/80"
             >
                 {emptyLabel}
             </p>
@@ -513,14 +537,14 @@ function KbTreeGroup({
                 className={cn(
                     'flex w-full items-center gap-1.5 rounded px-2 py-1 text-start',
                     'text-[11px] font-semibold uppercase tracking-wider',
-                    'text-text-muted hover:bg-card-hover dark:text-text-muted-dark/70',
+                    'text-text-muted hover:bg-card-hover dark:text-text-secondary-dark/80',
                     'dark:hover:bg-card-primary-dark/40',
                 )}
             >
                 <Chevron className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{label}</span>
-                <span className="ms-auto text-text-muted/60">({docs.length})</span>
+                <span className="ms-auto">({docs.length})</span>
             </button>
             {open ? (
                 <ul className="ms-2 flex flex-col gap-0.5 border-s border-border/60 ps-2 dark:border-border-dark/60">
@@ -547,7 +571,7 @@ function KbTreeGroup({
                                         )}
                                     >
                                         <FileText
-                                            className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-muted-dark/60"
+                                            className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-secondary-dark/80"
                                             aria-hidden="true"
                                         />
                                         <span dir="auto" className="truncate">
@@ -577,7 +601,7 @@ function KbTreeGroup({
                                                 className={cn(
                                                     'rounded-full px-1.5 py-0.5 text-[10px] uppercase',
                                                     doc.status === 'draft'
-                                                        ? 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70'
+                                                        ? 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark/80'
                                                         : 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
                                                 )}
                                             >
@@ -614,7 +638,7 @@ function TreeTab({ label, active, onClick, testId }: TreeTabProps) {
                 'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                 active
                     ? 'bg-primary/10 text-text dark:bg-primary/20 dark:text-text-dark'
-                    : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-muted-dark/70 dark:hover:bg-card-primary-dark/40 dark:hover:text-text-dark',
+                    : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40 dark:hover:text-text-dark',
             )}
         >
             {label}
@@ -696,7 +720,7 @@ function KbFacetBar({
             <label className="relative block">
                 <span className="sr-only">{labels.searchLabel}</span>
                 <Search
-                    className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark/60"
+                    className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-secondary-dark/80"
                     aria-hidden="true"
                 />
                 <input
@@ -708,7 +732,7 @@ function KbFacetBar({
                     className={cn(
                         'w-full rounded-md border border-border bg-transparent py-1 ps-7 pe-2 text-xs',
                         'text-text placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-primary',
-                        'dark:border-border-dark dark:text-text-dark dark:placeholder:text-text-muted-dark/60',
+                        'dark:border-border-dark dark:text-text-dark dark:placeholder:text-text-secondary-dark/80',
                     )}
                 />
             </label>
@@ -741,7 +765,7 @@ function KbFacetBar({
                 <div className="flex items-center gap-2">
                     <span
                         data-testid="kb-workbench-facet-count"
-                        className="text-[11px] text-text-muted dark:text-text-muted-dark/60"
+                        className="text-[11px] text-text-muted dark:text-text-secondary-dark/80"
                     >
                         {labels.activeCount(matchCount)}
                     </span>
@@ -785,7 +809,7 @@ function FacetChipGroup({ testId, label, options }: FacetChipGroupProps) {
                         'rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide transition-colors',
                         option.active
                             ? 'bg-primary/15 text-primary'
-                            : 'bg-card-hover text-text-muted hover:text-text dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70 dark:hover:text-text-dark',
+                            : 'bg-card-hover text-text-muted hover:text-text dark:bg-card-primary-dark/40 dark:text-text-secondary-dark/80 dark:hover:text-text-dark',
                     )}
                 >
                     {option.label}

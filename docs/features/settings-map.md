@@ -14,8 +14,9 @@ Settings is laid out as a sidebar next to the page content. The sidebar has the 
 **Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group, and **Safety** and
 **Danger Zone** pinned at the bottom.
 
-If the connection is lost while you save a webhook, an Environment, an e-mail address, a key or an invitation, the form
-keeps what you typed and a message says what to do: try again, or first check whether the change is already there.
+If the connection is lost while you save something in the settings, the page stays, the form keeps what you typed and a
+message says what to do: try again, or first check whether the change is already there. The same goes for the settings of
+a plugin, wherever its form opens.
 
 ## Account and platform
 
@@ -25,7 +26,7 @@ keeps what you typed and a message says what to do: try again, or first check wh
 | **Preferences**     | Theme (light, dark or system), the App Launcher position where the launcher is on, and the language Ever Works uses in this browser and in the emails it sends you.                                                                                                                                      |
 | **Organization**    | The organizations you belong to and, for the one you pick, its Vision, its merge policy and its members and invitations. See [Teams & Organizations](../advanced/teams-and-organizations.md).                                                                                                            |
 | **Sharing**         | One link to a read-only view of an Organization's Task board, for people without an account: turn it on or off, preview it, regenerate the link. See [Settings → Sharing](./organizations.md#settings--sharing).                                                                                         |
-| **Security**        | Changing your password, and connecting or disconnecting Ever ID under **Connected identities** when your installation offers it. See [Ever ID](./ever-id.md).                                                                                                                                            |
+| **Security**        | Changing your password, seeing where you are signed in and signing out a lost device, and connecting or disconnecting Ever ID under **Connected identities** when your installation offers it. See [Ever ID](./ever-id.md).                                                                              |
 | **API Keys**        | Programmatic keys for the REST API and the CLI. See [API Keys](./api-keys.md).                                                                                                                                                                                                                           |
 | **Data**            | Take a dated [backup of the workspace](./workspace-backup.md), export your account data as JSON, import it back, and sync your configuration to a private GitHub repository. See [Data Management](./data-management.md).                                                                                |
 | **GitHub App**      | The Ever Works GitHub App installations linked to this workspace — inspect them, re-sync the repository snapshot, and onboard a repository.                                                                                                                                                              |
@@ -36,7 +37,7 @@ keeps what you typed and a message says what to do: try again, or first check wh
 | **Environments**    | Named, publishable runtime recipes — pip and npm packages plus a networking posture — that you assign to an Agent. See [Environments](./environments.md).                                                                                                                                                |
 | **Connections**     | External MCP servers your Agents may call as tools. Auth header values are stored encrypted and never shown again. See [MCP Connections](./mcp-connections.md).                                                                                                                                          |
 | **Agent Plugins**   | Packages in the open Agent Plugins format that add skills and MCP servers to this workspace. See [Agent Plugins](./agent-plugins.md).                                                                                                                                                                    |
-| **Models**          | This workspace's accounts with AI providers: which key is used first, which one takes its place, and which one is broken. See [below](#several-accounts-for-one-ai-provider).                                                                                                                            |
+| **Models**          | This workspace's accounts with AI providers: which key is used first, which one takes its place, and which one is broken. Also the default model of your Agents. See [below](#several-accounts-for-one-ai-provider).                                                                                     |
 | **Digest**          | Scheduled activity briefings and their cadence. The personal digest and the organization digest are separate settings — turning one on never changes the other.                                                                                                                                          |
 | **Ever Platform**   | This installation's connection to Ever Platform and its anonymous usage statistics. Listed while the API has that module; only a platform administrator can change anything there. See [Anonymous usage statistics](../ever-platform/anonymous-statistics.md).                                           |
 | **Notifications**   | The event × channel preference grid, plus the optional Novu inbox embed. Each switch saves as soon as you change it, with quiet hours and **Reset to recommended** on the same page. See [Notifications](./notifications.md).                                                                            |
@@ -83,9 +84,19 @@ last 30 days first; moving to **Auto** also asks you to type the name of the row
 A row marked **Not enforced yet** shows a starting setting: your Agents keep working as they do today until you choose a
 rung for that row, or press **Enforce**. **Back to the starting setting** takes your choice away again.
 
-**What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. A day with many
-identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs once
-you approve it. Any other held action does not run later by itself: move the rung, then let the Agent do it again.
+Every change of a rung, for the workspace or for one Agent, is one line in [Activity](./activity.md): who changed it,
+which kind of work, from which rung to which, and the note when there is one. Choosing the rung a row already has writes
+nothing.
+
+**What was stopped** lists the last 7, 30 or 90 days, with filters by rule, kind of work and Agent. Every line names its
+Agent, or says **Deleted agent** when it is gone. With more than 200 Agents, the filter has a search field. A day with
+many identical stops is one line you can open.
+
+A stopped e-mail or channel message, a commit and a pull request wait in **My Decisions** for 14 days with their exact
+content. Approve one and exactly that is done, once ([how it works](./inbox.md#a-stopped-action)). A stopped action on
+one of your computers waits there too. Any other stopped action, such as deleting something or spending credits, does
+not run later by itself: move the rung, then let the Agent do it again. Moving a rung to **Off** also drops what was
+waiting for that kind of work, and nothing of it happens.
 
 To make one Agent more careful than the rest, open its **Safety** tab (`/agents/:id/safety`). It shows the same rows,
 starting from the workspace ladder, and only goes down: choose a lower rung and it holds that Agent alone, at once.
@@ -114,10 +125,20 @@ routing rules, per-Agent assignment — is described in
 
 **Settings → Models** (`/settings/models`) holds the accounts of the workspace you are in, grouped by AI provider and
 numbered in the order they are used. Agents use the first account that works. When it is paused, has expired or its
-key was refused, the next calls use the one below it; the row marked **Used first** is the one that answers now.
+key was refused, the next calls use the one below it; the row marked **Used for the next call** is the one that answers now.
+
+A call doesn't have to fail for that. When the provider refuses the account in the middle of a run, because of its key,
+because no money is left on it or because it got too many requests, the same call is sent again with the next account of
+that provider, up to three accounts in all. An account without money is passed over for half an hour, one with too many
+requests for as long as the provider asks (a minute if it doesn't say), and then it is used first again. If no account
+answers, the run shows the first refusal.
 
 - **Add account** asks for a name and the provider's own secret fields, and checks the key with the provider before
   anything is saved. A stored key is never shown again, to anyone.
+- A key the provider refuses is never saved. When the provider gives no answer about it (it is down, busy or out of
+  money for this account), the dialog says so and offers **Try again** and **Save anyway**. A key saved that way reads
+  **Not checked yet**, agents use it, and it is checked again by itself within six hours, or at once with
+  **Check now**. **Replace key** works the same, and the old key stays in use until the new one is saved.
 - The menu of a row has **Move up**, **Move down**, **Check now**, **Rename**, **Replace key**, **Pause** and
   **Remove**. Replacing a key keeps the name, the place and the history of the account; removing one says first which
   account the calls use afterwards.
@@ -125,8 +146,26 @@ key was refused, the next calls use the one below it; the row marked **Used firs
 - In an organization everybody can see the accounts; where the installation enforces the admin role, only admins can
   change them.
 
+People who may change the accounts also see one line under the header of every page when a provider refuses a key, when
+a key has expired, or in its last three days. The line says which account takes over. Closing it lasts until the problem
+changes.
+
 A key set for a Work itself still wins for that Work. Without a working account, calls use the key in the provider's
 own settings under **Plugins**, as before.
+
+### One default model for all your Agents
+
+**Default model**, at the end of the same page, is the AI provider and model for every Agent that has none of its own.
+Choose both and click **Save default**; Agents use it from their next run. A model you type yourself is saved too, with
+a note when the provider doesn't list it. **Use the providers' own settings** removes the default, and each provider
+uses the model in its own settings under **Plugins** again.
+
+When the AI provider you choose has no key that works, the form says so and **Add a key** opens the dialog for it. You
+can save the default anyway. The model settings of an Agent show the same line, except for an Agent in a Work: the
+Work can hold a key of its own.
+
+An Agent with its own provider or model keeps it, and in a Work with its own AI provider that provider answers. Changing
+the default takes the same right as changing the accounts; everybody else in the workspace sees the value.
 
 ## The Plugins section
 
@@ -234,19 +273,21 @@ rather than guessed.
 | **By Mission**      | The spend of the Tasks each [Mission](./missions.md) raised. Everything else is **Not in a Mission**.         |
 | **By kind of cost** | Your own provider accounts, credits and add-ons. Every call belongs to exactly one of them.                   |
 
-The first two panels show the ten largest rows and an exact **Everything else** row; **See all** opens the full list. A
-Mission's name opens its runs in the run list. A kind of cost without a single call shows a dash and the reason, because
+The first two panels show the ten largest rows and an exact **Everything else** row; **See all** opens the full list. The
+name of a tool or a Mission opens its runs in the run list, over the same days. A tool without a link was only used
+outside runs, for example in a chat. A kind of cost without a single call shows a dash and the reason, because
 nothing was measured. Spend recorded before it was split this way is named apart under the last panel and is in none of
 the lists. When one panel cannot be read, it says so and is tried again alone.
 
 ## Pages the sidebar does not list
 
-Four settings surfaces have no sidebar entry of their own. Three hang off an entry that does, and the
-fourth is reached by its address only. All four are ordinary, linkable URLs.
+Five settings surfaces have no sidebar entry of their own. Four hang off an entry that does, and the
+fifth is reached by its address only. All five are ordinary, linkable URLs.
 
 | Page                            | Route                              | Reached from                                                                                                     |
 | ------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | **Billing → Payment method**    | `/settings/billing/payment-method` | The **Manage payment methods** link on the Billing page's payment card.                                          |
+| **Billing → Price list**        | `/settings/billing/price-list`     | The **See what a credit buys** link on Billing and on Usage & Credits.                                           |
 | **Usage & Credits → Costs**     | `/settings/usage?tab=costs`        | The **Costs** tab at the top of Usage & Credits — see [above](#the-costs-tab).                                   |
 | **Usage & Credits → Breakdown** | `/settings/usage?tab=breakdown`    | The **Breakdown** tab at the top of Usage & Credits, see [above](#the-breakdown-tab).                            |
 | **Ever ID administration**      | `/settings/admin/ever-id`          | Its address only, for platform administrators; others get a 404. See [Ever ID](./ever-id.md#for-administrators). |

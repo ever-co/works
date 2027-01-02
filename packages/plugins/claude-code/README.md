@@ -10,7 +10,7 @@ Claude Code Generator Plugin - Full pipeline plugin that delegates generation to
 | Category     | `pipeline`                         |
 | Capabilities | `pipeline`, `form-schema-provider` |
 | Author       | Ever Works Team                    |
-| License      | AGPL-3.0                           |
+| License      | Apache-2.0                         |
 | Built-in     | yes                                |
 | Auto-enable  | no                                 |
 
@@ -129,4 +129,4 @@ pnpm --filter @ever-works/claude-code-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

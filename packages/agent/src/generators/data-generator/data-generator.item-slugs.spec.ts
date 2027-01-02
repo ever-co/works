@@ -177,4 +177,76 @@ describe('DataGeneratorService item slugs', () => {
             { type: 'built_on', item: 'c', name: 'C' },
         ]);
     });
+
+    it('keeps what a person set on an item when the run finds nothing for it', async () => {
+        await writeFile(
+            path.join(repoDir, 'data', 'c', 'c.yml'),
+            yaml.stringify({
+                name: 'C',
+                description: 'About C',
+                source_url: 'https://example.com/c',
+                category: 'languages',
+                collection: 'starter',
+                featured: true,
+                order: 3,
+                images: ['https://example.com/c.png'],
+            }),
+            'utf-8',
+        );
+        pipelineItems = [
+            itemOf('C', 'c', {
+                description: 'A language from 1972',
+                collection: undefined,
+                featured: false,
+                images: [],
+            }),
+        ];
+
+        await service.initialize(work, user, update);
+
+        expect(await readItem('c')).toMatchObject({
+            description: 'A language from 1972',
+            collection: 'starter',
+            featured: true,
+            order: 3,
+            images: ['https://example.com/c.png'],
+        });
+    });
+
+    it('leaves the fields alone that somebody changed by hand, under the same slug', async () => {
+        const byHand = {
+            name: 'The C language',
+            description: 'Written by hand',
+            source_url: 'https://example.com/c',
+            edited_fields: ['name', 'description'],
+        };
+        await writeFile(path.join(repoDir, 'data', 'c', 'c.yml'), yaml.stringify(byHand), 'utf-8');
+        pipelineItems = [itemOf('C', 'c', { tags: ['old'] })];
+
+        await service.initialize(work, user, update);
+
+        expect(await namesBySlug()).toEqual({ c: 'The C language' });
+        expect(await readItem('c')).toMatchObject({ ...byHand, tags: ['old'] });
+    });
+
+    it('takes nothing over from an item that is created anew', async () => {
+        await writeFile(
+            path.join(repoDir, 'data', 'c', 'c.yml'),
+            yaml.stringify({
+                name: 'C',
+                description: 'About C',
+                source_url: 'https://example.com/c',
+                collection: 'starter',
+            }),
+            'utf-8',
+        );
+        pipelineItems = [itemOf('C', 'c')];
+
+        await service.initialize(work, user, {
+            ...update,
+            generation_method: GenerationMethod.RECREATE,
+        });
+
+        expect((await readItem('c')).collection).toBeUndefined();
+    });
 });

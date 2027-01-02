@@ -22,8 +22,9 @@ Novu, and **event subscriptions** decide which event reaches which channel.
 
 The in-app layer is kept by default. A notification is written to the bell first, so nothing you
 muted is lost: you can go back and read it. The exception is an event whose channel list leaves out
-`in-app`. It is written silently and stays out of the bell, and
-`GET /api/notifications?includeSilent=true` still returns it.
+`in-app`. It is written silently and stays out of the bell and of the unread number. The **Muted**
+filter shows it, in the bell and on the page of all notifications, and
+`GET /api/notifications?includeSilent=true` returns it.
 
 ## How a notification travels
 
@@ -69,12 +70,21 @@ The bell sits in the dashboard header on every page.
   the title, a two-line message, a relative timestamp, and an action link when the producer set one.
 - **Clicking a row** marks it read and follows its action link. Navigation is restricted to
   same-origin paths, so a notification can never bounce you to an external site.
+- **Your language.** Notifications are written in the language you use the app in, with amounts,
+  numbers and dates the way that language writes them. In English stay: what an Agent asks you,
+  digests, entries of your Inbox, the reasons of a Goal, the notices of App Works, the error text of a
+  provider, and notifications from before this existed.
 - **All notifications**, at the foot of the dropdown, opens the page with every one of them (below).
 - **Mark all as read** appears in the dropdown header while anything is unread.
+- **Muted**, in the dropdown header, shows the 20 most recent notifications of events whose
+  **In-app** switch is off. Each one carries a **Muted** mark. Press it again for the normal list.
+  While it is on, **All notifications** opens the page with the same filter.
 - **Dismiss** is the `×` on each row, which hides it from the list. **Persistent** notifications —
   the critical ones, such as an exhausted credit balance — deliberately have no dismiss button and
   stay until the underlying condition is fixed.
 - **Empty state** reads _"No new notifications"_.
+- **When the list could not be loaded**, a line in the dropdown says so and offers **Try again**. What
+  was loaded before stays below it.
 - **Credit alerts also toast.** When a new `ai_credits` notification arrives between polls, it
   surfaces as a toast even if you never open the dropdown, so a depleted provider is hard to miss.
 
@@ -84,8 +94,10 @@ The bell sits in the dashboard header on every page.
 command palette, lists everything you were notified about, newest first and 50 at a time.
 **Show older** at the end loads the next 50, until the oldest one is on screen.
 
-- **All / Unread** and the **category** choice narrow the list. Both are part of the address
+- **All / Unread / Muted** and the **category** choice narrow the list. Both are part of the address
   (`/notifications?show=unread&category=generation`), so a filtered list can be bookmarked.
+- **Muted** lists what arrived while **In-app** was off for its event, and nothing else. These
+  notifications are in no other list and never count as unread.
 - Each row shows the whole message. The check mark marks it read and leaves you on the page; a click
   on the row follows its action link, as in the bell. `×` dismisses it.
 - **Mark all as read** covers all your unread notifications, the ones not loaded yet included.
@@ -119,20 +131,23 @@ Every notification carries one **type** (which drives the icon and colour) and o
 Every route is under `/api/notifications` and authenticates with a session token or an
 [API key](./api-keys.md).
 
-| Method | Route                             | What it does                                                                                                           |
-| ------ | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `GET`  | `/api/notifications`              | List. Query: `unreadOnly`, `limit` (default 50, capped at 100), `offset`, `category`, `includeSilent` (default false). |
-| `GET`  | `/api/notifications/unread-count` | The number behind the badge.                                                                                           |
-| `GET`  | `/api/notifications/persistent`   | Only the critical, non-dismissible ones.                                                                               |
-| `POST` | `/api/notifications/:id/read`     | Mark one as read.                                                                                                      |
-| `POST` | `/api/notifications/read-all`     | Mark everything as read.                                                                                               |
-| `POST` | `/api/notifications/:id/dismiss`  | Hide one. Persistent notifications cannot be dismissed.                                                                |
+| Method | Route                             | What it does                                                                                                                                         |
+| ------ | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/api/notifications`              | List. Query: `unreadOnly`, `limit` (default 50, capped at 100), `offset`, `category`, `includeSilent` (default false), `silentOnly` (default false). |
+| `GET`  | `/api/notifications/unread-count` | The number behind the badge.                                                                                                                         |
+| `GET`  | `/api/notifications/persistent`   | Only the critical, non-dismissible ones.                                                                                                             |
+| `POST` | `/api/notifications/:id/read`     | Mark one as read.                                                                                                                                    |
+| `POST` | `/api/notifications/read-all`     | Mark everything as read.                                                                                                                             |
+| `POST` | `/api/notifications/:id/dismiss`  | Hide one. Persistent notifications cannot be dismissed.                                                                                              |
 
 ```bash
 # The five newest unread generation notifications
 curl "http://localhost:3100/api/notifications?unreadOnly=true&limit=5&category=generation" \
   -H "x-api-key: ew_live_your_key_here"
 ```
+
+`title`, `message` and `actionLabel` are always in English. `metadata.text` names the sentences they are
+and the values in them, for a program that writes them in another language.
 
 Full request and response shapes live in the [Notifications API reference](../api/notifications.md).
 
@@ -161,7 +176,8 @@ inbox, the channel _delivers_ Ever Works events into a Novu workflow.
 push a notification. The page lists your channels with **Name**, **Provider**, **Verified**, and a
 per-row **Test**, **Edit**, **Pause**, **Recent deliveries** and **Remove**; **Add channel** opens
 the wizard. Paused channels stay in the list with a **Paused** badge. A channel whose last message
-did not arrive says **Last message failed** under its name.
+did not arrive says **Last message failed** under its name. The line **Last message** there says when
+the channel was last used, also when the message arrived.
 
 ### The five providers
 
@@ -189,6 +205,11 @@ A newly created channel shows **Verified** as `—`. Press **Test** on its row: 
 _"Ever Works notification channel test message ✓"_ through the plugin and prints the outcome inline —
 `✓ Sent` with the delivery status, or `✗` with the provider's error message. That is the fastest way
 to prove a webhook URL or bot token before you subscribe any real event to it.
+
+A test message that the provider accepted turns the `—` into `✓`. The mark says only that: nobody
+checks whether a person read the message. It goes away when you change the provider fields, and when
+a later test fails. A new name keeps it. So does a failed notification, which **Last message
+failed** shows. A channel without the mark works like any other.
 
 **Edit** changes the name and the provider fields, for example after a webhook address was replaced.
 A saved token is never shown: leave its field empty to keep it. The event switches of the channel
@@ -234,7 +255,7 @@ Delivery details worth knowing:
 | `POST`   | `/api/notification-channels`                | Create one — `pluginId`, `name`, `targetConfig`.                                                       |
 | `PATCH`  | `/api/notification-channels/:id`            | Rename, re-target, or set `disabled`.                                                                  |
 | `DELETE` | `/api/notification-channels/:id`            | Remove it.                                                                                             |
-| `POST`   | `/api/notification-channels/:id/test`       | Send the test message.                                                                                 |
+| `POST`   | `/api/notification-channels/:id/test`       | Send the test message. `verified` says whether the channel carries the mark afterwards.                |
 | `GET`    | `/api/notification-channels/:id/deliveries` | List the last 20 delivery attempts, newest first.                                                      |
 
 ```bash
@@ -298,8 +319,13 @@ the `channelIds` of that event (see [The preferences API](#the-preferences-api))
 drops the email, and quiet hours hold a non-urgent email until the window ends, as for any channel
 other than in-app.
 
+To check that email reaches you, press **Send yourself a test email** under the grid. One message
+goes to your account's address through the same sender as a real notification, and the page then says
+**Sent. Check** with the address, or why it could not be sent. You can send 3 in 10 minutes. The link is not
+shown when the installation sends no mail or your account has no address, such as a temporary one.
+
 With no choice of your own, these events email you as well as landing in the bell:
-`ai_credits_depleted`, `git_auth_expired`, `mission_blocked`, `agent_run_escalated`,
+`ai_credits_depleted`, `git_auth_expired`, `agent_run_escalated`,
 `inbox_question`, `inbox_approval_requested`, `inbox_escalation`, `fleet_session_needs_you`,
 `credits_balance_exhausted`, `payg_cap_100`, `payg_past_due` and `digest_ready`.
 
@@ -308,8 +334,9 @@ email follows **Email me budget alerts** under **Budget alert emails** in your p
 so you never get the same alert twice.
 
 Each email's subject is `[<app name>] <title>`. When the notification points at a page, its button opens that page in the web app,
-and every email links to **Settings → Notifications**. The email is written in the language you chose for Ever Works; the title
-and message of the notification itself stay in English.
+and every email links to **Settings → Notifications**. The email is written in the language you chose for Ever Works, and so are the
+title and message of the notifications that [the bell](#in-app-the-bell) writes in your language. Messages to your chat channels
+use the same language.
 
 ## Event subscriptions: which event goes where
 
@@ -329,6 +356,7 @@ For a given `(user, event type)` the resolver takes the **first** of these that 
 2. Your organization's **default channel map** — applied only when your tenant owns exactly one
    organization, since a background fanout has no "active organization" signal.
 3. The event type's own **`defaultChannels`** (`["in-app"]` or `["in-app", "email"]`, depending on the event: see the table below).
+   An empty list means the event is off until you, or your organization, switch it on.
 4. **`["in-app"]`** as the final fallback.
 
 Then two filters run:
@@ -344,17 +372,18 @@ version — the map exists in the database for operators who seed it directly.
 
 ### The preferences API
 
-| Method   | Route                                            | What it does                                                                                            |
-| -------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `GET`    | `/api/notifications/event-types`                 | The whole event registry — key, category, title, description, `urgent`, `defaultChannels`.              |
-| `GET`    | `/api/notifications/preferences`                 | Your subscriptions, quiet-hours row, and **active** mutes.                                              |
-| `PUT`    | `/api/notifications/preferences/event/:eventKey` | Set the channel list for one event type.                                                                |
-| `PUT`    | `/api/notifications/preferences/quiet-hours`     | Set or clear the window and timezone.                                                                   |
-| `POST`   | `/api/notifications/preferences/mute`            | Mute a category, optionally until a timestamp.                                                          |
-| `DELETE` | `/api/notifications/preferences/mute/:category`  | Unmute a category (returns `204`).                                                                      |
-| `GET`    | `/api/notifications/matrix`                      | What the Settings grid reads: every event with its delivery targets, quiet hours and mutes in one call. |
-| `PUT`    | `/api/notifications/matrix/event/:eventKey`      | What a grid switch saves: the complete list of delivery targets for one event.                          |
-| `POST`   | `/api/notifications/matrix/reset`                | **Reset to recommended**: put your choices back to the defaults, optionally for some `eventKeys` only.  |
+| Method   | Route                                            | What it does                                                                                                   |
+| -------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/notifications/event-types`                 | The whole event registry — key, category, title, description, `urgent`, `defaultChannels`.                     |
+| `GET`    | `/api/notifications/preferences`                 | Your subscriptions, quiet-hours row, and **active** mutes.                                                     |
+| `PUT`    | `/api/notifications/preferences/event/:eventKey` | Set the channel list for one event type.                                                                       |
+| `PUT`    | `/api/notifications/preferences/quiet-hours`     | Set or clear the window and timezone.                                                                          |
+| `POST`   | `/api/notifications/preferences/mute`            | Mute a category, optionally until a timestamp.                                                                 |
+| `DELETE` | `/api/notifications/preferences/mute/:category`  | Unmute a category (returns `204`).                                                                             |
+| `GET`    | `/api/notifications/matrix`                      | What the Settings grid reads: every event with its delivery targets, quiet hours and mutes in one call.        |
+| `PUT`    | `/api/notifications/matrix/event/:eventKey`      | What a grid switch saves: the complete list of delivery targets for one event.                                 |
+| `POST`   | `/api/notifications/matrix/reset`                | **Reset to recommended**: put your choices back to the defaults, optionally for some `eventKeys` only.         |
+| `POST`   | `/api/notifications/test-email`                  | Send one test email to your own address. Answers `status`, `address` and `error`; `429` after 3 in 10 minutes. |
 
 ```bash
 # 1. See what you can subscribe to
@@ -413,13 +442,57 @@ These are the core event types seeded into the registry. `Urgent` events bypass 
 | `generation_error`             | `generation`   | Generation failed            | No     | `in-app`          |
 | `schedule_paused`              | `generation`   | Schedule paused              | No     | `in-app`          |
 | `git_auth_expired`             | `integrations` | Git authentication expired   | Yes    | `in-app`, `email` |
-| `work_generation_finished`     | `generation`   | Work generation finished     | No     | `in-app`          |
+| `work_generation_finished`     | `generation`   | Work generation finished     | No     | off               |
 | `work_published`               | `generation`   | Work published               | No     | `in-app`          |
-| `agent_task_completed`         | `system`       | Agent task completed         | No     | `in-app`          |
-| `agent_task_failed`            | `system`       | Agent task failed            | No     | `in-app`          |
-| `agent_inbound_email_received` | `system`       | Agent received inbound email | No     | `in-app`          |
+| `agent_task_completed`         | `agent`        | Agent task completed         | No     | `in-app`          |
+| `agent_task_failed`            | `agent`        | Agent task failed            | No     | `in-app`          |
+| `agent_inbound_email_received` | `agent`        | Agent received inbound email | No     | `in-app`          |
 | `mission_completed`            | `system`       | Mission completed            | No     | `in-app`          |
-| `mission_blocked`              | `system`       | Mission blocked              | Yes    | `in-app`, `email` |
+| `mission_blocked`              | `system`       | Mission blocked              | Yes    | `in-app`          |
+
+`generation_error` covers every generation, import and scheduled source update that stops on an error,
+also when the background worker died and the run was closed later. It names the Work and links to it;
+the error itself is on the Work. Used-up AI credits, an AI provider error and an expired Git sign-in keep
+their own notifications. A run you cancelled says nothing. While the same Work keeps failing you are
+told once: again after you dismissed the notification, or after a run that worked in between. An account
+problem names its cause, and comes through even while a notification without a cause is still open.
+
+What can happen again is told again after you dismissed the notification: `budget_threshold_warning` and
+`budget_threshold_reached` once in each month (for the cap of your account also when you changed it),
+`schedule_paused` for each new pause, and
+`ai_provider_error` at the earliest a day after the last one, so that a provider that fails on every call
+does not send an e-mail each time. While the notification is still open, the same thing is not told twice.
+
+`work_generation_finished` and `agent_run_finished` are **off** until you switch on In-app, Email or one
+of your channels for them in **Settings → Notifications**. Until then they write nothing, not even in
+the bell: the same runs are already in the Live Feed and on the Work or Agent. The Agent event covers
+runs an Agent works on by itself; its answers in a chat stay in that chat. A run that ends with a question
+for you is not finished: you get the question (`inbox_question`), and `agent_run_finished` when the run
+that takes your answer is done.
+
+`work_published` comes once for each deployment, when the site of a Work is live, and names its address.
+The owner of the Work gets it, and the person who started the deployment. A preview says nothing, and
+neither does an automatic redeploy (new data, a schedule, a template update) of a site that was live
+before.
+
+`agent_task_completed` comes when an Agent moves a Task to In review or Done. It goes to the owner of the
+Task, once per run. A Task you accept yourself says nothing, and neither does one that is done because
+its pull request was merged. A run that made this notification does not make `agent_run_finished` as well.
+
+`agent_task_failed` comes when the last attempt of an Agent on a Task ended in an error. It gives the
+reason in a few words, such as a used-up budget or a run that could not be started; the full error is on
+the run. A run on one of your own computers files an [Inbox](./inbox.md) notice instead. Answers in the
+chat of a Task, reviews by an Agent and runs one Agent hands to another are not part of this event.
+
+`agent_inbound_email_received` comes when an email for one of your Agents is stored. It names the Agent and
+the address of the sender, never the subject or the text. An email from a sender who is not trusted
+already files an Inbox notice, so you are not told twice.
+
+`mission_completed` comes when an integration completes one of your Missions. Completing it yourself says
+nothing.
+
+`mission_blocked` comes when a failed run sets a Mission to Failed. Its schedule does nothing more until
+you resume it, so it is an urgent event. Email is off for it until you switch it on.
 
 `git_auth_expired` is registered under `integrations`, while its in-app notification is filed under `security`. To mute it, mute `security`: that mute applies to the event under either name. `integrations` itself is not a category you can mute.
 
@@ -432,9 +505,10 @@ The registry is not frozen at those twelve. Two more sources top it up, which is
   (urgent), `inbox_approval_requested`, `inbox_escalation`, `inbox_notice`, and
   `fleet_runner_fallback`, plus `fleet_session_needs_you`, `fleet_session_finished`,
   `fleet_session_failed`, `budget_threshold_warning`, `budget_threshold_reached`,
-  `ever_platform_install_request`, `shared_view_first_view` and `task_schedule_failing` (a
+  `ever_platform_install_request`, `shared_view_first_view`, `task_schedule_failing` (a
   [recurring Task](./recurring-tasks.md#when-it-keeps-failing) failed twice in a row, or was paused
-  after five failures in a row). See [Inbox](./inbox.md) for the surface those land on.
+  after five failures in a row), and `goal_check_failing` (three checks of a
+  [Goal](./goals.md) in a row could not read its number). See [Inbox](./inbox.md) for the surface those land on.
 - **Plugins.** A plugin can declare its own notification events in its manifest; they are registered
   at plugin load under a namespaced `<pluginId>:<key>` so they can never collide with a core key.
 

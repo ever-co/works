@@ -16,6 +16,7 @@ import {
 import {
     composioTriggersAPI,
     type ComposioTrigger,
+    type ComposioTriggerType,
     type CreateComposioTriggerInput,
 } from '@/lib/api/plugins-capabilities/composio-triggers';
 import { ApiResponseError } from '@/lib/api/server-api';
@@ -99,6 +100,23 @@ export async function updatePluginSettings(
             error: error instanceof Error ? error.message : 'Failed to update plugin settings',
             code: codeOf(error),
         };
+    }
+}
+
+export type PluginConnectionCheck =
+    | { isConnected: true; details?: Record<string, unknown> }
+    | { isConnected: false; code?: string };
+
+/**
+ * Asks the service behind a plugin whether the saved settings work. Without a `code` nobody knows:
+ * the check itself did not get through.
+ */
+export async function checkPluginConnection(pluginId: string): Promise<PluginConnectionCheck> {
+    try {
+        const { details } = await pluginsAPI.validateConnection(pluginId);
+        return { isConnected: true, details };
+    } catch (error) {
+        return { isConnected: false, code: codeOf(error) };
     }
 }
 
@@ -353,6 +371,20 @@ export async function listComposioTriggers(): Promise<ActionResult<ComposioTrigg
     }
 }
 
+export async function listComposioTriggerTypes(
+    toolkitSlug: string,
+): Promise<ActionResult<ComposioTriggerType[]>> {
+    try {
+        const data = await composioTriggersAPI.listTypes(toolkitSlug);
+        return { success: true, data };
+    } catch (error) {
+        return {
+            success: false,
+            error: error instanceof Error ? error.message : 'Failed to list Composio events',
+        };
+    }
+}
+
 export async function createComposioTrigger(
     input: CreateComposioTriggerInput,
 ): Promise<ActionResult<ComposioTrigger>> {
@@ -363,6 +395,7 @@ export async function createComposioTrigger(
         return {
             success: false,
             error: error instanceof Error ? error.message : 'Failed to create Composio trigger',
+            code: codeOf(error),
         };
     }
 }

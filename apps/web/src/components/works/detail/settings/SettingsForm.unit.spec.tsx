@@ -66,6 +66,9 @@ vi.mock('./QualityGatesSettings', () => ({
 vi.mock('./MergePolicySettings', () => ({
     MergePolicySettings: () => <div data-testid="card-merge-policy" />,
 }));
+vi.mock('./ToolAccessSettings', () => ({
+    ToolAccessSettings: () => <div data-testid="card-tool-access" />,
+}));
 vi.mock('./ExternalRefsSettings', () => ({
     ExternalRefsSettings: () => <div data-testid="card-external-refs" />,
 }));
@@ -100,12 +103,13 @@ describe('SettingsForm — cards per Work kind', () => {
         expect(screen.getByTestId('card-delete')).toBeInTheDocument();
     });
 
-    it('mounts the default-Agent card for every kind', () => {
+    it('mounts the default-Agent and the tool-access card for every kind', () => {
         for (const kind of ['default', 'repo', 'app']) {
             const { unmount } = render(
                 <SettingsForm work={makeWork(kind)} user={USER} initialRepositories={[]} />,
             );
             expect(screen.getByTestId('card-default-agent')).toBeInTheDocument();
+            expect(screen.getByTestId('card-tool-access')).toBeInTheDocument();
             unmount();
         }
     });
@@ -122,5 +126,16 @@ describe('SettingsForm — cards per Work kind', () => {
         expect(screen.queryByTestId('card-community-pr')).not.toBeInTheDocument();
         expect(screen.getByTestId('card-provider-repository')).toBeInTheDocument();
         expect(screen.getByTestId('card-delete')).toBeInTheDocument();
+    });
+
+    it('keeps only the cards that mean something without a repository for a Project', () => {
+        render(<SettingsForm work={makeWork('project')} user={USER} initialRepositories={[]} />);
+
+        const cards = screen.getAllByTestId(/^card-/).map((card) => card.dataset.testid);
+        const kept = ['general', 'default-agent', 'tool-access', 'external-refs', 'delete'];
+        // Mounted for every kind: they show nothing for a Work without a repository.
+        const hidesItself = ['source', 'provider-repository'];
+        const expected = [...kept, ...hidesItself].map((name) => `card-${name}`);
+        expect(cards.sort()).toEqual(expected.sort());
     });
 });

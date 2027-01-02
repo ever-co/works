@@ -128,9 +128,9 @@ export function PluginModelSelect({
                     {loading ? t('loading') : displayValue}
                 </span>
                 {loading ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-text-muted" />
+                    <Loader2 className="w-4 h-4 shrink-0 animate-spin text-text-muted" />
                 ) : (
-                    <ChevronDown className="w-4 h-4 text-text-muted" />
+                    <ChevronDown className="w-4 h-4 shrink-0 text-text-muted" />
                 )}
             </button>
 

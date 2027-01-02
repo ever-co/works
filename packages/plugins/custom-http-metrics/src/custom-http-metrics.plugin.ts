@@ -745,7 +745,7 @@ export class CustomHttpMetricsPlugin implements IPlugin, IMetricsProviderPlugin 
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			icon: { type: 'lucide', value: 'Activity', backgroundColor: '#0ea5e9' },
 			keywords: ['metrics', 'goals', 'http', 'custom'],
 			readme: [

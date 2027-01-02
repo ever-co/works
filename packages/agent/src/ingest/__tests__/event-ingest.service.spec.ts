@@ -88,6 +88,22 @@ describe('EventIngestService', () => {
             });
         });
 
+        it('marks as history only what is older than the moment it was given', async () => {
+            const old = envelope({ sourceEventId: 'old' });
+            const recent = envelope({
+                sourceEventId: 'recent',
+                occurredAt: '2026-07-02T10:00:00.000Z',
+            });
+
+            await build().ingest('user-1', [old, recent], {
+                historyBefore: new Date('2026-07-02T00:00:00.000Z'),
+            });
+
+            const [[oldRow], [recentRow]] = repository.createIfNew.mock.calls;
+            expect(oldRow.isHistory).toBe(true);
+            expect(recentRow.isHistory).toBeUndefined();
+        });
+
         it('counts duplicates instead of inserting the same event twice', async () => {
             repository.createIfNew
                 .mockResolvedValueOnce({ event: storedEvent(), created: true })
@@ -487,6 +503,27 @@ describe('EventIngestService', () => {
             expect(process).toHaveBeenCalledWith(first);
             expect(process).toHaveBeenCalledWith(second);
             expect(result.processed).toBe(2);
+        });
+
+        it('keeps history away from a processor that acts on what just happened', async () => {
+            const history = storedEvent({ kind: 'zoom.recording', isHistory: true });
+            repository.findUnprocessed.mockResolvedValue([history]);
+
+            const service = build();
+            const startsRuns = jest.fn(async () => undefined);
+            const keepsRecords = jest.fn(async () => undefined);
+            service.registerKindProcessor({
+                kinds: ['*'],
+                skipsHistory: true,
+                process: startsRuns,
+            });
+            service.registerKindProcessor({ kinds: ['zoom.recording'], process: keepsRecords });
+
+            const result = await service.processBatch(10);
+
+            expect(startsRuns).not.toHaveBeenCalled();
+            expect(keepsRecords).toHaveBeenCalledWith(history);
+            expect(result).toMatchObject({ processed: 1, activities: 1, memories: 1 });
         });
 
         it('processor failure is REQUIRED-grade: row left unprocessed, no Activity duplicate risk', async () => {

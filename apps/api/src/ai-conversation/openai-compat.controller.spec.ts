@@ -24,7 +24,10 @@ import type { AuthenticatedUser } from '../auth/types/auth.types';
 describe('OpenAiCompatController', () => {
     let controller: OpenAiCompatController;
     let service: jest.Mocked<
-        Pick<OpenAiCompatService, 'handleCompletion' | 'handleStreamingCompletion'>
+        Pick<
+            OpenAiCompatService,
+            'handleCompletion' | 'handleStreamingCompletion' | 'workBudgetReader'
+        >
     >;
     let res: jest.Mocked<{
         setHeader: (name: string, value: string) => void;
@@ -43,6 +46,7 @@ describe('OpenAiCompatController', () => {
         service = {
             handleCompletion: jest.fn(),
             handleStreamingCompletion: jest.fn().mockResolvedValue(undefined),
+            workBudgetReader: jest.fn(),
         } as any;
         res = {
             setHeader: jest.fn(),
@@ -153,6 +157,28 @@ describe('OpenAiCompatController', () => {
         expect(res.json).toHaveBeenCalledWith({
             error: expect.objectContaining({ capCents: 5_000 }),
         });
+    });
+
+    it.each([
+        ['global', 'work_budget_exceeded'],
+        ['a-later-scope', 'budget_exceeded'],
+    ])('answers 402 when a cap of scope %s refused the call', async (scope, code) => {
+        const refusal = new BudgetExceededException({
+            workId: 'w-1',
+            scope: scope as never,
+            currentSpendCents: 2_010,
+            capCents: 2_000,
+            currency: 'usd',
+        });
+        service.handleCompletion.mockRejectedValue(refusal);
+        service.workBudgetReader.mockResolvedValue({ workName: 'Garden shop', canRaiseCap: true });
+
+        await controller.chatCompletions(auth, undefined, 'w-1', { messages: [] } as never, res);
+
+        expect(res.status).toHaveBeenCalledWith(402);
+        const { error } = res.json.mock.calls[0][0] as { error: Record<string, unknown> };
+        expect(error).toMatchObject({ type: 'budget_exceeded', code });
+        expect(error.message).toBeTruthy();
     });
 
     it('treats missing stream flag as non-streaming', async () => {

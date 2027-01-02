@@ -55,6 +55,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/works`                                   | List of user works                                       |
 | `/works/new`                               | Create a new work (AI, manual or import)                 |
 | `/works/new/campaign`                      | Start a campaign (campaign Work, goal, agents and tasks) |
+| `/works/new/project`                       | Create a Project (where Projects are switched on)        |
 | `/works/[id]`                              | Work overview                                            |
 | `/works/[id]/activity`                     | Work activity feed                                       |
 | `/works/[id]/items`                        | Browse and manage items                                  |
@@ -96,6 +97,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/environments`                   | Runtime environments for agents                          |
 | `/settings/billing`                        | Plan, credits, payment method and invoices               |
 | `/settings/billing/payment-method`         | Payment method                                           |
+| `/settings/billing/price-list`             | What a credit buys and what each kind of call costs      |
 | `/settings/usage`                          | Usage & Credits                                          |
 | `/settings/digest`                         | Scheduled activity briefings                             |
 | `/settings/notifications`                  | Notification preferences                                 |
@@ -105,7 +107,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/integrations/webhooks`          | Outbound webhooks and their deliveries                   |
 | `/settings/integrations/ever-gauzy`        | Ever Gauzy connection                                    |
 | `/settings/connections`                    | External MCP servers for agents                          |
-| `/settings/models`                         | Accounts with AI providers and the order agents use them |
+| `/settings/models`                         | AI provider accounts, their order and the default model  |
 | `/settings/repositories`                   | Repository registry for agents                           |
 | `/settings/agent-plugins`                  | Agent Plugins packages                                   |
 | `/settings/ever-platform`                  | Ever Platform connection and licence                     |

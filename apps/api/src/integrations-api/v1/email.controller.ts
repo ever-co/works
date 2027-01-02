@@ -108,6 +108,18 @@ export class IntegrationInboundMessageDto {
     @MaxLength(254, { each: true })
     cc?: string[];
 
+    @ApiProperty({
+        required: false,
+        type: [String],
+        description: 'Reply-To mailboxes, bare: where the sender wants answers to go.',
+    })
+    @IsOptional()
+    @IsArray()
+    @ArrayMaxSize(MAX_RECIPIENTS)
+    @IsString({ each: true })
+    @MaxLength(254, { each: true })
+    replyTo?: string[];
+
     @ApiProperty({ maxLength: 998 })
     @IsString()
     @MaxLength(998)
@@ -367,6 +379,7 @@ export class IntegrationEmailController {
                 from: message.from,
                 to: [...message.to],
                 cc: message.cc?.length ? [...message.cc] : undefined,
+                replyTo: message.replyTo,
                 subject: message.subject,
                 bodyText: message.text ?? '',
                 bodyHtml: message.html ?? undefined,

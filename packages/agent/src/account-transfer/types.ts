@@ -318,6 +318,12 @@ export interface ImportConflict {
     slug: string;
     existingName: string;
     incomingName: string;
+    /**
+     * Why this import cannot overwrite the Work: it only shares the short name and has another
+     * owner than the Work in the file, or an earlier import made several Works from it. Absent
+     * when "overwrite" lands in the Work named here.
+     */
+    notOverwritable?: 'other-owner' | 'several-works';
 }
 
 export interface ImportPreview {

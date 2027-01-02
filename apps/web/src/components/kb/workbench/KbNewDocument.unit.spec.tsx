@@ -71,6 +71,19 @@ describe('"New document" in the Knowledge Base of a Work', () => {
         await waitFor(() => expect(listCalls()).toBeGreaterThan(before));
     });
 
+    it('keeps the window and what was typed when the server cannot be reached', async () => {
+        createKbDocumentAction.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(<KbStarterCards workId="w1" />);
+        fireEvent.click(screen.getByTestId('kb-starter-legal'));
+        const title = await screen.findByTestId<HTMLInputElement>('kb-add-doc-title');
+        fireEvent.change(title, { target: { value: 'Five rules' } });
+        fireEvent.click(screen.getByTestId('kb-add-doc-confirm'));
+
+        expect(await screen.findByText('noAnswerToChange')).toBeDefined();
+        expect(title.value).toBe('Five rules');
+        expect(routerPush).not.toHaveBeenCalled();
+    });
+
     it('is not offered to somebody who may only view the Work', async () => {
         render(<KbTreePanel workId="w1" />);
         await screen.findByTestId('kb-workbench-tree-empty');

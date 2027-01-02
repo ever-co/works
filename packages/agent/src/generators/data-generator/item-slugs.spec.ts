@@ -48,6 +48,14 @@ describe('assignItemSlugs', () => {
         expect(assignItemSlugs([itemOf('Atlas', 'two')], { existing })).toEqual(['atlas']);
     });
 
+    it('finds an existing item again by its slug when its name and address were corrected', () => {
+        const edited_fields = ['name', 'source_url'];
+        const existing = [itemOf('The C language', 'right', { slug: 'c', edited_fields })];
+
+        expect(assignItemSlugs([C], { existing })).toEqual(['c']);
+        expect(assignItemSlugs([C_SHARP], { existing })).toEqual(['c-2']);
+    });
+
     it('finds the namesake with the same address first', () => {
         const existing = [
             itemOf('Atlas', 'one', { slug: 'atlas' }),

@@ -31,5 +31,5 @@ describeAreaStrings({
         'fields.webhookUrl': ['ja', 'zh'],
     },
     notRendered: ['actions.edit', 'actions.disable', 'testResult.delivered'],
-    leafCount: 35,
+    leafCount: 65,
 });

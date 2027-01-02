@@ -5,6 +5,7 @@ import { OpenApiLoaderService, type OpenApiOperation } from '../src/openapi-tool
 import { SchemaConverterService } from '../src/openapi-tools/schema-converter.service.js';
 import { ApiClientService } from '../src/api-client/api-client.service.js';
 import { McpConfigService } from '../src/config/mcp-config.service.js';
+import { CallerContextService } from '../src/context/caller-context.service.js';
 
 describe('ToolRegistrationService', () => {
 	let service: ToolRegistrationService;
@@ -292,6 +293,52 @@ describe('ToolRegistrationService', () => {
 
 		expect(requestSpy).toHaveBeenCalledWith('GET', '/works/abc-123', undefined);
 		expect(result.content[0].text).toContain('"id": "123"');
+	});
+
+	describe('with a wrong Organization in the header of the connection', () => {
+		const listOrganizations: OpenApiOperation = {
+			operationId: 'OrganizationsController_list',
+			method: 'GET',
+			path: '/api/organizations',
+			summary: 'List Organizations',
+			pathParams: [],
+			queryParams: []
+		};
+
+		/** Calls the tool as a person whose connection names `acme-typo` and returns the scope sent to the API. */
+		async function scopeSentBy(toolName: string, pinned: string | null): Promise<string | undefined> {
+			const config = { apiUrl: 'http://localhost:3100/api', apiKey: 'ew_test_key', scopeSlug: pinned };
+			const callerContext = new CallerContextService();
+			const client = new ApiClientService(config as McpConfigService, callerContext);
+			const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json([]));
+			vi.mocked(loader.getOperations).mockReturnValue([...sampleOperations, listOrganizations]);
+			new ToolRegistrationService(loader, new SchemaConverterService(), client, registry as any).registerTools();
+			const tools = registry.registerTool.mock.calls.map(
+				(call: unknown[]) => call[0] as { name: string; handler: Function }
+			);
+			const tool = tools.find((candidate) => candidate.name === toolName);
+
+			await callerContext.run(() => {
+				callerContext.setCallerScopeSlug('acme-typo');
+				return tool!.handler({});
+			});
+
+			const headers = fetchSpy.mock.calls[0][1]!.headers as Record<string, string>;
+			fetchSpy.mockRestore();
+			return headers['x-scope-slug'];
+		}
+
+		it('list_organizations still answers, so the person finds the right one', async () => {
+			expect(await scopeSentBy('list_organizations', null)).toBeUndefined();
+		});
+
+		it('every other tool keeps the Organization of the connection', async () => {
+			expect(await scopeSentBy('list_works', null)).toBe('acme-typo');
+		});
+
+		it('list_organizations stays pinned on a server the operator pinned', async () => {
+			expect(await scopeSentBy('list_organizations', 'ever')).toBe('ever');
+		});
 	});
 
 	it('creates handler that separates query params from body', async () => {

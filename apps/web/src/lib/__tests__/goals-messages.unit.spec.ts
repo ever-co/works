@@ -10,7 +10,7 @@ describeAreaStrings({
         'filterBar.status': ['de', 'id', 'nl', 'pl'],
         'card.window.total': ['es', 'fr', 'id'],
     },
-    leafCount: 37,
+    leafCount: 38,
 });
 
 describeAreaStrings({
@@ -80,7 +80,7 @@ describeAreaStrings({
             'zh',
         ],
     },
-    leafCount: 199,
+    leafCount: 226,
 });
 
 /** A Goal without a limit shows "No limit" in place of the amount: "Spent $3.20 of No limit". */

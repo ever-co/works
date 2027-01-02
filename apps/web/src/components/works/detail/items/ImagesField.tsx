@@ -21,6 +21,21 @@ interface ImagesFieldProps {
     isPending: boolean;
 }
 
+/** Two pictures of one site differ in the end of their address, so the end is never cut. */
+const UNCUT_END = 20;
+
+function ImageAddress({ url }: { url: string }) {
+    const endStart = Math.max(0, url.length - UNCUT_END);
+    return (
+        <span dir="auto" title={url} className="flex min-w-0 whitespace-nowrap">
+            <span dir="ltr" className="truncate">
+                {url.slice(0, endStart)}
+            </span>
+            <span className="shrink-0">{url.slice(endStart)}</span>
+        </span>
+    );
+}
+
 /** The images of an item as chips, and a field to add one. */
 export const ImagesField = memo(function ImagesField({
     images,
@@ -99,7 +114,7 @@ export const ImagesField = memo(function ImagesField({
                         ) : (
                             <Camera className="w-4 h-4" />
                         )}
-                        <span className="ms-2">{t('captureScreenshot')}</span>
+                        {t('captureScreenshot')}
                     </Button>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
                         {t('captureScreenshotHelp')}
@@ -112,14 +127,12 @@ export const ImagesField = memo(function ImagesField({
                         <span
                             key={url}
                             className={cn(
-                                'inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs max-w-[200px]',
+                                'inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs max-w-full',
                                 'bg-surface-secondary dark:bg-surface-secondary-dark',
                                 'text-text dark:text-text-dark',
                             )}
                         >
-                            <span dir="auto" className="truncate">
-                                {url}
-                            </span>
+                            <ImageAddress url={url} />
                             <button
                                 type="button"
                                 onClick={() => onRemoveImage(url)}

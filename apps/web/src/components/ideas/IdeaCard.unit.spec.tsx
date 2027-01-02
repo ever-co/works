@@ -118,6 +118,12 @@ describe('IdeaCard (Phase 5 PR M)', () => {
         expect(container.querySelector('p.italic')).toBeNull();
     });
 
+    it('says that a person added the Idea when there is no reasoning to quote', () => {
+        const typed: WorkProposal = { ...minimalProposal, source: 'user-manual', reasoning: '' };
+        render(<IdeaCard proposal={typed} />);
+        expect(screen.getByText('addedByHand')).toBeInTheDocument();
+    });
+
     it('clips suggestedCategories to 4 and recommendedPlugins to 3', () => {
         const overflowing: WorkProposal = {
             ...minimalProposal,

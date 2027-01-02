@@ -20,7 +20,8 @@ export function accountBudgetStopText(stop: AccountBudgetStop): string {
     return JSON.stringify({ error: { code: ACCOUNT_BUDGET_STOP_CODE, ...stop } });
 }
 
-function errorOfBody(text: string | null | undefined): Record<string, unknown> | null {
+/** The `error` object of an API answer, or null when the text is something else. */
+export function errorOfBody(text: string | null | undefined): Record<string, unknown> | null {
     if (!text) return null;
     try {
         const body = JSON.parse(text) as { error?: unknown } | null;

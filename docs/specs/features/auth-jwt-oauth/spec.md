@@ -179,6 +179,13 @@ ew_live_…` (or `x-api-key: ew_live_…`), **then** `AuthSessionGuard`
 - **Given** I want to terminate every device, **when** I `POST
 /api/auth/logout-all`, **then** `auth_session` rows for `userId`
   are bulk-deleted via TypeORM `repository.delete({userId})`.
+- **Given** I lost my phone, **when** I open Settings → Security,
+  **then** I see every place I am signed in (`GET /api/auth/sessions`:
+  browser, system, when it was opened and last used, never a token, a
+  hash or an address) and I can end one of them
+  (`DELETE /api/auth/sessions/:id`) or all but the current one
+  (`POST /api/auth/sessions/sign-out-others`). Every query names the
+  caller, so another person's session answers 404. An API key gets 403.
 - **Given** I update my profile with `committerName: null`, **when**
   `updateUserProfile` runs, **then** the field is cleared in the
   database (the explicit-`null` semantics are preserved — `undefined`
@@ -554,7 +561,14 @@ rememberMe: true}})`;
   credentials, calling `POST /api/auth/update-password` returns 401
   with `'Password login is not configured for this account'`. Better
   UX would be to explain "set a password first" with a separate
-  endpoint. Not blocking.
+  endpoint. **Resolved**: `GET /api/auth/profile/fresh` carries
+  `hasPassword` (does the `credential` account row hold a password).
+  When it is `false`, Settings → Security shows no form but mails the
+  forgot-password link to the account's own address. No endpoint sets
+  a first password from an open session alone. An account whose owner
+  once tried a password it never had gets a `credential` row with the
+  random placeholder at that sign-in and reads as `true`, so the form
+  offers the same link.
 - **OQ-5**: `signOutAll` deletes only the platform's `auth_session`
   rows. If the user authenticated via Better Auth's cookie session
   and is also subscribed to that session via the runtime, the cookie

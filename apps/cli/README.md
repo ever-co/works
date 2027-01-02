@@ -22,10 +22,11 @@ Every command and group accepts `--help`, for example `works fleet commands run 
 ## Commands
 
 - `works auth` - Sign in (browser, pasted token or Ever ID code), check the session, sign out
+- `works org` - List your organizations and choose the one you work in
 - `works work` - Create, generate, update, deploy and delete works; submit and remove items; register a repository
 - `works apps` - Create and preview Apps, use trusted source with Works, or install a signed release with Ever One
 - `works plugins` - Browse, enable and configure plugins
-- `works kb` - List, read, upload and lock Knowledge Base documents of a work
+- `works kb` - List, read, write, upload and lock Knowledge Base documents of a work
 - `works fleet` - Your computers: sessions, commands, checkouts, logs, services, Docker, ports, schedules, virtual and cloud computers, usage, Actions runners
 - `works completion <bash|zsh|fish>` - Print a shell completion script
 

@@ -18,6 +18,15 @@ describe('useAnswerOf', () => {
         await expect(answerOf()(Promise.resolve(answer))).resolves.toBe(answer);
     });
 
+    it('stays the same function, so an effect that reads with it reads once', () => {
+        const { result, rerender } = renderHook(() => useAnswerOf());
+        const first = result.current;
+
+        rerender();
+
+        expect(result.current).toBe(first);
+    });
+
     it('asks to look first when a second try could change something twice', async () => {
         const lost = Promise.reject(new TypeError('Failed to fetch'));
 

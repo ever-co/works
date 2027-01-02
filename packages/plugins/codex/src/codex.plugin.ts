@@ -202,7 +202,7 @@ const MANIFEST: PluginManifest = {
 	capabilities: ['pipeline', 'form-schema-provider', 'device-auth'],
 	description: 'Full pipeline plugin that delegates the entire generation to Codex',
 	author: { name: 'Ever Works Team' },
-	license: 'AGPL-3.0',
+	license: 'Apache-2.0',
 	builtIn: true,
 	autoEnable: false,
 	visibility: 'public',
@@ -979,7 +979,7 @@ export class CodexPlugin
 		workspacePath: string,
 		promptFacade?: { getPrompt(key: string, defaultPrompt: string, options: FacadeOptions): Promise<string> },
 		facadeOptions?: FacadeOptions,
-		background?: Pick<StepExecutionContext, 'kbPrompt' | 'memoryRecall'>
+		background?: Pick<StepExecutionContext, 'skillsPrompt' | 'kbPrompt' | 'memoryRecall'>
 	): Promise<string> {
 		const promptOptions = {
 			work,

@@ -13,6 +13,8 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
     DataGeneratorService,
     GenerationStats,
+    type ItemPicture,
+    type ItemPictureTarget,
 } from '@src/generators/data-generator/data-generator.service';
 import { MarkdownGeneratorService } from '@src/generators/markdown-generator/markdown-generator.service';
 import { WebsiteGeneratorService } from '@src/generators/website-generator/website-generator.service';
@@ -65,15 +67,20 @@ import { WorkLifecycleService } from './work-lifecycle.service';
 import { demoPipelineId, needsDemoRepositoryAtGeneration } from '../demo';
 import { normalizeGeneratorError } from './utils/error.utils';
 import {
-    classifyGenerationError,
-    notifyForClassifiedError,
-} from './utils/error-classification.utils';
+    settleFailureNotices,
+    tellGenerationFailed,
+    tellGenerationSucceeded,
+    type GenerationNotice,
+} from './utils/generation-notice.utils';
 import { WorkSchedule } from '@src/entities/work-schedule.entity';
 import { WorkScheduleService } from './work-schedule.service';
 import { UserRepository } from '@src/database/repositories/user.repository';
 import { WorkImportService } from './work-import.service';
 import { supportsWorkSourceSync } from '@src/import/source-sync-support';
-import { NotificationService } from '@src/notifications/notification.service';
+import {
+    NotificationService,
+    type GenerationOperation,
+} from '@src/notifications/notification.service';
 import {
     AccountBudgetGuardService,
     toAccountBudgetExceeded,
@@ -89,7 +96,12 @@ import { buildStatsUpdate } from '../work-operations/work-operations.service';
 import { calculateDurationSeconds } from '../utils/time.utils';
 import { PluginOperationsService } from '@src/plugins/services/plugin-operations.service';
 import { PluginRegistryService } from '@src/plugins/services/plugin-registry.service';
-import { getCapabilityFromUIKey, SELECTABLE_PROVIDER_CATEGORIES } from '@ever-works/plugin';
+import {
+    getCapabilityFromUIKey,
+    SELECTABLE_PROVIDER_CATEGORIES,
+    type FacadeOptions,
+} from '@ever-works/plugin';
+import type { ItemData } from '@ever-works/contracts';
 import { ProvidersDto } from '@src/items-generator/dto/create-items-generator.dto';
 import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-works/contracts/api';
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
@@ -104,9 +116,15 @@ import {
     isSafeWebhookUrl,
 } from '@src/utils';
 
+/** Items captured between two commits: a long run saves as it goes, without a push per item. */
+export const IMAGE_CAPTURE_BATCH_SIZE = 20;
+
 export interface BulkCaptureImagesDto {
     itemSlugs?: string[];
+    /** `missing`: only items without a picture. `all`: every item; its new picture goes first. */
     mode: 'missing' | 'all';
+    /** Answer at once and go on in the background: the activity log shows the result. */
+    background?: boolean;
 }
 
 export interface BulkCaptureResultDto {
@@ -116,6 +134,8 @@ export interface BulkCaptureResultDto {
     source: 'screenshot' | 'scraped' | 'vision_selected';
     confidence?: number;
     error?: string;
+    /** Whether the picture is on the item now. */
+    saved?: boolean;
 }
 
 export interface BulkCaptureImagesResponseDto {
@@ -125,6 +145,16 @@ export interface BulkCaptureImagesResponseDto {
     successCount: number;
     errorCount: number;
     message?: string;
+    /** Pictures that are on their items now; absent when no page was captured. */
+    savedCount?: number;
+    /** A background run ended before its last item: nothing of a whole batch could be saved. */
+    stoppedEarly?: boolean;
+}
+
+/** A capture that goes on after its request was answered. */
+export interface BackgroundImageCapture {
+    /** Called after each commit that put pictures on items. */
+    onSaved: () => void;
 }
 
 import {
@@ -132,6 +162,15 @@ import {
     DEFAULT_TRIGGER_CONTEXT,
     type ScheduleRunOutcome,
 } from './types/trigger-context.types';
+import type { ScheduledRunSkip } from './types/scheduled-run-skip.types';
+
+/** Whose items get a picture, and how. */
+interface ImageCaptureRun {
+    readonly work: Work;
+    readonly user: User;
+    readonly target: ItemPictureTarget;
+    readonly background?: BackgroundImageCapture;
+}
 
 export type UpdateItemsGeneratorOptions = {
     workId: string;
@@ -145,6 +184,8 @@ export type UpdateItemsGeneratorOptions = {
 export class WorkGenerationService {
     private readonly logger = new Logger(WorkGenerationService.name);
     private readonly generationAbortControllers = new Map<string, AbortController>();
+    /** A run that failed in this process passes its error on to the schedule that started it. */
+    private readonly toldErrors = new WeakSet<Error>();
 
     constructor(
         private readonly dataGenerator: DataGeneratorService,
@@ -839,10 +880,16 @@ Only include image URLs that are absolute URLs (starting with http).`;
             .replace(/\[INST\]|\[\/INST\]|<\|im_start\|>|<\|im_end\|>|<\|system\|>/gi, '');
     }
 
+    /**
+     * Take a picture of the source page of each selected item and save it on the item. Without
+     * `background` the caller waits for the result. A run in the background gives up after a batch
+     * of which nothing was saved: the provider or the repository is not reachable then.
+     */
     async bulkCaptureImages(
         workId: string,
         dto: BulkCaptureImagesDto,
         user: User,
+        background?: BackgroundImageCapture,
     ): Promise<BulkCaptureImagesResponseDto> {
         try {
             // Require editor role to capture images
@@ -852,7 +899,10 @@ Only include image URLs that are absolute URLs (starting with http).`;
             this.ensureNotRepositoryWork(work, 'bulk image capture');
 
             // Get all items from the work
-            const items = await this.dataGenerator.getItems(work, user);
+            const isInBackground = background !== undefined;
+            const items = await this.dataGenerator.getItems(work, user, {
+                failWhenUnreadable: isInBackground,
+            });
 
             if (!items || items.length === 0) {
                 return {
@@ -911,53 +961,34 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 };
             }
 
-            // Process items sequentially using facade
-            const bulkResults: BulkCaptureResultDto[] = [];
-
-            for (const item of itemsToProcess) {
-                try {
-                    const result = await this.screenshotFacade.capture(
-                        {
-                            url: item.source_url,
-                            blockAds: true,
-                            blockCookieBanners: true,
-                            cache: true,
-                        },
-                        {
-                            userId: user.id,
-                            workId: work.id,
-                        },
-                    );
-
-                    bulkResults.push({
-                        itemSlug: item.slug,
-                        itemName: item.name,
-                        primaryImage: result.cacheUrl || result.imageUrl,
-                        source: 'screenshot',
-                    });
-                } catch (error) {
-                    bulkResults.push({
-                        itemSlug: item.slug,
-                        itemName: item.name,
-                        primaryImage: null,
-                        source: 'screenshot',
-                        error: error instanceof Error ? error.message : 'Unknown error',
-                    });
-                }
+            let target: ItemPictureTarget = 'without-picture';
+            if (dto.mode === 'all') {
+                target = 'every-item';
             }
+            const captured = await this.captureInBatches(
+                { work, user, target, background },
+                itemsToProcess,
+            );
+            const bulkResults = captured.results;
 
             // Calculate stats
-            const successCount = bulkResults.filter((r) => r.primaryImage !== null).length;
+            const successCount = bulkResults.filter((r) => !r.error).length;
             const errorCount = bulkResults.filter((r) => r.error).length;
+            const savedCount = bulkResults.filter((r) => r.saved).length;
 
-            return {
+            const response: BulkCaptureImagesResponseDto = {
                 status: errorCount === 0 ? 'success' : successCount > 0 ? 'partial' : 'error',
                 results: bulkResults,
                 totalProcessed: bulkResults.length,
                 successCount,
                 errorCount,
+                savedCount,
                 message: `Processed ${bulkResults.length} items: ${successCount} successful, ${errorCount} failed`,
             };
+            if (captured.stoppedEarly) {
+                response.stoppedEarly = true;
+            }
+            return response;
         } catch (error) {
             if (error instanceof HttpException) {
                 throw error;
@@ -969,6 +1000,121 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 status: 'error',
                 message: normalizeGeneratorError(error),
             });
+        }
+    }
+
+    private async captureInBatches(
+        run: ImageCaptureRun,
+        items: readonly ItemData[],
+    ): Promise<{ results: BulkCaptureResultDto[]; stoppedEarly: boolean }> {
+        const results: BulkCaptureResultDto[] = [];
+        for (let start = 0; start < items.length; start += IMAGE_CAPTURE_BATCH_SIZE) {
+            const end = start + IMAGE_CAPTURE_BATCH_SIZE;
+            const batch = await this.captureBatch(run, items.slice(start, end));
+            results.push(...batch);
+
+            const hasMoreItems = end < items.length;
+            const isFailedBatch = batch.every((result) => result.error);
+            if (run.background && isFailedBatch && hasMoreItems) {
+                return { results, stoppedEarly: true };
+            }
+        }
+        return { results, stoppedEarly: false };
+    }
+
+    /** Capture the pages of a batch one by one, then save their pictures in one commit. */
+    private async captureBatch(
+        run: ImageCaptureRun,
+        items: readonly ItemData[],
+    ): Promise<BulkCaptureResultDto[]> {
+        const results: BulkCaptureResultDto[] = [];
+        const pictures: ItemPicture[] = [];
+        for (const item of items) {
+            const result = await this.captureItemPage(run, item);
+            results.push(result);
+            if (result.primaryImage) {
+                pictures.push({
+                    slug: item.slug!,
+                    sourceUrl: item.source_url,
+                    image: result.primaryImage,
+                });
+            }
+        }
+        if (pictures.length > 0) {
+            await this.savePictures(run, pictures, results);
+        }
+        return results;
+    }
+
+    private async captureItemPage(
+        run: ImageCaptureRun,
+        item: ItemData,
+    ): Promise<BulkCaptureResultDto> {
+        const result: BulkCaptureResultDto = {
+            itemSlug: item.slug,
+            itemName: item.name,
+            primaryImage: null,
+            source: 'screenshot',
+        };
+        try {
+            result.primaryImage = await this.takePicture(item.source_url, {
+                userId: run.user.id,
+                workId: run.work.id,
+            });
+        } catch (error) {
+            result.error = error instanceof Error ? error.message : 'Unknown error';
+        }
+        return result;
+    }
+
+    /**
+     * The address of a picture of `url`. A provider that answers the bytes of the picture only gets
+     * an address of this API for it, as the pictures of a generation do.
+     */
+    private async takePicture(url: string, facadeOptions: FacadeOptions): Promise<string> {
+        const options = { url, blockAds: true, blockCookieBanners: true, cache: true };
+        const capture = await this.screenshotFacade.capture(options, facadeOptions);
+        if (capture.success === false) {
+            throw new Error(capture.error || 'The page could not be captured');
+        }
+        const address = capture.cacheUrl || capture.imageUrl;
+        if (address) {
+            return address;
+        }
+        const ownAddress = await this.screenshotFacade.getScreenshotUrl(options, facadeOptions);
+        if (!ownAddress) {
+            throw new Error('The screenshot provider gave no address for the picture');
+        }
+        return ownAddress;
+    }
+
+    /**
+     * Save the pictures of a batch and mark them in `results`. When they cannot be saved each one
+     * says so and keeps its address: the pictures were taken.
+     */
+    private async savePictures(
+        run: ImageCaptureRun,
+        pictures: readonly ItemPicture[],
+        results: readonly BulkCaptureResultDto[],
+    ): Promise<void> {
+        const taken = results.filter((result) => result.primaryImage);
+        try {
+            const savedSlugs = new Set(
+                await this.dataGenerator.saveItemPictures(run.work, run.user, pictures, run.target),
+            );
+            for (const result of taken) {
+                result.saved = savedSlugs.has(result.itemSlug!);
+            }
+            if (savedSlugs.size > 0) {
+                run.background?.onSaved();
+            }
+        } catch (error) {
+            const reason = normalizeGeneratorError(error);
+            this.logger.error(`Item pictures of work ${run.work.slug} were not saved: ${reason}`);
+            for (const result of taken) {
+                result.saved = false;
+                result.error = `The picture could not be saved: ${reason}`;
+            }
         }
     }
 
@@ -1131,66 +1277,34 @@ Only include image URLs that are absolute URLs (starting with http).`;
 
     async runScheduledUpdate(schedule: WorkSchedule): Promise<ItemsGeneratorResponseDto | void> {
         let user: User | null = null;
+        let work: Work | null = null;
         try {
-            user =
-                (schedule.user as User) ||
-                (await this.userRepository.findByIdForScheduledRun(schedule.userId));
+            user = await this.loadScheduleUser(schedule);
 
             if (!user) {
                 throw new NotFoundException('User not found for scheduled update');
             }
 
-            const work =
-                (schedule.work as Work) || (await this.workRepository.findById(schedule.workId));
+            work = await this.loadScheduleWork(schedule);
 
-            // Work pause — a paused Work starts nothing new. The slot is skipped
-            // (not failed): it moves on at its own cadence and counts no failure.
-            if (isWorkPaused(work)) {
+            // The slot is skipped (not failed): it moves on at its own cadence and counts no
+            // failure. This also clears the run markers a paused schedule would keep.
+            const skip = await this.reasonNotToRun(schedule, user, work);
+            if (skip) {
                 await this.workScheduleService.finalizeScheduleRun(schedule.id, {
                     status: 'skipped',
-                    reason: 'Work is paused',
+                    reason: skip.record,
                 });
                 return {
                     slug: work?.slug ?? schedule.workId,
                     status: 'skipped',
-                    message: 'Work is paused',
-                };
-            }
-
-            // Enforce plan limits (e.g. if user downgraded)
-            const allowed = await this.workScheduleService.validateRunEntitlement(schedule, user);
-            if (!allowed) {
-                // validateRunEntitlement pauses the schedule, but doesn't clear
-                // lastRunStatus from GENERATING or scheduledFor — finalize explicitly.
-                await this.workScheduleService.finalizeScheduleRun(schedule.id, {
-                    status: 'skipped',
-                    reason: 'Entitlement check failed — schedule paused',
-                });
-                return {
-                    slug: schedule.work?.slug ?? schedule.workId,
-                    status: 'skipped',
-                    message: 'Entitlement check failed — schedule paused',
+                    message: skip.record,
                 };
             }
 
             // Handle sync for works imported from a separate source repository.
-            if (work?.sourceRepository && supportsWorkSourceSync(work.sourceRepository.type)) {
+            if (work && this.runsAsSourceSync(work)) {
                 return await this.runScheduledSync(work, user, schedule);
-            }
-
-            // Like a paused Work: the account's own cap is its owner's decision, not a failure.
-            const accountBudget = await this.accountBudgetGuard?.summarize(user.id);
-            if (accountBudget?.blocked) {
-                const reason = toAccountBudgetExceeded(accountBudget).message;
-                await this.workScheduleService.finalizeScheduleRun(schedule.id, {
-                    status: 'skipped',
-                    reason,
-                });
-                return {
-                    slug: work?.slug ?? schedule.workId,
-                    status: 'skipped',
-                    message: reason,
-                };
             }
 
             const updateDto: UpdateItemsGeneratorDto = {
@@ -1220,7 +1334,102 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 status: 'failed',
                 reason: (error as Error)?.message,
             });
+            await this.tellScheduledRunFailed(error, user, work);
             throw error;
+        }
+    }
+
+    /**
+     * Why "Run now" would start nothing, asked before the person gets an answer. The run asks
+     * the same again. A check that breaks answers null: the run meets the same error, records it
+     * and tells the person, as it always did.
+     */
+    async skipOfManualRun(schedule: WorkSchedule): Promise<ScheduledRunSkip | null> {
+        try {
+            const user = await this.loadScheduleUser(schedule);
+            if (!user) return null;
+            const work = await this.loadScheduleWork(schedule);
+            return await this.reasonNotToRun(schedule, user, work);
+        } catch (error) {
+            this.logger.warn(
+                `Could not check whether schedule ${schedule.id} may run: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+            return null;
+        }
+    }
+
+    private async loadScheduleUser(schedule: WorkSchedule): Promise<User | null> {
+        const loaded = schedule.user as User | undefined;
+        return loaded || (await this.userRepository.findByIdForScheduledRun(schedule.userId));
+    }
+
+    private async loadScheduleWork(schedule: WorkSchedule): Promise<Work | null> {
+        const loaded = schedule.work as Work | undefined;
+        return loaded || (await this.workRepository.findById(schedule.workId));
+    }
+
+    private runsAsSourceSync(work: Work | null): boolean {
+        return Boolean(
+            work?.sourceRepository && supportsWorkSourceSync(work.sourceRepository.type),
+        );
+    }
+
+    /** A plan that no longer covers the schedule also pauses it, see `validateRunEntitlement`. */
+    private async reasonNotToRun(
+        schedule: WorkSchedule,
+        user: User,
+        work: Work | null,
+    ): Promise<ScheduledRunSkip | null> {
+        if (isWorkPaused(work)) {
+            return {
+                reason: 'work_paused',
+                record: 'Work is paused',
+                message: 'Not started: this Work is paused.',
+            };
+        }
+
+        const isCovered = await this.workScheduleService.validateRunEntitlement(schedule, user);
+        if (!isCovered) {
+            return {
+                reason: 'plan',
+                record: 'Entitlement check failed — schedule paused',
+                message: 'Not started: the plan does not cover this schedule. It is paused now.',
+            };
+        }
+
+        // A source sync calls no paid model, so the account's cap does not stop it.
+        if (this.runsAsSourceSync(work)) return null;
+
+        const accountBudget = await this.accountBudgetGuard?.summarize(user.id);
+        if (!accountBudget?.blocked) return null;
+        // The amounts belong to the owner of the schedule and stay out of `message`: another
+        // member of the Work may have pressed the button.
+        return {
+            reason: 'account_cap',
+            record: toAccountBudgetExceeded(accountBudget).message,
+            message: 'Not started: the spending cap of the account is reached for this month.',
+        };
+    }
+
+    /**
+     * Silent when somebody stopped the run before it began, and for a person who may no longer open
+     * the Work: its name is not theirs to read.
+     */
+    private async tellScheduledRunFailed(
+        error: unknown,
+        user: User | null,
+        work: Work | null,
+        operation?: GenerationOperation,
+    ): Promise<void> {
+        const wasStopped = error instanceof ConflictException;
+        if (!user || !work || wasStopped) {
+            return;
+        }
+        const canOpenWork = await this.ownershipService.hasAccess(work.id, user.id);
+        if (canOpenWork) {
+            await this.handleErrorNotification(error, user, work, operation);
         }
     }
 
@@ -1267,13 +1476,35 @@ Only include image URLs that are absolute URLs (starting with http).`;
 
             if (result.success) {
                 await this.handleSyncSuccess(work.id, schedule.id, history.id);
+                await this.tellSyncSucceeded(user, current);
             } else {
                 await this.handleSyncFailure(work.id, schedule.id, history.id, result.error);
+                await this.tellScheduledRunFailed(
+                    new Error(result.error),
+                    user,
+                    current,
+                    'source-sync',
+                );
             }
         } catch (error) {
             const errorMessage = (error as Error)?.message || 'Unknown sync error';
             await this.handleSyncFailure(work.id, schedule.id, history.id, errorMessage);
+            await this.tellScheduledRunFailed(error, user, current, 'source-sync');
             throw error;
+        }
+    }
+
+    /** As for a failure: the name of the Work is only for somebody who may still open it. */
+    private async tellSyncSucceeded(user: User, work: Work): Promise<void> {
+        const notice: GenerationNotice = {
+            ...this.noticeFor(user, work),
+            operation: 'source-sync',
+        };
+        const canOpenWork = await this.ownershipService.hasAccess(work.id, user.id);
+        if (canOpenWork) {
+            await tellGenerationSucceeded(notice);
+        } else {
+            await settleFailureNotices(notice);
         }
     }
 
@@ -1749,7 +1980,10 @@ Only include image URLs that are absolute URLs (starting with http).`;
             if (generationError instanceof HttpException) {
                 throw generationError;
             }
+            return;
         }
+
+        await tellGenerationSucceeded(this.noticeFor(user, work));
     }
 
     /**
@@ -2075,21 +2309,23 @@ Only include image URLs that are absolute URLs (starting with http).`;
         };
     }
 
-    private async handleErrorNotification(error: unknown, user: User, work: Work): Promise<void> {
-        if (!this.notificationService) {
-            return;
+    private async handleErrorNotification(
+        error: unknown,
+        user: User,
+        work: Work,
+        operation?: GenerationOperation,
+    ): Promise<void> {
+        if (error instanceof Error) {
+            if (this.toldErrors.has(error)) {
+                return;
+            }
+            this.toldErrors.add(error);
         }
 
-        const classification = classifyGenerationError(error);
+        await tellGenerationFailed({ ...this.noticeFor(user, work), operation }, error);
+    }
 
-        if (classification.type !== 'unknown') {
-            await notifyForClassifiedError(
-                this.notificationService,
-                user.id,
-                work.id,
-                work.name,
-                classification,
-            );
-        }
+    private noticeFor(user: User, work: Work): GenerationNotice {
+        return { notificationService: this.notificationService, logger: this.logger, user, work };
     }
 }

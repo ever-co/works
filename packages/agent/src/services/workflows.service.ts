@@ -1,6 +1,27 @@
-import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { validateWorkflowGraph, type WorkflowGraph } from '@ever-works/contracts';
+import {
+    BadRequestException,
+    Injectable,
+    Logger,
+    NotFoundException,
+    Optional,
+} from '@nestjs/common';
+import {
+    validateWorkflowGraph,
+    type WorkflowGraph,
+    type WorkflowNode,
+} from '@ever-works/contracts';
 import { WORKFLOW_TOOL_ALLOWED_NODE_KINDS } from '../agents/agent-workflow-tools';
+import {
+    agentIdOfStep,
+    isAgentStep,
+    refuseStepAgent,
+    type WorkflowStepAgentRefusal,
+} from '../agents/workflow-step-agent';
+import {
+    WorkflowStepAgentService,
+    type WorkflowStepOwner,
+} from '../agents/workflow-step-agent.service';
+import { ownershipRelationScopeOf, type OwnershipScope } from '../database/ownership-scope';
 import { Workflow, WorkflowStatus } from '../entities/workflow.entity';
 import {
     WorkflowRepository,
@@ -47,6 +68,9 @@ export type UpdateWorkflowRequest = Partial<CreateWorkflowRequest>;
  * What is enforced here is STRUCTURE — `validateWorkflowGraph` — plus a
  * size ceiling generous enough for a real workflow but small enough that
  * a single row cannot become a denial-of-service payload.
+ *
+ * A step that gives work to an Agent has to name that Agent, and the person must be
+ * able to use it. A saved workflow has no Agent of its own that could stand in.
  */
 @Injectable()
 export class WorkflowsService {
@@ -61,10 +85,22 @@ export class WorkflowsService {
     static readonly MAX_NODES = 200;
     static readonly MAX_EDGES = 400;
 
-    constructor(private readonly workflows: WorkflowRepository) {}
+    constructor(
+        private readonly workflows: WorkflowRepository,
+        @Optional() private readonly stepAgents?: WorkflowStepAgentService,
+    ) {}
 
-    async create(userId: string, input: CreateWorkflowRequest): Promise<Workflow> {
+    async create(
+        userId: string,
+        input: CreateWorkflowRequest,
+        scope?: OwnershipScope,
+    ): Promise<Workflow> {
         const graph = this.assertUsableGraph(input.graph);
+        await this.assertStepsHaveAgents(graph, {
+            userId,
+            workId: input.workId ?? null,
+            ownership: scope && ownershipRelationScopeOf(scope),
+        });
         return this.workflows.create({
             userId,
             name: input.name.trim(),
@@ -104,7 +140,13 @@ export class WorkflowsService {
         // Re-validated on every edit: the same guarantee as create, which
         // would otherwise be a one-time property that any PATCH could
         // quietly break.
-        if (input.graph !== undefined) patch.graph = this.assertUsableGraph(input.graph);
+        if (input.graph !== undefined) {
+            patch.graph = this.assertUsableGraph(input.graph);
+            await this.assertStepsHaveAgents(
+                patch.graph,
+                await this.ownerAfterUpdate(userId, id, input),
+            );
+        }
 
         const updated = await this.workflows.update(id, userId, patch);
         if (!updated) {
@@ -118,6 +160,43 @@ export class WorkflowsService {
         if (!removed) {
             throw new NotFoundException({ status: 'error', message: 'Workflow not found' });
         }
+    }
+
+    /** The workflow keeps its Organization in an update. Its Work may change with it. */
+    private async ownerAfterUpdate(
+        userId: string,
+        id: string,
+        input: UpdateWorkflowRequest,
+    ): Promise<WorkflowStepOwner> {
+        const saved = await this.get(userId, id);
+        const workId = input.workId === undefined ? saved.workId : input.workId;
+        return { userId, workId: workId ?? null, ownership: ownershipRelationScopeOf(saved) };
+    }
+
+    /** Refuses with the name of the first step that has no Agent it can use. */
+    private async assertStepsHaveAgents(
+        graph: WorkflowGraph,
+        owner: WorkflowStepOwner,
+    ): Promise<void> {
+        for (const node of graph.nodes.filter(isAgentStep)) {
+            const refusal = await this.refusalOfStep(node, owner);
+            if (!refusal) continue;
+            throw new BadRequestException({
+                status: 'error',
+                code: refusal.failureCode,
+                stepId: node.id,
+                message: refusal.error,
+            });
+        }
+    }
+
+    private async refusalOfStep(
+        node: WorkflowNode,
+        owner: WorkflowStepOwner,
+    ): Promise<WorkflowStepAgentRefusal | null> {
+        if (!agentIdOfStep(node)) return refuseStepAgent(node, 'agent-not-chosen');
+        if (!this.stepAgents) return null;
+        return this.stepAgents.problemBeforeSaving(node, owner);
     }
 
     /**

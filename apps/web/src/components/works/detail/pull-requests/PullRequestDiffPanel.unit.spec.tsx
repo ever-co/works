@@ -10,6 +10,7 @@ vi.mock('next-intl', () => ({
         values ? `${key}:${Object.values(values).join(',')}` : key,
     useLocale: () => 'en',
 }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('@/app/actions/works/pull-requests', () => ({
     getWorkPullRequestDiffAction: (...args: unknown[]) => diffMock(...args),
     requestWorkPullRequestReviewAction: (...args: unknown[]) => reviewMock(...args),
@@ -129,6 +130,7 @@ describe('PullRequestDiffPanel', () => {
         await waitFor(() =>
             expect(screen.getByTestId('pr-diff-error')).toHaveTextContent('diff too large'),
         );
+        expect(screen.getByText('tryAgain')).toBeInTheDocument();
     });
 
     it('requests an agent review and re-fetches the diff on success', async () => {

@@ -105,6 +105,24 @@ describe('BudgetGuardService.checkBudget', () => {
         ).rejects.toBeInstanceOf(BudgetExceededException);
     });
 
+    it('says when a cap of the Work starts again, before and after it is reached', async () => {
+        const global = makeBudget({ monthlyCapCents: 10_000, allowOverage: false });
+        const stops = [
+            { currentSpendCents: 10_000, estimatedCostCents: 0 },
+            { currentSpendCents: 9_990, estimatedCostCents: 50 },
+        ];
+        for (const { currentSpendCents, estimatedCostCents } of stops) {
+            const { guard } = makeGuard({ global, currentSpendCents });
+            const call = guard.checkBudget('work-1', 'user-1', PluginUsageCapability.AI, 'openai', {
+                now: NOW,
+                estimatedCostCents,
+            });
+            await expect(call).rejects.toMatchObject({
+                details: { scope: 'global', resetsAt: '2026-06-01T00:00:00.000Z' },
+            });
+        }
+    });
+
     it('does NOT throw when at-cap but allowOverage = true (warning only)', async () => {
         const global = makeBudget({ monthlyCapCents: 10_000, allowOverage: true });
         const { guard } = makeGuard({ global, currentSpendCents: 12_000 });

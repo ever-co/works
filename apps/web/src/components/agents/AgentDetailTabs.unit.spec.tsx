@@ -1,12 +1,13 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { AgentDetailTabs } from './AgentDetailTabs';
 
+const place = vi.hoisted(() => ({ pathname: '/en/agents/agent-1/inbox' }));
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
 }));
 vi.mock('@/i18n/navigation', () => ({
-    usePathname: () => '/en/agents/agent-1/inbox',
+    usePathname: () => place.pathname,
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) => (
         <a href={href} {...rest}>
             {children}
@@ -15,6 +16,12 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 
 describe('AgentDetailTabs', () => {
+    it('has only the overview for a colleague’s Agent, also while the fleet is on', () => {
+        render(<AgentDetailTabs agentId="agent-1" showComputer isReadOnly />);
+        const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
+        expect(hrefs).toEqual(['/agents/agent-1']);
+    });
+
     it('reaches the Inbox by clicking, and keeps every existing tab where it was', () => {
         render(<AgentDetailTabs agentId="agent-1" />);
         const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
@@ -41,6 +48,52 @@ describe('AgentDetailTabs', () => {
         expect(screen.getByRole('link', { name: 'settings' }).className).not.toContain(
             'border-primary',
         );
+    });
+});
+
+describe('AgentDetailTabs on a page below a tab', () => {
+    afterEach(() => {
+        place.pathname = '/en/agents/agent-1/inbox';
+    });
+
+    it.each(['message-1', 'compose'])('keeps the Inbox tab open on inbox/%s', (page) => {
+        place.pathname = `/org/acme/agents/agent-1/inbox/${page}`;
+        render(<AgentDetailTabs agentId="agent-1" />);
+        const open = screen
+            .getAllByRole('link')
+            .filter((link) => link.hasAttribute('aria-current'));
+        expect(open.map((link) => link.textContent)).toEqual(['inbox']);
+    });
+
+    it('opens no other tab on the dashboard of the Agent', () => {
+        place.pathname = '/org/acme/agents/agent-1';
+        render(<AgentDetailTabs agentId="agent-1" />);
+        const open = screen
+            .getAllByRole('link')
+            .filter((link) => link.hasAttribute('aria-current'));
+        expect(open.map((link) => link.textContent)).toEqual(['dashboard']);
+    });
+});
+
+describe('AgentDetailTabs keeps the open tab in sight', () => {
+    // jsdom lays nothing out: the bar and the open tab get the places a browser would give them.
+    const box = (left: number, right: number) => ({ left, right, width: right - left }) as DOMRect;
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('scrolls the bar to an open tab behind its end', () => {
+        vi.spyOn(HTMLUListElement.prototype, 'getBoundingClientRect').mockReturnValue(box(0, 300));
+        vi.spyOn(HTMLAnchorElement.prototype, 'getBoundingClientRect').mockReturnValue(
+            box(500, 560),
+        );
+
+        render(<AgentDetailTabs agentId="agent-1" />);
+
+        expect(screen.getByRole('list').scrollLeft).toBeGreaterThanOrEqual(260);
+        expect(screen.getByRole('link', { name: 'inbox' })).toHaveAttribute('aria-current', 'page');
+        expect(screen.getByRole('link', { name: 'budgets' })).not.toHaveAttribute('aria-current');
     });
 });
 

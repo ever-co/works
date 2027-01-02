@@ -569,6 +569,8 @@ export class AgentToolService {
             createGetAttachedFileTool(this.attachedFileReader, {
                 ...ownWorkRun,
                 agentId: agent.id,
+                agentMissionId: agent.missionId,
+                agentIdeaId: agent.ideaId,
                 conversationMessageId: runContext.conversationMessageId,
             }) as AgentToolDescriptor,
         );
@@ -1160,6 +1162,8 @@ export class AgentToolService {
             taskWorkIds?: Array<string | null>;
             /** See {@link resolveAllowedTools}. */
             conversationMessageId?: string;
+            /** A preview of a run: connected tool servers are neither started nor asked. */
+            withoutToolServers?: boolean;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -1197,7 +1201,8 @@ export class AgentToolService {
         // broken source contributes zero tools — never a failed run.
         // APW-08 T47 — an App Work run receives no MCP tool at all (FR-69), so the source is
         // not even asked: no stdio server is launched, no remote client is opened for it.
-        if (this.mcpTools && !appWorkTask) {
+        const asksToolServers = !appWorkTask && !runContext.withoutToolServers;
+        if (this.mcpTools && asksToolServers) {
             try {
                 // AW-17 — the run's Task and Mission ride along so a tool
                 // call's usage row lands in the run's receipt, the Task's
@@ -2099,7 +2104,7 @@ export class AgentToolService {
 
     private buildSendEmailTool(agent: Agent): AgentToolDescriptor<
         {
-            to: string[];
+            to?: string[];
             subject: string;
             bodyText?: string;
             cc?: string[];
@@ -2120,7 +2125,8 @@ export class AgentToolService {
                     to: {
                         type: 'array',
                         items: { type: 'string' },
-                        description: 'Recipient email addresses (RFC 5321 mailboxes).',
+                        description:
+                            'Recipient email addresses (RFC 5321 mailboxes). Leave it out when you answer an email with `inReplyToMessageId`: the answer then goes to the address its sender asked for (`email-reply-to`), else to the sender.',
                     },
                     subject: { type: 'string', description: 'Email subject line.' },
                     bodyText: {
@@ -2144,7 +2150,7 @@ export class AgentToolService {
                     fromAddressId: {
                         type: 'string',
                         description:
-                            "Optional tenant_email_addresses id to send from. Defaults to the agent's primary (lowest-priority) outbound assignment.",
+                            "Optional tenant_email_addresses id to send from. Defaults to the address pinned for this agent; without one, an answer leaves from the address the email came to, and any other email from the agent's primary (lowest-priority) outbound assignment.",
                     },
                     inReplyToMessageId: {
                         type: 'string',
@@ -2152,10 +2158,12 @@ export class AgentToolService {
                             'Optional: the email message id this email replies to (for example the inbound email id named in an inbound-email Task). Threads the reply in the recipient\'s mail client (In-Reply-To / References). Keep the subject (a "Re: " prefix is fine).',
                     },
                 },
-                required: ['to', 'subject'],
+                required: ['subject'],
             },
             invoke: async (args) => {
-                if (!Array.isArray(args?.to) || args.to.length === 0) {
+                const hasRecipients = Array.isArray(args?.to) && args.to.length > 0;
+                const isPlainAnswer = Boolean(args?.inReplyToMessageId) && args?.to === undefined;
+                if (!hasRecipients && !isPlainAnswer) {
                     return { error: 'to must be a non-empty array of email addresses.' };
                 }
                 if (!args?.subject || args.subject.trim().length === 0) {

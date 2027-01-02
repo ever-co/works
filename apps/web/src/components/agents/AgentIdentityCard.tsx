@@ -50,7 +50,9 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
     const [isChanging, startChanging] = useTransition();
 
     const { agent, status } = identity;
-    const isStopped = isAgentStopped(status);
+    // Nobody stopped it, so there is nothing to resume: a cap or a refused key fails its runs.
+    const isBlockedWhileActive = agent.status === 'active' && isAgentStopped(status);
+    const isStopped = isAgentStopped(status) && !isBlockedWhileActive;
     const isFinishing = isStopped && status.inFlightCount > 0;
     // A resume starts a limited number of runs: what it left behind waits for the next one.
     const canHoldWork = isStopped || canPauseAgent(agent.status as AgentStatus);
@@ -111,15 +113,28 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
                 <div className="flex items-start gap-4">
                     {avatar}
                     <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                            <h2
-                                dir="auto"
-                                className="text-lg font-semibold text-text dark:text-text-dark truncate"
-                            >
-                                {agent.name}
-                            </h2>
-                            <AgentLifecycleBadge status={agent.status as AgentStatus} />
-                            <div className="ms-auto flex flex-wrap items-center gap-2">
+                        {/* On a phone the buttons go below the name and the title, never between them. */}
+                        <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
+                            <div className="min-w-0 flex-1 basis-60">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <h2
+                                        dir="auto"
+                                        className="text-lg font-semibold text-text dark:text-text-dark truncate"
+                                    >
+                                        {agent.name}
+                                    </h2>
+                                    {isBlockedWhileActive ? null : (
+                                        <AgentLifecycleBadge status={agent.status as AgentStatus} />
+                                    )}
+                                </div>
+                                <p
+                                    dir="auto"
+                                    className="mt-0.5 text-sm break-words text-text-muted dark:text-text-muted-dark sm:truncate"
+                                >
+                                    {agent.title ?? tOverview('noTitle')}
+                                </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2">
                                 {actions}
                                 <LifecycleButton
                                     status={agent.status as AgentStatus}
@@ -130,12 +145,6 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
                                 />
                             </div>
                         </div>
-                        <p
-                            dir="auto"
-                            className="mt-0.5 text-sm text-text-muted dark:text-text-muted-dark truncate"
-                        >
-                            {agent.title ?? tOverview('noTitle')}
-                        </p>
                         <div className="mt-3">
                             <AgentStatusDot status={status} />
                         </div>
@@ -199,6 +208,10 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
     );
 }
 
+/** Outlined like the "Message <agent>" button it stands beside. */
+const LIFECYCLE_BUTTON_CLASS =
+    'border border-border dark:border-white/15 text-text-secondary dark:text-text-secondary-dark';
+
 function LifecycleButton({
     status,
     isChanging,
@@ -217,7 +230,13 @@ function LifecycleButton({
 
     if (canPauseAgent(status)) {
         return (
-            <Button variant="secondary" size="sm" onClick={onPause} data-testid="agent-card-pause">
+            <Button
+                variant="ghost"
+                size="sm"
+                className={LIFECYCLE_BUTTON_CLASS}
+                onClick={onPause}
+                data-testid="agent-card-pause"
+            >
                 <Pause className="h-3.5 w-3.5" aria-hidden />
                 {t('pause')}
             </Button>
@@ -226,8 +245,9 @@ function LifecycleButton({
     if (canResumeAgent(status)) {
         return (
             <Button
-                variant="secondary"
+                variant="ghost"
                 size="sm"
+                className={LIFECYCLE_BUTTON_CLASS}
                 onClick={onResume}
                 loading={isChanging}
                 data-testid="agent-card-resume"
@@ -239,8 +259,9 @@ function LifecycleButton({
     }
     return (
         <Button
-            variant="secondary"
+            variant="ghost"
             size="sm"
+            className={LIFECYCLE_BUTTON_CLASS}
             onClick={onRestore}
             loading={isChanging}
             data-testid="agent-card-restore"

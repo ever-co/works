@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import type { DigestCadence, DigestScope, DigestSettingsResponse } from '@/lib/api/digest';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { updateDigestSettingsAction } from '@/app/actions/settings/digest';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 
@@ -36,6 +37,7 @@ const CADENCES: DigestCadence[] = ['daily', 'weekly'];
  */
 export function DigestSettings({ initialSettings, loadError }: DigestSettingsProps) {
     const t = useTranslations('dashboard.settings.digest');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const [settings, setSettings] = useState<DigestSettingsResponse>(initialSettings);
     const [scope, setScope] = useState<DigestScope>('personal');
@@ -70,15 +72,18 @@ export function DigestSettings({ initialSettings, loadError }: DigestSettingsPro
 
     const handleSave = () => {
         startTransition(async () => {
-            const result = await updateDigestSettingsAction(
-                isOrgScope
-                    ? {
-                          scope: 'organization',
-                          enabled: orgEnabled,
-                          cadence: orgCadence,
-                          narrative: orgNarrative,
-                      }
-                    : { scope: 'personal', enabled: personalEnabled, cadence: personalCadence },
+            const result = await answerOf(
+                updateDigestSettingsAction(
+                    isOrgScope
+                        ? {
+                              scope: 'organization',
+                              enabled: orgEnabled,
+                              cadence: orgCadence,
+                              narrative: orgNarrative,
+                          }
+                        : { scope: 'personal', enabled: personalEnabled, cadence: personalCadence },
+                ),
+                { canRepeat: true },
             );
             if (result.success) {
                 apply(result.data);

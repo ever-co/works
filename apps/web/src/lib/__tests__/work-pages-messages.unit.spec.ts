@@ -40,6 +40,7 @@ describeAreaStrings({
         'appsTierEligibility',
     ],
     sameInEveryLocale: [
+        'items.price.placeholder',
         'tabs.generator',
         'tabs.kb',
         'members.invite.ownerClaim.usernamePlaceholder',
@@ -61,6 +62,7 @@ describeAreaStrings({
         'comparisons.aiModel.provider': ['it', 'nl'],
         'items.screenshot.providerLabel': ['it', 'nl'],
         'deploy.form.deployment.unknownProvider': ['nl'],
+        'deploy.history.goBack.version': ['de', 'fr'],
         'agentsDropdown.trigger': ['fr'],
         'role.editor': ['es', 'id', 'pt'],
         'status.error': ['es'],
@@ -397,6 +399,9 @@ describeAreaStrings({
         'builds.detail.tags': ['de', 'fr', 'nl', 'pt'],
         'builds.pullToken.label': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
         'builds.settings.largerRunner.vcpu': ['de'],
+        'items.collectionField.label': ['fr'],
+        'builds.fixRequest.commit': ['de', 'es', 'he', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
+        'builds.fixRequest.logs': ['de', 'nl', 'pt'],
     },
     notRendered: [
         'comparisons.aiModel.default',

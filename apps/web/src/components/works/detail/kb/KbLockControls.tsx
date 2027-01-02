@@ -7,6 +7,7 @@ import { useCallback, useState, useTransition } from 'react';
 import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { lockKbDocumentAction, unlockKbDocumentAction } from '@/app/actions/works/kb-lock';
 import type { KbDocumentBodyDto, KbLockMode } from '@ever-works/contracts';
@@ -46,6 +47,7 @@ type LockState = {
  */
 export function KbLockControls({ doc }: KbLockControlsProps) {
     const t = useTranslations('dashboard.workDetail.kb');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [state, setState] = useState<LockState>({
         locked: doc.locked,
@@ -66,17 +68,23 @@ export function KbLockControls({ doc }: KbLockControlsProps) {
 
         startTransition(async () => {
             const result = nextLocked
-                ? await lockKbDocumentAction({
-                      workId: doc.workId ?? '',
-                      docId: doc.id,
-                      path: doc.path,
-                      mode: nextMode,
-                  })
-                : await unlockKbDocumentAction({
-                      workId: doc.workId ?? '',
-                      docId: doc.id,
-                      path: doc.path,
-                  });
+                ? await answerOf(
+                      lockKbDocumentAction({
+                          workId: doc.workId ?? '',
+                          docId: doc.id,
+                          path: doc.path,
+                          mode: nextMode,
+                      }),
+                      { canRepeat: true },
+                  )
+                : await answerOf(
+                      unlockKbDocumentAction({
+                          workId: doc.workId ?? '',
+                          docId: doc.id,
+                          path: doc.path,
+                      }),
+                      { canRepeat: true },
+                  );
 
             if (!result.success || !result.data) {
                 setState(previous);
@@ -91,7 +99,7 @@ export function KbLockControls({ doc }: KbLockControlsProps) {
             });
             router.refresh();
         });
-    }, [state, doc.workId, doc.id, doc.path, router, t]);
+    }, [answerOf, state, doc.workId, doc.id, doc.path, router, t]);
 
     const onModeChange = useCallback(
         (mode: KbLockMode) => {
@@ -102,12 +110,15 @@ export function KbLockControls({ doc }: KbLockControlsProps) {
             setState({ locked: true, lockMode: mode });
 
             startTransition(async () => {
-                const result = await lockKbDocumentAction({
-                    workId: doc.workId ?? '',
-                    docId: doc.id,
-                    path: doc.path,
-                    mode,
-                });
+                const result = await answerOf(
+                    lockKbDocumentAction({
+                        workId: doc.workId ?? '',
+                        docId: doc.id,
+                        path: doc.path,
+                        mode,
+                    }),
+                    { canRepeat: true },
+                );
                 if (!result.success || !result.data) {
                     setState(previous);
                     setError(result.error ?? t('workbench.contextMenu.updateFailed'));
@@ -117,7 +128,7 @@ export function KbLockControls({ doc }: KbLockControlsProps) {
                 router.refresh();
             });
         },
-        [state, doc.workId, doc.id, doc.path, router, t],
+        [answerOf, state, doc.workId, doc.id, doc.path, router, t],
     );
 
     const lockLabel = state.locked

@@ -38,6 +38,12 @@ export interface WhitelistEntry {
 	 * here. Off with `TASK_RESERVED_LABELS_ENFORCED=false`.
 	 */
 	reservedTaskLabels?: 'create' | 'update';
+	/**
+	 * The call leaves out the Organization of the caller's `x-ever-works-scope`
+	 * header. For a list that helps to correct that header: the API refuses
+	 * every request that names an unknown Organization.
+	 */
+	withoutCallerScope?: true;
 }
 
 /**
@@ -46,7 +52,7 @@ export interface WhitelistEntry {
  * Organization scope instead of discovering it from a 400.
  */
 const AFFINITY_SCOPE_NOTE =
-	'Requires an Organization scope: set EVER_WORKS_SCOPE_SLUG to the Organization slug on the MCP server, otherwise the API answers 400.';
+	'Requires an Organization scope: send the Organization slug in the x-ever-works-scope header of the connection, or set EVER_WORKS_SCOPE_SLUG on the MCP server, otherwise the API answers 400. list_organizations names the slugs.';
 
 export const WHITELIST: WhitelistEntry[] = [
 	// Works (12)
@@ -156,6 +162,78 @@ export const WHITELIST: WhitelistEntry[] = [
 	{ method: 'POST', path: '/api/works/{id}/remove-item', toolName: 'remove_item' },
 	{ method: 'POST', path: '/api/works/{id}/update-item', toolName: 'update_item' },
 	{ method: 'POST', path: '/api/extract-item-details', toolName: 'extract_item_details' },
+
+	// Categories, tags and collections (9)
+	//
+	// The three lists a work sorts its items by. No call touches an item: an item names its
+	// category, tags and collection by id. The API asks for the right to edit the work, and
+	// answers 409 with the way out when several entries share an id (`currentName`).
+	{
+		method: 'POST',
+		path: '/api/works/{id}/categories',
+		toolName: 'create_category',
+		description:
+			'Add a category to a work. It starts empty: an item is in it once submit_item names it among the categories of the item. A name the work already has is refused.'
+	},
+	{
+		method: 'PUT',
+		path: '/api/works/{id}/categories/{categoryId}',
+		toolName: 'update_category',
+		description:
+			'Rename a category of a work, or change its description, icon or priority. What you leave out stays as it is. Take categoryId from get_categories_tags. The id does not change with the name, so the items stay in the category.'
+	},
+	{
+		method: 'DELETE',
+		path: '/api/works/{id}/categories/{categoryId}',
+		toolName: 'delete_category',
+		description:
+			'Remove a category from the list of a work. The items stay, and each keeps the category it had, which no list names any more: give them another one with submit_item first. This works also while items are in it. There is no undo. Take categoryId from get_categories_tags.',
+		annotations: { destructiveHint: true }
+	},
+	{
+		method: 'POST',
+		path: '/api/works/{id}/tags',
+		toolName: 'create_tag',
+		description:
+			'Add a tag to a work. It starts unused: an item gets it through submit_item or update_item. A name the work already has is refused.'
+	},
+	{
+		method: 'PUT',
+		path: '/api/works/{id}/tags/{tagId}',
+		toolName: 'update_tag',
+		description:
+			'Rename a tag of a work. Take tagId from get_categories_tags. The id does not change with the name, so the items keep the tag.'
+	},
+	{
+		method: 'DELETE',
+		path: '/api/works/{id}/tags/{tagId}',
+		toolName: 'delete_tag',
+		description:
+			'Remove a tag from the list of a work. The items stay, and each keeps the tag it had, which no list names any more: change their tags with update_item first. This works also while items have it. There is no undo. Take tagId from get_categories_tags.',
+		annotations: { destructiveHint: true }
+	},
+	{
+		method: 'POST',
+		path: '/api/works/{id}/collections',
+		toolName: 'create_collection',
+		description:
+			'Add a collection to a work, a group of items picked by hand. It starts empty, and no tool puts an item into it: a generation run (generate_items) can. A name the work already has is refused.'
+	},
+	{
+		method: 'PUT',
+		path: '/api/works/{id}/collections/{collectionId}',
+		toolName: 'update_collection',
+		description:
+			'Rename a collection of a work, or change its description, icon or priority. What you leave out stays as it is. Take collectionId from get_categories_tags. The id does not change with the name, so the items stay in the collection.'
+	},
+	{
+		method: 'DELETE',
+		path: '/api/works/{id}/collections/{collectionId}',
+		toolName: 'delete_collection',
+		description:
+			'Remove a collection from the list of a work. The items stay, and each keeps the collection it had, which no list names any more. This works also while items are in it. There is no undo. Take collectionId from get_categories_tags.',
+		annotations: { destructiveHint: true }
+	},
 
 	// Deploy (4)
 	{ method: 'POST', path: '/api/deploy/works/{id}', toolName: 'deploy_work' },
@@ -353,6 +431,87 @@ export const WHITELIST: WhitelistEntry[] = [
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/rebuild', toolName: 'rebuild_idea' },
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/improve', toolName: 'improve_work_with_idea' },
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/accept', toolName: 'accept_idea' },
+
+	// Organizations (1) — `apps/api/src/organizations/organizations.controller.ts`.
+	// Only the caller's own list, so an assistant can name the choices for the
+	// `x-ever-works-scope` header. Creating or changing one stays with a person.
+	// Not granted to a fleet run: its token is bound to one Organization.
+	{
+		method: 'GET',
+		path: '/api/organizations',
+		toolName: 'list_organizations',
+		description:
+			'List the Organizations you belong to, with their slug and name. To work inside one, put its slug in the x-ever-works-scope header of this MCP connection (@personal, or no header, is your personal workspace). The header is part of the connection settings, so a tool call cannot change it.',
+		annotations: { readOnlyHint: true },
+		withoutCallerScope: true
+	},
+
+	// Workspace activity (7) — `workspace-search`, `feed`, `runs` and `schedules`
+	// controllers in `apps/api/src`. What an assistant needs to answer "what did
+	// my agents do last night, and did a schedule fail?" without asking Agent
+	// after Agent. Reads only: running, pausing or resuming a schedule starts or
+	// stops work on the owner's clock and stays with a person in the app. None of
+	// them is granted to a fleet run (`FLEET_RUN_TOKEN_ROUTES`): each one answers
+	// for the whole workspace, a run sees its own Task. The results carry text
+	// written by Agents and outside people; the handler fences it as untrusted.
+	{
+		method: 'GET',
+		path: '/api/workspace-search',
+		toolName: 'search_workspace',
+		description:
+			'Search the workspace by text and get the matches grouped by kind: Missions, Tasks, Agents, Works, Ideas, Skills, Teams and Knowledge documents. q needs at least 2 characters; a shorter one finds nothing.',
+		// Keys of recently opened records, which only the app's search box has.
+		omitArgs: ['recent'],
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/feed',
+		toolName: 'list_feed',
+		description:
+			'Read the live feed, newest first: what Agents and people did in the workspace and the record each entry points at. failedOnly=true shows only what failed; agentIds is one text with commas between the ids, kinds is a list. Pass the nextCursor of a page as cursor to get the next older one.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/runs',
+		toolName: 'list_runs',
+		description:
+			'List the runs of all Agents for one day, week or month (granularity, date, timezone) or for the last 7, 30 or 90 days (windowDays), newest first. Filter by agentId, status, kind, workId, missionId, tool or text. A page holds 50 runs unless limit asks for more (at most 200); total counts them all, and nextCursor, sent as cursor, gets the next page. For the runs of a single Agent there is also list_agent_runs.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/runs/stats',
+		toolName: 'get_run_stats',
+		description:
+			'Totals for the runs of one day, week or month, or of the last 7, 30 or 90 days: how many, success rate, errors, agent time, spend, tokens and the schedules that failed repeatedly. Takes the same window and filters as list_runs.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/runs/{runId}/receipt',
+		toolName: 'get_run_receipt',
+		description:
+			'The itemised receipt of one run: cost, metered usage, credits, files touched and Knowledge documents cited. Take runId from list_runs.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/schedules/page',
+		toolName: 'list_schedules',
+		description:
+			'List every schedule of the workspace: recurring Tasks, Agent heartbeats, Work schedules, Mission ticks, data syncs, triggers and schedules on computers. Each row names the next run, and the last run with its result (lastRunAt, lastRunStatus) where the schedule keeps one: null there does not mean it never ran. The Agent runs that schedules started, failed ones included, are in list_runs. status=error shows those whose Agent or Mission is in error, health=never-runs the ones that cannot fire. A page holds 50 rows; total counts them all, and nextCursor, sent as cursor, gets the next page. The schedule of one Work is get_schedule.',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'GET',
+		path: '/api/schedules/health',
+		toolName: 'get_schedules_health',
+		description:
+			'Count the schedules that can never run and list them with the repair that would fix each one. Changes nothing.',
+		annotations: { readOnlyHint: true }
+	},
 
 	// Account-wide usage (1)
 	{
@@ -580,8 +739,9 @@ export const WHITELIST: WhitelistEntry[] = [
 	//
 	// Node affinity is an Organization feature: the API answers 400 unless
 	// the request runs under an Organization scope, and an MCP call only
-	// carries one when `EVER_WORKS_SCOPE_SLUG` is set (forwarded as
-	// `x-scope-slug`). The explicit descriptions say so, because the spec
+	// carries one when the caller sends `x-ever-works-scope` or the server has
+	// `EVER_WORKS_SCOPE_SLUG` (both forwarded as `x-scope-slug`). The explicit
+	// descriptions say so, because the spec
 	// summaries alone leave the LLM guessing why the tool refused.
 	{
 		method: 'GET',

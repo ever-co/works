@@ -26,6 +26,7 @@ import {
 // The hook still exports the same name, so its own consumers are unchanged.
 import { ROUTES, WORKS_SEARCH_HREF } from '@/lib/constants';
 import { getWorkIdFromPath, replaceWorkIdInPath } from '@/lib/utils/work-route';
+import { STATEFUL_COMMANDS } from './commands-stateful';
 import type { PaletteCommand, PaletteCommandContext } from './types';
 
 const navigateTo =
@@ -37,6 +38,7 @@ const navigateTo =
  * The palette's P1 commands (AW-01 spec FR-22). Every command is pure
  * navigation or pure client-side UI state — none changes server data, so none
  * needs a confirmation step. Labels and aliases are translated message keys.
+ * The commands that do change data are in `commands-stateful.ts`.
  */
 export const PALETTE_COMMANDS: readonly PaletteCommand[] = [
     {
@@ -243,7 +245,7 @@ export function workSwitchCommands(
 
 /** Commands that apply right now, in registry order. */
 export function commandsFor(ctx: PaletteCommandContext): PaletteCommand[] {
-    return [...PALETTE_COMMANDS, ...organizationCommands(ctx)].filter(
+    return [...PALETTE_COMMANDS, ...STATEFUL_COMMANDS, ...organizationCommands(ctx)].filter(
         (command) => !command.available || command.available(ctx),
     );
 }

@@ -4,6 +4,8 @@ import { useId, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import type { NotificationMatrixQuietHoursDto } from '@ever-works/contracts';
 import { setNotificationQuietHours } from '@/app/actions/notification-preferences';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 const PRESET_START = '22:00';
 const PRESET_END = '07:00';
@@ -33,6 +35,7 @@ export function QuietHoursRow({
     onChange: (next: NotificationMatrixQuietHoursDto) => void;
 }) {
     const t = useTranslations('notifications-v2.preferences');
+    const answerOf = useAnswerOf();
     const [editing, setEditing] = useState(false);
     const [start, setStart] = useState(quietHours.start?.slice(0, 5) ?? PRESET_START);
     const [end, setEnd] = useState(quietHours.end?.slice(0, 5) ?? PRESET_END);
@@ -45,15 +48,22 @@ export function QuietHoursRow({
     const save = (next: NotificationMatrixQuietHoursDto) => {
         setError(null);
         startTransition(async () => {
-            const result = await setNotificationQuietHours({
-                quietHoursStart: next.start,
-                quietHoursEnd: next.end,
-                timezone: next.timezone,
-                // Only named when the person changes it; a window change keeps it.
-                ...(typeof next.urgentBypassesQuietHours === 'boolean'
-                    ? { urgentBypassesQuietHours: next.urgentBypassesQuietHours }
-                    : {}),
-            });
+            const result = await answerOf(
+                setNotificationQuietHours({
+                    quietHoursStart: next.start,
+                    quietHoursEnd: next.end,
+                    timezone: next.timezone,
+                    // Only named when the person changes it; a window change keeps it.
+                    ...(typeof next.urgentBypassesQuietHours === 'boolean'
+                        ? { urgentBypassesQuietHours: next.urgentBypassesQuietHours }
+                        : {}),
+                }),
+                { canRepeat: true },
+            );
+            if (isLostAnswer(result)) {
+                setError(result.error);
+                return;
+            }
             if (result.success) {
                 onChange({ ...quietHours, ...next });
                 setEditing(false);

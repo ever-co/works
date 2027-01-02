@@ -36,6 +36,8 @@ export type DeployWebsiteResponseDto = APIResponse<{
     owner: string;
     repository: string;
     message: string;
+    /** The start files of the hosting provider this start added to the website's repository. */
+    addedStartFiles?: readonly string[];
 }>;
 
 export type DeploymentTeam = {
@@ -186,6 +188,29 @@ export type ClusterSourcesResponseDto = APIResponse<{
     clusterSources: ClusterSourceOption[];
 }>;
 
+/** One row of `GET /api/deploy/works/:id/deployments`, with the fields the web app reads. */
+export interface ListedDeployment {
+    id: string;
+    environment: string;
+    /** The id of the deployment plugin: `k8s` for every cluster. */
+    provider: string;
+    /** Which place of the provider, e.g. `k8s:ever-works`. Missing on older rows. */
+    deployTarget?: string | null;
+    state: string;
+    triggerSource: string;
+    /** The commit of the website that went online. Missing when it is not known. */
+    commitSha?: string | null;
+    /** Missing when the platform started it, and on older rows. */
+    requestedByUserId?: string | null;
+    website?: string | null;
+    lastError?: string | null;
+    createdAt: string;
+}
+
+export type ListedDeploymentsResponseDto = APIResponse<{ deployments: ListedDeployment[] }>;
+
+export type RollbackWebsiteResponseDto = APIResponse<{ deploymentId?: string }>;
+
 export const deployAPI = {
     // Get available deployment providers
     getProviders: async () => {
@@ -203,6 +228,23 @@ export const deployAPI = {
         return serverFetch<TemplateRedeployResponseDto>(
             `/deploy/works/${encodeURIComponent(workId)}/template-redeploy`,
         );
+    },
+
+    // The latest deployments of the Work, newest first
+    getDeployments: async (workId: string) => {
+        return serverFetch<ListedDeploymentsResponseDto>(
+            `/deploy/works/${encodeURIComponent(workId)}/deployments`,
+        );
+    },
+
+    // Put the website back to the version of an earlier deployment
+    rollback: async (workId: string, deploymentId: string) => {
+        return serverMutation<RollbackWebsiteResponseDto>({
+            endpoint: `/deploy/works/${encodeURIComponent(workId)}/rollback`,
+            data: { deploymentId },
+            method: 'POST',
+            wrapInData: false,
+        });
     },
 
     // Check if a provider is configured for the current user

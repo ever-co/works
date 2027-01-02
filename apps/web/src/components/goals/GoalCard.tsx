@@ -1,11 +1,12 @@
 'use client';
 
-import { ChevronRight, Gauge, Clock } from 'lucide-react';
+import { AlertTriangle, ChevronRight, Gauge, Clock } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { GoalStatusPill } from './GoalStatusPill';
+import { isStillMeasured } from './GoalMetricSourceNotice';
 import type { Goal } from '@/lib/api/goals';
 import { COMPARATOR_GLYPH, GoalKindBadge, OutcomeBadge, formatMetricValue } from './goal-ui';
 import { DodProgressBar, DodRollup } from './goal-loop-ui';
@@ -28,6 +29,7 @@ export function GoalCard({ goal }: { goal: Goal }) {
     const locale = useLocale();
     const isDelivery = goal.goalKind === 'delivery';
     const unit = goal.unit ?? undefined;
+    const isCheckFailed = Boolean(goal.lastCheckError) && isStillMeasured(goal);
 
     return (
         <Link
@@ -95,6 +97,12 @@ export function GoalCard({ goal }: { goal: Goal }) {
                 <GoalStatusPill status={goal.status} />
                 <GoalKindBadge kind={goal.goalKind} />
                 {goal.outcome ? <OutcomeBadge outcome={goal.outcome} /> : null}
+                {isCheckFailed ? (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-warning/30 bg-warning/10 px-2 py-0.5 text-[11px] font-medium text-warning">
+                        <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        {t('lastCheckFailed')}
+                    </span>
+                ) : null}
             </div>
 
             <div className="mt-auto text-xs text-text-muted dark:text-text-muted-dark space-y-0.5">

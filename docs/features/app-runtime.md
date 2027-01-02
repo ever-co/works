@@ -53,7 +53,13 @@ A Build runs on GitHub's runners in the repository that holds the App Work, so i
 
 On a fork or a private copy, the workflows inherited from the original project are switched off so they do not run on your account; the Ever Works build workflow is the one exception. See [What happens next](./app-works.md#what-happens-next).
 
+How to read the **Builds** tab, its settings and the reasons a Build is not deployable are on [Builds](./app-builds.md).
+
 **Today:** a Build starts from **Start build** on the App Work's **Builds** tab, or with `POST /api/works/:id/builds` (edit access, at most 10 an hour). A second request for the same commit within 10 seconds answers the same Build. An App spec with `strategy: image` does not need a Build.
+
+### When a Build fails
+
+Open the Build on the **Builds** tab. It says what went wrong, what to do about it, and shows the last lines of the log. **Ask an agent to fix this** opens **Request a change** already filled in with all of that, the commit and the link to the logs. Edit the text as you like and send it: the agent works on a branch and opens a pull request, as described in [Evolving the app](./app-works.md#evolving-the-app-with-agents). The button is there for members with edit access, and not while the operator has paused changes.
 
 ## Deploy targets
 
@@ -86,7 +92,7 @@ Whoever chooses the cluster receives everything the App renders into it — ever
 
 Editors keep everything else: ordinary deploys and rollbacks, a cluster re-check without a new kubeconfig, other target settings, environment values, Builds, pause, resume, remove without data, and cancel. A deploy nobody pressed (a Build-triggered auto-deploy) with an unconfirmed credential is refused `cluster_changed_unconfirmed` (named `owner_confirmation_required`) until the owner deploys once. A switch is off only when set to exactly `false`, which restores the previous behaviour; see `apps/api/.env.example`.
 
-**The image pull credential.** A private Build image is pulled with the App's stored **read-only pull token** (saved on the Builds tab). On **Your cluster**, when no pull token is stored, the Deployment is refused `pull_credential_unavailable` ("store a read-only pull token for this App") rather than placing the owner's GitHub token in the cluster: that token reaches every repository the owner can. An operator can set `APP_PULL_OWNER_TOKEN_FALLBACK=true` (worker environment; default off) to allow the owner's token again, and even then only for a Deployment the owner requested from a signed-in session — never an editor's, an API key's or a Build-triggered one. Where the GitHub App can mint one, the fallback uses an installation token limited to `packages: read`.
+**The image pull credential.** A private Build image is pulled with the App's stored **read-only pull token** (saved on the Builds tab). On **Your cluster**, when no pull token is stored, the Deployment is refused `pull_credential_unavailable` ("store a read-only pull token for this App") rather than placing the owner's GitHub token in the cluster: that token reaches every repository the owner can. An operator can set `APP_PULL_OWNER_TOKEN_FALLBACK=true` (worker environment; default off) to allow the owner's token again, and even then only for a Deployment the owner requested from a signed-in session — never an editor's, an API key's or a Build-triggered one. Where the GitHub App can mint one, the fallback uses an installation token limited to `packages: read`. The **Builds** tab warns from 14 days before the token expires and says so in red once it has. An expired token is never used: add a new one in the same place.
 
 A pasted kubeconfig is also checked when it is saved: one that runs a credential plugin (`exec`, `auth-provider`), reads a token or certificate **file**, sets a proxy or skips TLS verification is refused `422 kubeconfig_unsupported` before it is stored. The same check, plus pinning the cluster address to a public one, now runs before every **dependency** operation (provision, outputs, release, backup status) on your cluster. Both follow `EVER_WORKS_APPS_GUARD_DEPENDENCY_KUBECONFIG` (default on).
 
@@ -110,7 +116,7 @@ curl -X POST https://api.ever.works/api/works/<id>/deploy \
 | `422 notAnAppWork`             | The Work is not an App Work. Other Works deploy through their own [deploy route](../api/deployment.md).                         |
 | `404`                          | The Work does not exist, is not visible to you, or belongs to another account — one answer for all three.                       |
 
-The preconditions you are most likely to see:
+The preconditions you are most likely to see (the messages on the screen, and what to do about each, are on [When something goes wrong with an app](./app-works-trouble.md#deploying-is-refused)):
 
 | Code                                                               | Meaning                                                                                                                                                                                                                                                                            |
 | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -130,6 +136,12 @@ The preconditions you are most likely to see:
 A Deployment is carried out by a worker that talks to the cluster, never by the API process. In production that worker must be **attested** as isolated — an operator sets `EVER_WORKS_APPS_CLUSTER_WORKER_ISOLATED=true` (default `false`) to state that it has no route to internal networks. Until then every deploy request answers `422 worker_not_isolated` and creates nothing. Outside production the worker is always treated as attested. A job runtime that can run the App deploy job is also required.
 
 **Today:** the deploy route evaluates the preconditions above and, when they pass, dispatches the Deployment. The worker re-checks them when it picks the Deployment up, skipping the isolated-worker step only for the Deployment that holds the App Work's deploy lock, and then applies it to the cluster.
+
+## Is the app up?
+
+The App Work's **Overview** answers this at the top, in the **App status** card: the state (Live, Degraded, Down, Can't reach your cluster, Paused), the app's address, when the cluster was last checked, how many copies of each component are ready, and the **Source** link when the license asks for one. The card turns red when the app is down, and names a component that ran out of memory in the last 24 hours. An app that was never deployed shows one line and the way to the **Deploy** tab, where the full picture and every action are.
+
+The card is read when the page loads. Everyone who can open the App Work sees it; the link to the Deploy tab is shown to members who can deploy.
 
 ## Addresses
 

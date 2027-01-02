@@ -51,6 +51,7 @@ import {
 export {
     buildOutboundHeaders,
     replyHeadersFor,
+    replyRecipientsOf,
     threadingFieldsOf,
     type EmailThreadingFields,
 } from './email-threading';

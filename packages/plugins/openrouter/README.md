@@ -10,7 +10,7 @@ OpenRouter AI provider plugin for Ever Works platform
 | Category     | `ai-provider`   |
 | Capabilities | `ai-provider`   |
 | Author       | Ever Works Team |
-| License      | AGPL-3.0        |
+| License      | Apache-2.0      |
 | Built-in     | yes             |
 | Auto-enable  | yes             |
 
@@ -113,4 +113,4 @@ pnpm --filter @ever-works/openrouter-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

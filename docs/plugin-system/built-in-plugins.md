@@ -865,7 +865,7 @@ Extract text from Office documents — Word `.docx`, Excel `.xlsx`, PowerPoint `
 
 When a source URL points at an Office document, the content-extractor facade delegates to this plugin: it downloads the file behind an SSRF guard and the byte cap, writes it to a private temp file, opens it with OfficeCLI, and always cleans up the temp file and the OfficeCLI resident afterwards.
 
-The bundled OfficeCLI binary and SDK are Apache-2.0; the Ever Works wrapper is AGPL-3.0. See `packages/plugins/officecli-extractor/README.md` for the full attribution notice.
+The bundled OfficeCLI binary and SDK are Apache-2.0; the Ever Works wrapper is Apache-2.0 too. See `packages/plugins/officecli-extractor/README.md` for the full attribution notice.
 
 ## Data Source
 
@@ -1572,16 +1572,17 @@ Metrics plugins implement the read-only `metrics-provider` capability. The `Metr
 
 **Settings:**
 
-| Plugin                     | Setting              | Required | Default                  | Environment variable                    | Description                                                     |
-| -------------------------- | -------------------- | -------- | ------------------------ | --------------------------------------- | --------------------------------------------------------------- |
-| `stripe-metrics`           | `secretKey`          | Yes      | —                        | `STRIPE_SECRET_KEY`                     | Stripe secret key (a restricted `rk_...` key is recommended)    |
-| `stripe-metrics`           | `currency`           | No       | `usd`                    | —                                       | Lowercase ISO-4217 code metric values are reported in           |
-| `google-analytics-metrics` | `propertyId`         | Yes      | —                        | `GOOGLE_ANALYTICS_PROPERTY_ID`          | Numeric GA4 property id; `properties/123456789` also accepted   |
-| `google-analytics-metrics` | `serviceAccountJson` | Yes      | —                        | `GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON` | Full JSON service-account key file (secret)                     |
-| `posthog-metrics`          | `projectId`          | Yes      | —                        | `POSTHOG_PROJECT_ID`                    | Numeric project id                                              |
-| `posthog-metrics`          | `personalApiKey`     | Yes      | —                        | `POSTHOG_PERSONAL_API_KEY`              | Personal API key (secret)                                       |
-| `posthog-metrics`          | `apiHost`            | No       | `https://us.posthog.com` | —                                       | EU Cloud is `https://eu.posthog.com`; self-hosted URLs work too |
-| `custom-http-metrics`      | `endpoints`          | Yes      | —                        | —                                       | Array of endpoint definitions (below)                           |
+| Plugin                     | Setting              | Required | Default                  | Environment variable                    | Description                                                      |
+| -------------------------- | -------------------- | -------- | ------------------------ | --------------------------------------- | ---------------------------------------------------------------- |
+| `stripe-metrics`           | `secretKey`          | Yes      | —                        | `STRIPE_SECRET_KEY`                     | Stripe secret key (a restricted `rk_...` key is recommended)     |
+| `stripe-metrics`           | `currency`           | No       | `usd`                    | —                                       | Lowercase ISO-4217 code metric values are reported in            |
+| `google-analytics-metrics` | `propertyId`         | Yes      | —                        | `GOOGLE_ANALYTICS_PROPERTY_ID`          | Numeric GA4 property id; `properties/123456789` also accepted    |
+| `google-analytics-metrics` | `serviceAccountJson` | Yes      | —                        | `GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON` | Full JSON service-account key file (secret)                      |
+| `posthog-metrics`          | `projectId`          | Yes      | —                        | `POSTHOG_PROJECT_ID`                    | Numeric project id                                               |
+| `posthog-metrics`          | `personalApiKey`     | Yes      | —                        | `POSTHOG_PERSONAL_API_KEY`              | Personal API key (secret)                                        |
+| `posthog-metrics`          | `apiHost`            | No       | `https://us.posthog.com` | —                                       | EU Cloud is `https://eu.posthog.com`; self-hosted URLs work too  |
+| `posthog-metrics`          | `conversionEvent`    | No       | —                        | —                                       | Event that counts as a conversion; adds the `conversions` metric |
+| `custom-http-metrics`      | `endpoints`          | Yes      | —                        | —                                       | Array of endpoint definitions (below)                            |
 
 A `custom-http-metrics` endpoint entry:
 

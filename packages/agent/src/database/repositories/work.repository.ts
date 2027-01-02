@@ -21,7 +21,11 @@ import { WorkProposal } from '../../entities/work-proposal.entity';
 import { WorkGenerationHistory } from '../../entities/work-generation-history.entity';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { config } from '../../config';
-import { GenerateStatusType, type StateBeforeStart } from '../../entities/types';
+import {
+    GenerateStatusType,
+    type CommunityPrState,
+    type StateBeforeStart,
+} from '../../entities/types';
 import { redactGenerationText } from '../../utils/error-text-redaction';
 import { GENERATION_START_LEASE_MS, stateBeforeStart } from '../../works/generation-start';
 import { hasRepositoryRole } from '../../works/repository-work-guard';
@@ -1222,6 +1226,15 @@ export class WorkRepository {
         return row?.importedFromOwner ?? null;
     }
 
+    /** The person's Works of this short name, under any owner or none, the oldest first. */
+    async findAllByUserAndSlug(userId: string, slug: string): Promise<Work[]> {
+        return this.repository.find({
+            where: { userId, slug },
+            relations: ['user'],
+            order: { createdAt: 'ASC' },
+        });
+    }
+
     /** How many of the person's Works have this short name, under any owner. */
     async countByUserAndSlug(userId: string, slug: string): Promise<number> {
         return this.repository.count({ where: { userId, slug } });
@@ -1387,6 +1400,16 @@ export class WorkRepository {
             order: { id: 'ASC' },
         });
         return rows.map((w) => w.id);
+    }
+
+    /** Those of `ids` this user created. */
+    async findIdsCreatedBy(userId: string, ids: string[]): Promise<string[]> {
+        if (ids.length === 0) return [];
+        const rows = await this.repository.find({
+            where: { id: In(ids), userId },
+            select: { id: true },
+        });
+        return rows.map((work) => work.id);
     }
 
     /**
@@ -1837,6 +1860,34 @@ export class WorkRepository {
             where: { communityPrEnabled: true, pausedAt: IsNull() },
             relations: ['user'],
         });
+    }
+
+    /**
+     * Notes when the community pull requests of a Work were looked at and what stopped the look.
+     * It is written every hour for Works nobody edited, so it keeps `updatedAt`. The state is
+     * read again here: the caller may hold one from before another check.
+     */
+    async noteCommunityPrCheck(
+        id: string,
+        check: Pick<CommunityPrState, 'lastCheckedAt' | 'lastError'>,
+    ): Promise<void> {
+        const work = await this.repository.findOne({
+            where: { id },
+            select: { id: true, communityPrState: true },
+        });
+        if (!work) return;
+
+        const savedState = work.communityPrState ?? { processedPrNumbers: [], totalItemsAdded: 0 };
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        await this.repository
+            .createQueryBuilder()
+            .update(Work)
+            .set({
+                communityPrState: { ...savedState, ...check },
+                updatedAt: () => keepUpdatedAt,
+            })
+            .where('id = :id', { id })
+            .execute();
     }
 
     /**

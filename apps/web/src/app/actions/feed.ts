@@ -1,6 +1,12 @@
 'use server';
 
-import type { FeedActorsDto, FeedPageDto } from '@ever-works/contracts';
+import type {
+    FeedActorsDto,
+    FeedAwaySummaryResponseDto,
+    FeedPageDto,
+    FeedSeenDto,
+    FeedSeenRequestDto,
+} from '@ever-works/contracts';
 import { feedAPI, type GetFeedPageParams } from '@/lib/api/feed';
 import { ApiResponseError } from '@/lib/api/server-api';
 // Security: defense-in-depth authn guard, mirroring actions/activity-log.ts.
@@ -56,5 +62,63 @@ export async function getFeedActors(
     } catch (error) {
         console.error('Failed to get the live feed agents:', error);
         return { success: false, error: 'load-failed' };
+    }
+}
+
+/** How many entries are new, or `null` when nobody is signed in or the API did not answer. */
+export async function getFeedUnseenCount(): Promise<number | null> {
+    const user = await getAuthFromCookie();
+    if (!user) return null;
+
+    try {
+        const seen = await feedAPI.unseen();
+        return seen.unseenCount;
+    } catch (error) {
+        console.error('Failed to count new live feed entries:', error);
+        return null;
+    }
+}
+
+export async function markFeedSeen(
+    request: FeedSeenRequestDto,
+): Promise<FeedActionResult<FeedSeenDto>> {
+    const user = await getAuthFromCookie();
+    if (!user) {
+        redirect(ROUTES.AUTH_LOGIN);
+    }
+
+    try {
+        return { success: true, data: await feedAPI.markSeen(request) };
+    } catch (error) {
+        console.error('Failed to mark the live feed as seen:', error);
+        return { success: false, error: 'load-failed' };
+    }
+}
+
+export async function getFeedAwaySummary(): Promise<FeedActionResult<FeedAwaySummaryResponseDto>> {
+    const user = await getAuthFromCookie();
+    if (!user) {
+        redirect(ROUTES.AUTH_LOGIN);
+    }
+
+    try {
+        return { success: true, data: await feedAPI.awaySummary() };
+    } catch (error) {
+        console.error('Failed to get the live feed away summary:', error);
+        return { success: false, error: 'load-failed' };
+    }
+}
+
+export async function dismissFeedAwaySummary(): Promise<void> {
+    const user = await getAuthFromCookie();
+    if (!user) {
+        redirect(ROUTES.AUTH_LOGIN);
+    }
+
+    try {
+        await feedAPI.dismissAwaySummary();
+    } catch (error) {
+        // The card is already closed on screen; at worst it comes back on the next load.
+        console.error('Failed to close the live feed away summary:', error);
     }
 }

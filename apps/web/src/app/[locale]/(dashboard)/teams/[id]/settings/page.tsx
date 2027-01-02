@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { teamsAPI, type Team } from '@/lib/api/teams';
 import { agentsAPI, type Agent } from '@/lib/api/agents';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { TeamSettingsClient } from '@/components/teams/TeamSettingsClient';
 
 /**
@@ -11,7 +12,7 @@ import { TeamSettingsClient } from '@/components/teams/TeamSettingsClient';
  */
 export default async function TeamSettingsPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const orgs = await teamsAPI.listOrganizations();
+    const orgs = await teamsAPI.readOrganizations().catch(notFoundOrThrow);
     if (orgs.length === 0) notFound();
     const org = orgs[0];
 

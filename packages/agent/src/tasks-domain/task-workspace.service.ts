@@ -43,6 +43,7 @@ import { RepoConnectionRepository } from '../database/repositories/repo-connecti
 import type { AgentRepoAttachment } from '../entities/agent-repo-attachment.entity';
 import type { RepoConnectionProvider } from '../entities/repo-connection.entity';
 import { WorkspaceFacadeService } from '../facades/workspace.facade';
+import type { WorkspaceHandle } from '@ever-works/plugin';
 import { GitFacadeService, MergePolicyRefusedError } from '../facades/git.facade';
 import { TASK_STATUS_TRANSITIONS, TaskTransitionService } from './task-transition.service';
 import { TaskChatService } from './task-chat.service';
@@ -1629,7 +1630,7 @@ export class TaskWorkspaceService {
             { task, userId: input.userId, agentId: input.agentId },
             `${reason}\n\n${consequence}`,
         );
-        await this.transitionTask(task, TaskStatus.BLOCKED);
+        await this.transitionTask(task, TaskStatus.BLOCKED, input.agentId);
         this.logger.warn(`Task ${task.id}: mount ${input.repositoryId} refused by a change guard.`);
         return {
             repositoryId: input.repositoryId,
@@ -1846,15 +1847,9 @@ export class TaskWorkspaceService {
             (work.taskIsolationBaseBranch && work.taskIsolationBaseBranch.trim()) ||
             repository.defaultBranch;
 
-        const handle = {
-            path: workspace.cwd,
-            baseSha: workspace.baseSha,
-            reused: workspace.reused,
-            branch: workspace.branch,
-            bindingKey: task.id,
-        };
+        const handle = workspaceHandleOf(task, workspace);
         const facadeOptions = { userId, workId: work.id };
-        const commitMessage = `feat(task): ${task.slug} agent run output`;
+        const commitMessage = runCommitMessage(task);
 
         // APW-08 T17 — an App Work whose change gate is bound is JUDGED BEFORE
         // anything is pushed: commit locally, judge that exact commit, then
@@ -2007,7 +2002,7 @@ export class TaskWorkspaceService {
                     'Send a message here (or use Resolve conflicts) to re-run with a rebase onto the fresh base.',
                 ].join('\n'),
             );
-            await this.transitionTask(task, TaskStatus.BLOCKED);
+            await this.transitionTask(task, TaskStatus.BLOCKED, input.agentId);
             return { outcome: 'conflict', conflictPaths: simulation.conflictPaths };
         }
 
@@ -2051,7 +2046,7 @@ export class TaskWorkspaceService {
             // The same tail as a newly opened pull request, minus opening it:
             // the run's work is reviewable again, and the merge question is
             // asked for the commits now on the pull request.
-            await this.transitionTask(task, TaskStatus.IN_REVIEW);
+            await this.transitionTask(task, TaskStatus.IN_REVIEW, input.agentId);
             this.logger.log(
                 `Task ${task.id} already has PR #${existingPullRequest.number}; push of ${workspace.branch} recorded without opening another.`,
             );
@@ -2098,16 +2093,66 @@ export class TaskWorkspaceService {
         workspace: ProvisionedTaskWorkspace;
         runId?: string;
     }): Promise<UnfinishedRunWork> {
-        const mayPush = await this.unfinishedWorkMayBePushed(input.task, input.agentId);
+        const run = { ...input, task: await this.currentTask(input.task) };
+        // Thrown away by a person while the run was still ending: a push would bring it back.
+        const isBranchDiscarded = run.task.branchState === 'discarded' && !run.task.branchRef;
+        if (isBranchDiscarded) return 'not-saved';
+        const isOnBranchAlready = await this.isWorkOnBranchAlready(run);
+        if (isOnBranchAlready) return 'no-changes';
+        const mayPush = await this.unfinishedWorkMayBePushed(run.task, run.agentId);
         if (!mayPush) return 'not-saved';
         const { outcome } = await this.finalizeRun({
-            ...input,
+            ...run,
             agentCanOpenPullRequests: false,
             unfinished: true,
         });
         if (outcome === 'pushed-no-pr') return 'saved';
         if (outcome === 'no-changes') return 'no-changes';
         return 'not-saved';
+    }
+
+    /**
+     * A workspace cut from the branch of an earlier run is never empty against the base, so
+     * the commit of this run is compared with the branch itself. Commits here, pushes nothing.
+     */
+    private async isWorkOnBranchAlready(run: {
+        task: Task;
+        userId: string;
+        workspace: ProvisionedTaskWorkspace;
+        runId?: string;
+    }): Promise<boolean> {
+        const { task, userId, workspace } = run;
+        if (!workspace.reused || !task.workId) return false;
+        if (!this.workspaceFacade || !this.gitFacade) return false;
+        const work = await this.works.findById(task.workId);
+        const target = work ? resolveTaskRepository(work) : null;
+        if (!work || !target) return false;
+
+        const committed = await this.workspaceFacade.finalize(
+            workspaceHandleOf(task, workspace),
+            { commitMessage: runCommitMessage(task), push: false },
+            { userId, workId: work.id },
+        );
+        await this.stampChangedFiles(run.runId, committed.changedFiles);
+        if (committed.empty) return true;
+        const branchSha = await this.gitFacade
+            .getCommitShaForRef(target.owner, target.repo, `heads/${workspace.branch}`, {
+                userId,
+                providerId: work.gitProvider,
+                workId: work.id,
+            })
+            .catch(() => null);
+        return branchSha !== null && branchSha === committed.headSha;
+    }
+
+    /** The Task as it is NOW. The row a run started with can be an hour old. */
+    private async currentTask(task: Task): Promise<Task> {
+        try {
+            return (await this.tasks.findById(task.id)) ?? task;
+        } catch {
+            // The row the run started with is the best record there is.
+            return task;
+        }
     }
 
     /**
@@ -2152,13 +2197,7 @@ export class TaskWorkspaceService {
         repo: string,
         gitOptions: { userId: string; providerId: string; workId: string },
     ): Promise<{ number: number; url: string } | undefined> {
-        let current: Task = task;
-        try {
-            current = (await this.tasks.findById(task.id)) ?? task;
-        } catch {
-            // The row the run started with is the best record there is.
-        }
-        const recorded = openPullRequestOf(current);
+        const recorded = openPullRequestOf(await this.currentTask(task));
         if (!recorded || !this.gitFacade || typeof this.gitFacade.getPullRequest !== 'function') {
             return recorded;
         }
@@ -2451,7 +2490,7 @@ export class TaskWorkspaceService {
             // Deliberately the SAME `transitionTask` helper as the
             // PR-opened branch — one transition path, agent-declared, so
             // the approver / blocker / quality gates all still hold.
-            await this.transitionTask(task, TaskStatus.IN_REVIEW);
+            await this.transitionTask(task, TaskStatus.IN_REVIEW, args.agentId);
             return { outcome: 'pushed-no-pr' };
         }
 
@@ -2490,7 +2529,7 @@ export class TaskWorkspaceService {
         // number recorded now differs from the one the Task carried (`task` is the row as it was
         // before this write). App Work Tasks only, as the run's Agent; never throws.
         await this.postPullRequestOpened(task, work, args.agentId, pr.number);
-        await this.transitionTask(task, TaskStatus.IN_REVIEW);
+        await this.transitionTask(task, TaskStatus.IN_REVIEW, args.agentId);
         this.logger.log(
             `Task ${task.id} opened PR #${pr.number} (${pr.url})` +
                 `${await this.describeMergePolicy(args.agentId, work.id)}.`,
@@ -3108,7 +3147,7 @@ export class TaskWorkspaceService {
         }
     }
 
-    private async transitionTask(task: Task, to: TaskStatus): Promise<void> {
+    private async transitionTask(task: Task, to: TaskStatus, agentId: string): Promise<void> {
         if (!this.transitions) return;
         try {
             const fresh = await this.tasks.findById(task.id);
@@ -3135,6 +3174,7 @@ export class TaskWorkspaceService {
                     // re-opened by a late finalize.
                     await this.transitions.transitionSync(fresh, to, {
                         actorType: 'agent',
+                        actorAgentId: agentId,
                         ownRunTask: true,
                     });
                 } else {
@@ -3142,6 +3182,7 @@ export class TaskWorkspaceService {
                     // (`ownRunTask`) — see `withAgentFanOutSuppressed`.
                     await this.transitions.transition(fresh, to, {
                         actorType: 'agent',
+                        actorAgentId: agentId,
                         ownRunTask: true,
                     });
                 }
@@ -3180,6 +3221,7 @@ export class TaskWorkspaceService {
         const fresh = await this.tasks.findById(task.id);
         return this.transitions.transition(fresh ?? task, TaskStatus.IN_PROGRESS, {
             force: true,
+            actorUserId: userId,
         });
     }
 
@@ -4473,7 +4515,7 @@ export class TaskWorkspaceService {
             await this.recordBranchGuardRefusal(task, body);
         }
         await this.postSystemMessage(input, body);
-        await this.transitionTask(task, TaskStatus.BLOCKED);
+        await this.transitionTask(task, TaskStatus.BLOCKED, input.agentId);
         return existingPullRequest
             ? {
                   outcome: 'blocked-by-guard',
@@ -4571,6 +4613,21 @@ export class TaskWorkspaceService {
             );
         }
     }
+}
+
+/** The workspace of a run, as the workspace provider knows it. */
+function workspaceHandleOf(task: Task, workspace: ProvisionedTaskWorkspace): WorkspaceHandle {
+    return {
+        path: workspace.cwd,
+        baseSha: workspace.baseSha,
+        reused: workspace.reused,
+        branch: workspace.branch,
+        bindingKey: task.id,
+    };
+}
+
+function runCommitMessage(task: Task): string {
+    return `feat(task): ${task.slug} agent run output`;
 }
 
 /**

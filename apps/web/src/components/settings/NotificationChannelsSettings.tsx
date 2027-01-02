@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import type { NotificationChannel } from '@/lib/api/notification-channels';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     createNotificationChannel,
     sendNotificationChannelTest,
@@ -10,7 +11,10 @@ import {
     pauseNotificationChannel,
     type ChannelTestResult,
 } from '@/app/actions/notification-channels';
+import { Tooltip } from '@/components/ui/tooltip';
+import type { LostAnswer } from '@/lib/lost-answer';
 import { EditNotificationChannelDialog } from './EditNotificationChannelDialog';
+import { ChannelLastMessage } from './ChannelLastMessage';
 import { NotificationChannelDeliveriesDialog } from './NotificationChannelDeliveriesDialog';
 import { NotificationChannelFields } from './NotificationChannelFields';
 import { isFailure } from './notification-channel-deliveries';
@@ -28,7 +32,23 @@ function buttonText(isBusy: boolean, busyText: string, restText: string): string
 
 const ROW_BUTTON = 'text-sm text-muted-foreground hover:text-foreground disabled:opacity-50';
 
+/** With no room beside the name, the actions of a channel stand on a line of their own below it. */
+const NARROW_TABLE = '@max-2xl:grid @max-2xl:grid-cols-[minmax(0,1fr)_auto_auto]';
+const NARROW_GROUP = '@max-2xl:contents';
+const NARROW_ROW =
+    '@max-2xl:col-span-full @max-2xl:grid @max-2xl:grid-cols-subgrid @max-2xl:items-center';
+const NARROW_ACTIONS = '@max-2xl:col-span-full @max-2xl:pt-0';
+
 type TestState = { status: 'ok' | 'error'; message: string };
+
+/** What a test changes in its row. Without an answer the row stays as it is. */
+function changesByTest(result: ChannelTestResult | LostAnswer): Partial<NotificationChannel> {
+    const patch: Partial<NotificationChannel> = {};
+    // The failure that came with the page is no longer the last message.
+    if (result.success) patch.lastDelivery = null;
+    if ('verified' in result && result.verified !== undefined) patch.verified = result.verified;
+    return patch;
+}
 
 /**
  * EW-663 / EW-679 — Notification Channels settings UI.
@@ -38,6 +58,7 @@ type TestState = { status: 'ok' | 'error'; message: string };
  */
 export function NotificationChannelsSettings({ initialChannels }: Props) {
     const t = useTranslations('notifications-v2.channels');
+    const answerOf = useAnswerOf();
     const [channels, setChannels] = useState<NotificationChannel[]>(initialChannels);
     const [wizardOpen, setWizardOpen] = useState(false);
     const [testResults, setTestResults] = useState<Record<string, TestState>>({});
@@ -93,7 +114,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         return t('testResult.sent');
     }
 
-    function toTestState(result: ChannelTestResult): TestState {
+    function toTestState(result: ChannelTestResult | LostAnswer): TestState {
         if (result.success) {
             return { status: 'ok', message: sentText(result.status) };
         }
@@ -103,10 +124,9 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
     function handleTest(id: string) {
         setPendingTestIds((prev) => withId(prev, id, true));
         startTransition(async () => {
-            const result = await sendNotificationChannelTest(id);
+            const result = await answerOf(sendNotificationChannelTest(id), { canRepeat: true });
             setTestResults((prev) => ({ ...prev, [id]: toTestState(result) }));
-            // The failure that came with the page is no longer the last message.
-            if (result.success) changeChannel(id, { lastDelivery: null });
+            changeChannel(id, changesByTest(result));
             setPendingTestIds((prev) => withId(prev, id, false));
         });
     }
@@ -150,7 +170,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         setPendingRemoveIds((prev) => withId(prev, id, true));
         clearRowError(id);
         startTransition(async () => {
-            const result = await deleteNotificationChannel(id);
+            const result = await answerOf(deleteNotificationChannel(id));
             if (result.success) {
                 setChannels((prev) => prev.filter((c) => c.id !== id));
                 clearTestResult(id);
@@ -175,7 +195,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                 </div>
                 <button
                     type="button"
-                    className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+                    className="shrink-0 whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
                     onClick={() => setWizardOpen(true)}
                 >
                     {t('addChannel')}
@@ -187,17 +207,17 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                     <p className="text-sm text-muted-foreground">{t('empty')}</p>
                 </div>
             ) : (
-                <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
-                        <thead className="border-b text-muted-foreground">
-                            <tr>
+                <div className="@container overflow-x-auto">
+                    <table className={`w-full text-sm ${NARROW_TABLE}`}>
+                        <thead className={`text-muted-foreground ${NARROW_GROUP}`}>
+                            <tr className={`border-b ${NARROW_ROW}`}>
                                 <th className="py-2 pe-4 text-start">{t('columns.name')}</th>
                                 <th className="py-2 pe-4 text-start">{t('columns.provider')}</th>
                                 <th className="py-2 pe-4 text-start">{t('columns.verified')}</th>
-                                <th className="py-2"></th>
+                                <th className="py-2 @max-2xl:hidden"></th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody className={NARROW_GROUP}>
                             {channels.map((c) => {
                                 const test = testResults[c.id];
                                 const rowError = rowErrors[c.id];
@@ -209,7 +229,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                 const lastFailed =
                                     !test && Boolean(c.lastDelivery && isFailure(c.lastDelivery));
                                 return (
-                                    <tr key={c.id} className="border-b">
+                                    <tr key={c.id} className={`border-b ${NARROW_ROW}`}>
                                         <td className="py-2 pe-4 font-medium">
                                             <span className="flex flex-wrap items-center gap-x-2">
                                                 {c.name}
@@ -224,13 +244,26 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                                     {t('lastFailed')}
                                                 </span>
                                             )}
+                                            {!test && c.lastDelivery && (
+                                                <ChannelLastMessage delivery={c.lastDelivery} />
+                                            )}
                                         </td>
                                         <td className="py-2 pe-4">{providerLabel(c.pluginId)}</td>
-                                        <td className="py-2 pe-4">{c.verified ? '✓' : '—'}</td>
-                                        <td className="py-2 text-end">
-                                            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+                                        <td className="py-2 pe-4">
+                                            {c.verified && (
+                                                <Tooltip
+                                                    content={t('verifiedHint')}
+                                                    position="left"
+                                                >
+                                                    ✓
+                                                </Tooltip>
+                                            )}
+                                            {!c.verified && '—'}
+                                        </td>
+                                        <td className={`py-2 text-end ${NARROW_ACTIONS}`}>
+                                            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 @max-2xl:justify-start @max-2xl:text-start">
                                                 {rowError && (
-                                                    <span className="text-xs text-red-600">
+                                                    <span className="basis-full text-xs text-red-600 dark:text-red-400">
                                                         ✗ {rowError}
                                                     </span>
                                                 )}
@@ -238,8 +271,8 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                                     <span
                                                         className={
                                                             test.status === 'ok'
-                                                                ? 'text-xs text-green-600'
-                                                                : 'text-xs text-red-600'
+                                                                ? 'basis-full text-xs text-green-600 dark:text-green-400'
+                                                                : 'basis-full text-xs text-red-600 dark:text-red-400'
                                                         }
                                                     >
                                                         {test.status === 'ok' ? '✓ ' : '✗ '}
@@ -285,7 +318,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50"
+                                                    className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50 dark:text-red-400 dark:hover:text-red-300"
                                                     disabled={removing}
                                                     onClick={() => handleRemove(c.id)}
                                                 >
@@ -350,6 +383,7 @@ function AddChannelWizard({
     onCreated: (channel: NotificationChannel) => void;
 }) {
     const t = useTranslations('notifications-v2.channels');
+    const answerOf = useAnswerOf();
     const [provider, setProvider] = useState<ProviderDef>(PROVIDERS[0]);
     const [name, setName] = useState('');
     const [values, setValues] = useState<Record<string, string>>({});
@@ -390,11 +424,12 @@ function AddChannelWizard({
             targetConfig[field.key] = v;
         }
         startSubmit(async () => {
-            const result = await createNotificationChannel({
+            const creation = createNotificationChannel({
                 pluginId: provider.id,
                 name: trimmedName,
                 targetConfig,
             });
+            const result = await answerOf(creation);
             if (result.success && result.channel) {
                 onCreated(result.channel);
             } else {

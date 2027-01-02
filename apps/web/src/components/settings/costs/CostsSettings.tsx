@@ -6,7 +6,7 @@ import { AlertCircle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
-import { Button } from '@/components/ui/button';
+import { WindowButton } from '@/components/settings/usage/WindowButton';
 import { ROUTES } from '@/lib/constants';
 import { formatCents } from '@/lib/api/credits.shared';
 import {
@@ -159,7 +159,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
     const dataUnavailable = !summary && !daily && !byAgent && !byModel && !topRuns;
 
     return (
-        <div className="space-y-8" data-testid="costs-settings">
+        <div className="@container space-y-8" data-testid="costs-settings">
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                     <h2 className="text-xl font-semibold text-text dark:text-text-dark mb-2">
@@ -177,16 +177,14 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                     data-testid="costs-window-bar"
                 >
                     {COSTS_WINDOW_DAYS.map((days) => (
-                        <Button
+                        <WindowButton
                             key={days}
-                            variant={windowDays === days ? 'primary' : 'secondary'}
-                            className={cn('text-xs px-3 py-1')}
-                            data-testid={`costs-window-${days}`}
-                            aria-pressed={windowDays === days}
+                            isChosen={windowDays === days}
+                            testId={`costs-window-${days}`}
                             onClick={() => handleWindowChange(days)}
                         >
                             {t('window.days', { days })}
-                        </Button>
+                        </WindowButton>
                     ))}
                 </div>
             </div>
@@ -244,7 +242,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
             </Panel>
 
             {/* ── By agent / by model ─────────────────────────────── */}
-            <div className="grid gap-4 @3xl/main:grid-cols-2">
+            <div className="grid gap-4 @4xl:grid-cols-2" data-testid="costs-breakdowns">
                 <Panel title={t('panels.byAgent')}>
                     {byAgent && byAgent.rows.length > 0 ? (
                         <div className="overflow-x-auto">

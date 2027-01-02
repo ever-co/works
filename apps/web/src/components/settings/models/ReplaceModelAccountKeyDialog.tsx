@@ -11,6 +11,7 @@ import {
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { CredentialFields, filledCredentials } from './CredentialFields';
 import { ModelAccountDialog } from './ModelAccountDialog';
+import { isUnchecked, mayBeSavedUnchecked } from './model-accounts.shared';
 import { useRefusalMessage } from './use-refusal-message';
 
 interface ReplaceModelAccountKeyDialogProps {
@@ -33,26 +34,35 @@ export function ReplaceModelAccountKeyDialog({
     const refusalMessage = useRefusalMessage();
     const [credentials, setCredentials] = useState<Record<string, string>>({});
     const [error, setError] = useState<string | null>(null);
+    const [couldNotCheck, setCouldNotCheck] = useState(false);
     const [pending, startTransition] = useTransition();
     const providerName = provider.providerName;
 
-    const submit = () => {
+    const replace = (saveUnchecked: boolean) => {
         const filled = filledCredentials(credentials);
         if (Object.keys(filled).length === 0) {
             setError(t('errors.missingKey'));
             return;
         }
         setError(null);
+        setCouldNotCheck(false);
         startTransition(async () => {
             try {
-                const result = await replaceModelAccountKeyAction(account.id, filled);
+                const result = await replaceModelAccountKeyAction(account.id, {
+                    credentials: filled,
+                    ...(saveUnchecked ? { saveUnchecked } : {}),
+                });
                 if (!result.success) {
+                    setCouldNotCheck(mayBeSavedUnchecked(result.refusal));
                     const context = { providerName, accountName: account.label };
                     setError(refusalMessage(result.refusal, context));
                     onRefused(result.refusal);
                     return;
                 }
-                toast.success(t('messages.replaced', { provider: providerName }));
+                const message = isUnchecked(result.data)
+                    ? 'messages.replacedUnchecked'
+                    : 'messages.replaced';
+                toast.success(t(message, { provider: providerName }));
                 onReplaced(result.data);
             } catch (failure) {
                 setError(readableErrorMessage(failure, t('errors.generic')));
@@ -60,9 +70,9 @@ export function ReplaceModelAccountKeyDialog({
         });
     };
 
-    const submitLabel = pending
-        ? t('add.checking', { provider: providerName })
-        : t('replace.submit');
+    const idleLabel = couldNotCheck ? t('actions.tryAgain') : t('replace.submit');
+    const submitLabel = pending ? t('add.checking', { provider: providerName }) : idleLabel;
+    const saveAnyway = { label: t('actions.saveUnchecked'), onClick: () => replace(true) };
 
     return (
         <ModelAccountDialog
@@ -70,7 +80,8 @@ export function ReplaceModelAccountKeyDialog({
             submitLabel={submitLabel}
             pending={pending}
             error={error}
-            onSubmit={submit}
+            alternative={couldNotCheck ? saveAnyway : null}
+            onSubmit={() => replace(false)}
             onClose={onClose}
         >
             <p className="text-sm text-text-muted dark:text-text-muted-dark">

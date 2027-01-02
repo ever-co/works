@@ -78,11 +78,35 @@ describe('AgentIdentityCard', () => {
         expect(await screen.findByRole('dialog')).toBeTruthy();
     });
 
+    it('keeps the title with the name, the buttons follow', () => {
+        show(identityOf('active', { reason: 'idle' }));
+
+        const title = screen.getByText('Writer');
+        const pause = screen.getByTestId('agent-card-pause');
+        const order = title.compareDocumentPosition(pause);
+        expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('breaks a word of the title that is wider than a phone', () => {
+        show(identityOf('active', { reason: 'idle' }));
+
+        expect(screen.getByText('Writer')).toHaveClass('break-words', 'sm:truncate');
+    });
+
     it('says that Level and Personality are not set', () => {
         show(identityOf('active', {}));
 
         expect(screen.getByText('Level not set')).toBeTruthy();
         expect(screen.getByText('No personality set')).toBeTruthy();
+    });
+
+    it('says once that an active Agent stands still at its cap, with nothing to resume', () => {
+        const status: Partial<AgentStatusDto> = { reason: 'stoppedAtACap', capScope: 'agent' };
+        show(identityOf('active', status));
+
+        expect(screen.getByText('Stopped at a spending cap')).toBeTruthy();
+        expect(screen.queryByText('Active')).toBeNull();
+        expect(screen.getByTestId('agent-card-pause')).toBeTruthy();
     });
 
     it('lists what waits while the Agent is paused, and lets it through on resume', async () => {
@@ -129,7 +153,7 @@ describe('AgentIdentityCard', () => {
 
         expect(await screen.findByRole('link', { name: 'Check the links' })).toBeTruthy();
         expect(screen.getByText('Still waiting after the last resume')).toBeTruthy();
-        expect(screen.getByText(/Pause Nora and resume it/)).toBeTruthy();
+        expect(screen.getByText(/To start them now, pause Nora and resume it\./)).toBeTruthy();
         expect(screen.queryByTestId('agent-held-resume')).toBeNull();
         expect(screen.queryByText(/waiting for it to resume/)).toBeNull();
     });

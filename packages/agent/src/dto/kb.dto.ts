@@ -12,18 +12,21 @@ import {
     Matches,
     MaxLength,
     Min,
+    ValidateIf,
 } from 'class-validator';
 import {
     KB_DECISION_STATUSES,
     KB_DOCUMENT_CLASSES,
     KB_DOCUMENT_SOURCES,
     KB_DOCUMENT_STATUSES,
+    KB_INHERITANCE_MODES,
     KB_LOCK_MODES,
     KB_REVIEW_STATES,
     KbDecisionStatus,
     KbDocumentClass,
     KbDocumentSource,
     KbDocumentStatus,
+    KbInheritanceMode,
     KbLockMode,
     KbReviewState,
 } from '@ever-works/contracts';
@@ -393,6 +396,24 @@ export class CreateKbUploadDto {
     @Transform(({ value }) => value === true || value === 'true' || value === '1')
     @IsBoolean()
     autoClassify?: boolean;
+}
+
+/** A class that is left out keeps its mode. `null` is no mode, so it is refused like any other value. */
+const isGiven = (_body: unknown, value: unknown): boolean => value !== undefined;
+
+/** Body for `PATCH /api/works/:id/kb/inheritance`. */
+export class UpdateKbInheritanceDto {
+    @ValidateIf(isGiven)
+    @IsIn(KB_INHERITANCE_MODES)
+    legal?: KbInheritanceMode;
+
+    @ValidateIf(isGiven)
+    @IsIn(KB_INHERITANCE_MODES)
+    style?: KbInheritanceMode;
+
+    @ValidateIf(isGiven)
+    @IsIn(KB_INHERITANCE_MODES)
+    seo?: KbInheritanceMode;
 }
 
 export class OrgKbDocumentScopeDto {

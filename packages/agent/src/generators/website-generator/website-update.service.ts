@@ -10,6 +10,7 @@ import { withOwnCheckouts } from '../../utils/own-checkout.utils';
 import { getWorkOwner } from '../../utils/work.utils';
 import { WebsiteTemplateResolverService } from './website-template-resolver.service';
 import { templateCheckoutHasFiles } from './template-checkout.utils';
+import { addMissingStartFile, copyDeployWorkflows } from './deploy-workflow-files';
 import {
     assertNotAppWorkTemplateTarget,
     assertRepositoryRole,
@@ -23,6 +24,7 @@ import {
     websiteRepositoryTarget,
 } from '../../works/website-repository-ownership';
 import {
+    isEmptyWebsiteRepository,
     WebsiteRepositoryReads,
     type PreviousWebsiteTemplate,
     type TemplateCoordinates,
@@ -34,9 +36,38 @@ export interface WebsiteTemplateSwitch {
     readonly lastCommit: string | null;
 }
 
+/** The deploy workflows to bring up to date, and the website branch that is deployed. */
+export interface DeployWorkflowUpdate {
+    readonly branch: string;
+    readonly workflowFiles: readonly string[];
+}
+
+/** What a website got so that its hosting provider can start a deploy. */
+export interface StartFileUpdate {
+    /** The files added to what the website holds, as paths in the repository. */
+    readonly added: readonly string[];
+    /** The website had nothing on the deployed branch, so it got the template's content. */
+    readonly isFilled: boolean;
+}
+
+/** The deploy workflows to write, and how the commit describes them. */
+interface WorkflowCommit {
+    readonly branch: string;
+    readonly message: string;
+    readonly write: (templateDir: string, websiteDir: string) => Promise<string[]>;
+}
+
 type TemplateRef = { owner: string; repo: string };
 
 type CheckoutFailure = { message: string; code?: unknown; owner?: unknown; repo?: unknown };
+
+function gitOptionsOf(work: Work) {
+    return { userId: getWorkOwner(work).id, providerId: work.gitProvider, workId: work.id };
+}
+
+function websiteName(work: Work): string {
+    return `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`;
+}
 
 /**
  * A template checkout that must exist refuses with `repository_not_ready` when the branch is not on
@@ -74,6 +105,21 @@ export class WebsiteUpdateService {
         // unbound, the update writes to the repository it finds, as before.
         @Optional() private readonly workRepository?: WorkRepository,
     ) {}
+
+    /**
+     * Makes the template's branch the default branch of the website, where GitHub looks for the
+     * workflows it can start. Refuses a repository that is not this Work's, as
+     * {@link updateRepository} does, so a caller may write to the website after it.
+     */
+    async makeTemplateBranchDefault(work: Work): Promise<void> {
+        assertRepositoryRole(work, 'website');
+        assertNotAppWorkTemplateTarget(work, 'default branch update');
+
+        const workOwner = getWorkOwner(work);
+        const template = await this.websiteTemplateResolver.resolveForWork(work);
+        await this.assertOwnWebsiteRepository(work, workOwner.id, template);
+        await this.ensureTemplateDefaultBranch(work, workOwner.id);
+    }
 
     private async ensureTemplateDefaultBranch(work: Work, userId: string): Promise<void> {
         const template = await this.websiteTemplateResolver.resolveForWork(work);
@@ -218,6 +264,139 @@ export class WebsiteUpdateService {
             ...updateResult,
             branchSync: branchSync || undefined,
         };
+    }
+
+    /**
+     * Brings only the deploy workflows of the template into the website, as one commit on top of
+     * what the branch holds. For a website whose workflow is older than the platform expects:
+     * unlike {@link updateRepository} it keeps every page and every commit of the person, and a
+     * push that would drop one is refused by the Git provider.
+     *
+     * @returns whether a workflow changed.
+     */
+    async updateDeployWorkflows(
+        work: Work,
+        user: User,
+        update: DeployWorkflowUpdate,
+    ): Promise<boolean> {
+        assertRepositoryRole(work, 'website');
+        assertNotAppWorkTemplateTarget(work, 'deploy workflow update');
+
+        const template = await this.websiteTemplateResolver.resolveForWork(work);
+        await this.assertOwnWebsiteRepository(work, getWorkOwner(work).id, template);
+
+        const changed = await this.commitWorkflows(work, user, template, {
+            branch: update.branch,
+            message: 'chore: update the deploy workflow from the website template',
+            write: (templateDir, websiteDir) =>
+                copyDeployWorkflows(templateDir, websiteDir, update.workflowFiles),
+        });
+
+        const names = changed.join(', ') || 'none, they were up to date';
+        this.logger.log(
+            `Deploy workflows of ${websiteName(work)}@${update.branch} brought up to date: ${names}`,
+        );
+        return changed.length > 0;
+    }
+
+    /**
+     * Gives a website the start file of a hosting provider it was not deployed to before, as one
+     * commit on top of what the branch holds. The template's content comes only where nobody's
+     * work can be: into a repository nothing was written to, or as a branch the repository lacks.
+     */
+    async addMissingStartFile(
+        work: Work,
+        user: User,
+        update: DeployWorkflowUpdate,
+    ): Promise<StartFileUpdate> {
+        assertRepositoryRole(work, 'website');
+        assertNotAppWorkTemplateTarget(work, 'deploy start file');
+
+        const template = await this.websiteTemplateResolver.resolveForWork(work);
+        await this.assertOwnWebsiteRepository(work, getWorkOwner(work).id, template);
+
+        const isFilled = await this.fillEmptyBranch(work, user, update.branch);
+        if (isFilled) {
+            return { added: [], isFilled };
+        }
+
+        const added = await this.commitWorkflows(work, user, template, {
+            branch: update.branch,
+            message: 'chore: add the start file of the hosting provider',
+            write: (templateDir, websiteDir) =>
+                addMissingStartFile(templateDir, websiteDir, update.workflowFiles),
+        });
+        const names = added.join(', ') || 'none';
+        this.logger.log(
+            `Start files added to ${websiteName(work)}@${update.branch}, every other file kept: ${names}`,
+        );
+        // GitHub starts only workflows it finds on the default branch.
+        await this.ensureTemplateDefaultBranch(work, getWorkOwner(work).id);
+        return { added, isFilled };
+    }
+
+    /** The template's content for a branch without any; `false` when the branch is there. */
+    private async fillEmptyBranch(work: Work, user: User, branch: string): Promise<boolean> {
+        const owner = work.getRepoOwner('website');
+        const repo = work.getWebsiteRepo();
+        const gitOptions = gitOptionsOf(work);
+
+        const isEmpty = await isEmptyWebsiteRepository(this.gitFacade, owner, repo, gitOptions);
+        if (isEmpty) {
+            await this.updateRepository(work, user);
+            return true;
+        }
+
+        const branches = await this.gitFacade.listBranches(owner, repo, gitOptions);
+        const isThere = branches.some(({ name }) => name === branch);
+        if (isThere) {
+            return false;
+        }
+        await this.branchSyncService.addMissingFromTemplate(work, user);
+        await this.ensureTemplateDefaultBranch(work, gitOptions.userId);
+        return true;
+    }
+
+    /** Writes workflows of the template into the website as one commit; answers the changed files. */
+    private async commitWorkflows(
+        work: Work,
+        user: User,
+        template: TemplateCoordinates & { readonly branch: string },
+        commit: WorkflowCommit,
+    ): Promise<string[]> {
+        const committer = work.resolveCommitter(user);
+        const website = { owner: work.getRepoOwner('website'), repo: work.getWebsiteRepo() };
+        const gitOptions = gitOptionsOf(work);
+        return withOwnCheckouts(
+            this.gitFacade,
+            `work:${work.id}:deploy-workflows`,
+            [
+                {
+                    owner: template.owner,
+                    repo: template.repo,
+                    branch: template.branch,
+                    committer,
+                    expectExisting: true,
+                },
+                { ...website, branch: commit.branch, committer, expectExisting: true },
+            ],
+            gitOptions,
+            async ([templateDir, websiteDir]) => {
+                const files = await commit.write(templateDir, websiteDir);
+                if (files.length === 0) {
+                    return files;
+                }
+                await this.gitFacade.add(work.gitProvider, websiteDir, files);
+                await this.gitFacade.commit(
+                    work.gitProvider,
+                    websiteDir,
+                    commit.message,
+                    committer,
+                );
+                await this.gitFacade.push({ dir: websiteDir }, gitOptions);
+                return files;
+            },
+        );
     }
 
     /**

@@ -24,6 +24,11 @@ export interface TermsAcceptanceClaim {
     locale: string;
 }
 
+function isSameText(document: TermsAcceptanceClaim, claim: TermsAcceptanceClaim): boolean {
+    const fields = ['documentId', 'version', 'sha256', 'locale'] as const;
+    return fields.every((field) => document[field] === claim[field]);
+}
+
 /**
  * Records terms-of-service acceptance at signup.
  *
@@ -95,6 +100,23 @@ export class TermsAcceptanceService {
                     `Terms acceptance references text that was never published: ${claim.documentId}@${claim.version}.`,
                 );
             }
+        }
+    }
+
+    /**
+     * Refuse whatever is not asked of anybody now: a document of another product, an older version.
+     *
+     * @throws BadRequestException when a claim is not exactly a document required in its locale.
+     */
+    assertClaimsAreRequired(claims: TermsAcceptanceClaim[]): void {
+        for (const claim of claims) {
+            const isRequired = this.getRequiredDocuments(claim.locale).some((document) =>
+                isSameText(document, claim),
+            );
+            if (isRequired) continue;
+            throw new BadRequestException(
+                `Only the documents required now can be accepted, and ${claim.documentId}@${claim.version} is not one of them.`,
+            );
         }
     }
 

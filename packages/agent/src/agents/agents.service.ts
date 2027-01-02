@@ -40,19 +40,20 @@ import { WorkProposal } from '../entities/work-proposal.entity';
 import { UserUpload } from '../entities/user-upload.entity';
 import { Environment } from '../entities/environment.entity';
 import { AgentRepository, type ListAgentsFilter } from '../database/repositories/agent.repository';
+import { membershipRowsOf } from './agent-target-memberships';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { addInsertionOrderTieBreak } from '../database/insertion-order';
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
-import { config } from '../config';
 import { findFreeSlug, isSameEntryName } from '../utils/free-slug';
 import { AGENT_SLUG_PREFIX } from './agent-slug';
 import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { toAgentDto, type AgentDto } from './types';
 import { computeNextHeartbeat } from './heartbeat-cron';
-import { validateScorecard } from './scorecard';
+import { agentStuckAfterMs } from './run-time-limit';
+import { toStoredScorecard, validateScorecard } from './scorecard';
 import { validateGuardrails, type AgentGuardrails } from './guardrails';
 // Merge-policy matrix (Wave 3, D4). The sanitizer is a pure contracts
 // helper (no Nest graph, no DB), so the agents module gains no runtime
@@ -60,6 +61,8 @@ import { validateGuardrails, type AgentGuardrails } from './guardrails';
 import {
     AGENT_BUDGET_CAP_CENTS_MAX,
     AGENT_INIT_SCRIPT_MAX_BYTES,
+    AGENT_RUN_TIME_LIMIT_MAX_SECONDS,
+    AGENT_RUN_TIME_LIMIT_MIN_SECONDS,
     sanitizeMergePolicyOverride,
     type MergePolicyOverride,
 } from '@ever-works/contracts';
@@ -120,6 +123,8 @@ export interface CreateAgentInput {
      * Agent, exactly as before.
      */
     lane?: string | null;
+    /** The ready-made Agent it is made from. Set by `AgentTemplatesService`, never by a request. */
+    templateSlug?: string | null;
     aiProviderId?: string | null;
     modelId?: string | null;
     maxSkillContextTokens?: number;
@@ -226,6 +231,8 @@ export interface UpdateAgentInput {
      * (hard-reject) on write.
      */
     initScript?: string | null;
+    /** How long a run of this Agent may take, in seconds; `null` uses the deployment's limit. */
+    maxRunDurationSeconds?: number | null;
 }
 
 /**
@@ -386,6 +393,23 @@ export class AgentsService {
         }
     }
 
+    /** FR-44: a changed time limit is an Agent settings change in the activity log. */
+    private async logTimeLimitChange(
+        userId: string,
+        before: Agent,
+        patch: Partial<Agent>,
+    ): Promise<void> {
+        if (patch.maxRunDurationSeconds === undefined) return;
+        const from = before.maxRunDurationSeconds ?? null;
+        const to = patch.maxRunDurationSeconds;
+        if (from === to) return;
+        await this.logLifecycle(userId, before, ActivityActionType.AGENT_UPDATED, {
+            changedFields: ['maxRunDurationSeconds'],
+            from,
+            to,
+        });
+    }
+
     /**
      * Record an `agent.*` event in its own transaction after the write
      * (`created` records without a version bump). Best-effort: logged, never
@@ -481,11 +505,7 @@ export class AgentsService {
                     ? this.agents.findRecurringTaskDrivers(userId, ids, ownershipScope)
                     : undefined,
             ),
-            this.readListFact('latest-run', () =>
-                typeof this.agents.findLatestEndedRuns === 'function'
-                    ? this.agents.findLatestEndedRuns(ids)
-                    : undefined,
-            ),
+            this.readLatestRuns(ids),
         ]);
         return rows.map((row) => {
             const next: AgentDto = { ...row };
@@ -502,6 +522,23 @@ export class AgentsService {
             }
             return next;
         });
+    }
+
+    private readLatestRuns(ids: string[]) {
+        return this.readListFact('latest-run', () => {
+            const canRead = typeof this.agents.findLatestEndedRuns === 'function';
+            if (!canRead) return undefined;
+            return this.agents.findLatestEndedRuns(ids);
+        });
+    }
+
+    /** One Agent with the last run its card in the list shows. A failed read leaves it out. */
+    private async withLatestRun(agent: AgentDto): Promise<AgentDto> {
+        const latest = await this.readLatestRuns([agent.id]);
+        if (!latest) return agent;
+        const run = latest.get(agent.id);
+        if (!run) return { ...agent, latestRun: null };
+        return { ...agent, latestRun: { status: run.status, finishedAt: run.finishedAt } };
     }
 
     private async readListFact<T>(
@@ -537,7 +574,8 @@ export class AgentsService {
         ownershipScope?: OwnershipScope,
     ): Promise<AgentDto> {
         try {
-            return await this.getOne(userId, id, ownershipScope);
+            const own = await this.getOne(userId, id, ownershipScope);
+            return await this.withLatestRun({ ...own, viewerCanManage: true });
         } catch (error) {
             if (
                 !(error instanceof NotFoundException) ||
@@ -557,7 +595,7 @@ export class AgentsService {
                 ownershipScope,
             );
             if (!shared) throw error;
-            return toAgentDto(shared);
+            return this.withLatestRun({ ...toAgentDto(shared), viewerCanManage: false });
         }
     }
 
@@ -627,6 +665,7 @@ export class AgentsService {
                 // and provisioning treats that rejection as "this lane is
                 // already filled" rather than as an error.
                 lane: input.lane ?? null,
+                templateSlug: input.templateSlug ?? null,
                 aiProviderId: input.aiProviderId ?? null,
                 modelId: input.modelId ?? null,
                 maxSkillContextTokens: input.maxSkillContextTokens ?? 4000,
@@ -670,15 +709,7 @@ export class AgentsService {
         // Agent pinned to one Work can be lent to another (see
         // `addTarget`), and the index is what those surfaces read.
         if (input.targets && input.targets.length > 0) {
-            await this.memberships.replaceForAgent(
-                created.id,
-                input.targets
-                    .filter((t) => t.type !== 'wildcard')
-                    .map((t) => ({
-                        targetType: t.type,
-                        targetId: t.id ?? null,
-                    })),
-            );
+            await this.memberships.replaceForAgent(created.id, membershipRowsOf(input.targets));
         }
 
         await this.recordAgentEvent(created.id, 'agent.created');
@@ -849,8 +880,9 @@ export class AgentsService {
                 const problem = validateScorecard(input.scorecard);
                 if (problem) throw new BadRequestException(problem);
             }
-            patch.scorecard =
-                input.scorecard && input.scorecard.length > 0 ? input.scorecard : null;
+            const scorecard = input.scorecard;
+            const hasMetrics = scorecard !== null && scorecard.length > 0;
+            patch.scorecard = hasMetrics ? toStoredScorecard(scorecard) : null;
         }
 
         // Merge-policy matrix (Wave 3, D4) — whole-object replace at THIS
@@ -890,20 +922,21 @@ export class AgentsService {
             }
         }
 
+        if (input.maxRunDurationSeconds !== undefined) {
+            assertValidTimeLimit(input.maxRunDurationSeconds);
+            patch.maxRunDurationSeconds = input.maxRunDurationSeconds;
+        }
+
         await this.agents.updateById(id, patch);
         await this.recordAgentEvent(id, 'agent.updated', {
             changedFields: agentDtoFieldsOf(patch),
         });
+        await this.logTimeLimitChange(userId, agent, patch);
 
         // Reconcile memberships if targets changed — every scope, for the
         // same reason `create` materializes them for every scope.
         if (input.targets !== undefined) {
-            await this.memberships.replaceForAgent(
-                id,
-                (input.targets ?? [])
-                    .filter((t) => t.type !== 'wildcard')
-                    .map((t) => ({ targetType: t.type, targetId: t.id ?? null })),
-            );
+            await this.memberships.replaceForAgent(id, membershipRowsOf(input.targets));
         }
 
         const refreshed = await this.agents.findById(id);
@@ -1314,9 +1347,8 @@ export class AgentsService {
      */
     private async isHeldByRun(agent: Agent): Promise<boolean> {
         if (!this.agentRunRepo || !agent.lastRunAt) return false;
-        const stuckTimeoutMs = config.agents.getStuckTimeoutMinutes() * 60_000;
         const claimAgeMs = Date.now() - agent.lastRunAt.getTime();
-        if (claimAgeMs >= stuckTimeoutMs) return false;
+        if (claimAgeMs >= agentStuckAfterMs(agent)) return false;
         const latestRun = await this.findLatestClaimingRun(this.agentRunRepo, agent.id);
         if (!latestRun) return false;
         const isUnfinished = UNFINISHED_RUN_STATUSES.includes(latestRun.status);
@@ -1934,6 +1966,19 @@ function agentDtoFieldsOf(patch: object): string[] {
                 .filter((field): field is string => Boolean(field)),
         ),
     ];
+}
+
+/** Defense in depth for non-HTTP callers: the API DTO already refuses these. */
+function assertValidTimeLimit(seconds: number | null): void {
+    if (seconds === null) return;
+    const isLongEnough = seconds >= AGENT_RUN_TIME_LIMIT_MIN_SECONDS;
+    const isShortEnough = seconds <= AGENT_RUN_TIME_LIMIT_MAX_SECONDS;
+    const isInRange = isLongEnough && isShortEnough;
+    if (!Number.isInteger(seconds) || !isInRange) {
+        throw new BadRequestException(
+            `maxRunDurationSeconds must be a whole number from ${AGENT_RUN_TIME_LIMIT_MIN_SECONDS} to ${AGENT_RUN_TIME_LIMIT_MAX_SECONDS}, or null for the default.`,
+        );
+    }
 }
 
 /** Defense in depth for non-HTTP callers: the API DTO already refuses these. */

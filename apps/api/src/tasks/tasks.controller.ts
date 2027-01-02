@@ -119,6 +119,7 @@ import {
     CloseTaskDeliveryDto,
     CreateTaskDto,
     DecideTaskApprovalDto,
+    AnswerTaskReviewDto,
     RejectTaskDto,
     TaskMentionCandidatesQueryDto,
     RequestTaskDeliveryFollowUpDto,
@@ -156,6 +157,7 @@ import {
  *   POST   /api/tasks/:id/approvers            add approver
  *   DELETE /api/tasks/:id/approvers/:id        remove
  *   POST   /api/tasks/:id/approval             the caller's own approve / reject
+ *   POST   /api/tasks/:id/review               the caller's own review
  *   GET    /api/tasks/:id/people               assignees, reviewers, approvers with names
  *   GET    /api/tasks/:id/mention-candidates   people and Agents to mention in the chat
  *   POST   /api/tasks/:id/blocks               add blocker
@@ -332,10 +334,8 @@ export class TasksController {
         // authenticated user. Kept immediately before the optional tail so
         // Nest treats this as a required production dependency.
         private readonly scopeContext: ScopeContextService,
-        // Tasks upgrades — per-Task activity feed. Appended LAST +
-        // @Optional() so every existing positional construction in the
-        // specs keeps compiling; the endpoint degrades to an empty feed
-        // when the module graph lacks it.
+        // No longer read: the per-Task activity comes from `TasksService.listHistory`. It stays
+        // so the parameters after it keep their places in every positional construction.
         @Optional() private readonly activityLog?: ActivityLogService,
         // Task board read model (AW-02). Appended LAST + @Optional() so every
         // existing positional construction in the specs keeps compiling; the
@@ -536,6 +536,12 @@ export class TasksController {
         description:
             "'true' attaches each row's `openDecisions: { count, firstId }`, the caller's own open decisions on the Task (`firstId` = the Inbox item that waits longest), null when nothing waits. The field is absent when they could not be read.",
     })
+    @ApiQuery({
+        name: 'involvedAgentId',
+        required: false,
+        description:
+            'Only Tasks this Agent (UUID) takes part in: as assignee, reviewer, approver or as the own Agent of the Task',
+    })
     @HttpCode(HttpStatus.OK)
     async list(
         @CurrentUser() auth: AuthenticatedUser,
@@ -570,6 +576,8 @@ export class TasksController {
         @Query('orderBy') orderBy?: string,
         // Task board: the "Waiting for you" chip of lists that are drawn as a board.
         @Query('includeDecisions') includeDecisions?: string,
+        // The Agent page's "Recent Tasks". Appended LAST (positional specs).
+        @Query('involvedAgentId', new ParseUUIDPipe({ optional: true })) involvedAgentId?: string,
     ) {
         const deliveryStates = this.parseDeliveryStateList(deliveryState);
         const filter: ListTasksFilter = {
@@ -588,6 +596,7 @@ export class TasksController {
             includeHidden: includeHidden === 'true',
             ...(deliveryStates ? { deliveryState: deliveryStates } : {}),
             ...(orderBy === 'createdAt' ? { orderBy: 'createdAt' as const } : {}),
+            ...(involvedAgentId ? { involvedAgentId } : {}),
             limit: limit ? Math.min(200, Math.max(1, parseInt(limit, 10) || 50)) : 50,
             offset: offset ? Math.max(0, parseInt(offset, 10) || 0) : 0,
         };
@@ -779,7 +788,7 @@ export class TasksController {
     @Get('board')
     @ApiOperation({
         summary:
-            "Task board: each column with its TRUE total under the filters and its first page of cards. Order: sort=priority (default; stalled first, then p0 → p4, then oldest update) or sort=updated (most recently updated first). Done / Cancelled: terminalWindowDays (default 7, clamped 1..90) or 'all' for every completed Task. Each card carries `openDecisions` (the caller's own open decisions on it) and `counters.waitingOnYou` is the number of Tasks that have any, null when it could not be counted.",
+            "Task board: each column with its TRUE total under the filters and its first page of cards. Order: sort=priority (default; stalled first, then p0 → p4, then oldest update) or sort=updated (most recently updated first). Done / Cancelled: terminalWindowDays (default 7, clamped 1..90) or 'all' for every completed Task. Each card carries `openDecisions` (the caller's own open decisions on it) and `counters.waitingOnYou` is the number of Tasks that have any, null when it could not be counted. A card also carries `subtasks` (`{ done, total }` of its direct sub-tasks) and `parent` (the Task it is a sub-task of); includeRecurring=true adds `recurring`, the recurring Tasks with their rhythm and next run.",
     })
     @HttpCode(HttpStatus.OK)
     async board(@CurrentUser() auth: AuthenticatedUser, @Query() query: TaskBoardQueryDto) {
@@ -840,16 +849,15 @@ export class TasksController {
         summary:
             'Re-litigation guard — settled decisions this Task appears to re-open (advisory, never blocking).',
         description:
-            "Deterministic term-overlap check (`term-overlap/v1`, no LLM) of the Task's title + description against the `class=decision, status=accepted` documents in the Task's Work Knowledge Base. Owner-scoped: a Task the caller does not own 404s, and every candidate read goes through the KB service's own view gate. Returns `{ conflicts, scanned, heuristic }`; an empty `conflicts` array is the normal case.",
+            "Deterministic term-overlap check (`term-overlap/v1`, no LLM) of the Task's title + description against the `class=decision, status=accepted` documents in the Task's Work Knowledge Base. For everyone who may read the Task (404 for anybody else), and every candidate read goes through the KB service's own view gate. Returns `{ conflicts, scanned, heuristic }`; an empty `conflicts` array is the normal case.",
     })
     @HttpCode(HttpStatus.OK)
     async decisionConflictsForTask(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
     ) {
-        // Owner scope + existence: `getOne` throws NotFound for a Task
-        // the caller doesn't own (no 403 existence leak).
-        const task = await this.service.getOne(auth.userId, id, this.scopeContext.getScope());
+        // A Task the caller may not read throws NotFound (no 403 existence leak).
+        const task = await this.service.getReadable(auth.userId, id, this.scopeContext.getScope());
         return this.decisionConflicts.checkIntent({
             workId: task.workId ?? null,
             userId: auth.userId,
@@ -938,7 +946,7 @@ export class TasksController {
     @Get(':id/subtasks')
     @ApiOperation({
         summary:
-            'Sub-tasks of this Task with their agent assignees and approval gate state (checklist projection). Owner-scoped: a Task the caller does not own 404s.',
+            'Sub-tasks of this Task with their agent assignees and approval gate state (checklist projection), for everyone who may read the Task (404 for anybody else). A sub-task the caller may not read is left out of the list and of its counts.',
     })
     @HttpCode(HttpStatus.OK)
     async listSubtasks(
@@ -1092,7 +1100,7 @@ export class TasksController {
     @Get(':id/activity')
     @ApiOperation({
         summary:
-            'Activity rows for this Task (created / updated / transitioned / run dispatches), newest first. Owner-scoped: a Task the caller does not own 404s.',
+            'What everybody did to this Task (created / updated / transitioned / people asked / run dispatches), newest first, each row with its `actor`. For everyone who may read the Task; any other Task 404s. The rows of other people come without the values of `details` that hold a text.',
     })
     @ApiQuery({ name: 'limit', required: false, description: 'Page size (default 25, max 100)' })
     @ApiQuery({ name: 'offset', required: false, description: 'Pagination offset (default 0)' })
@@ -1103,19 +1111,11 @@ export class TasksController {
         @Query('limit') limit?: string,
         @Query('offset') offset?: string,
     ) {
-        // 404-no-leak gate before any activity row is read.
-        await this.service.getOne(auth.userId, id, this.scopeContext.getScope());
-        if (!this.activityLog) {
-            return { data: [], meta: { total: 0 } };
-        }
-        const { activities, total } = await this.activityLog.findResourceEvents({
-            userId: auth.userId,
-            resourceType: 'task',
-            resourceId: id,
+        const page = {
             limit: limit ? Math.min(100, Math.max(1, parseInt(limit, 10) || 25)) : 25,
             offset: offset ? Math.max(0, parseInt(offset, 10) || 0) : 0,
-        });
-        return { data: activities, meta: { total } };
+        };
+        return this.service.listHistory(auth.userId, id, page, this.scopeContext.getScope());
     }
 
     @Delete(':id/recurring')
@@ -1191,15 +1191,22 @@ export class TasksController {
         // triggers stays: the `→ in_review` reviewer stage (a review must still
         // happen before any merge) and the dependents' cascade on done. It
         // moves as an AGENT, so the red-gate refusal on `→ in_review` applies.
+        // The Agent of the run is only named by it, no gate reads it.
+        const runAgentId = fleetRunBindingOf(req)?.agentId;
+        const runActor: { actorAgentId?: string } = {};
+        if (runAgentId) runActor.actorAgentId = runAgentId;
         const runTokenOptions = isFleetRunRequest(req)
-            ? { suppressAgentFanOut: true, actorType: 'agent' as const }
+            ? { suppressAgentFanOut: true, actorType: 'agent' as const, ...runActor }
             : {};
         if (body.mode === 'sync') {
+            // Without `X-Act-As-User` the move is the other system's, not its key owner's.
+            const syncedFor: { actorUserId?: string | null } = {};
+            if (auth.integration) syncedFor.actorUserId = auth.integration.actAsUserId;
             const result = await this.service.syncTransition(
                 auth.userId,
                 id,
                 body.to,
-                { force: body.force === true, ...runTokenOptions },
+                { force: body.force === true, ...runTokenOptions, ...syncedFor },
                 this.scopeContext.getScope(),
             );
             return result.task;
@@ -1264,7 +1271,7 @@ export class TasksController {
         summary:
             "Pull-request state + CI verdict for this Task's branch — the board's review pill.",
         description:
-            'Serves the cached `prState`/`ciState`/`checks` written by the `task-pr-status-sync` cron, refreshing from the git provider only when the cache is older than the 60s floor and no failed read is backing off (single-flight per Task, so a board full of review cards makes one call per PR). A read that fails (credentials removed, a refusal, an outage) never changes the cached state: the cron retries it after as long as the PR has gone unread, from 2 minutes doubling to 6 hours, and a rate limit pauses every read made with the same credential until the provider resets its limit. Owner-scoped: a Task the caller does not own 404s. A merged or closed PR is terminal and is never re-read. `prState: not_found` means the provider has kept answering "not found" for the PR for 30 minutes counted from its first such answer (deleted, or no longer visible to the connection); this read serves it from the cache and the cron re-checks it every 6 hours. `409` when the connected git provider has no PR-status capability.',
+            'Serves the cached `prState`/`ciState`/`checks` written by the `task-pr-status-sync` cron, refreshing from the git provider only when the cache is older than the 60s floor and no failed read is backing off (single-flight per Task, so a board full of review cards makes one call per PR). A read that fails (credentials removed, a refusal, an outage) never changes the cached state: the cron retries it after as long as the PR has gone unread, from 2 minutes doubling to 6 hours, and a rate limit pauses every read made with the same credential until the provider resets its limit. For everyone who may read the Task (404 for anybody else): a read by the owner can refresh the cache, anybody else is answered from it. A merged or closed PR is terminal and is never re-read. `prState: not_found` means the provider has kept answering "not found" for the PR for 30 minutes counted from its first such answer (deleted, or no longer visible to the connection); this read serves it from the cache and the cron re-checks it every 6 hours. `409` when the connected git provider has no PR-status capability.',
     })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 120, ttl: 60_000 } })
@@ -1279,7 +1286,11 @@ export class TasksController {
         @Param('id', ParseUUIDPipe) id: string,
         @Query('refresh') refresh?: string,
     ) {
-        await this.service.getOne(auth.userId, id, this.scopeContext.getScope());
+        const task = await this.service.getReadable(auth.userId, id, this.scopeContext.getScope());
+        if (task.userId !== auth.userId) {
+            // A refresh asks the git provider with the owner's connection: the owner's to start.
+            return this.prInsights.getCachedForTask(task);
+        }
         return this.prInsights.getForTask(auth.userId, id, { refresh: refresh === 'true' });
     }
 
@@ -1288,7 +1299,7 @@ export class TasksController {
         summary: "Capped diff for this Task's pull request (or its pushed branch).",
         description: `Proxies the Work's git provider through the facade — the browser never talks to a provider API. Hard caps: ${MAX_DIFF_FILES} files and ${Math.floor(
             MAX_DIFF_BYTES / 1024,
-        )} KiB of patch text, both clamped again inside the provider contract; \`truncated\` tells the client to link out for the rest. Owner-scoped (404 for a Task the caller does not own), 404 when the Task has no branch or PR, 409 when the git provider is not connected or cannot answer.`,
+        )} KiB of patch text, both clamped again inside the provider contract; \`truncated\` tells the client to link out for the rest. For the Task's owner and the members of its Work: 404 for a Task the caller may not read, 403 \`TASK_PART_NEEDS_WORK\` for a reader who is not in the Work. Everybody reads with their own connection to the git provider: 403 \`TASK_REPOSITORY_CLOSED\` when a colleague's account cannot open the repository. 404 when the Task has no branch or PR, 409 when the git provider is not connected or cannot answer.`,
     })
     @HttpCode(HttpStatus.OK)
     // Repo content egress: this response carries the user's own source.
@@ -1311,8 +1322,13 @@ export class TasksController {
         @Query('maxFiles') maxFiles?: string,
         @Query('maxBytes') maxBytes?: string,
     ) {
-        await this.service.getOne(auth.userId, id, this.scopeContext.getScope());
-        return this.prInsights.getDiffForTask(auth.userId, id, {
+        const task = await this.service.getReadableWithWork(
+            auth.userId,
+            id,
+            this.scopeContext.getScope(),
+        );
+        return this.prInsights.getDiffForTask(task.userId, id, {
+            readerId: auth.userId,
             maxFiles: clampNumeric(maxFiles, MAX_DIFF_FILES),
             maxBytes: clampNumeric(maxBytes, MAX_DIFF_BYTES),
         });
@@ -1660,6 +1676,77 @@ export class TasksController {
         );
     }
 
+    /**
+     * A person answers their own review request. The same checks as an approval: what to change
+     * becomes part of the next run's instructions, so a run must not be able to write it.
+     */
+    @Post(':id/review')
+    @ApiOperation({
+        summary:
+            "Answer the review of a Task in review, as the signed-in person asked to review it: it looks good, or what to change. Answers the caller's own reviewer entry only, and holds no gate.",
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async answerReview(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: AnswerTaskReviewDto,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        requireHumanSession(auth, 'answer the review of a Task');
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'answer the review of a Task',
+            'a person reviews in the app.',
+        );
+        if (isAiRelayedRequest(req)) {
+            throw new ForbiddenException(
+                'An assistant cannot answer the review of a Task; the person asked to review it answers in the app.',
+            );
+        }
+        return this.service.answerReview(
+            auth.userId,
+            id,
+            { state: body.state, feedback: body.feedback },
+            this.scopeContext.getScope(),
+        );
+    }
+
+    /** A further review is a further run the owner pays for, so a run cannot ask for one. */
+    @Post(':id/agent-reviews/:reviewId/retry')
+    @ApiOperation({
+        summary:
+            'Ask an Agent once more for a review that gave no answer. It is about the newest commit and counts among the automatic reviews of the Task.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 10, ttl: 60_000 } })
+    async retryAgentReview(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('reviewId', ParseUUIDPipe) reviewId: string,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        requireHumanSession(auth, 'ask an Agent to review a Task again');
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'ask an Agent to review a Task again',
+            'the owner of the Task asks in the app.',
+        );
+        if (isAiRelayedRequest(req)) {
+            throw new ForbiddenException(
+                'An assistant cannot ask an Agent to review a Task again; the owner of the Task asks in the app.',
+            );
+        }
+        return this.service.retryAgentReview(
+            auth.userId,
+            id,
+            reviewId,
+            this.scopeContext.getScope(),
+        );
+    }
+
     @Get(':id/people')
     @ApiOperation({
         summary:
@@ -1702,7 +1789,10 @@ export class TasksController {
     }
 
     @Get(':id/attachments')
-    @ApiOperation({ summary: 'List Task attachments (FK pointers to work_knowledge_upload rows).' })
+    @ApiOperation({
+        summary:
+            'List Task attachments (FK pointers to work_knowledge_upload rows), for everyone who may read the Task. Opening a file keeps the check of the Work it lies in.',
+    })
     @HttpCode(HttpStatus.OK)
     async listAttachments(
         @CurrentUser() auth: AuthenticatedUser,
@@ -1850,13 +1940,19 @@ export class TasksController {
             teamId: query.teamId,
             agentId: query.agentId,
             goalId: query.goalId,
-            includeSubtasks: query.includeSubtasks === 'true',
+            includeSubtasks: this.parseSubtaskChoice(query.includeSubtasks),
             includeTemplates: query.includeTemplates === 'true',
+            includeRecurring: query.includeRecurring === 'true',
             includeHidden: query.includeHidden === 'true',
             includeCancelled: query.includeCancelled === 'true',
             waitingOnYou: query.waitingOnYou === 'true',
             view: normalizeRecordListView(query.view),
         };
+    }
+
+    private parseSubtaskChoice(value?: string): TaskBoardInput['includeSubtasks'] {
+        if (value === 'orphans') return value;
+        return value === 'true';
     }
 
     private parseStatusList(value?: string): TaskStatus | TaskStatus[] | undefined {
@@ -1923,7 +2019,10 @@ export class TasksController {
     }
 
     @Get(':id/spend')
-    @ApiOperation({ summary: 'Per-Task spend rollup in cents.' })
+    @ApiOperation({
+        summary:
+            'Per-Task spend rollup in cents, for the owner of the Task and the members of its Work (403 `TASK_PART_NEEDS_WORK` for any other reader).',
+    })
     @ApiQuery({ name: 'since', required: false, description: 'ISO datetime lower bound' })
     @ApiQuery({ name: 'until', required: false, description: 'ISO datetime upper bound' })
     @ApiQuery({ name: 'currency', required: false, description: "Currency code (default 'usd')" })
@@ -1935,8 +2034,8 @@ export class TasksController {
         @Query('until') until?: string,
         @Query('currency') currency?: string,
     ) {
-        // Cross-user ownership check — 404 if Task doesn't belong to user.
-        await this.service.getOne(auth.userId, id, this.scopeContext.getScope());
+        // Money follows the Work's own spending: its members read it, other readers do not.
+        await this.service.getReadableWithWork(auth.userId, id, this.scopeContext.getScope());
         const totalCents = await this.pluginUsage.getTotalSpendCentsForTask(id, {
             since: since ? new Date(since) : undefined,
             until: until ? new Date(until) : undefined,
@@ -1948,19 +2047,25 @@ export class TasksController {
     @Get(':id/cost')
     @ApiOperation({
         summary:
-            "APW-08 — what a Task cost: each of its runs (the receipt's own lines, summed, with a link to the receipt) and every usage row attributed to it.",
+            "APW-08 — what a Task cost: each of its runs (the receipt's own lines, summed, with a link to the receipt) and every usage row attributed to it. For the owner of the Task and the members of its Work (403 `TASK_PART_NEEDS_WORK` for any other reader); the containment of its runs is for the owner only.",
     })
     @HttpCode(HttpStatus.OK)
     async cost(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
     ): Promise<TaskCostView> {
-        // The same cross-account check as `:id/spend` — another account's Task is a 404.
-        const task = await this.service.getOne(auth.userId, id, this.scopeContext.getScope());
+        // The same check as `:id/spend`: a Task the caller may not read is a 404.
+        const task = await this.service.getReadableWithWork(
+            auth.userId,
+            id,
+            this.scopeContext.getScope(),
+        );
         const view = await buildTaskCostView(id, {
             usage: this.pluginUsage,
             runs: this.agentRuns ?? null,
         });
+        // The containment names the owner's own computers.
+        if (task.userId !== auth.userId) return view;
         // APW-08 T48 / T12 — the containment the Task's latest Fleet run got and the nodes that
         // hold its next run (App Work Tasks only; every other view is returned unchanged).
         return withTaskContainment(
@@ -1973,17 +2078,33 @@ export class TasksController {
     @Get(':id/delivery')
     @ApiOperation({
         summary:
-            "APW-08 — where a merged App Work change stands: merged → building → built → deploying → live (or failed / closed without deploying), with the Build, Deployment, follow-ups and the chain's timeline.",
+            "APW-08 — where a merged App Work change stands: merged → building → built → deploying → live (or failed / closed without deploying), with the Build, Deployment, follow-ups and the chain's timeline. For the owner of the Task and the members of its Work (403 `TASK_PART_NEEDS_WORK` for any other reader).",
     })
     @HttpCode(HttpStatus.OK)
     async getDelivery(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
     ): Promise<TaskDeliveryView> {
-        // Owner-scoped like `:id/cost` — another account's Task is a 404.
-        const task = await this.service.getOne(auth.userId, id, this.scopeContext.getScope());
+        // Checked like `:id/cost`: a Task the caller may not read is a 404.
+        const scope = this.scopeContext.getScope();
+        const task = await this.service.getReadableWithWork(auth.userId, id, scope);
         if (!this.delivery) return untrackedDeliveryView(task.id);
-        return this.delivery.getView(task);
+        const view = await this.delivery.getView(task);
+        if (task.userId === auth.userId) return view;
+        return this.withReadableFollowUps(view, auth.userId, scope);
+    }
+
+    /** The same chain without the follow-up Tasks the reader may not open. */
+    private async withReadableFollowUps(
+        view: TaskDeliveryView,
+        userId: string,
+        scope: OwnershipScope,
+    ): Promise<TaskDeliveryView> {
+        if (view.followUps.length === 0) return view;
+        const ids = view.followUps.map((followUp) => followUp.taskId);
+        const readable = await this.service.readableIds(userId, ids, scope);
+        const followUps = view.followUps.filter((followUp) => readable.has(followUp.taskId));
+        return { ...view, followUps };
     }
 
     @Post(':id/delivery/close')

@@ -54,4 +54,4 @@ pnpm --filter @ever-works/cli-shared dev     # tsc --watch
 
 ## License
 
-AGPL-3.0
+Apache-2.0

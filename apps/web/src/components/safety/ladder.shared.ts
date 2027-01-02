@@ -4,6 +4,7 @@ import {
     offeredRungs,
     type LadderedActionCategory,
     type ReadinessDto,
+    type ResolvedLadder,
     type ResolvedLadderEntry,
     type TrustRung,
 } from '@ever-works/contracts';
@@ -78,6 +79,11 @@ export function canGoBackToStart(entry: ResolvedLadderEntry): boolean {
     if (isNeverAvailable(entry)) return false;
     if (entry.rung === 'auto') return false;
     return compareRung(entry.defaultRung, entry.rung) <= 0;
+}
+
+/** False once the rung of this row was taken back, here or somewhere else. */
+export function isStillGranted(ladder: ResolvedLadder, entry: ResolvedLadderEntry): boolean {
+    return ladder.entries.some((row) => row.grantId === entry.grantId);
 }
 
 export function readinessOf(

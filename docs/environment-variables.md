@@ -34,6 +34,8 @@ Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser. All other var
 | `WEB_URL`         | Full URL of the web application        | `string`  | `http://localhost:3000`                       | Yes      |
 | `ALLOWED_ORIGINS` | CORS allowed origins (comma-separated) | `string`  | `http://localhost:3000,http://localhost:3001` | Yes      |
 
+When you run the [MCP server](./features/mcp-server.md) over HTTP, give the API its address too: `PUBLIC_MCP_URL`, for example `https://mcp.example.com` (`/mcp` is added when the value has no such path). **Settings → API Keys** then shows people how to connect their assistant to it. Without the setting the page says nothing about assistants, and it never names somebody else's server.
+
 The API and MCP HTTP servers also read two optional keep-alive settings (see [Keep-alive behind the ingress](./devops/kubernetes.md#keep-alive-behind-the-ingress)):
 
 | Variable                     | Description                                                                            | Type     | Default | Required |
@@ -391,6 +393,25 @@ removes expired accounts. See the [zero-friction flow runbook](./runbooks/EVER_W
 | `ANONYMOUS_STARTS_PER_HOUR`           | Temporary accounts one address may start in an hour. An IPv6 line (/64) counts as one address. A start counts once its captcha is accepted. Not a whole number above 0 means the default. Shared by all API replicas where `THROTTLER_REDIS_URL` is set.                                                                                                                                                                                                                                                                                                                                                 | `number`                     | `5`     | No       |
 | `ANONYMOUS_START_TRIES_PER_HOUR`      | How often one address may ask for a temporary account in an hour, refused captchas included. Never fewer than the starts.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `number`                     | `20`    | No       |
 | `ANONYMOUS_USER_REPO_CLEANUP_ENABLED` | What happens to the Works of an expired account. Off: the account and its Works' rows go, and their repositories, sites and DNS records stay. `true`: each Work first goes through the normal Work delete path (site and DNS record go), with its data repository only when the platform created it in `EVER_WORKS_CUSTOMERS_GITHUB_ORG` and GitHub still answers the id recorded at creation. A Work that was shared, claimed or handed over is never touched; website repositories always stay. `dry-run`: logs what `true` would delete and deletes nothing. Any other value is off. Read by the API. | `true` \| `dry-run` \| unset | off     | No       |
+
+---
+
+## Notice About New Terms of Service
+
+Off by default: an installation that sets none of these shows nothing. With all three set, every signed-in person whose
+account is older than the new version sees one strip in the dashboard, with a link to the new Terms, a link to what
+changes, **Accept** and **Later**. Accepting stores the document, its version and the time against the account.
+**Later** hides the strip for three days and blocks nothing. The strip names the day from which the new Terms apply to
+that person: 00:00 UTC once 30 full days have passed since the day the strip was first on their screen (seen on 1 January,
+they apply from 1 February). The strip is gone from then on. The API records that first day once per account and version.
+
+| Variable                      | Description                                                                                                                                                                                                               | Type     | Default | Required |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | -------- |
+| `TERMS_UPDATE_NOTICE_VERSION` | The version of the Terms of Service to announce, for example `1.2.0`. It must be the version this build of the API publishes (`GET /api/terms/required`); any other shows nothing and is named in the API's log at start. | `string` | --      | No       |
+| `TERMS_UPDATE_NOTICE_DATE`    | The day that version was published, `YYYY-MM-DD` (UTC). Nothing is shown before it. Accounts opened on or after it are left out, unless they accepted an earlier version.                                                 | `string` | --      | No       |
+| `TERMS_UPDATE_NOTICE_URL`     | The page that says what changes. A full `https` or `http` address.                                                                                                                                                        | `string` | --      | No       |
+
+The three belong together. With one missing or unreadable nothing is shown, and the API names it in its log at start.
 
 ---
 

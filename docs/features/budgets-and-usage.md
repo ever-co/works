@@ -39,7 +39,7 @@ The **Month Spend** tile on the dashboard shows your current calendar-month tota
 | `accountWideMonthlyCapCents` | Monthly cap in cents. Empty means no account-wide cap.                                                                                             |
 | `accountWideAllowOverage`    | When true (the default), the cap is advisory: you are alerted and work continues. When false, new AI calls are refused once spend reaches the cap. |
 
-Set under **Settings → Work Agent → Account-wide budgets** (**Set a monthly cap**, **Monthly spend cap (USD)**, **Allow overage past the cap (with warning)**). You get one notification a month at 80% and one at 100%; there is no separate alert-threshold setting for the account-wide cap.
+Set under **Settings → Work Agent → Account-wide budgets** (**Set a monthly cap**, **Monthly spend cap (USD)**, **Allow overage past the cap (with warning)**). You get one notification a month at 80% and one at 100%, and new ones when you change the cap and reach it again; there is no separate alert-threshold setting for the account-wide cap.
 
 With overage switched off, reaching the cap stops:
 
@@ -90,6 +90,12 @@ The card shows:
 - **Blocked** — true when the next call would refuse.
 
 If the cap is `null` (no cap set), no percentage is shown and the card just renders the current spend.
+
+### When a Work reaches its cap
+
+A Work can have a monthly cap of its own, and one for a single plugin, under **Settings → Budgets & Usage** of the Work. Without overage, a call over the cap is refused. A chat that uses the Work then names the Work, the cap and the day it starts again (the first of the next month, UTC), and its owner and managers get **Raise the cap**. Someone who may not see what the Work spends reads only that a spending cap was reached. An Agent of the Work that could not reply for this reason says so under your message.
+
+Programs that call the chat endpoint get a `402` with `error.code` `work_budget_exceeded`; the account's own cap keeps `account_budget_exceeded`.
 
 ## Billing modes
 

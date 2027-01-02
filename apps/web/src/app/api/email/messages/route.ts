@@ -19,18 +19,25 @@ export async function GET(request: NextRequest) {
     const agentId = request.nextUrl.searchParams.get('agentId') ?? '';
     const limit = request.nextUrl.searchParams.get('limit') ?? '50';
     const offset = request.nextUrl.searchParams.get('offset') ?? '0';
+    const direction = request.nextUrl.searchParams.get('direction');
+    const includeTotal = request.nextUrl.searchParams.get('includeTotal');
     if (!agentId) {
         return NextResponse.json({ error: 'agentId is required' }, { status: 400 });
     }
+
+    const query = new URLSearchParams({ agentId, limit, offset });
+    if (direction) query.set('direction', direction);
+    if (includeTotal) query.set('includeTotal', includeTotal);
 
     const headers = new Headers();
     headers.set('Authorization', `Bearer ${token}`);
 
     try {
-        const upstream = await fetch(
-            `${API_URL}/email/messages?agentId=${encodeURIComponent(agentId)}&limit=${encodeURIComponent(limit)}&offset=${encodeURIComponent(offset)}`,
-            { method: 'GET', headers, cache: 'no-store' },
-        );
+        const upstream = await fetch(`${API_URL}/email/messages?${query.toString()}`, {
+            method: 'GET',
+            headers,
+            cache: 'no-store',
+        });
         if (!upstream.ok) {
             return NextResponse.json(
                 { error: 'Failed to fetch messages' },

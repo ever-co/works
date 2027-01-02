@@ -211,6 +211,12 @@ The sync rules the platform implements:
 
 **Today:** syncs run where Trigger.dev runs background jobs. The scheduled task `app-upstream-sync-dispatcher` looks every ten minutes for App Works whose sync is due and starts one `app-upstream-sync` run for each; **Sync now** starts one straight away. Every run reads the `upstreamSync` block of your App spec afresh, and a private copy is compared and synced by the Git provider itself, as a fork is. The divergence reading and the last-sync time come from those runs. On an installation without Trigger.dev, **Sync now** is still accepted (`202`) but no sync runs, and the tab keeps showing _Divergence unknown_ and _Not synced yet_.
 
+### Pull requests you offered to the original project
+
+The **Upstream** tab of a fork lists the pull requests you opened on the original project, with their state there. Ever Works looks at each open one every 30 minutes in the first week after something happened on it, and every 6 hours after that. When the project merges or closes it, the list says **Merged** or **Closed**, one entry appears in [Activity](./activity.md), and the pull request no longer counts towards the number you may have open on one project at a time (`upstreamPullRequests.maxOpen` in the App spec, 3 by default). While it is open, the row also says how its checks are doing, including when a maintainer still has to start them.
+
+Ever Works only reads: it never merges, closes or comments on a pull request of the original project. The reads use the GitHub connection your fork was made with. While that connection is missing or expired, the list keeps the last known state and catches up once you reconnect. After 90 days without any news on a pull request, Ever Works stops looking at it and the row says so.
+
 ## Evolving the app with agents
 
 [Tasks](./tasks.md) on an App Work act on its real repository, exactly like Tasks on any other Work: each runs on its own branch ([Task Isolation](./task-isolation.md)) and ends in a pull request. What is different is that every change is judged before it can become one.
@@ -240,7 +246,8 @@ Delete it from the Work's **Settings**, or with `POST /api/works/:id/delete`. Th
 - The **original project** is never deleted.
 - A **linked** repository, and a fork you already had before the App Work adopted it, are never deleted — asking for it is refused, not ignored.
 - A fork or private copy that **this App Work created** is deleted only when you explicitly ask. Leaving the option out always means _keep it_, for every client.
-- Deleting the app's stored data needs the Work's slug typed exactly.
+- Deleting the app's stored data needs the Work's slug typed exactly. The choice is made once: while a removal is running, the dialog shows what was chosen when it started, and deleting again doesn't change it.
+- The dialog names where the app runs. When that can't be read it says so, and stored data is kept.
 - Deleting stored data — with the Work, when removing the running App (`deleteData`), or one dependency's **Delete data** — is the Work **owner's** decision, made signed in to Ever Works; see [Decisions only the Work's owner can make](./app-runtime.md#decisions-only-the-works-owner-can-make).
 
 ## Builds, deployments and addresses
@@ -255,6 +262,10 @@ An App Work appears in the [App Launcher](./app-launcher.md) as soon as it is **
 
 - [App Builds & Deployments](./app-runtime.md) — build strategies, deploy targets, addresses and what the cluster receives.
 - [App Blueprints](./app-blueprints.md) — ready-made App specs, and the `ever-works/templates` listing.
+- [Automatic set-up](./app-provisioner.md) — an agent writes the App spec when no Blueprint matches.
+- [Builds](./app-builds.md) — reading the Builds tab.
+- [Values, databases and mail](./app-env-and-dependencies.md) — the Environment and Dependencies cards.
+- [When something goes wrong with an app](./app-works-trouble.md) — every message and what to do next.
 - [App Launcher](./app-launcher.md) — the top-bar tiles live App Works appear in.
 - [Work Kinds & Capabilities](./work-kinds.md) — the `app` row, and the fail-closed chip.
 - [Creating a Work](./creating-a-work.md) — every other way to create a Work.

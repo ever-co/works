@@ -16,7 +16,7 @@ You'll see Ideas at `/ideas`. They show up from these sources:
 | **user-refresh** | You hit **Suggest more** in the Ideas section of the Dashboard (`/`).                                           |
 | **discover**     | No longer written: the discovery page that created these was removed.                                           |
 | **scheduled**    | A scheduled refresh job (account-level cadence).                                                                |
-| **user-manual**  | You typed one directly via the `+ Add` button or `/new` → Idea chip.                                            |
+| **user-manual**  | You typed one directly via the `+ Add` button or `/new` → Idea chip. The card says _Added by hand_.             |
 | **mission**      | Spawned by a [Mission](./missions.md) tick — carries a `missionId` back-reference.                              |
 | **external**     | Created by an integration connected to your account. It starts as Pending, and the integration never builds it. |
 
@@ -75,7 +75,7 @@ What happens next depends on the choice:
 | New Work, automatic build | **Build** queues the Idea and the platform creates the Work. Offered when the [Work agent and the build executor](./autonomous-operation.md) are both on.                                                          |
 | New Work, otherwise       | **Continue to the Work form** saves your choices on the Idea and opens the form on the chosen type. When you create the Work, the Idea is linked to it and the plugins you ticked are turned on before generation. |
 
-The choices stay on the Idea, so **Retry** and **Rebuild** use the same ones.
+The choices stay on the Idea, so **Retry** and **Rebuild** use the same ones. When the connection drops before the answer comes, **Check now** shows whether the build started, so you don't pay for a second one.
 
 **Builds nobody pressed** (a Mission with auto-build on) use the type the AI suggested as it is, and turn on only the recommended plugins that need no setup. Feature switches for Work types are checked in the web app, so a suggested type that is switched off there is still built when no person is involved.
 
@@ -86,6 +86,14 @@ The **Suggest more** button in the Ideas section of the Dashboard (`/`) triggers
 The refresh is **rate-limited per account**: 3 research runs a day by default (`USER_RESEARCH_MAX_RUNS_PER_DAY` on a self-hosted deployment). The button is hidden while you are at that limit or already have 6 Pending Ideas. A refresh refused for the daily limit shows _"Daily limit reached. Try again tomorrow."_
 
 Refreshes pull from your account's research context, **not** from any individual Mission. To generate Mission-specific Ideas, run a Mission tick (auto on the Mission's cron, or via **Run now**).
+
+### Turn off the research about you
+
+To suggest Ideas, the platform searches the web for your name, your email address and the accounts you sign in with. If you don't want that, turn off **Suggest Ideas from public information about me** in Settings → **Work Agent** → **Auto-generate Ideas** (`/settings/work-agent#idea-research`). The switch saves at once.
+
+While it is off, nothing is looked up and no new Ideas are suggested, on the schedule or with **Suggest more**, which then explains why and links to the switch. Ideas you write yourself and Ideas from your Missions keep coming: a Mission then works from its own text and not from what was found about you. Ideas you already have stay. What was found about you before is kept too, but it is not used until you turn the switch on again. A search that is still running when you turn it off keeps nothing of what it finds.
+
+Over the API the switch is `PUT /api/me/work-proposals/preferences` with `{ "optOut": true }`. `POST /api/me/work-proposals/refresh` then answers `{ "status": "research-off" }`, and `GET /api/me/work-proposals/status` gives `research-off` as the reason why no refresh is possible.
 
 ## Failed Ideas
 
@@ -115,7 +123,7 @@ If that Mission has [auto-build Works](./missions.md#auto-build-works) on, its I
 
 ## Files on an Idea
 
-Files in the **Attachments** section of an Idea reach the Agents that work on a Task of that Idea. They are told the name, type and size of each file and open the ones they need, just as with the [files of a Mission](./missions.md#attachments).
+Files in the **Attachments** section of an Idea reach the Agents that work on a Task of that Idea, and an Agent that belongs to the Idea on its own runs. They are told the name, type and size of each file and open the ones they need, just as with the [files of a Mission](./missions.md#attachments).
 
 ## Cost & budget
 

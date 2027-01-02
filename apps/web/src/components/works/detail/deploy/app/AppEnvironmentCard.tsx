@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { FileUp, KeyRound, Lock, Pencil, Plug, RefreshCcw } from 'lucide-react';
 import { toast } from 'sonner';
@@ -13,6 +13,7 @@ import {
     type AppEnvPatchResponse,
     type AppEnvVariableView,
 } from '@/lib/api/app-env.types';
+import { APP_ENVIRONMENT_ANCHOR } from '@/lib/works/app-environment-link';
 import { cn } from '@/lib/utils/cn';
 import { AppEnvValueDialog } from './AppEnvValueDialog';
 import { AppEnvImportDialog } from './AppEnvImportDialog';
@@ -21,6 +22,18 @@ import { AppEnvRotateDialog } from './AppEnvRotateDialog';
 /** Lane aw-ops — a generated value of the App spec's own (not a key pair's derived public half). */
 function isRotatable(entry: AppEnvVariableView): boolean {
     return entry.source === 'generate' && entry.origin !== 'derived' && entry.set;
+}
+
+function findEntry(env: AppEnvListResponse, name: string | null): AppEnvVariableView | null {
+    const found = env.entries.find((entry) => entry.name === name);
+    return found ?? null;
+}
+
+/** Whether this person can fill in the value right away. */
+function waitsForThisPerson(env: AppEnvListResponse, entry: AppEnvVariableView): boolean {
+    const canStore = env.canEdit && env.secureStorage;
+    const isOpen = entry.editable && !entry.set;
+    return canStore && isOpen;
 }
 
 type CardState =
@@ -33,6 +46,8 @@ export interface AppEnvironmentCardProps {
     workId: string;
     /** First paint from the server, or `null` when it could not be read there. */
     initialEnv?: AppEnvListResponse | null;
+    /** The value the person came for, from the address of the link they followed. */
+    askedName?: string | null;
 }
 
 /**
@@ -45,7 +60,11 @@ export interface AppEnvironmentCardProps {
  * injects it: a value set there overrides the dependency — e.g. your own SMTP server instead of the
  * in-namespace mail sink.
  */
-export function AppEnvironmentCard({ workId, initialEnv = null }: AppEnvironmentCardProps) {
+export function AppEnvironmentCard({
+    workId,
+    initialEnv = null,
+    askedName = null,
+}: AppEnvironmentCardProps) {
     const t = useTranslations('dashboard.workDetail.appDeploy.environment');
     const [state, setState] = useState<CardState>(
         initialEnv ? { kind: 'ready', env: initialEnv } : { kind: 'loading' },
@@ -70,6 +89,19 @@ export function AppEnvironmentCard({ workId, initialEnv = null }: AppEnvironment
         if (!initialEnv) void load();
     }, [initialEnv, load]);
 
+    const cardRef = useRef<HTMLElement>(null);
+    const answeredNameRef = useRef<string | null>(null);
+    useEffect(() => {
+        if (state.kind !== 'ready' || !askedName) return;
+        // Once per name: the card is read again after each save.
+        if (answeredNameRef.current === askedName) return;
+        answeredNameRef.current = askedName;
+        // The cards above are read later than this page opens and push this one down.
+        cardRef.current?.scrollIntoView?.({ block: 'start' });
+        const asked = findEntry(state.env, askedName);
+        if (asked && waitsForThisPerson(state.env, asked)) setEditing(asked);
+    }, [state, askedName]);
+
     const onSaved = (answer: AppEnvPatchResponse, action: 'saved' | 'removed') => {
         setState((previous) =>
             previous.kind === 'ready'
@@ -85,7 +117,8 @@ export function AppEnvironmentCard({ workId, initialEnv = null }: AppEnvironment
     if (state.kind !== 'ready') {
         return (
             <section
-                className="rounded-lg border border-card-border p-4 text-sm text-text-secondary"
+                id={APP_ENVIRONMENT_ANCHOR}
+                className="scroll-mt-20 rounded-lg border border-card-border p-4 text-sm text-text-secondary"
                 data-testid="app-env-card"
             >
                 {state.kind === 'loading'
@@ -98,6 +131,7 @@ export function AppEnvironmentCard({ workId, initialEnv = null }: AppEnvironment
     }
 
     const env = state.env;
+    const asked = findEntry(env, askedName);
     const missing = env.entries.filter((entry) => entry.required && !entry.set);
     const entries = [...env.entries].sort((left, right) => {
         const leftMissing = left.required && !left.set ? 0 : 1;
@@ -107,8 +141,10 @@ export function AppEnvironmentCard({ workId, initialEnv = null }: AppEnvironment
 
     return (
         <section
+            ref={cardRef}
+            id={APP_ENVIRONMENT_ANCHOR}
             className={cn(
-                'rounded-lg border p-4 space-y-3',
+                'scroll-mt-20 rounded-lg border p-4 space-y-3',
                 missing.length > 0
                     ? 'border-amber-300 bg-amber-50/60 dark:border-amber-700 dark:bg-amber-900/10'
                     : 'border-card-border dark:border-border-secondary-dark',
@@ -155,6 +191,8 @@ export function AppEnvironmentCard({ workId, initialEnv = null }: AppEnvironment
                     </Button>
                 )}
             </div>
+
+            {asked && <AskedValueNote entry={asked} canEdit={env.canEdit} />}
 
             {!env.secureStorage && (
                 <p
@@ -242,6 +280,21 @@ export function AppEnvironmentCard({ workId, initialEnv = null }: AppEnvironment
                 />
             )}
         </section>
+    );
+}
+
+/** What a person reads who came for one value and finds no field for it. */
+function AskedValueNote({ entry, canEdit }: { entry: AppEnvVariableView; canEdit: boolean }) {
+    const t = useTranslations('dashboard.workDetail.appDeploy.environment.asked');
+    if (!entry.set && canEdit) return null;
+    return (
+        <p
+            className="text-xs text-text-secondary dark:text-text-secondary-dark"
+            role="status"
+            data-testid="app-env-asked"
+        >
+            {entry.set ? t('set', { name: entry.name }) : t('readOnly', { name: entry.name })}
+        </p>
     );
 }
 

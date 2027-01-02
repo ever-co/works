@@ -59,7 +59,10 @@ describe('PUT /api/auth/profile, saves of the language that take long', () => {
             },
             update: updates,
         };
-        const accounts = { findProviderAccountsByUserId: async () => [] };
+        const accounts = {
+            findProviderAccountsByUserId: async () => [],
+            findProviderAccount: async () => null,
+        };
         const authService = new AuthService(
             users as unknown as UserRepository,
             accounts as unknown as AuthAccountRepository,

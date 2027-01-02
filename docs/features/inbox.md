@@ -90,7 +90,7 @@ The toast after sending tells you which of those actually happened, because they
 | `already-decided`       | "This was already decided elsewhere."               | Someone (or another tab) got there first; your reply changed nothing.              |
 | `none`                  | "Reply recorded."                                   | Nothing downstream to route to — the answer is still stored on the message.        |
 
-A message can only be answered **once**. The row is claimed before anything is routed, so a double submit or two open tabs cannot resume the same question twice and pay for both runs; the loser gets `already-decided`. Answering an already-answered message through the API is a `409`.
+A message can only be answered **once**, unless you [take the answer back](#taking-back-an-answer). The row is claimed before anything is routed, so a double submit or two open tabs cannot resume the same question twice and pay for both runs; the loser gets `already-decided`. Answering an already-answered message through the API is a `409`.
 
 ### Approvals are option-only
 
@@ -140,13 +140,31 @@ Filter by kind, search the title and message, or narrow to one **Agent**, **Task
 /inbox?view=decisions&tab=open&kind=approval&taskId=<task-id>&id=<item-id>
 ```
 
-The queue loads 25 decisions at a time; **Load more** fetches the next page only when you ask, and continues right after the last decision on screen, so a decision answered elsewhere or raised meanwhile never makes it skip or repeat one. Whichever decision is on screen counts as opened, including the first one and a deep-linked one. Press **j** / **k** to move between decisions. Other surfaces link in rather than re-implementing it: every question, approval and escalation in **Active** has **Open in My Decisions**, the approvals block on Home has **See all decisions**, and a Task whose run is waiting on a question links to its own filtered queue.
+The queue loads 25 decisions at a time; **Load more** fetches the next page only when you ask, and continues right after the last decision on screen, so a decision answered elsewhere or raised meanwhile never makes it skip or repeat one. Whichever decision is on screen counts as opened, including the first one and a deep-linked one. Press **j** / **k** to move between decisions. Other surfaces link in rather than re-implementing it: every question, approval and escalation in **Active** has **Open in My Decisions**, the approvals block on Home has **See all decisions**, and a Task whose run is waiting on a question links to its own filtered queue. After you answer or archive one, the decisions you already loaded stay on screen.
+
+**A link opens the decision it names, or none.** When the list on screen does not hold it (it ranks further down, or a filter hides it), it stands on top, marked _Opened from your link_. When it was answered or archived meanwhile, the page says so, with **Show it** to open it in its own tab; when it is gone, or could not be loaded, the page says that. It never opens another decision in its place. A link to a message, such as the one in a notification, works the same way; a message that was answered or archived can still be read there.
 
 ### Answering, with a reason
 
 Selecting a decision shows what happened, what the agent already tried, its risks, and links to its Task, Mission and Agent. Opening an unread decision marks it read and records the first time you looked at it, so the time between a decision being raised, being seen and being answered is measurable.
 
 Two answers need **one sentence saying why** before they can be sent: **rejecting** an approval, and choosing an option **other than the recommended one**. Those are the answers the agent learns the most from and can least interpret from a bare click. The reason travels with the answer. The same rule is enforced by the API when a reply opts in with `requireReason`, so it does not depend on the page.
+
+### A stopped action
+
+When a row of **Settings → Safety** stands on **Ask** or **Draft**, an Agent that wants to send a message to people outside, commit to a repository or open a pull request is stopped, and what it wanted to do is kept here for 14 days. The decision shows all of it: the recipients, the subject and the text of a message, or the branch, the files and the text of a commit or a pull request. **Approve and send** (or **Approve and publish**) does exactly that, once, with the content you just read. **Reject** drops it.
+
+| Line                                                                         | Meaning                                                                                                               |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| _Waits for your yes until 16 March._                                         | Nothing has happened yet. After that day it is dropped.                                                               |
+| _This has waited for a week. Without your answer it is dropped on 16 March._ | Seven days have passed. The decision is unread again and you got one more notification.                               |
+| _This has changed since. Look again and confirm._                            | The branch got new commits after the Agent wrote this. Nothing was done; the button now says **Confirm and publish**. |
+| _Approved. It is being done now._                                            | The action is on its way. The line changes by itself.                                                                 |
+| _Done, 2 March._                                                             | It was sent or published. The Task of the Agent has a line about it too.                                              |
+| _It could not be done: …_                                                    | The reason and what to do next. It is never tried a second time by itself.                                            |
+| _This kind of work is switched off now, so it was dropped._                  | The row was moved to **Off** while the action waited. Nothing happened.                                               |
+
+Approving lets the action pass the rung that stopped it and nothing else: a pause, the stop switch, the daily limits and the Agent's permissions are checked again. Keys and passwords are never kept with a stopped action.
 
 ### What happens to the work
 
@@ -161,6 +179,19 @@ After you answer, the decision says in words what happened to the work behind it
 | _Answered. There was no paused work left to restart._           | Nothing was waiting behind the decision.                                                                  |
 
 It does not matter which door a decision is closed through. Approving on Home, resolving an escalation from its endpoint, the Task page or the agent chat tool, and replying in the Inbox all close the Inbox message and hand the answer to the waiting run the same way, so the queue never shows a decision somebody already made.
+
+### Taking back an answer
+
+An answer can be taken back for **10 minutes**, as long as no work has started on it. **Undo** sits under your answer, in **Active** and in **My Decisions**. The run your answer was about to start is stopped before it begins, the approval or escalation behind the message is open again, and the decision waits for a new answer. Your first answer stays on the message, marked _You withdrew this answer_ with the time. When the message belongs to a Task, a line in the Task's thread says the answer was withdrawn, without repeating what you wrote.
+
+When **Undo** is no longer possible, the reason stands in its place:
+
+| Line                                                               | Meaning                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| _Researcher already acted on this. Undo cannot unsend or unspend._ | The run your answer started has begun, a live run already read the answer, _Try once more_ on the Task page opened a new Task, or an approval set something off at once (a merge, an email). A link opens the run when there is one. |
+| _The 10-minute undo window has passed._                            | Archive the message, or steer the run instead.                                                                                                                                                                                       |
+
+A decision an Agent or the platform closed has no answer of yours, so it shows no **Undo**. Only you can take back your answer, signed in: an API key or an Agent cannot.
 
 ## How to answer a blocking question
 
@@ -198,7 +229,7 @@ The recipient, the Agent and the run are bound from the run context at tool-buil
 
 Every producer writes **additively**. The escalation, the proposal and the run keep their own lifecycles; the Inbox row is the message about them, and it deliberately survives their deletion — _"what did the agent ask me last week?"_ is still a valid question after the run is gone.
 
-Each write also files an activity row (`INBOX_ITEM_CREATED`, and `INBOX_ITEM_ANSWERED` when you reply), so the Inbox is fully auditable from [Activity](./activity.md).
+Each write also files an activity row (`INBOX_ITEM_CREATED`, `INBOX_ITEM_ANSWERED` when you reply, and `INBOX_ANSWER_WITHDRAWN` when you take the answer back; the text of the answer is in none of them), so the Inbox is fully auditable from [Activity](./activity.md).
 
 ## API
 
@@ -214,12 +245,13 @@ Everything the page does is available over the REST API. All routes are owner-sc
 | `POST`   | `/api/inbox/decisions/archive-all` | `{ ids }` (1 to 200): archive these open decisions. Returns `{ archived, skipped }`. Needs a signed-in person, not an API key. Throttled to 5 per minute.                                                                                                                                |
 | `GET`    | `/api/inbox/:id`                   | One message.                                                                                                                                                                                                                                                                             |
 | `POST`   | `/api/inbox/:id/reply`             | `{ text?, optionId?, requireReason? }` — answer it. Throttled to 30 replies per minute.                                                                                                                                                                                                  |
+| `POST`   | `/api/inbox/:id/undo`              | Take back your answer. Returns `{ item, runCancelled, alreadyOpen }`, or a `409` whose `reason` is `window`, `acted` or `not-undoable`. Needs a signed-in person, not an API key. Throttled to 30 per minute.                                                                            |
 | `PATCH`  | `/api/inbox/:id/read`              | Mark read. `{ "unread": true }` flips it back.                                                                                                                                                                                                                                           |
 | `POST`   | `/api/inbox/:id/archive`           | Archive.                                                                                                                                                                                                                                                                                 |
 | `POST`   | `/api/inbox/:id/unarchive`         | Restore to Active.                                                                                                                                                                                                                                                                       |
 | `DELETE` | `/api/inbox/:id`                   | Delete the message. The mirrored records survive.                                                                                                                                                                                                                                        |
 
-The list response is `{ data, meta: { total, limit, offset, unreadCount } }`. A reply responds `{ item, routed, runId?, restart? }`, where `routed` is one of the outcomes in the table above, `runId` names the run that was steered or newly dispatched, and `restart` (`injected`, `resumed`, `queued`, `failed` or `none`) says what happened to the work behind it. The decision list responds `{ data, meta: { total, limit, offset, openCount, blockingCount, lastRaisedAt, nextCursor } }`. Pass `nextCursor` back as `?cursor=` for the next page: it names the position of the last row, so the page does not drift when the live queue changes between reads; it is `null` when nothing follows. Each row is an Inbox message plus a `decision` object carrying the blocking reason, confidence, what was tried, risk flags, the Agent, Task and Mission, and the dormant flag. An archived message also carries `archivedReason`: `user` (one at a time), `bulk` (**Archive all**), `source-gone` (its work is gone) or `null` when it was archived before this was recorded.
+The list response is `{ data, meta: { total, limit, offset, unreadCount } }`. A reply responds `{ item, routed, runId?, restart? }`, where `routed` is one of the outcomes in the table above, `runId` names the run that was steered or newly dispatched, and `restart` (`injected`, `resumed`, `queued`, `failed` or `none`) says what happened to the work behind it. The decision list responds `{ data, meta: { total, limit, offset, openCount, blockingCount, lastRaisedAt, nextCursor } }`. Pass `nextCursor` back as `?cursor=` for the next page: it names the position of the last row, so the page does not drift when the live queue changes between reads; it is `null` when nothing follows. Each row is an Inbox message plus a `decision` object carrying the blocking reason, confidence, what was tried, risk flags, the Agent, Task and Mission, and the dormant flag. An archived message also carries `archivedReason`: `user` (one at a time), `bulk` (**Archive all**), `source-gone` (its work is gone) or `null` when it was archived before this was recorded. An answered message carries `undo` (`{ allowed, reason, until, runId }`) when it has an answer of yours, and any message with answers you took back carries `withdrawnAnswers`.
 
 ```bash
 # What is waiting on me right now?

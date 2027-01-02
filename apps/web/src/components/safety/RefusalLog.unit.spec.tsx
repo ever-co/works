@@ -10,11 +10,16 @@ vi.mock('@/i18n/navigation', () => ({
         <a href={href}>{children}</a>
     ),
 }));
+vi.mock('@/app/actions/agents', () => ({
+    listAgentOptionsAction: vi.fn(),
+    findAgentOptionAction: vi.fn(),
+}));
 vi.mock('@/app/actions/settings/safety', () => ({
     listSafetyRefusalsAction: vi.fn(),
     expandSafetyRefusalsAction: vi.fn(),
 }));
 
+import { listAgentOptionsAction } from '@/app/actions/agents';
 import {
     expandSafetyRefusalsAction,
     listSafetyRefusalsAction,
@@ -61,10 +66,14 @@ function page(changes: Partial<RailRefusalListDto> = {}): RailRefusalListDto {
     return { items: [], groups: [], nextCursor: null, total: 0, ...changes };
 }
 
-function show(loaded: RailRefusalListDto | null) {
+function show(loaded: RailRefusalListDto | null, hasMoreAgents = false) {
     render(
         <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
-            <RefusalLog loaded={loaded} agents={[{ id: 'agent-1', name: 'Support' }]} />
+            <RefusalLog
+                loaded={loaded}
+                agents={[{ id: 'agent-1', name: 'Support' }]}
+                hasMoreAgents={hasMoreAgents}
+            />
         </NextIntlClientProvider>,
     );
 }
@@ -119,6 +128,48 @@ describe('RefusalLog', () => {
             'href',
             '/agents/agent-archived',
         );
+    });
+
+    it('names an agent this page did not load, and leads to it', () => {
+        const named = { agentId: 'agent-260', agentName: 'Researcher', canOpenAgent: true };
+        show(page({ items: [stop(named)], groups: [{ ...storm, ...named }], total: 901 }));
+
+        const links = screen.getAllByRole('link', { name: 'Researcher' });
+        expect(links.map((link) => link.getAttribute('href'))).toEqual([
+            '/agents/agent-260',
+            '/agents/agent-260',
+        ]);
+    });
+
+    it('keeps the stops of a deleted agent, and gives no link nobody can follow', () => {
+        const deleted = stop({ agentId: 'gone', agentName: null, canOpenAgent: false });
+        const foreign = stop({
+            id: 'stop-2',
+            agentId: 'agent-of-leo',
+            agentName: 'Bookkeeper',
+            canOpenAgent: false,
+        });
+        show(page({ items: [deleted, foreign], total: 2 }));
+
+        expect(screen.getByTestId('refusal-stop-1')).toHaveTextContent('Deleted agent');
+        expect(screen.getByTestId('refusal-stop-2')).toHaveTextContent('Bookkeeper');
+        expect(screen.queryByRole('link', { name: 'Open the agent' })).toBeNull();
+        expect(screen.queryByRole('link', { name: 'Bookkeeper' })).toBeNull();
+    });
+
+    it('finds an agent for the filter that is not among the loaded ones', async () => {
+        vi.mocked(listAgentOptionsAction).mockResolvedValue([
+            { id: 'agent-260', name: 'Researcher', slug: 'researcher', status: 'active' },
+        ]);
+        readLog.mockResolvedValue({ success: true, data: page(), error: null });
+        show(page(), true);
+        await click(screen.getByRole('button', { name: 'Agent' }));
+        const search = await screen.findByTestId('refusals-agent-search');
+        fireEvent.change(search, { target: { value: 'rese' } });
+        await click(await screen.findByRole('option', { name: 'Researcher' }, { timeout: 3000 }));
+
+        const wanted = expect.objectContaining({ agentId: 'agent-260' });
+        expect(readLog).toHaveBeenCalledWith(wanted, undefined);
     });
 
     it('opens a busy day on request', async () => {

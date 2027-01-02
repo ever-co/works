@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { UsageSummaryGroupRow } from '@/lib/api/credits.shared';
 import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
@@ -16,6 +16,7 @@ interface UsageByDayChartProps {
  * ResponsiveContainer + cents→$ tick formatter + dark tooltip).
  */
 export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
+    const t = useTranslations('dashboard.budgets');
     const locale = useLocale();
     const chartData = rows.map((row) => ({
         day: row.label.slice(5), // YYYY-MM-DD → MM-DD
@@ -64,7 +65,12 @@ export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
                         labelStyle={{ color: '#cbd5e1' }}
                         itemStyle={{ color: '#f1f5f9' }}
                     />
-                    <Bar dataKey="costCents" fill="#3b82f6" radius={[2, 2, 0, 0]} />
+                    <Bar
+                        dataKey="costCents"
+                        name={t('spend')}
+                        fill="#3b82f6"
+                        radius={[2, 2, 0, 0]}
+                    />
                 </BarChart>
             </ResponsiveContainer>
         </div>

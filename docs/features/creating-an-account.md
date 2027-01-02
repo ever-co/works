@@ -125,6 +125,24 @@ Once it succeeds you are sent back to sign-in with a "Password reset successful"
 `/reset-password` without a valid token, the page says the link is invalid and offers **Request New
 Reset Link** instead of an unusable form.
 
+## Setting a password when you signed up another way
+
+An account made with GitHub, Google or Ever ID has no password. **Settings → Security** says so and offers **Send me a link**. The link goes to the email address of your account and works for one hour. Choose a password on the page it opens, then sign in again: setting a password signs you out everywhere. Your other way to sign in keeps working.
+
+The same button sits in the **Change Password** form, for when you do not know your current password.
+
+## If you lost a device
+
+Open **Settings → Security** on another device and look under **Where you are signed in**. It names every browser and app that is signed in to your account, with the date you signed in there and when it was last used. **Sign out** ends one of them at once, and **Sign out everywhere else** ends all but the one you are using. If somebody else may know your password, change it on the same page: changing it alone signs nobody out.
+
+A place is called "Unknown browser or app" when it did not say what it is, as scripts and older sign-ins do. API keys are not in this list. Revoke them under **Settings → API Keys**.
+
+## If the server does not answer
+
+When the connection drops while you create an account, sign in or ask for a reset link, the page
+stays and keeps what you typed. "The server did not answer" means that nothing is confirmed yet:
+press the button again when you are back online.
+
 ## Saving a temporary account
 
 If you started from the [onboarding page](./onboarding.md) without signing up, you are on a temporary account. A strip on every dashboard page says so, with **Save my account**. That opens **Save your account** (`/save-account`), where you add an email address and a password, or use GitHub or Google when your installation offers them. Your Works, their repositories and your settings stay where they are. Going to `/register` while on a temporary account brings you to the same page, so you never end up with a second account.

@@ -93,6 +93,102 @@ describe('TaskNotificationService', () => {
         });
     });
 
+    describe('who moved it', () => {
+        const move = {
+            taskId: 't1',
+            taskSlug: 'T-1',
+            taskTitle: 'Price list',
+            fromStatus: 'todo',
+            toStatus: 'done',
+        };
+        const users = { findById: async () => ({ username: 'greta' }) };
+        const agents = { findById: async () => ({ name: 'Critic' }) };
+
+        async function messagesOf(
+            event: 'task_status_changed' | 'task_blocked' | 'task_approval_requested',
+            context: Record<string, unknown>,
+        ): Promise<string[]> {
+            const naming = new TaskNotificationService(
+                watchers,
+                notifications,
+                undefined,
+                users as never,
+                agents as never,
+            );
+            await naming.emit(event, { ...move, ...context }, ['emil', 'greta']);
+            return notifications.create.mock.calls.map(([sent]: any[]) => sent.message);
+        }
+
+        it('writes the name, and "You" to the person themselves', async () => {
+            expect(await messagesOf('task_status_changed', { actorUserId: 'greta' })).toEqual([
+                'greta moved "Price list" from todo to done.',
+                'You moved "Price list" from todo to done.',
+            ]);
+        });
+
+        it('has a sentence to translate for the others and one for the person themselves', async () => {
+            await messagesOf('task_status_changed', { actorUserId: 'greta' });
+
+            const [toEmil, toGreta] = notifications.create.mock.calls.map(
+                ([sent]: any[]) => sent.metadata.text,
+            );
+            expect(toEmil).toMatchObject({ message: 'taskMoved', values: { actor: 'greta' } });
+            expect(toGreta).toMatchObject({ title: 'taskMoved', message: 'taskMovedByYou' });
+        });
+
+        it.each([
+            ['task_status_changed', { isAutomatic: true }, 'taskMovedAutomatically'],
+            ['task_blocked', { actorUserId: 'emil' }, 'taskBlockedByYou'],
+            ['task_blocked', { actorUserId: 'greta' }, 'taskBlockedBy'],
+            ['task_approval_requested', { actorUserId: 'emil' }, 'taskApprovalByYou'],
+            ['task_approval_requested', { actorUserId: 'greta' }, 'taskApprovalBy'],
+        ] as const)('can be translated for %s with %j', async (event, context, message) => {
+            await messagesOf(event, context);
+
+            expect(notifications.create.mock.calls[0][0].metadata.text.message).toBe(message);
+        });
+
+        it('has "An Agent" translated with its sentence', async () => {
+            await messagesOf('task_status_changed', { isByAgent: true });
+
+            expect(notifications.create.mock.calls[0][0].metadata.text).toMatchObject({
+                message: 'taskMoved',
+                values: { actor: { phrase: 'anAgent' } },
+            });
+        });
+
+        it.each([
+            ['an Agent', { actorAgentId: 'a1' }, 'Critic moved "Price list" from todo to done.'],
+            [
+                'an Agent nobody knows',
+                { isByAgent: true },
+                'An Agent moved "Price list" from todo to done.',
+            ],
+            [
+                'the platform',
+                { isAutomatic: true },
+                '"Price list" was moved from todo to done automatically.',
+            ],
+        ])('says that %s did it', async (_who, context, message) => {
+            const [first] = await messagesOf('task_status_changed', context);
+            expect(first).toBe(message);
+        });
+
+        it('names them also when the Task is blocked or waits for an approval', async () => {
+            const [blocked] = await messagesOf('task_blocked', { actorAgentId: 'a1' });
+            expect(blocked).toBe('Critic moved "Price list" to blocked.');
+            notifications.create.mockClear();
+
+            const [waiting] = await messagesOf('task_approval_requested', {
+                actorUserId: 'greta',
+                toStatus: 'in_review',
+            });
+            expect(waiting).toBe(
+                'greta moved "Price list" to review. It waits for you to approve or reject it.',
+            );
+        });
+    });
+
     it('tells only the person mentioned, once for each message', async () => {
         watchers.findByTaskId.mockResolvedValue([{ userId: 'u-watcher' }]);
         const mention = (messageId: string) =>
@@ -139,6 +235,27 @@ describe('TaskNotificationService', () => {
                 message: '"Price list" is in review and waits for you to approve or reject it.',
                 actionUrl: '/tasks/t1',
             }),
+        );
+    });
+
+    it('leaves out the person who was just told about the same move', async () => {
+        watchers.findByTaskId.mockResolvedValueOnce([
+            { userId: 'u-owner' },
+            { userId: 'u-watcher' },
+        ]);
+
+        const sent = await svc.emit('task_status_changed', {
+            taskId: 't1',
+            taskSlug: 'T-1',
+            taskTitle: 'Hi',
+            fromStatus: 'in_progress',
+            toStatus: 'in_review',
+            alreadyToldUserId: 'u-owner',
+        });
+
+        expect(sent).toBe(1);
+        expect(notifications.create).toHaveBeenCalledWith(
+            expect.objectContaining({ userId: 'u-watcher' }),
         );
     });
 

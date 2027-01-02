@@ -61,6 +61,7 @@ describe('OrgMemoryController — review queue', () => {
             {} as never,
             {} as never,
             {} as never,
+            {} as never,
         );
     });
 

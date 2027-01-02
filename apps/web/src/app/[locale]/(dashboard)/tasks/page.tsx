@@ -22,13 +22,16 @@ import {
 } from '@/lib/api/tasks';
 import type { TaskBoardSort } from '@ever-works/contracts';
 import {
+    isTasksBoardSwitchOn,
     parseTasksBoardDoneWindow,
     parseTasksBoardSort,
     resolveTasksBoardDoneWindow,
     resolveTasksBoardSort,
-    resolveTasksBoardWaiting,
     resolveTasksView,
-    TASKS_BOARD_WAITING_ON,
+    setTasksBoardSwitch,
+    TASKS_BOARD_SUBTASKS_PARAM,
+    TASKS_BOARD_SWITCH_ON,
+    TASKS_BOARD_TEMPLATES_PARAM,
     TASKS_BOARD_WAITING_PARAM,
     TASKS_VIEW_COOKIE,
     type TasksBoardDoneWindow,
@@ -36,6 +39,7 @@ import {
 } from '@/lib/tasks-view';
 import { TasksFilterSelects } from '@/components/tasks/TasksFilterSelects';
 import { TasksList } from '@/components/tasks/TasksList';
+import { RecurringStripField } from '@/components/tasks/RecurringStrip';
 import { FleetTaskHandoffGate } from '@/components/fleet/tasks/FleetTaskHandoffGate';
 import { TasksTabsNav } from '@/components/tasks/TasksTabsNav';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -61,6 +65,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * Done / Cancelled columns reach (`?done=`, default 7 days, or `all`) are
  * also addresses, so a board link reproduces both. So is `?waiting=1`, which
  * keeps only the Tasks that wait for a decision of the person looking.
+ *
+ * A sub-task is counted on its parent's card and a recurring Task is named in
+ * the strip above the columns; `?subtasks=1` and `?templates=1` give them
+ * cards of their own.
  *
  * The filter form below drives every view; it carries the view (and any
  * chosen board options) through hidden fields, so applying a filter never
@@ -90,6 +98,8 @@ type TasksSearchParams = Promise<{
     sort?: string;
     done?: string;
     waiting?: string;
+    subtasks?: string;
+    templates?: string;
 }>;
 
 function firstParam(value: string | string[] | undefined): string | undefined {
@@ -105,6 +115,8 @@ function buildTasksHref(input: {
     view?: TasksView;
     sort?: TaskBoardSort;
     done?: TasksBoardDoneWindow;
+    subtasks?: boolean;
+    templates?: boolean;
     tab?: RecordListView;
 }): string {
     const params = new URLSearchParams();
@@ -116,6 +128,8 @@ function buildTasksHref(input: {
     if (input.view) params.set('view', input.view);
     if (input.sort) params.set('sort', input.sort);
     if (input.done !== undefined) params.set('done', String(input.done));
+    setTasksBoardSwitch(params, TASKS_BOARD_SUBTASKS_PARAM, input.subtasks === true);
+    setTasksBoardSwitch(params, TASKS_BOARD_TEMPLATES_PARAM, input.templates === true);
     if (input.tab && input.tab !== 'mine') params.set(RECORD_TAB_PARAM, input.tab);
     const qs = params.toString();
     return qs ? `${ROUTES.DASHBOARD_TASKS}?${qs}` : ROUTES.DASHBOARD_TASKS;
@@ -141,7 +155,9 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
     const doneParam = parseTasksBoardDoneWindow(firstParam(params.done)) ?? undefined;
     const boardSort = resolveTasksBoardSort(firstParam(params.sort));
     const boardDone = resolveTasksBoardDoneWindow(firstParam(params.done));
-    const waitingOnYou = view === 'board' && resolveTasksBoardWaiting(params.waiting);
+    const waitingOnYou = view === 'board' && isTasksBoardSwitchOn(params.waiting);
+    const showSubtasks = isTasksBoardSwitchOn(params.subtasks);
+    const showTemplates = isTasksBoardSwitchOn(params.templates);
     const limit = 50;
     const query = {
         status: TASK_STATUSES.includes(status as TaskStatus) ? (status as TaskStatus) : undefined,
@@ -164,14 +180,18 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
         search: query.search,
         label: query.label,
     };
-    const boardOptionsHrefInput = { sort: sortParam, done: doneParam };
+    const boardOptionsHrefInput = {
+        sort: sortParam,
+        done: doneParam,
+        subtasks: showSubtasks,
+        templates: showTemplates,
+    };
     const filtersActive = Boolean(
         query.status || query.priority || query.search || query.label || waitingOnYou,
     );
 
-    // The board: true per-column totals. It carries sub-tasks and recurring
-    // templates, exactly as the board always has, until the board grows the
-    // toggles that let a user put them back.
+    // The board: true per-column totals. A sub-task whose parent the filters
+    // leave out keeps its card, so nothing that matches goes missing.
     let boardResult: TaskBoardResult | null = null;
     const boardQuery: TaskBoardQuery = {
         view: tab,
@@ -179,8 +199,9 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
         priority: query.priority,
         search: query.search,
         label: query.label,
-        includeSubtasks: true,
-        includeTemplates: true,
+        includeSubtasks: showSubtasks || 'orphans',
+        includeTemplates: showTemplates,
+        includeRecurring: true,
         sort: boardSort,
         terminalWindowDays: boardDone,
         waitingOnYou,
@@ -252,9 +273,26 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
                     <input
                         type="hidden"
                         name={TASKS_BOARD_WAITING_PARAM}
-                        value={TASKS_BOARD_WAITING_ON}
+                        value={TASKS_BOARD_SWITCH_ON}
                     />
                 )}
+                {showSubtasks && (
+                    <input
+                        type="hidden"
+                        name={TASKS_BOARD_SUBTASKS_PARAM}
+                        value={TASKS_BOARD_SWITCH_ON}
+                    />
+                )}
+                {showTemplates && (
+                    <input
+                        type="hidden"
+                        name={TASKS_BOARD_TEMPLATES_PARAM}
+                        value={TASKS_BOARD_SWITCH_ON}
+                    />
+                )}
+                <Suspense fallback={null}>
+                    <RecurringStripField />
+                </Suspense>
                 <label className="min-w-0 flex-1 @lg/main:min-w-32">
                     <span className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                         {t('list.filter.search')}

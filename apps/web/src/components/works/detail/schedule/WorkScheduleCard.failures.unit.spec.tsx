@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { WorkScheduleCadence, WorkScheduleStatus } from '@/lib/api/enums';
 import type { WorkScheduleDto } from '@/lib/api/types-only';
 import { localeMessages, rawText } from '@/lib/__tests__/locale-messages';
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 import { WorkScheduleCard } from './WorkScheduleCard';
 
 const { updateWorkSchedule, toast } = vi.hoisted(() => ({
@@ -92,6 +93,22 @@ describe('WorkScheduleCard, the failures before a pause', () => {
             ),
         );
         expect(toast.error).not.toHaveBeenCalled();
+    });
+
+    it('says a start without an answer may have started, and never asks to try again', async () => {
+        updateWorkSchedule.mockRejectedValue(lostConnection());
+        typeFailures('4', { ...SCHEDULE, status: WorkScheduleStatus.DISABLED });
+        fireEvent.click(screen.getByTitle(text('actions.startAutomation')));
+
+        await waitFor(() =>
+            expect(toast.error).toHaveBeenCalledWith(
+                rawText('de', 'api.errors.noAnswerToChange'),
+                expect.objectContaining({
+                    description: rawText('de', 'common.lostStart.mayHaveStarted'),
+                }),
+            ),
+        );
+        expect(screen.getByDisplayValue('4')).toBeInTheDocument();
     });
 
     it('does not start while the field holds no whole number', () => {

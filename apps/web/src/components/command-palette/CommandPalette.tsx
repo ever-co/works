@@ -6,7 +6,6 @@ import { Command } from 'cmdk';
 import { Search, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { logout } from '@/app/actions/auth';
 import { useChatContextOptional } from '@/components/ai/ChatProvider';
 import { EverIdSignOutDialog, useEverIdSignOut } from '@/components/auth/EverIdSignOutDialog';
 import {
@@ -19,6 +18,7 @@ import { ROUTES } from '@/lib/constants';
 import { useActiveScope } from '@/lib/hooks/use-active-scope';
 import { useOrganizations } from '@/lib/hooks/use-organizations';
 import { useShortcut } from '@/lib/hooks/use-shortcut';
+import { useSignOut } from '@/lib/hooks/use-sign-out';
 import { useTheme } from '@/lib/hooks/use-theme';
 import {
     isModKey,
@@ -41,7 +41,10 @@ import { useCommandPalette } from './CommandPaletteProvider';
 import { useAppLauncher } from '@/components/app-launcher/AppLauncherProvider';
 import { PaletteFooter, type PaletteBanner } from './PaletteFooter';
 import { PaletteRow } from './PaletteRow';
+import { PaletteStatefulSteps } from './PaletteStatefulSteps';
 import { useIsMac } from './hooks/use-is-mac';
+import { useHelpArticles } from './hooks/use-help-articles';
+import { useIsOffline } from './hooks/use-is-offline';
 import { usePaletteKeyboard } from './hooks/use-palette-keyboard';
 import { PALETTE_RECENT_BOOST_WINDOW_MS, usePaletteRecents } from './hooks/use-palette-recents';
 import { useWorkspaceSearch } from './hooks/use-workspace-search';
@@ -72,18 +75,25 @@ import { paletteSessionsFrom } from './registry/palette-sessions';
 import {
     buildPaletteSections,
     filterLabel,
+    firstSelectableRow,
     flattenRows,
     PALETTE_FILTERED_ROWS,
     PALETTE_GROUP_ROWS,
     type PaletteFilter,
     type PaletteRow as PaletteRowModel,
 } from './registry/sections';
-import type { PaletteCommandContext, PaletteTranslator } from './registry/types';
+import type {
+    PaletteCommandContext,
+    PaletteStatefulCommand,
+    PaletteTranslator,
+} from './registry/types';
 
 export interface CommandPaletteProps {
     /** Keys the per-browser Recent list, so two people on one browser never share it. */
     userId: string;
     onOpenHelp: (tab?: 'shortcuts') => void;
+    /** Opens the help panel on an article (`<article>` or `<article>#<heading>`). Absent: its page. */
+    onOpenHelpArticle?: (target: string) => void;
     sidebarCollapsed?: boolean;
     onSidebarCollapsedChange?: (collapsed: boolean) => void;
     chatOpen?: boolean;
@@ -100,12 +110,22 @@ function workspaceKey(pathname: string): string {
     }
 }
 
+function withHeading(address: string, headingId: string | null): string {
+    if (headingId === null) return address;
+    return `${address}#${headingId}`;
+}
+
+function helpPageHref(articleId: string, headingId: string | null): string {
+    return withHeading(ROUTES.DASHBOARD_HELP_ARTICLE(articleId), headingId);
+}
+
 /** Rows that stand for real results, as opposed to "Show all" or fallbacks. */
 function isResultRow(row: PaletteRowModel): boolean {
     return (
         row.action.type === 'record' ||
         row.action.type === 'command' ||
-        row.action.type === 'screen'
+        row.action.type === 'screen' ||
+        row.action.type === 'helpArticle'
     );
 }
 
@@ -121,6 +141,7 @@ function isResultRow(row: PaletteRowModel): boolean {
 export function CommandPalette({
     userId,
     onOpenHelp,
+    onOpenHelpArticle,
     sidebarCollapsed,
     onSidebarCollapsedChange,
     chatOpen,
@@ -137,10 +158,12 @@ export function CommandPalette({
     const pathname = usePathname();
     const appPath = withoutWorkspacePrefix(pathname);
     const isMac = useIsMac();
+    const isOffline = useIsOffline();
     const { isDark, toggleTheme } = useTheme();
     const { organizations } = useOrganizations();
     const { slug: activeOrganizationSlug } = useActiveScope();
     const chat = useChatContextOptional();
+    const signOut = useSignOut();
     const [, startTransition] = useTransition();
     // APW-12 (Ever ID): "Sign out" asks about Ever ID first for a session opened
     // with it (S7); every other session signs out exactly as before.
@@ -152,6 +175,10 @@ export function CommandPalette({
     const [query, setQuery] = useState('');
     const [filter, setFilter] = useState<PaletteFilter | null>(null);
     const [selected, setSelected] = useState('');
+    /** The command that is asking for its target, or for a yes, in place of the results. */
+    const [askingCommand, setAskingCommand] = useState<PaletteStatefulCommand | null>(null);
+    /** Read out in place of the number of results: why a row cannot be chosen, or a step's own. */
+    const [spokenNotice, setSpokenNotice] = useState('');
     const trimmed = query.trim();
 
     const close = useCallback(() => closePalette?.(), [closePalette]);
@@ -161,8 +188,11 @@ export function CommandPalette({
         if (!open) {
             setQuery('');
             setFilter(null);
+            setAskingCommand(null);
         }
     }, [open]);
+
+    useEffect(() => setSpokenNotice(''), [query, filter, askingCommand]);
 
     // Navigating away closes the palette.
     const lastPathRef = useRef(pathname);
@@ -195,6 +225,10 @@ export function CommandPalette({
         scopeKey,
     });
     const settled = search.status === 'ready' && !search.stale;
+    const hasNoAnswerYet = search.status === 'idle' || search.status === 'loading';
+    const isAnswerOutdated = search.status === 'ready' && search.stale;
+    const isAnswerPending = hasNoAnswerYet || isAnswerOutdated;
+    const helpArticles = useHelpArticles(open);
 
     const copyLink = useCallback(() => {
         const href = window.location.href;
@@ -227,7 +261,7 @@ export function CommandPalette({
                 startTransition(() => {
                     void (async () => {
                         if (await offerEverIdSignOut()) return;
-                        await logout();
+                        await signOut();
                     })();
                 });
             },
@@ -256,6 +290,8 @@ export function CommandPalette({
              * offers a command that opens nothing.
              */
             openAppLauncher,
+            chooseTarget: setAskingCommand,
+            isOffline,
         }),
         [
             t,
@@ -269,10 +305,12 @@ export function CommandPalette({
             chatOpen,
             onChatOpenChange,
             copyLink,
+            signOut,
             offerEverIdSignOut,
             organizations,
             activeOrganizationSlug,
             openAppLauncher,
+            isOffline,
         ],
     );
 
@@ -343,6 +381,8 @@ export function CommandPalette({
                 recents,
                 response,
                 settled,
+                isAnswerPending,
+                helpArticles,
                 sessions: paletteSessions,
             }),
         [
@@ -356,18 +396,22 @@ export function CommandPalette({
             recents,
             response,
             settled,
+            isAnswerPending,
+            helpArticles,
             paletteSessions,
         ],
     );
     const rows = useMemo(() => flattenRows(sections), [sections]);
 
-    // Keep a valid selection: the first row whenever the current one is gone.
+    // Keep a valid selection: the first row that can be chosen whenever the current one is gone.
     useEffect(() => {
         if (rows.length === 0) {
             if (selected !== '') setSelected('');
             return;
         }
-        if (!rows.some((row) => row.key === selected)) setSelected(rows[0].key);
+        const isStillThere = rows.some((row) => row.key === selected && !row.disabledReason);
+        if (isStillThere) return;
+        setSelected(firstSelectableRow(rows)?.key ?? '');
     }, [rows, selected]);
 
     const openHref = useCallback(
@@ -385,6 +429,7 @@ export function CommandPalette({
 
     const activate = useCallback(
         (row: PaletteRowModel, options: { newTab?: boolean } = {}) => {
+            if (row.disabledReason) return;
             const newTab = options.newTab === true;
             const { action } = row;
             switch (action.type) {
@@ -393,7 +438,7 @@ export function CommandPalette({
                     return;
                 case 'command':
                     if (newTab) return;
-                    close();
+                    if (!action.command.keepsPaletteOpen) close();
                     action.command.run(commandContext);
                     return;
                 case 'screen':
@@ -430,9 +475,29 @@ export function CommandPalette({
                     close();
                     onOpenHelp();
                     return;
+                case 'helpArticle': {
+                    const { articleId, headingId } = action;
+                    close();
+                    if (onOpenHelpArticle && !newTab) {
+                        onOpenHelpArticle(withHeading(articleId, headingId));
+                        return;
+                    }
+                    openHref(helpPageHref(articleId, headingId), newTab);
+                    return;
+                }
             }
         },
-        [chat, close, commandContext, onChatOpenChange, onOpenHelp, openHref, record, trimmed],
+        [
+            chat,
+            close,
+            commandContext,
+            onChatOpenChange,
+            onOpenHelp,
+            onOpenHelpArticle,
+            openHref,
+            record,
+            trimmed,
+        ],
     );
 
     const selectedRow = rows.find((row) => row.key === selected) ?? null;
@@ -511,136 +576,156 @@ export function CommandPalette({
                         'md:border-border md:dark:border-border-dark',
                     )}
                 >
-                    <Command
-                        label={dialogLabel}
-                        shouldFilter={false}
-                        vimBindings={false}
-                        value={selected}
-                        onValueChange={setSelected}
-                        onKeyDown={onKeyDown}
-                        className="flex min-h-0 flex-1 flex-col"
-                    >
-                        <div className="flex items-center gap-2 border-b border-border px-3 py-2 dark:border-border-dark">
-                            <Search
-                                className="h-4 w-4 shrink-0 text-text-muted"
-                                aria-hidden="true"
-                            />
-                            {filter ? (
-                                <span
-                                    data-testid="command-palette-filter-chip"
-                                    data-filter={filter}
-                                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/10 py-0.5 ps-2 pe-1 text-xs font-medium text-primary"
-                                >
-                                    {filterLabel(t, filter)}
+                    {askingCommand ? (
+                        <PaletteStatefulSteps
+                            key={askingCommand.id}
+                            t={t}
+                            command={askingCommand}
+                            onBack={() => setAskingCommand(null)}
+                            onClose={close}
+                            announce={setSpokenNotice}
+                        />
+                    ) : (
+                        <Command
+                            label={dialogLabel}
+                            shouldFilter={false}
+                            vimBindings={false}
+                            value={selected}
+                            onValueChange={setSelected}
+                            onKeyDown={onKeyDown}
+                            className="flex min-h-0 flex-1 flex-col"
+                        >
+                            <div className="flex items-center gap-2 border-b border-border px-3 py-2 dark:border-border-dark">
+                                <Search
+                                    className="h-4 w-4 shrink-0 text-text-muted"
+                                    aria-hidden="true"
+                                />
+                                {filter ? (
+                                    <span
+                                        data-testid="command-palette-filter-chip"
+                                        data-filter={filter}
+                                        className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/10 py-0.5 ps-2 pe-1 text-xs font-medium text-primary"
+                                    >
+                                        {filterLabel(t, filter)}
+                                        <button
+                                            type="button"
+                                            tabIndex={-1}
+                                            aria-label={t('dashboard.commandPalette.removeFilter', {
+                                                group: filterLabel(t, filter),
+                                            })}
+                                            onClick={() => setFilter(null)}
+                                            className="rounded-full p-0.5 hover:bg-primary/20"
+                                        >
+                                            <X className="h-3 w-3" aria-hidden="true" />
+                                        </button>
+                                    </span>
+                                ) : null}
+                                <Command.Input
+                                    data-testid="command-palette-input"
+                                    data-autofocus
+                                    autoFocus
+                                    value={query}
+                                    onValueChange={setQuery}
+                                    placeholder={t('dashboard.commandPalette.placeholder')}
+                                    className={cn(
+                                        'min-h-9 min-w-0 flex-1 bg-transparent text-base outline-none md:text-sm',
+                                        'text-text dark:text-text-dark placeholder:text-text-muted',
+                                    )}
+                                />
+                                {query ? (
                                     <button
                                         type="button"
                                         tabIndex={-1}
-                                        aria-label={t('dashboard.commandPalette.removeFilter', {
-                                            group: filterLabel(t, filter),
-                                        })}
-                                        onClick={() => setFilter(null)}
-                                        className="rounded-full p-0.5 hover:bg-primary/20"
+                                        aria-label={t('dashboard.commandPalette.clearQuery')}
+                                        onClick={() => setQuery('')}
+                                        className="rounded p-1 text-text-muted hover:text-text dark:hover:text-text-dark"
                                     >
-                                        <X className="h-3 w-3" aria-hidden="true" />
+                                        <X className="h-4 w-4" aria-hidden="true" />
                                     </button>
-                                </span>
-                            ) : null}
-                            <Command.Input
-                                data-testid="command-palette-input"
-                                data-autofocus
-                                autoFocus
-                                value={query}
-                                onValueChange={setQuery}
-                                placeholder={t('dashboard.commandPalette.placeholder')}
+                                ) : null}
+                            </div>
+
+                            <Command.List
+                                data-testid="command-palette-list"
                                 className={cn(
-                                    'min-h-9 min-w-0 flex-1 bg-transparent text-base outline-none md:text-sm',
-                                    'text-text dark:text-text-dark placeholder:text-text-muted',
+                                    'min-h-0 flex-1 overflow-y-auto p-1 transition-opacity md:max-h-[55vh]',
+                                    dimmed && 'opacity-50',
                                 )}
-                            />
-                            {query ? (
-                                <button
-                                    type="button"
-                                    tabIndex={-1}
-                                    aria-label={t('dashboard.commandPalette.clearQuery')}
-                                    onClick={() => setQuery('')}
-                                    className="rounded p-1 text-text-muted hover:text-text dark:hover:text-text-dark"
-                                >
-                                    <X className="h-4 w-4" aria-hidden="true" />
-                                </button>
-                            ) : null}
-                        </div>
-
-                        <Command.List
-                            data-testid="command-palette-list"
-                            className={cn(
-                                'min-h-0 flex-1 overflow-y-auto p-1 transition-opacity md:max-h-[55vh]',
-                                dimmed && 'opacity-50',
-                            )}
-                        >
-                            {noResults ? (
-                                <p
-                                    data-testid="command-palette-no-results"
-                                    className="px-3 pt-4 text-center text-sm text-text dark:text-text-dark"
-                                >
-                                    {t('dashboard.commandPalette.noResults.title', {
-                                        query: trimmed,
-                                    })}
-                                </p>
-                            ) : null}
-                            {sections.map((section) => (
-                                <Command.Group
-                                    key={section.key}
-                                    data-testid="command-palette-group"
-                                    data-group-kind={section.kind}
-                                    heading={
-                                        <span className="flex items-center justify-between gap-2">
-                                            <span>{section.heading}</span>
-                                            {section.total !== null && filter === null ? (
-                                                <span className="tabular-nums">
-                                                    {section.total}
-                                                </span>
-                                            ) : null}
-                                        </span>
-                                    }
-                                    className={cn(
-                                        '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-2',
-                                        '[&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase',
-                                        '[&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-text-muted',
-                                    )}
-                                >
-                                    {section.rows.map((row) => (
-                                        <PaletteRow key={row.key} row={row} onActivate={activate} />
-                                    ))}
-                                </Command.Group>
-                            ))}
-                            {showSkeleton ? (
-                                <div
-                                    data-testid="command-palette-loading"
-                                    className="flex flex-col gap-2 p-3"
-                                    aria-hidden="true"
-                                >
-                                    {[0, 1, 2].map((index) => (
-                                        <div
-                                            key={index}
-                                            className="h-8 animate-pulse rounded-md bg-surface-secondary dark:bg-surface-secondary-dark"
-                                        />
-                                    ))}
-                                    <p className="text-center text-xs text-text-muted">
-                                        {t('dashboard.commandPalette.loading')}
+                            >
+                                {noResults ? (
+                                    <p
+                                        data-testid="command-palette-no-results"
+                                        className="px-3 pt-4 text-center text-sm text-text dark:text-text-dark"
+                                    >
+                                        {t('dashboard.commandPalette.noResults.title', {
+                                            query: trimmed,
+                                        })}
                                     </p>
-                                </div>
-                            ) : null}
-                        </Command.List>
+                                ) : null}
+                                {sections.map((section) => (
+                                    <Command.Group
+                                        key={section.key}
+                                        data-testid="command-palette-group"
+                                        data-group-kind={section.kind}
+                                        heading={
+                                            <span className="flex items-center justify-between gap-2">
+                                                <span>{section.heading}</span>
+                                                {section.total !== null && filter === null ? (
+                                                    <span className="tabular-nums">
+                                                        {section.total}
+                                                    </span>
+                                                ) : null}
+                                            </span>
+                                        }
+                                        className={cn(
+                                            '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-2',
+                                            '[&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase',
+                                            '[&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-text-muted',
+                                        )}
+                                    >
+                                        {section.rows.map((row) => (
+                                            <PaletteRow
+                                                key={row.key}
+                                                row={row}
+                                                onActivate={activate}
+                                                onBlocked={setSpokenNotice}
+                                            />
+                                        ))}
+                                    </Command.Group>
+                                ))}
+                                {showSkeleton ? (
+                                    <div
+                                        data-testid="command-palette-loading"
+                                        className="flex flex-col gap-2 p-3"
+                                        aria-hidden="true"
+                                    >
+                                        {[0, 1, 2].map((index) => (
+                                            <div
+                                                key={index}
+                                                className="h-8 animate-pulse rounded-md bg-surface-secondary dark:bg-surface-secondary-dark"
+                                            />
+                                        ))}
+                                        <p className="text-center text-xs text-text-muted">
+                                            {t('dashboard.commandPalette.loading')}
+                                        </p>
+                                    </div>
+                                ) : null}
+                            </Command.List>
 
-                        <PaletteFooter banner={banner} hasFilter={filter !== null} isMac={isMac} />
-                    </Command>
+                            <PaletteFooter
+                                banner={banner}
+                                hasFilter={filter !== null}
+                                isMac={isMac}
+                            />
+                        </Command>
+                    )}
                     <div
                         aria-live="polite"
                         role="status"
                         className="sr-only"
                         data-testid="command-palette-announcer"
                     >
-                        {announcement}
+                        {spokenNotice || announcement}
                     </div>
                 </DialogPanel>
             </div>

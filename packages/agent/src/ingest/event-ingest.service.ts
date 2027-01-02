@@ -38,6 +38,14 @@ export const INGEST_ACTIVITY_ACTION_BY_KIND: Readonly<Record<string, ActivityAct
         'github.merge': ActivityActionType.GIT_MERGED,
     });
 
+export interface IngestOptions {
+    /**
+     * Events from before this moment are history that a person asked for: they start no trigger and
+     * file no Task. Everything since then counts as new.
+     */
+    historyBefore?: Date;
+}
+
 export interface IngestResult {
     /** New rows written. */
     inserted: number;
@@ -100,6 +108,8 @@ export interface IngestedEventKindProcessor {
      * happens inside the processor against user-authored rules).
      */
     readonly kinds: readonly string[];
+    /** Leave out what a person brought in later: this processor acts on what just happened. */
+    readonly skipsHistory?: boolean;
     process(event: IngestedEvent): Promise<void>;
 }
 
@@ -203,7 +213,11 @@ export class EventIngestService {
     }
 
     /** Dedupe-insert a batch of envelopes for one owner. */
-    async ingest(userId: string, envelopes: IngestedEventEnvelope[]): Promise<IngestResult> {
+    async ingest(
+        userId: string,
+        envelopes: IngestedEventEnvelope[],
+        { historyBefore }: IngestOptions = {},
+    ): Promise<IngestResult> {
         const result: IngestResult = { inserted: 0, duplicates: 0, rejected: 0, filtered: 0 };
 
         for (const envelope of envelopes) {
@@ -227,6 +241,8 @@ export class EventIngestService {
                 continue;
             }
 
+            const isHistory = historyBefore !== undefined && occurredAt < historyBefore;
+
             const { created } = await this.repository.createIfNew({
                 userId,
                 organizationId: envelope.organizationId ?? null,
@@ -241,6 +257,7 @@ export class EventIngestService {
                 title: envelope.subject?.title ?? null,
                 sourceUrl: envelope.sourceUrl ?? null,
                 payload: envelope.payload ?? {},
+                ...(isHistory ? { isHistory } : {}),
             });
 
             if (created) {
@@ -360,7 +377,8 @@ export class EventIngestService {
 
             // External-issue ↔ Task freshness — best-effort, never fails
             // the batch, never creates a link (see the service doc).
-            if (this.externalIssueLinks) {
+            // History says nothing new about an issue.
+            if (this.externalIssueLinks && !event.isHistory) {
                 if (await this.externalIssueLinks.tryRecordEvent(event)) {
                     result.issueLinks += 1;
                 }
@@ -434,6 +452,7 @@ export class EventIngestService {
     /** Run every registered processor whose kinds include this event's (or `'*'`). */
     private async runKindProcessors(event: IngestedEvent): Promise<void> {
         for (const processor of this.kindProcessors) {
+            if (processor.skipsHistory && event.isHistory) continue;
             if (processor.kinds.includes('*') || processor.kinds.includes(event.kind)) {
                 await processor.process(event);
             }

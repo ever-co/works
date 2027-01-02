@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { AlertTriangle, Copy, KeyRound, RefreshCw, Trash2 } from 'lucide-react';
 import {
     INTEGRATION_KEY_PRESETS,
+    INTEGRATION_OPT_IN_SCOPES,
     INTEGRATION_SCOPES,
     type IntegrationKeySummary,
     type IntegrationKind,
@@ -26,6 +27,8 @@ import {
 import { createIntegrationKey, revokeApiKey, rotateApiKey } from '@/app/actions/api-keys';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { usePageRows } from '@/lib/hooks/use-page-rows';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import { keyLifetime } from './key-lifetime';
 
 /** An organization the key can be pinned to. */
@@ -38,14 +41,17 @@ export interface IntegrationKeyOrganizationOption {
 type PresetChoice = 'ever-gauzy' | 'custom';
 
 interface IntegrationKeysSectionProps {
-    initialKeys: IntegrationKeySummary[];
-    organizations: IntegrationKeyOrganizationOption[];
+    /** `null` when the list could not be read. */
+    initialKeys: IntegrationKeySummary[] | null;
+    /** `null` when the Organizations could not be read. */
+    organizations: IntegrationKeyOrganizationOption[] | null;
     /** `?new=integration` — open the create dialog on arrival. */
     openOnArrival?: boolean;
     /** `?preset=ever-gauzy` — preselect a preset in that dialog. */
     initialPreset?: string | null;
 }
 
+const NO_ORGANIZATIONS: IntegrationKeyOrganizationOption[] = [];
 const EXPIRATION_DAYS = ['', '30', '90', '365'] as const;
 const GRACE_HOURS = ['0', '1', '24', '72', '168'] as const;
 
@@ -65,16 +71,22 @@ function presetScopes(preset: PresetChoice): IntegrationScope[] {
  */
 export function IntegrationKeysSection({
     initialKeys,
-    organizations,
+    organizations: knownOrganizations,
     openOnArrival = false,
     initialPreset = null,
 }: IntegrationKeysSectionProps) {
     const t = useTranslations('dashboard.settings.apiKeys.integration');
+    const tKeys = useTranslations('dashboard.settings.apiKeys');
     const locale = useLocale();
+    const list = new Intl.ListFormat(locale, { type: 'conjunction' });
+    const optInScopes = list.format(INTEGRATION_OPT_IN_SCOPES);
     const dateTimeText = useDateTimeText();
     const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
-    const [keys, setKeys] = useState<IntegrationKeySummary[]>(initialKeys);
+    const { rows: keys, setRows: setKeys, isMissing } = usePageRows(initialKeys);
+    const hasNoKeys = !isMissing && keys.length === 0;
+    const organizations = knownOrganizations ?? NO_ORGANIZATIONS;
+    const hasNoOrganizations = knownOrganizations?.length === 0;
 
     const startPreset: PresetChoice = initialPreset === 'ever-gauzy' ? 'ever-gauzy' : 'custom';
     // `?new=integration` opens the dialog on arrival.
@@ -272,12 +284,14 @@ export function IntegrationKeysSection({
                 </Button>
             </div>
 
-            {keys.length === 0 ? (
+            {isMissing && <PageListLoadFailed list="integrationKeys" />}
+            {hasNoKeys && (
                 <div className="text-center px-4 py-8 text-sm text-text-muted dark:text-text-muted-dark border border-dashed border-border dark:border-border-dark rounded-lg">
                     <p>{t('empty')}</p>
                     <p className="mt-1 text-xs">{t('ownerOnly')}</p>
                 </div>
-            ) : (
+            )}
+            {keys.length > 0 && (
                 <div className="border border-border dark:border-border-dark rounded-lg overflow-x-auto">
                     <table className="w-full" data-testid="integration-keys-table">
                         <thead>
@@ -419,11 +433,13 @@ export function IntegrationKeysSection({
                                 <legend className="block text-sm font-medium text-text dark:text-text-dark mb-1.5">
                                     {t('dialog.organizationsLabel')}
                                 </legend>
-                                {organizations.length === 0 ? (
+                                {!knownOrganizations && <PageListLoadFailed list="organizations" />}
+                                {hasNoOrganizations && (
                                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {t('dialog.noOrganizations')}
                                     </p>
-                                ) : (
+                                )}
+                                {organizations.length > 0 && (
                                     <div className="flex flex-wrap gap-2">
                                         {organizations.map((org) => (
                                             <Checkbox
@@ -454,7 +470,7 @@ export function IntegrationKeysSection({
                                 </Select>
                                 {preset === 'ever-gauzy' ? (
                                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
-                                        {t('dialog.presetHint')}
+                                        {t('dialog.presetHint', { scopes: optInScopes })}
                                     </p>
                                 ) : null}
                             </div>
@@ -472,7 +488,7 @@ export function IntegrationKeysSection({
                                             key={scope}
                                             label={scope}
                                             checked={scopes.includes(scope)}
-                                            // Ticking an opt-in scope (org:write, email:write) under
+                                            // Ticking an opt-in scope (org:write, for example) under
                                             // the Ever Gauzy preset keeps the Ever Gauzy kind; only
                                             // the scope set grows.
                                             onChange={() =>
@@ -490,7 +506,9 @@ export function IntegrationKeysSection({
                                 <Select value={expirationDays} onValueChange={setExpirationDays}>
                                     {EXPIRATION_DAYS.map((days) => (
                                         <option key={days} value={days}>
-                                            {days ? keyLifetime(Number(days), 'day', locale) : '∞'}
+                                            {days
+                                                ? keyLifetime(Number(days), 'day', locale)
+                                                : tKeys('neverExpires')}
                                         </option>
                                     ))}
                                 </Select>

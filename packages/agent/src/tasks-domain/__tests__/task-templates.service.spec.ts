@@ -57,7 +57,10 @@ describe('TaskTemplatesService', () => {
         templates = makeTemplatesRepo();
         let slug = 100;
         counter = { nextSlug: jest.fn().mockImplementation(async () => ++slug) };
-        agents = { findByIdAndUser: jest.fn().mockResolvedValue({ id: 'agent-1' }) };
+        agents = {
+            findByIdAndUser: jest.fn().mockResolvedValue({ id: 'agent-1' }),
+            findByUserAndTemplateSlugs: jest.fn().mockResolvedValue([]),
+        };
         works = { findById: jest.fn().mockResolvedValue({ id: 'work-1', userId: 'u1' }) };
         // Owner repositories resolve only rows the acting user owns —
         // the real ones filter on `userId`, so a foreign id comes back null.
@@ -186,6 +189,52 @@ describe('TaskTemplatesService', () => {
                     steps: [{ title: 'A', agentId: '11111111-1111-1111-1111-111111111111' }],
                 }),
             ).rejects.toBeInstanceOf(BadRequestException);
+        });
+
+        it('names the reason and the step of a refusal', async () => {
+            const refusalOf = (attempt: Promise<unknown>) =>
+                attempt.then(
+                    () => null,
+                    (error: { getResponse: () => unknown }) => error.getResponse(),
+                );
+            const id = '11111111-1111-1111-1111-111111111111';
+
+            templates.findBySlugAndUser.mockResolvedValueOnce({ id: 'existing' });
+            expect(
+                await refusalOf(svc.create('u1', { name: 'My flow', steps: [{ title: 'One' }] })),
+            ).toMatchObject({ statusCode: 409, code: 'task_template_slug_taken' });
+
+            agents.findByIdAndUser.mockResolvedValueOnce(null);
+            expect(
+                await refusalOf(
+                    svc.create('u1', { name: 'X', steps: [{ title: 'A', agentId: id }] }),
+                ),
+            ).toMatchObject({ statusCode: 400, code: 'task_template_step_agent', step: 0 });
+
+            works.findById.mockResolvedValueOnce(null);
+            expect(
+                await refusalOf(
+                    svc.create('u1', {
+                        name: 'X',
+                        steps: [{ title: 'A' }, { title: 'B', workId: id }],
+                    }),
+                ),
+            ).toMatchObject({ statusCode: 400, code: 'task_template_step_work', step: 1 });
+        });
+
+        it('a refused step leaves the name of the template as it was', async () => {
+            templates.findByIdAndUser.mockResolvedValue({ id: 'tpl-1', userId: 'u1' });
+            agents.findByIdAndUser.mockResolvedValueOnce(null);
+
+            await expect(
+                svc.update('u1', 'tpl-1', {
+                    name: 'New name',
+                    steps: [{ title: 'A', agentId: '11111111-1111-1111-1111-111111111111' }],
+                }),
+            ).rejects.toBeInstanceOf(BadRequestException);
+
+            expect(templates.updateById).not.toHaveBeenCalled();
+            expect(templates.replaceSteps).not.toHaveBeenCalled();
         });
 
         it('remove 404s cross-user before deleting anything', async () => {

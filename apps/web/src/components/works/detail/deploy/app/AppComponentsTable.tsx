@@ -79,7 +79,7 @@ export function AppComponentsTable({ components, canReadLogs, onLogs }: AppCompo
                                             ? 'font-medium text-red-600 dark:text-red-400'
                                             : short
                                               ? 'font-medium text-amber-700 dark:text-amber-400'
-                                              : 'text-text',
+                                              : 'text-text dark:text-text-dark',
                                     )}
                                 >
                                     {t('readyOf', {

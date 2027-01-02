@@ -41,7 +41,10 @@ export class SeatLimitExceededError extends Error {
 }
 
 export interface SeatsView {
-    /** Seats the plan includes before per-seat billing starts. `null` = unbounded. */
+    /**
+     * Seats the plan includes before per-seat billing starts. `null` = unbounded, as on every
+     * installation with subscriptions disabled.
+     */
     included: number | null;
     /** Additional seats bought on top of the plan. */
     purchased: number;
@@ -111,7 +114,7 @@ export class SeatsService {
                 config.subscriptions.getDefaultPlanCode() as SubscriptionPlanCode,
             ));
 
-        const included = plan ? this.seatsIncludedOf(plan) : 1;
+        const included = this.seatsIncludedFor(plan);
         const purchased = Math.max(0, subscription?.seats ?? 0);
         const allowance = included === null ? null : included + purchased;
 
@@ -305,6 +308,16 @@ export class SeatsService {
             'Another seat change is still running. Check your seats, then try again.',
             'no-answer',
         );
+    }
+
+    /**
+     * With subscriptions disabled (every self-hosted installation) no plan limits anybody, as in
+     * `assertSeatAvailable`: the answer names no number the members could be compared with.
+     */
+    private seatsIncludedFor(plan: { seatsIncluded?: number | null } | null): number | null {
+        if (!config.subscriptions.isEnabled()) return null;
+        if (!plan) return 1;
+        return this.seatsIncludedOf(plan);
     }
 
     private seatsIncludedOf(plan: { seatsIncluded?: number | null }): number | null {

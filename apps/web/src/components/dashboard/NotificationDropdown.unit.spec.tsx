@@ -1,11 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, waitFor } from '@testing-library/react';
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
-}));
+vi.mock('next-intl', () => {
+    // One function for every render, as next-intl gives: the list is read again when it changes.
+    const translate = (key: string) => key;
+    return { useTranslations: () => translate, useLocale: () => 'en' };
+});
 
 vi.mock('@/i18n/navigation', () => ({
+    Link: 'a',
     useRouter: () => ({ push: vi.fn() }),
 }));
 
@@ -255,6 +258,102 @@ describe('NotificationDropdown — EW-602 auto-toast', () => {
         fireEvent.click(container.querySelector('button') as HTMLButtonElement);
 
         expect(getByText('openAll').closest('a')?.getAttribute('href')).toBe('/notifications');
+        unmount();
+    });
+
+    it('shows the muted notifications on demand, marked as muted, and leaves the unread number alone', async () => {
+        getUnreadNotificationCount.mockResolvedValue({ success: true, count: 2 });
+        markNotificationAsRead.mockResolvedValue({ success: true });
+        const loud = makeNotif({ id: 'loud', category: 'generation', title: 'Generation failed' });
+        const muted = makeNotif({
+            id: 'muted',
+            category: 'agent',
+            title: 'Agent run finished',
+            isSilent: true,
+        });
+        getNotifications.mockImplementation(async (query: { silentOnly?: boolean }) => ({
+            success: true,
+            notifications: query.silentOnly ? [muted] : [loud],
+        }));
+        const { container, getByRole, findByText, queryByText, unmount } = render(
+            <NotificationDropdown />,
+        );
+
+        fireEvent.click(container.querySelector('button') as HTMLButtonElement);
+        expect(await findByText('Generation failed')).toBeTruthy();
+        expect(queryByText('badge')).toBeNull();
+        expect(getNotifications).toHaveBeenCalledWith({ limit: 20 });
+
+        fireEvent.click(getByRole('button', { name: 'filter' }));
+        fireEvent.click(await findByText('Agent run finished'));
+        await waitFor(() => expect(markNotificationAsRead).toHaveBeenCalledWith('muted'));
+
+        expect(getNotifications).toHaveBeenCalledWith({ limit: 20, silentOnly: true });
+        expect(await findByText('badge')).toBeTruthy();
+        expect(queryByText('Generation failed')).toBeNull();
+        expect(container.querySelector('button')?.textContent).toContain('2');
+        expect(await findByText('openAll')).toHaveAttribute('href', '/notifications?show=muted');
+        unmount();
+    });
+
+    it('never says that there are no notifications when they could not be read', async () => {
+        getNotifications.mockResolvedValue({ success: false, error: 'Bad gateway' });
+        const { container, getByRole, findByText, queryByText, unmount } = render(
+            <NotificationDropdown />,
+        );
+        fireEvent.click(container.querySelector('button') as HTMLButtonElement);
+        expect(await findByText('notifications.fetchFailed')).toBeTruthy();
+
+        fireEvent.click(getByRole('button', { name: 'filter' }));
+        expect(await findByText('notifications.fetchFailed')).toBeTruthy();
+        expect(queryByText('empty')).toBeNull();
+
+        getNotifications.mockResolvedValue({ success: true, notifications: [] });
+        fireEvent.click(getByRole('button', { name: 'filter' }));
+        expect(await findByText('notifications.empty')).toBeTruthy();
+        unmount();
+    });
+
+    it('offers another try, which shows the notifications once they can be read', async () => {
+        getNotifications.mockResolvedValue({ success: false, error: 'Bad gateway' });
+        const { container, getByRole, findByRole, findByText, queryByRole, queryByText, unmount } =
+            render(<NotificationDropdown />);
+        fireEvent.click(container.querySelector('button') as HTMLButtonElement);
+        expect(await findByRole('alert')).toHaveTextContent('notifications.fetchFailed');
+        expect(queryByText('notifications.empty')).toBeNull();
+
+        getNotifications.mockResolvedValue({
+            success: true,
+            notifications: [makeNotif({ title: 'Payment failed' })],
+        });
+        fireEvent.click(getByRole('button', { name: 'tryAgain' }));
+
+        expect(await findByText('Payment failed')).toBeTruthy();
+        expect(queryByRole('alert')).toBeNull();
+        unmount();
+    });
+
+    it('keeps what was loaded before under the line about a failure, without a toast', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        toastError.mockClear();
+        getNotifications.mockResolvedValue({
+            success: true,
+            notifications: [makeNotif({ title: 'Payment failed' })],
+        });
+        const { container, findByRole, findByText, getByText, unmount } = render(
+            <NotificationDropdown />,
+        );
+        const bell = container.querySelector('button') as HTMLButtonElement;
+        fireEvent.click(bell);
+        await findByText('Payment failed');
+        fireEvent.click(bell);
+
+        getNotifications.mockRejectedValue(new Error('offline'));
+        fireEvent.click(bell);
+
+        expect(await findByRole('alert')).toHaveTextContent('notifications.fetchFailed');
+        expect(getByText('Payment failed')).toBeTruthy();
+        expect(toastError).not.toHaveBeenCalled();
         unmount();
     });
 

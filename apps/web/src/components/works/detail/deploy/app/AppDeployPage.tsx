@@ -1,12 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { ExternalLink, Package } from 'lucide-react';
 import type { AppRuntimeState } from '@ever-works/contracts';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { AppStatusView, AppTargetView } from '@/lib/api/app-runtime.types';
+import { readEnvironmentName } from '@/lib/works/app-environment-link';
 import { AppTargetCard, APP_TARGET_LEAF } from './AppTargetCard';
 import { ConnectClusterDialog } from './ConnectClusterDialog';
 import { AppDeployNowButton } from './AppDeployNowButton';
@@ -69,6 +71,8 @@ export function AppDeployPage({
     const [target, setTarget] = useState<AppTargetView>(initialTarget);
     const [connectOpen, setConnectOpen] = useState(false);
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const askedName = readEnvironmentName(searchParams?.get('name'));
     // Lane aw-ops (T38) — the status is polled through the `app-status` BFF route (3 s while
     // something runs, 30 s otherwise), so the tab follows a Deployment without a reload. A `null`
     // initial status (the route is not on this API) is never polled into existence.
@@ -164,7 +168,7 @@ export function AppDeployPage({
 
             {/* Lane aw-env-smtp (APW-07 T24) — the App env: which values are set, and the way to set
                 a missing required one (`env_required_unset`) or your own SMTP server. */}
-            <AppEnvironmentCard workId={work.id} />
+            <AppEnvironmentCard workId={work.id} askedName={askedName} />
 
             {/* Lane aw-deps-api (APW-07 T25) — the dependencies (Postgres, Redis, storage, mail): their
                 status and reason, Retry for a failed one, and Delete data behind the typed slug. */}

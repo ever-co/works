@@ -6,11 +6,27 @@ import {
     IsEnum,
     IsInt,
     IsOptional,
+    IsString,
     IsUUID,
     Max,
+    MaxLength,
     Min,
 } from 'class-validator';
 import { AGENT_ACTION_PROPOSAL_STATUSES } from '@ever-works/agent/agent-approvals';
+
+/** Optional body of `POST /api/agent-approvals/:id/approve`. */
+export class ApproveAgentApprovalDto {
+    @ApiProperty({
+        required: false,
+        maxLength: 120,
+        description:
+            'The `staleReason` of a stopped action that changed since: the person has seen that change and approves all the same.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(120)
+    confirmedChange?: string;
+}
 
 /**
  * Query params for `GET /api/agent-approvals`. Defaults to the PENDING

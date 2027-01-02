@@ -97,9 +97,20 @@ describe('UsageBreakdown', () => {
         expect(panel('tool').getByTestId('breakdown-total')).toHaveTextContent('Total1,000$10.00');
         expect(panel('mission').getByRole('link')).toHaveAttribute(
             'href',
-            `/runs?g=month&mission=${MISSION}`,
+            `/runs?g=day&days=30&mission=${MISSION}`,
         );
         expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('opens the runs of a tool over the same days, unless it was only used outside runs', () => {
+        const mostUsed = { ...row('search.query', 910, 910, 91), runs: 4 };
+        const chatOnly = { ...row('ai.managed', 90, 90, 9), runs: 0 };
+        show({ byTool: breakdown('tool', [mostUsed, chatOnly]) });
+
+        const links = panel('tool').getAllByRole('link');
+        expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+            ['Web search', '/runs?g=day&days=30&tool=search.query'],
+        ]);
     });
 
     it('reads every row on "See all tools"', async () => {
@@ -115,6 +126,28 @@ describe('UsageBreakdown', () => {
             expect.anything(),
         );
         expect(panel('tool').queryByRole('button')).toBeNull();
+    });
+
+    it('says below the rows, where the button was pressed, that the full list failed', async () => {
+        fetchMock.mockResolvedValue(answer(null, false));
+        show();
+
+        fireEvent.click(panel('tool').getByRole('button', { name: 'See all tools' }));
+
+        const alert = await panel('tool').findByRole('alert');
+        const total = panel('tool').getByTestId('breakdown-total');
+        const isBelow = total.compareDocumentPosition(alert) & Node.DOCUMENT_POSITION_FOLLOWING;
+        expect(names('tool')).toHaveLength(2);
+        expect(isBelow).toBeTruthy();
+    });
+
+    it('names the role of every part of its tables, which are a grid on a phone', () => {
+        show();
+
+        const parts = [...document.querySelectorAll('table, thead, tbody, tfoot, tr, th, td')];
+        const unnamed = parts.filter((part) => !part.hasAttribute('role'));
+        expect(parts.length).toBeGreaterThan(0);
+        expect(unnamed).toEqual([]);
     });
 
     it('retries one panel alone and leaves the others as they are', async () => {

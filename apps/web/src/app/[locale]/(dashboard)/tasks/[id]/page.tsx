@@ -18,6 +18,7 @@ import { ProposeUpstreamSlot } from '@/components/tasks/ProposeUpstreamSlot';
 import { TaskLinksSlot } from '@/components/tasks/TaskLinksSlot';
 import { TaskPeopleSlot } from '@/components/tasks/TaskPeopleSlot';
 import { TaskWatchSlot } from '@/components/tasks/TaskWatchSlot';
+import { getAuthFromCookie } from '@/lib/auth';
 
 export async function generateMetadata({
     params,
@@ -125,10 +126,13 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
     const attachmentsError = await settledLoadErrorText(attachmentResult);
     const subtasksError = await settledLoadErrorText(subtaskResult);
     const activityError = await settledLoadErrorText(activityResult);
+    const me = await getAuthFromCookie();
 
     return (
         <TaskDetailClient
             task={task}
+            canEdit={me?.id === task.userId}
+            meId={me?.id ?? null}
             // Tasks on computers (FL-15 P1): flag- and node-gated server pieces.
             fleetAction={<FixOnComputerSlot taskId={task.id} taskSlug={task.slug} />}
             fleetSection={<TaskFleetSection task={task} />}

@@ -3,6 +3,7 @@ import 'reflect-metadata';
 jest.mock('@ever-works/agent/schedules', () => ({
     SchedulesService: class {},
     ScheduleControlService: class {},
+    ScheduleOccurrenceService: class {},
 }));
 jest.mock('../scope', () => ({
     ScopeContextService: class {},
@@ -54,6 +55,7 @@ describe('SchedulesController.page', () => {
             agentId: '3f2b8c1e-5a4d-4e6f-9a7b-1c2d3e4f5a6b',
             status: 'paused',
             health: 'never-runs',
+            stoppedOnly: true,
             q: 'inbox',
             cursor: 'cursor-1',
             limit: 20,
@@ -68,6 +70,7 @@ describe('SchedulesController.page', () => {
                 agentId: '3f2b8c1e-5a4d-4e6f-9a7b-1c2d3e4f5a6b',
                 status: 'paused',
                 health: 'never-runs',
+                stoppedOnly: true,
                 q: 'inbox',
             },
             'cursor-1',
@@ -90,5 +93,45 @@ describe('SchedulesController.page', () => {
         const { controller, getPage } = build();
         await controller.page({ userId: 'user-2' } as never, {});
         expect(getPage.mock.calls[0][0]).toEqual({ userId: 'user-2', organizationId: 'org-1' });
+    });
+});
+
+describe('SchedulesController.calendar', () => {
+    const WINDOW = { from: '2026-09-14T00:00:00.000+02:00', to: '2026-09-21T00:00:00.000+02:00' };
+
+    function buildCalendar() {
+        const answer = { occurrences: [] };
+        const getCalendar = jest.fn().mockResolvedValue(answer);
+        const controller = new SchedulesController(
+            {} as never,
+            { getOrganizationId: () => 'org-1' } as never,
+            undefined,
+            { getCalendar } as never,
+        );
+        return { controller, getCalendar, answer };
+    }
+
+    it('asks for the window under the caller scope, with the filters of the list', async () => {
+        const { controller, getCalendar, answer } = buildCalendar();
+        const result = await controller.calendar(auth, {
+            ...WINDOW,
+            entityKind: 'work',
+            status: 'active',
+            q: 'garden',
+        });
+        expect(result).toBe(answer);
+        expect(getCalendar).toHaveBeenCalledWith(
+            { userId: 'user-1', organizationId: 'org-1' },
+            {
+                from: new Date('2026-09-13T22:00:00.000Z'),
+                to: new Date('2026-09-20T22:00:00.000Z'),
+            },
+            { ownerType: 'work', status: 'active', q: 'garden' },
+        );
+    });
+
+    it('answers 503 where the calendar is not bound', async () => {
+        const { controller } = build();
+        await expect(controller.calendar(auth, WINDOW)).rejects.toMatchObject({ status: 503 });
     });
 });

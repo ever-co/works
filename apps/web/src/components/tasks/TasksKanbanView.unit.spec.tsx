@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
 import { runTaskAction } from '@/app/actions/tasks';
 import type { Task, TaskStatus } from '@/lib/api/tasks';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 import { TasksKanbanView, type TasksKanbanViewProps } from './TasksKanbanView';
 
 /**
@@ -80,6 +81,21 @@ describe('TasksKanbanView', () => {
         listTaskRunCandidatesAction.mockReset().mockResolvedValue([{ source: 'task' }]);
         runTasksBatchAction.mockReset();
         toastError.mockReset();
+    });
+
+    it('says that the runs may have started when "Run all" gets no answer', async () => {
+        runTasksBatchAction.mockRejectedValue(lostConnection());
+        renderBoard({ tasks: [task()] });
+        const runAll = within(column('todo')).getByRole('button', { name: 'Run all' });
+        fireEvent.click(runAll);
+
+        await waitFor(() =>
+            expect(toastError).toHaveBeenCalledWith(
+                noAnswerToChange,
+                expect.objectContaining({ description: 'It may have started all the same.' }),
+            ),
+        );
+        expect(runTasksBatchAction).toHaveBeenCalledTimes(1);
     });
 
     describe('with server totals', () => {
@@ -623,6 +639,55 @@ describe('TasksKanbanView', () => {
         renderBoard({ tasks: [task({ priority: 'p0' })] });
         const chip = within(cardsIn('todo')[0]).getByText('p0');
         expect(chip.getAttribute('title')).toBe('Priority: Urgent');
+    });
+
+    describe('sub-tasks and recurring Tasks', () => {
+        const parent = () =>
+            task({ id: 'page', title: 'Launch page', subtasks: { done: 2, total: 6 } });
+
+        it('shows how much of a Task is done, and opens the list of its sub-tasks', () => {
+            renderBoard({ tasks: [parent(), task({ subtasks: null })] });
+            const chips = screen.getAllByTestId('task-subtasks-chip');
+            expect(chips).toHaveLength(1);
+            expect(chips[0]).toHaveTextContent('2 of 6 done');
+            expect(chips[0]).toHaveAttribute('href', '/tasks/page#sub-tasks');
+        });
+
+        it('names the parent on the card of a sub-task', () => {
+            const named = { id: 'page', slug: 'T-1', title: 'Launch page' };
+            renderBoard({ tasks: [task({ parentTaskId: 'page', parent: named })] });
+            const chip = screen.getByTestId('task-parent-chip');
+            expect(chip).toHaveTextContent('Sub-task of Launch page');
+            expect(chip).toHaveAttribute('href', '/tasks/page');
+        });
+
+        it('counts a sub-task on its parent the moment it is done, and again when that is refused', async () => {
+            let refuse: (value: unknown) => void = () => undefined;
+            transitionTaskBoardAction.mockReturnValue(
+                new Promise((resolve) => {
+                    refuse = resolve;
+                }),
+            );
+            const step = task({ status: 'in_review', parentTaskId: 'page' });
+            renderBoard({ tasks: [parent(), step] });
+
+            openMoveMenu(cardsIn('in_review')[0]);
+            fireEvent.click(screen.getByRole('menuitem', { name: 'Done' }));
+            await waitFor(() =>
+                expect(screen.getByTestId('task-subtasks-chip')).toHaveTextContent('3 of 6 done'),
+            );
+
+            await act(async () => refuse({ ok: false }));
+            expect(screen.getByTestId('task-subtasks-chip')).toHaveTextContent('2 of 6 done');
+        });
+
+        it('marks a recurring Task, which moves from its menu and not by a drag', () => {
+            renderBoard({ tasks: [task({ isRecurring: true })] });
+            const card = cardsIn('todo')[0];
+            expect(within(card).getByTestId('task-recurring-chip')).toHaveTextContent('Recurring');
+            expect(card).toHaveAttribute('draggable', 'false');
+            expect(within(card).getByRole('button', { name: 'Move →' })).toBeTruthy();
+        });
     });
 
     describe('what needs a person', () => {

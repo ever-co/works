@@ -7,9 +7,14 @@ import {
     InboxModule as AgentInboxModule,
     InboxService,
     INBOX_PRODUCER,
+    INBOX_TASK_THREAD,
     type InboxProducer,
+    type InboxTaskThread,
 } from '@ever-works/agent/inbox';
 import {
+    renderTaskThreadPost,
+    taskThreadPost,
+    TaskChatService,
     TASK_QUESTION_ANSWER_PORT,
     type TaskQuestionAnswerPort,
 } from '@ever-works/agent/tasks-domain';
@@ -76,6 +81,9 @@ import { InboxDecisionSweepCronService } from './inbox-decision-sweep-cron.servi
                     // endpoints) closes its Inbox mirror too.
                     escalationResolved: (input) => inbox().escalationResolved(input),
                     proposalDecided: (input) => inbox().proposalDecided(input),
+                    proposalDropped: (proposalId) => inbox().proposalDropped(proposalId),
+                    proposalReminder: (proposalId, reminder) =>
+                        inbox().proposalReminder(proposalId, reminder),
                 };
             },
         },
@@ -90,7 +98,40 @@ import { InboxDecisionSweepCronService } from './inbox-decision-sweep-cron.servi
                     moduleRef.get(InboxService, { strict: false }).answerParkedTaskQuestion(input),
             }),
         },
+        {
+            // The other way round: an answer that was taken back is told to the
+            // Task's thread, as a line of the platform. Lazy for the same reason.
+            provide: INBOX_TASK_THREAD,
+            inject: [ModuleRef],
+            useFactory: (moduleRef: ModuleRef): InboxTaskThread => ({
+                answerWithdrawn: async ({ userId, taskId, question }) => {
+                    const chat = moduleRef.get(TaskChatService, { strict: false });
+                    const line = taskThreadPost('answerWithdrawn', { question });
+                    await chat.post(userId, {
+                        taskId,
+                        authorType: 'system',
+                        authorId: null,
+                        body: renderTaskThreadPost(line),
+                        messageKey: line.key,
+                        messageParams: line.params ?? null,
+                    });
+                },
+                approvedActionFinished: async ({ userId, taskId, action, done }) => {
+                    const chat = moduleRef.get(TaskChatService, { strict: false });
+                    const leaf = done ? 'approvedActionDone' : 'approvedActionFailed';
+                    const line = taskThreadPost(leaf, { action });
+                    await chat.post(userId, {
+                        taskId,
+                        authorType: 'system',
+                        authorId: null,
+                        body: renderTaskThreadPost(line),
+                        messageKey: line.key,
+                        messageParams: line.params ?? null,
+                    });
+                },
+            }),
+        },
     ],
-    exports: [INBOX_PRODUCER, TASK_QUESTION_ANSWER_PORT],
+    exports: [INBOX_PRODUCER, TASK_QUESTION_ANSWER_PORT, INBOX_TASK_THREAD],
 })
 export class InboxApiModule {}

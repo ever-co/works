@@ -21,6 +21,7 @@ import { createBudget, updateBudget, deleteBudget } from '@/app/actions/dashboar
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import type { UsageSummary, WorkBudget, PerPluginSpend } from '@/lib/api/types-only';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
@@ -55,6 +56,7 @@ export function BudgetsUsageClient({
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
     const tBreakdown = useTranslations('dashboard.workDetail.settings.budgets.spendByPlugin');
     const tExport = useTranslations('dashboard.workDetail.settings.budgets.export');
+    const answerOf = useAnswerOf();
     const failedAnswerText = useFailedAnswerText();
     const { usageName } = usePluginNames();
     const locale = useLocale();
@@ -99,7 +101,7 @@ export function BudgetsUsageClient({
     ) => {
         const tForScope = scope === 'globalCap' ? tGlobal : tPlugin;
         startTransition(async () => {
-            const result = await fn();
+            const result = await answerOf(fn());
             if (result.success) {
                 toast.success(tForScope(successKey));
             } else {

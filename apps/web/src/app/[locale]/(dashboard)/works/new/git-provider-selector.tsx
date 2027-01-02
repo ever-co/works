@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils/cn';
 import { connectOAuthProvider } from '@/app/actions/dashboard/oauth';
 import { toast } from 'sonner';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Github, GitlabIcon, Boxes, Check, Link as LinkIcon, ShieldCheck } from 'lucide-react';
@@ -77,11 +78,14 @@ export function GitProviderSelector({
 }: GitProviderSelectorProps) {
     const [isPending, startTransition] = useTransition();
     const t = useTranslations('dashboard.gitProvider.selector');
+    const answerOf = useAnswerOf();
 
     const handleConnect = (providerId: string) => {
         const returnPath = prepareConnect?.() ?? ROUTES.DASHBOARD_WORKS_NEW;
         startTransition(async () => {
-            const result = await connectOAuthProvider(providerId, returnPath);
+            const result = await answerOf(connectOAuthProvider(providerId, returnPath), {
+                canRepeat: true,
+            });
 
             if (result.success && result.url) {
                 window.location.href = result.url;

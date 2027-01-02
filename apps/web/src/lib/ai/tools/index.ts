@@ -33,6 +33,7 @@ import {
     checkItemHealthTool,
     regenerateMarkdownTool,
 } from './items.tools';
+import { createPutItemInCollectionTool } from './item-collection.tools';
 import { createSetScheduleTool, createRunScheduleNowTool, cancelSchedule } from './schedule.tools';
 import { webSearch } from './search.tools';
 import { getUserInfo } from './user.tools';
@@ -151,6 +152,7 @@ export function buildChatTools(model: LanguageModel, options: ChatToolsOptions =
         addItem: addItemTool,
         removeItem: createRemoveItemTool(options.userConfirmed),
         updateItem: updateItemTool,
+        putItemInCollection: createPutItemInCollectionTool(options.userConfirmed),
         // Works-security: run-starting / spend tools carry the same user-turn
         // confirmation check as the generated tools.
         generateItems: createGenerateItemsTool(options.userConfirmed),

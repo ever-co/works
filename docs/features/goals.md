@@ -115,7 +115,7 @@ the catalog card and the detail header.
 The loop routes each iteration to the Goal's **pinned agent** if one is set, otherwise round-robin over
 the agents that have already worked the Goal. A brand-new Goal has neither — so, when no agent is
 pinned and none has worked it yet, a Goal scoped to a Work goes to that Work's
-[default Agent](./tasks.md#the-works-default-agent) when it names one that is still usable; from the
+[default Agent](./task-runs.md#the-works-default-agent) when it names one that is still usable; from the
 next iteration that Agent is part of the Goal's history. Otherwise the router falls back to the
 **eligible agents in the Goal's own scope** (the same Organization / tenant ownership rule the rest of
 the platform applies) and round-robins over them, oldest first. It never picks an agent outside the Goal's scope, and a scope
@@ -172,9 +172,27 @@ Check which metrics providers are enabled for your account under **Plugins** bef
 and use the plugin's own id.
 :::
 
+One source needs no plugin: `work-metrics` reads the numbers of a Work you can open. Choose the
+Work in the form, or for a Work shared with you put its id in **Parameters (JSON)** as
+`{ "workId": "…" }`. Use one of these metric ids: `agents`, `open-tasks`, `days-active` or
+`conversions`. The first three are counted by the platform. Conversions come from an analytics
+plugin enabled on that Work, and the Goal's page tells you when one is missing. See
+[Measuring the campaign](./campaigns.md#measuring-the-campaign) for what each number counts.
+
 Activation deliberately does **not** verify that the named provider exists. That keeps you from being
 blocked while a plugin is being set up — but it also means a typo surfaces only at the first
 evaluation, not at creation.
+
+### When the number can't be read
+
+A check can fail: the key ran out, the source is down, the plugin was switched off, or your spending
+limit is reached. The Goal then keeps the last number it has, says why the check failed and when one
+last worked, and links to the place where you put it right. In the list it carries the mark **Last
+check failed**. Both disappear with the next check that works.
+
+After three failed checks in a row you get one
+[notification](./notifications.md) (`goal_check_failing`). The Goal stays active and goes on checking.
+You are told again only when three checks fail after one that worked. A paused Goal is not checked, so it keeps the state it had.
 
 ## Lifecycle
 
@@ -194,7 +212,8 @@ The action bar shows only the transitions that make sense for the current state 
 
 Runs a check immediately rather than waiting for the next scheduled one. Each evaluation records a
 sample, so the progress sparkline fills in over time. If no metrics provider is enabled, this is where
-you will see the failure.
+you will see the failure. After you corrected the source, use it to clear the notice of a failed check
+at once.
 
 ## What a Goal does not do
 

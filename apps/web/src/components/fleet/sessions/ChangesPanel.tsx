@@ -11,6 +11,7 @@ import {
 } from '@ever-works/contracts';
 import { getCheckoutChangesAction } from '@/app/actions/fleet-session-git';
 import { cn } from '@/lib/utils/cn';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { PrPill } from './PrPill';
 import {
     changedFileCounts,
@@ -126,12 +127,15 @@ export function ChangesPanel({
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<{ code: string | null; hint: string | null } | null>(null);
     const inFlight = useRef(false);
+    const answerOf = useCheckoutAnswerOf();
 
     const load = useCallback(async () => {
         if (inFlight.current) return;
         inFlight.current = true;
         setLoading(true);
-        const result = await getCheckoutChangesAction(checkoutId);
+        const result = await answerOf(getCheckoutChangesAction(checkoutId), {
+            canRepeat: true,
+        });
         inFlight.current = false;
         setLoading(false);
         if (result.success) {
@@ -140,7 +144,7 @@ export function ChangesPanel({
         } else {
             setError({ code: result.code, hint: result.hint });
         }
-    }, [checkoutId]);
+    }, [checkoutId, answerOf]);
 
     useEffect(() => {
         if (open) void load();

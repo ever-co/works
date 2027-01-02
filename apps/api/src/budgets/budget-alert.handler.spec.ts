@@ -110,6 +110,7 @@ describe('BudgetAlertHandler.handle — happy path', () => {
                 currentSpendCents: 9000,
                 capCents: 10_000,
                 currency: 'usd',
+                periodStart: new Date('2026-05-01T00:00:00Z'),
             }),
         );
         expect(analytics.track).toHaveBeenCalledWith(

@@ -977,6 +977,58 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
             );
         });
 
+        describe('the last step of a run', () => {
+            beforeEach(() => {
+                useWorkTask();
+                resolveChecksPolicyMock.mockReturnValue('off');
+            });
+
+            it.each([
+                ['budget-blocked', 'failed'],
+                ['dispatch-failed', 'failed'],
+                ['agent-not-found', 'failed'],
+                ['cancelled', 'cancelled'],
+                ['interrupted', 'completed'],
+                ['run-budget-reached', 'completed'],
+                ['assembled', 'completed'],
+                ['dispatched', 'completed'],
+            ])('%s: the end is recorded once and one waiting run starts', async (status, end) => {
+                runner.execute.mockResolvedValue({ status });
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                    [OWNED_TASK_ID, 'run-1', end],
+                ]);
+                expect(dispatchGate.drainForWork.mock.calls).toEqual([[WORK_ID]]);
+                expect(runDenorm.recordTerminal.mock.invocationCallOrder[0]).toBeLessThan(
+                    dispatchGate.drainForWork.mock.invocationCallOrder[0],
+                );
+            });
+
+            it('starts the next waiting run even when the end cannot be recorded', async () => {
+                runner.execute.mockResolvedValue({ status: 'budget-blocked' });
+                runDenorm.recordTerminal.mockRejectedValue(new Error('rpc down'));
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(dispatchGate.drainForWork.mock.calls).toEqual([[WORK_ID]]);
+            });
+
+            it('starts the next waiting run when the pull request of a finished run fails', async () => {
+                runner.execute.mockResolvedValue({ status: 'dispatched' });
+                taskWorkspace.provisionForRun.mockResolvedValue(WORKSPACE);
+                taskWorkspace.finalizeRun.mockRejectedValue(new Error('push refused'));
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(runDenorm.recordTerminal.mock.calls).toEqual([
+                    [OWNED_TASK_ID, 'run-1', 'failed'],
+                ]);
+                expect(dispatchGate.drainForWork.mock.calls).toEqual([[WORK_ID]]);
+            });
+        });
+
         it("red gate + policy 'required' → NO finalize/PR, run completes naming the failing check, task chat notified", async () => {
             useWorkTask();
             taskWorkspace.provisionForRun.mockResolvedValue(WORKSPACE);
@@ -1205,6 +1257,36 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                 expect(taskWorkspace.finalizeRun).not.toHaveBeenCalled();
                 const chatBody = taskChat.post.mock.calls[0][1].body;
                 expect(chatBody).toContain('budget cap');
+                expect(result).toMatchObject({
+                    status: 'completed',
+                    reason: 'gate-red',
+                    gateAttempts: 1,
+                });
+            });
+
+            it('no attempt starts once the run used up its time limit, and the chat says why', async () => {
+                useIterateFixture(3);
+                const startedAt = Date.now();
+                const clock = vi.spyOn(Date, 'now').mockReturnValue(startedAt);
+                gateRunner.runChecks.mockImplementation(async () => {
+                    clock.mockReturnValue(startedAt + 3_600_000);
+                    return RED_RESULT;
+                });
+
+                const result = await registeredConfig
+                    .run(basePayload(OWNED_TASK_ID))
+                    .finally(() => clock.mockRestore());
+
+                expect(runner.execute).toHaveBeenCalledTimes(1);
+                expect(gateRunner.runChecks).toHaveBeenCalledTimes(1);
+                expect(taskWorkspace.finalizeRun).not.toHaveBeenCalled();
+                expect(taskChat.post.mock.calls[0][1].body).toContain('time limit');
+                expect(escalations.record).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        reasonCode: 'gate-exhausted',
+                        decisionNeeded: expect.stringContaining("raise the Agent's time limit"),
+                    }),
+                );
                 expect(result).toMatchObject({
                     status: 'completed',
                     reason: 'gate-red',
@@ -1473,6 +1555,121 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                 expect(escalations.record).toHaveBeenCalledWith(
                     expect.objectContaining({ reasonCode: 'budget-stop' }),
                 );
+            });
+        });
+
+        describe('the changes of a run that does not end well', () => {
+            const RED_GATE = {
+                gateStatus: 'red',
+                results: [{ id: 'build', status: 'red', exitCode: 1, durationMs: 12 }],
+            };
+
+            beforeEach(() => {
+                useWorkTask();
+                taskWorkspace.provisionForRun.mockResolvedValue(WORKSPACE);
+                resolveChecksPolicyMock.mockReturnValue('off');
+            });
+
+            const useRequiredGate = () => {
+                resolveAcceptanceChecksMock.mockReturnValue([BUILD_CHECK]);
+                resolveChecksPolicyMock.mockReturnValue('required');
+            };
+
+            it('checks still red: they are saved on the branch, and the one message says so', async () => {
+                useRequiredGate();
+                gateRunner.runChecks.mockResolvedValue(RED_GATE);
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(taskWorkspace.keepUnfinishedRun).toHaveBeenCalledTimes(1);
+                expect(taskWorkspace.finalizeRun).not.toHaveBeenCalled();
+                expect(taskChat.post).toHaveBeenCalledTimes(1);
+                expect(taskChat.post.mock.calls[0][1].body).toContain(
+                    "The changes so far are saved on this Task's branch.",
+                );
+            });
+
+            it('the checks could not run: they are saved too', async () => {
+                useRequiredGate();
+                gateRunner.runChecks.mockRejectedValue(new Error('rpc down'));
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(taskChat.post.mock.calls[0][1]).toMatchObject({
+                    messageKey: 'deliveryPosts.runFailedSaved',
+                });
+            });
+
+            it.each([
+                ['interrupted', 'runInterruptedSaved'],
+                ['cancelled', 'runInterruptedSaved'],
+                ['dispatch-failed', 'runFailedSaved'],
+            ])('%s: they are saved before the end is recorded', async (status, leaf) => {
+                runner.execute.mockResolvedValue({ status });
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(taskWorkspace.keepUnfinishedRun).toHaveBeenCalledWith(
+                    expect.objectContaining({ workspace: WORKSPACE, runId: 'run-1' }),
+                );
+                expect(taskWorkspace.keepUnfinishedRun.mock.invocationCallOrder[0]).toBeLessThan(
+                    runDenorm.recordTerminal.mock.invocationCallOrder[0],
+                );
+                expect(taskChat.post).toHaveBeenCalledWith(
+                    OWNER,
+                    expect.objectContaining({
+                        messageKey: `deliveryPosts.${leaf}`,
+                        messageParams: { branch: WORKSPACE.branch },
+                        body: expect.stringContaining(WORKSPACE.branch),
+                    }),
+                );
+            });
+
+            it('says nothing when the run changed nothing', async () => {
+                runner.execute.mockResolvedValue({ status: 'interrupted' });
+                taskWorkspace.keepUnfinishedRun.mockResolvedValue('no-changes');
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(taskChat.post).not.toHaveBeenCalled();
+            });
+
+            it('says so when they cannot be saved', async () => {
+                runner.execute.mockResolvedValue({ status: 'dispatch-failed' });
+                taskWorkspace.keepUnfinishedRun.mockRejectedValue(new Error('push refused'));
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(runDenorm.recordTerminal).toHaveBeenCalledTimes(1);
+                expect(taskChat.post.mock.calls[0][1]).toMatchObject({
+                    messageKey: 'deliveryPosts.runEndedNotSaved',
+                    messageParams: null,
+                });
+            });
+
+            it('a push that never answers does not keep the run open', async () => {
+                vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+                try {
+                    runner.execute.mockResolvedValue({ status: 'interrupted' });
+                    taskWorkspace.keepUnfinishedRun.mockReturnValue(new Promise(() => undefined));
+
+                    const ended = registeredConfig.run(basePayload(OWNED_TASK_ID));
+                    await vi.advanceTimersByTimeAsync(5 * 60_000);
+                    await ended;
+
+                    expect(runDenorm.recordTerminal).toHaveBeenCalledTimes(1);
+                    expect(dispatchGate.drainForWork).toHaveBeenCalledTimes(1);
+                } finally {
+                    vi.useRealTimers();
+                }
+            });
+
+            it('a run refused before it began has nothing to save', async () => {
+                runner.execute.mockResolvedValue({ status: 'budget-blocked' });
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(taskWorkspace.keepUnfinishedRun).not.toHaveBeenCalled();
             });
         });
 

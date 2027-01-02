@@ -21,7 +21,7 @@ import { BudgetGuardService } from '../budgets/budget-guard.service';
 import { AccountBudgetGuardService } from '../budgets/account-budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
 import { UsageOutcome } from '@src/entities/_types';
-import { BaseFacadeService, FacadeError } from './base.facade';
+import { BaseFacadeService, FacadeError, NoProviderError } from './base.facade';
 import { ScreenshotImageUrlSigner, screenshotContentType } from './screenshot-image-url';
 
 export class ScreenshotFacadeError extends FacadeError {
@@ -329,6 +329,32 @@ export class ScreenshotFacadeService extends BaseFacadeService implements IScree
 
     isAvailable(): boolean {
         return this.isConfigured();
+    }
+
+    /**
+     * Whether a capture for this user and Work has a provider at all: `false` when none is turned
+     * on, and when the only one is the operator's default and this instance did not set it up. A
+     * caller about to take many pictures asks first instead of failing page by page.
+     */
+    async hasProviderFor(facadeOptions: FacadeOptions): Promise<boolean> {
+        let plugin: IScreenshotPlugin;
+        try {
+            plugin = await this.resolvePlugin<IScreenshotPlugin>(
+                facadeOptions.providerOverride,
+                facadeOptions.userId,
+                facadeOptions.workId,
+            );
+        } catch (error) {
+            if (error instanceof NoProviderError) {
+                return false;
+            }
+            throw error;
+        }
+        const isOperatorsDefault = this.registry.get(plugin.id)?.manifest.systemPlugin === true;
+        if (!isOperatorsDefault) {
+            return true;
+        }
+        return this.reportsAvailable(plugin);
     }
 
     /**

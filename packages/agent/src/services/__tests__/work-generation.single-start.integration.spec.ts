@@ -108,6 +108,7 @@ describe.each(agentTestDatabaseEngines())(
                     ensureCanEdit: async (id: string) => ({
                         work: await works.findByIdForAccess(id),
                     }),
+                    hasAccess: async () => true,
                 } as never,
                 {
                     finalizeScheduleRun,

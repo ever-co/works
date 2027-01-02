@@ -15,7 +15,12 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import { InboxService, type InboxReplyOutcome } from '@ever-works/agent/inbox';
+import {
+    InboxAnswerUndoService,
+    InboxService,
+    type InboxReplyOutcome,
+    type InboxUndoOutcome,
+} from '@ever-works/agent/inbox';
 import {
     INBOX_DECISION_PAGE_SIZE,
     type InboxDecisionArchivePreview,
@@ -57,6 +62,7 @@ import {
  *   GET    /api/inbox/:id             one message
  *   POST   /api/inbox/:id/reply       answer it — routed per kind (steer/resume run,
  *                                     approve/reject proposal, resolve escalation)
+ *   POST   /api/inbox/:id/undo        take my answer back — 10 minutes, while nothing acted on it
  *   PATCH  /api/inbox/:id/read        mark read (body {unread:true} marks unread again)
  *   POST   /api/inbox/:id/archive     archive
  *   POST   /api/inbox/:id/unarchive   restore
@@ -71,7 +77,10 @@ import {
 @ApiTags('inbox')
 @Controller('api/inbox')
 export class InboxController {
-    constructor(private readonly inbox: InboxService) {}
+    constructor(
+        private readonly inbox: InboxService,
+        private readonly undoAnswers: InboxAnswerUndoService,
+    ) {}
 
     @Get()
     @ApiOperation({
@@ -291,7 +300,25 @@ export class InboxController {
             // Conditional so a caller that never opts in reaches the
             // service with exactly the call shape it always had.
             ...(body.requireReason === true ? { requireReason: true } : {}),
+            ...(body.confirmedChange ? { confirmedChange: body.confirmedChange } : {}),
         });
+    }
+
+    @Post(':id/undo')
+    @ApiOperation({
+        summary:
+            'Take back my answer to a question, an approval or an escalation. Possible for 10 minutes, while no run the answer started has begun; otherwise a 409 whose `reason` is `window` or `acted`. The message is open again and keeps the withdrawn answer in `withdrawnAnswers`.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 30, ttl: 60_000 } })
+    async undo(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<InboxUndoOutcome> {
+        // The answer is the owner's word: a run, an agent or an integration
+        // must not withdraw it for them.
+        requireHumanSession(auth, 'take back an answer');
+        return this.undoAnswers.undo(auth.userId, id);
     }
 
     @Patch(':id/read')

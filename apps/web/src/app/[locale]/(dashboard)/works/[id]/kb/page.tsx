@@ -10,6 +10,7 @@ import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
 import { KbSearchPalette } from '@/components/kb/workbench/KbSearchPalette';
 import { KbStarterCards } from '@/components/kb/workbench/KbStarterCards';
+import { KbCompanyDocumentsSettings } from '@/components/kb/workbench/KbCompanyDocumentsSettings';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.workDetail.kb');
@@ -17,6 +18,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type Params = { params: Promise<{ id: string; locale: string }> };
+
+/** `null` when it could not be loaded: the page says so there and works without it. */
+async function loadCompanyDocumentsChoice(workId: string) {
+    return kbAPI.getInheritance(workId).catch((error: unknown) => {
+        console.error('[kb-workbench] failed to load the choice about company documents:', error);
+        return null;
+    });
+}
+
+/** A Viewer reads documents and adds none, so nothing here tells them to drag a file. */
+function viewerHint(hasNoDocuments: boolean) {
+    if (hasNoDocuments) return 'workbench.forViewers.empty';
+    return 'workbench.forViewers.select';
+}
 
 /**
  * EW-641 slice A — KB workbench index page (no document selected).
@@ -38,37 +53,51 @@ export default async function WorkKnowledgeBasePage({ params }: Params) {
     const t = await getTranslations('dashboard.workDetail.kb');
 
     let mayEdit = false;
+    let hasOrganization = false;
     try {
         const workResponse = await workAPI.get(id);
         if (!workResponse?.work) notFound();
         mayEdit = canEdit(workResponse.work.userRole);
+        hasOrganization = Boolean(workResponse.work.organizationId);
     } catch (error) {
         notFoundOrThrow(error);
     }
 
     // Pre-warm the doc list server-side (cheap — the tree panel will
     // refetch client-side because it owns the KB/Originals tab state).
-    const documents = await kbAPI.listDocuments(id, { limit: 200 }).catch((error) => {
+    const documentList = kbAPI.listDocuments(id, { limit: 200 }).catch((error) => {
         console.error('[kb-workbench] failed to pre-fetch KB documents:', error);
         return null;
     });
+    const [documents, companyDocuments] = await Promise.all([
+        documentList,
+        hasOrganization ? loadCompanyDocumentsChoice(id) : null,
+    ]);
     // A list that failed to load is unknown, so it is not called empty.
     const hasNoDocuments = documents?.total === 0;
     const showStarters = hasNoDocuments && mayEdit;
+    const companyDocumentsKey = Object.values(companyDocuments?.modes ?? {}).join('-');
+    const hint = mayEdit ? 'workbench.empty' : viewerHint(hasNoDocuments);
 
     return (
         <>
             <KbSearchPalette workId={id} />
             <WorkbenchShell
-                left={<WorkbenchUploadCoordinator workId={id} canCreateDocument={mayEdit} />}
+                left={
+                    <WorkbenchUploadCoordinator
+                        workId={id}
+                        canCreateDocument={mayEdit}
+                        companyDocumentsKey={companyDocumentsKey}
+                    />
+                }
                 center={
                     <div
                         data-testid="kb-workbench-empty"
-                        className="flex flex-1 items-center justify-center p-8 text-center text-sm text-text-muted dark:text-text-muted-dark/70"
+                        className="flex flex-1 items-center justify-center p-8 text-center text-sm text-text-muted dark:text-text-secondary-dark/80"
                     >
                         <div className="flex w-full flex-col items-center gap-3">
                             {showStarters ? <KbStarterCards workId={id} /> : null}
-                            <p className="max-w-md">{t('workbench.empty')}</p>
+                            <p className="max-w-md">{t(hint)}</p>
                             <HelpLink
                                 target="knowledge-base#ingest-drop-a-file-get-usable-knowledge"
                                 variant="emptyState"
@@ -77,6 +106,13 @@ export default async function WorkKnowledgeBasePage({ params }: Params) {
                     </div>
                 }
             />
+            {hasOrganization ? (
+                <KbCompanyDocumentsSettings
+                    workId={id}
+                    settings={companyDocuments}
+                    mayEdit={mayEdit}
+                />
+            ) : null}
         </>
     );
 }

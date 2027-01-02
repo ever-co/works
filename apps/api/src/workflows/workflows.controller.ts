@@ -5,6 +5,7 @@ import {
     Get,
     HttpCode,
     HttpStatus,
+    Optional,
     Param,
     ParseUUIDPipe,
     Patch,
@@ -27,8 +28,9 @@ import {
     MinLength,
 } from 'class-validator';
 import { WorkflowRunsService, WorkflowsService } from '@ever-works/agent/services';
-import { WorkflowStatus } from '@ever-works/agent/entities';
+import { WorkflowStatus, type Workflow } from '@ever-works/agent/entities';
 import { AuthSessionGuard, CurrentUser } from '../auth';
+import { ScopeContextService } from '../scope';
 import type { AuthenticatedUser } from '@src/auth/types/auth.types';
 
 const WORKFLOW_STATUSES: string[] = [
@@ -151,7 +153,8 @@ export class ListWorkflowRunsDto {
  * maximal graph — against a ~100-second edge timeout, so a synchronous
  * run endpoint could not work. `POST :id/run` records a `workflow_runs`
  * row, hands it to the Trigger.dev `workflow-run` task and answers 202
- * with the run id; the two GET routes below are how a caller follows it.
+ * with the run id; the two GET routes below are how a caller follows it,
+ * and `POST runs/:runId/cancel` is how its owner stops it.
  *
  * That the endpoint cannot accidentally start awaiting the walk is
  * structural rather than a convention: `WorkflowRunsService` holds a
@@ -166,13 +169,14 @@ export class WorkflowsController {
     constructor(
         private readonly workflows: WorkflowsService,
         private readonly runs: WorkflowRunsService,
+        @Optional() private readonly scopeContext?: ScopeContextService,
     ) {}
 
     @Get()
     @ApiOperation({
         summary: 'List the current user’s saved workflows',
         description:
-            'Owner-scoped. `workId` narrows to workflows attached to one Work; omit it for everything the user owns. Ordered by most recently updated.',
+            'Owner-scoped. `workId` narrows to workflows attached to one Work; omit it for everything the user owns. Ordered by most recently updated. `activeRun` is the newest run of a workflow that waits or runs, or null.',
     })
     @ApiQuery({ name: 'status', required: false, enum: WORKFLOW_STATUSES })
     @ApiQuery({ name: 'workId', required: false, type: String })
@@ -180,12 +184,13 @@ export class WorkflowsController {
     @ApiQuery({ name: 'offset', required: false, type: Number })
     @ApiResponse({ status: 200, description: '{ items, total }' })
     async list(@CurrentUser() auth: AuthenticatedUser, @Query() query: ListWorkflowsDto) {
-        return this.workflows.list(auth.userId, {
+        const page = await this.workflows.list(auth.userId, {
             status: query.status,
             workId: query.workId,
             limit: query.limit ?? 50,
             offset: query.offset ?? 0,
         });
+        return { ...page, items: await this.withActiveRuns(auth.userId, page.items) };
     }
 
     // Declared ABOVE `:id` deliberately. `runs/:runId` is two segments and
@@ -210,6 +215,24 @@ export class WorkflowsController {
         return this.runs.getRun(auth.userId, runId);
     }
 
+    @Post('runs/:runId/cancel')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 30, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Stop a workflow run that waits or runs',
+        description:
+            'The run ends as `cancelled`. A run that still waits never starts. A running one starts no further step; the steps already done stay in its trace. Stopping a run that is already stopped answers with that run.',
+    })
+    @ApiResponse({ status: 200, description: 'The stopped run' })
+    @ApiResponse({ status: 404, description: 'No such run for this user' })
+    @ApiResponse({ status: 409, description: 'The run already ended (`workflow_run_ended`)' })
+    async cancelRun(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('runId', new ParseUUIDPipe()) runId: string,
+    ) {
+        return this.runs.cancel(auth.userId, runId);
+    }
+
     @Get(':id')
     @ApiOperation({ summary: 'Read one saved workflow' })
     @ApiResponse({ status: 200, description: 'The workflow' })
@@ -218,7 +241,9 @@ export class WorkflowsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', new ParseUUIDPipe()) id: string,
     ) {
-        return this.workflows.get(auth.userId, id);
+        const workflow = await this.workflows.get(auth.userId, id);
+        const [withActiveRun] = await this.withActiveRuns(auth.userId, [workflow]);
+        return withActiveRun;
     }
 
     @Post()
@@ -226,18 +251,19 @@ export class WorkflowsController {
     @ApiOperation({
         summary: 'Save a workflow',
         description:
-            'The graph is validated on write, so a stored workflow is one that can actually be executed — a malformed graph is refused here rather than discovered mid-run. Returns 400 with the specific structural errors when it is not valid.',
+            'The graph is validated on write, so a stored workflow is one that can actually be executed — a malformed graph is refused here rather than discovered mid-run. Returns 400 with the specific structural errors when it is not valid. A step of kind `agent.delegate` names its Agent in `config.agentId`; without one, or with one the person cannot use, the answer is 400 with the name of the step.',
     })
     @ApiResponse({ status: 201, description: 'The created workflow' })
     @ApiResponse({ status: 400, description: 'The graph is not valid' })
     async create(@CurrentUser() auth: AuthenticatedUser, @Body() body: CreateWorkflowDto) {
-        return this.workflows.create(auth.userId, {
+        const request = {
             name: body.name,
             graph: body.graph,
             description: body.description ?? null,
             status: body.status,
             workId: body.workId ?? null,
-        });
+        };
+        return this.workflows.create(auth.userId, request, this.scopeContext?.getScope());
     }
 
     @Patch(':id')
@@ -312,5 +338,14 @@ export class WorkflowsController {
         @Param('id', new ParseUUIDPipe()) id: string,
     ) {
         await this.workflows.remove(auth.userId, id);
+    }
+
+    private async withActiveRuns(userId: string, workflows: Workflow[]) {
+        const ids = workflows.map((workflow) => workflow.id);
+        const active = await this.runs.findActiveRuns(userId, ids);
+        return workflows.map((workflow) => ({
+            ...workflow,
+            activeRun: active.get(workflow.id) ?? null,
+        }));
     }
 }

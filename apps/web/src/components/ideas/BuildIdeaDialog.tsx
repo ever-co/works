@@ -20,7 +20,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { useRouter } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import type {
     IdeaBuildOptions,
     IdeaBuildPluginOption,
@@ -31,6 +31,8 @@ import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { WORK_KIND_PRESENTATION } from '@/lib/work-kinds/catalog';
 import type { InitialWorkKind } from '@/lib/work-kinds/chip-values';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import {
     initialSelection,
     isReady,
@@ -221,6 +223,8 @@ function BuildIdeaForm({
 }) {
     const t = useTranslations('dashboard.ideasPage.buildDialog');
     const tPage = useTranslations('dashboard.ideasPage');
+    const tLost = useTranslations('common.lostStart');
+    const answerOf = useAnswerOf();
     const [selection, setSelection] = useState<BuildIdeaSelection>(() =>
         initialSelection(options, disabledKinds),
     );
@@ -231,6 +235,7 @@ function BuildIdeaForm({
         setSelection({ ...selection, pluginIds });
     }
     const [error, setError] = useState<string | null>(null);
+    const [lookHref, setLookHref] = useState<string | null>(null);
     const [isSubmitting, startSubmit] = useTransition();
 
     const change = (next: Partial<BuildIdeaSelection>) => {
@@ -243,11 +248,22 @@ function BuildIdeaForm({
     const isQueued = options.automaticBuilds && QUEUEABLE.has(idea.status) && !needsRepository;
     const isIncomplete = isImprovement && selection.workId === null;
 
+    const showLostStart = (text: string, href: string) => {
+        setError(`${text} ${tLost('mayHaveStarted')}`);
+        setLookHref(href);
+    };
+
     const improve = async (workId: string) => {
-        const result = await improveWorkWithIdeaAction(idea.id, {
-            targetWorkId: workId,
-            pluginIds: [...selection.pluginIds],
-        });
+        const result = await answerOf(
+            improveWorkWithIdeaAction(idea.id, {
+                targetWorkId: workId,
+                pluginIds: [...selection.pluginIds],
+            }),
+        );
+        if (isLostAnswer(result)) {
+            showLostStart(result.error, ROUTES.DASHBOARD_WORK(workId));
+            return;
+        }
         if (!result.ok) {
             setError(result.error ?? t('failed'));
             return;
@@ -258,9 +274,18 @@ function BuildIdeaForm({
     };
 
     const buildNewWork = async () => {
-        const result = await chooseIdeaBuildAction(idea.id, newWorkChoices(selection), {
-            queue: isQueued,
-        });
+        const result = await answerOf(
+            chooseIdeaBuildAction(idea.id, newWorkChoices(selection), { queue: isQueued }),
+            { canRepeat: !isQueued },
+        );
+        if (isLostAnswer(result) && isQueued) {
+            showLostStart(result.error, ROUTES.DASHBOARD_IDEA(idea.id));
+            return;
+        }
+        if (isLostAnswer(result)) {
+            setError(result.error);
+            return;
+        }
         if (!result.ok) {
             setError(result.error ?? t('failed'));
             return;
@@ -280,6 +305,7 @@ function BuildIdeaForm({
 
     const submit = () => {
         setError(null);
+        setLookHref(null);
         if (needsRepository) {
             onLeave(workFormHref(idea.id, selection.kind));
             return;
@@ -359,7 +385,12 @@ function BuildIdeaForm({
 
             {error && (
                 <p role="alert" className="mt-4 text-xs text-danger">
-                    {error}
+                    {error}{' '}
+                    {lookHref && (
+                        <Link href={lookHref} target="_blank" className="underline">
+                            {tLost('look')}
+                        </Link>
+                    )}
                 </p>
             )}
 

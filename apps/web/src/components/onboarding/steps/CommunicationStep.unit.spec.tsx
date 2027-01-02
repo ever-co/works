@@ -26,8 +26,10 @@ vi.mock('sonner', () => ({
 }));
 
 const enablePlugin = vi.fn();
+const checkPluginConnection = vi.fn();
 vi.mock('@/app/actions/plugins', () => ({
     enablePlugin: (...args: unknown[]) => enablePlugin(...args),
+    checkPluginConnection: (...args: unknown[]) => checkPluginConnection(...args),
 }));
 
 // `OnboardingPluginStep` pulls in the whole plugin-settings stack
@@ -35,8 +37,24 @@ vi.mock('@/app/actions/plugins', () => ({
 // place — the settings round-trip has its own coverage — so stub it with
 // a marker element.
 vi.mock('../OnboardingPluginStep', () => ({
-    OnboardingPluginStep: ({ plugin }: { plugin: { pluginId: string } }) => (
-        <div data-testid="stub-plugin-settings">settings:{plugin.pluginId}</div>
+    OnboardingPluginStep: ({
+        plugin,
+        onSaved,
+    }: {
+        plugin: { pluginId: string };
+        onSaved?: () => void;
+    }) => (
+        <div data-testid="stub-plugin-settings">
+            settings:{plugin.pluginId}
+            <button onClick={onSaved}>Save</button>
+        </div>
+    ),
+}));
+
+// The Discord card has a spec of its own.
+vi.mock('./DiscordChannelCard', () => ({
+    DiscordChannelCard: ({ plugin }: { plugin?: { pluginId: string } | null }) => (
+        <div data-testid="stub-discord-card">discord:{plugin?.pluginId ?? 'none'}</div>
     ),
 }));
 
@@ -59,6 +77,51 @@ describe('CommunicationStep', () => {
     beforeEach(() => {
         enablePlugin.mockReset();
         enablePlugin.mockResolvedValue({ success: true });
+        checkPluginConnection.mockReset();
+        checkPluginConnection.mockResolvedValue({ isConnected: false, code: 'token_missing' });
+    });
+
+    describe('what the switched on card says', () => {
+        const TEXTS = 'onboarding.communicationStep.slack';
+        const openCard = async () => {
+            render(<CommunicationStep slackPlugin={slackPlugin({ enabled: true })} />);
+            await userEvent.click(screen.getByTestId('onboarding-communication-connect-slack'));
+        };
+        const state = () => screen.getByTestId('onboarding-communication-slack-enabled');
+
+        it('asks for a token, and says "connected" only once Slack has taken one', async () => {
+            await openCard();
+            await waitFor(() => expect(state()).toHaveTextContent(`${TEXTS}.tokenMissing`));
+            expect(screen.queryByText(`${TEXTS}.connectedTo`)).toBeNull();
+
+            const details = { team: 'Garden' };
+            checkPluginConnection.mockResolvedValue({ isConnected: true, details });
+            await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+            await waitFor(() => expect(state()).toHaveTextContent(`${TEXTS}.connectedTo`));
+            expect(checkPluginConnection).toHaveBeenCalledTimes(2);
+        });
+
+        it.each([
+            [
+                'Slack refused the token',
+                { isConnected: false, code: 'token_refused' },
+                'tokenRefused',
+            ],
+            ['Slack did not answer', { isConnected: false, code: 'not_checked' }, 'notChecked'],
+            ['the check did not get through', { isConnected: false }, 'notChecked'],
+            ['the connector cannot check', { isConnected: true }, 'notChecked'],
+        ])('says it when %s', async (_case, check, text) => {
+            checkPluginConnection.mockResolvedValue(check);
+            await openCard();
+            await waitFor(() => expect(state()).toHaveTextContent(`${TEXTS}.${text}`));
+        });
+
+        it('checks nothing while Slack is off', async () => {
+            render(<CommunicationStep slackPlugin={slackPlugin()} />);
+            await userEvent.click(screen.getByTestId('onboarding-communication-connect-slack'));
+            expect(checkPluginConnection).not.toHaveBeenCalled();
+        });
     });
 
     it('falls back to the Settings link when the connector is not installed', () => {
@@ -141,9 +204,16 @@ describe('CommunicationStep', () => {
         expect(screen.queryByTestId('onboarding-communication-slack-enable')).toBeNull();
     });
 
-    it('keeps the advanced-settings escape hatch and the Discord coming-soon chip', async () => {
+    it('hands the Discord card the channel plugin of this installation', () => {
+        const discordPlugin = { pluginId: 'discord-channel' } as unknown as UserPlugin;
+        render(<CommunicationStep discordPlugin={discordPlugin} />);
+        expect(screen.getByTestId('stub-discord-card')).toHaveTextContent(
+            'discord:discord-channel',
+        );
+    });
+
+    it('keeps the advanced-settings escape hatch', async () => {
         render(<CommunicationStep slackPlugin={slackPlugin()} />);
-        expect(screen.getByTestId('onboarding-communication-discord-soon')).toBeInTheDocument();
 
         await userEvent.click(screen.getByTestId('onboarding-communication-connect-slack'));
         expect(screen.getByTestId('onboarding-communication-slack-settings-link')).toHaveAttribute(

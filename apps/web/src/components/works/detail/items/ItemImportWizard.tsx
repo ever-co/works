@@ -67,6 +67,7 @@ interface ImportResult {
     updated: number;
     skipped: number;
     errors: { rowIndex: number; message: string }[];
+    pages_not_renewed?: number;
     pr_url?: string;
     pr_number?: number;
     direct_commit?: boolean;
@@ -638,7 +639,7 @@ function PreviewStep({ validation }: { validation: ImportValidationResponse }) {
     const { summary, validationResults } = validation;
     return (
         <div className="space-y-4 max-h-[55vh] overflow-y-auto">
-            <div className="grid grid-cols-4 gap-3 text-center text-sm">
+            <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4 text-sm">
                 <SummaryCard label={t('preview.total')} value={summary.total} />
                 <SummaryCard label={t('preview.valid')} value={summary.valid} tone="success" />
                 <SummaryCard label={t('preview.invalid')} value={summary.invalid} tone="danger" />
@@ -869,13 +870,14 @@ interface ResultsStepProps {
 
 function ResultsStep({ result }: ResultsStepProps) {
     const t = useTranslations('dashboard.workDetail.items.import');
+    const pagesNotRenewed = result.pages_not_renewed ?? 0;
     return (
         <div className="space-y-4">
             <div className="flex items-center gap-2 rounded-md border border-success/30 bg-success/10 px-3 py-2 text-sm text-success">
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
                 <span>{t('results.completed')}</span>
             </div>
-            <div className="grid grid-cols-4 gap-3 text-center text-sm">
+            <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4 text-sm">
                 <SummaryCard label={t('results.created')} value={result.created} tone="success" />
                 <SummaryCard label={t('results.updated')} value={result.updated} tone="success" />
                 <SummaryCard label={t('results.skipped')} value={result.skipped} tone="warning" />
@@ -908,6 +910,11 @@ function ResultsStep({ result }: ResultsStepProps) {
                     {t('results.directCommit')}
                 </p>
             ) : null}
+            {pagesNotRenewed > 0 && (
+                <p className="text-sm text-warning">
+                    {t('results.pagesNotRenewed', { count: pagesNotRenewed })}
+                </p>
+            )}
             {result.errors.length > 0 ? (
                 <div className="space-y-2">
                     <p className="text-sm font-medium text-danger">{t('results.rowErrors')}</p>

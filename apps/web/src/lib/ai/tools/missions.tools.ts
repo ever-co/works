@@ -77,9 +77,13 @@ export const getMissionDetails = tool({
         missionId: z.guid().describe('Mission ID'),
     }),
     execute: async ({ missionId }) => {
-        const mission = await missionsAPI.get(missionId);
-        if (!mission) return { error: 'Mission not found' };
-        return summarizeMission(mission);
+        try {
+            const mission = await missionsAPI.get(missionId);
+            if (!mission) return { error: 'Mission not found' };
+            return summarizeMission(mission);
+        } catch (err) {
+            return { error: err instanceof Error ? err.message : 'Failed to load Mission' };
+        }
     },
 });
 

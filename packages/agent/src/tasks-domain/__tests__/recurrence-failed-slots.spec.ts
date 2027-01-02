@@ -156,6 +156,18 @@ describe('a template at its open-instance limit — node-side failed instances',
         );
     });
 
+    it('says in the history that the platform freed the slot, not the owner', async () => {
+        const h = harness({ errorMessage: NO_INSTALLATION, endedHoursAgo: 30 });
+        await h.service.dispatchDue(50, NOW);
+
+        expect(h.activityLog.log).toHaveBeenCalledWith(
+            expect.objectContaining({
+                actionType: ActivityActionType.TASK_TRANSITIONED,
+                actorKind: 'system',
+            }),
+        );
+    });
+
     it('a revoked-token instance older than 24 h no longer blocks the fire', async () => {
         const h = harness({ errorMessage: REVOKED, endedHoursAgo: 25 });
         const summary = await h.service.dispatchDue(50, NOW);

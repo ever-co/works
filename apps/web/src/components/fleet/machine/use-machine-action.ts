@@ -1,7 +1,10 @@
 'use client';
 
 import { useCallback, useState, useTransition } from 'react';
+import { toast } from 'sonner';
 import type { FleetActionConfirmFields, FleetLinkError } from '@ever-works/contracts';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import {
     dialogFromRefusal,
     fieldsForDialog,
@@ -21,7 +24,9 @@ import {
  *  3. `confirmation_required` (the machine warned of something the row did
  *     not) reopens the dialog the server describes and the call is repeated
  *     once confirmed; `root_required` opens the root dialog; any other
- *     refusal goes to `onError`; success to `onDone`.
+ *     refusal goes to `onError`; success to `onDone`;
+ *  4. with no answer at all (a lost connection) the dialog stays, with what was
+ *     typed, and a toast says so. The act is never sent again by itself.
  */
 
 export type MachineCallResult<T> = { ok: true; data: T } | { ok: false; error: FleetLinkError };
@@ -44,13 +49,18 @@ export function useMachineAction<T>() {
     const [root, setRoot] = useState<RootRequiredModel | null>(null);
     const [busyKey, setBusyKey] = useState<string | null>(null);
     const [isPending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
 
     const call = useCallback(
         (action: PendingMachineAction<T>, fields: FleetActionConfirmFields) => {
             setBusyKey(action.key);
             startTransition(async () => {
-                const result = await action.run(fields);
+                const result = await answerOf(action.run(fields));
                 setBusyKey(null);
+                if (isLostAnswer(result)) {
+                    toast.error(result.error);
+                    return;
+                }
                 if (result.ok) {
                     setDialog(null);
                     setPending(null);
@@ -76,7 +86,7 @@ export function useMachineAction<T>() {
                 action.onError(result.error);
             });
         },
-        [],
+        [answerOf],
     );
 
     const request = useCallback(

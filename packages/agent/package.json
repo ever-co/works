@@ -7,7 +7,7 @@
         "email": "ever@ever.co",
         "url": "https://ever.co"
     },
-    "license": "AGPL-3.0",
+    "license": "Apache-2.0",
     "private": true,
     "files": [
         "dist"
@@ -172,6 +172,10 @@
         "./campaigns": {
             "types": "./dist/campaigns/index.d.ts",
             "default": "./dist/campaigns/index.js"
+        },
+        "./work-metrics": {
+            "types": "./dist/work-metrics/index.d.ts",
+            "default": "./dist/work-metrics/index.js"
         },
         "./agent-approvals": {
             "types": "./dist/agent-approvals/index.d.ts",

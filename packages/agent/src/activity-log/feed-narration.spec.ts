@@ -68,6 +68,22 @@ describe('feed narration', () => {
             expect(narrate(inherited, 'Ivy').key).not.toBe('appSpecNewerAccepted');
         });
 
+        it('never says that an update ran which did not start', () => {
+            const notStarted = {
+                ...row(ActivityActionType.SCHEDULE_EXECUTED, {
+                    status: ActivityStatus.CANCELLED,
+                    work: { name: 'Tools' },
+                }),
+                action: 'schedule.not_started',
+            };
+            expect(narrate(notStarted, 'Ivy')).toEqual({
+                key: 'scheduleNotStarted',
+                params: { actor: 'Ivy', work: 'Tools', hasWork: 'yes' },
+            });
+            const ran = { ...notStarted, action: 'schedule.executed' };
+            expect(narrate(ran, 'Ivy').key).toBe('scheduleExecuted');
+        });
+
         it('uses camelCase message keys', () => {
             for (const entry of Object.values(FEED_ACTION_NARRATORS)) {
                 expect(entry.key).toMatch(/^[a-z][a-zA-Z0-9]*$/);
@@ -197,6 +213,50 @@ describe('feed narration', () => {
         const subject = String(narration.params.subject);
         expect(subject.endsWith('…')).toBe(true);
         expect(Array.from(subject)).toHaveLength(FEED_NARRATION_PARAM_MAX_CHARS + 1);
+    });
+
+    it('says that a person left, also on a record from before the type existed', () => {
+        const older = {
+            ...row(ActivityActionType.MEMBER_REMOVED, { work: { name: 'Tools' } }),
+            action: 'member.left',
+        };
+        const removedByAnAdmin = {
+            ...row(ActivityActionType.MEMBER_REMOVED),
+            action: 'member.removed',
+        };
+
+        expect(narrate(older, null)).toEqual({
+            key: 'memberLeft',
+            params: { actor: '', work: 'Tools', hasWork: 'yes' },
+        });
+        expect(narrate(row(ActivityActionType.MEMBER_LEFT), null).key).toBe('memberLeft');
+        expect(narrate(removedByAnAdmin, null).key).toBe('fallback');
+    });
+
+    it('narrates a changed safety level with a category a message select can hold', () => {
+        const changed = row(ActivityActionType.SAFETY_RUNG_CHANGED, {
+            details: {
+                category: 'message.external',
+                before: 'ask',
+                after: 'draft',
+                scopeType: 'agent',
+                agentName: 'Scout',
+            },
+        });
+
+        expect(narrate(changed, null)).toEqual({
+            key: 'safetyRungChanged',
+            params: {
+                actor: '',
+                category: 'message_external',
+                before: 'ask',
+                after: 'draft',
+                scope: 'agent',
+                agent: 'Scout',
+                hasAgent: 'yes',
+                hasNote: 'no',
+            },
+        });
     });
 
     it('emits a select-safe token for choice params and `unknown` for anything else', () => {

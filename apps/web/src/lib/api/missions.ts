@@ -1,6 +1,7 @@
 import 'server-only';
 import type { RecordListView } from '@ever-works/contracts';
 import { serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 import type { Goal } from './goals';
 
 /**
@@ -222,11 +223,7 @@ export const missionsAPI = {
     },
 
     async get(id: string): Promise<Mission | null> {
-        try {
-            return await serverFetch<Mission>(`/me/missions/${id}`, { method: 'GET' });
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(serverFetch<Mission>(`/me/missions/${id}`, { method: 'GET' }));
     },
 
     /**

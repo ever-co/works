@@ -18,7 +18,7 @@ Built with [NestJS](https://nestjs.com/) and [@rekog/mcp-nest](https://github.co
 
 ## Prerequisites
 
-- Node.js >= 20
+- Node.js >= 26
 - An Ever Works API key (generate one at **Settings > API Keys** in the dashboard)
 - The Ever Works API running and accessible
 
@@ -34,7 +34,9 @@ Built with [NestJS](https://nestjs.com/) and [@rekog/mcp-nest](https://github.co
 
 ### Organization scope
 
-Every whitelisted route is unprefixed, so without `EVER_WORKS_SCOPE_SLUG` each call runs in the caller's personal scope: lists show personal Tasks / Goals / Agents only, and the Organization-only tools (Fleet node affinity) answer `400`. Set the variable to an Organization slug to run under that Organization; the API resolves and authorises the slug exactly as it does for the web client, so it selects a scope the caller already has and cannot widen one. In HTTP mode the value applies to every caller of the server.
+Every whitelisted route is unprefixed, so without `EVER_WORKS_SCOPE_SLUG` each call runs in the caller's personal scope: lists show personal Tasks / Goals / Agents only, and the Organization-only tools (Fleet node affinity) answer `400`. Set the variable to an Organization slug to run under that Organization; the API resolves and authorises the slug exactly as it does for the web client, so it selects a scope the caller already has and cannot widen one.
+
+In HTTP mode one server serves many people, so each connection can choose for itself: send the header `x-ever-works-scope` with an Organization slug, or `@personal` for the personal workspace. `list_organizations` names the slugs you can use. Without the header the connection runs in the personal scope, as before. A value that cannot be a slug is refused with a `400` that names the header, and an Organization you don't belong to is refused by the API. When the operator set `EVER_WORKS_SCOPE_SLUG`, that value applies to every caller and the header is ignored.
 
 ## Claude Desktop Configuration
 
@@ -92,14 +94,14 @@ The API cannot tell an MCP client holding the owner's personal key (or a session
 | Deploy                                   | `deploy_work`                                                                                                                                                                                                                                                                                                                                          |
 | Plugin secrets / model routing           | `enable_plugin`, `update_plugin_settings`                                                                                                                                                                                                                                                                                                              |
 | Starts paid or autonomous work           | `generate_items`, `update_items`, `update_schedule`, `run_scheduled_update`, `run_mission_now`, `resume_mission`, `clone_mission`, `build_idea`, `retry_idea`, `rebuild_idea`, `improve_work_with_idea`, `accept_idea`, `run_tasks_batch`, `run_task`, `activate_goal`, `update_goal_limits`, `run_agent_now`, `resume_agent`, `process_community_prs` |
-| Destroys or hides data                   | `delete_work`, `delete_mission`, `delete_task`, `discard_task_branch`, `delete_inbox_item`, `delete_comparison`, `remove_item`                                                                                                                                                                                                                         |
+| Destroys or hides data                   | `delete_work`, `delete_mission`, `delete_task`, `discard_task_branch`, `delete_inbox_item`, `delete_comparison`, `remove_item`, `delete_category`, `delete_tag`, `delete_collection`                                                                                                                                                                   |
 | App Works (live app, fork, owner's runs) | `run_app_smoke`, `rollback_app`, `change_app_lifecycle`, `cancel_app_build`, `cancel_app_provisioning`, `apply_app_blueprint`, `upgrade_app_blueprint`, `dismiss_app_blueprint_upgrade`, `sync_app_upstream`, `retry_app_readiness`                                                                                                                    |
 
 The switch also governs two arguments: `create_task` / `update_task` do not offer or forward `agentId` and `scheduledAt` (who runs a Task and when) while it is off. And `kb.create` / `kb.update` file their documents as proposals (`reviewState: 'proposed'`, `source: 'agent'` on create; a content edit re-enters review) — the document feeds agent context once a person accepts it in the app; the API applies the same rule to every non-session credential (`KB_NON_SESSION_WRITES_PROPOSED`). The list lives in `src/openapi-tools/privileged-tools.ts`.
 
 Three more rules close the paths that would make a held-back run starter one call away (review of #2804): `create_mission` / `update_mission` do not offer or forward `schedule`, `autoBuildWorks` and `guardrailsOverride` (a one-shot Mission can still be filed and edited; a person starts it in the app); `transition_task` refuses a move to `in_progress`, `in_review` or `done` (those moves dispatch the Task's agents, its reviewers or its dependents; every other move still runs); and `post_task_chat_message` refuses a body with an `@mention` (a mention starts the mentioned Agent; the platform's mention grammar also matches an e-mail address, so write names without the @). A refused call sends nothing upstream and says which switch would allow it.
 
-## Available Tools (243)
+## Available Tools (260)
 
 The authoritative list is `src/openapi-tools/whitelist.ts`; the tables below cover the main domains, and `test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts here against it. The count is the whitelist length, so it is the maximum: with `MCP_PRIVILEGED_TOOLS` off (the default) the privileged tools listed above are not registered.
 
@@ -114,7 +116,7 @@ The authoritative list is `src/openapi-tools/whitelist.ts`; the tables below cov
 | `delete_work`           | Delete a work and optionally its repos    |
 | `get_work_config`       | Get work configuration and metadata       |
 | `get_work_items`        | Get all items in a work                   |
-| `get_categories_tags`   | Get categories and tags for a work        |
+| `get_categories_tags`   | Get categories, tags and collections      |
 | `get_work_history`      | Get generation/update history             |
 | `regenerate_markdown`   | Regenerate markdown files for all items   |
 | `update_website`        | Trigger a website rebuild and update      |
@@ -137,6 +139,20 @@ The authoritative list is `src/openapi-tools/whitelist.ts`; the tables below cov
 | `remove_item`          | Remove an item from a work                                          |
 | `update_item`          | Change the fields you send of an item, the others stay              |
 | `extract_item_details` | Extract item details from a URL using AI                            |
+
+### Categories, tags and collections (9)
+
+| Tool                | Description                                                     |
+| ------------------- | --------------------------------------------------------------- |
+| `create_category`   | Add a category to a work                                        |
+| `update_category`   | Rename a category or change its description, icon or priority   |
+| `delete_category`   | Remove a category (privileged); its items stay                  |
+| `create_tag`        | Add a tag to a work                                             |
+| `update_tag`        | Rename a tag                                                    |
+| `delete_tag`        | Remove a tag (privileged); its items stay                       |
+| `create_collection` | Add a collection to a work                                      |
+| `update_collection` | Rename a collection or change its description, icon or priority |
+| `delete_collection` | Remove a collection (privileged); its items stay                |
 
 ### Deploy (4)
 
@@ -271,6 +287,26 @@ Agents are the workers; runs are their executions.
 | `pause_agent`      | Pause an Agent                 |
 | `resume_agent`     | Resume a paused Agent          |
 | `get_agent_budget` | Budget and spend of an Agent   |
+
+### Organizations (1)
+
+| Tool                 | Description                                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `list_organizations` | The Organizations you belong to, with the slug for the `x-ever-works-scope` header ([scope](#organization-scope)) |
+
+### Workspace activity (7)
+
+What happened in the workspace, for questions such as "what did my agents do last night, and did a schedule fail?". All seven only read. Running, pausing or resuming a schedule is not a tool: a person does it in the app.
+
+| Tool                   | Description                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `search_workspace`     | Find Missions, Tasks, Agents, Works, Ideas, Skills, Teams and Knowledge documents by text |
+| `list_feed`            | The live feed, newest first; filter by Agent or kind, or show only what failed            |
+| `list_runs`            | The runs of all Agents for a day, week, month or the last 7, 30 or 90 days                |
+| `get_run_stats`        | Totals of that window: runs, success rate, errors, time, spend, tokens                    |
+| `get_run_receipt`      | One run's cost, usage, credits, files touched and Knowledge documents cited               |
+| `list_schedules`       | Every schedule in one list: next run, and the last result where the schedule keeps one    |
+| `get_schedules_health` | The schedules that can never run, each with the repair that would fix it                  |
 
 ### Agent Plugins (4)
 

@@ -4,12 +4,12 @@ import { localeMessages, localeNames, readLocaleBundle } from './locale-messages
 
 /**
  * The Ever Platform settings (`dashboard.settings.everPlatform`): the licence card, the connection
- * and its entitlement, Ever AI credits, statistics and install requests. Most of its 253 leaves were
+ * and its entitlement, Ever AI credits, statistics and install requests. Most of its 251 leaves were
  * English or missing in every translated bundle. Every leaf must exist in each bundle with its own
  * text, keep the English placeholders, plural, select and rich-text tag, and format.
  */
 const ROOT = 'dashboard.settings.everPlatform';
-const ENGLISH_LEAF_COUNT = 253;
+const ENGLISH_LEAF_COUNT = 251;
 
 /** Product names, the same in every language. */
 const SAME_IN_EVERY_LOCALE = new Set(['licence.connection', 'licence.everAi', 'title']);
@@ -26,7 +26,7 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
 };
 
 /** Placeholders formatted as numbers or that select a plural form. */
-const NUMERIC_VALUES = { used: 3, covered: 2, included: 10, price: 5, credits: 100, balance: 40 };
+const NUMERIC_VALUES = { used: 3, credits: 100, balance: 40 };
 
 type Tree = { [key: string]: string | Tree };
 type Wrap = (chunks: string) => string;

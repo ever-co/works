@@ -126,6 +126,10 @@ flowchart TD
 
 **A slow service.** The pairs are pulled one after another, so each one has a time limit. After one minute no further page is begun, and the next tick goes on from the saved cursor. After two minutes the next pair is pulled. The pages read until then are kept and the next tick goes on after them; a pair that has not read a page by then counts as failed. If the late answer arrives within ten minutes, the next tick uses it instead of asking again, so a page that needs longer than two minutes gets through too. A connector whose client repeats failed calls for a long time should give up early in `pullEvents`, as the Slack connector does, and let an outage in the middle of a page fail the pull: an event is stored once, so what is missing in it stays missing.
 
+**A cursor the service refuses.** Services let a cursor expire. One that is refused three times in a row is dropped, and the next sweep starts again at the watermark, as it does after a pause of the same length. Events already ingested are dropped as duplicates. A very first sweep has no watermark yet: it starts again from `backfillDays` ago when that is set, and otherwise from the moment the stopped sweep began, never from the epoch. A refused key, a missing permission, a rate limit or a service that is down keeps the cursor.
+
+**A part that cannot be read.** HubSpot and Pipedrive read one kind of record after another, Google Workspace reads Drive and then each calendar, Slack one channel after another, and Notion one database after another. When one of them fails because of a missing permission or for an unknown reason, the pull goes on with the next one. The part, the reason and the point it still has to be read from are kept beside the source, so the events it missed arrive as soon as it can be read again. Google keeps the changes of a calendar for a few weeks only: a calendar that was away for longer goes on from the current pull. A refused key, a rate limit and a service that is down still stop the whole pull. When a rate limit comes after some parts were read, the next pull goes on with the part that was refused.
+
 **Push.** `POST /api/ingest/events` takes a batch of envelopes for the authenticated caller. It is the same road: pushed and pulled events are indistinguishable downstream.
 
 | Guarantee             | Detail                                                                                                                                                                      |
@@ -145,13 +149,16 @@ Reading events back is `GET /api/ingest/events`, filterable by `workId` and `sou
 
 Mara's Pipedrive token was revoked on 17 December. In **Settings → Connectors** and on the connector's own page, a notice above the form says since when no new events have been read and what to do: _"No new events have been read from Pipedrive since Dec 17, 2026. The service refused the key or token. Enter a new one below and save."_ The label **Not reading events** stands beside **Enabled** and on the connector's card in **Plugins**. When a part of the source is still read, for example one of two Slack channels, the notice says _"Not all events from Slack have been read since Dec 17, 2026."_ and the label **Not reading all events**.
 
-| Reason                       | Shown               | What to do                                                                 |
-| ---------------------------- | ------------------- | -------------------------------------------------------------------------- |
-| Key or token refused         | After the first try | Enter a new one and save.                                                  |
-| A permission is missing      | After three tries   | Give the key the permission at the service, or use another key.            |
-| The service limits requests  | After three tries   | Nothing. Reading goes on by itself.                                        |
-| The service can't be reached | After three tries   | Usually nothing. If it lasts, check the settings.                          |
-| Anything else                | After three tries   | Check the settings and save them, then tell whoever runs the installation. |
+| Reason                       | Shown               | What to do                                                                    |
+| ---------------------------- | ------------------- | ----------------------------------------------------------------------------- |
+| Key or token refused         | After the first try | Enter a new one and save.                                                     |
+| A permission is missing      | After three tries   | Give the key the permission at the service, or use another key.               |
+| The app is not in a channel  | After three tries   | Invite the app to the channel again, or take the channel out of the settings. |
+| The service limits requests  | After three tries   | Nothing. Reading goes on by itself.                                           |
+| The service can't be reached | After three tries   | Usually nothing. If it lasts, check the settings.                             |
+| Anything else                | After three tries   | Check the settings and save them, then tell whoever runs the installation.    |
+
+When the pull goes on without a part, the notice names it: _"Not all events from HubSpot have been read since Dec 17, 2026. Not read: deals."_ A Slack channel stands there with its name when the app has the `channels:read` permission, and with the id from the settings when it has not.
 
 The tries follow the pull, so three of them usually take about fifteen minutes. The first pull that works takes the notice and the label away. A connector is never switched off because it fails, and what the service answered word for word is only in the server log. Every person sees this for their own connectors only.
 
@@ -183,9 +190,33 @@ By default a connector's first sweep starts from the epoch watermark and each co
 
 The ceiling is **90 days**, shared by every connector so the answer to "how far back can I go?" is the same everywhere. Slack has no `backfillDays` setting; Discord has no ingest leg at all.
 
-:::note What is shipped, and what is not
-Linear, Notion, Jira, Zoom and Google Workspace additionally implement the capability's optional `backfill()` method — a bounded, out-of-band historical sweep with no watermark side effects, budgeted at 20 pages per run and resumable by cursor. The service that drives it exists, but **no REST route or dashboard button calls it yet**: today the reachable lever is the `backfillDays` setting, applied on a connector's first pull. Set it before the first sweep, not after.
-:::
+### Bringing in older items later
+
+`backfillDays` widens the first pull only. For everything after it there is **Bring in older items**, at the end of the connector's settings in **Settings → Connectors** and on its own page in **Plugins**.
+
+Tom connected Jira a week ago and now wants the last three months. He chooses **Last 90 days** and **Bring in older items**, and reads _"214 items added, 12 already here."_ When there is more to read, **Continue** goes on where the run stopped.
+
+|                      |                                                                                                                                                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Connectors**       | Jira, Linear, Notion, Zoom and Google Workspace. The others say in one line that they can't bring in older items.                                                                                                                                                         |
+| **How far**          | 7, 30 or 90 days, counted in whole UTC days.                                                                                                                                                                                                                              |
+| **One run**          | At most 20 pages, and no new page after 25 seconds. One run at a time for each person and connector.                                                                                                                                                                      |
+| **Nothing twice**    | An item that is here already is only counted. The place where the regular pull reads on does not change.                                                                                                                                                                  |
+| **Triggers, Tasks**  | An item from before the reading position of the regular pull starts no Task Trigger and files no Task. It shows up in Activity and Memory, and a recording becomes a Meeting. When the recording has a transcript, your AI provider writes its summary, as for a new one. |
+| **Order**            | Older items are processed after everything new, 50 every five minutes, so a thousand of them take well over an hour to appear.                                                                                                                                            |
+| **When it stops**    | A refused key, a missing permission, a rate limit or a service that is down ends the run. What was read is kept, the text says what to do, and **Continue** goes on at the same place.                                                                                    |
+| **Read in part**     | A database, a calendar or Google Drive that can't be read is named, with what to do about it, and the run reads the rest.                                                                                                                                                 |
+| **Leaving the page** | The place is kept in the open page only. Starting again reads from the beginning and skips what is here.                                                                                                                                                                  |
+| **Google calendars** | Google keeps the changes of a calendar for a few weeks. Further back, a calendar is read by the dates of its events, not by the dates of their changes.                                                                                                                   |
+
+The same over the API:
+
+| Call                                        | Answer                                                                                                                                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/ingest/sources/:source/backfill`  | `{ supported, running }`. `:source` is the id of the connector, for example `jira-connector`.                                                                                                   |
+| `POST /api/ingest/sources/:source/backfill` | Body `{ "days": 7 \| 30 \| 90, "cursor"?: string }`. Answers `{ inserted, duplicates, leftOut, complete, nextCursor?, stoppedBy?, unreadParts? }`. Pass `nextCursor` back with the same `days`. |
+
+It refuses with `404` when the connector is not enabled for you, `400` when it can't bring in older items, and `409` while a run is going on.
 
 ## Slack and GitHub also have dedicated receivers
 
@@ -204,18 +235,34 @@ Connectors are first-party and speak the event spine directly. When the system y
 
 The Composio integration is the one aggregator with its own trigger API. Subscriptions are created against Composio's own trigger catalog and stored keyed by the returned `tg_*` id.
 
-| Endpoint                                    | Auth    | What it does                                                                                                                                                                                                                             |
-| ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/plugins/composio/triggers`        | Session | Your trigger subscriptions, with delivery counters and `lastFiredAt`.                                                                                                                                                                    |
-| `POST /api/plugins/composio/triggers`       | Session | Enables the trigger upstream on Composio, then persists the subscription keyed by the real `tg_*` id.                                                                                                                                    |
-| `DELETE /api/plugins/composio/triggers/:id` | Session | Removes the local row, then tears the trigger down upstream (best-effort).                                                                                                                                                               |
-| `POST /api/plugins/composio/webhook`        | Public  | The receiver. Resolves the subscription by the `tg_*` id in the payload, then verifies the delivery through the Composio SDK using your project webhook secret and the `webhook-id` / `webhook-signature` / `webhook-timestamp` headers. |
+**Add a trigger** on **Settings → Plugins → Composio**, once the API key is saved:
+
+1. Connect an account under **Composio connections**.
+2. Click **Add trigger**, choose the account and then the event, such as a new e-mail. The fields the event needs are in view, the others are under **Optional settings**. A field you leave alone keeps Composio's own value.
+3. While the webhook secret is missing, the panel shows the address your Composio project has to send its webhooks to. Enter it there, copy the secret and save it in the settings of the plugin.
+
+You can have one trigger per event. To change its settings, delete it and add it again. Some events also need a webhook address registered with the service itself, and the dialog says so when you choose one.
+
+| Endpoint                                                | Auth    | What it does                                                                                                                                                                                                                             |
+| ------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/plugins/composio/triggers`                    | Session | Your trigger subscriptions, with delivery counters and `lastFiredAt`.                                                                                                                                                                    |
+| `GET /api/plugins/composio/trigger-types?toolkit=gmail` | Session | The events of one toolkit, with the fields each of them takes in `config`.                                                                                                                                                               |
+| `POST /api/plugins/composio/triggers`                   | Session | Enables the trigger upstream on Composio, then persists the subscription keyed by the real `tg_*` id. `409` when you already have a trigger for the event.                                                                               |
+| `DELETE /api/plugins/composio/triggers/:id`             | Session | Removes the local row, then tears the trigger down upstream (best-effort).                                                                                                                                                               |
+| `POST /api/plugins/composio/webhook`                    | Public  | The receiver. Resolves the subscription by the `tg_*` id in the payload, then verifies the delivery through the Composio SDK using your project webhook secret and the `webhook-id` / `webhook-signature` / `webhook-timestamp` headers. |
 
 The webhook secret is configured under **Settings → Plugins → Composio**. Verification **fails closed** when no secret is set: `401` for a bad signature, `404` for an unknown trigger id (returned without a body, so the endpoint does not disclose which triggers exist), `200` on accept so Composio does not retry.
 
-:::caution Deliveries are recorded, not yet fanned out
-An accepted delivery increments the subscription's `deliveriesReceived` and `lastFiredAt` counters — enough to show the trigger is alive. Handing the payload onward into the event spine is an explicit follow-up. Use a first-party connector when you need the event on your Activity feed today.
-:::
+An accepted delivery becomes an event of the person who owns the trigger, on the same road as the events of a connector: a line in Activity, an Agent Memory observation, and the [event rules](./inbound-triggers.md#two-sources-a-signed-url-or-a-platform-event) that turn events into Tasks. Paul has a trigger for new e-mails. An e-mail with the subject "Offer for January" arrives in his Activity with the sender and the subject, and a rule with the source `composio` and the kind `composio.gmail_new_gmail_message` gives him a Task for each one.
+
+| Field of the event | Where it comes from                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| source             | `composio`                                                                                                             |
+| kind               | `composio.` and the name of the trigger in lower case. `composio.gmail_*` in a rule matches every Gmail trigger.       |
+| title, actor, link | The subject or title, the author and the `https` link of the payload when it has them, otherwise the start of the text |
+| `payload.text`     | The text of the payload, at most 4,000 characters. The rest of the payload is not stored.                              |
+
+The `webhook-id` of a delivery identifies the event, so a delivery that arrives twice changes nothing. When the event can't be saved, the answer is `500` and Composio sends it again. The texts are written by outsiders, so Tasks and Agents get them marked as untrusted, like those of every connector.
 
 ### Pipeline plugins, not event sources
 
@@ -248,7 +295,7 @@ Reference details live in [Twenty CRM API](../api/twenty-crm.md) and [Integratio
 | Nothing from Discord ever appears          | Expected. Discord is outbound only.                                                                                                                                                                  |
 | The same event appears twice               | It should not — dedupe is on `(source, sourceEventId)` per owner. Two _different accounts_ legitimately ingesting the same source event is a separate row for each, by design.                       |
 | A Slack delivery is rejected with `401`    | The receiver fails closed. Either no install is configured, the signing secret does not match, or the delivery came from a workspace no account has connected.                                       |
-| History is missing after enabling          | `backfillDays` only widens the **first** pull. Once the watermark has advanced, changing it does nothing.                                                                                            |
+| History is missing after enabling          | `backfillDays` only widens the **first** pull. Later, use [Bring in older items](#bringing-in-older-items-later).                                                                                    |
 | Only some Drive files or calendars show up | Check `surfaces`, `driveFolderIds` and `calendarIds` — the connector ingests exactly what they scope it to.                                                                                          |
 
 ## Related

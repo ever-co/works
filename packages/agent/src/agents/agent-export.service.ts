@@ -34,6 +34,7 @@ import {
 } from '../database/ownership-scope';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
+import { ContextFileHistoryService } from './context-file-history.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { createHash } from 'crypto';
@@ -45,6 +46,7 @@ import { assertNoInjectionTokens } from '../utils/content-policy';
 import type { AgentDto } from './types';
 import { toAgentDto } from './types';
 import { computeNextHeartbeat, isScheduledCadence } from './heartbeat-cron';
+import { membershipRowsOf } from './agent-target-memberships';
 
 // Security: per-file byte cap for imported instruction bodies. Mirrors
 // the 64 KB `MAX_FILE_BYTES` limit enforced on the live-edit path
@@ -72,6 +74,13 @@ export const SCHEDULE_TOO_LONG_NOT_IMPORTED_WARNING =
 
 export const SCHEDULE_TOO_LONG_KEPT_WARNING =
     'The schedule was not imported because it is longer than 64 characters. The Agent keeps the one it had.';
+
+export const MEMBERSHIPS_NOT_SAVED_WARNING =
+    'The teams of the Missions, Ideas and Works the Agent belongs to were not updated. Import the file again and replace the Agent.';
+
+/** A renamed copy: importing the file again to replace would overwrite the Agent it was kept apart from. */
+export const COPY_MEMBERSHIPS_NOT_SAVED_WARNING =
+    'The teams of the Missions, Ideas and Works the Agent belongs to were not updated. Delete this Agent, then import the file again.';
 
 /** The longest schedule an Agent stores, as a save allows. */
 const CADENCE_MAX_LENGTH = 64;
@@ -199,8 +208,10 @@ export interface AgentExportEnvelope {
     version: 1;
     meta: {
         exportedAt: string;
-        sourceAgentId: string;
-        sourceUserId: string;
+        /** Absent in a portable envelope. */
+        sourceAgentId?: string;
+        /** Absent in a portable envelope. */
+        sourceUserId?: string;
         appVersion?: string;
     };
     identity: {
@@ -225,7 +236,11 @@ export interface AgentExportEnvelope {
     };
     runtime: {
         permissions: AgentPermissions;
-        targets: AgentTarget[] | null;
+        /**
+         * The Missions, Ideas and Works the Agent is assigned to. Absent in a portable
+         * envelope: a new Agent then starts without any, and an overwritten one keeps its own.
+         */
+        targets?: AgentTarget[] | null;
         heartbeatCadence: string | null;
         idleBehavior: AgentIdleBehavior;
         pauseAfterFailures: number;
@@ -267,6 +282,24 @@ export interface AgentExportEnvelope {
     }>;
 }
 
+export interface AgentExportOptions {
+    /**
+     * A file that may leave the workspace: without the ids of the Agent, of its owner, of what
+     * it is assigned to and of its picture, and refused when a text looks like it holds a secret.
+     */
+    portable?: boolean;
+}
+
+/** The same envelope without any id that means something in the source workspace only. */
+function toPortableEnvelope(envelope: AgentExportEnvelope): AgentExportEnvelope {
+    const { sourceAgentId: _agent, sourceUserId: _user, ...meta } = envelope.meta;
+    const { targets: _targets, ...runtime } = envelope.runtime;
+    const hasPicture = envelope.avatar.mode === AgentAvatarMode.IMAGE;
+    const mode = hasPicture ? AgentAvatarMode.INITIALS : envelope.avatar.mode;
+    const avatar = { mode, icon: envelope.avatar.icon, imageUploadId: null };
+    return { ...envelope, meta, runtime, avatar };
+}
+
 export type AgentImportConflictMode = 'skip' | 'overwrite' | 'rename';
 
 export interface AgentImportOptions {
@@ -282,6 +315,9 @@ export interface AgentImportOptions {
     onConflict?: AgentImportConflictMode;
 }
 
+/** A part of the envelope an import could not use. */
+export type AgentImportPart = 'schedule' | 'memberships';
+
 export interface AgentImportResult {
     created: AgentDto;
     conflictResolution: 'none' | 'skipped' | 'overwritten' | 'renamed';
@@ -289,7 +325,15 @@ export interface AgentImportResult {
     finalSlug: string;
     /** Parts of the envelope left out of the imported Agent, one sentence each. */
     warnings: string[];
+    /** The same parts by name, for a client that words them itself. */
+    leftOut: AgentImportPart[];
 }
+
+/** The five instruction files as an envelope carries them. */
+type ImportedAgentFiles = Record<
+    'soulMd' | 'agentsMd' | 'heartbeatMd' | 'toolsMd' | 'agentYml',
+    string | null
+>;
 
 /**
  * Lives next to AgentsService — orchestrates per-Agent export +
@@ -319,12 +363,15 @@ export class AgentExportService {
         @Optional()
         @InjectRepository(Agent)
         private readonly agentEntityRepo?: Repository<Agent>,
+        // Optional like the two above. AgentsModule provides it.
+        @Optional() private readonly history?: ContextFileHistoryService,
     ) {}
 
     async exportOne(
         userId: string,
         agentId: string,
         ownershipScope?: OwnershipScope,
+        options: AgentExportOptions = {},
     ): Promise<AgentExportEnvelope> {
         const agent = await this.agents.findByIdAndUser(agentId, userId, ownershipScope);
         if (!agent) {
@@ -345,6 +392,9 @@ export class AgentExportService {
             ['TOOLS.md', agent.toolsMd],
             ['agent.yml', agent.agentYml],
         ];
+        if (options.portable) {
+            fileBodies.push(['title', agent.title], ['capabilities', agent.capabilities]);
+        }
         for (const [name, body] of fileBodies) {
             if (typeof body === 'string' && body.length > 0) {
                 assertNoSecrets(body, `export-envelope:${agent.slug}:${name}`);
@@ -411,6 +461,7 @@ export class AgentExportService {
             actionType: ActivityActionType.AGENT_EXPORTED,
         });
 
+        if (options.portable) return toPortableEnvelope(envelope);
         return envelope;
     }
 
@@ -536,6 +587,10 @@ export class AgentExportService {
             heartbeatCadence = null;
         }
         const warnings: string[] = [];
+        const leftOut: AgentImportPart[] = [];
+        if (scheduleLeftOut) {
+            leftOut.push('schedule');
+        }
 
         if (conflict) {
             if (mode === 'skip') {
@@ -559,6 +614,15 @@ export class AgentExportService {
                 if (refusal !== null) {
                     warnings.push(SCHEDULE_KEPT_WARNINGS[refusal]);
                 }
+                // As on a save: a file that says nothing about them leaves them alone.
+                const fileHasTargets = envelope.runtime.targets !== undefined;
+                if (fileHasTargets) {
+                    const saved = await this.saveMemberships(conflict.id, envelope.runtime.targets);
+                    if (!saved) {
+                        warnings.push(MEMBERSHIPS_NOT_SAVED_WARNING);
+                        leftOut.push('memberships');
+                    }
+                }
                 conflictResolution = 'overwritten';
                 const refreshed = (await this.agents.findByIdAndUser(
                     conflict.id,
@@ -576,6 +640,7 @@ export class AgentExportService {
                     originalSlug,
                     finalSlug: originalSlug,
                     warnings,
+                    leftOut,
                 };
             } else {
                 // rename
@@ -637,7 +702,7 @@ export class AgentExportService {
                 : {}),
             status: AgentStatus.DRAFT, // imported Agents always start in DRAFT — user vets before activating
             permissions,
-            targets: envelope.runtime.targets,
+            targets: envelope.runtime.targets ?? null,
             heartbeatCadence,
             idleBehavior: envelope.runtime.idleBehavior,
             pauseAfterFailures: envelope.runtime.pauseAfterFailures,
@@ -658,16 +723,15 @@ export class AgentExportService {
             envelope.runtime.targets &&
             envelope.runtime.targets.length > 0
         ) {
-            await this.memberships
-                .replaceForAgent(
-                    created.id,
-                    envelope.runtime.targets
-                        .filter((t) => t.type !== 'wildcard')
-                        .map((t) => ({ targetType: t.type, targetId: t.id ?? null })),
-                )
-                .catch((err) => {
-                    this.logger.warn(`Could not materialize memberships on import: ${err}`);
-                });
+            const saved = await this.saveMemberships(created.id, envelope.runtime.targets);
+            if (!saved) {
+                const isRenamedCopy = conflictResolution === 'renamed';
+                const warning = isRenamedCopy
+                    ? COPY_MEMBERSHIPS_NOT_SAVED_WARNING
+                    : MEMBERSHIPS_NOT_SAVED_WARNING;
+                warnings.push(warning);
+                leftOut.push('memberships');
+            }
         }
 
         await this.logActivity({
@@ -682,6 +746,7 @@ export class AgentExportService {
             originalSlug,
             finalSlug,
             warnings,
+            leftOut,
         };
     }
 
@@ -705,10 +770,11 @@ export class AgentExportService {
         if (!envelope.runtime || typeof envelope.runtime !== 'object') {
             throw new BadRequestException('Envelope runtime is required.');
         }
-        if (envelope.runtime.targets !== null && !Array.isArray(envelope.runtime.targets)) {
+        const targets = envelope.runtime.targets ?? null;
+        if (targets !== null && !Array.isArray(targets)) {
             throw new BadRequestException('Envelope runtime.targets must be an array or null.');
         }
-        for (const target of envelope.runtime.targets ?? []) {
+        for (const target of targets ?? []) {
             if (!target || typeof target !== 'object' || !isSupportedAgentTargetType(target.type)) {
                 throw new BadRequestException('Envelope runtime.targets contains an invalid type.');
             }
@@ -781,7 +847,7 @@ export class AgentExportService {
     /** Imported bulk targets cannot bypass AgentsService.addTarget ownership checks. */
     private async assertTargetsOwned(
         userId: string,
-        targets: AgentTarget[] | null,
+        targets: AgentTarget[] | null | undefined,
         ownershipScope?: OwnershipScope,
     ): Promise<void> {
         for (const target of targets ?? []) {
@@ -831,6 +897,25 @@ export class AgentExportService {
         }
     }
 
+    /**
+     * Put the Agent into the teams its targets name. Answers whether that worked: the Agent is
+     * imported by then, so a failure is said with the result and undoes nothing.
+     */
+    private async saveMemberships(
+        agentId: string,
+        targets: AgentTarget[] | null | undefined,
+    ): Promise<boolean> {
+        try {
+            await this.memberships.replaceForAgent(agentId, membershipRowsOf(targets));
+            return true;
+        } catch (err) {
+            this.logger.warn(
+                `Could not save the memberships of agent=${agentId} on import: ${err}`,
+            );
+            return false;
+        }
+    }
+
     private async applyEnvelopeToExisting(
         target: Agent,
         envelope: AgentExportEnvelope,
@@ -877,7 +962,6 @@ export class AgentExportService {
             // create-path clamp in `importOne`; the owner re-grants
             // explicitly after vetting. Deliberately not the envelope value.
             permissions: { ...AGENT_PERMISSIONS_DEFAULT },
-            targets: envelope.runtime.targets,
             idleBehavior: envelope.runtime.idleBehavior,
             pauseAfterFailures: envelope.runtime.pauseAfterFailures,
             soulMd: files.soulMd,
@@ -891,6 +975,9 @@ export class AgentExportService {
             avatarImageUploadId:
                 safeAvatarMode === AgentAvatarMode.IMAGE ? envelope.avatar.imageUploadId : null,
         };
+        if (envelope.runtime.targets !== undefined) {
+            patch.targets = envelope.runtime.targets;
+        }
         if (writeSchedule) {
             patch.heartbeatCadence = envelope.runtime.heartbeatCadence;
             // As on a save: an active Agent given a new schedule runs at its
@@ -906,6 +993,39 @@ export class AgentExportService {
             }
         }
         await this.agents.updateById(target.id, patch);
+        await this.keepReplacedFiles(target, files);
+    }
+
+    /** An import that overwrites an Agent replaces its files: the texts it had stay as versions. */
+    private async keepReplacedFiles(target: Agent, files: ImportedAgentFiles): Promise<void> {
+        const saves = [
+            { fileKey: 'SOUL.md', before: target.soulMd, after: files.soulMd },
+            { fileKey: 'AGENTS.md', before: target.agentsMd, after: files.agentsMd },
+            { fileKey: 'HEARTBEAT.md', before: target.heartbeatMd, after: files.heartbeatMd },
+            { fileKey: 'TOOLS.md', before: target.toolsMd, after: files.toolsMd },
+            { fileKey: 'agent.yml', before: target.agentYml, after: files.agentYml },
+        ];
+        const owner = {
+            userId: target.userId,
+            tenantId: target.tenantId,
+            organizationId: target.organizationId,
+            agentId: target.id,
+        };
+        try {
+            for (const { fileKey, before, after } of saves) {
+                await this.history?.recordSave({
+                    target: { targetType: 'agent', targetId: target.id, fileKey },
+                    owner,
+                    author: { kind: 'user', userId: target.userId },
+                    previousBody: before ?? '',
+                    previousSavedAt: target.updatedAt ?? null,
+                    body: after ?? '',
+                    ownVersion: true,
+                });
+            }
+        } catch (err) {
+            this.logger.warn(`Could not keep the replaced files of agent=${target.id}: ${err}`);
+        }
     }
 
     /**

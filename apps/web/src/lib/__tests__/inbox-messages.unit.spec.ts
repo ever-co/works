@@ -10,7 +10,7 @@ import { localeMessages, localeNames, readLocaleBundle } from './locale-messages
  * placeholders and format.
  */
 const ROOT = 'dashboard.inbox';
-const ENGLISH_LEAF_COUNT = 154;
+const ENGLISH_LEAF_COUNT = 171;
 
 /** A position counter made only of placeholders reads the same everywhere. */
 const SAME_IN_EVERY_LOCALE = new Set(['decisions.detail.positionWalker']);

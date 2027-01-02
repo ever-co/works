@@ -24,6 +24,7 @@ import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import {
@@ -69,7 +70,6 @@ import {
     canManageSeats,
     canUpgradePlan,
     estimatePaygCents,
-    formatCentsPerCredit,
     canResumeSubscription,
     formatCardExpiry,
     formatPaymentMethod,
@@ -89,6 +89,8 @@ import {
 } from '@/lib/api/billing.shared';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { PaygTierList } from '@/components/settings/billing/PaygTierList';
+import { PriceListLink } from '@/components/settings/billing/PriceListLink';
 
 interface BillingSettingsProps {
     paymentsEnabled: boolean;
@@ -271,6 +273,7 @@ export function BillingSettings({
     initialSeats = null,
 }: BillingSettingsProps) {
     const t = useTranslations('dashboard.settings.billing');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const locale = useLocale();
     const countText = useCallback((count: number) => count.toLocaleString(locale), [locale]);
@@ -357,13 +360,16 @@ export function BillingSettings({
         if (numbers === null) return;
         setPaygSaving(true);
         try {
-            const result = await updatePaygAction(
-                paygOn
-                    ? {
-                          enabled: true,
-                          monthlyCapCredits: numbers.cap ?? undefined,
-                      }
-                    : { enabled: false },
+            const result = await answerOf(
+                updatePaygAction(
+                    paygOn
+                        ? {
+                              enabled: true,
+                              monthlyCapCredits: numbers.cap ?? undefined,
+                          }
+                        : { enabled: false },
+                ),
+                { canRepeat: true },
             );
             if (result.success && result.payg) {
                 setPayg(result.payg);
@@ -376,13 +382,15 @@ export function BillingSettings({
         } finally {
             setPaygSaving(false);
         }
-    }, [paygCap, paygOn, numbersToSave, t]);
+    }, [answerOf, paygCap, paygOn, numbersToSave, t]);
 
     // ── Seats (billing spec §3.6) — employees OR agents ───────────────
     const [seats, setSeats] = useState<SeatsState | null>(initialSeats);
     const [seatsInput, setSeatsInput] = useState<FieldNumber>(initialSeats?.allowance ?? null);
     const [seatsSaving, setSeatsSaving] = useState(false);
     const seatsManageable = canManageSeats(seats, paymentsEnabled);
+    const hasSeatLimit = seats !== null && seats.allowance !== null;
+    const showSeatsNotManageable = hasSeatLimit && !seatsManageable;
 
     const handleSaveSeats = useCallback(async () => {
         const numbers = numbersToSave({
@@ -397,7 +405,7 @@ export function BillingSettings({
         }
         setSeatsSaving(true);
         try {
-            const result = await updateSeatsAction(numbers.seats);
+            const result = await answerOf(updateSeatsAction(numbers.seats));
             if (result.success && result.seats) {
                 setSeats(result.seats);
                 setSeatsInput(result.seats.allowance);
@@ -408,7 +416,7 @@ export function BillingSettings({
         } finally {
             setSeatsSaving(false);
         }
-    }, [seatsInput, numbersToSave, countText, t]);
+    }, [answerOf, seatsInput, numbersToSave, countText, t]);
 
     const invoices = initialInvoices?.invoices ?? [];
     const paymentMethodLabel = formatPaymentMethod(overview?.paymentMethod ?? null);
@@ -438,7 +446,7 @@ export function BillingSettings({
     const handleCancelSubscription = useCallback(async () => {
         setLifecyclePending(true);
         try {
-            const result = await cancelSubscriptionAction();
+            const result = await answerOf(cancelSubscriptionAction());
             if (result.success && result.subscription) {
                 setSubscription(result.subscription);
                 toast.success(t('currentPlan.cancelSuccess'));
@@ -448,12 +456,12 @@ export function BillingSettings({
         } finally {
             setLifecyclePending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleResumeSubscription = useCallback(async () => {
         setLifecyclePending(true);
         try {
-            const result = await resumeSubscriptionAction();
+            const result = await answerOf(resumeSubscriptionAction());
             if (result.success && result.subscription) {
                 setSubscription(result.subscription);
                 toast.success(t('currentPlan.resumeSuccess'));
@@ -463,12 +471,12 @@ export function BillingSettings({
         } finally {
             setLifecyclePending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleOpenPortal = useCallback(async () => {
         setLifecyclePending(true);
         try {
-            const result = await openBillingPortalAction();
+            const result = await answerOf(openBillingPortalAction(), { canRepeat: true });
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -477,7 +485,7 @@ export function BillingSettings({
         } finally {
             setLifecyclePending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleBuyCredits = useCallback(async () => {
         if (!selectedPackId) {
@@ -486,7 +494,9 @@ export function BillingSettings({
         setCheckoutPending(true);
         try {
             // Only a PACK ID crosses the wire — the server prices it.
-            const result = await startCreditCheckoutAction(selectedPackId);
+            const result = await answerOf(startCreditCheckoutAction(selectedPackId), {
+                canRepeat: true,
+            });
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -495,7 +505,7 @@ export function BillingSettings({
         } finally {
             setCheckoutPending(false);
         }
-    }, [selectedPackId, t]);
+    }, [answerOf, selectedPackId, t]);
 
     /**
      * Start a recurring plan checkout on the chosen cycle and Members count.
@@ -528,10 +538,11 @@ export function BillingSettings({
             const wantedSeats = numbers.seats ?? 0;
             const buysExtraSeats =
                 planSellsExtraSeats(plan) && planExtraSeats(plan, wantedSeats) > 0;
-            const result = await startPlanCheckoutAction(plan.code, {
+            const checkout = startPlanCheckoutAction(plan.code, {
                 ...(interval === 'annual' ? { interval } : {}),
                 ...(buysExtraSeats ? { seats: wantedSeats } : {}),
             });
+            const result = await answerOf(checkout, { canRepeat: true });
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -543,7 +554,7 @@ export function BillingSettings({
     };
 
     /**
-     * Buy a perpetual self-hosted commercial licence.
+     * Buy a one-time self-hosted edition, with membership of Ever Platform.
      *
      * 🛑 Deliberately NOT wrapped in `useCallback`. A callback memoized on
      * `[upgradeEnabled, t]` (both stable for the mounted component) captures
@@ -560,9 +571,10 @@ export function BillingSettings({
         try {
             // `interval: lifetime` selects the one-off SKU; the server still
             // prices it from the catalog.
-            const result = await startPlanCheckoutAction(licence.code, {
-                interval: 'lifetime',
-            });
+            const result = await answerOf(
+                startPlanCheckoutAction(licence.code, { interval: 'lifetime' }),
+                { canRepeat: true },
+            );
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -586,11 +598,14 @@ export function BillingSettings({
         if (numbers === null) return;
         setAutoRechargeSaving(true);
         try {
-            const result = await updateAutoRechargeAction({
-                enabled: autoRechargeOn,
-                thresholdCredits: numbers.threshold ?? undefined,
-                packId: autoRechargePackId || undefined,
-            });
+            const result = await answerOf(
+                updateAutoRechargeAction({
+                    enabled: autoRechargeOn,
+                    thresholdCredits: numbers.threshold ?? undefined,
+                    packId: autoRechargePackId || undefined,
+                }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('autoRecharge.saved'));
             } else {
@@ -599,7 +614,7 @@ export function BillingSettings({
         } finally {
             setAutoRechargeSaving(false);
         }
-    }, [autoRechargeOn, autoRechargeThreshold, autoRechargePackId, numbersToSave, t]);
+    }, [answerOf, autoRechargeOn, autoRechargeThreshold, autoRechargePackId, numbersToSave, t]);
 
     // ── Ledger paging + kind filter (client refetch via web proxy) ──
     const [ledger, setLedger] = useState<CreditsLedgerPage | null>(initialLedger);
@@ -643,7 +658,7 @@ export function BillingSettings({
 
     const handleSwitchPlan = (plan: SubscriptionPlanListItem) => {
         startTransition(async () => {
-            const result = await changePlanAction(plan.code);
+            const result = await answerOf(changePlanAction(plan.code));
             if (result.success) {
                 toast.success(t('plans.changeSuccess', { name: plan.name }));
             } else {
@@ -1033,7 +1048,7 @@ export function BillingSettings({
                 )}
             </SectionCard>
 
-            {/* ── Commercial licence (self-hosted) ──────────────────────────
+            {/* ── One-time edition (self-hosted) ──────────────────────────
                 Deliberately its own card, BELOW the switcher and never inside
                 it. A licence is not a tier you can switch to: the activation
                 path writes no subscription row and grants no plan, because it
@@ -1143,6 +1158,7 @@ export function BillingSettings({
                         {t('credits.balanceLabel')}
                     </span>
                 </div>
+                <PriceListLink testId="billing-price-list-link" />
 
                 {buyEnabled ? (
                     <div className="space-y-3">
@@ -1395,11 +1411,12 @@ export function BillingSettings({
                                     {t('seats.save')}
                                 </Button>
                             </div>
-                        ) : (
+                        ) : null}
+                        {showSeatsNotManageable ? (
                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('seats.notManageable')}
                             </p>
-                        )}
+                        ) : null}
                     </div>
                 </SectionCard>
             ) : null}
@@ -1512,34 +1529,7 @@ export function BillingSettings({
                             <p className="text-xs font-medium text-text dark:text-text-dark">
                                 {t('payg.tiersTitle')}
                             </p>
-                            <ul
-                                className="mt-1 space-y-0.5 text-xs text-text-muted dark:text-text-muted-dark"
-                                data-testid="billing-payg-tiers"
-                            >
-                                {payg.tiers.map((tier, index) => {
-                                    const from =
-                                        index === 0 ? 1 : (payg.tiers[index - 1].upTo ?? 0) + 1;
-                                    return (
-                                        <li key={`${tier.upTo ?? 'inf'}-${tier.centsPerCredit}`}>
-                                            {tier.upTo === null
-                                                ? t('payg.tierRowOpen', {
-                                                      from: countText(from),
-                                                  })
-                                                : t('payg.tierRow', {
-                                                      from: countText(from),
-                                                      to: countText(tier.upTo),
-                                                  })}
-                                            {' — '}
-                                            {t('payg.perCredit', {
-                                                rate: formatCentsPerCredit(
-                                                    tier.centsPerCredit,
-                                                    locale,
-                                                ),
-                                            })}
-                                        </li>
-                                    );
-                                })}
-                            </ul>
+                            <PaygTierList tiers={payg.tiers} testId="billing-payg-tiers" />
                             <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('payg.invoiceThreshold', {
                                     amount: formatCreditsAsDollars(

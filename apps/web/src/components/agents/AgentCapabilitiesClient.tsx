@@ -29,6 +29,9 @@ import type { Agent } from '@/lib/api/agents';
 import type { AgentMcpServerState } from '@/lib/api/mcp-connections';
 import type { AgentRepoDto } from '@/lib/api/repo-connections';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { agentToolRowId } from '@/lib/skill-readiness';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { listAgentSkillsAction, updateAgentAction } from '@/app/actions/agents';
 import {
     clearAgentMcpBindingAction,
@@ -180,6 +183,7 @@ export function AgentCapabilitiesClient({
     const tPermissions = useTranslations('dashboard.agentsPage.permissions');
     const tSkills = useTranslations('dashboard.agentsPage.skillBindings');
     const tSettings = useTranslations('dashboard.agentsPage.settings.toast');
+    const answerOf = useAnswerOf();
     const locale = useLocale();
     const oneDecimal = new Intl.NumberFormat(locale, {
         minimumFractionDigits: 1,
@@ -395,8 +399,12 @@ export function AgentCapabilitiesClient({
             void (async () => {
                 try {
                     const result = next
-                        ? await setAgentRepoAttachment(agent.id, repo.id, true)
-                        : await removeAgentRepoAttachment(agent.id, repo.id);
+                        ? await answerOf(setAgentRepoAttachment(agent.id, repo.id, true), {
+                              canRepeat: true,
+                          })
+                        : await answerOf(removeAgentRepoAttachment(agent.id, repo.id), {
+                              canRepeat: true,
+                          });
                     if (!result.success) {
                         toast.error(result.error || t('repositories.toggleError'));
                         return;
@@ -463,11 +471,13 @@ export function AgentCapabilitiesClient({
             void (async () => {
                 try {
                     const trimmedEmpty = script.trim().length === 0;
-                    const result = await updateAgentInitScriptAction(
-                        agent.id,
-                        trimmedEmpty ? null : script,
+                    const result = await answerOf(
+                        updateAgentInitScriptAction(agent.id, trimmedEmpty ? null : script),
+                        { canRepeat: true },
                     );
-                    if (result.ok) {
+                    if (isLostAnswer(result)) {
+                        toast.error(result.error);
+                    } else if (result.ok) {
                         const persisted = result.agent.initScript ?? '';
                         setSavedScript(persisted);
                         setScript(persisted);
@@ -532,7 +542,8 @@ export function AgentCapabilitiesClient({
                                 return (
                                     <article
                                         key={tool.name}
-                                        className="p-4 flex items-center gap-4"
+                                        id={agentToolRowId(tool.name)}
+                                        className="p-4 flex items-center gap-4 scroll-mt-6"
                                         data-testid={`capabilities-tool-${tool.name}`}
                                     >
                                         <div className="min-w-0 flex-1">
@@ -543,7 +554,9 @@ export function AgentCapabilitiesClient({
                                                 {state.kind === 'upstream-denied' && (
                                                     <span className="inline-flex items-center rounded-full bg-danger/10 text-danger px-2 py-0.5 text-[11px]">
                                                         {t('tools.inheritedDeny', {
-                                                            scope: state.scope,
+                                                            scope: t(
+                                                                `accessLevels.scopes.${state.scope}`,
+                                                            ),
                                                         })}
                                                     </span>
                                                 )}

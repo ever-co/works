@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import type { AgentStatusDto } from '@ever-works/contracts';
 import { AgentCard } from './AgentCard';
 import type { Agent } from '@/lib/api/agents';
 
@@ -205,32 +206,43 @@ describe('AgentCard', () => {
         });
     });
 
-    it('says the reason of its live status beside the lifecycle badge', () => {
-        render(
-            <AgentCard
-                agent={makeAgent({ status: 'paused' })}
-                liveStatus={{
-                    agentId: 'a1',
-                    reason: 'blockedOnSchedule',
-                    inFlightCount: 0,
-                    heldCount: 0,
-                }}
-            />,
-        );
+    it('says one status: the live one, not the stored one beside it', () => {
+        const liveStatus: AgentStatusDto = {
+            agentId: 'a1',
+            reason: 'stoppedAtACap',
+            capScope: 'agent',
+            inFlightCount: 0,
+            heldCount: 0,
+        };
+        render(<AgentCard agent={makeAgent({ status: 'active' })} liveStatus={liveStatus} />);
 
-        expect(screen.getByTestId('agent-card-live-status')).toHaveTextContent('blockedOnSchedule');
-        expect(screen.getByText('statusPaused')).toBeInTheDocument();
+        expect(screen.getByTestId('agent-card-live-status')).toHaveTextContent('stoppedAtACap');
+        expect(screen.queryByText('statusActive')).toBeNull();
+    });
+
+    it('still tells a draft from an Agent that only never ran', () => {
+        const liveStatus: AgentStatusDto = {
+            agentId: 'a1',
+            reason: 'notStarted',
+            inFlightCount: 0,
+            heldCount: 0,
+        };
+        render(<AgentCard agent={makeAgent({ status: 'draft' })} liveStatus={liveStatus} />);
+
+        expect(screen.getByTestId('agent-card-live-status')).toHaveTextContent(/^draft$/);
     });
 
     it('keeps the line of its live status free while it loads', () => {
         render(<AgentCard agent={makeAgent()} liveStatus={null} />);
 
         expect(screen.getByTestId('agent-card-live-status')).toBeEmptyDOMElement();
+        expect(screen.queryByText('statusDraft')).toBeNull();
     });
 
-    it('has no such line where nobody asked for a live status', () => {
-        render(<AgentCard agent={makeAgent()} />);
+    it('falls back to the stored status where no live one could be read', () => {
+        render(<AgentCard agent={makeAgent({ status: 'active' })} />);
 
         expect(screen.queryByTestId('agent-card-live-status')).toBeNull();
+        expect(screen.getByText('statusActive')).toBeInTheDocument();
     });
 });

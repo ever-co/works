@@ -353,7 +353,7 @@ Task's branch`, `n/m started`, `Transition failed`. - Every leaf name camelCase,
       column**.
     - **Done when**: green.
 
-- [ ] **T25. Sub-task roll-up and the top-level default.** _(parallel with T24)_
+- [x] **T25. Sub-task roll-up and the top-level default.** _(parallel with T24)_ (the e2e is not written)
     - Card shows `▣ done/total` when the Task has sub-tasks, linking to the parent's
       existing sub-task checklist.
     - **Show sub-tasks** toggle flips `includeSubtasks`, restoring today's flat
@@ -439,7 +439,7 @@ Task's branch`, `n/m started`, `Transition failed`. - Every leaf name camelCase,
       chipped and not draggable.
     - **Done when**: green.
 
-- [ ] **T30. The recurring strip.**
+- [x] **T30. The recurring strip.** (as `apps/web/src/components/tasks/RecurringStrip.tsx`; the e2e is not written)
     - Create `apps/web/src/components/tasks/board/TaskRecurringStrip.tsx` — collapsed
       and expanded forms of spec §6.5.
     - Cadence text comes from the **existing** describers in

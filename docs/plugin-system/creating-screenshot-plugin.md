@@ -30,7 +30,7 @@ sequenceDiagram
 
 ## Prerequisites
 
-- Node.js >= 20
+- Node.js >= 26
 - pnpm (never npm or yarn)
 - A screenshot API account (e.g., ScreenshotOne, Urlbox, Browserless, or your own service)
 - Familiarity with the [plugin system architecture](./architecture.md)
@@ -106,7 +106,7 @@ The `everworks.plugin` field is how the platform discovers your plugin at startu
 			"author": {
 				"name": "Your Name"
 			},
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"builtIn": true,
 			"autoEnable": false,
 			"envVars": [
@@ -628,7 +628,7 @@ export class MyScreenshotPlugin implements IPlugin, IScreenshotPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			systemPlugin: false,
 			readme: [

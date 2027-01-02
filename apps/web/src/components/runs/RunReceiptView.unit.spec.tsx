@@ -10,6 +10,11 @@ vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
     useLocale: () => page.locale,
+    useFormatter: () => ({ number: (value: number, { unit }: { unit: string }) => value + unit }),
+}));
+vi.mock('@/app/actions/agents', () => ({
+    getAgentTimeLimitAction: () => new Promise(() => undefined),
+    raiseAgentTimeLimitAction: vi.fn(),
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) => (
@@ -151,6 +156,35 @@ describe('RunReceiptView', () => {
         expect(within(cost).getByText('noUsage')).toBeDefined();
         expect(within(cost).getByText('noCredits')).toBeDefined();
         expect(within(cost).getByText('notReported')).toBeDefined();
+    });
+
+    it('says why a run failed above its exact error, and what to do only for the time limit', () => {
+        const failed = { status: 'failed' as const, errorMessage: 'stopped after 3600 seconds' };
+        const failure = {
+            code: 'timeout' as const,
+            effectiveTimeoutSeconds: 3600,
+            timeoutSource: 'default' as const,
+            defaultTimeoutSeconds: 3600,
+        };
+        const { rerender } = render(<RunReceiptView receipt={receipt({ failure }, failed)} />);
+        expect(screen.getByTestId('run-receipt-error').textContent).toMatch(
+            /failure\.timeout.*stopped after 3600 seconds/,
+        );
+        expect(screen.getByTestId('run-time-limit-loading')).toBeDefined();
+
+        const providerError = { ...failure, code: 'provider-error' as const };
+        rerender(<RunReceiptView receipt={receipt({ failure: providerError }, failed)} />);
+        expect(screen.getByText('failure.provider-error')).toBeDefined();
+        expect(screen.queryByTestId('run-time-limit-loading')).toBeNull();
+    });
+
+    it('shows a failed run from before reasons were kept with its exact error only', () => {
+        const failed = { status: 'failed' as const, errorMessage: 'exit code 1' };
+        render(<RunReceiptView receipt={receipt({}, failed)} />);
+
+        expect(screen.getByText('exit code 1')).toBeDefined();
+        expect(screen.queryByTestId('run-receipt-reason')).toBeNull();
+        expect(screen.queryByTestId('run-time-limit-loading')).toBeNull();
     });
 
     it('labels the cost of a run that is still going as "so far"', () => {

@@ -29,9 +29,11 @@ import {
  * | `upstream_pr.refused` | `UpstreamPullRequestOpenService.open`, for every refusal (phase `eligibility` before the provider, `open` when the provider refused) |
  * | `upstream_pr.opened` | `UpstreamPullRequestOpenService.open`, when the provider opened it |
  *
- * `approval_decided`, `review`, `final` and `status_sweep` are declared for the plan's
- * catalog; the shipped path opens directly (no approval step) and there is no status sweep
- * of upstream pull requests in this tree yet, so nothing emits them.
+ * | `upstream_pr.final` | `UpstreamStatusService.runSweep`, when a pull request was merged or closed |
+ * | `upstream_pr.status_sweep` | `UpstreamStatusService.runSweep`, once per pass |
+ *
+ * `approval_decided` and `review` are declared for the plan's catalog; the shipped path opens
+ * directly (no approval step) and reviews are not read yet, so nothing emits them.
  */
 
 /** Plan §9.1's seven events, by the names the analytics backend receives. */

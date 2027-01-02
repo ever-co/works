@@ -155,6 +155,8 @@ export interface CostsBreakdownRow {
     credits: number;
     costCents: number;
     sharePercent: number;
+    /** How many runs made these calls; absent on a folded row. */
+    runs?: number;
 }
 
 /** AW-17 — `GET /api/usage/costs/by-tool` and `/by-mission`. */

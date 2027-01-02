@@ -369,8 +369,8 @@ Merging to `main` triggers `.github/workflows/k8s-build.yml`, which rebuilds the
 
 ## License
 
-- **Ever Works Platform** and **Work Web Template** are licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. This applies to all packages in `apps/` and `packages/`, including the **Plugin SDK** (`@ever-works/plugin` and `@ever-works/contracts`) and all first-party plugins.
-- The only exception is the **public CLI** (`apps/cli`), which is released under the **MIT** license so it can be freely embedded in projects with any license.
+- **Ever Works Platform** and **Work Web Template** are licensed under the **Apache License 2.0 (Apache-2.0)**. This applies to the packages in `apps/` and `packages/`, including the **Plugin SDK** (`@ever-works/plugin` and `@ever-works/contracts`) and all first-party plugins.
+- These are released under the **MIT** license instead: the **public CLI** (`apps/cli`), so it can be freely embedded in projects with any license, `packages/agent-plugins`, and the plugins `everworks-playbooks`, `everworks-skills` and `everworks-task-tracker`.
 - By submitting a contribution, you agree that your work will be licensed under the same license as the repository you are contributing to.
 
 ## Code of Conduct

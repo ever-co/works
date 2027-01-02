@@ -170,7 +170,7 @@ Each block saves on its own **Save** button, and each has a **Use default** butt
 
 :::note There is no separate "Ideas cadence" picker
 
-**Run every N minutes** above is the only schedule for Idea generation. The account-level preference endpoint (`GET` / `PUT /api/me/work-proposals/preferences`) is an **opt-out switch** — `optOut`, plus an email-notification alias — not a second cadence control. Mission-specific Ideas come from the Mission's own cron, not from this preference.
+**Run every N minutes** above is the only schedule for Idea generation. The switch **Suggest Ideas from public information about me** in the same block (over the API, `optOut` in `GET` / `PUT /api/me/work-proposals/preferences`) turns the suggestions off altogether; see [Turn off the research about you](../features/ideas.md#turn-off-the-research-about-you). It is not a second cadence control. Mission-specific Ideas come from the Mission's own cron, not from this preference.
 :::
 
 ### What still lands on you
@@ -211,7 +211,7 @@ Mechanics of counting, owner types and the refusal path: [Budgets & Usage](../fe
 `/agents/activity` (**Teams → Agents → Activity**; the old `/agents/sessions` address redirects there) is every agent run across your Agents and Works: _"live activity, tokens, cost and quality gates in one place."_
 
 - Filter by status (**All statuses**, Queued, Running, Completed, Failed, Cancelled) or by Work, and tick **Group by Work** to collapse the list per site.
-- A queued row explains itself — _"Waiting for a concurrency slot"_ — and a parked one shows **Awaiting input**, which means a human answer is blocking it.
+- A queued row explains itself — _"Waits for a free place: other runs are still going."_ — and a parked one shows **Awaiting input**, which means a human answer is blocking it.
 - **Attach** opens the session detail, where you can read the timeline and tool calls, send a message into a live run, or **Interrupt** it. See [Sessions & Run Steering](../features/sessions-and-steering.md).
 - An empty list is meaningful, not broken: _"Runs appear here as soon as an agent starts working."_
 

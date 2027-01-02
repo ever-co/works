@@ -134,6 +134,12 @@ describe('missions chat tools — Read', () => {
         expect(result).toEqual({ error: 'Mission not found' });
     });
 
+    it('getMissionDetails does not call a Mission missing when the read failed', async () => {
+        missionsAPIGetMock.mockRejectedValueOnce(new Error('the server did not answer'));
+        const result = await run<{ error: string }>(getMissionDetails, { missionId: 'm-1' });
+        expect(result.error).toBe('the server did not answer');
+    });
+
     it('getMissionBudget passes through the API response on success', async () => {
         const budget = {
             ownerType: 'mission',

@@ -15,13 +15,15 @@ import {
     Wallet,
     type LucideIcon,
 } from 'lucide-react';
+import { NOT_KNOWN } from '@/components/common/ListLoadFailed';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 
 interface StatsOverviewProps {
-    totalWorks?: number;
-    totalItems?: number;
-    activeWebsites?: number;
+    /** A total that could not be read is `null`, and its tile says so instead of 0. */
+    totalWorks?: number | null;
+    totalItems?: number | null;
+    activeWebsites?: number | null;
     /**
      * Phase 2 PR F — Missions/Ideas/Works v6 spec §5.1.
      * Dashboard tiles, rendered in this order (LEFT to RIGHT):
@@ -39,8 +41,8 @@ interface StatsOverviewProps {
      * when the chat panel is collapsed (`@7xl/main` and up). Replaces
      * the previous Phase 18.1 standalone tile row.
      */
-    totalMissions?: number;
-    totalIdeas?: number;
+    totalMissions?: number | null;
+    totalIdeas?: number | null;
     /** Phase 7 PR II — current-month account-wide spend in cents. */
     monthSpendCents?: number;
     /** Phase 7 PR II — currency for monthSpendCents (default 'usd'). */
@@ -96,7 +98,7 @@ export function StatsOverview({
     }> = [
         {
             title: t('totalMissions'),
-            value: totalMissions,
+            value: totalMissions ?? NOT_KNOWN,
             icon: Target,
             dotColor: 'bg-amber-500',
             change: '+0%',
@@ -105,7 +107,7 @@ export function StatsOverview({
         },
         {
             title: t('totalIdeas'),
-            value: totalIdeas,
+            value: totalIdeas ?? NOT_KNOWN,
             icon: Lightbulb,
             dotColor: 'bg-yellow-500',
             change: '+0%',
@@ -114,7 +116,7 @@ export function StatsOverview({
         },
         {
             title: t('totalWorks'),
-            value: totalWorks,
+            value: totalWorks ?? NOT_KNOWN,
             icon: FolderClosed,
             dotColor: 'bg-blue-500',
             change: '+12%',
@@ -123,7 +125,7 @@ export function StatsOverview({
         },
         {
             title: t('totalItems'),
-            value: totalItems,
+            value: totalItems ?? NOT_KNOWN,
             icon: ListTodo,
             dotColor: 'bg-violet-500',
             change: '+23%',
@@ -131,7 +133,7 @@ export function StatsOverview({
         },
         {
             title: t('activeWebsites'),
-            value: activeWebsites,
+            value: activeWebsites ?? NOT_KNOWN,
             icon: Globe,
             dotColor: 'bg-emerald-500',
             change: '0%',

@@ -146,7 +146,7 @@ So you can start fully local and selectively move pieces to the cloud as you gro
 
 ## Why it matters
 
-The Desktop App is the strongest expression of the platform's ownership promise: **open source (AGPLv3), your machine, your data, your repositories.** It's Ever Works as a workshop that lives on your desk, not just in a browser tab.
+The Desktop App is the strongest expression of the platform's ownership promise: **open source (Apache 2.0), your machine, your data, your repositories.** It's Ever Works as a workshop that lives on your desk, not just in a browser tab.
 
 ## Still ahead
 

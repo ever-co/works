@@ -22,6 +22,7 @@ import { PromptChipsRow, type PromptChip } from '@/components/common/PromptChips
 import { usePromptExamples } from '@/components/common/composer/use-prompt-examples';
 import { usePromptSeed } from '@/components/common/composer/use-prompt-seed';
 import { Button } from '@/components/ui/button';
+import { CreateProjectButton } from '@/components/works/CreateProjectButton';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
@@ -111,10 +112,13 @@ export interface WorksCreateComposerProps {
      * evaluate flags can never surface the App chip by omission.
      */
     disabledKinds?: readonly string[];
+    /** Whether this installation creates Projects; only then the button is there. */
+    projectWorksEnabled?: boolean;
 }
 
 export function WorksCreateComposer({
     disabledKinds = HIDDEN_WHEN_DISABLED_WORK_KINDS,
+    projectWorksEnabled = false,
 }: WorksCreateComposerProps = {}) {
     const t = useTranslations('dashboard.workCreation');
     const router = useRouter();
@@ -252,6 +256,7 @@ export function WorksCreateComposer({
                         <FolderInput className="w-3.5 h-3.5" />
                         {t('buttons.import')}
                     </Button>
+                    {projectWorksEnabled && <CreateProjectButton />}
                 </div>
             </div>
         </div>

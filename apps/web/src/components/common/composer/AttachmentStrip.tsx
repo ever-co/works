@@ -49,7 +49,8 @@ import {
  * file went along.
  */
 
-const KIND_ICONS: Record<FileIconKind, LucideIcon> = {
+/** The icon of each kind of file. */
+export const KIND_ICONS: Record<FileIconKind, LucideIcon> = {
     image: ImageIcon,
     pdf: FileText,
     text: FileText,

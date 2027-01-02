@@ -34,7 +34,7 @@ describeAreaStrings({
         ],
         'help.system.title': ['de', 'pl'],
     },
-    leafCount: 66,
+    leafCount: 69,
 });
 
 describeAreaStrings({
@@ -86,14 +86,15 @@ describeAreaStrings({
     root: 'dashboard.approvals',
     sameAsEnglishIn: {
         'actionType.other': ['fr'],
+        'held.line.branch': ['de', 'it', 'nl', 'pt'],
     },
-    leafCount: 24,
+    leafCount: 61,
 });
 
 describeAreaStrings({
     name: 'Attention list',
     root: 'dashboard.attention',
-    leafCount: 14,
+    leafCount: 18,
 });
 
 describeAreaStrings({
@@ -107,19 +108,11 @@ describeAreaStrings({
 describeAreaStrings({
     name: 'Spend blocks',
     root: 'dashboard.budgets',
-    leafCount: 9,
-});
-
-describeAreaStrings({
-    name: 'Licence notice',
-    root: 'dashboard.licenceNotice',
-    leafCount: 8,
-    numericValues: { used: 3, covered: 3, gap: 3, price: 3, included: 3 },
-    requirePluralForms: true,
+    leafCount: 10,
 });
 
 describeAreaStrings({
     name: 'Account deletion block',
     root: 'dashboard.dangerZone',
-    leafCount: 27,
+    leafCount: 36,
 });

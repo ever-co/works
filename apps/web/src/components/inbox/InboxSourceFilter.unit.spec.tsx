@@ -13,22 +13,9 @@ vi.mock('next-intl', () => ({
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
 }));
 
-vi.mock('@/components/ui/button', () => ({
-    Button: ({
-        children,
-        href,
-        variant,
-        size: _size,
-        ...props
-    }: {
-        children: React.ReactNode;
-        href: string;
-        variant: string;
-        size?: string;
-    }) => (
-        <a href={href} data-variant={variant} {...props}>
-            {children}
-        </a>
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => (
+        <a {...props}>{children}</a>
     ),
 }));
 
@@ -42,19 +29,19 @@ describe('inboxSourceHref', () => {
 });
 
 describe('InboxSourceFilter', () => {
-    it('marks "All" pressed by default and links the fleet view', () => {
+    it('marks "All" as the open choice by default and links the fleet view', () => {
         render(<InboxSourceFilter view="active" fleetOnly={false} />);
         const all = screen.getByTestId('inbox-source-all');
         const fleet = screen.getByTestId('inbox-source-fleet');
-        expect(all.getAttribute('aria-pressed')).toBe('true');
-        expect(fleet.getAttribute('aria-pressed')).toBe('false');
+        expect(all.getAttribute('aria-current')).toBe('page');
+        expect(fleet.getAttribute('aria-current')).toBe('false');
         expect(fleet.getAttribute('href')).toBe('/inbox?source=fleet');
         expect(fleet.textContent).toBe('dashboard.inbox.sourceFilter.fleet');
     });
 
-    it('marks the fleet filter pressed in the archived view and links back to all archived', () => {
+    it('marks the fleet filter as open in the archived view and links back to all archived', () => {
         render(<InboxSourceFilter view="archived" fleetOnly />);
-        expect(screen.getByTestId('inbox-source-fleet').getAttribute('aria-pressed')).toBe('true');
+        expect(screen.getByTestId('inbox-source-fleet').getAttribute('aria-current')).toBe('page');
         expect(screen.getByTestId('inbox-source-all').getAttribute('href')).toBe(
             '/inbox?view=archived',
         );
@@ -81,5 +68,20 @@ describe('InboxTabs — the fleet filter survives switching views (review)', () 
         expect(screen.getByTestId('inbox-tab-archived').getAttribute('href')).toBe(
             '/inbox?view=archived',
         );
+    });
+
+    it('lets only the open view look and read as the open one', () => {
+        render(<InboxTabs view="decisions" />);
+        const open = screen.getByTestId('inbox-tab-decisions');
+        const others = [
+            screen.getByTestId('inbox-tab-active'),
+            screen.getByTestId('inbox-tab-archived'),
+        ];
+        expect(open.getAttribute('aria-current')).toBe('page');
+        expect(open.classList.contains('bg-card')).toBe(true);
+        for (const other of others) {
+            expect(other.getAttribute('aria-current')).toBe('false');
+            expect(other.classList.contains('bg-card')).toBe(false);
+        }
     });
 });

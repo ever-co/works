@@ -120,7 +120,7 @@ describe('AgentRunRepository — Postgres SQL for time-ordered reads', () => {
             'findStuckNonTerminal',
             (runs) => runs.findStuckNonTerminal(CUTOFF, 10, ['stop-flag']),
             sql(
-                'SELECT "run"."id" AS "run_id", "run"."agentId" AS "run_agentId", "run"."triggerKind" AS "run_triggerKind", "run"."status" AS "run_status", "run"."startedAt" AS "run_startedAt", "run"."workId" AS "run_workId", "run"."awaitingInput" AS "run_awaitingInput", "run"."queuedReason" AS "run_queuedReason", "run"."createdAt" AS "run_createdAt"',
+                'SELECT "run"."id" AS "run_id", "run"."agentId" AS "run_agentId", "run"."triggerKind" AS "run_triggerKind", "run"."status" AS "run_status", "run"."startedAt" AS "run_startedAt", "run"."workId" AS "run_workId", "run"."awaitingInput" AS "run_awaitingInput", "run"."queuedReason" AS "run_queuedReason", "run"."effectiveTimeoutSeconds" AS "run_effectiveTimeoutSeconds", "run"."createdAt" AS "run_createdAt"',
                 'FROM "agent_runs" "run"',
                 'WHERE "run"."status" IN (:...statuses)',
                 'AND ("run"."awaitingInput" IS NULL OR "run"."awaitingInput" = :notAwaiting)',

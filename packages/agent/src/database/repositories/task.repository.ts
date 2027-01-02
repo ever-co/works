@@ -15,6 +15,9 @@ import { AgentRun } from '../../entities/agent-run.entity';
 import { ExternalRecordLink } from '../../entities/external-record-link.entity';
 import { InboxItem } from '../../entities/inbox-item.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
+import { TaskApprover } from '../../entities/task-approver.entity';
+import { TaskAssignee } from '../../entities/task-assignee.entity';
+import { TaskReviewer } from '../../entities/task-reviewer.entity';
 import {
     buildCaseInsensitiveLikeClause,
     prepareCaseInsensitiveContainsPattern,
@@ -61,6 +64,12 @@ export interface ListTasksFilter {
     workId?: string;
     teamId?: string;
     agentId?: string;
+    /**
+     * Tasks this Agent takes part in: it is an assignee, a reviewer or an
+     * approver of the Task, or the Task's own `agentId`. Applied after the
+     * owner / visibility predicate, so it only ever narrows.
+     */
+    involvedAgentId?: string;
     goalId?: string;
     /**
      * A parent Task id returns that parent's sub-tasks. The literal `'none'`
@@ -69,6 +78,12 @@ export interface ListTasksFilter {
      * predicate, today's behaviour.
      */
     parentTaskId?: string | 'none';
+    /**
+     * Task board: leave out every sub-task whose parent this same read would return in one of
+     * these statuses, because the card of the parent counts it. A sub-task whose parent is
+     * filtered away, or that the reader may not see, stays. Omitted or empty = no predicate.
+     */
+    rolledUpUnder?: TaskStatus[];
     label?: string;
     search?: string;
     /**
@@ -116,8 +131,14 @@ export interface ListTasksFilter {
      *   - `'createdAt'` — newest first (`createdAt DESC`): a list whose rows agents keep
      *     updating, so `updatedAt` paging would skip or repeat rows (APW-08 FR-55, the
      *     Mission's "Tasks on attached Works").
+     *   - `'nextOccurrence'`: recurring templates by their next run, those without one last.
      */
-    orderBy?: 'updatedAt' | 'priorityThenUpdated' | 'stalledThenPriority' | 'createdAt';
+    orderBy?:
+        | 'updatedAt'
+        | 'priorityThenUpdated'
+        | 'stalledThenPriority'
+        | 'createdAt'
+        | 'nextOccurrence';
     /**
      * Only read with `orderBy: 'stalledThenPriority'`: an `in_progress` Task
      * with nothing running whose `updatedAt` is before this instant sorts
@@ -127,6 +148,20 @@ export interface ListTasksFilter {
     limit?: number;
     offset?: number;
 }
+
+/** Who reads: the owner their own Tasks, or anyone what `visibleTo(principal)` admits in a view. */
+export type TaskReader = { scope?: OwnershipScope } & (
+    { userId: string } | { context: RecordAccessContext; view: RecordListView }
+);
+
+/** The direct sub-tasks of one Task. */
+export interface TaskSubtaskCount {
+    done: number;
+    total: number;
+}
+
+/** What it takes to name a Task and link to it. */
+export type TaskName = Pick<Task, 'id' | 'slug' | 'title'>;
 
 /**
  * One Task with a pull request, as {@link TaskRepository.findPullRequestsByWork}
@@ -407,16 +442,38 @@ export class TaskRepository {
         filter: ListTasksFilter = {},
         scope?: OwnershipScope,
     ): Promise<{ rows: Task[]; total: number }> {
+        return this.readFilteredPage({ userId, scope }, filter);
+    }
+
+    /**
+     * The caller's unfinished Tasks with a label that starts with `prefix`,
+     * newest first. The label is matched inside the stored list, so the caller
+     * reads the exact one from `labels`.
+     */
+    async findOpenByLabelPrefix(
+        userId: string,
+        prefix: string,
+        scope?: OwnershipScope,
+        limit = 500,
+    ): Promise<Task[]> {
         const qb = this.repository
             .createQueryBuilder('task')
-            .where('task.userId = :userId', { userId });
-
+            .where('task.userId = :userId', { userId })
+            .andWhere('task.status NOT IN (:...terminalStatuses)', {
+                terminalStatuses: TERMINAL_TASK_STATUSES,
+            })
+            .andWhere(buildCaseInsensitiveLikeClause('task.labels', 'labelPrefix'), {
+                labelPrefix: `%"${sanitizeLikePattern(prefix).toLowerCase()}%`,
+            });
         const scopePredicate = ownershipSqlPredicate('task', scope, 'taskScope');
         if (scopePredicate) {
             qb.andWhere(scopePredicate.clause, scopePredicate.parameters);
         }
-
-        return this.readFilteredPage(qb, filter);
+        return qb
+            .orderBy('task.createdAt', 'DESC')
+            .addOrderBy('task.id', 'ASC')
+            .take(limit)
+            .getMany();
     }
 
     /**
@@ -432,22 +489,96 @@ export class TaskRepository {
         filter: ListTasksFilter = {},
         scope?: OwnershipScope,
     ): Promise<{ rows: Task[]; total: number }> {
-        const qb = this.repository.createQueryBuilder('task');
-        const predicate = visibleToPredicate({
-            alias: 'task',
-            aggregate: 'task',
-            context,
-            view,
-            escape: (identifier) => qb.connection.driver.escape(identifier),
-        });
-        qb.where(predicate.clause, predicate.parameters);
+        return this.readFilteredPage({ context, view, scope }, filter);
+    }
 
-        const scopePredicate = ownershipSqlPredicate('task', scope, 'taskScope');
+    /** Which rows of `alias` the reader may see, in the active scope. Starts the WHERE clause. */
+    private whereReadable(
+        qb: SelectQueryBuilder<Task>,
+        alias: 'task' | 'parent',
+        reader: TaskReader,
+    ): void {
+        if ('userId' in reader) {
+            qb.where(`${alias}.userId = :userId`, { userId: reader.userId });
+        } else {
+            const predicate = visibleToPredicate({
+                alias,
+                aggregate: 'task',
+                context: reader.context,
+                view: reader.view,
+                escape: (identifier) => qb.connection.driver.escape(identifier),
+                parameterPrefix: alias === 'task' ? undefined : 'parentVis',
+            });
+            qb.where(predicate.clause, predicate.parameters);
+        }
+        const scopePredicate = ownershipSqlPredicate(alias, reader.scope, `${alias}Scope`);
         if (scopePredicate) {
             qb.andWhere(scopePredicate.clause, scopePredicate.parameters);
         }
+    }
 
-        return this.readFilteredPage(qb, filter);
+    /**
+     * How many direct sub-tasks each of these Tasks has and how many of them are done, in one
+     * read. Only sub-tasks the reader may see count, and a Task without any is absent.
+     */
+    async countSubtasks(
+        reader: TaskReader,
+        parentIds: string[],
+        opts: { includeHidden?: boolean } = {},
+    ): Promise<Map<string, TaskSubtaskCount>> {
+        if (parentIds.length === 0) return new Map();
+        const qb = this.repository.createQueryBuilder('task');
+        this.whereReadable(qb, 'task', reader);
+        qb.andWhere('task.parentTaskId IN (:...parentIds)', { parentIds });
+        if (!opts.includeHidden) {
+            qb.andWhere('task.hiddenFromBoard = :hiddenFromBoard', { hiddenFromBoard: false });
+        }
+        const rows = await qb
+            .select('task.parentTaskId', 'parentTaskId')
+            .addSelect('COUNT(*)', 'total')
+            .addSelect('SUM(CASE WHEN task.status = :doneStatus THEN 1 ELSE 0 END)', 'done')
+            .setParameter('doneStatus', TaskStatus.DONE)
+            .groupBy('task.parentTaskId')
+            .getRawMany<{ parentTaskId: string; total: string; done: string }>();
+        return new Map(
+            rows.map((row) => [
+                row.parentTaskId,
+                { done: Number(row.done), total: Number(row.total) },
+            ]),
+        );
+    }
+
+    /** The names of these Tasks, without the ones the reader may not see. */
+    async findNames(reader: TaskReader, ids: string[]): Promise<TaskName[]> {
+        if (ids.length === 0) return [];
+        const qb = this.repository.createQueryBuilder('task');
+        this.whereReadable(qb, 'task', reader);
+        return qb
+            .andWhere('task.id IN (:...ids)', { ids })
+            .select(['task.id', 'task.slug', 'task.title'])
+            .getMany();
+    }
+
+    /**
+     * When each of these recurring templates last made a Task. One that never did is absent.
+     *
+     * @internal Unscoped: the caller has read the templates under the reader's own rule.
+     */
+    async findLastOccurrences(templateIds: string[]): Promise<Map<string, Date>> {
+        if (templateIds.length === 0) return new Map();
+        const qb = this.repository.createQueryBuilder('task');
+        const newest = qb
+            .subQuery()
+            .select('MAX(newer.createdAt)')
+            .from(Task, 'newer')
+            .where('newer.parentRecurringTaskId = task.parentRecurringTaskId')
+            .getQuery();
+        const rows = await qb
+            .select(['task.id', 'task.parentRecurringTaskId', 'task.createdAt'])
+            .where('task.parentRecurringTaskId IN (:...templateIds)', { templateIds })
+            .andWhere(`task.createdAt = ${newest}`)
+            .getMany();
+        return new Map(rows.map((row) => [row.parentRecurringTaskId ?? '', row.createdAt]));
     }
 
     /**
@@ -498,42 +629,121 @@ export class TaskRepository {
         return rows.map((row) => row.id);
     }
 
+    private whereAgentTakesPart(
+        qb: SelectQueryBuilder<Task>,
+        alias: string,
+        involvedAgentId: string,
+    ): void {
+        const assigned = qb
+            .subQuery()
+            .select('1')
+            .from(TaskAssignee, 'involvedAssignee')
+            .where(`involvedAssignee.taskId = ${alias}.id`)
+            .andWhere('involvedAssignee.assigneeType = :involvedActorType')
+            .andWhere('involvedAssignee.assigneeId = :involvedAgentId')
+            .getQuery();
+        const reviewing = qb
+            .subQuery()
+            .select('1')
+            .from(TaskReviewer, 'involvedReviewer')
+            .where(`involvedReviewer.taskId = ${alias}.id`)
+            .andWhere('involvedReviewer.reviewerType = :involvedActorType')
+            .andWhere('involvedReviewer.reviewerId = :involvedAgentId')
+            .getQuery();
+        const approving = qb
+            .subQuery()
+            .select('1')
+            .from(TaskApprover, 'involvedApprover')
+            .where(`involvedApprover.taskId = ${alias}.id`)
+            .andWhere('involvedApprover.approverType = :involvedActorType')
+            .andWhere('involvedApprover.approverId = :involvedAgentId')
+            .getQuery();
+        const takesPart = [
+            `${alias}.agentId = :involvedAgentId`,
+            `EXISTS ${assigned}`,
+            `EXISTS ${reviewing}`,
+            `EXISTS ${approving}`,
+        ];
+        qb.andWhere(`(${takesPart.join(' OR ')})`, { involvedActorType: 'agent', involvedAgentId });
+    }
+
     /** The shared filter / count / order / page tail of the two list reads. */
     private async readFilteredPage(
-        qb: SelectQueryBuilder<Task>,
+        reader: TaskReader,
         filter: ListTasksFilter,
     ): Promise<{ rows: Task[]; total: number }> {
+        const qb = this.repository.createQueryBuilder('task');
+        this.whereReadable(qb, 'task', reader);
+        this.applyListFilter(qb, 'task', filter);
+        this.leaveOutRolledUp(qb, reader, filter);
+
+        const total = await qb.getCount();
+        this.applyListOrder(qb, filter);
+        qb.take(filter.limit ?? 50).skip(filter.offset ?? 0);
+        const rows = await qb.getMany();
+        return { rows, total };
+    }
+
+    /** `filter.rolledUpUnder`: the parent is looked up with the reader and filter of this read. */
+    private leaveOutRolledUp(
+        qb: SelectQueryBuilder<Task>,
+        reader: TaskReader,
+        filter: ListTasksFilter,
+    ): void {
+        const parentStatuses = filter.rolledUpUnder;
+        if (!parentStatuses?.length) return;
+        const parent = qb.subQuery().select('1').from(Task, 'parent');
+        this.whereReadable(parent, 'parent', reader);
+        this.applyListFilter(parent, 'parent', { ...filter, status: undefined });
+        const isRolledUp = parent
+            .andWhere('parent.id = task.parentTaskId')
+            .andWhere('parent.status IN (:...parentStatuses)', { parentStatuses })
+            .getQuery();
+        qb.andWhere(`(task.parentTaskId IS NULL OR NOT EXISTS ${isRolledUp})`);
+    }
+
+    /** Every filter of a list read except `rolledUpUnder`, on the rows of `alias`. */
+    private applyListFilter(
+        qb: SelectQueryBuilder<Task>,
+        alias: 'task' | 'parent',
+        filter: ListTasksFilter,
+    ): void {
         if (filter.status) {
             if (Array.isArray(filter.status)) {
-                qb.andWhere('task.status IN (:...statuses)', { statuses: filter.status });
+                qb.andWhere(`${alias}.status IN (:...statuses)`, { statuses: filter.status });
             } else {
-                qb.andWhere('task.status = :status', { status: filter.status });
+                qb.andWhere(`${alias}.status = :status`, { status: filter.status });
             }
         }
         if (filter.priority) {
             if (Array.isArray(filter.priority)) {
-                qb.andWhere('task.priority IN (:...priorities)', { priorities: filter.priority });
+                qb.andWhere(`${alias}.priority IN (:...priorities)`, {
+                    priorities: filter.priority,
+                });
             } else {
-                qb.andWhere('task.priority = :priority', { priority: filter.priority });
+                qb.andWhere(`${alias}.priority = :priority`, { priority: filter.priority });
             }
         }
         if (filter.missionId)
-            qb.andWhere('task.missionId = :missionId', { missionId: filter.missionId });
-        if (filter.ideaId) qb.andWhere('task.ideaId = :ideaId', { ideaId: filter.ideaId });
-        if (filter.workId) qb.andWhere('task.workId = :workId', { workId: filter.workId });
+            qb.andWhere(`${alias}.missionId = :missionId`, { missionId: filter.missionId });
+        if (filter.ideaId) qb.andWhere(`${alias}.ideaId = :ideaId`, { ideaId: filter.ideaId });
+        if (filter.workId) qb.andWhere(`${alias}.workId = :workId`, { workId: filter.workId });
         // Owner filters combine with AND: passing both workId and teamId
         // means "tasks that belong to this Work AND this Team", which is
         // what the scoped list views on each owner's tab need.
-        if (filter.teamId) qb.andWhere('task.teamId = :teamId', { teamId: filter.teamId });
-        if (filter.agentId) qb.andWhere('task.agentId = :agentId', { agentId: filter.agentId });
-        if (filter.goalId) qb.andWhere('task.goalId = :goalId', { goalId: filter.goalId });
+        if (filter.teamId) qb.andWhere(`${alias}.teamId = :teamId`, { teamId: filter.teamId });
+        if (filter.agentId) qb.andWhere(`${alias}.agentId = :agentId`, { agentId: filter.agentId });
+        if (filter.involvedAgentId) this.whereAgentTakesPart(qb, alias, filter.involvedAgentId);
+        if (filter.goalId) qb.andWhere(`${alias}.goalId = :goalId`, { goalId: filter.goalId });
         if (filter.parentTaskId === 'none') {
-            qb.andWhere('task.parentTaskId IS NULL');
+            qb.andWhere(`${alias}.parentTaskId IS NULL`);
         } else if (filter.parentTaskId) {
-            qb.andWhere('task.parentTaskId = :parentTaskId', { parentTaskId: filter.parentTaskId });
+            qb.andWhere(`${alias}.parentTaskId = :parentTaskId`, {
+                parentTaskId: filter.parentTaskId,
+            });
         }
         if (filter.isRecurring !== undefined) {
-            qb.andWhere('task.isRecurring = :isRecurring', { isRecurring: filter.isRecurring });
+            qb.andWhere(`${alias}.isRecurring = :isRecurring`, { isRecurring: filter.isRecurring });
         }
         if (filter.deliveryState && filter.deliveryState.length > 0) {
             const states = filter.deliveryState.filter(
@@ -545,12 +755,12 @@ export class TaskRepository {
             const branches: string[] = [];
             const params: Record<string, unknown> = {};
             if (states.length > 0) {
-                branches.push('task.deliveryState IN (:...deliveryStates)');
+                branches.push(`${alias}.deliveryState IN (:...deliveryStates)`);
                 params.deliveryStates = states;
             }
             if (waiting) {
                 branches.push(
-                    '(task.deliveryState IS NULL AND task.prState IN (:...waitingPrStates))',
+                    `(${alias}.deliveryState IS NULL AND ${alias}.prState IN (:...waitingPrStates))`,
                 );
                 params.waitingPrStates = ['open', 'draft'];
             }
@@ -560,10 +770,10 @@ export class TaskRepository {
             qb.andWhere(
                 new Brackets((windowQb) => {
                     windowQb
-                        .where('task.status NOT IN (:...terminalStatuses)', {
+                        .where(`${alias}.status NOT IN (:...terminalStatuses)`, {
                             terminalStatuses: TERMINAL_TASK_STATUSES,
                         })
-                        .orWhere('task.updatedAt >= :terminalUpdatedSince', {
+                        .orWhere(`${alias}.updatedAt >= :terminalUpdatedSince`, {
                             terminalUpdatedSince: filter.terminalUpdatedSince,
                         });
                 }),
@@ -575,7 +785,7 @@ export class TaskRepository {
             const waitingTaskIds = withOpenTaskDecisions(waiting, filter.waitingOnUserId)
                 .select(OPEN_TASK_DECISION_TASK_ID)
                 .getQuery();
-            qb.andWhere(`task.id IN ${waitingTaskIds}`);
+            qb.andWhere(`${alias}.id IN ${waitingTaskIds}`);
         }
 
         // Board visibility: trigger-spawned Tasks whose trigger opted out
@@ -583,7 +793,7 @@ export class TaskRepository {
         // them. `= false` (not `!= true`) is correct because the column is
         // NOT NULL DEFAULT false on every row.
         if (!filter.includeHidden) {
-            qb.andWhere('task.hiddenFromBoard = :hiddenFromBoard', { hiddenFromBoard: false });
+            qb.andWhere(`${alias}.hiddenFromBoard = :hiddenFromBoard`, { hiddenFromBoard: false });
         }
 
         if (filter.search) {
@@ -604,13 +814,13 @@ export class TaskRepository {
                 qb.andWhere(
                     new Brackets((searchQb) => {
                         searchQb
-                            .where(buildCaseInsensitiveLikeClause('task.title', 'q'), {
+                            .where(buildCaseInsensitiveLikeClause(`${alias}.title`, 'q'), {
                                 q: searchPattern,
                             })
-                            .orWhere(buildCaseInsensitiveLikeClause('task.slug', 'q'), {
+                            .orWhere(buildCaseInsensitiveLikeClause(`${alias}.slug`, 'q'), {
                                 q: searchPattern,
                             })
-                            .orWhere(buildCaseInsensitiveLikeClause('task.description', 'q'), {
+                            .orWhere(buildCaseInsensitiveLikeClause(`${alias}.description`, 'q'), {
                                 q: searchPattern,
                             });
                     }),
@@ -633,16 +843,10 @@ export class TaskRepository {
             // stored label `Bug` in stage or production, while matching fine
             // in CI. The surrounding `"` quotes are preserved, so folding case
             // does not widen the match from a whole JSON token to a substring.
-            qb.andWhere(buildCaseInsensitiveLikeClause('task.labels', 'label'), {
+            qb.andWhere(buildCaseInsensitiveLikeClause(`${alias}.labels`, 'label'), {
                 label: `%"${sanitizeLikePattern(filter.label).toLowerCase()}"%`,
             });
         }
-
-        const total = await qb.getCount();
-        this.applyListOrder(qb, filter);
-        qb.take(filter.limit ?? 50).skip(filter.offset ?? 0);
-        const rows = await qb.getMany();
-        return { rows, total };
     }
 
     /**
@@ -692,6 +896,11 @@ export class TaskRepository {
             }
             case 'createdAt':
                 qb.orderBy('task.createdAt', 'DESC');
+                return;
+            case 'nextOccurrence':
+                // PostgreSQL sorts NULL last and SQLite first: say it.
+                qb.orderBy('CASE WHEN task.nextOccurrenceAt IS NULL THEN 1 ELSE 0 END', 'ASC');
+                qb.addOrderBy('task.nextOccurrenceAt', 'ASC');
                 return;
             case 'updatedAt':
             case undefined:
@@ -1322,19 +1531,30 @@ export class TaskRepository {
         return this.findById(templateId);
     }
 
-    /** Failing schedules — a fire worked: the failures in a row end. Writes only when there were any. */
-    async clearRecurrenceFailures(templateId: string): Promise<boolean> {
-        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+    /**
+     * Failing schedules — a fire worked: the failures in a row before it end. `remaining` is what
+     * newer fires added since. Writes only while the streak is still `judgedStreak`, the one the
+     * caller decided by, so a failure counted in the meantime is never wiped. A template the
+     * platform paused keeps its failures: they are the reason the pages show for the pause, until
+     * somebody resumes it.
+     */
+    async endRecurrenceFailures(
+        templateId: string,
+        judgedStreak: number,
+        remaining: number,
+    ): Promise<boolean> {
+        const patch: QueryDeepPartialEntity<Task> = {
+            recurrenceFailureStreak: remaining,
+            updatedAt: () => this.repository.manager.connection.driver.escape('updatedAt'),
+        };
+        if (remaining === 0) patch.recurrenceLastError = null;
         const result = await this.repository
             .createQueryBuilder()
             .update(Task)
-            .set({
-                recurrenceFailureStreak: 0,
-                recurrenceLastError: null,
-                updatedAt: () => keepUpdatedAt,
-            })
+            .set(patch)
             .where('id = :id', { id: templateId })
-            .andWhere('recurrenceFailureStreak > 0')
+            .andWhere('recurrenceFailureStreak = :judgedStreak', { judgedStreak })
+            .andWhere('recurrenceAutoPausedAt IS NULL')
             .execute();
         return (result.affected ?? 0) > 0;
     }

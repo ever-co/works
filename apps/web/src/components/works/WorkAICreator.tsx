@@ -63,6 +63,10 @@ import {
     draftText,
     type CreateWorkDraftProps,
 } from '@/lib/works/create-work-draft.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
+import { openInNewTab } from '@/lib/open-in-new-tab';
 
 type InitialWorkKind =
     | 'website'
@@ -108,6 +112,8 @@ interface WorkAICreatorProps extends CreateWorkDraftProps {
     proposal?: WorkProposal;
     initialPrompt?: string;
     initialKind?: InitialWorkKind;
+    /** The template already picked on `/new`; the picker opens on it. */
+    initialTemplateId?: string;
 }
 
 function openingSlug(proposal?: WorkProposal): string {
@@ -129,6 +135,7 @@ export function WorkAICreator({
     proposal,
     initialPrompt,
     initialKind,
+    initialTemplateId = '',
     draft = null,
     onDraftChange,
 }: WorkAICreatorProps) {
@@ -164,12 +171,14 @@ export function WorkAICreator({
     const [organization, setOrganization] = useState(draftFlag(draft, 'organization') ?? false);
     const [owner, setOwner] = useState(draftText(draft, 'owner') ?? '');
     const [websiteTemplateId, setWebsiteTemplateId] = useState(
-        draftText(draft, 'websiteTemplateId') ?? '',
+        draftText(draft, 'websiteTemplateId') ?? initialTemplateId,
     );
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
     const t = useTranslations('dashboard.workCreation.ai');
     const pluginT = useTranslations('dashboard.plugins');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
 
     useEffect(() => {
         onDraftChange?.({
@@ -341,26 +350,32 @@ export function WorkAICreator({
         }
 
         startTransition(async () => {
-            const result = await createWorkWithAI({
-                name: workName,
-                // Submit the same normalized candidate the live check
-                // validated (e.g. "My Work 2" -> "my-work-2"), not the raw
-                // field text — otherwise the server's slug regex rejects it
-                // and the user sees a format error despite the green
-                // "available" badge.
-                slug: slugCandidate || undefined,
-                prompt,
-                organization,
-                owner: organization ? owner : undefined,
-                gitProvider,
-                deployProvider,
-                providers: buildSelectedProviders(formSchema),
-                pluginConfig: sentPluginConfig(pluginConfig),
-                websiteTemplateId: websiteTemplateId || undefined,
-                proposalId: proposal?.id,
-                workKind: aiCreatableKind(initialKind),
-            });
+            const result = await answerOf(
+                createWorkWithAI({
+                    name: workName,
+                    // Submit the same normalized candidate the live check
+                    // validated (e.g. "My Work 2" -> "my-work-2"), not the raw
+                    // field text — otherwise the server's slug regex rejects it
+                    // and the user sees a format error despite the green
+                    // "available" badge.
+                    slug: slugCandidate || undefined,
+                    prompt,
+                    organization,
+                    owner: organization ? owner : undefined,
+                    gitProvider,
+                    deployProvider,
+                    providers: buildSelectedProviders(formSchema),
+                    pluginConfig: sentPluginConfig(pluginConfig),
+                    websiteTemplateId: websiteTemplateId || undefined,
+                    proposalId: proposal?.id,
+                    workKind: aiCreatableKind(initialKind),
+                }),
+            );
 
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => openInNewTab(ROUTES.DASHBOARD_WORKS));
+                return;
+            }
             const createdWithoutGeneration = Boolean(result.generationNotStarted && result.work);
             if (result.success || createdWithoutGeneration) {
                 clearCreateWorkDraft();

@@ -172,6 +172,11 @@ describe('FeedRow', () => {
             'Ivy ran a scheduled update for “Tools”',
         ],
         [
+            'scheduleNotStarted',
+            { hasWork: 'yes', work: 'Tools' },
+            'Ivy asked for a scheduled update for “Tools”, but it did not start',
+        ],
+        [
             'deploymentCompleted',
             { status: 'in_progress', hasWork: 'yes', work: 'Tools' },
             'Ivy started deploying “Tools”',
@@ -190,6 +195,38 @@ describe('FeedRow', () => {
             'appSpecNewerAccepted',
             { hasVersion: 'no', hasWork: 'no' },
             'Ivy accepted a newer App spec file as it is read',
+        ],
+        [
+            'safetyHeldActionExecuted',
+            { hasSubject: 'yes', subject: 'Send "Offer for March" to ann@example.com' },
+            'Ivy did what was approved: “Send "Offer for March" to ann@example.com”',
+        ],
+        ['safetyHeldActionFailed', { hasSubject: 'no' }, 'Ivy could not do what was approved'],
+        [
+            'safetyRungChanged',
+            {
+                category: 'message_external',
+                before: 'ask',
+                after: 'draft',
+                scope: 'agent',
+                hasAgent: 'yes',
+                agent: 'Scout',
+                hasNote: 'yes',
+                note: 'After the wrong offer',
+            },
+            'Ivy changed “Email people outside” from Ask to Draft for Scout: “After the wrong offer”',
+        ],
+        [
+            'safetyRungChanged',
+            {
+                category: 'machine_run',
+                before: 'start',
+                after: 'auto',
+                scope: 'workspace',
+                hasAgent: 'no',
+                hasNote: 'no',
+            },
+            'Ivy changed “Run commands on a computer” from the starting setting to Auto',
         ],
     ];
 
@@ -224,6 +261,14 @@ describe('FeedRow', () => {
                         hasVersion: 'yes',
                         to: 'done',
                         status: 'completed',
+                        category: 'access_grant',
+                        before: 'ask',
+                        after: 'off',
+                        scope: 'agent',
+                        agent: 'Scout',
+                        hasAgent: 'yes',
+                        note: 'N',
+                        hasNote: 'yes',
                     },
                 },
             });

@@ -18,7 +18,7 @@ describe('NotificationEventTypeBootstrap', () => {
         return service;
     }
 
-    it('upserts all 29 core events as core rows, idempotently', async () => {
+    it('upserts all 35 core events as core rows, idempotently', async () => {
         const rows = new Map<string, Record<string, unknown>>();
         const eventTypes = {
             upsert: jest.fn(async (row: Record<string, unknown>) => {
@@ -31,8 +31,9 @@ describe('NotificationEventTypeBootstrap', () => {
         await service.onApplicationBootstrap();
 
         // 24 → 27 in 5f9c3a5d5 (FL-05 P2): the three session events, asserted by name below;
-        // 28 with Ever Connect's `ever_platform_install_request`, 29 with `task_schedule_failing`.
-        expect(rows.size).toBe(29);
+        // 28 with Ever Connect's `ever_platform_install_request`, 29 with `task_schedule_failing`;
+        // 34 with what an Agent, a Mission and a site tell their owner; 35 with `goal_check_failing`.
+        expect(rows.size).toBe(35);
         expect(rows.get('digest_ready')).toMatchObject({
             source: 'core',
             pluginId: null,
@@ -45,7 +46,7 @@ describe('NotificationEventTypeBootstrap', () => {
         });
         expect(rows.get('agent_run_finished')).toMatchObject({
             category: 'agents',
-            defaultChannels: ['in-app'],
+            defaultChannels: [],
         });
         expect(rows.get('fleet_session_needs_you')).toMatchObject({
             source: 'core',
@@ -76,8 +77,8 @@ describe('NotificationEventTypeBootstrap', () => {
         };
         const service = quiet(new NotificationEventTypeBootstrap(undefined, eventTypes as never));
         await service.onApplicationBootstrap();
-        // 29 core events: one refused, every one still attempted.
-        expect(eventTypes.upsert).toHaveBeenCalledTimes(29);
+        // One refused, every one still attempted.
+        expect(eventTypes.upsert).toHaveBeenCalledTimes(35);
     });
 
     it('namespaces plugin-contributed events and leaves their defaults to the manifest', async () => {

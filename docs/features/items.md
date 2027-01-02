@@ -86,7 +86,7 @@ You need the **editor** role or higher on the Work — viewers see the list with
 
 ### Posts, pages and articles
 
-In a Blog, Website or Knowledge base Work the button reads **Add Post**, **Add Page** or **Add Article**, and the form starts with the title, the short description, the category and the text. The **Source link** is optional there. Leave it empty for something you wrote yourself: the item then links to its own page on the site, `/blog/<slug>` for a post and `/pages/<slug>` for a page or an article. **Retrieve** and **Capture Screenshot** show up once you enter a link. The API works the same way: `source_url` can be left out in these three kinds, and every other kind answers with an error without it.
+The page uses the word of the Work: **Posts** in a Blog, **Pages** in a Website, **Articles** in a Knowledge base, **Products** in a Store, and items everywhere else. In a Blog, Website or Knowledge base Work the button reads **Add Post**, **Add Page** or **Add Article**, in a Store **Add Product**. In the first three the form starts with the title, the short description, the category and the text. The **Source link** is optional there. Leave it empty for something you wrote yourself: the item then links to its own page on the site, `/blog/<slug>` for a post and `/pages/<slug>` for a page or an article. **Retrieve** and **Capture Screenshot** show up once you enter a link. The API works the same way: `source_url` can be left out in these three kinds, and every other kind answers with an error without it.
 
 ### Fields the Add Item form accepts
 
@@ -140,7 +140,7 @@ Saving an unchanged body closes the dialog without creating a commit, so you nev
 | **Edit content**       | Always                                                     | Opens the markdown body dialog described above.                                                                                                              |
 | **Re-check source**    | The item has a source URL outside its own site             | Runs a single source-health check now and writes the verdict onto the item.                                                                                  |
 | **Apply suggestion**   | The last check proposed a better source URL                | Replaces `source_url` with the suggested one and resets the item's health to _unchecked_.                                                                    |
-| **Capture screenshot** | An outside source URL and at least one screenshot provider | Opens the provider dialog, captures the page and appends the image to the item.                                                                              |
+| **Capture screenshot** | An outside source URL and at least one screenshot provider | Opens the provider dialog, captures the page and saves the image as the first one of the item.                                                               |
 | **Delete**             | Always (editors)                                           | Confirms with _"This will remove {name} from the repository."_, and takes an optional **Reason** (max 500 characters) plus a **Create Pull Request** toggle. |
 
 **Edit details**, **Edit display**, **Edit tags**, **Edit price**, **Edit content** and **Delete** all offer the same **Create Pull Request** toggle: _"If enabled, changes are proposed via PR instead of direct commit."_
@@ -152,6 +152,7 @@ Saving an unchanged body closes the dialog without creating a commit, so you nev
 3. Leave **Create Pull Request** off to commit directly, or switch it on to open a PR.
 4. Click **Update item**.
 
+- A field you changed by hand is yours from then on: an update run leaves it as it is, also when you emptied it. The dialogs say so under the field: _"Changed by hand. Updates leave it as it is."_
 - The slug never changes with the name, so the address of the item's page and every link to it keep working.
 - Only the fields you changed are written. The price, the badges, the links to other items and every field somebody added by hand stay as they are.
 - A new source URL sets the item's health to _unchecked_ until the next check.
@@ -189,7 +190,7 @@ Per-item checks stay available from the row menu (**Re-check source**, **Apply s
 
 Image capture runs through a screenshot plugin; the platform ships the **Gotenberg**, **ScreenshotOne** and **Urlbox** screenshot plugins, and **Scrapfly** can also capture screenshots, and the Items page asks the API which providers are configured before offering the buttons.
 
-When you click **Capture Screenshot** (in the Add Item form) or **Capture screenshot** (in a row menu), the **Choose screenshot provider** dialog opens: _"Select which screenshot provider to use for this item."_ Pick a configured provider and click **Capture screenshot**. The captured image is appended to the item's images. Both entry points are hidden entirely when no provider is configured — see [Plugins](./plugins.md) to add one.
+When you click **Capture Screenshot** (in the Add Item form) or **Capture screenshot** (in a row menu), the **Choose screenshot provider** dialog opens: _"Select which screenshot provider to use for this item."_ Pick a configured provider and click **Capture screenshot**. In the form the image is saved together with the item. From the row menu it is saved right away, in front of the images the item has. If that fails the image stays on screen with **Save again**: the capture is not lost, and is not paid for twice. Both entry points are hidden entirely when no provider is configured — see [Plugins](./plugins.md) to add one.
 
 ## Bulk operations
 
@@ -202,6 +203,15 @@ An editor changes many items in one go from the list:
 3. Click **Feature**, **Remove from featured** or **Delete**. Delete asks once, with the number and the names of the items.
 
 The bar counts how far the work is. Each item is still a commit of its own, so stay on the page until all of them are done: what was already changed stays changed when you leave, the rest is not touched. An item that could not be changed is listed with the reason and stays selected, so one click tries it again. **Feature** leaves alone what is featured already, and changes made here go straight to the data repository: for a pull request, use the menu of a single item.
+
+### Missing pictures and links between items
+
+The **More** menu above the list does two things for all the items at once. Only people who may edit the Work see it.
+
+- **Get missing pictures** takes a screenshot of the web page of each item that has a source URL and no picture, and saves it on the item. The menu shows how many items that is. You can close the window and go on working: a note over the page tells you when the pictures are there, and **Show the pictures** loads the list with them.
+- **Find links between items** reads the web page of each item and adds the links to other products the page names, such as alternatives and integrations. Choose **Only items without links** or **All items**; links an item has stay as they are. An AI reads every page, which uses AI credits. The result shows in the [activity feed](./activity.md).
+
+Each of the two runs once per Work at a time, and neither starts while the Work is being generated. When no screenshot plugin is on for the Work, the window says so and leads to **Plugins**.
 
 ### Endpoints
 
@@ -221,6 +231,12 @@ Image capture skips items without an outside source URL and returns a per-item r
 To change many fields of many items, use [CSV / Excel import](./item-import-export.md), or run an AI update over the Work from the Generator tab.
 
 Bulk image capture is also deliberately excluded from the platform chat tool registry, so an agent conversation cannot fire it off implicitly; call the endpoint, or use the Items UI.
+
+### What a bulk capture saves
+
+Each captured picture is saved on its item, in one commit per 20 items. An item that already has a picture is left alone in `missing` mode. In `all` mode the new picture goes in front, and the ones the item had stay behind it. An item that was deleted, or that got another source URL while the pages were captured, stays as it is.
+
+A Work with many items takes minutes, so send `background: true` to get the answer at once: `202` with `{ "status": "started" }` and, in `activityId`, the entry of the activity log to follow. The [activity feed](./activity.md) then shows the result, for example _"41 pictures added, 6 pages could not be captured"_. One such run per Work goes at a time: a second start answers `409`, and so does a start while the Work is generating. When no screenshot plugin is on, the start answers `400` and says so. A run stops early when nothing of 20 items in a row could be saved, because the screenshot provider or the repository is not reachable then. When pages failed, `mainError` in the details of the activity entry is the error most of them failed with, for example a budget that is spent.
 
 ## Export and Import
 
@@ -261,12 +277,24 @@ The item's `slug` is the folder and file name — it is never written _inside_ t
 
 ### What a generation run may overwrite
 
-| Run                                             | Effect on your hand-edits                                                                                                                                                                                                                                                                     |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Update items** (`create-update`, the default) | Existing categories, tags and collections are **merged**, not replaced. Any generated item whose slug matches an existing one is rewritten — hand-edited fields on that item can be replaced. Its recorded source-health verdict is preserved. Items the run does not produce are left alone. |
-| **Recreate** (`recreate`)                       | The data repository's generated files are cleared first, and the markdown repository is reset to what the generator owns. Items no longer produced are recorded as _removed_ in the [Work changelog](./work-changelog.md).                                                                    |
+| Run                                             | Effect on your hand-edits                                                                                                                                                                                                                                                                                                            |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Update items** (`create-update`, the default) | Existing categories, tags and collections are **merged**, not replaced. A generated item whose slug matches an existing one is written with what the run found; where the run found nothing, the item keeps what it has (see below). Its recorded source-health verdict is preserved. Items the run does not produce are left alone. |
+| **Recreate** (`recreate`)                       | The data repository's generated files are cleared first, and the markdown repository is reset to what the generator owns. Items no longer produced are recorded as _removed_ in the [Work changelog](./work-changelog.md).                                                                                                           |
 
-Two practical consequences: give a hand-written item a slug the generator is unlikely to reproduce if you want it left untouched, and treat **Recreate** as destructive to anything you added by hand. Secret-looking values in an item body are redacted on the way into the public markdown repository, so an imported or AI-authored body cannot leak a live-looking credential into a published README.
+An update has nothing for an image, a collection, a brand, the tags, the badges, the display order, the featured mark, the price or the body when the pipeline did not look for it or did not find it. That never empties the field: the collection you chose, the item you featured and the order you set are still there after the run. A brand logo stays as long as the brand stays.
+
+A field somebody changed by hand is never touched by an update, whatever the run found. That holds for every change made in the row menu, in the bulk bar, through the API, the MCP server or an [import](./item-import-export.md) that updates items. The names of these fields stand in the item's file, and the website ignores them:
+
+```yaml
+name: Corner Cafe
+collection: editors-picks
+edited_fields:
+    - name
+    - collection
+```
+
+Take a name out of the list in the data repository when updates should write that field again. What you typed when you **added** an item is not in the list: a run that finds the same item may still give it another description. Treat **Recreate** as destructive to anything you added by hand. Secret-looking values in an item body are redacted on the way into the public markdown repository, so an imported or AI-authored body cannot leak a live-looking credential into a published README.
 
 ## Machine access
 
@@ -274,17 +302,20 @@ Two practical consequences: give a hand-written item a slug the generator is unl
 
 The [MCP server](./mcp-server.md) exposes the item routes as tools, so an agent or an MCP-capable editor can manage items directly:
 
-| Tool                   | Endpoint behind it                   | What it does                                                                                                                                                                 |
-| ---------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_work_items`       | `GET /api/works/:id/items`           | Returns every item in the Work.                                                                                                                                              |
-| `submit_item`          | `POST /api/works/:id/submit-item`    | Adds one item, with the same payload as the Add Item form. With `replace_existing: true` it writes over the item that has the slug; what is left out stays as it is.         |
-| `update_item`          | `POST /api/works/:id/update-item`    | Updates one item's `name`, `description`, `categories`, `source_url`, `collection`, `brand`, `brand_logo_url`, `images`, `tags`, `price`, `markdown`, `featured` or `order`. |
-| `remove_item`          | `POST /api/works/:id/remove-item`    | Removes one item by `item_slug`, with an optional `reason`.                                                                                                                  |
-| `extract_item_details` | `POST /api/extract-item-details`     | The **Retrieve** button: AI-extracts item fields from a URL.                                                                                                                 |
-| `update_items`         | `POST /api/works/:id/update`         | Starts an **AI update run** over the Work's existing items — not a batch edit.                                                                                               |
-| `get_categories_tags`  | `GET /api/works/:id/categories-tags` | Reads the Work's taxonomy.                                                                                                                                                   |
+| Tool                                                 | Endpoint behind it                                         | What it does                                                                                                                                                                 |
+| ---------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_work_items`                                     | `GET /api/works/:id/items`                                 | Returns every item in the Work.                                                                                                                                              |
+| `submit_item`                                        | `POST /api/works/:id/submit-item`                          | Adds one item, with the same payload as the Add Item form. With `replace_existing: true` it writes over the item that has the slug; what is left out stays as it is.         |
+| `update_item`                                        | `POST /api/works/:id/update-item`                          | Updates one item's `name`, `description`, `categories`, `source_url`, `collection`, `brand`, `brand_logo_url`, `images`, `tags`, `price`, `markdown`, `featured` or `order`. |
+| `remove_item`                                        | `POST /api/works/:id/remove-item`                          | Removes one item by `item_slug`, with an optional `reason`.                                                                                                                  |
+| `extract_item_details`                               | `POST /api/extract-item-details`                           | The **Retrieve** button: AI-extracts item fields from a URL.                                                                                                                 |
+| `update_items`                                       | `POST /api/works/:id/update`                               | Starts an **AI update run** over the Work's existing items — not a batch edit.                                                                                               |
+| `get_categories_tags`                                | `GET /api/works/:id/categories-tags`                       | Reads the Work's taxonomy.                                                                                                                                                   |
+| `create_category`, `create_tag`, `create_collection` | `POST /api/works/:id/categories` (`/tags`, `/collections`) | Adds an entry to one of the three lists.                                                                                                                                     |
+| `update_category`, `update_tag`, `update_collection` | `PUT /api/works/:id/categories/:categoryId` (likewise)     | Renames an entry; items keep it, because its id stays.                                                                                                                       |
+| `delete_category`, `delete_tag`, `delete_collection` | `DELETE /api/works/:id/categories/:categoryId` (likewise)  | Removes an entry, also while items use it. Off until the operator of the MCP server turns on its privileged tools.                                                           |
 
-Taxonomy writes and the import/export routes are not exposed as MCP tools — use the dashboard or the REST API for those.
+The import/export routes are not exposed as MCP tools — use the dashboard or the REST API for those.
 
 ### CLI
 
@@ -315,11 +346,14 @@ Both refuse to continue unless your role on the selected Work is editor or highe
 | `GET`  | `/api/works/:id/source-validation`   | Read the scheduled-check settings.                                                                                                                                                               |
 | `PUT`  | `/api/works/:id/source-validation`   | Enable or disable scheduled checks and set the cadence.                                                                                                                                          |
 | `POST` | `/api/works/:id/bulk-capture-images` | Bulk image capture.                                                                                                                                                                              |
+| `POST` | `/api/works/:id/fill-relations`      | Find the links between the items, in the background.                                                                                                                                             |
 | `POST` | `/api/works/:id/categories`          | Create a category (`PUT` / `DELETE` on `/:categoryId`).                                                                                                                                          |
 | `POST` | `/api/works/:id/tags`                | Create a tag (`PUT` / `DELETE` on `/:tagId`).                                                                                                                                                    |
 | `POST` | `/api/works/:id/collections`         | Create a collection (`PUT` / `DELETE` on `/:collectionId`).                                                                                                                                      |
 
 Every route is authenticated and scoped to the Work: it answers `401` without credentials and `403` for someone else's Work. The two routes that address an existing item by slug — update-item and remove-item — restrict `item_slug` to lowercase letters, digits, hyphens and underscores at the DTO boundary; submit-item takes the slug as a free string and normalises it server-side to that same character set, so the value stored is always one the other two routes can address. Every write records an entry in the Work's [activity feed](./activity.md).
+
+A price that cannot be stored is answered with `status: "error"`, an English `message` and a `refusal_code`: `price_not_valid` for a text that is no price, `price_only_in_store` for a price in a Work that is not a store.
 
 ## Related
 

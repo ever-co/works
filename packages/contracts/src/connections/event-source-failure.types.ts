@@ -6,6 +6,8 @@ export const EVENT_SOURCE_FAILURE_REASONS = [
 	'credential_rejected',
 	/** The key is right, but it may not read what the pull asks for. */
 	'permission_missing',
+	/** The app is not in this channel any more, or the channel is gone. */
+	'not_a_member',
 	/** The service limits how often it can be asked. */
 	'rate_limited',
 	/** No answer, or an answer that the service itself has a problem. */
@@ -81,4 +83,71 @@ export function eventSourceFailureNeedsAttention(failure: EventSourceFailure | n
 	if (!failure) return false;
 	if (failure.reason === 'credential_rejected') return true;
 	return failure.count >= CONNECTION_UNREACHABLE_AFTER_FAILURES;
+}
+
+/**
+ * A part of an event source (an object type, a calendar, a database) that could not be read while the
+ * rest of the source was.
+ */
+export interface EventSourceUnreadPart {
+	/** Its name for the person, as it stands in the settings of the source. */
+	part: string;
+	/** What the service calls it, when the settings only hold its id. */
+	name?: string;
+	reason: EventSourceFailureReason;
+	/** Failed reads in a row. */
+	count: number;
+	/** ISO 8601. */
+	firstFailedAt: string;
+	/** ISO 8601. */
+	lastFailedAt: string;
+	/** Where its next read starts, so that nothing is missed when it can be read again. */
+	start: { since: string; backfill: boolean };
+	/** Whether it failed in the sweep that is still running. */
+	failedInThisSweep: boolean;
+}
+
+/** The key under which `user_plugins.metadata` holds a list of {@link EventSourceUnreadPart}. */
+export const EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY = 'eventSourceUnreadParts';
+
+function readUnreadPart(stored: unknown): EventSourceUnreadPart | null {
+	if (!stored || typeof stored !== 'object') return null;
+
+	const { part, name, reason, count, firstFailedAt, lastFailedAt, start, failedInThisSweep } = stored as Record<
+		string,
+		unknown
+	>;
+	if (typeof part !== 'string' || !part) return null;
+	if (typeof count !== 'number' || !Number.isInteger(count) || count < 1) return null;
+	if (!isDate(firstFailedAt) || !isDate(lastFailedAt)) return null;
+	if (!start || typeof start !== 'object') return null;
+
+	const { since, backfill } = start as Record<string, unknown>;
+	if (!isDate(since)) return null;
+
+	const hasName = typeof name === 'string' && name.length > 0;
+	return {
+		part,
+		...(hasName ? { name } : {}),
+		reason: isReason(reason) ? reason : 'failed',
+		count,
+		firstFailedAt,
+		lastFailedAt,
+		start: { since, backfill: backfill === true },
+		failedInThisSweep: failedInThisSweep === true
+	};
+}
+
+/** The unread parts a plugin's `metadata` holds. An entry that can't be read is left out. */
+export function readEventSourceUnreadParts(
+	metadata: Record<string, unknown> | null | undefined
+): EventSourceUnreadPart[] {
+	const stored = metadata?.[EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY];
+	if (!Array.isArray(stored)) return [];
+	return stored.map(readUnreadPart).filter((part) => part !== null);
+}
+
+/** A part can be away for a moment, so a person hears about it from the third failed read in a row. */
+export function eventSourceUnreadPartNeedsAttention(part: EventSourceUnreadPart): boolean {
+	return part.count >= CONNECTION_UNREACHABLE_AFTER_FAILURES;
 }

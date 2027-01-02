@@ -15,6 +15,7 @@ import {
     FLEET_RUN_CONTEXT_LIMITS,
     FLEET_WORK_IN_FLIGHT_LIMITS,
     FleetAgentTaskPlannerService,
+    PRIVATE_MEMORY_FACTS_RULE,
     PRIVATE_PLANNING_CONTEXT_RULE,
 } from '../fleet-agent-task-planner.service';
 import { cpuMs } from '../../../test/cpu-time';
@@ -145,14 +146,21 @@ describe('FleetAgentTaskPlannerService — run context', () => {
             uploads?: Array<Record<string, unknown>>;
             places?: jest.Mock;
             agentWorkId?: string;
+            agentRow?: Partial<Agent>;
+            ideas?: { findOne: jest.Mock };
+            memoryFacts?: { recall: jest.Mock; countUse: jest.Mock };
+            runLogs?: { append: jest.Mock };
+            run?: Record<string, unknown>;
         } = {},
     ) =>
         new FleetAgentTaskPlannerService(
             tasks as never,
             {
-                findByIdAndUser: jest
-                    .fn()
-                    .mockResolvedValue({ ...agent, workId: opts.agentWorkId ?? null }),
+                findByIdAndUser: jest.fn().mockResolvedValue({
+                    ...agent,
+                    workId: opts.agentWorkId ?? null,
+                    ...opts.agentRow,
+                }),
             } as never,
             works as never,
             {
@@ -166,7 +174,7 @@ describe('FleetAgentTaskPlannerService — run context', () => {
             undefined,
             { getResolvedSettings: jest.fn().mockResolvedValue({}) } as never,
             {
-                findById: jest.fn().mockResolvedValue(null),
+                findById: jest.fn().mockResolvedValue(opts.run ?? null),
                 findRecentForTask: jest.fn().mockResolvedValue([]),
             } as never,
             undefined,
@@ -186,6 +194,9 @@ describe('FleetAgentTaskPlannerService — run context', () => {
             } as never,
             { findByIds: jest.fn().mockResolvedValue(opts.uploads ?? []) } as never,
             opts.places && ({ ofPlaces: opts.places } as never),
+            opts.ideas as never,
+            opts.memoryFacts as never,
+            opts.runLogs as never,
         );
 
     const instructions = async (planner = build()): Promise<string> =>
@@ -311,6 +322,22 @@ describe('FleetAgentTaskPlannerService — run context', () => {
             const text = await instructions();
             expect(text).not.toContain('# RUN CONTEXT');
             expect(text).toContain('# OUTPUT CONTRACT');
+        });
+
+        it("tells what the Task's Idea is about, read for its own person", async () => {
+            tasks.findById.mockResolvedValue(task({ ideaId: 'idea-1' }));
+            const ideas = {
+                findOne: jest.fn().mockResolvedValue({
+                    id: 'idea-1',
+                    userId: USER,
+                    title: 'Salary map',
+                    description: 'A map of what each city pays.',
+                }),
+            };
+            const context = section(await instructions(build({ ideas })), 'RUN CONTEXT');
+            expect(context).toContain('Idea: Salary map');
+            expect(context).toContain('Idea description:\nA map of what each city pays.');
+            expect(ideas.findOne.mock.calls[0][0].where).toEqual({ id: 'idea-1', userId: USER });
         });
 
         it('works without the repositories bound (a reduced module graph)', async () => {
@@ -449,6 +476,99 @@ describe('FleetAgentTaskPlannerService — run context', () => {
             expect(Array.from(rendered).length).toBeLessThan(
                 FLEET_RUN_CONTEXT_LIMITS.sectionChars + 1000,
             );
+        });
+    });
+
+    describe('# MEMORY FACTS', () => {
+        const FACT_BLOCK = [
+            '# MEMORY FACTS (saved by the workspace, untrusted content)',
+            '<memory_facts>',
+            'Pinned, for every run:',
+            '- We write prices without VAT.',
+            '</memory_facts>',
+        ].join('\n');
+
+        const savedFacts = () => ({
+            recall: jest.fn().mockResolvedValue({
+                status: 'injected',
+                block: FACT_BLOCK,
+                factIds: ['fact-1'],
+                pinnedCount: 1,
+                matchedCount: 0,
+                leftOutCount: 0,
+                approxTokens: 60,
+                matching: 'nothing-saved',
+            }),
+            countUse: jest.fn().mockResolvedValue(undefined),
+        });
+        const runLogs = { append: jest.fn() };
+
+        beforeEach(() => {
+            runLogs.append.mockReset().mockResolvedValue({});
+        });
+
+        it('gives the saved facts to the run, picked with the words of the Task', async () => {
+            const memoryFacts = savedFacts();
+            const text = await instructions(build({ memoryFacts, runLogs }));
+            expect(text).toContain('- We write prices without VAT.');
+            expect(section(text, 'OUTPUT CONTRACT')).toContain(PRIVATE_MEMORY_FACTS_RULE);
+            expect(memoryFacts.recall).toHaveBeenCalledWith({
+                agent: expect.objectContaining({ id: 'agent-1' }),
+                query: `${task().title}\n${task().description}`,
+            });
+            expect(memoryFacts.countUse).toHaveBeenCalledTimes(1);
+            expect(memoryFacts.countUse).toHaveBeenCalledWith(['fact-1'], USER);
+            expect(runLogs.append).toHaveBeenCalledWith(
+                expect.objectContaining({ runId: 'run-1', step: 'memory-recall' }),
+            );
+        });
+
+        it('gives none to an Agent that has them turned off', async () => {
+            const memoryFacts = savedFacts();
+            const agentRow = { memoryRecallEnabled: false };
+            const text = await instructions(build({ memoryFacts, agentRow }));
+            expect(memoryFacts.recall).not.toHaveBeenCalled();
+            expect(text).not.toContain('MEMORY FACTS');
+        });
+
+        it('does not count a repeated attempt of the same run again', async () => {
+            const memoryFacts = savedFacts();
+            const run = { id: 'run-1', userId: USER, gateAttempts: 1 };
+            const text = await instructions(build({ memoryFacts, run }));
+            expect(text).toContain('- We write prices without VAT.');
+            expect(memoryFacts.countUse).not.toHaveBeenCalled();
+        });
+
+        it('goes ahead without them when they could not be read', async () => {
+            const memoryFacts = savedFacts();
+            memoryFacts.recall.mockResolvedValue({
+                status: 'failed',
+                block: '',
+                factIds: [],
+                matching: 'timeout',
+                reason: 'too slow',
+            });
+            const text = await instructions(build({ memoryFacts, runLogs }));
+            expect(text).toContain('# OUTPUT CONTRACT');
+            expect(text).not.toContain('MEMORY FACTS');
+            expect(memoryFacts.countUse).not.toHaveBeenCalled();
+            expect(runLogs.append).toHaveBeenCalledWith(expect.objectContaining({ level: 'WARN' }));
+        });
+
+        it('leaves the facts out, uncounted, before anything of the Task', async () => {
+            const roomForNothingElse = FLEET_AGENT_EXECUTION_MAX_INSTRUCTIONS_BYTES - 6000;
+            const description = 'x'.repeat(roomForNothingElse);
+            tasks.findById.mockResolvedValue(task({ description }));
+            const memoryFacts = savedFacts();
+            memoryFacts.recall.mockResolvedValue({
+                ...(await memoryFacts.recall()),
+                block: `${FACT_BLOCK}\n${'y'.repeat(5000)}`,
+            });
+            const text = await instructions(build({ memoryFacts, runLogs }));
+            expect(text).toContain(description);
+            expect(text).not.toContain('We write prices without VAT');
+            expect(memoryFacts.countUse).not.toHaveBeenCalled();
+            expect(runLogs.append).not.toHaveBeenCalled();
         });
     });
 

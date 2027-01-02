@@ -64,6 +64,8 @@ export interface ExecutionPolicyStore {
 	load(): Promise<NodeConfig | null>;
 	save(config: NodeConfig): Promise<void>;
 	logger: { info(message: string): void; warn(message: string): void };
+	/** Reads and saves while nothing else changes the file (`node-config-file.ts`). */
+	alone?<T>(work: () => Promise<T>): Promise<T>;
 }
 
 export interface ExecutionPolicyChangeResult {
@@ -142,12 +144,19 @@ export interface ExecutionPolicyRuntime {
 export const EXECUTION_POLICY_RESTART_FAILED_NOTICE =
 	'The change is saved, but the node could not restart to apply it. Use Disconnect, then Connect.';
 
+function changeWhileAlone(store: ExecutionPolicyStore, request: unknown): Promise<ExecutionPolicyChangeResult> {
+	if (!store.alone) {
+		return changeExecutionPolicy(store, request);
+	}
+	return store.alone(() => changeExecutionPolicy(store, request));
+}
+
 async function applyExecutionPolicyChangeRequest(
 	store: ExecutionPolicyStore,
 	runtime: ExecutionPolicyRuntime,
 	request: unknown
 ): Promise<DesktopExecutionPolicyOutcome> {
-	const result = await changeExecutionPolicy(store, request);
+	const result = await changeWhileAlone(store, request);
 	if (!result.saved) {
 		return result.outcome;
 	}

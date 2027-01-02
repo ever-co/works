@@ -158,7 +158,7 @@ export class AccountBudgetGuardService {
         const threshold = crossedThreshold(summary);
         if (!threshold || !this.eventEmitter || summary.capCents === null) return;
 
-        const announcement = `${summary.periodStart}:${threshold}`;
+        const announcement = `${summary.periodStart}:${threshold}:${summary.capCents}`;
         if (this.announced.get(summary.userId) === announcement) return;
         this.forgetOldest(this.announced);
         this.announced.set(summary.userId, announcement);

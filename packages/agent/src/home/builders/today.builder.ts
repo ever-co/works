@@ -3,6 +3,7 @@ import {
     HOME_SCHEDULE_NAME_MAX_CHARS,
     HOME_TODAY_DUE_MAX,
     HOME_TODAY_RAN_MAX,
+    homeScheduleOutcome,
     truncateHomeText,
     type HomeScheduleKind,
     type HomeScheduleRow,
@@ -98,10 +99,14 @@ export function toHomeToday(
         };
         const lastRun = instantIn(view.lastRunAt, from, Math.min(to, nowMs + 1));
         if (lastRun !== null) {
-            ran.push({
-                at: lastRun,
-                row: { ...base, at: new Date(lastRun).toISOString(), state: 'ran' },
-            });
+            const row: HomeScheduleRow = {
+                ...base,
+                at: new Date(lastRun).toISOString(),
+                state: 'ran',
+            };
+            const outcome = homeScheduleOutcome(view.lastRunStatus);
+            if (outcome) row.outcome = outcome;
+            ran.push({ at: lastRun, row });
         }
         const nextRun = instantIn(view.nextRunAt, Math.max(from, nowMs), to);
         if (nextRun !== null) {

@@ -3,12 +3,13 @@ import {
     normalizeStorePrice,
     STORE_PRICE_MAX_LENGTH,
 } from '../generators/data-generator/store-catalog';
+import type { SubmitItemResponseDto } from './dto/submit-item-response.dto';
 
 export const PRICE_NOT_VALID =
     `needs a number or a currency sign, at most ${STORE_PRICE_MAX_LENGTH} characters and no link, ` +
     `for example "$24.00". "Price on request" works too`;
 
-export const PRICE_ONLY_IN_STORE = 'price can only be set for a product of a store';
+export const PRICE_ONLY_IN_STORE = 'A price can only be set for a product of a store';
 
 /** Whether the items of this kind of Work are products with a price. */
 export function hasPrices(kind?: string | null): boolean {
@@ -46,5 +47,23 @@ export function priceProblem(
     if (priceOf(price)) {
         return undefined;
     }
-    return `price ${PRICE_NOT_VALID}`;
+    return `The price ${PRICE_NOT_VALID}`;
+}
+
+/** The part of an answer that says why an item was refused. */
+export type ItemRefusal = Pick<SubmitItemResponseDto, 'message' | 'refusal_code'>;
+
+/** What {@link priceProblem} says, with a code for the screens that have their own text for it. */
+export function priceRefusal(
+    kind: string | null | undefined,
+    price: string | null | undefined,
+): ItemRefusal | undefined {
+    const message = priceProblem(kind, price);
+    if (!message) {
+        return undefined;
+    }
+    if (!hasPrices(kind)) {
+        return { message, refusal_code: 'price_only_in_store' };
+    }
+    return { message, refusal_code: 'price_not_valid' };
 }

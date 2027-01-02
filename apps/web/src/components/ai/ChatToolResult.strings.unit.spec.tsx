@@ -121,6 +121,17 @@ describe('ChatToolResult confirmation card', () => {
         );
     });
 
+    it('says of an ordinary change that it can be changed again', () => {
+        renderIn('de', {
+            toolName: 'putItemInCollection',
+            state: 'output-available',
+            output: { ...DELETE_CONFIRMATION, confirmationKind: 'change' },
+        });
+
+        expect(screen.getByText(/Sie können das jederzeit wieder ändern\./)).toBeInTheDocument();
+        expect(screen.queryByText(/nicht rückgängig/)).not.toBeInTheDocument();
+    });
+
     it('says in German what a privileged change does, and that it was cancelled', () => {
         renderIn('de', {
             toolName: 'updateAgent',

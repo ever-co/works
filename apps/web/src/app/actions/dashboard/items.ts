@@ -18,6 +18,7 @@ import { ROUTES } from '@/lib/constants';
 import { revalidatePath } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { WorkScheduleCadence } from '@/lib/api/enums';
+import { itemAnswerText } from './item-answer-text';
 
 export type LoadItemsForListResult = {
     items: ItemData[];
@@ -181,10 +182,10 @@ export async function addItem(workId: string, data: SubmitItemDto) {
             revalidatePath(`/works/${workId}`);
         }
 
+        const answerText = await itemAnswerText(response);
         return {
             status: response.status,
-            message:
-                response.message || (response.status === 'success' ? t('success') : t('failed')),
+            message: answerText || (response.status === 'success' ? t('success') : t('failed')),
             item: response.item,
             item_slug: response.item_slug,
             auto_merged: response.auto_merged,
@@ -354,10 +355,11 @@ export async function updateItem(workId: string, data: UpdateItemDto) {
             revalidatePath(`/works/${workId}`);
         }
 
+        const answerText = await itemAnswerText(response);
         return {
             status: response.status,
             message:
-                response.message ||
+                answerText ||
                 (response.status === 'success' ? t('updateSuccess') : t('updateFailed')),
             item: response,
         };

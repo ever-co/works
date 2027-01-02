@@ -192,12 +192,12 @@ export function MissionGoalsPanel({
                     {links.map((l) => (
                         <li
                             key={l.id}
-                            className="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface/30 dark:bg-surface-dark/30 hover:border-border dark:hover:border-border-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50 transition-colors group"
+                            className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface/30 dark:bg-surface-dark/30 hover:border-border dark:hover:border-border-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50 transition-colors group"
                             data-testid={`mission-goals-row-${l.goalId}`}
                         >
                             <Link
                                 href={`/goals/${l.goalId}`}
-                                className="flex items-center gap-2.5 min-w-0 flex-1"
+                                className="flex items-center gap-2.5 min-w-0 flex-1 basis-full @lg/main:basis-0"
                             >
                                 {/* Leading tile, mirroring the Attached Works
                                     rows. Neutral like the section headers —
@@ -273,7 +273,7 @@ export function MissionGoalsPanel({
                                 title={t('detach')}
                                 aria-label={t('detach')}
                                 data-testid={`mission-goals-detach-${l.goalId}`}
-                                className="shrink-0 grid h-7 w-7 place-items-center rounded-md text-text-muted hover:text-danger hover:bg-danger/5 dark:hover:bg-danger/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="ms-auto @lg/main:ms-0 shrink-0 grid h-7 w-7 place-items-center rounded-md text-text-muted hover:text-danger hover:bg-danger/5 dark:hover:bg-danger/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -325,7 +325,7 @@ export function MissionGoalsPanel({
                                     ))}
                                 </Select>
                             </label>
-                            <div className="flex h-8 items-center gap-3">
+                            <div className="flex min-h-8 items-center gap-3">
                                 <Checkbox
                                     label={t('primaryLabel')}
                                     checked={primaryDraft}

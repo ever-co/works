@@ -24,6 +24,8 @@ const DEPLOYING = /deploy/i;
 // Where people connect their own clusters and providers, to put their sites online.
 const DEPLOYMENT_SETTINGS = /\bdeployment settings\b/i;
 const THIS_INSTALLATION = /\b(?:this|same Ever Works|your own) deployment\b/i;
+// One time a website was put online, in the list a person goes back from.
+const ONE_TIME_ONLINE = new Set(['actions.deploy.goBack.versionUnknown']);
 
 function textsOf(messages: AbstractIntlMessages, prefix = ''): [string, string][] {
     return Object.entries(messages).flatMap(([key, value]) => {
@@ -53,7 +55,9 @@ describe.each(Object.entries(WORDS))('the words for deploying in %s', (locale, w
     });
 
     it('calls the place where the app itself runs an installation', () => {
-        const texts = textsWhereEnglishSays(locale, THIS_INSTALLATION);
+        const texts = textsWhereEnglishSays(locale, THIS_INSTALLATION).filter(
+            ([path]) => !ONE_TIME_ONLINE.has(path),
+        );
         const otherWords = texts
             .filter(([, text]) => !words.installation.test(text))
             .map(([path, text]) => `${path}: ${text}`);

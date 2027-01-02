@@ -223,6 +223,18 @@ describe('ConnectedIdentitiesCard — connect', () => {
 
     afterEach(() => cleanup());
 
+    it('says on the card that no answer came when the connection is lost', async () => {
+        mocks.startEverIdConnect.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderCard({ identities: list({ items: [] }), canConnect: true });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Connect Ever ID' }));
+
+        expect(
+            await screen.findByText('The server did not answer. Try again in a moment.'),
+        ).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: 'Connect Ever ID' })).toBeEnabled();
+    });
+
     it('"Connect Ever ID" starts the connection', async () => {
         mocks.startEverIdConnect.mockReturnValue(new Promise(() => {}));
         renderCard({ identities: list({ items: [] }), canConnect: true });

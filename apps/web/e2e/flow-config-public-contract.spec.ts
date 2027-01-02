@@ -124,6 +124,7 @@ test.describe('Public config contract — /api/config deep integration', () => {
             'demoMode',
             'emailVerificationRequired',
             'magicLinkEnabled',
+            'projectWorksEnabled',
             'subscriptionsEnabled',
         ]);
         for (const [k, v] of Object.entries(features)) {

@@ -3,6 +3,7 @@ import { FleetJobCompletedEvent } from '@ever-works/agent/events';
 import { TaskStatus, TaskWorkspaceService } from '@ever-works/agent/tasks-domain';
 import type { FleetAgentTaskResult, FleetJobView } from '@ever-works/contracts';
 import { FleetAgentTaskReconcilerService } from '../fleet-agent-task-reconciler.service';
+import { cpuMsAsync } from '../../../test/cpu-time';
 
 /**
  * Review of #3145 — what a fleet run's pull request is built from, end to end:
@@ -29,14 +30,20 @@ const ANTHROPIC = `sk-ant-api03-${'x'.repeat(90)}`;
 const MISSION_DESCRIPTION =
     'Win the Acme Corp renewal before the March board meeting by shipping the salary filters they asked for in the QBR.';
 
-function job(): FleetJobView {
+function job(instructions?: string): FleetJobView {
     return {
         id: 'job-1',
         kind: 'agent-task',
         status: 'done',
         nodeId: NODE,
         requiredCapabilities: [],
-        payload: { taskId: TASK, runId: RUN, agentId: AGENT, userId: USER },
+        payload: {
+            taskId: TASK,
+            runId: RUN,
+            agentId: AGENT,
+            userId: USER,
+            ...(instructions ? { execution: { instructions } } : {}),
+        },
         leaseExpiresAt: null,
         attempts: 1,
         maxAttempts: 3,
@@ -78,6 +85,7 @@ describe('FleetAgentTaskReconcilerService → TaskWorkspaceService — the pull 
     let createPullRequest: jest.Mock;
     let missions: { findOne: jest.Mock };
     let goals: { findOne: jest.Mock };
+    let ideas: { findOne: jest.Mock };
     let taskChat: { post: jest.Mock };
 
     const task = {
@@ -87,6 +95,7 @@ describe('FleetAgentTaskReconcilerService → TaskWorkspaceService — the pull 
         title: 'Quality loop: fix one real defect',
         workId: 'work-1',
         missionId: 'mission-1',
+        ideaId: 'idea-1',
         goalId: null,
         status: TaskStatus.IN_PROGRESS,
         branchRef: null,
@@ -163,13 +172,14 @@ describe('FleetAgentTaskReconcilerService → TaskWorkspaceService — the pull 
             undefined,
             missions as never,
             goals as never,
+            ideas as never,
         );
     };
 
-    const complete = (summary: string) =>
+    const complete = (summary: string, instructions?: string) =>
         build().onCompleted(
             new FleetJobCompletedEvent(
-                job(),
+                job(instructions),
                 USER,
                 'node-report',
                 NODE,
@@ -194,6 +204,7 @@ describe('FleetAgentTaskReconcilerService → TaskWorkspaceService — the pull 
             }),
         };
         goals = { findOne: jest.fn().mockResolvedValue(null) };
+        ideas = { findOne: jest.fn().mockResolvedValue(null) };
         taskChat = { post: jest.fn().mockResolvedValue({}) };
     });
 
@@ -247,6 +258,40 @@ describe('FleetAgentTaskReconcilerService → TaskWorkspaceService — the pull 
         expect(body).not.toMatch(/acme corp|board meeting/i);
         expect(body).toContain('Fixed the salary filter dropping zero-minimum jobs.');
         expect(body).toContain('Added a spec.');
+    });
+
+    it('leaves out what quotes the Idea or a saved fact of the run', async () => {
+        ideas.findOne.mockResolvedValue({
+            id: 'idea-1',
+            userId: USER,
+            title: 'Salary map',
+            description: 'Show every city in Europe on one map with the pay we measured there.',
+        });
+        const instructions = [
+            '<memory_facts>',
+            'Pinned, for every run:',
+            '- Our biggest customer pays only half of the list price until June.',
+            '</memory_facts>',
+        ].join('\n');
+        await complete(
+            [
+                'Added the map page.',
+                'It shows every city in Europe on one map with the pay we measured there.',
+                'Our biggest customer pays only half of the list price until June, so I hid it.',
+            ].join('\n'),
+            instructions,
+        );
+        const { body } = opened();
+        expect(body).toContain('Added the map page.');
+        expect(body).not.toMatch(/city in Europe|half of the list price/i);
+    });
+
+    it('looks for the facts in linear time, whatever the Task itself says', async () => {
+        const instructions = '<memory_facts>\n'.repeat(10_000);
+        const ceilingMs = 200;
+        const report = () => complete('Added the map page.', instructions);
+        expect(await cpuMsAsync(report, ceilingMs)).toBeLessThan(ceilingMs);
+        expect(opened().body).toContain('Added the map page.');
     });
 
     it('fails closed — a Mission that cannot be read means nothing of the summary is posted', async () => {

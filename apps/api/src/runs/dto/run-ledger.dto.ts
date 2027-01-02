@@ -18,17 +18,22 @@ import {
 import { IsIanaTimeZone } from '../../common/is-iana-time-zone';
 import {
     isRunLedgerCalendarDate,
+    RUN_FAILURE_CODES,
     RUN_LEDGER_GRANULARITIES,
     RUN_LEDGER_MAX_AGENT_FILTERS,
     RUN_LEDGER_MAX_LIMIT,
     RUN_LEDGER_SEARCH_MAX_LENGTH,
     RUN_LEDGER_SEARCH_MIN_LENGTH,
     RUN_LEDGER_STATUSES,
+    RUN_LEDGER_TOOL_MAX_LENGTH,
     RUN_LEDGER_TRIGGER_KINDS,
+    RUN_LEDGER_WINDOW_DAYS,
+    type RunFailureCode,
     type RunLedgerFilters,
     type RunLedgerGranularity,
     type RunLedgerStatus,
     type RunLedgerTriggerKind,
+    type RunLedgerWindowDays,
 } from '@ever-works/contracts';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -97,6 +102,18 @@ export class RunLedgerFilterQueryDto {
     @IsCalendarDate()
     date?: string;
 
+    @ApiProperty({
+        required: false,
+        enum: RUN_LEDGER_WINDOW_DAYS,
+        description:
+            'The last 7, 30 or 90 days up to now, instead of the granularity and date. Their ' +
+            'days begin at midnight UTC, as in GET /api/usage/costs.',
+    })
+    @IsOptional()
+    @Type(() => Number)
+    @IsIn(RUN_LEDGER_WINDOW_DAYS as unknown as number[])
+    windowDays?: RunLedgerWindowDays;
+
     @ApiProperty({ required: false, description: 'IANA timezone; UTC when omitted.' })
     @IsOptional()
     @IsString()
@@ -122,6 +139,17 @@ export class RunLedgerFilterQueryDto {
     @IsIn(RUN_LEDGER_STATUSES as unknown as string[], { each: true })
     status?: RunLedgerStatus[];
 
+    @ApiProperty({
+        required: false,
+        isArray: true,
+        enum: RUN_FAILURE_CODES,
+        description: 'Only runs that failed for one of these reasons.',
+    })
+    @IsOptional()
+    @Transform(toStringArray)
+    @IsIn(RUN_FAILURE_CODES as unknown as string[], { each: true })
+    failureCode?: RunFailureCode[];
+
     @ApiProperty({ required: false, format: 'uuid' })
     @IsOptional()
     @IsUUID('all')
@@ -131,6 +159,18 @@ export class RunLedgerFilterQueryDto {
     @IsOptional()
     @IsUUID('all')
     missionId?: string;
+
+    @ApiProperty({
+        required: false,
+        maxLength: RUN_LEDGER_TOOL_MAX_LENGTH,
+        description:
+            'Only runs that used this kind of call, by its price-list key (`search.query`), the ' +
+            'key of a row of GET /api/usage/costs/by-tool.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(RUN_LEDGER_TOOL_MAX_LENGTH)
+    tool?: string;
 
     @ApiProperty({
         required: false,
@@ -175,6 +215,14 @@ export class OpenRunsQueryDto extends PickType(ListRunsQueryDto, [
 /** `GET /api/runs/stats` — the window totals. */
 export class RunStatsQueryDto extends RunLedgerFilterQueryDto {}
 
+/** `GET /api/runs/export` — the window's runs as one table file. */
+export class RunsExportQueryDto extends RunLedgerFilterQueryDto {
+    @ApiProperty({ required: false, enum: ['csv'], default: 'csv' })
+    @IsOptional()
+    @IsIn(['csv'], { message: "Unsupported format. Only 'csv' is supported." })
+    format?: 'csv';
+}
+
 /** `GET /api/runs/calendar` — days with runs in one month. */
 export class RunCalendarQueryDto extends RunLedgerFilterQueryDto {
     @ApiProperty({ required: true, description: 'Calendar month `YYYY-MM`.' })
@@ -189,8 +237,10 @@ export function toRunLedgerFilters(query: RunLedgerFilterQueryDto): RunLedgerFil
         agentIds: query.agentId,
         triggerKinds: query.kind,
         statuses: query.status,
+        failureCodes: query.failureCode,
         workId: query.workId,
         missionId: query.missionId,
+        tool: query.tool,
         search: query.q,
     };
 }

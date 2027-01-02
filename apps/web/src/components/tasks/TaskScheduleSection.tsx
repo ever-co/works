@@ -37,7 +37,14 @@ import { dateTimeInputOf, instantOfInput } from '@/lib/zoned-input';
 
 type ScheduleMode = 'once' | 'scheduled' | 'recurring';
 
-export function TaskScheduleSection({ task }: { task: Task }) {
+export function TaskScheduleSection({
+    task,
+    canEdit = false,
+}: {
+    task: Task;
+    /** Only the owner of the Task may pause and resume its repetition. */
+    canEdit?: boolean;
+}) {
     const t = useTranslations('dashboard.tasksPage.schedule');
     const initialMode: ScheduleMode = task.isRecurring
         ? 'recurring'
@@ -76,7 +83,7 @@ export function TaskScheduleSection({ task }: { task: Task }) {
                                 'px-2.5 py-1.5 text-xs font-medium rounded border transition-colors',
                                 mode === value
                                     ? 'border-primary bg-primary/10 text-primary'
-                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:hover:text-text-dark',
+                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark',
                             )}
                         >
                             {MODE_LABEL[value]}
@@ -95,7 +102,7 @@ export function TaskScheduleSection({ task }: { task: Task }) {
 
             {/* The recurring cadence keeps its own panel — the mode radio
                 only decides whether it is on screen. */}
-            {mode === 'recurring' && <TaskRecurringSection task={task} />}
+            {mode === 'recurring' && <TaskRecurringSection task={task} canEdit={canEdit} />}
         </div>
     );
 }

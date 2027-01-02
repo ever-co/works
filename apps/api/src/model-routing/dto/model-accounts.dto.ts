@@ -50,6 +50,14 @@ export class CreateModelAccountDto {
     @IsOptional()
     @IsIn(['first', 'last'])
     position?: 'first' | 'last';
+
+    @ApiPropertyOptional({
+        description:
+            'Save the key even when the provider cannot check it now (422 `credential_not_checked`). It is checked again later. A key the provider refuses is never saved.',
+    })
+    @IsOptional()
+    @IsBoolean()
+    saveUnchecked?: boolean;
 }
 
 export class UpdateModelAccountDto {
@@ -78,6 +86,14 @@ export class ReplaceModelAccountCredentialsDto {
     @IsObject()
     @StringRecordValues()
     credentials: Record<string, string>;
+
+    @ApiPropertyOptional({
+        description:
+            'Save the key even when the provider cannot check it now (422 `credential_not_checked`). It is checked again later. A key the provider refuses is never saved.',
+    })
+    @IsOptional()
+    @IsBoolean()
+    saveUnchecked?: boolean;
 }
 
 export class ReorderModelAccountsDto {

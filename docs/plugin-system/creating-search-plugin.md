@@ -34,7 +34,7 @@ Some search plugins also implement `IContentExtractorPlugin` to provide URL cont
 
 ## Prerequisites
 
-- Node.js >= 20
+- Node.js >= 26
 - pnpm (never npm or yarn)
 - A working Ever Works development environment (`pnpm install` from repo root)
 - An API key for the search service you are integrating
@@ -105,7 +105,7 @@ The `everworks.plugin` field is how the platform discovers your plugin at startu
 			"author": {
 				"name": "Your Name"
 			},
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"builtIn": true,
 			"autoEnable": false,
 			"envVars": [
@@ -477,7 +477,7 @@ export class MySearchPlugin implements IPlugin, ISearchPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: false,
 			homepage: 'https://mysearch.example.com'

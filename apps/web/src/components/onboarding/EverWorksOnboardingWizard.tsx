@@ -19,6 +19,7 @@ import { PluginsCatalogStep } from './steps/PluginsCatalogStep';
 import { ProfileStep } from './steps/ProfileStep';
 import { RosterStep } from './steps/RosterStep';
 import { CommunicationStep, SLACK_CONNECTOR_PLUGIN_ID } from './steps/CommunicationStep';
+import { discordPluginOf } from './steps/discord-webhook';
 import { CreateWorkStep, type QuickCreateStarted } from './steps/CreateWorkStep';
 import { CaptchaBox } from './CaptchaBox';
 import { useTurnstile } from './use-turnstile';
@@ -64,6 +65,7 @@ import type { quickCreateWorkAction } from '@/app/actions/works/quick-create';
 import type { QuickCreateWorkResponse } from '@/lib/api/works';
 import { fetchWorkStatusFromApi, type FetchWorkStatus } from './use-generation-console';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 export interface EverWorksOnboardingWizardProps {
     readonly open: boolean;
@@ -113,6 +115,7 @@ export function EverWorksOnboardingWizard({
     onOpenWork,
 }: EverWorksOnboardingWizardProps) {
     const t = useTranslations('onboarding.setup');
+    const answerOf = useAnswerOf();
     const mounted = useMounted();
     const router = useRouter();
     // EW-617: set only on the standalone /onboarding page for a temporary account. The wizard
@@ -156,7 +159,7 @@ export function EverWorksOnboardingWizard({
         initial: initialState,
         catalog,
         patchState: async (patch) => {
-            const result = await patchOnboardingState(patch);
+            const result = await answerOf(patchOnboardingState(patch), { canRepeat: true });
             // If the server-action wrapper reports `success: false` (e.g. API
             // 4xx/5xx, validation error), surface it so the user knows their
             // progress wasn't saved. Silent failures previously let the user
@@ -301,8 +304,11 @@ export function EverWorksOnboardingWizard({
         if (target.length === 0) return;
         setIsStatusLoading(true);
         try {
-            const result = await getOnboardingPluginStatuses(
-                target.map((p) => ({ pluginId: p.pluginId, capabilities: p.capabilities })),
+            const result = await answerOf(
+                getOnboardingPluginStatuses(
+                    target.map((p) => ({ pluginId: p.pluginId, capabilities: p.capabilities })),
+                ),
+                { canRepeat: true },
             );
             if (result.success && result.data) {
                 setConnections((prev) => ({ ...prev, ...result.data!.connections }));
@@ -1040,6 +1046,7 @@ function StepBody({
                     slackConnection={connections[SLACK_CONNECTOR_PLUGIN_ID] ?? null}
                     isStatusLoading={isStatusLoading}
                     onConnected={onPluginConnected}
+                    discordPlugin={discordPluginOf(pluginsById)}
                 />
             );
         case 'plugins-catalog':

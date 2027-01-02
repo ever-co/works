@@ -67,6 +67,8 @@ export function BulkItemsBar({
     const toUnfeature = picked.filter((item) => item.featured);
     const shownSlugs = slugsOf(shownItems);
     const isRunning = progress !== null;
+    // The note says that these items are still selected
+    const failuresPicked = failures.filter((failure) => selection.slugs.has(failure.item_slug));
 
     const change = async (kind: BulkItemsChange, changedItems: ItemData[]) => {
         const slugs = slugsOf(changedItems);
@@ -153,7 +155,7 @@ export function BulkItemsBar({
                     disabled={isRunning || toFeature.length === 0}
                 >
                     <Star className="w-4 h-4" />
-                    <span className="ms-2">{t('feature')}</span>
+                    {t('feature')}
                 </Button>
                 <Button
                     variant="secondary"
@@ -162,7 +164,7 @@ export function BulkItemsBar({
                     disabled={isRunning || toUnfeature.length === 0}
                 >
                     <StarOff className="w-4 h-4" />
-                    <span className="ms-2">{t('unfeature')}</span>
+                    {t('unfeature')}
                 </Button>
                 <Button
                     variant="danger"
@@ -171,7 +173,7 @@ export function BulkItemsBar({
                     disabled={isRunning || picked.length === 0}
                 >
                     <Trash2 className="w-4 h-4" />
-                    <span className="ms-2">{tItems('delete')}</span>
+                    {tItems('delete')}
                 </Button>
             </div>
 
@@ -185,13 +187,13 @@ export function BulkItemsBar({
                 </p>
             )}
 
-            {failures.length > 0 && (
+            {failuresPicked.length > 0 && (
                 <div role="alert" className="text-sm">
                     <p className="font-medium text-danger">
-                        {t('failed', { count: failures.length })}
+                        {t('failed', { count: failuresPicked.length })}
                     </p>
                     <ul className="mt-1 max-h-40 space-y-1 overflow-y-auto text-text-secondary dark:text-text-secondary-dark">
-                        {failures.map((failure) => (
+                        {failuresPicked.map((failure) => (
                             <li key={failure.item_slug} dir="auto" className="break-words">
                                 {failure.name}: {failure.message}
                             </li>
@@ -206,7 +208,8 @@ export function BulkItemsBar({
                         <DialogTitle>{t('deleteTitle', { count: picked.length })}</DialogTitle>
                         <DialogDescription>{t('deleteDescription')}</DialogDescription>
                     </DialogHeader>
-                    <ul className="max-h-48 space-y-1 overflow-y-auto text-sm text-text dark:text-text-dark">
+                    {/* The height cuts the ninth name in half, so a longer list looks longer */}
+                    <ul className="max-h-51 space-y-1 overflow-y-auto text-sm text-text dark:text-text-dark">
                         {picked.map((item) => (
                             <li key={item.slug} dir="auto" className="truncate">
                                 {item.name}

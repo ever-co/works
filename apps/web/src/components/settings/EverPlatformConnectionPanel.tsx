@@ -17,6 +17,8 @@ import {
 } from '@/app/actions/settings/ever-platform-connection';
 import { Button } from '@/components/ui/button';
 import { EverHostLink } from './EverHostLink';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 /** The public page about connecting an installation to Ever Platform. */
 export const EVER_PLATFORM_CONNECTION_DOCS_URL = 'https://docs.ever.works/ever-platform/connection';
@@ -76,6 +78,7 @@ interface EverPlatformConnectionPanelProps {
  */
 export function EverPlatformConnectionPanel({ state, initial }: EverPlatformConnectionPanelProps) {
     const t = useTranslations('dashboard.settings.everPlatform.connection');
+    const answerOf = useAnswerOf();
     const format = useFormatter();
     const headingId = useId();
     const codeId = useId();
@@ -100,8 +103,12 @@ export function EverPlatformConnectionPanel({ state, initial }: EverPlatformConn
         }
         setError(null);
         startTransition(async () => {
-            const result = await connectEverPlatformAction(code.trim());
-            // The code is used once: it is not kept in the page either way.
+            const result = await answerOf(connectEverPlatformAction(code.trim()));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
+            // The code is used once: it is not kept in the page after an answer.
             setCode('');
             if (result.success) {
                 setStatus(result.data);
@@ -115,8 +122,12 @@ export function EverPlatformConnectionPanel({ state, initial }: EverPlatformConn
     const disconnect = () => {
         setError(null);
         startTransition(async () => {
-            const result = await disconnectEverPlatformAction();
+            const result = await answerOf(disconnectEverPlatformAction());
             setConfirming(false);
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             if (result.success) {
                 setStatus(result.data);
                 toast.success(t('disconnected'));

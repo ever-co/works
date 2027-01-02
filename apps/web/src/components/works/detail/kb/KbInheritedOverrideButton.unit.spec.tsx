@@ -17,7 +17,8 @@ vi.mock('@/app/actions/works/kb-document', () => ({
 // mock stays as a safety net in case any transitive code path still
 // hits it; both share the same hoisted `pushMock` so existing
 // assertions keep working.
-vi.mock('next/navigation', () => ({
+vi.mock('next/navigation', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('next/navigation')>()),
     useRouter: () => ({ push: pushMock }),
 }));
 vi.mock('@/i18n/navigation', () => ({
@@ -100,6 +101,24 @@ describe('KbInheritedOverrideButton (row 38d)', () => {
         expect(err.textContent).toBe('path already exists');
         expect(err.getAttribute('role')).toBe('alert');
         expect(pushMock).not.toHaveBeenCalled();
+    });
+
+    it('says so and stays usable when the server cannot be reached', async () => {
+        actionMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+
+        render(
+            <KbInheritedOverrideButton workId="work-1" orgId="org-1" idOrPath="legal/privacy.md" />,
+        );
+
+        fireEvent.click(screen.getByTestId('kb-inherited-override-cta'));
+
+        const err = await screen.findByTestId('kb-inherited-override-error');
+        expect(err.textContent).toBe('noAnswerToChange');
+        await waitFor(() =>
+            expect(screen.getByTestId('kb-inherited-override-cta').hasAttribute('disabled')).toBe(
+                false,
+            ),
+        );
     });
 
     it('falls back to the i18n error key when the action returns no error message', async () => {

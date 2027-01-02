@@ -9,7 +9,7 @@ const MIT_FILES = new Set(['apps/cli/package.json']);
 /**
  * Packages that are MIT **today** and are therefore reported, not failed.
  *
- * The default expectation below is AGPL-3.0 for everything in this repository, and
+ * The default expectation below is Apache-2.0 for everything in this repository, and
  * these four do not meet it. They are listed rather than fixed because changing a
  * package's licence is an owner/legal decision, not a lint fix — and they are listed
  * at all because without this the script exited 1 on every run, which made it useless
@@ -62,7 +62,7 @@ for (const rel of targets) {
 	const fp = path.join(ROOT, rel);
 	const obj = JSON.parse(fs.readFileSync(fp, 'utf8'));
 	const known = KNOWN_MIT.has(rel);
-	const expected = MIT_FILES.has(rel) || known ? 'MIT' : 'AGPL-3.0';
+	const expected = MIT_FILES.has(rel) || known ? 'MIT' : 'Apache-2.0';
 	const issues = [];
 	if (obj.license !== expected) issues.push(`license=${obj.license} (expected ${expected})`);
 	if (isEmpty(obj.description)) issues.push('description missing/empty');
@@ -73,7 +73,7 @@ for (const rel of targets) {
 	} else if (known) {
 		// Met its (MIT) expectation, but not the repository default — say so every
 		// run so the exception cannot be forgotten.
-		console.log(`NOTE  ${rel}: MIT, not the AGPL-3.0 default (known exception, owner decision)`);
+		console.log(`NOTE  ${rel}: MIT, not the Apache-2.0 default (known exception, owner decision)`);
 		noted++;
 	}
 }

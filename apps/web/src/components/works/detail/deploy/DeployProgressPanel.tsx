@@ -210,7 +210,7 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
                                 isError && 'bg-danger/10 text-danger',
                                 isInFlight && 'bg-primary/10 text-primary',
                                 (isCanceled || stateKey === 'UNKNOWN') &&
-                                    'bg-surface-secondary text-text-muted',
+                                    'bg-surface-secondary text-text-muted dark:bg-surface-secondary-dark',
                             )}
                         >
                             {stateKey}

@@ -1,4 +1,6 @@
 import 'server-only';
+import { encodeAddressPart } from '../utils/address-part';
+import { isNotThere } from './not-found-or-throw';
 import { serverFetch, serverMutation } from './server-api';
 
 /**
@@ -14,6 +16,7 @@ import { serverFetch, serverMutation } from './server-api';
  *   POST   /api/inbox/decisions/archive-all archive the confirmed decisions
  *   GET    /api/inbox/:id             one message
  *   POST   /api/inbox/:id/reply       answer it (routed per kind)
+ *   POST   /api/inbox/:id/undo        take my answer back
  *   PATCH  /api/inbox/:id/read        read / unread
  *   POST   /api/inbox/:id/archive     archive
  *   POST   /api/inbox/:id/unarchive   restore
@@ -54,6 +57,7 @@ import type {
     InboxItemSourceType,
     InboxItemStatus,
     InboxReplyOutcome,
+    InboxUndoOutcome,
 } from './inbox.shared';
 
 export interface InboxListResult {
@@ -84,6 +88,8 @@ export interface ReplyInboxInput {
      * option other than the recommended one, must carry `text` saying why.
      */
     requireReason?: boolean;
+    /** Approving a stopped action that changed since: the change the person has seen. */
+    confirmedChange?: string;
 }
 
 export interface InboxDecisionListResult {
@@ -202,14 +208,17 @@ export const inboxAPI = {
 
     /**
      * `null` for a missing item AND for another owner's — the API 404s
-     * identically in both cases, so the page turns either into "pick a
-     * message" rather than leaking which ids exist.
+     * identically in both cases, so the page says "not here" for either
+     * rather than leaking which ids exist. A failed read throws: the item
+     * may well be there.
      */
     async get(id: string): Promise<InboxItem | null> {
         try {
-            return await serverFetch<InboxItem>(`/inbox/${id}`, { method: 'GET' });
-        } catch {
-            return null;
+            const endpoint = `/inbox/${encodeAddressPart(id)}`;
+            return await serverFetch<InboxItem>(endpoint, { method: 'GET' });
+        } catch (error) {
+            if (isNotThere(error)) return null;
+            throw error;
         }
     },
 
@@ -217,6 +226,15 @@ export const inboxAPI = {
         return serverMutation<InboxReplyOutcome>({
             endpoint: `/inbox/${id}/reply`,
             data: input,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async undo(id: string): Promise<InboxUndoOutcome> {
+        return serverMutation<InboxUndoOutcome>({
+            endpoint: `/inbox/${id}/undo`,
+            data: {},
             method: 'POST',
             wrapInData: false,
         });

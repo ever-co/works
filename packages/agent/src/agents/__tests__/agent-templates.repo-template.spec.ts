@@ -297,6 +297,7 @@ describe('AgentTemplatesService.createFromRepoTemplate', () => {
             title: 'App Provisioner',
             capabilities: 'Works out how to build and run a repository as an Ever Works App Work.',
             lane: null,
+            templateSlug: 'app-provisioner',
             permissions: { ...AGENT_PERMISSIONS_DEFAULT },
         });
         const createInput = agents.create.mock.calls[0][1];

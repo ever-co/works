@@ -48,6 +48,7 @@ export function OrganizationMembersSection({ organizationId }: Props) {
     const tErrors = useTranslations('errors.global');
     const answerOf = useAnswerOf();
     const [pending, startTransition] = useTransition();
+    const [isInviting, setIsInviting] = useState(false);
     const [email, setEmail] = useState('');
     const [members, setMembers] = useState<OrgMember[]>([]);
     const [invitations, setInvitations] = useState<OrgInvitation[]>([]);
@@ -111,6 +112,7 @@ export function OrganizationMembersSection({ organizationId }: Props) {
     const handleInvite = () => {
         const trimmed = email.trim();
         if (!trimmed || pending) return;
+        setIsInviting(true);
         startTransition(async () => {
             const result = await answerOf(inviteToOrganizationAction(organizationId, trimmed));
             if (isLostAnswer(result)) {
@@ -127,6 +129,7 @@ export function OrganizationMembersSection({ organizationId }: Props) {
             } else {
                 toast.error(t(`errors.${result.code}` as never));
             }
+            setIsInviting(false);
             refresh();
         });
     };
@@ -171,7 +174,7 @@ export function OrganizationMembersSection({ organizationId }: Props) {
                 <Button
                     onClick={handleInvite}
                     disabled={!email.trim() || pending}
-                    loading={pending}
+                    loading={isInviting}
                     data-testid="org-invite-submit"
                     className="shrink-0"
                 >
@@ -222,7 +225,10 @@ export function OrganizationMembersSection({ organizationId }: Props) {
                                     UUID — unusable for the one decision this list
                                     exists to support. The id remains the fallback
                                     only if the User row has genuinely vanished. */}
-                                <span dir="auto" className="min-w-0 truncate text-sm">
+                                <span
+                                    dir="auto"
+                                    className="min-w-0 text-sm [overflow-wrap:anywhere]"
+                                >
                                     {m.username ?? m.email ?? m.userId}
                                 </span>
                                 <div className="flex shrink-0 items-center gap-3">

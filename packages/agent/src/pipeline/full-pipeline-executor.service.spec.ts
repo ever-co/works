@@ -300,6 +300,47 @@ describe('FullPipelineExecutorService', () => {
         });
     });
 
+    describe('execute — skills switched on for the generation', () => {
+        const work = { id: 'w-skills', user: { id: 'u-1' } } as any;
+        const request = { providers: {} } as any;
+        const existing = { items: [] } as any;
+
+        async function runWith(resolveForGeneration: jest.Mock) {
+            const plugin = makePlugin();
+            plugin.execute.mockResolvedValue(makeValidResult());
+            const wired = new FullPipelineExecutorService(
+                eventEmitter,
+                facadeService,
+                contextFactory,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                { resolveForGeneration } as any,
+            );
+            for (const level of ['log', 'warn', 'error']) {
+                jest.spyOn((wired as any).logger, level).mockImplementation(() => undefined);
+            }
+            await wired.execute(plugin, work, request, existing);
+            return plugin.execute.mock.calls[0][3].execContext;
+        }
+
+        it('hands the plugin the skills of the person this run belongs to', async () => {
+            const resolveForGeneration = jest.fn().mockResolvedValue('<skill>House style</skill>');
+
+            const execContext = await runWith(resolveForGeneration);
+
+            expect(resolveForGeneration).toHaveBeenCalledWith('u-1', 'w-skills');
+            expect(execContext.skillsPrompt).toBe('<skill>House style</skill>');
+        });
+
+        it('runs without skills when they cannot be read', async () => {
+            const execContext = await runWith(jest.fn().mockRejectedValue(new Error('db down')));
+
+            expect(execContext).toEqual({ ctx: 'fake' });
+        });
+    });
+
     describe('execute — log interceptor', () => {
         const work = { id: 'w-1' } as any;
         const request = { providers: {} } as any;

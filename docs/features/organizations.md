@@ -59,12 +59,14 @@ If this is your **first** Organization, a second dialog appears immediately: **"
 
 The Organization's own settings live at **`/settings/organization`** (inside an Organization workspace, the same page is `/org/<slug>/settings/organization`). If you have several Organizations, a select at the top picks which one you are editing.
 
-The page holds three blocks:
+The page holds four blocks:
 
 | Block            | What it does                                                                                                        |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
 | **Vision**       | The Organization's long-term direction, in plain text. Up to 5000 characters.                                       |
 | **Merge policy** | Whether Agents may land their own pull requests here — see [Merge Policy](./merge-policy.md).                       |
+| **Tool access**  | Which tools the Agents you have here may use: see [Tool access](./agent-capabilities.md#tool-access-card).          |
+| **Agent email**  | Approval and send limits for every Agent here: see [Agent Email](./agent-email.md#rules-for-a-whole-organization).  |
 | **Members**      | The roster, the invite form, and the pending invitations — see [Members and invitations](#members-and-invitations). |
 
 ### The Vision field
@@ -158,7 +160,7 @@ Today an `admin` can also do what a `member` cannot:
 - create [integration keys](./api-keys.md#integration-keys) for the Organization. They stop working when the person becomes a `member` again;
 - link the Organization to Ever Platform, or remove that link;
 - control the computers whose owner shares them with the Organization's admins;
-- on a self-hosted installation, see [its licence and how many members it covers](../ever-platform/licence-and-members.md).
+- on a self-hosted installation, see [its membership and how many members it has](../ever-platform/licence-and-members.md).
 
 If the workspace owner deletes their account while other people are still in the workspace, the admin who joined first becomes the owner. Without an admin, it is the member who joined first.
 

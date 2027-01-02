@@ -2,6 +2,7 @@ import {
     BadRequestException,
     ConflictException,
     ForbiddenException,
+    type HttpException,
     Injectable,
     Logger,
     NotFoundException,
@@ -18,6 +19,7 @@ import {
     taskReservedLabelsEnforced,
     TASK_RESERVED_LABELS_ENFORCED_ENV,
     type GateStatus,
+    type RecordListView,
     type ReservedTaskLabelChange,
     type TaskAcceptanceCheck,
     type TaskExtraRepo,
@@ -33,11 +35,19 @@ import {
     type TaskOrigin,
 } from '../entities/task.entity';
 import type { TaskApprover } from '../entities/task-approver.entity';
+import type { TaskReviewer } from '../entities/task-reviewer.entity';
+import type { TaskAttachment } from '../entities/task-attachment.entity';
 import type { TaskAssignee } from '../entities/task-assignee.entity';
 import { Mission } from '../entities/mission.entity';
 import { Team } from '../entities/team.entity';
 import { Goal } from '../entities/goal.entity';
-import { TaskRepository, type ListTasksFilter } from '../database/repositories/task.repository';
+import {
+    TaskRepository,
+    type ListTasksFilter,
+    type TaskName,
+    type TaskReader,
+    type TaskSubtaskCount,
+} from '../database/repositories/task.repository';
 import {
     TaskAssigneeRepository,
     TaskApproverRepository,
@@ -55,7 +65,11 @@ import {
 } from './task-transition.service';
 import { approverDecisionCountsTowardDone, resolveCompletionGateHead } from './task-agent-review';
 import { ActivityLogService } from '../activity-log/activity-log.service';
-import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import {
+    ActivityActionType,
+    ActivityStatus,
+    type CreateActivityLogDto,
+} from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
 import { attachmentName } from '../utils/attachment-name';
 import {
@@ -115,15 +129,27 @@ import { isAwaitingOwner, withoutAwaitingOwner } from './awaiting-owner';
 import { resolveWorkDefaultAgent } from './work-default-agent';
 import { withTaskTitle } from './task-activity-details';
 import { chatAuthorNamesFrom } from './task-chat-author-names';
+import { taskHistoryRow, taskHistoryStart, type TaskHistoryPage } from './task-history';
 import {
     approverPerson,
     assigneePerson,
     ownApproverRow,
+    ownReviewerRow,
     reviewerPerson,
+    reviewerUserIds,
     type TaskApprovalDecision,
     type TaskApprovingPerson,
     type TaskPeople,
+    type TaskReviewAnswer,
+    type TaskReviewDecision,
+    type TaskReviewingPerson,
 } from './task-people';
+import { TaskReviewRejectionService } from './task-review-rejection.service';
+import {
+    AGENT_REVIEW_PLAN_REASON_CLASS,
+    type AgentReviewDispatchReason,
+} from './task-agent-review';
+import { TaskAgentReviewService } from './task-agent-review.service';
 import { describeTaskLinks, hiddenBlockerIds, taskLinkRows, type TaskLinks } from './task-links';
 
 /**
@@ -396,6 +422,8 @@ export const SUBTASKS_PAGE_SIZE = 200;
 export type TaskSubtaskRow = Task & {
     /** Agent assignees on this sub-task — the row's agent chips. */
     agentAssigneeIds: string[];
+    /** Their names by id, for a reader who does not own the Task and so cannot look them up. */
+    agentAssigneeNames?: Record<string, string>;
     userAssigneeIds: string[];
     approverCount: number;
     approvedCount: number;
@@ -404,6 +432,9 @@ export type TaskSubtaskRow = Task & {
     /** Gate verdict under the row's own `requireAllApprovers` policy. */
     approvalCleared: boolean;
 };
+
+/** One file of a Task; `canOpen` is set for a reader who does not own the Task. */
+export type ListedTaskAttachment = TaskAttachment & { canOpen?: boolean };
 
 export interface TaskSubtasksProjection {
     rows: TaskSubtaskRow[];
@@ -520,6 +551,12 @@ const APPROVAL_ACTIVITY: Record<TaskApprovalDecision, ActivityActionType> = {
     rejected: ActivityActionType.TASK_REJECTED,
 };
 
+/** The `action` detail of the row that says what a reviewer answered. */
+const REVIEW_ACTIVITY: Record<TaskReviewDecision, string> = {
+    approved: 'task.review_approved',
+    'requested-changes': 'task.review_changes_requested',
+};
+
 @Injectable()
 export class TasksService {
     private readonly logger = new Logger(TasksService.name);
@@ -587,6 +624,12 @@ export class TasksService {
         // Appended LAST + @Optional per the positional-spec arity rule; absent,
         // the watcher methods refuse.
         @Optional() private readonly watchers?: TaskWatcherRepository,
+        // What a reviewer asks to change, kept for the next run. Appended LAST + @Optional per
+        // the positional-spec arity rule; absent, a reviewer's answer is refused.
+        @Optional() private readonly reviewFeedback?: TaskReviewRejectionService,
+        // The newest review of each Agent asked to approve, and a further one. Appended LAST +
+        // @Optional per the positional-spec arity rule; absent, none is shown or asked for.
+        @Optional() private readonly agentReviews?: TaskAgentReviewService,
     ) {}
 
     /** Per-process run-now claims, used only when `runNowLock` is unbound. */
@@ -808,6 +851,53 @@ export class TasksService {
     }
 
     /**
+     * Who reads the family of the Tasks of a list: the parent and the sub-tasks of a shared Task
+     * may belong to anyone, so every view but `mine` reads all the caller may see.
+     */
+    private async familyReader(
+        userId: string,
+        view: RecordListView | undefined,
+        scope?: OwnershipScope,
+    ): Promise<TaskReader> {
+        const isOwnerList = view === undefined || view === 'mine';
+        if (isOwnerList || !this.accessPolicy) return { userId, scope };
+        const context = await this.accessPolicy.contextFor({ kind: 'user', userId }, scope);
+        return { context, view: 'organization', scope };
+    }
+
+    /** Done and all direct sub-tasks of each of these Tasks, counted in one read. */
+    async countSubtasks(
+        userId: string,
+        parentIds: string[],
+        opts: { view?: RecordListView; includeHidden?: boolean } = {},
+        scope?: OwnershipScope,
+    ): Promise<Map<string, TaskSubtaskCount>> {
+        const reader = await this.familyReader(userId, opts.view, scope);
+        return this.tasks.countSubtasks(reader, parentIds, { includeHidden: opts.includeHidden });
+    }
+
+    /** The names of these Tasks by id, without the ones the caller may not see. */
+    async findNames(
+        userId: string,
+        ids: string[],
+        view?: RecordListView,
+        scope?: OwnershipScope,
+    ): Promise<Map<string, TaskName>> {
+        const reader = await this.familyReader(userId, view, scope);
+        const rows = await this.tasks.findNames(reader, ids);
+        return new Map(rows.map(({ id, slug, title }) => [id, { id, slug, title }]));
+    }
+
+    /**
+     * When each of these recurring Tasks last made a Task.
+     *
+     * @internal Unscoped: pass only templates that {@link list} returned to the caller.
+     */
+    async findLastOccurrences(templateIds: string[]): Promise<Map<string, Date>> {
+        return this.tasks.findLastOccurrences(templateIds);
+    }
+
+    /**
      * Record visibility (EW-P1-3) — the READ of one Task: the owner exactly as
      * {@link getOne} (Work check included), or anyone `visibleTo(principal)` admits in
      * the active Organization (participants, Team / Work members, Organization members
@@ -823,6 +913,35 @@ export class TasksService {
             if (!shared) throw error;
             return shared;
         }
+    }
+
+    /**
+     * The READ of a part of a Task that shows its Work: what it cost, its code changes, its
+     * delivery. The owner reads it exactly as before. Anyone else needs {@link getReadable} and a
+     * place in the Task's Work, as for the spending and the pull requests of that Work itself.
+     * A reader who is not in the Work has the Task open, so the refusal says that instead of
+     * "not found".
+     */
+    async getReadableWithWork(userId: string, id: string, scope?: OwnershipScope): Promise<Task> {
+        const task = await this.getReadable(userId, id, scope);
+        if (task.userId === userId) return task;
+        if (await this.isInWork(userId, task.workId, scope)) return task;
+        throw taskRefusal(
+            ForbiddenException,
+            'TASK_PART_NEEDS_WORK',
+            'Only the owner of a Task and the members of its Work can see this part of it.',
+        );
+    }
+
+    /** Whether a person owns a Work or is one of its members. False when it cannot be told. */
+    private async isInWork(
+        userId: string,
+        workId: string | null | undefined,
+        scope?: OwnershipScope,
+    ): Promise<boolean> {
+        if (!workId || !this.accessPolicy) return false;
+        const context = await this.accessPolicy.contextFor({ kind: 'user', userId }, scope);
+        return context.workIds.includes(workId);
     }
 
     /** A Task the caller does NOT own but may read in the active Organization. */
@@ -902,22 +1021,22 @@ export class TasksService {
      * (nine steps = 27 queries), so both side tables are batched into ONE
      * `IN` query each and grouped in memory.
      *
-     * Owner-scoped: the parent id is resolved through {@link getOne}
-     * first, so a foreign parent 404s before any side row is read, and
-     * the child rows come from the user-scoped list query.
+     * The parent id is resolved through {@link getReadable} first, so a
+     * parent the caller may not read 404s before any side row is read. The
+     * owner's child rows come from the user-scoped list query; anyone else
+     * gets the children they may read, and nothing about the other ones.
      */
     async listSubtasks(
         userId: string,
         parentTaskId: string,
         ownershipScope?: OwnershipScope,
     ): Promise<TaskSubtasksProjection> {
-        await this.getOne(userId, parentTaskId, ownershipScope);
-        const { rows, total } = await this.tasks.findByUserIdFiltered(
+        const parent = await this.getReadable(userId, parentTaskId, ownershipScope);
+        const isOwner = parent.userId === userId;
+        const { rows, total } = await this.findReadableChildren(
             userId,
-            {
-                parentTaskId,
-                limit: SUBTASKS_PAGE_SIZE,
-            },
+            parentTaskId,
+            isOwner,
             ownershipScope,
         );
 
@@ -976,11 +1095,40 @@ export class TasksService {
             };
         });
 
+        if (!isOwner) await this.nameAgentsOn(subtasks);
+
         return {
             rows: subtasks,
             total,
             doneCount: subtasks.filter((row) => row.status === TaskStatus.DONE).length,
         };
+    }
+
+    /** The sub-tasks one person may read: all of their own Task's, or the visible ones. */
+    private async findReadableChildren(
+        userId: string,
+        parentTaskId: string,
+        isOwner: boolean,
+        scope?: OwnershipScope,
+    ): Promise<{ rows: Task[]; total: number }> {
+        const filter = { parentTaskId, limit: SUBTASKS_PAGE_SIZE };
+        if (isOwner || !this.accessPolicy) {
+            return this.tasks.findByUserIdFiltered(userId, filter, scope);
+        }
+        const context = await this.accessPolicy.contextFor({ kind: 'user', userId }, scope);
+        return this.tasks.findVisibleFiltered(context, 'organization', filter, scope);
+    }
+
+    private async nameAgentsOn(rows: TaskSubtaskRow[]): Promise<void> {
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        for (const row of rows) {
+            const named: Record<string, string> = {};
+            for (const agentId of row.agentAssigneeIds) {
+                const name = await names.nameOf('agent', agentId);
+                if (name) named[agentId] = name;
+            }
+            row.agentAssigneeNames = named;
+        }
     }
 
     /**
@@ -2664,9 +2812,10 @@ export class TasksService {
         if (!isOwner && opts.force === true) {
             throw new ForbiddenException('Only the owner of a Task can force a transition.');
         }
+        const named: TransitionOptions = { actorUserId: userId, ...opts };
         const effective: TransitionOptions = isOwner
-            ? opts
-            : { ...opts, force: false, suppressAgentDispatch: true };
+            ? named
+            : { ...named, force: false, suppressAgentDispatch: true };
         const from = task.status;
         const result = await this.transitions.transition(task, to, effective);
         await this.logActivity({
@@ -2676,6 +2825,7 @@ export class TasksService {
             actionType: ActivityActionType.TASK_TRANSITIONED,
             title: task.title,
             details: { from, to, force: opts.force ?? false },
+            actor: moveActor(opts),
         });
         return result;
     }
@@ -2697,7 +2847,7 @@ export class TasksService {
         const task = await this.getOne(userId, id, ownershipScope);
         // One row per hop AS IT LANDS: a walk refused mid-way (a gate that
         // closed under it) still leaves the history of the hops it took.
-        return this.transitions.transitionSync(task, to, opts, (hop) =>
+        return this.transitions.transitionSync(task, to, { actorUserId: userId, ...opts }, (hop) =>
             this.logActivity({
                 userId,
                 taskId: id,
@@ -2705,6 +2855,7 @@ export class TasksService {
                 actionType: ActivityActionType.TASK_TRANSITIONED,
                 title: task.title,
                 details: { from: hop.from, to: hop.to, force: opts.force ?? false, mode: 'sync' },
+                actor: moveActor(opts),
             }),
         );
     }
@@ -2927,7 +3078,7 @@ export class TasksService {
         const task = await this.getOne(userId, taskId, ownershipScope);
         // Review-fix I4: validate the actor exists / belongs to user.
         await this.assertActorIsValid(userId, reviewerType, reviewerId, task);
-        return this.insertOrConflict(
+        const row = await this.insertOrConflict(
             () =>
                 this.withTaskEvent(
                     (manager) =>
@@ -2944,6 +3095,68 @@ export class TasksService {
                 ),
             `Task ${taskId} already has reviewer ${reviewerId}.`,
         );
+        await this.logAsked(userId, task, {
+            action: 'task.reviewer_added',
+            reviewerType,
+            reviewerId,
+            ...(await this.nameDetail(reviewerType, reviewerId)),
+        });
+        const askedNow = task.status === TaskStatus.IN_REVIEW && reviewerId !== userId;
+        if (reviewerType === 'user' && askedNow) {
+            await this.askForReview(task, reviewerId, userId);
+        }
+        return row;
+    }
+
+    /**
+     * Tell a person added to a Task already in review that it waits for their review. An approver
+     * who has not answered was told about the same Task, and finds both questions on its page.
+     */
+    private async askForReview(
+        task: Task,
+        reviewerUserId: string,
+        actorUserId: string,
+    ): Promise<void> {
+        const asApprover = ownApproverRow(
+            await this.approvers.findByTaskId(task.id),
+            reviewerUserId,
+        );
+        if (asApprover?.approvalState === 'pending') return;
+        void this.notifications
+            ?.emit(
+                'task_approval_requested',
+                {
+                    taskId: task.id,
+                    taskSlug: task.slug,
+                    taskTitle: task.title,
+                    actorUserId,
+                    extra: { ask: 'review' },
+                },
+                [reviewerUserId],
+            )
+            .catch(() => undefined);
+    }
+
+    /** The row that says who was asked to review or to approve. */
+    private async logAsked(
+        userId: string,
+        task: Task,
+        details: Record<string, unknown>,
+    ): Promise<void> {
+        await this.logActivity({
+            userId,
+            taskId: task.id,
+            scope: ownershipScopeOf(task),
+            actionType: ActivityActionType.TASK_UPDATED,
+            title: task.title,
+            details,
+        });
+    }
+
+    /** The name as it is now, kept on the row for when the person or the Agent is gone. */
+    private async nameDetail(type: TaskActorType, id: string): Promise<{ name?: string }> {
+        const name = await chatAuthorNamesFrom(this.users, this.agents).nameOf(type, id);
+        return name ? { name } : {};
     }
 
     async addApprover(
@@ -2973,6 +3186,12 @@ export class TasksService {
                 ),
             `Task ${taskId} already has approver ${approverId}.`,
         );
+        await this.logAsked(userId, task, {
+            action: 'task.approver_added',
+            approverType,
+            approverId,
+            ...(await this.nameDetail(approverType, approverId)),
+        });
         const askedNow = task.status === TaskStatus.IN_REVIEW && approverId !== userId;
         if (approverType === 'user' && askedNow) {
             this.askForApproval(task, approverId);
@@ -3059,24 +3278,122 @@ export class TasksService {
         return { deleted: true } as const;
     }
 
+    /**
+     * What everybody did to a Task, newest first, for everyone who may read it. A row of somebody
+     * else says who did what, without the texts and the technical columns stored with it.
+     */
+    async listHistory(
+        userId: string,
+        taskId: string,
+        page: { limit?: number; offset?: number } = {},
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskHistoryPage> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        if (!this.activityLog) return { data: [], meta: { total: 0 } };
+        const { activities, total } = await this.activityLog.findResourceEventsForReader({
+            readerId: userId,
+            ownerId: task.userId,
+            scope: ownershipScopeOf(task),
+            since: taskHistoryStart(task.createdAt),
+            resourceType: 'task',
+            resourceId: taskId,
+            ...page,
+        });
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        const data = await Promise.all(activities.map((row) => taskHistoryRow(row, userId, names)));
+        return { data, meta: { total } };
+    }
+
     /** Who works on, reviews and approves a Task, for everyone who may read it. */
     async listPeople(
         userId: string,
         taskId: string,
         ownershipScope?: OwnershipScope,
     ): Promise<TaskPeople> {
-        await this.getReadable(userId, taskId, ownershipScope);
+        const task = await this.getReadable(userId, taskId, ownershipScope);
         const [assignees, reviewers, approvers] = await Promise.all([
             this.assignees.findByTaskId(taskId),
             this.reviewers.findByTaskId(taskId),
             this.approvers.findByTaskId(taskId),
         ]);
         const names = chatAuthorNamesFrom(this.users, this.agents);
+        const feedback = await this.feedbackOfReviewers(taskId, reviewers);
+        const lastReviews = await this.agentReviews?.lastReviews(task, approvers);
         return {
             assignees: await Promise.all(assignees.map((row) => assigneePerson(row, names))),
-            reviewers: await Promise.all(reviewers.map((row) => reviewerPerson(row, names))),
-            approvers: await Promise.all(approvers.map((row) => approverPerson(row, names))),
+            reviewers: await Promise.all(
+                reviewers.map((row) => reviewerPerson(row, names, feedback.get(row.reviewerId))),
+            ),
+            approvers: await Promise.all(
+                approvers.map((row) => approverPerson(row, names, lastReviews?.get(row.id))),
+            ),
         };
+    }
+
+    /**
+     * The owner of a Task asks an Agent once more for a review that gave no answer. Everything a
+     * first review has to pass is checked again, and it counts among the Task's automatic reviews.
+     * It is about the newest commit, which can be another one than the review that failed.
+     */
+    async retryAgentReview(
+        userId: string,
+        taskId: string,
+        reviewId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskApprovingPerson> {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        const review = await this.agentReviews?.findReviewOfTask(taskId, reviewId);
+        if (!review) throw new NotFoundException(`Review ${reviewId} not found.`);
+        if (task.status !== TaskStatus.IN_REVIEW) {
+            throw taskRefusal(
+                ConflictException,
+                'TASK_NOT_IN_REVIEW',
+                'This Task is not in review. It can be reviewed once it moves to In review.',
+            );
+        }
+        const refusal = await this.transitions.reviewAgain(task, review);
+        if (refusal) throw this.reviewAgainRefusal(refusal);
+
+        const approvers = await this.approvers.findByTaskId(taskId);
+        const asked = approvers.find((row) => row.id === review.approverId);
+        if (!asked) throw new NotFoundException(`Approver ${review.approverId} not found.`);
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        const lastReviews = await this.agentReviews?.lastReviews(task, [asked]);
+        return approverPerson(asked, names, lastReviews?.get(asked.id));
+    }
+
+    private reviewAgainRefusal(reason: AgentReviewDispatchReason): HttpException {
+        if (reason === 'budget-spent') {
+            return taskRefusal(
+                ConflictException,
+                'TASK_REVIEW_LIMIT_REACHED',
+                'This Task has used all its automatic reviews.',
+            );
+        }
+        if (AGENT_REVIEW_PLAN_REASON_CLASS[reason] === 'transient') {
+            return taskRefusal(
+                ConflictException,
+                'TASK_REVIEW_TRY_LATER',
+                `The review could not be started right now (${reason}). Try again in a few minutes.`,
+            );
+        }
+        return taskRefusal(
+            ConflictException,
+            'TASK_REVIEW_NOT_POSSIBLE',
+            `An Agent cannot review this Task as it is (${reason}). Choose somebody else.`,
+        );
+    }
+
+    /** What the people who asked for changes want changed. */
+    private async feedbackOfReviewers(
+        taskId: string,
+        reviewers: readonly TaskReviewer[],
+    ): Promise<Map<string, string>> {
+        const asking = reviewerUserIds(
+            reviewers.filter((row) => row.reviewState === 'requested-changes'),
+        );
+        if (asking.length === 0 || !this.reviewFeedback) return new Map();
+        return this.reviewFeedback.newestFeedback(taskId, asking);
     }
 
     /**
@@ -3140,6 +3457,101 @@ export class TasksService {
         );
     }
 
+    /**
+     * Spec S8 — a person asked to review a Task says that the work looks good, or what to change.
+     *
+     * Like {@link decideApproval}, on the caller's own entry and only while the Task is in review.
+     * Unlike it, the answer is advice: it opens and closes no gate. What to change is given to the
+     * next run of the Task. It starts none, since a run is paid by the Task's owner.
+     */
+    async answerReview(
+        userId: string,
+        taskId: string,
+        answer: TaskReviewAnswer,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskReviewingPerson> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        const own = await this.requireOwnReviewerRow(userId, taskId);
+        if (task.status !== TaskStatus.IN_REVIEW) {
+            throw taskRefusal(
+                ConflictException,
+                'TASK_NOT_IN_REVIEW',
+                'This Task is not in review. It can be reviewed once it moves to In review.',
+            );
+        }
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        const isSaidAlready = answer.state === 'approved' && own.reviewState === 'approved';
+        if (isSaidAlready) return reviewerPerson(own, names);
+
+        const feedback = await this.keepReviewFeedback(task, userId, answer);
+        await this.withTaskEvent(
+            (manager) =>
+                this.reviewers.setState(own.id, answer.state, taskId, ...managerArg(manager)),
+            (publisher, manager) =>
+                publisher.changed(manager, 'task', taskId, 'task.updated', {
+                    changedFields: ['reviewers'],
+                }),
+        );
+        const answered = await this.requireOwnReviewerRow(userId, taskId);
+        await this.logActivity({
+            userId,
+            taskId,
+            scope: ownershipScopeOf(task),
+            actionType: ActivityActionType.TASK_UPDATED,
+            title: task.title,
+            details: { action: REVIEW_ACTIVITY[answer.state] },
+        });
+        const mustTellOwner = answer.state === 'requested-changes' && userId !== task.userId;
+        if (mustTellOwner) this.tellOwnerAboutChanges(task, userId);
+        return reviewerPerson(answered, names, feedback);
+    }
+
+    /** The words of the answer, as they are kept for the next run. `null` when all is well. */
+    private async keepReviewFeedback(
+        task: Task,
+        userId: string,
+        answer: TaskReviewAnswer,
+    ): Promise<string | null> {
+        const store = this.requireReviewFeedback();
+        if (answer.state === 'approved') {
+            await store.withdrawFeedback(task.id, userId);
+            return null;
+        }
+        const row = await store.recordFeedback(task, userId, answer.feedback ?? '');
+        if (row) return row.feedback;
+        throw new BadRequestException('feedback is required: say what should change.');
+    }
+
+    private requireReviewFeedback(): TaskReviewRejectionService {
+        if (this.reviewFeedback) return this.reviewFeedback;
+        throw new ServiceUnavailableException('Reviews cannot be answered here.');
+    }
+
+    private async requireOwnReviewerRow(userId: string, taskId: string): Promise<TaskReviewer> {
+        const own = ownReviewerRow(await this.reviewers.findByTaskId(taskId), userId);
+        if (own) return own;
+        throw taskRefusal(
+            ForbiddenException,
+            'TASK_REVIEW_NOT_ASKED',
+            'Only a person asked to review this Task can answer the review.',
+        );
+    }
+
+    private tellOwnerAboutChanges(task: Task, reviewerUserId: string): void {
+        void this.notifications
+            ?.emit(
+                'task_changes_requested',
+                {
+                    taskId: task.id,
+                    taskSlug: task.slug,
+                    taskTitle: task.title,
+                    actorUserId: reviewerUserId,
+                },
+                [task.userId],
+            )
+            .catch(() => undefined);
+    }
+
     /** The Tasks linked to one Task, in both directions, for everyone who may read it. */
     async listLinks(
         userId: string,
@@ -3156,6 +3568,12 @@ export class TasksService {
         const readable = await this.findReadableTasks(userId, otherIds, ownershipScope);
         const waitingFor = await this.tasks.findUnfinishedIds(hiddenBlockerIds(rows, readable));
         return describeTaskLinks(task, rows, readable, waitingFor.length, userId);
+    }
+
+    /** Which of these Tasks a person may read, for a view that names Tasks of other people. */
+    async readableIds(userId: string, ids: string[], scope?: OwnershipScope): Promise<Set<string>> {
+        const readable = await this.findReadableTasks(userId, ids, scope);
+        return new Set(readable.map((task) => task.id));
     }
 
     /** Those of the Tasks the caller may read. Without the access policy bound, their own. */
@@ -3371,6 +3789,33 @@ export class TasksService {
     }
 
     /**
+     * The people who watch by their own choice and are still in the Task's workspace. A sync that
+     * sets the list keeps them.
+     */
+    async listWatchersByChoice(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<string[]> {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        const rows = await this.requireWatchers().findByTaskId(taskId);
+        const staying: string[] = [];
+        for (const row of rows) {
+            if (!row.selfAdded) continue;
+            const isInWorkspace = await this.isActiveInTenantOf(task, row.userId);
+            if (isInWorkspace) staying.push(row.userId);
+        }
+        return staying;
+    }
+
+    private async isActiveInTenantOf(task: Task, userId: string): Promise<boolean> {
+        if (!this.users) return true;
+        const person = await this.users.findById(userId);
+        const isInTenant = person?.tenantId === task.tenantId;
+        return isInTenant && person?.isActive === true;
+    }
+
+    /**
      * Add a watcher (records `task.watcher.added`). The watcher must be an
      * active user of the task's tenant — the same rule as a user assignee.
      */
@@ -3542,10 +3987,21 @@ export class TasksService {
 
     // ── Phase 13.5 — attachments ──────────────────────────────────
 
-    async listAttachments(userId: string, taskId: string, ownershipScope?: OwnershipScope) {
-        await this.getOne(userId, taskId, ownershipScope);
+    /**
+     * The files of a Task, for everyone who may read it. A file lies in the Task's Work, which
+     * decides who opens it: `canOpen` tells a reader who does not own the Task whether they can.
+     */
+    async listAttachments(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<ListedTaskAttachment[]> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
         if (!this.attachments) return [];
-        return this.attachments.findByTaskId(taskId);
+        const rows = await this.attachments.findByTaskId(taskId);
+        if (task.userId === userId) return rows;
+        const canOpen = await this.isInWork(userId, task.workId, ownershipScope);
+        return rows.map((row) => ({ ...row, canOpen }));
     }
 
     /** What the run of a Task is told about the files a person gave it to work with. */
@@ -3972,6 +4428,8 @@ export class TasksService {
         details?: Record<string, unknown>;
         /** The Task's title, kept on the row so it still has a name after a rename or a deletion. */
         title: string;
+        /** Set when it was not the person of `userId`: an Agent of theirs, or the platform. */
+        actor?: ActivityActor;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -3990,11 +4448,22 @@ export class TasksService {
                     resourceType: 'task',
                     resourceId: args.taskId,
                 },
+                ...(args.actor ?? {}),
             });
         } catch (err) {
             this.logger.warn(`Failed to log activity ${args.actionType}: ${err}`);
         }
     }
+}
+
+type ActivityActor = Pick<CreateActivityLogDto, 'actorKind' | 'actorAgentId'>;
+
+/** Who made a move, when it was not the person it is filed under. */
+function moveActor(opts: TransitionOptions): ActivityActor | undefined {
+    const isByNobody = opts.byPlatform === true || opts.actorUserId === null;
+    if (isByNobody) return { actorKind: 'system' };
+    if (opts.actorType !== 'agent' || !opts.actorAgentId) return undefined;
+    return { actorKind: 'agent', actorAgentId: opts.actorAgentId };
 }
 
 /**

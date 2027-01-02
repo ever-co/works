@@ -1,6 +1,6 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
@@ -11,6 +11,7 @@ vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
 }));
 
+import { useInheritedSearch } from './KbInheritedGroup';
 import { KbTreePanel } from './KbTreePanel';
 
 function doc(overrides: Partial<KbDocumentDto>): KbDocumentDto {
@@ -38,14 +39,22 @@ const STYLE_ROW = 'kb-tree-inherited-style-tone';
 describe("the Organization's documents in the tree of a Work", () => {
     let own: KbDocumentDto[];
     let inheritable: Response;
+    let found: () => Promise<Response>;
+    let asked: string[];
 
     beforeEach(() => {
         own = [];
+        asked = [];
+        found = async () => new Response(JSON.stringify([TERMS]), { status: 200 });
         inheritable = new Response(JSON.stringify([TERMS, STYLE]), { status: 200 });
         vi.stubGlobal(
             'fetch',
             vi.fn(async (input: string) => {
                 if (input.endsWith('/kb/inheritable')) return inheritable;
+                if (input.includes('/kb/inheritable?')) {
+                    asked.push(input);
+                    return found();
+                }
                 return new Response(JSON.stringify({ items: own, total: own.length }));
             }),
         );
@@ -90,5 +99,77 @@ describe("the Organization's documents in the tree of a Work", () => {
         const notice = await screen.findByTestId('kb-tree-inherited-error');
         expect(notice.textContent).toBe('inherited.loadFailed');
         expect(await screen.findByTestId('kb-workbench-group-legal')).toBeTruthy();
+    });
+
+    describe('when the tree is searched', () => {
+        function search(words: string): void {
+            const field = screen.getByTestId('kb-workbench-facet-search');
+            fireEvent.change(field, { target: { value: words } });
+        }
+
+        it('are found by a word that stands only in their text', async () => {
+            render(<KbTreePanel workId="w1" />);
+            await screen.findByTestId(STYLE_ROW);
+            search('refund');
+
+            await waitFor(() => expect(screen.queryByTestId(STYLE_ROW)).toBeNull());
+            expect(screen.getByTestId(TERMS_ROW)).toBeTruthy();
+            expect(asked).toEqual(['/api/works/w1/kb/inheritable?q=refund&searchBody=true']);
+        });
+
+        it('keep their rows, marked as busy, until the answer is there', async () => {
+            let answer = (_: Response): void => undefined;
+            found = () => new Promise<Response>((resolve) => (answer = resolve));
+            render(<KbTreePanel workId="w1" />);
+            await screen.findByTestId(STYLE_ROW);
+            search('refund');
+
+            await waitFor(() => expect(asked).toHaveLength(1));
+            const group = screen.getByTestId('kb-tree-inherited');
+            expect(group.getAttribute('aria-busy')).toBe('true');
+            expect(screen.getByTestId(STYLE_ROW)).toBeTruthy();
+
+            answer(new Response(JSON.stringify([TERMS]), { status: 200 }));
+            await waitFor(() => expect(screen.queryByTestId(STYLE_ROW)).toBeNull());
+            expect(group.getAttribute('aria-busy')).toBe('false');
+        });
+
+        it('are still being searched when they arrive after the words', async () => {
+            const nothing: KbDocumentDto[] = [];
+            const documents = [TERMS];
+            const { result, rerender } = renderHook(
+                (rows: KbDocumentDto[]) => useInheritedSearch('w1', 'refund', rows),
+                { initialProps: nothing },
+            );
+            expect(result.current.searching).toBe(false);
+
+            rerender(documents);
+            expect(result.current).toMatchObject({ rows: documents, searching: true });
+            await waitFor(() => expect(result.current.searching).toBe(false));
+            expect(result.current.rows).toEqual(documents);
+        });
+
+        it('match by their title when the text cannot be searched, and the group says so', async () => {
+            vi.spyOn(console, 'error').mockImplementation(() => undefined);
+            found = async () => new Response('{}', { status: 502 });
+            render(<KbTreePanel workId="w1" />);
+            await screen.findByTestId(STYLE_ROW);
+            search('tone');
+
+            const notice = await screen.findByTestId('kb-tree-inherited-titles-only');
+            expect(notice.textContent).toBe('inherited.titlesOnly');
+            expect(screen.getByTestId(STYLE_ROW)).toBeTruthy();
+            expect(screen.queryByTestId(TERMS_ROW)).toBeNull();
+        });
+
+        it('match by their title alone for a single letter', async () => {
+            render(<KbTreePanel workId="w1" />);
+            await screen.findByTestId(TERMS_ROW);
+            search('o');
+
+            await waitFor(() => expect(screen.queryByTestId(TERMS_ROW)).toBeNull());
+            expect(screen.getByTestId(STYLE_ROW)).toBeTruthy();
+            expect(asked).toEqual([]);
+        });
     });
 });

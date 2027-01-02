@@ -80,7 +80,7 @@ const MANIFEST: PluginManifest = {
 	capabilities: ['pipeline', 'form-schema-provider'],
 	description: 'Self-managed pipeline plugin that delegates work generation to Hermes Agent',
 	author: { name: 'Ever Works Team' },
-	license: 'AGPL-3.0',
+	license: 'Apache-2.0',
 	builtIn: true,
 	autoEnable: false,
 	visibility: 'public',
@@ -571,7 +571,10 @@ export class HermesAgentPlugin implements IPlugin, IPipelinePlugin, IFormSchemaP
 			? ((await promptFacade.getPrompt(PROMPT_KEYS.SYSTEM, DEFAULT_SYSTEM_PROMPT, facadeOptions)) as string)
 			: DEFAULT_SYSTEM_PROMPT;
 		const basePrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptInput));
-		const systemPrompt = withBackground(basePrompt, { kbPrompt: execContext?.kbPrompt });
+		const systemPrompt = withBackground(basePrompt, {
+			skillsPrompt: execContext?.skillsPrompt,
+			kbPrompt: execContext?.kbPrompt
+		});
 
 		const userTemplate = promptFacade
 			? ((await promptFacade.getPrompt(PROMPT_KEYS.USER, DEFAULT_USER_PROMPT, facadeOptions)) as string)

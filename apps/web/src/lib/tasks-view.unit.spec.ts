@@ -4,15 +4,18 @@ import {
     DEFAULT_TASKS_BOARD_DONE_WINDOW,
     DEFAULT_TASKS_BOARD_SORT,
     DEFAULT_TASKS_VIEW,
+    isTasksBoardSwitchOn,
     parseTasksBoardDoneWindow,
     parseTasksBoardSort,
     parseTasksView,
     resolveTasksBoardDoneWindow,
     resolveTasksBoardSort,
     resolveTasksView,
+    setTasksBoardSwitch,
     TASKS_BOARD_DONE_PARAM,
     TASKS_BOARD_DONE_WINDOWS,
     TASKS_BOARD_SORT_PARAM,
+    TASKS_BOARD_SUBTASKS_PARAM,
     TASKS_VIEW_COOKIE,
     tasksViewCookie,
 } from './tasks-view';
@@ -114,6 +117,23 @@ describe('board completed-Task window (?done=)', () => {
         expect(resolveTasksBoardDoneWindow(null)).toBe(7);
         expect(resolveTasksBoardDoneWindow('forever')).toBe(7);
         expect(resolveTasksBoardDoneWindow(['90', '7'])).toBe(90);
+    });
+});
+
+describe('board switches (?waiting=, ?subtasks=, ?templates=, ?recurring=)', () => {
+    it('are on for exactly 1, the first value of a repeated parameter', () => {
+        expect(isTasksBoardSwitchOn('1')).toBe(true);
+        expect(isTasksBoardSwitchOn(['1', '0'])).toBe(true);
+        expect(isTasksBoardSwitchOn('true')).toBe(false);
+        expect(isTasksBoardSwitchOn(undefined)).toBe(false);
+    });
+
+    it('leave no trace in the address when they are off', () => {
+        const params = new URLSearchParams('view=board');
+        setTasksBoardSwitch(params, TASKS_BOARD_SUBTASKS_PARAM, true);
+        expect(params.toString()).toBe('view=board&subtasks=1');
+        setTasksBoardSwitch(params, TASKS_BOARD_SUBTASKS_PARAM, false);
+        expect(params.toString()).toBe('view=board');
     });
 });
 

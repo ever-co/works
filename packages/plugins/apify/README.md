@@ -10,7 +10,7 @@ Apify - Import items from Apify datasets into your Work
 | Category     | `data-source`                         |
 | Capabilities | `data-source`, `form-schema-provider` |
 | Author       | Ever Works Team                       |
-| License      | AGPL-3.0                              |
+| License      | Apache-2.0                            |
 | Built-in     | no                                    |
 | Auto-enable  | no                                    |
 
@@ -76,4 +76,4 @@ pnpm --filter @ever-works/apify-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

@@ -18,6 +18,7 @@ import { foldText } from '@/components/command-palette/registry/local-match';
 import { resetAppLauncherCache } from '@/lib/app-launcher/app-launcher-cache';
 import { AppLauncherPlacementTiles } from './AppLauncherPlacementTiles';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * APW-11 T16 — **Manage apps**: the App Launcher's settings editor
@@ -218,6 +219,7 @@ export function AppLauncherSettings({
      * would let the two surfaces drift apart.
      */
     const tLauncher = useTranslations('dashboard.appLauncher');
+    const answerOf = useAnswerOf();
     const scope = useWorkspaceScope();
 
     const [items, setItems] = useState<AppLauncherItem[]>(initialItems);
@@ -323,19 +325,22 @@ export function AppLauncherSettings({
      * the list is complete — is exactly the unreachability FR-63 exists to
      * remove.
      */
-    const readFiltered = useCallback(async (needle: string): Promise<void> => {
-        const sequence = (readSequenceRef.current += 1);
-        const result = await readAppLauncherListAction(needle);
-        // A slower earlier answer must not overwrite a newer one.
-        if (sequence !== readSequenceRef.current) return;
-        if (!result || result.success !== true) {
-            setFilterFailed(true);
-            return;
-        }
-        setFilterFailed(false);
-        setEligibleTotal(result.data.meta.total);
-        setItems((rows) => mergeRows(rows, result.data.items));
-    }, []);
+    const readFiltered = useCallback(
+        async (needle: string): Promise<void> => {
+            const sequence = (readSequenceRef.current += 1);
+            const result = await answerOf(readAppLauncherListAction(needle), { canRepeat: true });
+            // A slower earlier answer must not overwrite a newer one.
+            if (sequence !== readSequenceRef.current) return;
+            if (!result || result.success !== true) {
+                setFilterFailed(true);
+                return;
+            }
+            setFilterFailed(false);
+            setEligibleTotal(result.data.meta.total);
+            setItems((rows) => mergeRows(rows, result.data.items));
+        },
+        [answerOf],
+    );
 
     useEffect(() => {
         // The page's own read already answered for `''`.

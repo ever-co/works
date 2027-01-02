@@ -19,7 +19,7 @@ The `@ever-works/agent` package is the core logic layer of the Ever Works platfo
 | **ORM**          | TypeORM 0.3                  |
 | **Test runner**  | Jest (26 suites, 719+ tests) |
 | **License**      | UNLICENSED (private)         |
-| **Node.js**      | >=20                         |
+| **Node.js**      | >=26                         |
 
 ## Module Structure
 

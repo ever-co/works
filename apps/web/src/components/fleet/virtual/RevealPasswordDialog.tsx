@@ -14,6 +14,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 
 /**
  * Virtual computers, phase 2 (FL-16, spec S7, §5.7, FR-21) — **Copy
@@ -43,6 +44,7 @@ export function RevealPasswordDialog({
     const [shown, setShown] = useState(false);
     const [left, setLeft] = useState(0);
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
 
     // Wipe the value when the dialog closes.
     useEffect(() => {
@@ -67,7 +69,8 @@ export function RevealPasswordDialog({
 
     const reveal = () =>
         startTransition(async () => {
-            const result = await revealFleetVirtualPasswordAction(hostNodeId, childNodeId);
+            const answer = revealFleetVirtualPasswordAction(hostNodeId, childNodeId);
+            const result = await answerOf(answer, { canRepeat: true });
             if (result.ok) {
                 setPassword(result.data.password);
                 setLeft(result.data.expiresInSec || FLEET_VIRTUAL_PASSWORD_REVEAL_SEC);

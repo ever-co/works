@@ -60,7 +60,13 @@ import {
 } from '@src/tasks';
 import { WorkScheduleService } from './work-schedule.service';
 import { WorkScheduleCadence, GenerateStatusType } from '@src/entities/types';
+import { NotificationService } from '@src/notifications/notification.service';
 import { normalizeGeneratorError } from './utils/error.utils';
+import {
+    tellGenerationFailed,
+    tellGenerationSucceeded,
+    type GenerationNotice,
+} from './utils/generation-notice.utils';
 import { calculateDurationSeconds } from '../utils/time.utils';
 import { slugifyText } from '@src/utils/text.utils';
 import { GenerationMethod } from '@src/items-generator/dto';
@@ -158,6 +164,8 @@ export class WorkImportService {
         // (this path does not emit the `work.created` app event). Appended
         // LAST + @Optional.
         @Optional() private readonly domainEvents?: DomainEventPublisher,
+        // Tells the person when their import fails. Appended LAST + @Optional.
+        @Optional() private readonly notificationService?: NotificationService,
     ) {}
 
     private async recordWorkCreated(workId: string): Promise<void> {
@@ -869,6 +877,8 @@ export class WorkImportService {
                 WorkGenerationCompletedEvent.EVENT_NAME,
                 new WorkGenerationCompletedEvent(work),
             );
+
+            await tellGenerationSucceeded(this.importNotice(user, work));
         } catch (error) {
             const endTime = new Date();
             const errorMessage = normalizeGeneratorError(error);
@@ -895,7 +905,19 @@ export class WorkImportService {
                 WorkGenerationCompletedEvent.EVENT_NAME,
                 new WorkGenerationCompletedEvent(work),
             );
+
+            await tellGenerationFailed(this.importNotice(user, work), error);
         }
+    }
+
+    private importNotice(user: User, work: Work): GenerationNotice {
+        return {
+            notificationService: this.notificationService,
+            logger: this.logger,
+            user,
+            work,
+            operation: 'import',
+        };
     }
 
     /**

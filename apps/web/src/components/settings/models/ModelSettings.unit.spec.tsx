@@ -13,7 +13,7 @@ const actions = vi.hoisted(() => ({
     reorderModelAccountsAction: vi.fn(),
     removeModelAccountAction: vi.fn(),
 }));
-const router = vi.hoisted(() => ({ refresh: vi.fn() }));
+const router = vi.hoisted(() => ({ refresh: vi.fn(), replace: vi.fn() }));
 
 vi.mock('@/app/actions/settings/model-accounts', () => actions);
 vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => router }));
@@ -29,6 +29,7 @@ const PROVIDER: ModelProviderView = {
     credentialFields: [{ key: 'apiKey', title: 'API key', description: null }],
     acceptsAccounts: true,
     accountCount: 2,
+    isUsable: true,
 };
 
 function account(overrides: Partial<ModelAccountView>): ModelAccountView {
@@ -55,12 +56,20 @@ const COMPANY = account({ id: 'company', label: 'Company key', position: 2 });
 
 function show(
     accounts: ModelAccountView[],
-    options: { canManage?: boolean; providers?: ModelProviderView[] | null } = {},
+    options: {
+        canManage?: boolean;
+        providers?: ModelProviderView[] | null;
+        addForProvider?: string;
+    } = {},
 ) {
-    const { canManage = true, providers = [PROVIDER] } = options;
+    const { canManage = true, providers = [PROVIDER], addForProvider } = options;
     return render(
         <NextIntlClientProvider locale="en" messages={en}>
-            <ModelSettings list={{ accounts, canManage }} providers={providers} />
+            <ModelSettings
+                list={{ accounts, canManage }}
+                providers={providers}
+                addForProvider={addForProvider}
+            />
         </NextIntlClientProvider>,
     );
 }
@@ -94,7 +103,7 @@ describe('ModelSettings', () => {
             expectedOrder: ['personal', 'company'],
         });
         const first = screen.getByTestId('model-account-company');
-        expect(within(first).getByText('Used first')).toBeInTheDocument();
+        expect(within(first).getByText('Used for the next call')).toBeInTheDocument();
     });
 
     it('shows the refused key and that the next account answers in its place', () => {
@@ -102,10 +111,10 @@ describe('ModelSettings', () => {
 
         const broken = screen.getByTestId('model-account-personal');
         expect(within(broken).getByText('Key refused')).toBeInTheDocument();
-        expect(within(broken).queryByText('Used first')).toBeNull();
+        expect(within(broken).queryByText('Used for the next call')).toBeNull();
         expect(within(broken).getByRole('button', { name: 'Replace key' })).toBeEnabled();
         const standIn = screen.getByTestId('model-account-company');
-        expect(within(standIn).getByText('Used first')).toBeInTheDocument();
+        expect(within(standIn).getByText('Used for the next call')).toBeInTheDocument();
     });
 
     it('keeps the dialog open with the reason when the provider refuses the key', async () => {
@@ -131,6 +140,55 @@ describe('ModelSettings', () => {
             label: 'Company key',
             credentials: { apiKey: 'sk-example' },
             position: 'last',
+        });
+    });
+
+    it('opens the dialog for the AI provider a link asked for, and clears the address', async () => {
+        const other = { ...PROVIDER, providerPluginId: 'provider-b', providerName: 'Provider B' };
+        show([PERSONAL], { providers: [PROVIDER, other], addForProvider: 'provider-b' });
+
+        const title = 'Add an account for Provider B';
+        expect(await screen.findByText(title)).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+        expect(screen.queryByText(title)).toBeNull();
+        expect(router.replace).toHaveBeenCalledWith('/settings/models', { scroll: false });
+    });
+
+    it('offers to save a key the provider could not check', async () => {
+        const request = {
+            providerPluginId: 'provider-a',
+            label: 'Company key',
+            credentials: { apiKey: 'sk-example' },
+            position: 'last',
+        };
+        actions.addModelAccountAction
+            .mockResolvedValueOnce({
+                success: false,
+                refusal: { message: 'raw', code: 'credential_not_checked', limitScope: null },
+            })
+            .mockResolvedValueOnce({ success: true, data: { ...COMPANY, health: 'unknown' } });
+        show([PERSONAL]);
+        fireEvent.click(screen.getByTestId('model-accounts-add-provider-a'));
+        const name = await screen.findByLabelText('Account name');
+        fireEvent.change(name, { target: { value: 'Company key' } });
+        fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'sk-example' } });
+        fireEvent.click(screen.getByTestId('model-account-submit'));
+
+        const reason = await screen.findByRole('alert');
+        expect(reason).toHaveTextContent("Provider A couldn't check this key right now");
+        expect(await screen.findByRole('button', { name: 'Try again' })).toBeEnabled();
+        fireEvent.click(screen.getByRole('button', { name: 'Save anyway' }));
+
+        await waitFor(() =>
+            expect(toast.success).toHaveBeenCalledWith(
+                "Company key is added. Its key isn't checked yet: Provider A is asked again later.",
+            ),
+        );
+        expect(actions.addModelAccountAction).toHaveBeenNthCalledWith(1, request);
+        expect(actions.addModelAccountAction).toHaveBeenNthCalledWith(2, {
+            ...request,
+            saveUnchecked: true,
         });
     });
 

@@ -5,11 +5,13 @@ const postMessageMock = vi.fn();
 const authTestMock = vi.fn();
 const historyMock = vi.fn();
 const permalinkMock = vi.fn();
+const channelInfoMock = vi.fn();
 const ctorMock = vi.fn();
 const clientOptionsMock = vi.fn();
 
 vi.mock('@slack/web-api', () => ({
 	ErrorCode: { PlatformError: 'slack_webapi_platform_error' },
+	WebClientEvent: { RATE_LIMITED: 'rate_limited' },
 	WebClient: class {
 		constructor(token: string, options?: unknown) {
 			ctorMock(token);
@@ -17,7 +19,8 @@ vi.mock('@slack/web-api', () => ({
 		}
 		chat = { postMessage: postMessageMock, getPermalink: permalinkMock };
 		auth = { test: authTestMock };
-		conversations = { history: historyMock };
+		conversations = { history: historyMock, info: channelInfoMock };
+		on() {}
 	}
 }));
 
@@ -35,6 +38,7 @@ describe('SlackConnectorPlugin', () => {
 		authTestMock.mockReset();
 		historyMock.mockReset();
 		permalinkMock.mockReset();
+		channelInfoMock.mockReset();
 		ctorMock.mockReset();
 		clientOptionsMock.mockReset();
 	});
@@ -86,6 +90,36 @@ describe('SlackConnectorPlugin', () => {
 			const res = await plugin.verifyConnection(TARGET, {});
 			expect(res.valid).toBe(false);
 			expect(res.message).toMatch(/invalid_auth/);
+		});
+	});
+
+	describe('validateConnection, for a person who waits', () => {
+		const settings = { botToken: 'xoxb-123' };
+
+		it('names the workspace once Slack has taken the token', async () => {
+			authTestMock.mockResolvedValueOnce({ team_id: 'T1', team: 'Garden' });
+			await expect(plugin.validateConnection(settings)).resolves.toEqual({
+				success: true,
+				message: 'Connected to Garden.',
+				details: { team: 'Garden', teamId: 'T1' }
+			});
+			expect(clientOptionsMock.mock.calls[0][0]).toMatchObject({ retryConfig: { retries: 0 }, timeout: 10_000 });
+		});
+
+		it('asks nobody without a token', async () => {
+			const check = await plugin.validateConnection({});
+			expect(check).toMatchObject({ success: false, details: { code: 'token_missing' } });
+			expect(authTestMock).not.toHaveBeenCalled();
+		});
+
+		it.each([
+			['a refused token', 'slack_webapi_platform_error', 'invalid_auth', 'token_refused'],
+			['a problem of Slack', 'slack_webapi_platform_error', 'internal_error', 'not_checked'],
+			['no answer', 'slack_webapi_request_error', undefined, 'not_checked']
+		])('tells %s apart', async (_case, code, error, expected) => {
+			authTestMock.mockRejectedValueOnce(Object.assign(new Error('no'), { code, data: { error } }));
+			const check = await plugin.validateConnection(settings);
+			expect(check).toMatchObject({ success: false, details: { code: expected } });
 		});
 	});
 
@@ -475,6 +509,73 @@ describe('SlackConnectorPlugin', () => {
 			});
 			expect(historyMock.mock.calls[2][0]).toMatchObject({ channel: 'C2' });
 			expect(third.nextCursor).toBeUndefined();
+		});
+
+		describe('with a channel the app cannot read', () => {
+			const SINCE = '2026-01-01T00:00:00.000Z';
+			const settings = { botToken: 'xoxb-123', eventChannelIds: 'C1, C2, C3' };
+			const refusal = (error: string) =>
+				Object.assign(new Error(error), { code: 'slack_webapi_platform_error', data: { error } });
+
+			beforeEach(() => {
+				channelInfoMock.mockResolvedValue({ ok: true, channel: { name: 'garden' } });
+				historyMock.mockImplementation(async ({ channel }: { channel: string }) => {
+					if (channel === 'C2') throw refusal('not_in_channel');
+					return { ok: true, messages: [{ type: 'message', user: 'U1', text: channel, ts: '4.1' }] };
+				});
+			});
+
+			async function pullAll() {
+				const pages = [];
+				let cursor: string | undefined;
+				do {
+					const page = await plugin.pullEvents({ since: SINCE, settings, ...(cursor ? { cursor } : {}) });
+					pages.push(page);
+					cursor = page.nextCursor;
+				} while (cursor);
+				return pages;
+			}
+
+			it('reads the others and names that one', async () => {
+				const pages = await pullAll();
+
+				const texts = pages.flatMap(({ events }) => events.map(({ payload }) => payload.text));
+				expect(texts).toEqual(['C1', 'C3']);
+				expect(pages.flatMap(({ failedParts = [] }) => failedParts)).toEqual([
+					{
+						part: 'C2',
+						name: '#garden',
+						start: { since: SINCE, backfill: false },
+						error: expect.objectContaining({ data: { error: 'not_in_channel' } })
+					}
+				]);
+			});
+
+			it('names it by its id when Slack keeps the name to itself', async () => {
+				channelInfoMock.mockRejectedValue(refusal('channel_not_found'));
+				const [, second] = await pullAll();
+				expect(second.failedParts).toMatchObject([{ part: 'C2' }]);
+				expect(second.failedParts?.[0]).not.toHaveProperty('name');
+			});
+
+			it('reads it from where it stopped once it can be read again', async () => {
+				historyMock.mockResolvedValue({ ok: true, messages: [] });
+				await plugin.pullEvents({
+					since: SINCE,
+					settings,
+					cursor: JSON.stringify({ c: 'C2' }),
+					missedParts: [{ part: 'C2', start: { since: '2025-12-01T00:00:00.000Z', backfill: false } }]
+				});
+				expect(historyMock.mock.calls[0][0].oldest).toBe(isoToSlackTs('2025-12-01T00:00:00.000Z'));
+			});
+
+			it('stops when there is no other channel, or when Slack itself has trouble', async () => {
+				const only = { ...settings, eventChannelIds: 'C2' };
+				await expect(plugin.pullEvents({ since: SINCE, settings: only })).rejects.toThrow('not_in_channel');
+
+				historyMock.mockRejectedValue(new Error('no connection'));
+				await expect(plugin.pullEvents({ since: SINCE, settings })).rejects.toThrow('no connection');
+			});
 		});
 
 		it('tolerates permalink failures (drops sourceUrl) and truncates oversized text', async () => {

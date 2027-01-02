@@ -1,4 +1,5 @@
 import {
+    BadRequestException,
     Body,
     Controller,
     Delete,
@@ -22,6 +23,7 @@ import {
     CreateKbDocumentDto,
     KbDocumentQueryDto,
     UpdateKbDocumentDto,
+    UpdateKbInheritanceDto,
 } from '@ever-works/agent/dto';
 import { KB_BASE_CONTENT_HASH_HEADER } from '@ever-works/contracts';
 import { OrganizationMembershipService } from '../organizations/organization-membership.service';
@@ -42,6 +44,20 @@ import {
     kbNonSessionWritesProposed,
     parseKbBaseContentHash,
 } from './kb-write-review';
+
+/** As for the documents of a Work (`KbDocumentQueryDto.q`). */
+const SEARCH_MAX_LENGTH = 200;
+
+function inheritedSearchWords(q?: string): string {
+    if (q === undefined) return '';
+    const readable = typeof q === 'string' && q.length <= SEARCH_MAX_LENGTH;
+    if (!readable) {
+        throw new BadRequestException(
+            `q must be a text of at most ${SEARCH_MAX_LENGTH} characters`,
+        );
+    }
+    return q.trim();
+}
 
 /**
  * Organization-level KB administration.
@@ -264,26 +280,79 @@ export class OrgKbController {
         return new NotFoundException(`KB document not found: ${idOrPath}`);
     }
 
+    @Get('works/:id/kb/inheritance')
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Which documents of the organization a Work uses',
+        description:
+            'One mode per class (legal / style / seo): `inherit` uses the documents of the organization next to those of the Work, `override` only those of the Work, `disabled` puts no document of the class into a prompt. `companyDocuments` counts what the organization has published; it is null for a Work without an organization.',
+    })
+    @ApiResponse({ status: 200, description: 'The mode of each class' })
+    async getInheritance(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', new ParseUUIDPipe()) workId: string,
+    ) {
+        return this.kb.getInheritanceSettings(workId, auth.userId);
+    }
+
+    @Patch('works/:id/kb/inheritance')
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Choose which documents of the organization a Work uses',
+        description: 'For people who may edit the Work. A class that is left out keeps its mode.',
+    })
+    @ApiResponse({ status: 200, description: 'The mode of each class after the change' })
+    @ApiResponse({ status: 400, description: 'Not one of the three modes' })
+    @ApiResponse({ status: 403, description: 'The Work is read-only for the caller' })
+    @ApiResponse({ status: 409, description: 'The Work has no organization' })
+    async updateInheritance(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', new ParseUUIDPipe()) workId: string,
+        @Body() body: UpdateKbInheritanceDto,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'choose which company documents a Work uses',
+            'every later run of the Work is written with them; a person changes it in the app.',
+        );
+        return this.kb.updateInheritanceSettings(workId, auth.userId, body);
+    }
+
     @Get('works/:id/kb/inheritable')
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
         summary: 'Resolve effective inheritable documents for a Work',
         description:
-            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes. Used by agent context formatting and by the workbench overlay tab.',
+            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes, without those `GET works/:id/kb/inheritance` leaves out. Used by agent context formatting and by the workbench overlay tab.',
     })
     @ApiQuery({ name: 'orgId', required: true })
+    @ApiQuery({
+        name: 'q',
+        required: false,
+        description: 'Only documents with these words in their title or description',
+    })
+    @ApiQuery({ name: 'searchBody', required: false, description: 'Look for `q` in the text too' })
     @ApiResponse({ status: 200, description: 'Effective inheritable documents' })
     async resolveInheritable(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') workId: string,
         @Query('orgId') orgId: string,
+        @Query('q') q?: string,
+        @Query('searchBody') searchBody?: string,
     ) {
         // Security: `resolveInheritableDocuments` has no internal access
         // gate, and the `orgId` query param is attacker-controlled. Gate on
         // view-access to the Work and derive the org scope from the Work
         // itself so a foreign `orgId` can't leak another tenant's org docs.
         const orgScope = await this.resolveWorkOrgScope(workId, auth.userId, orgId ?? null);
-        return this.kb.resolveInheritableDocuments(workId, orgScope);
+        const words = inheritedSearchWords(q);
+        if (!words) return this.kb.resolveInheritableDocuments(workId, orgScope);
+        return this.kb.searchInheritableDocuments(workId, orgScope, {
+            q: words,
+            searchBody: searchBody === 'true' || searchBody === '1',
+        });
     }
 
     /**

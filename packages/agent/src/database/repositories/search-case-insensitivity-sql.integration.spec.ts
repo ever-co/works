@@ -299,6 +299,18 @@ describe('search predicates are case-insensitive on Postgres semantics (integrat
             expect(items.map((d) => d.slug)).toContain('voice');
         });
 
+        it('says which of the given documents hold the words, by title or by text', async () => {
+            const { items } = await kbRepository.list({ organizationId: ORG_ID });
+            const ids = items.map((d) => d.id);
+            const byText = await kbRepository.findIdsContaining(ids, 'plain english', true);
+            expect([...byText]).toEqual(ids);
+
+            const byTitle = await kbRepository.findIdsContaining(ids, 'plain english');
+            expect(byTitle.size).toBe(0);
+            const ofNone = await kbRepository.findIdsContaining([], 'plain english', true);
+            expect(ofNone.size).toBe(0);
+        });
+
         it('finds a mixed-case title through the org-aggregate feed', async () => {
             const { items } = await kbRepository.listForOrgAggregate({
                 organizationId: ORG_ID,

@@ -13,6 +13,9 @@ jest.mock('@ever-works/agent/events', () => ({
         constructor(public readonly work: any) {}
     },
 }));
+jest.mock('@ever-works/agent/notifications', () => ({
+    NotificationService: class NotificationService {},
+}));
 jest.mock('@src/config/constants', () => ({
     config: {
         work: {
@@ -31,6 +34,7 @@ import type { EventEmitter2 } from '@nestjs/event-emitter';
 import { EVENT_LISTENER_METADATA } from '@nestjs/event-emitter/dist/constants';
 import type { CacheEntryRepository, DistributedTaskLockService } from '@ever-works/agent/cache';
 import type { WorkRepository, WorkGenerationHistoryRepository } from '@ever-works/agent/database';
+import type { NotificationService } from '@ever-works/agent/notifications';
 
 describe('WorkCleanupService', () => {
     let workRepository: {
@@ -50,6 +54,7 @@ describe('WorkCleanupService', () => {
     };
     let eventEmitter: { emit: jest.Mock };
     let taskLockService: { runExclusive: jest.Mock };
+    let notificationService: { notifyGenerationFailed: jest.Mock };
     let service: WorkCleanupService;
     let logSpy: jest.SpyInstance;
     let errorSpy: jest.SpyInstance;
@@ -73,6 +78,7 @@ describe('WorkCleanupService', () => {
         };
         eventEmitter = { emit: jest.fn() };
         taskLockService = { runExclusive: jest.fn() };
+        notificationService = { notifyGenerationFailed: jest.fn().mockResolvedValue(undefined) };
 
         service = new WorkCleanupService(
             workRepository as unknown as WorkRepository,
@@ -80,6 +86,7 @@ describe('WorkCleanupService', () => {
             generationHistoryRepository as unknown as WorkGenerationHistoryRepository,
             eventEmitter as unknown as EventEmitter2,
             taskLockService as unknown as DistributedTaskLockService,
+            notificationService as unknown as NotificationService,
         );
         logSpy = jest.spyOn((service as any).logger, 'log').mockImplementation(() => undefined);
         errorSpy = jest.spyOn((service as any).logger, 'error').mockImplementation(() => undefined);
@@ -199,6 +206,31 @@ describe('WorkCleanupService', () => {
         expect((eventArg as WorkGenerationCompletedEvent).work).toBe(updatedWork);
         expect(logSpy).toHaveBeenCalledWith('Found 1 stalled generation(s)');
         expect(logSpy).toHaveBeenCalledWith('Stalled generation check completed');
+    });
+
+    it('tells the owner of each run that stalled, and goes on when one cannot be told', async () => {
+        const stalled = ['w-1', 'w-2'].map((id) => ({
+            id,
+            name: `Work ${id}`,
+            userId: 'owner-1',
+            generateStatus: { status: GenerateStatusType.GENERATING },
+        }));
+        workRepository.getUnfinishedGenerations.mockResolvedValue(stalled);
+        workRepository.findById.mockImplementation(async (id: string) =>
+            stalled.find((work) => work.id === id),
+        );
+        notificationService.notifyGenerationFailed.mockRejectedValueOnce(new Error('no database'));
+        jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
+        taskLockService.runExclusive.mockImplementation(async (_k, w) => {
+            await w();
+        });
+
+        await service.handleStalledGenerations();
+
+        expect(notificationService.notifyGenerationFailed.mock.calls).toEqual([
+            [{ userId: 'owner-1', workId: 'w-1', workName: 'Work w-1' }],
+            [{ userId: 'owner-1', workId: 'w-2', workName: 'Work w-2' }],
+        ]);
     });
 
     it('does not call updateGenerateStatus for stalled works that are not GENERATING', async () => {

@@ -265,29 +265,33 @@
 
 ## P2.1 — Read-state service
 
-- [ ] **T30 · Reader-state service**
+- [x] **T30 · Reader-state service**
       Create `packages/agent/src/services/knowledge-reader-state.service.ts` with
       `getStatesFor`, `markRead`, `markUnread`, `markFolderRead`, `pin`, `unpin`, `rollupsFor`.
       Implement the 30 s per-user rollup cache and invalidate it on that user's own writes.
       Register in `packages/agent/src/services/knowledge-base.module.ts`.
       **Done:** `markUnread` writes `lastReadRevision = 0` and preserves `lastOpenedAt` so the badge
       is `UPDATED`, never `NEW`; the pin cap of 20 is enforced with a typed error.
+      **As built:** registered in `knowledge-library.module.ts`; no in-process cache, because with
+      several API instances it could show a dot the person just cleared (FR-35 only allows one).
 
-- [ ] **T31 · Wire read state into the library service**
+- [x] **T31 · Wire read state into the library service**
       Modify `packages/agent/src/services/knowledge-library.service.ts` so `list` joins reader
       state to produce `readState` and `pinnedAt` per row, `tree` produces real `hasUnread`
       rollups, and the default sort becomes pinned-first then `revisionAt` descending.
       **Done:** one extra query per list page, not one per row; the pinned group is computed from
       the `(userId, pinnedAt)` index.
+      **As built:** the pinned group is a separate `pinned` list on the first page, so the order,
+      cursor and total of `documents` stay the same for every existing caller.
 
-- [ ] **T32 · Reader-state unit spec** _(parallel with T30)_
+- [x] **T32 · Reader-state unit spec** _(parallel with T30)_
       Create `packages/agent/src/services/__tests__/knowledge-reader-state.service.spec.ts`.
       **Done:** covers the full state machine from [spec §5.1](./spec.md#51-document-read-state--states-and-transitions),
       subtree folder mark-read, actor isolation, the cache and its invalidation, and the pin cap.
 
 ## P2.2 — Read-state API
 
-- [ ] **T33 · Read-state endpoints**
+- [x] **T33 · Read-state endpoints**
       Modify `apps/api/src/knowledge-library/knowledge-library.controller.ts` to add
       `POST/DELETE documents/:docId/pin`, `POST documents/:docId/read`,
       `POST documents/:docId/unread`, and `POST read-all`, with the throttles from
@@ -295,7 +299,7 @@
       **Done:** all four require only view access; none of them writes an activity-log entry
       (spec FR-66); the controller spec asserts both.
 
-- [ ] **T34 · Read-state BFF routes** _(parallel with T33)_
+- [x] **T34 · Read-state BFF routes** _(parallel with T33)_
       Create `apps/web/src/app/api/knowledge/documents/[docId]/pin/route.ts`,
       `.../read/route.ts`, `.../unread/route.ts` and `apps/web/src/app/api/knowledge/read-all/route.ts`,
       each with a `route.unit.spec.ts`.
@@ -303,7 +307,7 @@
 
 ## P2.3 — Read-state UI
 
-- [ ] **T35 · Badges, dots and the dwell hook**
+- [x] **T35 · Badges, dots and the dwell hook**
       Create `apps/web/src/components/knowledge/ReadStateBadge.tsx`,
       `useReadDwell.ts` and `useLibraryRollups.ts`. Wire them into `LibraryDocumentRow`,
       `LibraryFolderRail` and the workbench header.
@@ -311,7 +315,7 @@
       fires exactly once per (document, revision) and is cancelled on unmount; rollup dots animate
       in and never shift layout.
 
-- [ ] **T36 · Mark-read affordances and undo**
+- [x] **T36 · Mark-read affordances and undo**
       Add **Mark as read**, **Mark as unread**, **Mark folder as read** (with a 10 s undo) and the
       pin control to `LibraryDocumentRow`, the folder context menu and the workbench header, with
       the keyboard bindings from [spec §6.12](./spec.md#612-keyboard-affordances).
@@ -434,6 +438,11 @@ tokens }`. Apply the same helper in
       Create `packages/agent/src/services/__tests__/knowledge-export.service.spec.ts`.
       **Done:** the caps in [spec §4.6](./spec.md#46-export) each produce the exact message from
       [spec §6.8](./spec.md#68-export-dialog).
+      **Built so far:** the part up to 25 documents, answered at once:
+      `KnowledgeLibraryService.exportArchive` with `kb-archive-export.ts` next to it (folder tree,
+      equal names, `MISSING.txt`, view access per document, the 200 MB cap). It reads the stored
+      body, as the single export does. Over 25 documents it is refused with a sentence that says to
+      choose fewer; the dispatch above that is open.
 
 - [ ] **T51 · Dispatcher symbol and binding**
       Add `KNOWLEDGE_EXPORT_DISPATCHER` to `packages/agent/src/tasks/_tasks-symbols.ts`; create
@@ -459,6 +468,8 @@ tokens }`. Apply the same helper in
       `packages/agent/src/notifications/notification.service.ts` with a link expiring after
       `KB_EXPORT_LINK_TTL_HOURS`. Create the BFF routes
       `apps/web/src/app/api/knowledge/export/route.ts` and `export/[jobId]/route.ts`.
+      **Built so far:** `POST api/knowledge/documents/export` and its BFF route for the part of T50
+      that is answered at once. The background endpoint, the poll and the notification are open.
       **Done:** an expired link returns the exact `exportLinkExpired` copy; a missing storage plugin
       returns `503` naming the missing **capability**, never a plugin id.
 
@@ -466,6 +477,9 @@ tokens }`. Apply the same helper in
       Create `apps/web/src/components/knowledge/LibraryExportDialog.tsx` implementing
       [spec §6.8](./spec.md#68-export-dialog), including the queued / ready / partial toasts and the
       two over-cap messages.
+      **Built so far:** no dialog: **Download** in the selection bar and **Download folder** in the
+      folder menu start the download at once. The dialog belongs to the options that need one
+      (format, archived documents, original files, a background export).
       **Done:** all six export states render with the exact copy.
 
 - [ ] **T55 · Document-render capability**

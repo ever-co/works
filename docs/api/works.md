@@ -13,13 +13,14 @@ All endpoints require [authentication](./authentication.md).
 
 ## Work CRUD
 
-| Method | Endpoint                | Description                                     |
-| ------ | ----------------------- | ----------------------------------------------- |
-| `GET`  | `/api/works`            | List works (supports `?search=` and pagination) |
-| `POST` | `/api/works`            | Create a new work                               |
-| `GET`  | `/api/works/:id`        | Get a work by ID                                |
-| `PUT`  | `/api/works/:id`        | Update a work                                   |
-| `POST` | `/api/works/:id/delete` | Delete a work, and its repositories on request  |
+| Method | Endpoint                 | Description                                                           |
+| ------ | ------------------------ | --------------------------------------------------------------------- |
+| `GET`  | `/api/works`             | List works (supports `?search=`, `?organizationId=` and pagination)   |
+| `POST` | `/api/works`             | Create a new work                                                     |
+| `GET`  | `/api/works/:id`         | Get a work by ID                                                      |
+| `GET`  | `/api/works/:id/metrics` | The numbers on the tiles of the Overview tab that the platform counts |
+| `PUT`  | `/api/works/:id`         | Update a work                                                         |
+| `POST` | `/api/works/:id/delete`  | Delete a work, and its repositories on request                        |
 
 ### Repository Names
 
@@ -117,7 +118,7 @@ curl -X POST http://localhost:3100/api/works/:id/generate \
 | `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk                                 |
 | `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items                                       |
 
-A new item never replaces another one. When its slug is taken it gets the next free one, for example `atlas-2`, and the answer carries it in `item_slug`. The same name with the same `source_url` is the same item and is written again. In a blog, website or knowledge base Work `source_url` can be left out: the item then links to its own page on the site. `update-item` changes the fields you send of one item: `name` (the slug stays), `description`, `categories`, `source_url`, `brand`, `brand_logo_url`, `images`, `tags` (`images` and `tags` are whole lists, an empty one removes them all), `collection` (the id of one the Work has), `price` (in a store), `markdown`, `featured` and `order`; an empty `brand`, `brand_logo_url`, `price` or `collection` removes it. To write a whole item over, send it to `submit-item` again, with its `slug` and `replace_existing: true` when its name or `source_url` changes too. It takes a `collection` too, the id of one the Work has. What you leave out (tags, brand, images, collection, order, featured, price, the article) stays as it is, and so do the fields the route does not take: the relations, badges and any key of your template. An empty list (`tags: []`) removes the tags or the images, and `null` removes the value of any field you can leave out except the collection, which `update-item` takes away. An article that is removed becomes the short text a new item gets, and when a screenshot provider is on, a new picture is taken for an item without images. The answer says in `replaced` whether an item was written over.
+A new item never replaces another one. When its slug is taken it gets the next free one, for example `atlas-2`, and the answer carries it in `item_slug`. The same name with the same `source_url` is the same item and is written again. In a blog, website or knowledge base Work `source_url` can be left out: the item then links to its own page on the site. `update-item` changes the fields you send of one item: `name` (the slug stays), `description`, `categories`, `source_url`, `brand`, `brand_logo_url`, `images`, `tags` (`images` and `tags` are whole lists, an empty one removes them all), `collection` (the id of one the Work has), `price` (in a store), `markdown`, `featured` and `order`; an empty `brand`, `brand_logo_url`, `price` or `collection` removes it. The fields an update gives another value are listed in the item's `edited_fields`, which the answer carries: a generation run leaves them as they are. To write a whole item over, send it to `submit-item` again, with its `slug` and `replace_existing: true` when its name or `source_url` changes too. It takes a `collection` too, the id of one the Work has. What you leave out (tags, brand, images, collection, order, featured, price, the article) stays as it is, and so do the fields the route does not take: the relations, badges and any key of your template. An empty list (`tags: []`) removes the tags or the images, and `null` removes the value of any field you can leave out except the collection, which `update-item` takes away. An article that is removed becomes the short text a new item gets, and when a screenshot provider is on, a new picture is taken for an item without images. The answer says in `replaced` whether an item was written over.
 
 ### Fill Item Relations
 
@@ -131,6 +132,19 @@ curl -X POST http://localhost:3100/api/works/:id/fill-relations \
 ```
 
 All fields are optional: `item_slugs` (only these items), `mode` (`missing`, the default, reads items without relations; `all` also reads items that have some) and `limit` (the most items to read). It answers `202` with `{ "status": "started", "message": "..." }` and runs in the background; the work's activity log shows the result. Returns `409` while the work is generating or another fill of it runs.
+
+### Capture Item Images
+
+`POST /api/works/:id/bulk-capture-images` takes a screenshot of each item's source page and saves it on the item, in one commit per 20 items.
+
+```bash
+curl -X POST http://localhost:3100/api/works/:id/bulk-capture-images \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "mode": "missing", "background": true }'
+```
+
+`mode` is `missing` (items without an image) or `all` (every item; the new image goes in front of the ones it has), and `itemSlugs` narrows it to some items. Without `background` the request waits and answers a result per item, with `savedCount` for the images that are on their items now. With `background: true` it answers `202` with `{ "status": "started", "message": "...", "activityId": "..." }`: that entry of the activity log shows the result when the run ends (`GET /api/activity-log/:id`). That form returns `400` with the code `NO_SCREENSHOT_PLUGIN` when no screenshot plugin is on, and `409` while the work is generating or another capture of it runs.
 
 ## Repository Operations
 

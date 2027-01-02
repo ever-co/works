@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { isValidRedirectUrl } from '@/lib/utils/url';
 import {
     CREATE_WORK_DRAFT_STORAGE_KEY,
+    addressWithoutLogin,
     clearCreateWorkDraft,
     createWorkReturnPath,
     draftFieldsFor,
@@ -59,7 +60,7 @@ describe('parseCreateWorkDraft', () => {
         ['nothing', null],
         ['broken JSON', '{'],
         ['an array', '[]'],
-        ['an unknown form', JSON.stringify({ form: 'import', fields: {} })],
+        ['an unknown form', JSON.stringify({ form: 'campaign', fields: {} })],
         ['fields that are not an object', JSON.stringify({ form: 'repository', fields: 'x' })],
     ])('answers null for %s', (_label, raw) => {
         expect(parseCreateWorkDraft(raw)).toBeNull();
@@ -93,6 +94,22 @@ describe('draft fields', () => {
         expect(draftFlag(draft.fields, 'organization')).toBe(true);
         expect(draftFlag(draft.fields, 'workName')).toBeUndefined();
         expect(draftText(null, 'workName')).toBeUndefined();
+    });
+});
+
+describe('addressWithoutLogin', () => {
+    it.each([
+        ['https://github.com/a/b', 'https://github.com/a/b'],
+        [' https://github.com/a/b ', 'https://github.com/a/b'],
+        ['https://me:secret@github.com/a/b.git', 'https://github.com/a/b.git'],
+        ['https://secret@github.com/a/b', 'https://github.com/a/b'],
+        ['me:secret@github.com/a/b', 'github.com/a/b'],
+        ['https://github.com/a/b?access_token=secret', 'https://github.com/a/b'],
+        ['https://github.com/a/b#secret', 'https://github.com/a/b'],
+        ['https://me:sec/ret@github.com/a/b', ''],
+        ['', ''],
+    ])('keeps %j as %j', (typed, kept) => {
+        expect(addressWithoutLogin(typed)).toBe(kept);
     });
 });
 

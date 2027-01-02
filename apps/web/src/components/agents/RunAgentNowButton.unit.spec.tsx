@@ -23,6 +23,7 @@ vi.mock('sonner', () => ({
 vi.mock('@/app/actions/agents', () => ({ runAgentNowAction: runNowMock }));
 vi.mock('@/lib/hooks/use-agent-run-end', () => ({ useAgentRunEnd: runEndMock }));
 
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 import { RunAgentNowButton } from './RunAgentNowButton';
 
 function runButton() {
@@ -140,12 +141,19 @@ describe('RunAgentNowButton', () => {
         expect(runButton()).toBeEnabled();
     });
 
-    it('falls back to a generic message when the action itself fails', async () => {
-        runNowMock.mockRejectedValueOnce(new Error('network'));
+    it('offers to look for the run when no answer arrives', async () => {
+        const openTab = vi.spyOn(window, 'open').mockReturnValue(null);
+        runNowMock.mockRejectedValueOnce(lostConnection());
         render(<RunAgentNowButton agentId="agent-1" status="active" />);
 
         fireEvent.click(runButton());
 
-        await waitFor(() => expect(toastError).toHaveBeenCalledWith('runFailed'));
+        await waitFor(() => expect(toastError).toHaveBeenCalled());
+        const [text, options] = toastError.mock.calls[0];
+        expect(text).toBe('noAnswerToChange');
+        expect(options.description).toBe('mayHaveStarted');
+        options.action.onClick();
+        expect(openTab).toHaveBeenCalledWith('/agents/agent-1/activity', '_blank', 'noopener');
+        expect(runNowMock).toHaveBeenCalledTimes(1);
     });
 });

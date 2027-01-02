@@ -58,6 +58,34 @@ export interface EmailAttachment {
 	readonly cid?: string;
 }
 
+/** Why the platform did not keep a file of an inbound message, and how large it was. */
+export interface EmailAttachmentLeftOut {
+	readonly size: number;
+	readonly reason: string;
+}
+
+/**
+ * An attachment of an inbound message. A file the platform could not keep (too
+ * large, or one too many) is still named: its `content` is empty and `leftOut`
+ * says why, so the Agent and the people reading the message know it was sent.
+ */
+export interface EmailInboundAttachment extends EmailAttachment {
+	readonly leftOut?: EmailAttachmentLeftOut;
+}
+
+/**
+ * A `multipart/form-data` inbound webhook reaches the plugin as a JSON raw
+ * body: every text field under its own name, and the files as a list of
+ * {@link EmailInboundWebhookFile} under this key.
+ */
+export const EMAIL_INBOUND_WEBHOOK_FILES_KEY = 'multipart-files';
+
+/** One file of a `multipart/form-data` inbound webhook. */
+export interface EmailInboundWebhookFile extends EmailInboundAttachment {
+	/** Name of the form field that carried the file (`attachment-1`). */
+	readonly field: string;
+}
+
 /**
  * Canonical send input — handed to every outbound plugin. The
  * facade fills `messageRef` (idempotency key) and resolves
@@ -124,10 +152,15 @@ export interface EmailInboundMessage {
 	 * never used for routing.
 	 */
 	readonly cc?: readonly string[];
+	/**
+	 * `Reply-To` mailboxes, bare: where the sender wants answers to go. Absent when the message
+	 * names none, and an answer then goes to `from`. Sender-written, like every other field.
+	 */
+	readonly replyTo?: readonly string[];
 	readonly subject: string;
 	readonly bodyText: string;
 	readonly bodyHtml?: string;
-	readonly attachments?: readonly EmailAttachment[];
+	readonly attachments?: readonly EmailInboundAttachment[];
 	readonly receivedAt: Date;
 	/** Provider-specific metadata (spam score, DKIM result, …). */
 	readonly metadata: Readonly<Record<string, unknown>>;
@@ -152,6 +185,42 @@ export const EMAIL_MESSAGE_ID_MAX_LENGTH = 255;
 
 /** Most `References` ids kept per message — the newest ones. */
 export const EMAIL_REFERENCES_MAX_IDS = 50;
+
+/** Most `Reply-To` mailboxes kept per message — the first ones. */
+export const EMAIL_REPLY_TO_MAX_ADDRESSES = 10;
+
+/** RFC 5321: the longest mailbox a server takes. */
+const EMAIL_ADDRESS_MAX_LENGTH = 254;
+
+/** Characters that end a bare mailbox, or make it two. */
+const NOT_IN_BARE_ADDRESS = /[\s<>,;"\p{Cc}]/u;
+
+/** `maria@example.com`: one `@`, something before it and a dotted domain after it. */
+function isBareEmailAddress(address: string): boolean {
+	if (address.length > EMAIL_ADDRESS_MAX_LENGTH) return false;
+	if (NOT_IN_BARE_ADDRESS.test(address)) return false;
+	const [mailbox, domain, ...rest] = address.split('@');
+	const hasBothParts = Boolean(mailbox) && Boolean(domain);
+	if (!hasBothParts || rest.length > 0) return false;
+	return domain.includes('.') && !domain.startsWith('.') && !domain.endsWith('.');
+}
+
+/**
+ * The `Reply-To` mailboxes an answer can go to: each once, at most
+ * {@link EMAIL_REPLY_TO_MAX_ADDRESSES}. The header is sender-written, so what is no plain address is
+ * left out; an empty list means that the answer goes to the sender.
+ */
+export function replyToAddresses(addresses: readonly string[] | undefined): string[] {
+	const kept = new Map<string, string>();
+	for (const written of addresses ?? []) {
+		const address = written.trim();
+		const key = address.toLowerCase();
+		if (!isBareEmailAddress(address) || kept.has(key)) continue;
+		kept.set(key, address);
+		if (kept.size === EMAIL_REPLY_TO_MAX_ADDRESSES) break;
+	}
+	return [...kept.values()];
+}
 
 /**
  * Normalize one RFC 5322 `msg-id` to the bare form the platform stores and

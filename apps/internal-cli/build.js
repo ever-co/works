@@ -120,7 +120,7 @@ async function buildCLI() {
         version: currentPackageJson.version,
         description: 'Ever Works CLI - Open Work Builder Platform Command Line Interface',
         author: AUTHOR,
-        license: 'UNLICENSED',
+        license: currentPackageJson.license,
         homepage: 'https://ever.works',
         repository: {
             type: 'git',

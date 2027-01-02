@@ -203,6 +203,23 @@ describe('NotificationRepository', () => {
             });
         });
 
+        it.each([
+            [{}, false],
+            [{ silentOnly: true }, true],
+            [{ silentOnly: true, includeSilent: true }, true],
+        ])('asks for the right side of the muted rows with %j', async (options, isSilent) => {
+            const { chain, fns } = buildChain<Notification[]>('getMany', []);
+            repository.createQueryBuilder.mockReturnValueOnce(
+                chain as unknown as SelectQueryBuilder<Notification>,
+            );
+
+            await service.findByUserId('u1', options);
+
+            expect(fns.andWhere).toHaveBeenCalledWith('notification.isSilent = :isSilent', {
+                isSilent,
+            });
+        });
+
         it('honours undismissedOnly:false (omits the isDismissed clause)', async () => {
             const { chain, fns } = buildChain<Notification[]>('getMany', []);
             repository.createQueryBuilder.mockReturnValueOnce(

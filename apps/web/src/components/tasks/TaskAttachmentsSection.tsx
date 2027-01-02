@@ -8,6 +8,7 @@ import {
 } from '@/components/common/EntityAttachmentsSection';
 import { cn } from '@/lib/utils/cn';
 import { attachUploadAction, detachAttachmentAction } from '@/app/actions/tasks';
+import { uploadWorkFile } from '@/lib/api/uploads';
 import type { TaskAttachmentRole, TaskAttachmentRow } from '@/lib/api/tasks';
 
 interface Props {
@@ -15,6 +16,8 @@ interface Props {
     workId?: string | null;
     initial: TaskAttachmentRow[];
     initialError?: string | null;
+    /** The API takes and removes files of a Task for its owner only. */
+    canChange?: boolean;
 }
 
 /**
@@ -39,8 +42,15 @@ interface Props {
  * Tasks without a Work can't own attachments at all, so the drop zone
  * is replaced by the `attachmentsWorkOnly` explainer.
  */
-export function TaskAttachmentsSection({ taskId, workId, initial, initialError = null }: Props) {
+export function TaskAttachmentsSection({
+    taskId,
+    workId,
+    initial,
+    initialError = null,
+    canChange = true,
+}: Props) {
     const t = useTranslations('dashboard.tasksPage.detail');
+    const tAccess = useTranslations('dashboard.tasksPage.partAccess');
     // Which side of the Task the NEXT attachment lands on. `initial` is
     // the default (input material the requester brings); `result` marks a
     // worked output and is what puts the corner chip on the tile. Without
@@ -51,6 +61,11 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
     const downloadUrl = (uploadId: string): string | null =>
         workId ? `/api/works/${workId}/kb/uploads/${uploadId}/download` : null;
 
+    const openUrl = (row: TaskAttachmentRow): string | null => {
+        if (row.canOpen === false) return null;
+        return row.upload?.downloadUrl ?? downloadUrl(row.uploadId);
+    };
+
     // Task rows nest their joined upload metadata under `upload`; the
     // shared panel reads it flat, so normalize on the way in.
     const toTile = (row: TaskAttachmentRow): EntityAttachmentRow => ({
@@ -60,7 +75,7 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
         filename: row.filename ?? row.upload?.filename ?? null,
         mimeType: row.upload?.contentType ?? null,
         sizeBytes: row.upload?.sizeBytes ?? null,
-        url: row.upload?.downloadUrl ?? downloadUrl(row.uploadId),
+        url: openUrl(row),
         // Role chip: `result` marks agent/worked output; the default
         // `initial` role is the unmarked common case (no chip noise).
         badge: row.role === 'result' ? t('attachmentRoleResult') : null,
@@ -70,23 +85,14 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
         if (!workId) {
             throw new Error('Attachments are available for Work-scoped tasks.');
         }
-        const form = new FormData();
-        form.append('file', file);
-        // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
-        const resp = await fetch(`/api/works/${workId}/kb/uploads`, {
-            method: 'POST',
-            body: form,
-        });
-        if (!resp.ok) {
-            const text = await resp.text().catch(() => '');
-            throw new Error(text || `Upload failed (${resp.status})`);
-        }
-        const body = (await resp.json()) as { id?: string; upload?: { id?: string } };
-        const uploadId = body.upload?.id ?? body.id;
-        if (!uploadId) {
-            throw new Error('Upload succeeded but response missing upload id.');
-        }
-        return { id: uploadId, url: downloadUrl(uploadId) ?? undefined };
+        return uploadWorkFile(workId, file);
+    };
+
+    const readOnlyNote = (): string | undefined => {
+        if (initialError) return undefined;
+        if (initial.length === 0) return tAccess('noFiles');
+        if (initial.some((row) => row.canOpen === false)) return tAccess('fileNames');
+        return undefined;
     };
 
     const ROLE_LABEL: Record<TaskAttachmentRole, string> = {
@@ -96,7 +102,7 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
 
     return (
         <div className="space-y-2">
-            {workId && (
+            {workId && canChange && (
                 <div
                     role="radiogroup"
                     aria-label={t('attachmentAttachAs')}
@@ -117,7 +123,7 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
                                 'px-2 py-0.5 text-[11px] font-medium rounded border transition-colors',
                                 role === value
                                     ? 'border-primary bg-primary/10 text-primary'
-                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:hover:text-text-dark',
+                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark',
                             )}
                         >
                             {ROLE_LABEL[value]}
@@ -135,6 +141,8 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
                 uploader={uploader}
                 disabled={!workId}
                 disabledMessage={t('attachmentsWorkOnly')}
+                readOnly={!canChange}
+                readOnlyNote={readOnlyNote()}
                 agentHint="task"
                 testId="task-attachments"
             />

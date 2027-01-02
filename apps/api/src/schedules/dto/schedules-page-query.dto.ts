@@ -4,44 +4,40 @@ import {
     IsBoolean,
     IsIn,
     IsInt,
+    IsISO8601,
     IsOptional,
     IsString,
     IsUUID,
     Max,
     MaxLength,
     Min,
+    ValidateIf,
 } from 'class-validator';
-import type { ScheduleStatus } from '@ever-works/agent/schedules';
+import type {
+    SCHEDULE_PAUSE_ALL_WORD,
+    ScheduleBreakerScopeKind,
+    ScheduleStatus,
+} from '@ever-works/agent/schedules';
 import { ScheduleQueryDto } from './schedules-query.dto';
 
 const STATUSES = ['active', 'paused', 'disabled', 'error', 'ended'] as const;
 const HEALTH = ['ok', 'never-runs'] as const;
+const BREAKER_SCOPES: readonly ScheduleBreakerScopeKind[] = ['workspace', 'agent'];
+/** Written out: importing the value would load the whole agent package with this file. */
+const PAUSE_ALL_WORD: typeof SCHEDULE_PAUSE_ALL_WORD = 'PAUSE';
 
 /**
- * Query for `GET /api/schedules/page`. Extends the flat list's filters (so
- * `sourceType`, `entityKind` and `enabledOnly` mean exactly the same thing on
- * both endpoints) with paging and the workspace filters. Validated by the
+ * The filters of the Schedules page, the same for its list and its calendar.
+ * Extends the flat list's filters (so `sourceType`, `entityKind` and
+ * `enabledOnly` mean exactly the same thing on every endpoint) with the
+ * workspace filters. Validated by the
  * global ValidationPipe with `forbidNonWhitelisted`, so an unknown parameter
  * is a 400 rather than a silently ignored typo.
  *
  * There is deliberately no parameter naming a user, Organization or tenant:
  * scope comes from the session and the active workspace only.
  */
-export class SchedulePageQueryDto extends ScheduleQueryDto {
-    @ApiPropertyOptional({ description: 'Opaque cursor from the previous page' })
-    @IsOptional()
-    @IsString()
-    @MaxLength(512)
-    cursor?: string;
-
-    @ApiPropertyOptional({ minimum: 1, maximum: 50, default: 50 })
-    @IsOptional()
-    @Type(() => Number)
-    @IsInt()
-    @Min(1)
-    @Max(50)
-    limit?: number;
-
+export class ScheduleWorkspaceQueryDto extends ScheduleQueryDto {
     @ApiPropertyOptional({ description: 'Only Schedules this Agent would run' })
     @IsOptional()
     @IsUUID()
@@ -57,12 +53,60 @@ export class SchedulePageQueryDto extends ScheduleQueryDto {
     @IsIn(HEALTH)
     health?: (typeof HEALTH)[number];
 
+    @ApiPropertyOptional({
+        type: Boolean,
+        description:
+            'When true, only Schedules that stopped without a person: after failures, because of the plan, or because their source could not be read',
+    })
+    @IsOptional()
+    @Transform(({ value }) => {
+        if (value === 'true') return true;
+        if (value === 'false') return false;
+        return value;
+    })
+    @IsBoolean()
+    stoppedOnly?: boolean;
+
     @ApiPropertyOptional({ description: 'Matches the Schedule name, cadence and Agent name' })
     @IsOptional()
     @IsString()
     @MaxLength(120)
     @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
     q?: string;
+}
+
+/** Query for `GET /api/schedules/page`: the filters, and which page. */
+export class SchedulePageQueryDto extends ScheduleWorkspaceQueryDto {
+    @ApiPropertyOptional({ description: 'Opaque cursor from the previous page' })
+    @IsOptional()
+    @IsString()
+    @MaxLength(512)
+    cursor?: string;
+
+    @ApiPropertyOptional({ minimum: 1, maximum: 50, default: 50 })
+    @IsOptional()
+    @Type(() => Number)
+    @IsInt()
+    @Min(1)
+    @Max(50)
+    limit?: number;
+}
+
+/** Query for `GET /api/schedules/calendar`: the same filters, and the window. */
+export class ScheduleCalendarQueryDto extends ScheduleWorkspaceQueryDto {
+    @ApiProperty({
+        format: 'date-time',
+        description: 'Start of the window, with its offset or Z. Midnight in your time zone.',
+    })
+    @IsISO8601({ strict: true, strictSeparator: true })
+    from!: string;
+
+    @ApiProperty({
+        format: 'date-time',
+        description: 'End of the window, not included. At most 92 days after `from`.',
+    })
+    @IsISO8601({ strict: true, strictSeparator: true })
+    to!: string;
 }
 
 /**
@@ -101,6 +145,33 @@ export class PauseScheduleDto {
     @IsOptional()
     @IsBoolean()
     acknowledgeMissionPause?: boolean;
+}
+
+/** Which schedules a pause of everything covers. */
+export class ScheduleBreakerScopeDto {
+    @ApiProperty({
+        enum: BREAKER_SCOPES,
+        description: 'The whole workspace, or the schedules of one agent with its heartbeat.',
+    })
+    @IsIn(BREAKER_SCOPES)
+    scope!: ScheduleBreakerScopeKind;
+
+    @ApiPropertyOptional({ format: 'uuid', description: 'Required for the scope `agent`.' })
+    @ValidateIf((body: ScheduleBreakerScopeDto) => body.scope === 'agent')
+    @IsUUID()
+    agentId?: string;
+}
+
+/** Body of `POST /api/schedules/disable-all`. */
+export class DisableAllSchedulesDto extends ScheduleBreakerScopeDto {
+    @ApiPropertyOptional({
+        enum: [PAUSE_ALL_WORD],
+        description: 'The typed word. Required for the scope `workspace`.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(16)
+    confirm?: string;
 }
 
 export class ReassignScheduleDto {

@@ -1,14 +1,20 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import type { SkillCaptureStatus, SkillOpenRepair } from '@ever-works/contracts';
 import {
     skillsAPI,
+    type CaptureSkillInput,
+    type RepairSkillInput,
     type Skill,
     type SkillBinding,
+    type SkillBindingUse,
     type SkillFrontmatter,
     type SkillOwnerType,
     type SkillBindingTargetType,
+    type SkillRepairAnswer,
 } from '@/lib/api/skills';
+import { loadWorkSkills, type WorkSkills } from '@/lib/api/work-skills';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 
@@ -153,6 +159,37 @@ export async function saveSkillCommandAction(
     }
 }
 
+export type SkillUpdateRefusal = 'changedMeanwhile' | 'upToDate';
+
+export type UpdateSkillFromCatalogResult =
+    | { success: true; title: string; version: string }
+    | { success: false; reason: SkillUpdateRefusal };
+
+function updateRefusalOf(error: unknown): SkillUpdateRefusal | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.code === 'skill_changed_meanwhile') return 'changedMeanwhile';
+    if (error.code === 'skill_up_to_date') return 'upToDate';
+    return null;
+}
+
+/** Installs the newer catalog version. A refusal comes back as a value, like in `saveSkillCommandAction`. */
+export async function updateSkillFromCatalogAction(
+    id: string,
+    seenContentHash: string,
+): Promise<UpdateSkillFromCatalogResult> {
+    try {
+        const { title, version } = await skillsAPI.updateFromCatalog(id, seenContentHash);
+        revalidatePath('/skills');
+        revalidatePath('/agents');
+        revalidatePath(`/skills/${id}`);
+        return { success: true, title, version };
+    } catch (error) {
+        const reason = updateRefusalOf(error);
+        if (!reason) throw error;
+        return { success: false, reason };
+    }
+}
+
 export async function deleteSkillAction(id: string): Promise<{ deleted: true }> {
     const res = await skillsAPI.remove(id);
     revalidatePath('/skills');
@@ -175,11 +212,165 @@ export async function createBindingAction(
     return res;
 }
 
+export type AttachSkillResult =
+    { success: true; binding: SkillBinding } | { success: false; reason: 'alreadyAttached' };
+
+/** Attaches a Skill. A refusal comes back as a value, like in `saveSkillCommandAction`. */
+export async function attachSkillAction(
+    skillId: string,
+    body: Parameters<typeof createBindingAction>[1],
+): Promise<AttachSkillResult> {
+    try {
+        const binding = await createBindingAction(skillId, body);
+        return { success: true, binding };
+    } catch (error) {
+        const isAttached =
+            error instanceof ApiResponseError && error.code === 'skill_already_attached';
+        if (!isAttached) throw error;
+        return { success: false, reason: 'alreadyAttached' };
+    }
+}
+
+export async function loadWorkSkillsAction(workId: string): Promise<WorkSkills> {
+    return loadWorkSkills(workId);
+}
+
+export async function updateBindingAction(
+    bindingId: string,
+    use: Partial<SkillBindingUse>,
+): Promise<SkillBinding> {
+    const res = await skillsAPI.updateBinding(bindingId, use);
+    revalidatePath(`/skills/${res.skillId}`);
+    return res;
+}
+
 export async function deleteBindingAction(bindingId: string): Promise<{ deleted: true }> {
     const res = await skillsAPI.deleteBinding(bindingId);
     revalidatePath('/skills');
     revalidatePath('/agents');
     return res;
+}
+
+// ── A Skill drafted from a finished run ──────────────────────────
+
+export type SkillCaptureRefusal = 'runNotCompleted' | 'tooMany';
+
+export type CaptureSkillResult =
+    { success: true; status: SkillCaptureStatus } | { success: false; reason: SkillCaptureRefusal };
+
+function captureRefusalOf(error: unknown): SkillCaptureRefusal | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.statusCode === 429) return 'tooMany';
+    if (error.code === 'runNotCompleted') return 'runNotCompleted';
+    return null;
+}
+
+/** Asks for the draft. A refusal comes back as a value, like in `createCustomSkillAction`. */
+export async function captureSkillFromRunAction(
+    input: CaptureSkillInput,
+): Promise<CaptureSkillResult> {
+    try {
+        const status = await skillsAPI.captureFromRun(input);
+        revalidatePath('/agents');
+        return { success: true, status };
+    } catch (error) {
+        const reason = captureRefusalOf(error);
+        if (!reason) throw error;
+        return { success: false, reason };
+    }
+}
+
+export async function skillCaptureStatusAction(runId: string): Promise<SkillCaptureStatus | null> {
+    return skillsAPI.captureStatus(runId);
+}
+
+export type AcceptSkillResult = { success: true } | { success: false; reason: 'stillDrafting' };
+
+export async function acceptSkillDraftAction(id: string): Promise<AcceptSkillResult> {
+    try {
+        await skillsAPI.accept(id);
+    } catch (error) {
+        const code = error instanceof ApiResponseError ? error.code : undefined;
+        if (code === 'stillDrafting') return { success: false, reason: 'stillDrafting' };
+        // Somebody accepted it a moment ago, in another tab: the page only has to be read again.
+        if (code !== 'notProposed') throw error;
+    }
+    revalidatePath('/skills');
+    revalidatePath('/agents');
+    revalidatePath(`/skills/${id}`);
+    return { success: true };
+}
+
+// ── Repairing a Skill no run can use ─────────────────────────────
+
+export async function listSkillBindingsAction(skillId: string): Promise<SkillBinding[]> {
+    return skillsAPI.listBindings(skillId);
+}
+
+export type SkillRepairRefusal =
+    'alreadyAttached' | 'nothingToRepair' | 'notAllowed' | 'notFound' | 'tooMany';
+
+export type RepairSkillResult =
+    | { success: true; repair: SkillRepairAnswer }
+    | { success: false; reason: SkillRepairRefusal }
+    | { success: false; reason: 'repairInProgress'; openRepair: SkillOpenRepair | null };
+
+const REPAIR_REFUSALS_BY_CODE: Record<string, SkillRepairRefusal> = {
+    bindingExists: 'alreadyAttached',
+    nothingToRepair: 'nothingToRepair',
+};
+
+const REPAIR_REFUSALS_BY_STATUS: Record<number, SkillRepairRefusal> = {
+    403: 'notAllowed',
+    404: 'notFound',
+    429: 'tooMany',
+};
+
+function openRepairIn(details: Record<string, unknown> | undefined): SkillOpenRepair | null {
+    const fields: Record<string, unknown> = details ?? {};
+    const { taskId, taskSlug, agentId, agentName, openedAt, openedById } = fields;
+    if (typeof taskId !== 'string' || typeof openedAt !== 'string') return null;
+    return {
+        taskId,
+        taskSlug: String(taskSlug ?? ''),
+        agentId: typeof agentId === 'string' ? agentId : null,
+        agentName: typeof agentName === 'string' ? agentName : null,
+        openedAt,
+        openedById: String(openedById ?? ''),
+    };
+}
+
+function repairRefusalOf(error: unknown): RepairSkillResult | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.code === 'repairInProgress') {
+        return {
+            success: false,
+            reason: 'repairInProgress',
+            openRepair: openRepairIn(error.details),
+        };
+    }
+    const byCode = REPAIR_REFUSALS_BY_CODE[error.code ?? ''];
+    const reason = byCode ?? REPAIR_REFUSALS_BY_STATUS[error.statusCode];
+    if (!reason) return null;
+    return { success: false, reason };
+}
+
+/** Repairs a Skill. A refusal comes back as a value, like in `createCustomSkillAction`. */
+export async function repairSkillAction(
+    id: string,
+    input: RepairSkillInput,
+): Promise<RepairSkillResult> {
+    try {
+        const repair = await skillsAPI.repair(id, input);
+        revalidatePath('/skills');
+        revalidatePath('/agents');
+        revalidatePath(`/skills/${id}`);
+        return { success: true, repair };
+    } catch (error) {
+        const refusal = repairRefusalOf(error);
+        if (!refusal) throw error;
+        return refusal;
+    }
 }
 
 // ── Skill files (companion files) ────────────────────────────────

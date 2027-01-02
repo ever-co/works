@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils/cn';
 import { CatalogPager } from '@/components/catalog/CatalogPager';
 import { WorkflowList } from '@/components/catalog/WorkflowList';
 import { WorkflowRunTrace } from '@/components/catalog/WorkflowRunTrace';
+import { WorkflowStepAgents } from '@/components/catalog/WorkflowStepAgents';
 import {
     WORKFLOW_RUNS_PAGE_SIZE,
     catalogHref,
@@ -16,6 +17,7 @@ import {
     parseCatalogOffset,
     runForWorkflow,
 } from '@/components/catalog/workflow-pages';
+import { agentStepsOf } from '@/components/catalog/workflow-step-agents';
 import { workflowsAPI } from '@/lib/api/workflows';
 import { TextArrow } from '@/components/ui/text-arrow';
 
@@ -58,6 +60,7 @@ export default async function CatalogWorkflowPage({
         throw new Error(workflowResult.message);
     }
     const workflow = workflowResult.data;
+    const agentSteps = agentStepsOf(workflow.graph);
     const runs = runsResult.ok ? runsResult.data.items : [];
     const requestedRun = firstSearchParam(query.run);
     const requestedRunId = isCatalogUuid(requestedRun) ? requestedRun : null;
@@ -114,11 +117,16 @@ export default async function CatalogWorkflowPage({
                         nodeCount: workflow.graph?.nodes?.length ?? 0,
                         runCount: workflow.runCount ?? 0,
                         lastRunAt: workflow.lastRunAt ?? null,
+                        activeRun: workflow.activeRun ?? null,
                     },
                 ]}
             />
 
-            <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
+            {agentSteps.length > 0 && (
+                <WorkflowStepAgents workflowId={workflow.id} steps={agentSteps} />
+            )}
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
                 <section aria-labelledby="workflow-run-history" className="space-y-2">
                     <h2 id="workflow-run-history" className="text-sm font-semibold">
                         {t('history')}

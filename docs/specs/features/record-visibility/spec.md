@@ -134,8 +134,14 @@ principal reads every row in its pinned orgs with `visibility` `team` or `organi
   `shared` = rows the caller does not own but takes part in or reaches through a Team / Work; `organization` = every
   readable row of the active organization, own rows included.
 - **Get by id:** a new `getReadable` (tasks, goals, missions, ideas, agents) answers the owner exactly as before, then
-  falls back to `visibleTo`. Only the `GET /:id` routes use it: **every write route keeps its owner-only gate**
+  falls back to `visibleTo`. Only reads use it: **every write route keeps its owner-only gate**
   (`getOne` / `getForUser` / `requireOwned`), several of which other routes use as an ownership check.
+- **The parts of a task** (its sub-tasks, attachments, links, people, chat, settled decisions, pull request status) are
+  read with the same `getReadable`. A part that shows the task's Work (`spend`, `cost`, `diff`, `delivery`) also asks
+  that the reader owns or is a member of that Work (`getReadableWithWork`), like the Work's own spending and pull
+  requests; any other reader gets 403 `TASK_PART_NEEDS_WORK`. The `diff` is read with the reader's own connection to
+  the git provider, so nobody sees code their account cannot open. A sub-task or follow-up the reader may not read is left
+  out. `run-candidates` and `escalations` serve actions of the owner and stay theirs.
 - **Writes (§4):** a task's user assignees, approvers and reviewers may transition it (watchers and other readers get
   403); anyone who can read a task may list and post comments, and edit their own; a non-owner's `@agent` mention is
   kept on the message but never dispatches a run (no spend, no agent work on somebody else's task).

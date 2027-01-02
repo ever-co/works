@@ -5,7 +5,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { requireAuth } from '../auth';
 import { getHttpClient } from '../../services/http-client';
-import { handleCliError } from '../../utils/error';
+import { failCommand } from '../../utils/script-command';
+import { resolveWorkId } from '../work/works';
 
 /**
  * Response from `POST /api/works/:id/kb/uploads`. Mirrors the
@@ -63,13 +64,14 @@ function guessMimeType(filename: string): string {
 
 export const uploadCommand = new Command('upload')
     .description('Upload a source file into the Knowledge Base for a Work')
-    .argument('<workId>', 'Work UUID')
+    .argument('<work>', 'Short name or id of the Work')
     .argument('<filePath>', 'Local file to upload')
     .option('--title <title>', 'Override the resulting KB document title')
     .option('--class <class>', 'Target KB document class for the resulting document')
-    .action(async (workId: string, filePath: string, options) => {
+    .action(async (reference: string, filePath: string, options) => {
         try {
             await requireAuth();
+            const workId = await resolveWorkId(reference);
 
             const absolute = path.resolve(filePath);
             if (!fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) {
@@ -138,7 +140,6 @@ export const uploadCommand = new Command('upload')
                 throw error;
             }
         } catch (error) {
-            handleCliError(error);
-            process.exit(1);
+            failCommand(error);
         }
     });
