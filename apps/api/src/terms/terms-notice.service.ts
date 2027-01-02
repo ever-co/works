@@ -65,7 +65,10 @@ export class TermsNoticeService implements OnModuleInit {
         }
     }
 
-    /** The announced document, when this person has an account under earlier Terms and has not accepted it. */
+    /**
+     * The announced document, when this person has an account under earlier Terms and has not
+     * accepted it. Nothing from the day it applies to them: there is nothing left to announce.
+     */
     async pendingFor(userId: string, locale?: string): Promise<PendingTermsDocument[]> {
         const announcement = this.currentAnnouncement(locale);
         if (!announcement) return [];
@@ -77,6 +80,9 @@ export class TermsNoticeService implements OnModuleInit {
             documentId: document.documentId,
             version: document.version,
         });
+        const isInForce = firstSeenAt !== null && termsApplyFrom(firstSeenAt) <= utcToday();
+        if (isInForce) return [];
+
         return [{ ...document, changesUrl: settings.changesUrl, ...noticeDates(firstSeenAt) }];
     }
 
@@ -110,8 +116,7 @@ export class TermsNoticeService implements OnModuleInit {
         const { settings } = readTermsNoticeSettings(process.env);
         if (!settings) return null;
 
-        const today = new Date().toISOString().slice(0, 10);
-        if (today < settings.publishedOn) return null;
+        if (utcToday() < settings.publishedOn) return null;
 
         const document = this.publishedDocument(settings.version, locale);
         return document ? { document, settings } : null;
@@ -147,6 +152,11 @@ export class TermsNoticeService implements OnModuleInit {
         const openedBefore = user.createdAt < new Date(`${settings.publishedOn}T00:00:00.000Z`);
         return hasAcceptedEarlierVersion || openedBefore;
     }
+}
+
+/** Calendar day `YYYY-MM-DD`, like the days it is compared with. */
+function utcToday(): string {
+    return new Date().toISOString().slice(0, 10);
 }
 
 /** The dates of a notice. One that was never seen counts from now, the day it would be seen. */

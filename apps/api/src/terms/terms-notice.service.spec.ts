@@ -151,6 +151,17 @@ describe('TermsNoticeService', () => {
             expect(notice).toMatchObject(first);
         });
 
+        it('end the notice: the new Terms apply then', async () => {
+            await service.markSeen(MARIE, TERMS);
+
+            jest.setSystemTime(new Date('2027-02-09T23:59:59.999Z'));
+            await expect(service.pendingFor(MARIE)).resolves.toMatchObject([
+                { appliesFrom: '2027-02-10' },
+            ]);
+            jest.setSystemTime(new Date('2027-02-10T00:00:00.000Z'));
+            await expect(service.pendingFor(MARIE)).resolves.toEqual([]);
+        });
+
         it('do not start by reading the notice', async () => {
             await service.pendingFor(MARIE);
 
