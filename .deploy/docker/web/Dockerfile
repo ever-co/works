@@ -108,6 +108,9 @@ COPY --from=builder /app/out/full/ .
 # runner stage already copies with public/.
 COPY --from=builder /app/docs ./docs
 # Build the apps
+# Building the type declarations of packages/plugin needs about 4 GB, Node's default heap limit, and
+# crashes at it on fast CI nodes (ERR_WORKER_OUT_OF_MEMORY). Build stage only, not the final image.
+ENV NODE_OPTIONS=--max-old-space-size=6144
 RUN turbo build --filter=ever-works-web...
 # Prune dev deps
 RUN sed -i '/"prepare.*husky/d' package.json
