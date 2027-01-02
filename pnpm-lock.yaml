@@ -503,6 +503,9 @@ importers:
       ora:
         specifier: ^10.0.0
         version: 10.0.0
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
     devDependencies:
       '@types/fs-extra':
         specifier: ^11.0.4

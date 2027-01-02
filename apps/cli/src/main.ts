@@ -6,6 +6,7 @@ import { authCommand } from './commands/auth';
 import { orgCommand } from './commands/org';
 import { addOrganizationOption } from './commands/org/organization-option';
 import { workCommand } from './commands/work';
+import { apps, unscopedAppCommands } from './commands/apps';
 import { registerCommand } from './commands/work/register';
 import { taskCommand } from './commands/task';
 import { agentCommand } from './commands/agent';
@@ -38,6 +39,7 @@ program
 program.addCommand(authCommand);
 program.addCommand(orgCommand);
 program.addCommand(workCommand);
+program.addCommand(apps);
 program.addCommand(taskCommand);
 program.addCommand(agentCommand);
 program.addCommand(inboxCommand);
@@ -58,6 +60,7 @@ addOrganizationOption(program, [
     completionCommand,
     registerCommand,
     toolsCommand,
+    ...unscopedAppCommands,
 ]);
 addVersionToCommands(program, packageJson.version);
 
