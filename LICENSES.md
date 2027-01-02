@@ -4,10 +4,10 @@ Copyright © 2025-present, Ever Co. LTD.
 
 Ever® Works™ Platform is open source. It is released under the [Apache License, Version 2.0](LICENSE).
 
--   You may use, copy, change and distribute the software for any purpose, in open-source and in closed-source products.
--   You do not have to publish your changes.
--   When you distribute the software or a work based on it, include a copy of the license, keep the copyright and license notices and what the [NOTICE](NOTICE) file says, and mark the files you changed.
--   The license gives you a patent grant from the contributors. It gives you no rights to our trademarks beyond saying where the software comes from (see below).
+- You may use, copy, change and distribute the software for any purpose, in open-source and in closed-source products.
+- You do not have to publish your changes.
+- When you distribute the software or a work based on it, include a copy of the license, keep the copyright and license notices and what the [NOTICE](NOTICE) file says, and mark the files you changed.
+- The license gives you a patent grant from the contributors. It gives you no rights to our trademarks beyond saying where the software comes from (see below).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [LICENSE](LICENSE) file for the full terms.
 
@@ -21,9 +21,9 @@ The software is free. When you host an App (such as Ever Gauzy or Ever Teams) yo
 
 Ever Co. LTD sells services for the software:
 
--   **Self-Hosted, Business and Unlimited plans:** membership of Ever Platform, which connects your Apps with each other and with other companies, access to Ever SI, and customer support. These plans count only the members of Ever Platform, people and AI agents.
--   **Self-Hosted, pay once:** lifetime membership of Ever Platform and access to Ever SI for 25 members. Customer support is paid separately.
--   **Cloud**, for the Apps that offer it: we run the App for you. A plan counts everyone who works in the App, people and AI agents.
+- **Self-Hosted, Business and Unlimited plans:** membership of Ever Platform, which connects your Apps with each other and with other companies, access to Ever SI, and customer support. These plans count only the members of Ever Platform, people and AI agents.
+- **Self-Hosted, pay once:** lifetime membership of Ever Platform and access to Ever SI for 25 members. Customer support is paid separately.
+- **Cloud**, for the Apps that offer it: we run the App for you. A plan counts everyone who works in the App, people and AI agents.
 
 Plans and prices: <https://ever.works/pricing>. Ever Platform itself is not open source, the Apps are.
 
