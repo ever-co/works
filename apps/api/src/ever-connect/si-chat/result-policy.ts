@@ -48,40 +48,67 @@ export function validMessage(value: ChatMessage) {
 
 export const denied = () => new Error('Protected answer unavailable');
 
-function epoch(value: number) {
-    return Number.isSafeInteger(value) && value > 0;
+function epoch(value: unknown): value is number {
+    return typeof value === 'number' && Number.isSafeInteger(value) && value > 0;
 }
 
-function grantEpochs(input: ChatAuthority['grants']) {
-    if (!input || Object.prototype.toString.call(input) !== '[object Object]') throw denied();
+/** Missing, hidden or computed values are not an authoritative snapshot. */
+function field(input: object, key: string): unknown {
+    const property = Object.getOwnPropertyDescriptor(input, key);
+    if (!property?.enumerable || !Object.hasOwn(property, 'value')) throw denied();
+    return property.value;
+}
+
+function grantEpochs(input: unknown) {
+    if (input === null || typeof input !== 'object' || Array.isArray(input)) throw denied();
+    const prototype = Object.getPrototypeOf(input);
+    // A structured clone can have another realm's Object.prototype.
+    if (
+        prototype !== null &&
+        (Object.getPrototypeOf(prototype) !== null || TYPES.some((type) => type in prototype))
+    )
+        throw denied();
     const grants: ChatAuthority['grants'] = {};
-    for (const [type, grant] of Object.entries(input)) {
-        if (!TYPES.includes(type as DataType) || !epoch(grant)) throw denied();
-        grants[type as DataType] = grant;
+    for (const key of Reflect.ownKeys(input)) {
+        const type = TYPES.find((name) => name === key);
+        if (!type) throw denied();
+        const grant = field(input, type);
+        if (!epoch(grant)) throw denied();
+        grants[type] = grant;
     }
     return grants;
 }
 
-export function authority(member: ChatMember, value: ChatAuthority): ChatAuthority {
+function requireSameMember(member: ChatMember, value: object): void {
     if (
-        value.tenantId !== member.tenantId ||
-        value.organizationId !== member.organizationId ||
-        value.userId !== member.userId ||
-        !epoch(value.tieEpoch) ||
-        !epoch(value.membershipEpoch) ||
-        !identifier(value.sendChoicesVersion) ||
-        value.sendChoicesVersion.length > 40
+        field(value, 'tenantId') !== member.tenantId ||
+        field(value, 'organizationId') !== member.organizationId ||
+        field(value, 'userId') !== member.userId
     )
         throw denied();
-    const grants = grantEpochs(value.grants);
+}
+
+export function authority(member: ChatMember, value: unknown): ChatAuthority {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) throw denied();
+    const tieEpoch = field(value, 'tieEpoch');
+    const membershipEpoch = field(value, 'membershipEpoch');
+    const sendChoicesVersion = field(value, 'sendChoicesVersion');
+    requireSameMember(member, value);
+    if (
+        !epoch(tieEpoch) ||
+        !epoch(membershipEpoch) ||
+        !identifier(sendChoicesVersion) ||
+        sendChoicesVersion.length > 40
+    )
+        throw denied();
     return {
         tenantId: member.tenantId,
         organizationId: member.organizationId,
         userId: member.userId,
-        tieEpoch: value.tieEpoch,
-        membershipEpoch: value.membershipEpoch,
-        sendChoicesVersion: value.sendChoicesVersion,
-        grants,
+        tieEpoch,
+        membershipEpoch,
+        sendChoicesVersion,
+        grants: grantEpochs(field(value, 'grants')),
     };
 }
 

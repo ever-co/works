@@ -17,8 +17,11 @@ import {
 } from './result-policy';
 
 const TABLE = 'ever_si_chat_results';
+function validTimestamp(value: unknown): value is number {
+    return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
 function stamp(value: number) {
-    if (!Number.isSafeInteger(value) || value < 0) throw denied();
+    if (!validTimestamp(value)) throw denied();
     return String(value).padStart(16, '0');
 }
 const purpose = 'ever-si-chat-answer-v1';
@@ -30,6 +33,11 @@ const fields = [
     'message_id',
 ] as const;
 type Coordinates = Record<(typeof fields)[number], string>;
+type Anchor = Record<`parent_${keyof Coordinates}`, string> & {
+    marker: string;
+    message_tenant_id: string;
+    message_organization_id: string;
+};
 type Organization = Pick<ChatMember, 'tenantId' | 'organizationId'> & { userId?: string };
 type SweepMode = 'changed' | 'due';
 const pageSize = 50;
@@ -37,11 +45,16 @@ const maxPages = 2;
 
 /** Private scheduler checkpoint. Never accept this from a request or event payload. */
 export type SweepCursor = Organization & { mode: SweepMode; after: string };
-export interface SweepResult {
+export interface CatchUpCursor {
+    mode: 'all-due';
+    cutoff: number;
+    after: string;
+}
+export interface SweepResult<Cursor = SweepCursor> {
     checked: number;
     removed: number;
     pending: number;
-    next?: SweepCursor;
+    next?: Cursor;
 }
 
 export class ProtectedResultStorageError extends Error {
@@ -78,9 +91,22 @@ type Row = Coordinates & {
     payload: string | null;
     notice: string | null;
 };
-type SweepRow = Coordinates & Pick<Row, 'due' | 'lineage'>;
+type SweepRow = Coordinates & Pick<Row, 'due' | 'lineage' | 'notice'>;
 type Secrets = Pick<PluginSecretEncService, 'isEnabled' | 'encryptValue' | 'decryptValue'>;
-export type CurrentAuthority = (member: ChatMember) => Promise<ChatAuthority | null>;
+/** Only sweeps pass a signal. Cancel the lookup on abort. The per-row deadline is
+ * one quarter of the removal window divided by 100 (750 ms to 9 s). */
+export type CurrentAuthority = (
+    ...request: [member: ChatMember, signal?: AbortSignal]
+) => Promise<((typeof request)[0] & ChatAuthority) | null>;
+
+const incompleteNotice =
+    '(r.notice IS NOT NULL AND (r.payload IS NOT NULL OR r.lineage IS NOT NULL OR r.due IS NOT NULL))';
+
+function retirement(row: Row): Removal | undefined {
+    if (row.notice === null) return undefined;
+    if (row.payload !== null || row.lineage !== null || row.due !== null) throw denied();
+    return removalNotice(row.notice);
+}
 
 function coordinates(ref: ChatMessage): Coordinates {
     if (!validMessage(ref)) throw denied();
@@ -100,6 +126,15 @@ function reference(row: Coordinates): ChatMessage {
         conversationId: row.conversation_id,
         messageId: row.message_id,
     };
+}
+
+function matchesAnchor(keys: Coordinates, row?: Anchor) {
+    return (
+        row?.marker === DISPLAY_ONLY_CONTEXT &&
+        row.message_tenant_id === keys.tenant_id &&
+        row.message_organization_id === keys.organization_id &&
+        fields.every((key) => row[`parent_${key}`] === keys[key])
+    );
 }
 
 /** Stored policy is a canonical projection. Missing, malformed or empty provenance cannot
@@ -137,6 +172,16 @@ function resume(scope: Organization, mode: SweepMode, next?: SweepCursor) {
     )
         throw denied();
     return next.after;
+}
+
+function resumeAll(value: unknown, now: number) {
+    if (!validTimestamp(now)) throw denied();
+    if (value === undefined) return { cutoff: now, after: undefined };
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) throw denied();
+    const { mode, cutoff, after } = value as Partial<CatchUpCursor>;
+    if (mode !== 'all-due' || !identifier(after) || !validTimestamp(cutoff) || cutoff > now)
+        throw denied();
+    return { cutoff, after };
 }
 
 function sameScope(row: Coordinates, scope: Organization) {
@@ -177,22 +222,64 @@ export class ProtectedResults {
         return new ProtectedResults(db, secrets, resolve, clock, Math.floor((+raw * 60000) / 2));
     }
 
-    private async current(ref: ChatMessage) {
+    private async current(ref: ChatMessage, signal?: AbortSignal) {
         const { tenantId, organizationId, userId } = ref;
-        const value = await this.resolve({ tenantId, organizationId, userId });
+        const member = { tenantId, organizationId, userId };
+        const value = signal ? await this.resolve(member, signal) : await this.resolve(member);
         return value === null ? null : authority(ref, value);
     }
 
+    private async sweepAuthority(ref: ChatMessage) {
+        // Reserve half the check interval for paging and writes, even when
+        // every lookup on both pages stalls. Only race the read, never a
+        // retirement or renewal that might still commit after this returns.
+        const ms = Math.floor(this.checkMs / (2 * maxPages * pageSize));
+        const controller = new AbortController();
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const expired = new Promise<never>((_, reject) => {
+            timer = setTimeout(() => {
+                reject(denied());
+                controller.abort();
+            }, ms);
+        });
+        try {
+            return await Promise.race([this.current(ref, controller.signal), expired]);
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    /** A positive snapshot can already be as old as the lookup. Keep its
+     * original deadline across writes. Always process a confirmed withdrawal
+     * before checking the clock, even when the response arrives late. */
+    private positiveDeadline() {
+        let previous = this.clock();
+        const deadline = previous + this.checkMs;
+        return () => {
+            const now = this.clock();
+            if (
+                !Number.isSafeInteger(previous) ||
+                previous < 0 ||
+                !Number.isSafeInteger(now) ||
+                now < previous ||
+                now >= deadline
+            )
+                throw denied();
+            previous = now;
+            return { now, due: stamp(deadline) };
+        };
+    }
+
     /** The ordinary row must be an empty protected placeholder in this member's private thread. */
-    private async anchored(ref: ChatMessage) {
+    private anchorQuery(ref: ChatMessage) {
         const column = (name: string) => this.db.driver.escape(name);
-        const row = await this.db
+        const query = this.db
             .createQueryBuilder()
-            .select('m.id', 'message_id')
-            .addSelect('c.id', 'conversation_id')
-            .addSelect('c.' + column('tenantId'), 'tenant_id')
-            .addSelect('c.' + column('organizationId'), 'organization_id')
-            .addSelect('c.' + column('userId'), 'user_id')
+            .select('m.id', 'parent_message_id')
+            .addSelect('c.id', 'parent_conversation_id')
+            .addSelect('c.' + column('tenantId'), 'parent_tenant_id')
+            .addSelect('c.' + column('organizationId'), 'parent_organization_id')
+            .addSelect('c.' + column('userId'), 'parent_user_id')
             .addSelect('m.' + column('tenantId'), 'message_tenant_id')
             .addSelect('m.' + column('organizationId'), 'message_organization_id')
             .addSelect('m.content', 'marker')
@@ -226,22 +313,27 @@ export class ProtectedResults {
                 AND (p.${column('participantType')} <> 'user'
                     OR p.${column('participantId')} <> :owner
                     OR p.${column('leftAt')} IS NOT NULL))`,
-            )
-            .setParameters({ ...ref, owner: ref.userId })
-            .getRawOne<
-                Coordinates & {
-                    marker: string;
-                    message_tenant_id: string;
-                    message_organization_id: string;
-                }
-            >();
+            );
+        return query.setParameters({ ...ref, owner: ref.userId });
+    }
+
+    private async anchored(ref: ChatMessage) {
+        return matchesAnchor(coordinates(ref), await this.anchorQuery(ref).getRawOne<Anchor>());
+    }
+
+    /** Read the private parent and protected row in one statement, including
+     * notices. Only message_id shares its parent's SQL type on every driver. */
+    private async attached(ref: ChatMessage): Promise<Row> {
         const keys = coordinates(ref);
-        return (
-            row?.marker === DISPLAY_ONLY_CONTEXT &&
-            row.message_tenant_id === ref.tenantId &&
-            row.message_organization_id === ref.organizationId &&
-            fields.every((key) => row[key] === keys[key])
-        );
+        const row = await this.anchorQuery(ref)
+            .innerJoin(TABLE, 'r', 'r.message_id = m.id')
+            .addSelect('r.*')
+            .andWhere('r.tenant_id = :tenant_id AND r.organization_id = :organization_id', keys)
+            .andWhere('r.user_id = :user_id AND r.conversation_id = :conversation_id')
+            .getRawOne<Anchor & Row>();
+        if (!row || !matchesAnchor(keys, row) || !fields.every((key) => row[key] === keys[key]))
+            throw denied();
+        return row;
     }
 
     private async find(ref: ChatMessage) {
@@ -261,8 +353,10 @@ export class ProtectedResults {
         const keys = coordinates(message);
         const ref = reference(keys);
         if (!this.secrets.isEnabled() || !(await this.anchored(ref))) throw denied();
+        const initial = this.positiveDeadline();
         const allowed = await this.current(ref);
         if (!allowed) throw denied();
+        initial();
         return async (input: ProtectedAnswer) => {
             const { answer, used } = project(allowed, input);
             const lineage = JSON.stringify(used);
@@ -270,6 +364,7 @@ export class ProtectedResults {
             const plaintext = JSON.stringify({ purpose, keys, lineage, created, answer });
             if (Buffer.byteLength(plaintext) > 46000 || !this.secrets.isEnabled()) throw denied();
             const payload = content(this.secrets, this.secrets.encryptValue(plaintext));
+            const checked = this.positiveDeadline();
             if (!(await this.anchored(ref)) || removalReason(used, await this.current(ref)))
                 throw denied();
             // The message key is consumed even after removal. Never upsert a retired value.
@@ -283,13 +378,31 @@ export class ProtectedResults {
                     lineage,
                     payload,
                     notice: null,
-                    due: stamp(this.clock() + this.checkMs),
+                    due: checked().due,
                 })
                 .execute()
                 .catch(insertFailure);
             const row = await this.find(ref);
-            if (row.notice || 'reason' in (await this.review(row))) throw denied();
+            if (row.notice !== null || 'reason' in (await this.review(row))) throw denied();
+            checked();
         };
+    }
+
+    /** A competing retirement must clear all three fields. For an active row
+     * return only its schedule, never the answer or its lineage. */
+    private async competing(row: Coordinates) {
+        const keys = coordinates(reference(row));
+        const saved = await this.db
+            .createQueryBuilder()
+            .select([...fields, 'notice', 'due'].map((field) => 'r.' + field))
+            .from(TABLE, 'r')
+            .where(keys)
+            .andWhere('NOT ' + incompleteNotice)
+            .andWhere('(r.notice IS NOT NULL OR r.due IS NOT NULL)')
+            .getRawOne<Coordinates & Pick<Row, 'notice' | 'due'>>();
+        if (!saved || !fields.every((key) => saved[key] === keys[key])) throw denied();
+        const notice = saved.notice === null ? undefined : removalNotice(saved.notice);
+        return { notice, due: saved.due };
     }
 
     private async remove(row: Coordinates, reason: Removal) {
@@ -301,22 +414,22 @@ export class ProtectedResults {
             .andWhere('notice IS NULL')
             .execute();
         if (result.affected !== 1) {
-            const saved = await this.find(reference(row));
-            if (saved.payload !== null || !saved.notice) throw denied();
+            const { notice } = await this.competing(row);
+            if (notice === undefined) throw denied();
             // A concurrent sweep already won. Readers still see the fixed notice, but
             // only the transaction that cleared the bundle reports a removal.
-            return { reason: removalNotice(saved.notice), changed: false };
+            return { reason: notice, changed: false };
         }
         return { reason, changed: true };
     }
 
-    private async review(row: SweepRow) {
+    private async review(row: SweepRow, sweeping = false) {
         const ref = reference(row);
         const used = storedAuthority(ref, row.lineage);
         if (!used) return this.remove(row, 'access');
         let live: ChatAuthority | null;
         try {
-            live = await this.current(ref);
+            live = sweeping ? await this.sweepAuthority(ref) : await this.current(ref);
         } catch {
             // Deleting an organization clears the parent scope columns. This independent
             // proof of detachment survives even when the former authority cannot respond.
@@ -341,15 +454,18 @@ export class ProtectedResults {
     /** May retire a stale answer. A returned view is for immediate display only. */
     async read(message: ChatMessage) {
         const ref = reference(coordinates(message));
-        const row = await this.find(ref);
-        if (!(await this.anchored(ref))) throw denied();
+        const row = await this.attached(ref);
         const removed = (reason: Removal) => ({ handling: DISPLAY_ONLY_CONTEXT, removed: reason });
-        if (row.notice) return removed(removalNotice(row.notice));
+        const prior = retirement(row);
+        if (prior !== undefined) return removed(prior);
+        const checked = this.positiveDeadline();
         const review = await this.review(row);
-        if ('reason' in review) return removed(review.reason);
-        const live = await this.find(ref);
-        if (live.notice) return removed(removalNotice(live.notice));
-        if (live.lineage !== row.lineage || live.created !== row.created) throw denied();
+        const live = await this.attached(ref);
+        const notice = retirement(live);
+        if (notice !== undefined) return removed(notice);
+        if ('reason' in review || live.lineage !== row.lineage || live.created !== row.created)
+            throw denied();
+        checked();
         return this.reveal(live, review.used);
     }
 
@@ -369,20 +485,25 @@ export class ProtectedResults {
         };
     }
 
-    private page(scope: Organization, cutoff?: string, cursor?: string) {
-        const { tenantId, organizationId, userId } = scope;
+    private page(scope: Organization | null, cutoff?: string, cursor?: string) {
+        // An active row without a deadline needs an immediate authority check.
+        const active = cutoff
+            ? '(r.notice IS NULL AND (r.due IS NULL OR r.due <= :cutoff))'
+            : 'r.notice IS NULL';
         const query = this.db
             .createQueryBuilder()
             // The recheck never needs the encrypted result body.
-            .select([...fields, 'lineage', 'due'].map((field) => 'r.' + field))
+            .select([...fields, 'lineage', 'due', 'notice'].map((field) => 'r.' + field))
             .from(TABLE, 'r')
-            .where('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
+            .where('(' + active + ' OR ' + incompleteNotice + ')', { cutoff });
+        if (scope) {
+            const { tenantId, organizationId, userId } = scope;
+            query.andWhere('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
                 tenantId,
                 organizationId,
-            })
-            .andWhere('r.notice IS NULL');
-        if (userId) query.andWhere('r.user_id = :userId', { userId });
-        if (cutoff) query.andWhere('r.due <= :cutoff', { cutoff });
+            });
+            if (userId) query.andWhere('r.user_id = :userId', { userId });
+        } else if (!cutoff) throw denied();
         if (cursor) query.andWhere('r.message_id > :cursor', { cursor });
         return query
             .orderBy('message_id', 'ASC')
@@ -391,28 +512,58 @@ export class ProtectedResults {
     }
 
     private async recheck(row: SweepRow) {
-        const reviewed = await this.review(row);
+        // A selected notice still has residual state. Report it as pending
+        // without contacting the authority or rewriting an uncertain row.
+        if (row.notice !== null) throw denied();
+        const checked = this.positiveDeadline();
+        const reviewed = await this.review(row, true);
         if ('reason' in reviewed) return reviewed.changed;
-        await this.db
+        const update = await this.db
             .createQueryBuilder()
             .update(TABLE)
-            .set({ due: stamp(this.clock() + this.checkMs) })
+            .set({ due: checked().due })
             .where(coordinates(reference(row)))
-            .andWhere('notice IS NULL AND due = :due', { due: row.due })
+            .andWhere('notice IS NULL')
+            .andWhere(row.due === null ? 'due IS NULL' : 'due = :due', { due: row.due })
             .execute();
+        if (update.affected !== 1) {
+            const saved = await this.competing(row);
+            if (saved.notice === undefined) {
+                // Check both the original review and the winning schedule at the
+                // time of the reread, not at the scan's possibly older cutoff.
+                const { now } = checked();
+                const due = Number(saved.due);
+                if (stamp(due) !== saved.due || due <= now || due - now > this.checkMs)
+                    throw denied();
+            }
+        }
         return false;
     }
 
     /** At most two pages per call. Continue only from the same host's durable job state. */
     async sweep(scope: Organization, mode: SweepMode, next?: SweepCursor): Promise<SweepResult> {
         const target = targetScope(scope);
-        let after = resume(target, mode, next);
+        const start = resume(target, mode, next);
         const cutoff = mode === 'due' ? stamp(this.clock()) : undefined;
-        const counts: SweepResult = { checked: 0, removed: 0, pending: 0 };
+        const { counts, after } = await this.scan(target, cutoff, start);
+        return after ? { ...counts, next: { ...target, mode, after } } : counts;
+    }
+
+    /** Server scheduler only. Scan retained messages even when their organization no longer exists. */
+    async catchUpAll(next?: CatchUpCursor): Promise<SweepResult<CatchUpCursor>> {
+        // Keep one cutoff across restarts. Rows becoming due during a pass belong to the next pass.
+        const { cutoff, after: start } = resumeAll(next, this.clock());
+        const { counts, after } = await this.scan(null, stamp(cutoff), start);
+        return after ? { ...counts, next: { mode: 'all-due', cutoff, after } } : counts;
+    }
+
+    private async scan(target: Organization | null, cutoff?: string, start?: string) {
+        let after = start;
+        const counts = { checked: 0, removed: 0, pending: 0 };
         for (let page = 0; page < maxPages; page++) {
             const rows = await this.page(target, cutoff, after);
             for (const row of rows.slice(0, pageSize)) {
-                if (!sameScope(row, target)) continue;
+                if (target && !sameScope(row, target)) continue;
                 counts.checked++;
                 try {
                     if (await this.recheck(row)) counts.removed++;
@@ -420,12 +571,12 @@ export class ProtectedResults {
                     counts.pending++;
                 }
             }
-            if (rows.length <= pageSize) return counts;
+            if (rows.length <= pageSize) return { counts };
             // The query resumes strictly after this key. Advancing past the lookahead
             // row itself would skip the first unchecked message on the following page.
             after = rows[pageSize - 1].message_id;
         }
         if (!after) throw denied();
-        return { ...counts, next: { ...target, mode, after } };
+        return { counts, after };
     }
 }

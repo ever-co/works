@@ -26,7 +26,24 @@ The database can examine the scope, timestamps and grant history without decrypt
 
 ## Removal and outstanding integration
 
-Call `sendChoicesChanged`, `tieEnded` and `memberLeft` after the corresponding change commits. The first two hooks keep distinct event names and share one organization-wide check. Events only request a recheck. The current authority decides which results are retired. Run `catchUp` for every organization with retained rows, including ended ties and organizations whose parent scope was cleared. A list of only active organizations would miss retained rows. Schedule it at most halfway through the configured removal window, allowing time for the scan to finish. The window defaults to 60 minutes and accepts 5 through 60 minutes via `EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN`. Each successful check makes the row due again at the half-window. Each call checks at most 100 records. Persist a returned `next` checkpoint in private job state and pass it to the same hook and scope until no checkpoint remains. Never take a checkpoint from an event or request. Never publish or log one. If it is lost, restart the full check. Start a fresh scan for a new event. Treat hook rejections as job failures and retry pending checks from the beginning. Monitor completion and backlog without content.
+Call `sendChoicesChanged`, `tieEnded` and `memberLeft` after the corresponding change commits. The first two hooks keep distinct event names and share one organization-wide check. Events only request a recheck. The current authority decides which results are retired.
+
+Use `catchUpAll()` for the periodic server job. It checks due rows in the result table across all tenants and organizations, including ended ties and records whose parents lost their organization. It never needs a list of active organizations. Its authority callback must resolve each row's exact tenant, organization and member. Use `catchUp(scope)` only for a separate, scoped recheck. Keep both hooks private to the trusted host.
+
+A stalled authority read must leave time for other rows. A sweep divides half its check interval
+among its 100 possible reads, giving each 750 ms at the five-minute setting and nine seconds at
+sixty minutes. Sweeps pass an optional `AbortSignal` to
+`CurrentAuthority`. Forward it to the underlying lookup and stop work on abort. The budget
+covers the entire lookup, including any retries. A timeout alone leaves
+the row pending with its old due time. A late reply cannot update it. Independent proof that the
+parent was detached still permits retirement. Reads outside the sweep keep their existing behavior.
+Budget separately for database work and enough passes to cover the full backlog.
+
+Schedule a fresh pass at most halfway through the configured removal window, allowing time for the scan to finish. The window defaults to 60 minutes and accepts 5 through 60 minutes via `EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN`. A positive check sets the next due time half a window from the start of the check. If the clock moves backwards during the check or the result arrives at or after that deadline, the check stays pending for retry and the previous due time is preserved. Confirmed withdrawal still retires the answer. Each call checks at most 100 records.
+
+Persist a returned `next` checkpoint in private job state and pass it to the same hook and scope until no checkpoint remains. The all-tenant pass retains the original due cutoff through restarts. Continue past pending checks, then retry pending checks from the beginning with a fresh pass. Never take a checkpoint from an event or request. Never publish or log one. Start a fresh scan for a new event.
+
+If a checkpoint is lost or rejected, the host must discard it and restart the full pass from the beginning. For example, a clock setback can put a saved cutoff in the future. Once the clock is valid, call `catchUpAll()` without a checkpoint to obtain a new cutoff and revisit earlier due rows. Never edit the saved cutoff or reuse the old position. If the fresh pass also fails, report the failed attempt and retry with backoff. Keep the job scheduled and monitor completion and backlog without content.
 
 The stored grant history must match the canonical text bound inside the encrypted answer. A format change requires an explicit migration. Missing or malformed history retires the bundle with a generic notice. A lost update is a safe no-op only after confirming another check cleared the payload. Any inconsistent outcome remains unavailable.
 
@@ -34,7 +51,7 @@ The production authority, durable epochs, protected placeholder writer, API guar
 
 ## Driver checks
 
-Run the API Jest suites under `ever-connect/si-chat`. SQLite runs in memory. The database test uses minimal parent tables on SQLite and creates the three PostgreSQL parent tables from the registered Works entity metadata. It replays the migration on a populated table, checks the three indexes and the foreign key, and covers competing writes and removals.
+Run the API Jest suites under `ever-connect/si-chat`. Include both `protected-results.spec.ts` for storage and `protected-sweep.spec.ts` for removal and restart behavior. SQLite runs in memory. The database test uses minimal parent tables on SQLite and creates the three PostgreSQL parent tables from the registered Works entity metadata. It replays the migration on a populated table, checks the three indexes and the foreign key, and covers competing writes and removals.
 
 PostgreSQL is optional. Only run it on a fresh isolated loopback cluster with synthetic data. Provision an unprivileged login named `works_result_` followed by 16 random lowercase hexadecimal characters. Create a database and an empty schema of that name, give the login ownership of just the schema and set its search path to that schema. The role needs LOGIN and NOINHERIT with no elevated privileges. Supply `WORKS_RESULT_TEST_PORT`, `WORKS_RESULT_TEST_USER` and `WORKS_RESULT_TEST_PASSWORD` (64 random lowercase hexadecimal characters). The test has no host or connection URL setting. It creates fixtures in that empty schema and leaves them in the disposable cluster. It makes no changes to a shared database.
 

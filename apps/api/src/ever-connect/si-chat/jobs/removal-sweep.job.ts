@@ -1,5 +1,5 @@
 import { type ChatMember, denied, identifier } from '../result-policy';
-import type { ProtectedResults, SweepCursor } from '../protected-results';
+import type { CatchUpCursor, ProtectedResults, SweepCursor } from '../protected-results';
 
 type Organization = Pick<ChatMember, 'tenantId' | 'organizationId'>;
 
@@ -30,5 +30,10 @@ export class RemovalSweepJob {
             'due',
             next,
         );
+    }
+
+    /** Internal periodic pass. No event, request or active tie list determines its scope. */
+    catchUpAll(next?: CatchUpCursor) {
+        return this.results.catchUpAll(next);
     }
 }

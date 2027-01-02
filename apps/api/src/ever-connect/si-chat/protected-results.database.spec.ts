@@ -236,6 +236,22 @@ async function exercise(driver: 'postgres' | 'better-sqlite3') {
             store.read({ ...message, messageId: message.messageId.toUpperCase() }),
         ).rejects.toThrow();
 
+        // The global catch-up needs only the retained row, even after losing its original event.
+        // Jump one hour past the save so the default 30-minute check is due without waiting.
+        // Both scheduled calls use this clock. The later member event ignores due times.
+        const later = () => Date.now() + 60 * 60000;
+        const scheduled = ProtectedResults.create(
+            db,
+            new PluginSecretEncService(),
+            active,
+            opts,
+            later,
+        );
+        if (!scheduled) throw new Error('Expected enabled protected results');
+        const unattended = new RemovalSweepJob(scheduled);
+        expect(await unattended.catchUpAll()).toEqual({ checked: 1, removed: 0, pending: 0 });
+        expect(await unattended.catchUpAll()).toEqual({ checked: 0, removed: 0, pending: 0 });
+
         // Both readers see the live row before either can finish its authorization check.
         let release!: () => void;
         const gate = new Promise<void>((complete) => {

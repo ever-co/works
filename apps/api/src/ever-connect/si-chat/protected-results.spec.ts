@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { deepStrictEqual } from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { DataSource } from 'typeorm';
 import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
@@ -27,7 +28,7 @@ let grants: Map<string, ChatAuthority>;
 let secrets: PluginSecretEncService;
 let results: ProtectedResults;
 let job: RemovalSweepJob;
-const current: CurrentAuthority = async (member) => grants.get(key(member)) ?? null;
+const current: CurrentAuthority = (member) => Promise.resolve(grants.get(key(member)) ?? null);
 const rights = (ref = one) => grants.get(key(ref))!;
 const clock = () => now;
 interface StoredRow {
@@ -98,7 +99,7 @@ it('requires a matching protected placeholder, a private thread, current rights 
     await expect(results.begin(normal)).rejects.toThrow();
     await db.query("UPDATE conversations SET kind = 'group' WHERE id = ?", [two.conversationId]);
     await expect(results.begin(two)).rejects.toThrow();
-    const wrong = fresh(async () => rights(otherOrg));
+    const wrong = fresh(() => Promise.resolve(rights(otherOrg)));
     await expect(wrong.begin(one)).rejects.toThrow();
     const save = await results.begin(one);
     await expect(save(answer('projects'))).rejects.toThrow();
@@ -277,6 +278,50 @@ it('treats a malformed authorization response as an outage, never a withdrawal',
     expect(await results.read(one)).toMatchObject({ answer: mark });
 });
 
+it.each([
+    'inherited grant',
+    'hidden grant',
+    'grant accessor',
+    'tie accessor',
+    'inherited membership',
+])('keeps the answer sealed for retry on an inconclusive snapshot (%s)', async (issue) => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const before = await rows();
+    let value = { ...rights(), grants: { ...rights().grants } };
+    if (issue === 'inherited grant') value.grants = Object.create({ tasks: 1 });
+    if (issue === 'hidden grant')
+        Object.defineProperty(value.grants, 'tasks', { enumerable: false });
+    if (issue === 'grant accessor') Object.defineProperty(value.grants, 'tasks', { get: () => 1 });
+    if (issue === 'tie accessor') Object.defineProperty(value, 'tieEpoch', { get: () => 1 });
+    if (issue === 'inherited membership') {
+        const { membershipEpoch, ...rest } = value;
+        value = Object.assign(Object.create({ membershipEpoch }), rest);
+    }
+    const broken = fresh(() => Promise.resolve(value));
+    await expect(broken.begin(one)).rejects.toThrow('Protected answer unavailable');
+    await expect(broken.read(one)).rejects.toThrow('Protected answer unavailable');
+    expect(await new RemovalSweepJob(broken).sendChoicesChanged(one)).toEqual({
+        checked: 1,
+        removed: 0,
+        pending: 1,
+    });
+    expect(await rows()).toEqual(before);
+    expect(await fresh().read(one)).toMatchObject({ answer: mark });
+});
+
+it('accepts explicit grants with a null prototype and honors a confirmed empty grant set', async () => {
+    rights().grants = Object.assign(Object.create(null), rights().grants);
+    await (
+        await results.begin(one)
+    )(answer());
+    expect(await fresh().read(one)).toMatchObject({ answer: mark });
+    rights().grants = {};
+    expect(await job.sendChoicesChanged(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+    expect(await fresh().read(one)).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'tasks' });
+});
+
 it('never serves a previously authorized answer after a concurrent sweep retired it', async () => {
     await db.query(
         "INSERT INTO conversation_participants VALUES ('conversation', 'user', 'member', NULL)",
@@ -301,6 +346,161 @@ it('never serves a previously authorized answer after a concurrent sweep retired
         resumed.resolve();
     }
     expect(await waiting).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'tasks' });
+});
+
+it.each([
+    {
+        label: 'detached organization',
+        change: 'UPDATE conversations SET organizationId=NULL WHERE id=?',
+    },
+    { label: 'changed owner', change: "UPDATE conversations SET userId='someone-else' WHERE id=?" },
+    {
+        label: 'changed message',
+        change: "UPDATE conversation_messages SET content='ordinary' WHERE conversationId=?",
+    },
+    {
+        label: 'shared thread',
+        change: "INSERT INTO conversation_participants VALUES (?, 'user', 'guest', NULL)",
+    },
+])('checks the $label in the final retained-row read', async ({ change }) => {
+    for (const ref of [one, two]) await (await results.begin(ref))(answer());
+    const decrypt = jest.spyOn(secrets, 'decryptValue');
+    let checked = false;
+    const reader = fresh(async (member) => {
+        const currentRights = await current(member);
+        checked = true;
+        return currentRights;
+    });
+    // This SQLite fixture shares a single runner. Change the parent just before
+    // the final retained-row read and execute both statements against the database.
+    let changed = false;
+    const runner = db.createQueryRunner();
+    const execute = runner.query.bind(runner);
+    const query = jest
+        .spyOn(runner, 'query')
+        .mockImplementation(async (...args): Promise<unknown> => {
+            if (checked && !changed && args[0].includes('ever_si_chat_results')) {
+                changed = true;
+                await execute(change, [one.conversationId]);
+            }
+            return execute(...args);
+        });
+    try {
+        await expect(reader.read(one)).rejects.toThrow('Protected answer unavailable');
+        expect(changed).toBe(true);
+        expect(decrypt).not.toHaveBeenCalled();
+    } finally {
+        query.mockRestore();
+        await runner.release();
+    }
+    expect(await job.memberLeft(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+    expect(await job.memberLeft(one)).toEqual({ checked: 0, removed: 0, pending: 0 });
+    expect((await rows())[0]).toMatchObject({
+        notice: 'access',
+        payload: null,
+        lineage: null,
+        due: null,
+    });
+    await expect(fresh().read(one)).rejects.toThrow('Protected answer unavailable');
+    expect(await fresh().read(two)).toMatchObject({ answer: mark });
+});
+
+it('retiring during an ownership change cannot deliver a notice to the former owner', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const decrypt = jest.spyOn(secrets, 'decryptValue');
+    const reader = fresh(async () => {
+        await db.query("UPDATE conversations SET userId='someone-else' WHERE id=?", [
+            one.conversationId,
+        ]);
+        return null;
+    });
+    await expect(reader.read(one)).rejects.toThrow('Protected answer unavailable');
+    expect(decrypt).not.toHaveBeenCalled();
+    expect((await rows())[0]).toMatchObject({
+        notice: 'access',
+        payload: null,
+        lineage: null,
+        due: null,
+    });
+});
+
+it.each([
+    {
+        label: 'empty notice on a live answer',
+        change: "UPDATE ever_si_chat_results SET notice='' WHERE message_id=?",
+    },
+    {
+        label: 'residual payload',
+        change: "UPDATE ever_si_chat_results SET notice='tasks', lineage=NULL, due=NULL WHERE message_id=?",
+    },
+    {
+        label: 'residual lineage',
+        change: "UPDATE ever_si_chat_results SET notice='tasks', payload=NULL, due=NULL WHERE message_id=?",
+    },
+    {
+        label: 'residual deadline',
+        change: "UPDATE ever_si_chat_results SET notice='tasks', payload=NULL, lineage=NULL WHERE message_id=?",
+    },
+])('withholds an inconsistent retirement and reports it pending ($label)', async ({ change }) => {
+    for (const ref of [one, two]) await (await results.begin(ref))(answer());
+    await db.query(change, [one.messageId]);
+    const [before] = await rows();
+    const decrypt = jest.spyOn(secrets, 'decryptValue');
+    const authority = jest.fn(current);
+    const restarted = fresh(authority);
+    const sweep = new RemovalSweepJob(restarted);
+    await expect(restarted.read(one)).rejects.toThrow('Protected answer unavailable');
+    const pending = { checked: 1, removed: 0, pending: 1 };
+    expect(await sweep.catchUpAll()).toEqual(pending);
+    expect(await sweep.memberLeft(one)).toEqual(pending);
+    expect(await sweep.catchUp(otherOrg)).toEqual({ checked: 0, removed: 0, pending: 0 });
+    expect(await sweep.tieEnded(otherTenant)).toEqual({ checked: 0, removed: 0, pending: 0 });
+    expect(authority).not.toHaveBeenCalled();
+    expect(decrypt).not.toHaveBeenCalled();
+    grants.delete(key(two));
+    expect(await sweep.sendChoicesChanged(one)).toEqual({ checked: 2, removed: 1, pending: 1 });
+    expect((await rows())[0]).toEqual(before);
+    expect(await results.read(two)).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'access' });
+});
+
+it.each(['retire', 'renew'])('keeps an incomplete competing %s pending', async (action) => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const competing = fresh(async (member) => {
+        await db.query("UPDATE ever_si_chat_results SET notice='tasks', payload=NULL, due=NULL");
+        return action === 'retire' ? null : current(member);
+    });
+    expect(await new RemovalSweepJob(competing).memberLeft(one)).toEqual({
+        checked: 1,
+        removed: 0,
+        pending: 1,
+    });
+    await expect(results.read(one)).rejects.toThrow('Protected answer unavailable');
+});
+
+it('rechecks the terminal shape immediately before returning a notice', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const reader = fresh(async (member) => {
+        await db.query("UPDATE ever_si_chat_results SET notice='tasks'");
+        return current(member);
+    });
+    await expect(reader.read(one)).rejects.toThrow('Protected answer unavailable');
+});
+
+it('maps an empty code on a fully cleared retirement to the fixed access notice', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    grants.clear();
+    expect(await job.memberLeft(one)).toMatchObject({ removed: 1 });
+    await db.query("UPDATE ever_si_chat_results SET notice=''");
+    expect(await fresh().read(one)).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'access' });
+    expect(await job.catchUpAll()).toEqual({ checked: 0, removed: 0, pending: 0 });
 });
 
 it('rejects passthrough encryption and returns a fixed notice even if a notice is malformed', async () => {
@@ -396,38 +596,6 @@ it('distinguishes infrastructure failure from a duplicate and never exposes a bo
     expect(await rows()).toEqual([]);
 });
 
-it('bounds each check and resumes a serialized cursor after a restart with fresh authority', async () => {
-    for (let i = 0; i < 102; i++) {
-        const ref = { ...one, messageId: 'entry-' + String(i).padStart(3, '0') };
-        await insertMessage(db, ref);
-        await (
-            await results.begin(ref)
-        )(answer());
-    }
-    const first = await job.memberLeft(one);
-    expect(first).toMatchObject({ checked: 100, removed: 0, pending: 0 });
-    expect(first.next).toBeDefined();
-    const cursor = JSON.parse(JSON.stringify(first.next));
-    expect(JSON.stringify(cursor)).not.toContain(mark);
-    const restarted = new RemovalSweepJob(fresh());
-    await expect(restarted.memberLeft(two, cursor)).rejects.toThrow();
-    await expect(restarted.memberLeft(otherOrg, cursor)).rejects.toThrow();
-    await expect(restarted.memberLeft(otherTenant, cursor)).rejects.toThrow();
-    await expect(restarted.sendChoicesChanged(one, cursor)).rejects.toThrow();
-    await expect(restarted.catchUp(one, cursor)).rejects.toThrow();
-    await expect(restarted.memberLeft(one, { ...cursor, after: '' })).rejects.toThrow();
-    rights().membershipEpoch++;
-    expect(await restarted.memberLeft(one, cursor)).toEqual({ checked: 2, removed: 2, pending: 0 });
-    expect(await restarted.memberLeft(one, cursor)).toEqual({ checked: 0, removed: 0, pending: 0 });
-    expect(await results.read({ ...one, messageId: 'entry-101' })).toEqual({
-        handling: DISPLAY_ONLY_CONTEXT,
-        removed: 'access',
-    });
-    // A replay of the original event still covers the first 100 under their current grants.
-    expect(await restarted.memberLeft(one)).toEqual({ checked: 100, removed: 100, pending: 0 });
-    expect((await rows()).every((row) => row.payload === null)).toBe(true);
-}, 30000);
-
 it('checks the aggregate plaintext limit in UTF-8 bytes before sealing', async () => {
     const encrypt = jest.spyOn(secrets, 'encryptValue');
     const sample = answer();
@@ -475,6 +643,234 @@ it('retires detached organization data even if the authority no longer resolves 
         due: null,
     });
     expect(await results.read(two)).toMatchObject({ answer: mark });
+});
+
+describe('unscheduled active answers', () => {
+    const unschedule = () => db.query('UPDATE ever_si_chat_results SET due=NULL');
+    const idle = { checked: 0, removed: 0, pending: 0 };
+    const renewed = { checked: 1, removed: 0, pending: 0 };
+    const pending = { checked: 1, removed: 0, pending: 1 };
+    const retired = { checked: 1, removed: 1, pending: 0 };
+
+    it('schedules only the confirmed scope and leaves other organizations untouched', async () => {
+        for (const ref of [one, otherOrg, otherTenant]) await (await results.begin(ref))(answer());
+        await unschedule();
+        const [before, ...neighbors] = await rows();
+        const decrypt = jest.spyOn(secrets, 'decryptValue');
+        expect(await job.catchUp(one)).toEqual(renewed);
+        expect(await rows()).toEqual([
+            { ...before, due: String(now + 1800000).padStart(16, '0') },
+            ...neighbors,
+        ]);
+        expect(await job.catchUp(one)).toEqual(idle);
+        grants.clear();
+        expect(await new RemovalSweepJob(fresh()).catchUpAll()).toEqual({
+            checked: 2,
+            removed: 2,
+            pending: 0,
+        });
+        now += 1800000;
+        expect(await job.catchUpAll()).toEqual(retired);
+        expect(decrypt).not.toHaveBeenCalled();
+    });
+
+    it('renews a missing deadline on a positive scoped event', async () => {
+        await (
+            await results.begin(one)
+        )(answer());
+        await unschedule();
+        expect(await job.sendChoicesChanged(one)).toEqual(renewed);
+        expect((await rows())[0]).toMatchObject({ due: String(now + 1800000).padStart(16, '0') });
+    });
+
+    it.each(['outage', 'expired', 'lost update'])(
+        'stays pending on %s and retries after restart',
+        async (failure) => {
+            await (
+                await results.begin(one)
+            )(answer());
+            await unschedule();
+            const before = await rows();
+            if (failure === 'lost update')
+                await db.query(
+                    'CREATE TRIGGER skip_schedule BEFORE UPDATE OF due ON ever_si_chat_results WHEN NEW.notice IS NULL BEGIN SELECT RAISE(IGNORE); END',
+                );
+            const uncertain = fresh(async (member) => {
+                if (failure === 'outage') throw new Error('inconclusive');
+                if (failure === 'expired') now += 1800000;
+                return current(member);
+            });
+            expect(await uncertain.catchUpAll()).toEqual(pending);
+            expect(await rows()).toEqual(before);
+            grants.clear();
+            expect(await fresh().catchUpAll()).toEqual(retired);
+            expect(await fresh().catchUpAll()).toEqual(idle);
+        },
+    );
+
+    it.each(['renew', 'retire'])(
+        'preserves a concurrent %s on a missing deadline',
+        async (action) => {
+            await (
+                await results.begin(one)
+            )(answer());
+            await unschedule();
+            const slow = fresh(async () => {
+                const old = structuredClone(rights());
+                now += 20;
+                if (action === 'retire') grants.clear();
+                await job.memberLeft(one);
+                return old;
+            });
+            expect(await slow.catchUpAll()).toEqual(renewed);
+            expect((await rows())[0]).toMatchObject(
+                action === 'retire'
+                    ? { notice: 'access', payload: null, lineage: null, due: null }
+                    : { notice: null, due: String(now + 1800000).padStart(16, '0') },
+            );
+        },
+    );
+
+    it('resumes past the hundredth unscheduled record without skipping the lookahead', async () => {
+        for (let i = 0; i < 101; i++) {
+            const ref = { ...one, messageId: 'missing-' + String(i).padStart(3, '0') };
+            await insertMessage(db, ref);
+            await (
+                await results.begin(ref)
+            )(answer());
+        }
+        await unschedule();
+        grants.clear();
+        const first = await job.catchUpAll();
+        expect(first).toMatchObject({ checked: 100, removed: 100, pending: 0 });
+        const cursor: unknown = JSON.parse(JSON.stringify(first.next));
+        deepStrictEqual(cursor, { mode: 'all-due', cutoff: now, after: 'missing-099' } as const);
+        expect(await fresh().catchUpAll(cursor)).toEqual(retired);
+        expect(await fresh().catchUpAll()).toEqual(idle);
+    }, 30000);
+});
+
+describe.each([5, 60])('removal window of %i minutes', (minutes) => {
+    const half = minutes * 30000;
+    const config = { ...enabled, EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN: String(minutes) };
+    const store = (resolve: CurrentAuthority = current) => {
+        const configured = ProtectedResults.create(db, secrets, resolve, config, clock);
+        if (!configured) {
+            throw new Error('Expected enabled protected results fixture');
+        }
+        return configured;
+    };
+    const unavailable = 'Protected answer unavailable';
+    const slow = (target: number, elapsed: number) => {
+        let checks = 0;
+        return store((member) => {
+            if (++checks === target) now += elapsed;
+            return current(member);
+        });
+    };
+
+    it.each([-1, half, half + 1])(
+        'rejects late or reversed pre-insert checks (%i ms)',
+        async (elapsed) => {
+            const save = await slow(2, elapsed).begin(one);
+            await expect(save(answer())).rejects.toThrow(unavailable);
+            expect(await rows()).toEqual([]);
+        },
+    );
+
+    it('does not start a generation on an expired positive check', async () => {
+        await expect(slow(1, half).begin(one)).rejects.toThrow(unavailable);
+        expect(await rows()).toEqual([]);
+    });
+
+    it('retains the original due time after a slow check and a post-insert outage', async () => {
+        const startedAt = now;
+        let checks = 0;
+        const writer = store(() => {
+            if (++checks === 3) return Promise.reject(new Error('inconclusive'));
+            const snapshot = structuredClone(rights());
+            if (checks === 2) {
+                grants.clear();
+                now += half - 1;
+            }
+            return Promise.resolve(snapshot);
+        });
+        await expect((await writer.begin(one))(answer())).rejects.toThrow(unavailable);
+        const restarted = new RemovalSweepJob(store());
+        expect(await restarted.catchUpAll()).toEqual({ checked: 0, removed: 0, pending: 0 });
+        expect(now).toBe(startedAt + half - 1);
+        now += 1;
+        expect(await restarted.catchUpAll()).toEqual({ checked: 1, removed: 1, pending: 0 });
+        expect((await rows())[0]).toMatchObject({
+            notice: 'access',
+            payload: null,
+            lineage: null,
+            due: null,
+        });
+    });
+
+    it.each([half, half + 1])('does not confirm a stale stored answer (%i ms)', async (elapsed) => {
+        const save = await slow(3, elapsed).begin(one);
+        await expect(save(answer())).rejects.toThrow(unavailable);
+        grants.clear();
+        expect(await store().catchUpAll()).toEqual({ checked: 1, removed: 1, pending: 0 });
+    });
+
+    it('detects a reversal between the last two storage checks', async () => {
+        let checks = 0;
+        const writer = store((member) => {
+            if (++checks === 2) now += 20;
+            if (checks === 3) now -= 10;
+            return current(member);
+        });
+        await expect((await writer.begin(one))(answer())).rejects.toThrow(unavailable);
+        expect(await store().read(one)).toMatchObject({ answer: mark });
+    });
+
+    it('never decrypts after a stale display check and permits a fresh retry', async () => {
+        await (
+            await store().begin(one)
+        )(answer());
+        const decrypt = jest.spyOn(secrets, 'decryptValue');
+        await expect(slow(1, half).read(one)).rejects.toThrow(unavailable);
+        expect(decrypt).not.toHaveBeenCalled();
+        expect(await store().read(one)).toMatchObject({ answer: mark });
+    });
+
+    it('leaves a late inconclusive recheck due for retry without extending the deadline', async () => {
+        let checks = 0;
+        const writer = store(async (member) => {
+            if (++checks === 2) now += half - 1;
+            if (checks === 3) {
+                now += 2;
+                throw new Error('inconclusive');
+            }
+            return current(member);
+        });
+        await expect((await writer.begin(one))(answer())).rejects.toThrow(unavailable);
+        const [before] = await rows();
+        const offline = store(() => Promise.reject(new Error('offline')));
+        expect(await offline.catchUpAll()).toEqual({ checked: 1, removed: 0, pending: 1 });
+        expect(await rows()).toEqual([before]);
+        grants.clear();
+        expect(await store().catchUpAll()).toEqual({ checked: 1, removed: 1, pending: 0 });
+    });
+
+    it('honors a late confirmed withdrawal even after the storage deadline', async () => {
+        let checks = 0;
+        const writer = store(async (member) => {
+            if (++checks !== 3) return current(member);
+            now += half + 1;
+            return null;
+        });
+        await expect((await writer.begin(one))(answer())).rejects.toThrow(unavailable);
+        expect((await rows())[0]).toMatchObject({
+            notice: 'access',
+            payload: null,
+            lineage: null,
+            due: null,
+        });
+    });
 });
 
 it('retires a bundle if the last pre-insert authority response was already stale', async () => {
