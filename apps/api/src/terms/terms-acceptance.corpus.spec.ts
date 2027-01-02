@@ -30,7 +30,10 @@ describe('Ever Works terms corpus', () => {
     });
 
     it.each(['1.0.2', '1.1.0'])('does not block someone who accepted the Terms %s', (version) => {
-        const records = [accepted('tos:ever-works', version), accepted('privacy:ever-works', '1.0.2')];
+        const records = [
+            accepted('tos:ever-works', version),
+            accepted('privacy:ever-works', '1.0.2'),
+        ];
 
         const status = evaluateAcceptance(required, records);
 
