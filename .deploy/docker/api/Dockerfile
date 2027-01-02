@@ -67,6 +67,9 @@ COPY scripts/strip-non-core-plugins.js scripts/strip-non-core-plugins.js
 # Use turbo directly to bypass the root `pnpm build` script's
 # `--filter=!./apps/docs` which fails in the pruned workspace where
 # apps/docs is not present.
+# Building the type declarations of packages/plugin needs about 4 GB, Node's default heap limit, and
+# crashes at it on fast CI nodes (ERR_WORKER_OUT_OF_MEMORY). Build stage only, not the final image.
+ENV NODE_OPTIONS=--max-old-space-size=6144
 RUN pnpm exec turbo build --filter=ever-works-api...
 RUN pnpm exec turbo build --filter="./packages/plugins/*"
 RUN pnpm deploy --filter=ever-works-api --prod --legacy /app/deploy

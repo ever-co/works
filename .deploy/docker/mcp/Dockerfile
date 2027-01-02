@@ -96,6 +96,9 @@ RUN if [ -n "$VERDACCIO_REGISTRY" ]; then \
 
 RUN pnpm install --frozen-lockfile
 COPY --from=api-pruner /app/out/full/ .
+# Building the type declarations of packages/plugin needs about 4 GB, Node's default heap limit, and
+# crashes at it on fast CI nodes (ERR_WORKER_OUT_OF_MEMORY). Build stage only, not the final image.
+ENV NODE_OPTIONS=--max-old-space-size=6144
 RUN pnpm exec turbo build --filter=ever-works-api...
 RUN NODE_ENV=development \
     DATABASE_URL="postgres://user:pass@localhost:5432/everworks" \
