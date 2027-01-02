@@ -41,7 +41,7 @@ function request(visitor: boolean, action: string, ip = '192.0.2.1') {
     );
 }
 
-function counter(): ThrottlerStorage & { redis: EventEmitter } {
+function counter() {
     const hits = new Map<string, number>();
     return {
         redis: new EventEmitter(),
@@ -65,10 +65,13 @@ async function guard(local: ThrottlerStorage) {
 }
 
 describe('configured distributed Work SI limits', () => {
+    const spyOnWarnings = () => jest.spyOn(Logger, 'warn').mockImplementation(() => undefined);
+    let warning: ReturnType<typeof spyOnWarnings>;
+
     beforeEach(() => {
         jest.replaceProperty(process, 'env', { NODE_ENV: 'test', THROTTLER_REDIS_URL: endpoint });
         jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-        jest.spyOn(Logger, 'warn').mockImplementation(() => undefined);
+        warning = spyOnWarnings();
         mockStorage.mockReset();
     });
 
@@ -83,10 +86,7 @@ describe('configured distributed Work SI limits', () => {
         const local = counter();
         const api = await guard(local);
         expect(mockStorage).toHaveBeenCalledWith(endpoint);
-        const messages = [
-            ...jest.mocked(console.warn).mock.calls,
-            ...jest.mocked(Logger.warn).mock.calls,
-        ];
+        const messages = [...jest.mocked(console.warn).mock.calls, ...warning.mock.calls];
         expect(messages).toHaveLength(1);
         expect(inspect(messages)).not.toContain(unavailable);
         expect(inspect(messages)).not.toContain(endpoint);
@@ -120,7 +120,7 @@ describe('configured distributed Work SI limits', () => {
         await expect(api.canActivate(request(true, 'ask'))).rejects.toBeInstanceOf(
             ServiceUnavailableException,
         );
-        expect(Logger.warn).toHaveBeenCalledTimes(1);
+        expect(warning).toHaveBeenCalledTimes(1);
         expect(local.increment).not.toHaveBeenCalled();
     });
 
@@ -130,11 +130,11 @@ describe('configured distributed Work SI limits', () => {
         await guard(counter());
         shared.redis.emit('error', new Error(unavailable));
         shared.redis.emit('error', new Error(unavailable));
-        expect(Logger.warn).toHaveBeenCalledTimes(1);
+        expect(warning).toHaveBeenCalledTimes(1);
         shared.redis.emit('ready');
         shared.redis.emit('error', new Error(unavailable));
-        expect(Logger.warn).toHaveBeenCalledTimes(2);
-        expect(inspect(jest.mocked(Logger.warn).mock.calls)).not.toContain(unavailable);
+        expect(warning).toHaveBeenCalledTimes(2);
+        expect(inspect(warning.mock.calls)).not.toContain(unavailable);
     });
 
     it('refuses a substituted per-process counter even if the configured service initialized', async () => {
@@ -153,7 +153,7 @@ describe('configured distributed Work SI limits', () => {
 
     it('returns a generic failure on a storage error without retrying on the local counter', async () => {
         const shared = counter();
-        jest.mocked(shared.increment).mockRejectedValueOnce(new Error(unavailable));
+        shared.increment.mockRejectedValueOnce(new Error(unavailable));
         mockStorage.mockReturnValue(shared);
         const local = counter();
         const api = await guard(local);
