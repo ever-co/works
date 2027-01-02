@@ -107,6 +107,10 @@ COPY --from=builder /app/out/full/ .
 # `apps/web` prebuild reads them here and writes public/help-content/, which the
 # runner stage already copies with public/.
 COPY --from=builder /app/docs ./docs
+# `true` skips the type check inside `next build` (about 20 minutes on a CI server node). Only for an
+# image that is never published, never for stage, production or a release.
+ARG WEB_BUILD_SKIP_TYPE_CHECK=false
+ENV WEB_BUILD_SKIP_TYPE_CHECK=$WEB_BUILD_SKIP_TYPE_CHECK
 # Build the apps
 # Building the type declarations of packages/plugin needs about 4 GB, Node's default heap limit, and
 # crashes at it on fast CI nodes (ERR_WORKER_OUT_OF_MEMORY). Build stage only, not the final image.

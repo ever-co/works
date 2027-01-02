@@ -212,6 +212,11 @@ jobs:
           load: true
           platforms: linux/amd64
           tags: ${{ env.EVER_WORKS_WEB_IMAGE }}
+          # Opt-in to leaving the type check out of this throwaway image, for develop only: a push to
+          # develop and a pull request into develop. Everything else, stage and main (and pull requests
+          # into them) included, keeps it. k8s-build.yml type-checks the web app on every push.
+          build-args: |
+            WEB_BUILD_SKIP_TYPE_CHECK=${{ (github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'pull_request' && github.base_ref == 'develop') }}
 
       - name: Save the images for the audit jobs
         run: |
