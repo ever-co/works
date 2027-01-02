@@ -20,7 +20,7 @@ account under the `ever_works_*` lookup-key convention
 | What        | Shape                                                                                                                                                                                                                                                                                                                                                                                                                                              | Where priced                                   |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | **Plans**   | Free / Pro $49 / Unlimited $499 per month on cloud (annual $408 / $4,188), 90-day free trial on the cloud paid plans (one per account and per organization; Free-plan credits during the trial, the plan's monthly credits from the first paid period; reminder email 7 and 3 days before it ends); self-hosted Pro $49/mo, $408/yr or a $99 one-time perpetual licence; Unlimited Edition $499/mo, $4,188/yr (self-hosted is charged at purchase) | catalog + `subscription_plans` seed            |
-| **Seats**   | 15 on Free, 25 on Pro, 50 on Unlimited (Option 2, counted tenant-wide); +$5 (Pro) / +$10 (Unlimited) per additional seat per month. A seat is an employee OR an agent                                                                                                                                                                                                                                                                              | catalog seat prices                            |
+| **Seats**   | 15 on Free, 25 on Pro, no limit for one organization on Unlimited (50 in total from the second on, counted tenant-wide); +$5 (Pro) / +$10 (Unlimited) per additional seat per month. A seat is an employee OR an agent                                                                                                                                                                                                                             | catalog seat prices                            |
 | **Credits** | 1 credit = 1¢ of platform-billed AI usage. Daily allowance 50 on every plan; monthly allowance 3,000 (Pro) / 25,000 (Unlimited) expiring at each allowance-month end; prepaid packs $10/1,000 · $50/5,500 · $200/25,000 (never expire); pay-as-you-go beyond the balance, opt-in, metered and billed in arrears                                                                                                                                    | `credit-packs.ts` + the catalog `payg` section |
 
 Plan codes are identities (`free` / `standard` / `premium`) and never change;
@@ -57,10 +57,18 @@ owner's pricing rules of 2026-11-01; the label changed, the code and the Stripe 
 ## Seats
 
 A seat is an **employee OR an agent** — interchangeable, which is the point of
-the product. Free includes 15, Pro 25 and Unlimited 50 (Option 2), since the
-2026-10-05 repricing; extras are billed per seat per month from the catalog
-($5 Pro / $10 Unlimited).
+the product. Free includes 15 and Pro 25, since the 2026-10-05 repricing. One
+organization on Unlimited has no seat limit; from the second organization on,
+Unlimited includes 50 seats in total. Extras are billed per seat per month from
+the catalog ($5 Pro / $10 Unlimited).
 
+- **No limit for one organization on Unlimited.** While the Tenant has at most
+  one Organization, `GET /api/billing/seats` answers `allowance: null`,
+  `available: null` and `unlimitedForOneOrganization: true`, and nobody is
+  refused. `included` stays 50, the number that counts from the second
+  Organization on. Creating the second Organization is never refused; the next
+  member or agent is, when more than 50 seats (plus the ones bought) are in use.
+  Seats bought earlier can be released while there is one Organization.
 - **Counted tenant-wide.** Access in Ever Works is tenant-wide, so somebody
   who belongs to three Organizations in one Tenant occupies ONE seat, and an
   agent built by a team member is capacity exactly like one the owner built.
@@ -74,8 +82,8 @@ the product. Free includes 15, Pro 25 and Unlimited 50 (Option 2), since the
 - **Enforced before the write.** Inviting a member (at invite AND at accept)
   and creating an agent ask `SeatsService.assertSeatAvailable` for the Tenant
   owner first; a full allowance surfaces as **402** with the counts. The check
-  fails OPEN on everything else: subscriptions disabled, an unbounded plan, or
-  any resolution error never blocks adding a teammate.
+  fails OPEN on everything else: subscriptions disabled, no seat limit, or any
+  resolution error never blocks adding a teammate.
 - **No limit without subscriptions.** On an installation with
   `SUBSCRIPTIONS_ENABLED` off, which is every self-hosted one,
   `GET /api/billing/seats` answers `allowance: null`: the Billing page shows how

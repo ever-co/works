@@ -48,6 +48,7 @@ function seatsWith(usage: { members: number; agents: number }) {
         } as any,
         { findById: jest.fn(async () => ({ id: 'owner-1', tenantId: 'tenant-1' })) } as any,
         { findById: jest.fn(async () => ({ id: 'tenant-1', ownerUserId: 'owner-1' })) } as any,
+        { countByTenantId: jest.fn(async () => 1) } as any,
     );
     return { service, userSubscriptionRepository };
 }

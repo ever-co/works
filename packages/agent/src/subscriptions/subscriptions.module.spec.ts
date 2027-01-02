@@ -201,6 +201,7 @@ describe('SubscriptionsModule + barrel re-exports', () => {
                     'paygLookupKey',
                     'defaultAutoRechargePack',
                     'estimatePaygCents',
+                    'hasNoSeatLimitForOneOrganization',
                     'StripeBillingProvider',
                     'constructStripeEvent',
                     'STRIPE_METADATA_KEYS',

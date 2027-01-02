@@ -138,10 +138,9 @@ const PLAN_SEED_DATA: Array<{
         monthlyPrice: '499',
         annualPrice: '4188',
         lifetimePrice: null,
-        // Option 2 (unlimited organizations, 50 seats included in total, then $10/mo each) is the
-        // metered default; seats are counted tenant-wide. Option 1 (one organization, unlimited
-        // seats) is the same plan with seat metering switched off on the subscription rather than
-        // a separate row. 50 since the 2026-10-05 repricing (was 10).
+        // One organization has no seat limit (`hasNoSeatLimitForOneOrganization`). From the second
+        // organization on, 50 seats are included in total, counted tenant-wide, then $10/mo each.
+        // 50 since the 2026-10-05 repricing (was 10).
         seatsIncluded: 50,
         seatMonthlyPrice: '10',
         monthlyCredits: 25000,

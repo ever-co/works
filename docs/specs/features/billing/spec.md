@@ -77,6 +77,8 @@ This spec closes the five gaps found in the 2026-08-23 audit:
 
 - **Given** I am on Pro (10 seats included) with no extra seats, **when** my organisation has 10 members+agents and I invite an 11th, **then** the invite is refused with a "seat limit" error that links to the Billing page.
 - **Given** I buy 3 additional seats on the Billing page, **when** the Stripe subscription item quantity is updated (prorated), **then** my allowance becomes 13 and the invite succeeds.
+- **Given** I am on Unlimited with one organisation and 60 members+agents, **when** I invite another member, **then** the invite succeeds without buying a seat.
+- **Given** I am on Unlimited with two organisations and 50 members+agents in total, **when** I invite another member, **then** the invite is refused with a "seat limit" error until I buy a seat ($10 per month each).
 - **Given** subscriptions are disabled on the deployment, **when** anyone invites members or creates agents, **then** no seat gate applies.
 
 ### 2.6 Edge cases & failures
@@ -132,7 +134,7 @@ This spec closes the five gaps found in the 2026-08-23 audit:
 ### 3.6 Seats
 
 - **FR-26** `user_subscriptions.seats` MUST persist the total seats on the Stripe subscription (included + additional), reconciled from the subscription's items on every `subscription.*` webhook and set from the checkout request.
-- **FR-27** `SeatsService` MUST expose `{ included, purchased, allowance, used }` for an owner where `used = distinct members of organisations the owner owns + active agents the owner owns`; `allowance = null` means unbounded.
+- **FR-27** `SeatsService` MUST expose `{ included, purchased, allowance, used }` for an owner where `used = distinct members of organisations the owner owns + active agents the owner owns`; `allowance = null` means no limit. On the Unlimited plans `allowance` MUST be `null` while the Tenant has at most one organisation (`unlimitedForOneOrganization = true`), and `included + purchased` for all organisations together from the second on.
 - **FR-28** Organisation member admission and agent creation MUST refuse when `used ≥ allowance` (mapped to HTTP 402 `seat-limit`), **only** when subscriptions are enabled; otherwise fail-open.
 - **FR-29** `POST /api/billing/seats {seats}` MUST update the Stripe seat item quantity (creating the item from the catalog seat price if absent) with default proration and persist the new total.
 

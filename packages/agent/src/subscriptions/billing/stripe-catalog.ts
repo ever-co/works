@@ -311,8 +311,7 @@ export function resolveCatalogSku(params: {
 /**
  * Billable extra seats for a requested headcount. Never negative, never fractional.
  *
- * A plan with unbounded seats always bills zero extras — that is Enterprise "Option 1" (one
- * organization, unlimited employees and agents).
+ * A plan with unbounded seats (the Community Edition) always bills zero extras.
  */
 export function billableSeats(plan: CatalogPlan, requestedSeats: number): number {
     if (plan.seatsIncluded === null) return 0;
@@ -350,6 +349,15 @@ const TIER_BY_PLAN_CODE: Readonly<Record<string, CatalogTier>> = {
 
 export function catalogTierForPlanCode(code: string): CatalogTier | null {
     return TIER_BY_PLAN_CODE[code] ?? null;
+}
+
+/**
+ * Whether the plan has no seat limit while the account has a single organization. From the second
+ * organization on, the plan's `seatsIncluded` counts for all of them together and every further
+ * seat is billed.
+ */
+export function hasNoSeatLimitForOneOrganization(planCode: string): boolean {
+    return catalogTierForPlanCode(planCode) === 'enterprise';
 }
 
 /**

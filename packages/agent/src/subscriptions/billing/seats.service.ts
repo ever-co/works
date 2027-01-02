@@ -2,6 +2,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { DistributedTaskLockService } from '@src/cache/distributed-task-lock.service';
 import { AgentRepository } from '@src/database/repositories/agent.repository';
 import { OrganizationMemberRepository } from '@src/database/repositories/organization-member.repository';
+import { OrganizationRepository } from '@src/database/repositories/organization.repository';
 import { SubscriptionPlanRepository } from '@src/database/repositories/subscription-plan.repository';
 import { TenantRepository } from '@src/database/repositories/tenant.repository';
 import { UserRepository } from '@src/database/repositories/user.repository';
@@ -14,7 +15,11 @@ import {
     BillingProviderError,
     BillingProviderNotConfiguredError,
 } from './billing.provider';
-import { billableSeats, resolveSkuForPlanRow } from './stripe-catalog';
+import {
+    billableSeats,
+    hasNoSeatLimitForOneOrganization,
+    resolveSkuForPlanRow,
+} from './stripe-catalog';
 
 /** Longer than one change takes, so that only a server that stopped leaves it behind. */
 const SEAT_CHANGE_LOCK_MS = 2 * 60_000;
@@ -48,8 +53,13 @@ export interface SeatsView {
     included: number | null;
     /** Additional seats bought on top of the plan. */
     purchased: number;
-    /** `included + purchased`, or `null` when the plan is unbounded. */
+    /** `included + purchased`, or `null` when no limit applies to this owner. */
     allowance: number | null;
+    /**
+     * True while the Unlimited plan covers a single Organization and therefore limits nothing.
+     * `included` keeps the number that counts from the second Organization on.
+     */
+    unlimitedForOneOrganization: boolean;
     /** People (distinct members) currently holding a seat. */
     members: number;
     /** Active (non-archived) agents currently holding a seat. */
@@ -83,10 +93,16 @@ export interface SeatsView {
  * Organization would over-bill every team that organizes itself into more
  * than one.
  *
+ * ## The Unlimited plan
+ *
+ * One Organization on the Unlimited plan has no seat limit. From the second
+ * Organization on, the plan includes 50 seats for all of them together and
+ * every further seat is billed.
+ *
  * ## Fail-open by construction
  *
  * `assertSeatAvailable` is a no-op whenever subscriptions are disabled, the
- * owner is on an unbounded plan, or anything about the resolution fails. A
+ * owner has no seat limit, or anything about the resolution fails. A
  * billing lookup must never be the reason somebody cannot add a teammate;
  * the only case that refuses is a resolved allowance that is genuinely full.
  */
@@ -102,6 +118,7 @@ export class SeatsService {
         private readonly agentRepository: AgentRepository,
         private readonly userRepository: UserRepository,
         private readonly tenantRepository: TenantRepository,
+        private readonly organizationRepository: OrganizationRepository,
         @Optional() private readonly locks?: DistributedTaskLockService,
     ) {}
 
@@ -116,7 +133,11 @@ export class SeatsService {
 
         const included = this.seatsIncludedFor(plan);
         const purchased = Math.max(0, subscription?.seats ?? 0);
-        const allowance = included === null ? null : included + purchased;
+        const countsSeats = Boolean(plan) && included !== null;
+        const unlimitedForOneOrganization =
+            countsSeats && (await this.isUnlimitedForOneOrganization(plan, userId));
+        const hasNoLimit = included === null || unlimitedForOneOrganization;
+        const allowance = hasNoLimit ? null : included + purchased;
 
         const { members, agents } = await this.countUsage(userId);
         const used = members + agents;
@@ -125,6 +146,7 @@ export class SeatsService {
             included,
             purchased,
             allowance,
+            unlimitedForOneOrganization,
             members,
             agents,
             used,
@@ -194,7 +216,8 @@ export class SeatsService {
      * `max(0, totalSeats − included)`, clamped on the server from the stored
      * plan row so a caller can never ask to be billed for fewer seats than
      * it uses. Never lets an owner drop the allowance below what is already
-     * in use — that would leave the account instantly over its limit.
+     * in use — that would leave the account instantly over its limit. An owner
+     * without a limit can release seats bought earlier whatever is in use.
      */
     async setSeats(userId: string, totalSeats: number): Promise<SeatsView> {
         return this.oneChangeAtATime(userId, () => this.changeSeats(userId, totalSeats));
@@ -225,7 +248,8 @@ export class SeatsService {
         const { members, agents } = await this.countUsage(userId);
         const used = members + agents;
         const requested = Math.max(0, Math.floor(Number(totalSeats)));
-        if (requested < used) {
+        const hasNoLimit = await this.isUnlimitedForOneOrganization(plan, userId);
+        if (!hasNoLimit && requested < used) {
             throw new SeatsBelowUsageError(requested, used);
         }
 
@@ -308,6 +332,19 @@ export class SeatsService {
             'Another seat change is still running. Check your seats, then try again.',
             'no-answer',
         );
+    }
+
+    private async isUnlimitedForOneOrganization(
+        plan: { code: string },
+        ownerUserId: string,
+    ): Promise<boolean> {
+        if (!hasNoSeatLimitForOneOrganization(plan.code)) return false;
+
+        const user = await this.userRepository.findById(ownerUserId);
+        if (!user?.tenantId) return true;
+
+        const organizations = await this.organizationRepository.countByTenantId(user.tenantId);
+        return organizations <= 1;
     }
 
     /**

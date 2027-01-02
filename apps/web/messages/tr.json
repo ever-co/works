@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "Günlük {amount} ücretsiz kredi",
                     "payAsYouGo": "Kullanım kredi bakiyenizden faturalandırılır",
                     "seatsIncluded": "{count} üye (çalışanlar ve yapay zekâ ajanları) dahil",
+                    "seatsUnlimitedForOneOrganization": "Tek kuruluş için sınırsız üye (çalışanlar ve yapay zekâ ajanları), ikinci kuruluştan itibaren toplam {count}",
                     "trial": "İlk aboneliğinizde {days} günlük ücretsiz deneme (deneme süresince Free plan kredileri)",
                     "current": "Mevcut plan",
                     "switchFree": "{name} planına geç",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "Üyeler (çalışanlar ve yapay zekâ ajanları)",
                         "extra": "{count} ek üye, her biri {price}{period}",
+                        "oneOrganization": "Tek kuruluşun ek üyeye ihtiyacı yoktur. Ek üyeler ikinci kuruluştan itibaren sayılır.",
                         "total": "Toplam {amount}{period}"
                     },
                     "manageSubscription": "Aboneliği yönet",
@@ -7729,6 +7731,8 @@
                     "title": "Koltuklar",
                     "usage": "{allowance} koltuktan {used} tanesi kullanımda",
                     "unlimited": "{used} koltuk kullanımda · bu planda sınırsız",
+                    "oneOrganization": "Tek kuruluşta koltuk sınırı yoktur. İkinci kuruluştan itibaren toplam {included} koltuk dahildir ve her ek koltuk ücretlendirilir.",
+                    "releaseAdded": "Eklenen koltuklar ({purchased}) tek kuruluş için gerekli değildir. Bırakmak için toplamı {included} olarak ayarlayın.",
                     "breakdown": "{members} kişi · {agents} ajan",
                     "included": "{included} dahil + {purchased} eklenen",
                     "totalLabel": "Toplam koltuk",

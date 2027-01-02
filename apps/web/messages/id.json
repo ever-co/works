@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "{amount} kredit gratis harian",
                     "payAsYouGo": "Penggunaan ditagih dari saldo kredit Anda",
                     "seatsIncluded": "{count} anggota (karyawan dan agen AI) termasuk",
+                    "seatsUnlimitedForOneOrganization": "Anggota tanpa batas (karyawan dan agen AI) untuk satu organisasi, total {count} mulai dari organisasi kedua",
                     "trial": "Uji coba gratis {days} hari untuk langganan pertama Anda (kredit paket Free selama masa uji coba)",
                     "current": "Paket saat ini",
                     "switchFree": "Beralih ke {name}",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "Anggota (karyawan dan agen AI)",
                         "extra": "{count} anggota tambahan, masing-masing {price}{period}",
+                        "oneOrganization": "Satu organisasi tidak memerlukan anggota tambahan. Anggota tambahan dihitung mulai dari organisasi kedua.",
                         "total": "Total {amount}{period}"
                     },
                     "manageSubscription": "Kelola langganan",
@@ -7729,6 +7731,8 @@
                     "title": "Kursi",
                     "usage": "{used} dari {allowance} kursi terpakai",
                     "unlimited": "{used} kursi terpakai · tanpa batas pada paket ini",
+                    "oneOrganization": "Satu organisasi tidak memiliki batas kursi. Mulai dari organisasi kedua, total {included} kursi sudah termasuk dan setiap kursi tambahan ditagih.",
+                    "releaseAdded": "Kursi yang ditambahkan ({purchased}) tidak diperlukan untuk satu organisasi. Atur jumlahnya menjadi {included} untuk melepaskannya.",
                     "breakdown": "{members} orang · {agents} agen",
                     "included": "{included} termasuk + {purchased} ditambahkan",
                     "totalLabel": "Jumlah kursi",

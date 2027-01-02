@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "{amount} tín dụng miễn phí mỗi ngày",
                     "payAsYouGo": "Mức sử dụng được trừ vào số dư tín dụng của bạn",
                     "seatsIncluded": "Bao gồm {count} thành viên (nhân viên và Agent AI)",
+                    "seatsUnlimitedForOneOrganization": "Không giới hạn thành viên (nhân viên và Agent AI) cho một tổ chức, tổng cộng {count} từ tổ chức thứ hai trở đi",
                     "trial": "Dùng thử miễn phí {days} ngày cho gói đăng ký đầu tiên (tín dụng của gói Free trong thời gian dùng thử)",
                     "current": "Gói hiện tại",
                     "switchFree": "Chuyển sang {name}",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "Thành viên (nhân viên và Agent AI)",
                         "extra": "{count} thành viên bổ sung, mỗi người {price}{period}",
+                        "oneOrganization": "Một tổ chức không cần thành viên bổ sung. Thành viên bổ sung được tính từ tổ chức thứ hai trở đi.",
                         "total": "Tổng {amount}{period}"
                     },
                     "manageSubscription": "Quản lý gói đăng ký",
@@ -7729,6 +7731,8 @@
                     "title": "Số chỗ",
                     "usage": "Đang dùng {used} / {allowance} chỗ",
                     "unlimited": "Đang dùng {used} chỗ · không giới hạn trong gói này",
+                    "oneOrganization": "Một tổ chức không bị giới hạn số chỗ. Từ tổ chức thứ hai trở đi, tổng cộng {included} chỗ đã bao gồm và mỗi chỗ bổ sung đều tính phí.",
+                    "releaseAdded": "Các chỗ đã thêm ({purchased}) không cần thiết cho một tổ chức. Đặt tổng số thành {included} để bỏ chúng.",
                     "breakdown": "{members} người · {agents} Agent",
                     "included": "{included} chỗ đi kèm + {purchased} chỗ mua thêm",
                     "totalLabel": "Tổng số chỗ",

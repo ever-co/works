@@ -105,6 +105,7 @@ describe('SeatsService with a subscription at the provider', () => {
                 { countActiveForTenant: async () => 2 } as never,
                 { findById: async () => ({ id: 'owner-1', tenantId: 'tenant-1' }) } as never,
                 { findById: async () => ({ ownerUserId: 'owner-1' }) } as never,
+                { countByTenantId: async () => 1 } as never,
                 new DistributedTaskLockService(dataSource.getRepository(CacheEntry)),
             );
         return { server, subscriptions, billedSeats };

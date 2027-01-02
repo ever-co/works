@@ -6,6 +6,7 @@ jest.mock('@ever-works/agent/subscriptions', () => ({
         MAX_CONCURRENT_RUNS: 'max-concurrent-runs',
         WORKS_LIMIT: 'works-limit',
     },
+    hasNoSeatLimitForOneOrganization: (code: string) => code === 'premium',
 }));
 jest.mock('@ever-works/agent/entities', () => ({
     SubscriptionPlanCode: {
@@ -202,6 +203,7 @@ describe('SubscriptionsController', () => {
                 annualPrice: undefined,
                 lifetimePrice: undefined,
                 seatsIncluded: undefined,
+                seatsUnlimitedForOneOrganization: false,
                 seatMonthlyPrice: undefined,
                 monthlyCredits: undefined,
                 overagePricePerRun: '10',
@@ -210,6 +212,7 @@ describe('SubscriptionsController', () => {
                 dailyFreeCredits: 50,
             });
             expect(result.plans[1].isCurrent).toBe(true);
+            expect(result.plans[1].seatsUnlimitedForOneOrganization).toBe(true);
         });
 
         /**

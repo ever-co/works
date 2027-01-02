@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "{amount} aan gratis credits per dag",
                     "payAsYouGo": "Gebruik wordt afgerekend met je creditsaldo",
                     "seatsIncluded": "{count} leden (medewerkers en AI-agenten) inbegrepen",
+                    "seatsUnlimitedForOneOrganization": "Onbeperkt leden (medewerkers en AI-agenten) voor één organisatie, {count} in totaal vanaf de tweede",
                     "trial": "{days} dagen gratis proberen bij je eerste abonnement (tegoed van het Free-abonnement tijdens de proefperiode)",
                     "current": "Huidig abonnement",
                     "switchFree": "Overstappen naar {name}",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "Leden (medewerkers en AI-agenten)",
                         "extra": "{count} extra leden voor {price}{period} per lid",
+                        "oneOrganization": "Eén organisatie heeft geen extra leden nodig. Ze tellen vanaf de tweede organisatie.",
                         "total": "Totaal: {amount}{period}"
                     },
                     "manageSubscription": "Abonnement beheren",
@@ -7729,6 +7731,8 @@
                     "title": "Plaatsen",
                     "usage": "{used} van {allowance} plaatsen in gebruik",
                     "unlimited": "{used} plaatsen in gebruik · onbeperkt in dit abonnement",
+                    "oneOrganization": "Eén organisatie heeft geen limiet op plaatsen. Vanaf de tweede organisatie zijn in totaal {included} plaatsen inbegrepen en wordt elke extra plaats in rekening gebracht.",
+                    "releaseAdded": "De toegevoegde plaatsen ({purchased}) zijn niet nodig voor één organisatie. Zet het totaal op {included} om ze vrij te geven.",
                     "breakdown": "{members} personen · {agents} agenten",
                     "included": "{included} inbegrepen + {purchased} bijgekocht",
                     "totalLabel": "Totaal aantal plaatsen",

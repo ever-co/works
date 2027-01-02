@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "毎日 {amount} 分の無料クレジット",
                     "payAsYouGo": "使用量はクレジット残高から請求されます",
                     "seatsIncluded": "メンバー {count} 名（従業員と AI エージェント）を含む",
+                    "seatsUnlimitedForOneOrganization": "1 つの組織ならメンバー（従業員と AI エージェント）は無制限、2 つ目の組織からは合計 {count} 名",
                     "trial": "初回のサブスクリプションは {days} 日間の無料トライアル付き（トライアル期間中は Free プランのクレジット）",
                     "current": "現在のプラン",
                     "switchFree": "{name} に切り替え",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "メンバー（従業員と AI エージェント）",
                         "extra": "追加メンバー {count} 名、1 名あたり {price}{period}",
+                        "oneOrganization": "組織が 1 つなら追加メンバーは不要です。追加メンバーは 2 つ目の組織から数えられます。",
                         "total": "合計 {amount}{period}"
                     },
                     "manageSubscription": "サブスクリプションを管理",
@@ -7729,6 +7731,8 @@
                     "title": "シート",
                     "usage": "{allowance} シート中 {used} シートを使用中",
                     "unlimited": "{used} シートを使用中 · このプランでは無制限",
+                    "oneOrganization": "組織が 1 つならシート数に上限はありません。2 つ目の組織からは合計 {included} シートが含まれ、それを超えるシートは 1 つずつ課金されます。",
+                    "releaseAdded": "追加したシート（{purchased}）は、組織が 1 つなら不要です。解放するには合計を {included} に設定してください。",
                     "breakdown": "{members} 人 · エージェント {agents} 件",
                     "included": "含まれる {included} + 追加 {purchased}",
                     "totalLabel": "合計シート数",

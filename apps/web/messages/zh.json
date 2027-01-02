@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "每日 {amount} 免费积分",
                     "payAsYouGo": "用量从您的积分余额中扣费",
                     "seatsIncluded": "包含 {count} 名成员（员工和 AI 智能体）",
+                    "seatsUnlimitedForOneOrganization": "一个组织不限成员数（员工和 AI 智能体），从第二个组织起共 {count} 名",
                     "trial": "首次订阅可免费试用 {days} 天（试用期间享受 Free 套餐额度）",
                     "current": "当前套餐",
                     "switchFree": "切换到 {name}",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "成员（员工和 AI 智能体）",
                         "extra": "额外 {count} 名成员，每名 {price}{period}",
+                        "oneOrganization": "一个组织无需额外成员。从第二个组织起才计算额外成员。",
                         "total": "总计 {amount}{period}"
                     },
                     "manageSubscription": "管理订阅",
@@ -7729,6 +7731,8 @@
                     "title": "席位",
                     "usage": "已使用 {used} / {allowance} 个席位",
                     "unlimited": "已使用 {used} 个席位 · 此套餐不限席位",
+                    "oneOrganization": "一个组织不限席位数。从第二个组织起，总共包含 {included} 个席位，每增加一个席位另行收费。",
+                    "releaseAdded": "一个组织不需要已添加的席位（{purchased}）。将总数设为 {included} 即可释放这些席位。",
                     "breakdown": "{members} 人 · {agents} 个智能体",
                     "included": "包含 {included} 个 + 额外购买 {purchased} 个",
                     "totalLabel": "席位总数",

@@ -10,6 +10,7 @@ import {
     canConfigureAutoRecharge,
     canConfigurePayg,
     canManageSeats,
+    currentSeatTotal,
     estimatePaygCents,
     formatCentsPerCredit,
     canResumeSubscription,
@@ -20,6 +21,7 @@ import {
     invoiceStatusTone,
     isSubscriptionPastDue,
     packBonusPercent,
+    smallestSeatTotal,
     subscriptionState,
     subscriptionStatusLabelKey,
     subscriptionStatusTone,
@@ -498,6 +500,44 @@ describe('canManageSeats — payments on + the plan actually sells seats', () =>
         expect(canManageSeats(seatsState({ allowance: null, included: null }), true)).toBe(false);
         // The seats call failed.
         expect(canManageSeats(null, true)).toBe(false);
+    });
+
+    it('without a limit for one organization, offers it only to release seats bought earlier', () => {
+        const noLimit = seatsState({
+            included: 50,
+            allowance: null,
+            available: null,
+            unlimitedForOneOrganization: true,
+        });
+        expect(canManageSeats(noLimit, true)).toBe(false);
+        expect(canManageSeats({ ...noLimit, purchased: 20 }, true)).toBe(true);
+        expect(canManageSeats({ ...noLimit, purchased: 20 }, false)).toBe(false);
+    });
+});
+
+describe('the seats field — what it starts with and how low it goes', () => {
+    it('follows the allowance and the seats in use under a limit', () => {
+        const limited = seatsState({ purchased: 4, allowance: 14, used: 12 });
+        expect(currentSeatTotal(limited)).toBe(14);
+        expect(smallestSeatTotal(limited)).toBe(12);
+    });
+
+    it('lets one organization without a limit go back to the included seats, whatever is in use', () => {
+        const noLimit = seatsState({
+            included: 50,
+            purchased: 20,
+            allowance: null,
+            available: null,
+            used: 65,
+            unlimitedForOneOrganization: true,
+        });
+        expect(currentSeatTotal(noLimit)).toBe(70);
+        expect(smallestSeatTotal(noLimit)).toBe(50);
+    });
+
+    it('has nothing to start with on an unbounded plan or after a failed call', () => {
+        expect(currentSeatTotal(seatsState({ included: null, allowance: null }))).toBeNull();
+        expect(currentSeatTotal(null)).toBeNull();
     });
 });
 

@@ -7602,6 +7602,7 @@
                     "dailyFreeCredits": "{amount} em créditos grátis por dia",
                     "payAsYouGo": "O uso é cobrado do seu saldo de créditos",
                     "seatsIncluded": "{count} membros (funcionários e agentes de IA) incluídos",
+                    "seatsUnlimitedForOneOrganization": "Membros ilimitados (funcionários e agentes de IA) para uma organização, {count} no total a partir da segunda",
                     "trial": "Teste gratuito de {days} dias na sua primeira assinatura (créditos do plano Free durante o teste)",
                     "current": "Plano atual",
                     "switchFree": "Mudar para {name}",
@@ -7620,6 +7621,7 @@
                     "checkoutSeats": {
                         "label": "Membros (funcionários e agentes de IA)",
                         "extra": "{count} membros extras a {price}{period} cada",
+                        "oneOrganization": "Uma única organização não precisa de membros extras. Eles contam a partir da segunda organização.",
                         "total": "Total: {amount}{period}"
                     },
                     "manageSubscription": "Gerenciar assinatura",
@@ -7729,6 +7731,8 @@
                     "title": "Assentos",
                     "usage": "{used} de {allowance} assentos em uso",
                     "unlimited": "{used} assentos em uso · ilimitados neste plano",
+                    "oneOrganization": "Uma única organização não tem limite de assentos. A partir da segunda organização, {included} assentos estão incluídos no total e cada assento adicional é cobrado.",
+                    "releaseAdded": "Os assentos adicionados ({purchased}) não são necessários para uma única organização. Defina o total como {included} para liberá-los.",
                     "breakdown": "{members} pessoas · {agents} agentes",
                     "included": "{included} incluídos + {purchased} adicionados",
                     "totalLabel": "Total de assentos",

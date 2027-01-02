@@ -163,6 +163,11 @@ export interface SeatsState {
     purchased: number;
     /** `included + purchased`, or `null` when unbounded. */
     allowance: number | null;
+    /**
+     * True while a single organization on the Unlimited plan has no seat limit. `included` then
+     * counts from the second organization on.
+     */
+    unlimitedForOneOrganization?: boolean;
     members: number;
     agents: number;
     used: number;
@@ -176,13 +181,34 @@ export interface SeatsState {
 
 export type SeatsResponse = { status: string } & SeatsState;
 
+/** Seats bought earlier that one organization without a seat limit can release. */
+export function hasSeatsToRelease(seats: SeatsState): boolean {
+    return Boolean(seats.unlimitedForOneOrganization && seats.purchased > 0);
+}
+
 /**
  * Seats are only adjustable when the deployment can charge for them AND the
  * plan actually sells them. Same single-testable-place rule as the other
  * `can*` gates, so the JSX never re-derives it.
  */
 export function canManageSeats(seats: SeatsState | null, paymentsEnabled: boolean): boolean {
-    return Boolean(paymentsEnabled && seats?.purchasable && seats.allowance !== null);
+    if (!paymentsEnabled || !seats?.purchasable) return false;
+
+    const hasLimit = seats.allowance !== null;
+    return hasLimit || hasSeatsToRelease(seats);
+}
+
+/** The total the seats field starts with: what the owner has now, bought seats included. */
+export function currentSeatTotal(seats: SeatsState | null): number | null {
+    if (!seats) return null;
+    if (seats.allowance !== null) return seats.allowance;
+    return seats.included === null ? null : seats.included + seats.purchased;
+}
+
+/** The smallest total the seats field accepts: the seats in use, or the plan's own without a limit. */
+export function smallestSeatTotal(seats: SeatsState): number {
+    const hasLimit = seats.allowance !== null;
+    return hasLimit ? seats.used : (seats.included ?? 0);
 }
 
 export interface SubscriptionMutationResponse {
