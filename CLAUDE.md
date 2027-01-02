@@ -103,8 +103,8 @@ docs/               # Markdown docs content rendered by apps/docs
 .specify/           # GitHub Spec Kit infrastructure (constitution, templates, scripts)
 
 packages/
-  plugin/           # Plugin system contracts & utilities (ESM, tsup, MIT)
-  contracts/        # Shared TypeScript types (ESM, tsup, MIT)
+  plugin/           # Plugin system contracts & utilities (ESM, tsup, Apache-2.0)
+  contracts/        # Shared TypeScript types (ESM, tsup, Apache-2.0)
   agent/            # Core AI agent logic (NestJS+SWC, private)
   tasks/            # Trigger.dev background jobs
   monitoring/       # Sentry + PostHog integration

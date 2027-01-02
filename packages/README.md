@@ -42,4 +42,4 @@ packages/
 
 ## License
 
-All Ever Works packages are licensed under the [Apache License 2.0](../LICENSE). The public CLI ([`apps/cli`](../apps/cli)) is the only exception and is released under MIT.
+Ever Works packages are licensed under the [Apache License 2.0](../LICENSE). These are released under MIT instead: the public CLI ([`apps/cli`](../apps/cli)), [`agent-plugins`](agent-plugins) and the plugins [`everworks-playbooks`](plugins/everworks-playbooks), [`everworks-skills`](plugins/everworks-skills) and [`everworks-task-tracker`](plugins/everworks-task-tracker).
