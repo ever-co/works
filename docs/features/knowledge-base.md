@@ -55,6 +55,8 @@ A dedicated page at **`/works/:id/kb`** gives you:
 
 A Work without any document shows starter cards in the middle instead: brand voice, legal text, your buyers, glossary and writing style. **Create document** on a card opens the same dialog with the class and a title filled in, and the document starts with a short outline to complete. Somebody who may only view the Work sees neither the button nor the cards: the page tells them that they can read here, and to ask a manager of the Work for the Editor role to add documents. A file they drag over the tree is not taken.
 
+The editor saves by itself while you write. A text it could not save, because an Agent changed the document or the connection dropped, stays in this browser tab: when you come back to the document it is in the editor again, under the line "This is your unsaved text from earlier.", and **Discard it** shows the saved text instead. Closing the tab or signing out removes it.
+
 On a phone an open document, or the review queue, stands in the place of the tree. **All documents** above it leads back.
 
 A sibling page at **`/works/:id/kb/review`** holds the review queue for agent-written material — see [Memory & Decisions](./memory-decisions.md).

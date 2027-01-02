@@ -149,6 +149,7 @@ describe('workbench TiptapEditor', () => {
         mockMarkdown = '# Voice';
         lastSetContent = null;
         insertedContent.length = 0;
+        window.sessionStorage.clear();
     });
     afterEach(() => {
         vi.useRealTimers();
@@ -406,6 +407,97 @@ describe('workbench TiptapEditor', () => {
 
         expect(isFollowed).toBe(false);
         expect(screen.getByText('workbench.notSaved.leaveBody')).toBeTruthy();
+    });
+
+    describe('a text an earlier visit left unsaved', () => {
+        const loaded = doc({ body: 'old', contentHash: 'hash-1', revision: 1 });
+        const open = (document: KbDocumentBodyDto) =>
+            render(
+                <TiptapEditor
+                    workId="work-1"
+                    document={document}
+                    initialBody={document.body}
+                    autosaveDebounceMs={0}
+                />,
+            );
+        const leaveWithRefusedText = async (text: string) => {
+            updateActionMock.mockResolvedValue({ success: false, problem: 'conflict' });
+            const first = open(loaded);
+            await act(async () => {
+                fireEditorUpdate(text);
+            });
+            first.unmount();
+            updateActionMock.mockClear();
+            lastSetContent = null;
+        };
+
+        it('is back in the editor, says so, and is saved on the text it was typed on', async () => {
+            await leaveWithRefusedText('mine');
+
+            await act(async () => {
+                open(loaded);
+            });
+
+            expect(lastSetContent?.content).toBe('mine');
+            expect(screen.getByTestId('kb-workbench-kept')).toBeTruthy();
+            expect(updateActionMock.mock.calls[0][0]).toMatchObject({
+                body: { body: 'mine' },
+                baseContentHash: 'hash-1',
+            });
+        });
+
+        it('meets a newer text of the server with the question, not by writing over it', async () => {
+            await leaveWithRefusedText('mine');
+
+            await act(async () => {
+                open({ ...loaded, body: 'theirs', contentHash: 'hash-2', revision: 2 });
+            });
+
+            expect(updateActionMock.mock.calls[0][0]).toMatchObject({ baseContentHash: 'hash-1' });
+            expect(screen.getByTestId('kb-workbench-conflict-banner')).toBeTruthy();
+            fireEvent.click(screen.getByText('discardKept'));
+            expect(lastSetContent?.content).toBe('theirs');
+            expect(screen.queryByTestId('kb-workbench-kept')).toBeNull();
+            expect(screen.queryByTestId('kb-workbench-conflict-banner')).toBeNull();
+        });
+
+        it('is gone when "Reload" asks for the text of the server', async () => {
+            updateActionMock.mockResolvedValue({ success: false, problem: 'conflict' });
+            const onReload = vi.fn();
+            const first = render(
+                <TiptapEditor
+                    workId="work-1"
+                    document={loaded}
+                    autosaveDebounceMs={0}
+                    onReload={onReload}
+                />,
+            );
+            await act(async () => {
+                fireEditorUpdate('mine');
+            });
+            fireEvent.click(screen.getByTestId('kb-workbench-conflict-banner-action'));
+            first.unmount();
+            lastSetContent = null;
+
+            open(loaded);
+            expect(lastSetContent).toBeNull();
+        });
+
+        it('is forgotten when its save lands after the person left', async () => {
+            let land: (answer: unknown) => void = () => undefined;
+            updateActionMock.mockReturnValue(new Promise((resolve) => (land = resolve)));
+            const first = open(loaded);
+            await act(async () => {
+                fireEditorUpdate('mine');
+            });
+            first.unmount();
+            expect(window.sessionStorage.length).toBe(1);
+
+            await act(async () => {
+                land({ success: true, data: { ...loaded, body: 'mine', contentHash: 'hash-2' } });
+            });
+            expect(window.sessionStorage.length).toBe(0);
+        });
     });
 
     /**
