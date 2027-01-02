@@ -126,7 +126,8 @@ describe('TermsUpdateNotice', () => {
 
             await screen.findByText('We could not record your acceptance. Please try again.');
             actions.acceptTerms.mockResolvedValue({ success: true });
-            fireEvent.click(button('Accept'));
+            // The line about the failure can be drawn just before the button is back
+            fireEvent.click(await screen.findByRole('button', { name: 'Accept' }));
             await waitFor(() => expect(title()).toBeNull());
         });
     });
