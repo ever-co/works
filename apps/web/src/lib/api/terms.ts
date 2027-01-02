@@ -1,0 +1,52 @@
+import 'server-only';
+import type { TermsAcceptanceClaim, TermsAcceptanceDocument } from './auth';
+import { clientIpHeaders } from './client-ip';
+import { serverFetch, serverMutation } from './server-api';
+
+/** New Terms the signed-in person has not accepted, from `GET /terms/pending`. */
+export interface PendingTermsDocument extends TermsAcceptanceDocument {
+    /** The page that says what changes. */
+    changesUrl: string;
+    /** ISO moment the notice was first on the person's screen; null until it was. */
+    firstSeenAt: string | null;
+    /** Calendar day `YYYY-MM-DD` from which the new Terms apply to this person. */
+    appliesFrom: string;
+}
+
+export const termsAPI = {
+    /**
+     * The new Terms to tell the signed-in person about, or `null`: nothing is announced, they have
+     * accepted it, or the answer could not be read. The notice is never a reason for the shell to fail.
+     */
+    pendingNotice: async (locale: string): Promise<PendingTermsDocument | null> => {
+        try {
+            const documents = await serverFetch<PendingTermsDocument[]>(
+                `/terms/pending?locale=${encodeURIComponent(locale)}`,
+            );
+            return documents[0] ?? null;
+        } catch {
+            return null;
+        }
+    },
+
+    /** Record that the notice was on the person's screen. Only the first time counts. */
+    markSeen: async (shown: Pick<TermsAcceptanceClaim, 'documentId' | 'version'>) => {
+        return serverMutation<unknown>({
+            endpoint: '/terms/seen',
+            method: 'POST',
+            data: shown,
+            wrapInData: false,
+        });
+    },
+
+    /** Record the person's acceptance of the document they were shown. */
+    accept: async (shown: TermsAcceptanceClaim) => {
+        return serverMutation<unknown>({
+            endpoint: '/terms/accept',
+            method: 'POST',
+            data: { terms: [shown] },
+            wrapInData: false,
+            headers: await clientIpHeaders(),
+        });
+    },
+};
