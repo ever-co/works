@@ -19733,6 +19733,14 @@
                 "title": "Company SI",
                 "clear": "Hapus pertanyaan dan jawaban",
                 "expired": "Jawaban ini tidak lagi tersedia. Ajukan lagi untuk memeriksa akses saat ini.",
+                "removed": {
+                    "access": "Jawaban ini dihapus karena hak akses berubah.",
+                    "projects": "Jawaban ini dihapus karena menggunakan data proyek yang tidak lagi dikirim oleh Ever SI ke Ever Works.",
+                    "tasks": "Jawaban ini dihapus karena menggunakan data tugas yang tidak lagi dikirim oleh Ever SI ke Ever Works.",
+                    "documents": "Jawaban ini dihapus karena menggunakan data dokumen yang tidak lagi dikirim oleh Ever SI ke Ever Works.",
+                    "messages": "Jawaban ini dihapus karena menggunakan data pesan yang tidak lagi dikirim oleh Ever SI ke Ever Works.",
+                    "employees": "Jawaban ini dihapus karena menggunakan data karyawan yang tidak lagi dikirim oleh Ever SI ke Ever Works."
+                },
                 "connection": {
                     "title": "Koneksi direktori",
                     "manage": "Kelola akses",

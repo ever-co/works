@@ -19733,6 +19733,14 @@
                 "title": "Company SI",
                 "clear": "질문과 답변 지우기",
                 "expired": "이 답변은 더 이상 볼 수 없습니다. 현재 액세스 권한을 확인하려면 다시 질문하세요.",
+                "removed": {
+                    "access": "접근 권한이 변경되어 이 답변이 삭제되었습니다.",
+                    "projects": "이 답변에는 Ever SI가 더 이상 Ever Works에 전송하지 않는 프로젝트 데이터가 사용되어 답변이 삭제되었습니다.",
+                    "tasks": "이 답변에는 Ever SI가 더 이상 Ever Works에 전송하지 않는 작업 데이터가 사용되어 답변이 삭제되었습니다.",
+                    "documents": "이 답변에는 Ever SI가 더 이상 Ever Works에 전송하지 않는 문서 데이터가 사용되어 답변이 삭제되었습니다.",
+                    "messages": "이 답변에는 Ever SI가 더 이상 Ever Works에 전송하지 않는 메시지 데이터가 사용되어 답변이 삭제되었습니다.",
+                    "employees": "이 답변에는 Ever SI가 더 이상 Ever Works에 전송하지 않는 직원 데이터가 사용되어 답변이 삭제되었습니다."
+                },
                 "connection": {
                     "title": "디렉터리 연결",
                     "manage": "액세스 관리",

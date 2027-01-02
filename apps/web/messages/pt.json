@@ -19733,6 +19733,14 @@
                 "title": "Company SI",
                 "clear": "Limpar pergunta e resposta",
                 "expired": "Esta resposta não está mais disponível. Pergunte novamente para verificar o acesso atual.",
+                "removed": {
+                    "access": "Esta resposta foi removida porque as permissões de acesso mudaram.",
+                    "projects": "Esta resposta foi removida porque usava dados de projetos que o Ever SI já não envia para o Ever Works.",
+                    "tasks": "Esta resposta foi removida porque usava dados de tarefas que o Ever SI já não envia para o Ever Works.",
+                    "documents": "Esta resposta foi removida porque usava dados de documentos que o Ever SI já não envia para o Ever Works.",
+                    "messages": "Esta resposta foi removida porque usava dados de mensagens que o Ever SI já não envia para o Ever Works.",
+                    "employees": "Esta resposta foi removida porque usava dados de funcionários que o Ever SI já não envia para o Ever Works."
+                },
                 "connection": {
                     "title": "Conexão do diretório",
                     "manage": "Gerenciar acesso",

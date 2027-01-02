@@ -19733,6 +19733,14 @@
                 "title": "Company SI",
                 "clear": "Soruyu ve yanıtı temizle",
                 "expired": "Bu yanıt artık kullanılamıyor. Güncel erişimi denetlemek için yeniden sorun.",
+                "removed": {
+                    "access": "Erişim izinleri değiştiği için bu yanıt kaldırıldı.",
+                    "projects": "Bu yanıt, Ever SI tarafından artık Ever Works’e gönderilmeyen proje verilerini kullandığı için kaldırıldı.",
+                    "tasks": "Bu yanıt, Ever SI tarafından artık Ever Works’e gönderilmeyen görev verilerini kullandığı için kaldırıldı.",
+                    "documents": "Bu yanıt, Ever SI tarafından artık Ever Works’e gönderilmeyen belge verilerini kullandığı için kaldırıldı.",
+                    "messages": "Bu yanıt, Ever SI tarafından artık Ever Works’e gönderilmeyen mesaj verilerini kullandığı için kaldırıldı.",
+                    "employees": "Bu yanıt, Ever SI tarafından artık Ever Works’e gönderilmeyen çalışan verilerini kullandığı için kaldırıldı."
+                },
                 "connection": {
                     "title": "Dizin bağlantısı",
                     "manage": "Erişimi yönet",

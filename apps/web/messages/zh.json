@@ -19733,6 +19733,14 @@
                 "title": "Company SI",
                 "clear": "清除问题和回答",
                 "expired": "此回答已不可用。请重新提问，以检查当前的访问权限。",
+                "removed": {
+                    "access": "访问权限已变更，此回答已移除。",
+                    "projects": "此回答使用了 Ever SI 已停止向 Ever Works 发送的项目数据，因此已被移除。",
+                    "tasks": "此回答使用了 Ever SI 已停止向 Ever Works 发送的任务数据，因此已被移除。",
+                    "documents": "此回答使用了 Ever SI 已停止向 Ever Works 发送的文档数据，因此已被移除。",
+                    "messages": "此回答使用了 Ever SI 已停止向 Ever Works 发送的消息数据，因此已被移除。",
+                    "employees": "此回答使用了 Ever SI 已停止向 Ever Works 发送的员工数据，因此已被移除。"
+                },
                 "connection": {
                     "title": "目录连接",
                     "manage": "管理访问权限",

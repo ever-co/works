@@ -19910,6 +19910,14 @@
                 "title": "Company SI",
                 "clear": "Clear question and answer",
                 "expired": "This answer is no longer available. Ask again to check current access.",
+                "removed": {
+                    "access": "This answer was removed because access changed.",
+                    "projects": "This answer was removed because it used project data that Ever SI no longer sends to Ever Works.",
+                    "tasks": "This answer was removed because it used task data that Ever SI no longer sends to Ever Works.",
+                    "documents": "This answer was removed because it used document data that Ever SI no longer sends to Ever Works.",
+                    "messages": "This answer was removed because it used message data that Ever SI no longer sends to Ever Works.",
+                    "employees": "This answer was removed because it used employee data that Ever SI no longer sends to Ever Works."
+                },
                 "connection": {
                     "title": "Directory connection",
                     "manage": "Manage access",

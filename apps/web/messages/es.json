@@ -19730,6 +19730,14 @@
                 "title": "Company SI",
                 "clear": "Borrar pregunta y respuesta",
                 "expired": "Esta respuesta ya no está disponible. Vuelve a preguntar para comprobar el acceso.",
+                "removed": {
+                    "access": "Esta respuesta se eliminó porque cambiaron los permisos de acceso.",
+                    "projects": "Esta respuesta se eliminó porque usaba datos de proyectos que Ever SI ya no envía a Ever Works.",
+                    "tasks": "Esta respuesta se eliminó porque usaba datos de tareas que Ever SI ya no envía a Ever Works.",
+                    "documents": "Esta respuesta se eliminó porque usaba datos de documentos que Ever SI ya no envía a Ever Works.",
+                    "messages": "Esta respuesta se eliminó porque usaba datos de mensajes que Ever SI ya no envía a Ever Works.",
+                    "employees": "Esta respuesta se eliminó porque usaba datos de empleados que Ever SI ya no envía a Ever Works."
+                },
                 "connection": {
                     "title": "Conexión al directorio",
                     "manage": "Gestionar acceso",
