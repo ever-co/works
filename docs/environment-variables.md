@@ -396,6 +396,24 @@ removes expired accounts. See the [zero-friction flow runbook](./runbooks/EVER_W
 
 ---
 
+## Notice About New Terms of Service
+
+Off by default: an installation that sets none of these shows nothing. With all three set, every signed-in person whose
+account is older than the new version sees one strip in the dashboard, with a link to the new Terms, a link to what
+changes, **Accept** and **Later**. Accepting stores the document, its version and the time against the account.
+**Later** hides the strip for three days and blocks nothing. The strip names the day from which the new Terms apply to
+that person: 30 days after the strip was first on their screen, which the API records once per account and version.
+
+| Variable                      | Description                                                                                                                                                                                                               | Type     | Default | Required |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | -------- |
+| `TERMS_UPDATE_NOTICE_VERSION` | The version of the Terms of Service to announce, for example `1.2.0`. It must be the version this build of the API publishes (`GET /api/terms/required`); any other shows nothing and is named in the API's log at start. | `string` | --      | No       |
+| `TERMS_UPDATE_NOTICE_DATE`    | The day that version was published, `YYYY-MM-DD` (UTC). Nothing is shown before it. Accounts opened on or after it are left out, unless they accepted an earlier version.                                                 | `string` | --      | No       |
+| `TERMS_UPDATE_NOTICE_URL`     | The page that says what changes. A full `https` or `http` address.                                                                                                                                                        | `string` | --      | No       |
+
+The three belong together. With one missing or unreadable nothing is shown, and the API names it in its log at start.
+
+---
+
 ## Anonymous Usage Statistics
 
 Off by default: nothing is sent unless you set `EVER_STATS_ENABLED=true`. Once on, one small, signed report a day (plus one for the closed month on days 1–3 of a month) with counts, monthly totals and feature switches only — never a name, an address, a URL or any content. See [Anonymous usage statistics](./ever-platform/anonymous-statistics.md) for exactly what is sent and how to verify it.
