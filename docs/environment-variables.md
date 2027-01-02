@@ -402,7 +402,8 @@ Off by default: an installation that sets none of these shows nothing. With all 
 account is older than the new version sees one strip in the dashboard, with a link to the new Terms, a link to what
 changes, **Accept** and **Later**. Accepting stores the document, its version and the time against the account.
 **Later** hides the strip for three days and blocks nothing. The strip names the day from which the new Terms apply to
-that person: 30 days after the strip was first on their screen, which the API records once per account and version.
+that person: 00:00 UTC once 30 full days have passed since the day the strip was first on their screen (seen on 1 January,
+they apply from 1 February). The API records that first day once per account and version.
 
 | Variable                      | Description                                                                                                                                                                                                               | Type     | Default | Required |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | -------- |

@@ -47,10 +47,10 @@ describe('readTermsNoticeSettings', () => {
 
 describe('termsApplyFrom', () => {
     it.each([
-        ['2027-01-01T20:00:00.000Z', '2027-01-31'],
-        ['2027-01-20T08:00:00.000Z', '2027-02-19'],
-        ['2027-12-15T23:59:59.999Z', '2028-01-14'],
-    ])('gives 30 days to somebody who first saw the notice at %s', (firstSeenAt, expected) => {
+        ['2027-01-01T00:00:00.000Z', '2027-02-01'],
+        ['2027-01-01T20:00:00.000Z', '2027-02-01'],
+        ['2027-12-15T23:59:59.999Z', '2028-01-15'],
+    ])('gives 30 full days to somebody who first saw the notice at %s', (firstSeenAt, expected) => {
         expect(termsApplyFrom(new Date(firstSeenAt))).toBe(expected);
     });
 });

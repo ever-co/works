@@ -83,7 +83,7 @@ describe('TermsNoticeService', () => {
                     ...TERMS,
                     changesUrl: CHANGES_URL,
                     firstSeenAt: null,
-                    appliesFrom: '2027-02-09',
+                    appliesFrom: '2027-02-10',
                 },
             ]);
         });
@@ -143,7 +143,7 @@ describe('TermsNoticeService', () => {
     describe('the 30 days', () => {
         it('run from the first time the notice was seen', async () => {
             const first = await service.markSeen(MARIE, TERMS);
-            expect(first).toEqual({ firstSeenAt: NOW, appliesFrom: '2027-02-09' });
+            expect(first).toEqual({ firstSeenAt: NOW, appliesFrom: '2027-02-10' });
 
             jest.setSystemTime(new Date('2027-01-25T09:00:00.000Z'));
             await expect(service.markSeen(MARIE, TERMS)).resolves.toEqual(first);

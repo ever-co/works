@@ -1,4 +1,4 @@
-/** How many days after a person first saw the notice the new version applies to them. */
+/** The full days a person has to read the new version. The day they first saw the notice comes on top. */
 export const TERMS_NOTICE_DAYS = 30;
 
 export const TERMS_NOTICE_ENV = {
@@ -64,9 +64,12 @@ export function readTermsNoticeSettings(env: NodeJS.ProcessEnv): TermsNoticeSett
     return { settings: { version, publishedOn, changesUrl }, problem: null };
 }
 
-/** The calendar day (UTC, `YYYY-MM-DD`) from which the new version applies to somebody who saw the notice then. */
+/**
+ * The calendar day (`YYYY-MM-DD`) from which, at 00:00 UTC, the new version applies to somebody who
+ * first saw the notice then.
+ */
 export function termsApplyFrom(firstSeenAt: Date): string {
     const day = new Date(firstSeenAt);
-    day.setUTCDate(day.getUTCDate() + TERMS_NOTICE_DAYS);
+    day.setUTCDate(day.getUTCDate() + TERMS_NOTICE_DAYS + 1);
     return day.toISOString().slice(0, 10);
 }
