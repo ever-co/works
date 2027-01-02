@@ -7,7 +7,7 @@ Versions released before 1 January 2027 were published under the GNU Affero Gene
 
 Files and folders that state their own license (for example fonts, icons and code from other projects) keep it.
 
-The agent skill files under .agents/skills/ and .cursor/skills/ come from other projects. They are not part of this license grant; each keeps the terms of its source.
+The agent skill files under .agents/skills/ and .cursor/skills/, except .agents/skills/ever-works/, come from other projects. They are not part of this license grant; each keeps the terms of its source.
 
 Ever® and the names and logos of the Ever products are trademarks of Ever Co. LTD. They are NOT licensed under
 the Apache License, Version 2.0. See the Trademarks section of LICENSES.md.

@@ -25,7 +25,7 @@ The connection is off by default and nothing is sent until you connect.
 **Connecting is optional.** A self-hosted installation works in full without
 it, for any number of members, and nothing in Ever Works waits for it. The
 installation only suggests it, to its owners and administrators: one optional
-card in the setup wizard and the Licence section of Settings. See
+card in the setup wizard and the Membership section of Settings. See
 [Licence and members on a self-hosted installation](./licence-and-members.md).
 
 ## Turning it on
@@ -1031,7 +1031,7 @@ Ever pays for with the installation's plan can answer its AI requests:
     not learn of credits bought meanwhile: after a purchase, Ever AI is used
     again at that reset, at a connection change, or when the API restarts.
 
-Settings → Ever Platform → Licence shows a line for it while the switch is on:
+Settings → Ever Platform → Membership shows a line for it while the switch is on:
 "Ever AI: N credits a month with your plan" (N from the stored entitlement
 document, so it needs `EVER_CONNECT_ENTITLEMENTS_ENABLED=true`; without it the
 line says the credits are included and gives no number), why it is not
