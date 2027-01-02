@@ -4,7 +4,7 @@ import { describeRequest, reviewDocuments } from './rights';
 import { parseDocument, stringify, visit } from 'yaml';
 import { checkDocument, readDocument, type AppDocument } from '@ever-works/contracts/app-spec';
 import { AppError, usage, type AppResult } from './output';
-import { createWeb } from './one';
+import { createWithOne, isOneStarter, oneStarters } from './one';
 
 export function appName(input: string): string {
     if (
@@ -78,7 +78,8 @@ export function portNumber(value: string): number {
 
 function starter(name: string, options: StarterOptions): AppDocument {
     const type = options.starter ?? 'small';
-    if (!['small', 'static'].includes(type)) usage('Choose --starter small or --starter static.');
+    if (!['small', 'static'].includes(type))
+        usage('Choose --starter small or static. See works apps new --help for One starters.');
     const isStatic = type === 'static';
     if (!isStatic && options.public) usage('Only a static starter accepts --public.');
     if (isStatic && options.port) usage('Set the port on apps dev for a static App.');
@@ -158,23 +159,36 @@ export async function newApp(
 ): Promise<AppResult> {
     const name = appName(input);
     const root = resolve(parent, name);
-    if (options.starter === 'web') {
-        if (options.public) usage('The web starter requires private access.');
-        await createWeb(parent, name);
+    const template = options.starter;
+    if (isOneStarter(template)) {
+        if (options.public) usage('One starters require private access in Works.');
+        if (name.length > 32) usage('Use up to 32 characters for a One App name.');
+        const form = oneStarters[template];
+        await createWithOne(parent, name, template);
         const created = await readApp(root);
         if (
             created.name !== name ||
-            created.spec.runtime?.form !== 'worker' ||
-            created.spec.appSpecVersion !== 2
+            created.spec.runtime?.form !== form ||
+            created.spec.appSpecVersion !== 2 ||
+            (created.spec.access?.default ?? 'members') !== 'members' ||
+            created.spec.access?.publicRoutes?.length
         )
             throw new AppError(
                 'unexpected_starter',
-                'Check the generated worker document before continuing.',
+                'Check the generated private App document before continuing.',
             );
         return {
-            data: { name, root, starter: 'web', runtime: 'one' },
-            message: 'Created ' + name,
-            next: 'cd ' + name + ' && works apps dev --via one',
+            data: { name, root, starter: template, runtime: 'one' },
+            message:
+                form === 'container'
+                    ? 'Created ' + name + '. See README.md for PostgreSQL and gateway setup.'
+                    : 'Created ' + name,
+            next:
+                'cd ' +
+                name +
+                (form === 'container'
+                    ? ' && works apps check --rights'
+                    : ' && works apps dev --via one'),
         };
     }
     const doc = starter(name, options);

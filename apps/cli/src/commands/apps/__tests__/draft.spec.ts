@@ -69,6 +69,66 @@ describe('reviewing existing Apps', () => {
         expect(env).not.toHaveProperty('EVER_WORKS_TOKEN');
     });
 
+    it.each([
+        { flag: '--keep-in', destination: { keepIn: 'res_paper' } },
+        { flag: '--pull-request', destination: { pullRequest: 'res_paper' } },
+    ])('requires explicit acceptance for $flag', async ({ flag, destination }) => {
+        const { draftApp } = await reader();
+        const options = { repository, ref: 'main', ...destination, json: true };
+        const args = [
+            'app',
+            'draft',
+            '--repository',
+            repository,
+            '--ref',
+            'main',
+            flag,
+            'res_paper',
+        ];
+        finish();
+        await draftApp(undefined, options);
+        expect(spawn.mock.calls[0][1]).toEqual([...args, '--json']);
+
+        finish(2);
+        await draftApp(undefined, { ...options, acceptDraft: digest });
+        expect(spawn).toHaveBeenCalledTimes(2);
+        expect(spawn.mock.calls[1][1]).toEqual([...args, '--accept-draft', digest, '--json']);
+        expect(process.exitCode).toBe(2);
+        for (const [, , { env }] of spawn.mock.calls) {
+            expect(env).toMatchObject({ ONE_URL: 'https://one.example', ONE_API_KEY: 'one-only' });
+            expect(env).not.toHaveProperty('ONE_APP_PUBLISHER_KEY');
+            expect(env).not.toHaveProperty('EVER_WORKS_TOKEN');
+        }
+    });
+
+    it('blocks ambiguous or malformed repository writes before starting One', async () => {
+        const { draftApp } = await reader();
+        const keepIn = 'res_paper';
+        for (const options of [
+            { keepIn },
+            { pullRequest: keepIn },
+            { repository, keepIn, pullRequest: keepIn },
+            { repository, acceptDraft: digest },
+            { repository, keepIn: '--json' },
+            { repository, pullRequest: '' },
+            { repository, keepIn, acceptDraft: 'sha256:abcd' },
+        ])
+            await expect(draftApp(undefined, options)).rejects.toMatchObject({ exitCode: 2 });
+        expect(spawn).not.toHaveBeenCalled();
+    });
+
+    it.each(['ONE_URL', 'ONE_API_KEY'])('refuses a blank %s even with a digest', async (key) => {
+        vi.stubEnv('ONE_URL', 'https://one.example');
+        vi.stubEnv('ONE_API_KEY', 'one-only');
+        vi.stubEnv(key, ' ');
+        const { draftApp } = await import('../draft');
+        vi.stubEnv(key, 'project-value');
+        await expect(
+            draftApp('paper', { repository, keepIn: 'res_paper', acceptDraft: digest }),
+        ).rejects.toMatchObject({ code: 'one_workspace_required', exitCode: 2 });
+        expect(spawn).not.toHaveBeenCalled();
+    });
+
     it('keeps acceptance and local inspection offline and binds each to the checkout', async () => {
         const { draftApp, adoptDraft } = await reader();
         finish();

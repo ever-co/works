@@ -92,11 +92,68 @@ document requirements fit your local development target. To compare other target
 repeat `--target-report path/to/report.json` for up to 16 reports from the last 24 hours.
 The files stay local. The comparison grants no deployment rights.
 
-The draft command passes One's output through directly. A repository report has no
-acceptance digest. Check out the printed commit and review the local proposal before
-using `--from-draft`. Neither inspection creates a Work or publishes a branch.
+Works prints One's report directly. The command above only inspects the repository.
+To adopt locally, check out the printed commit, run `works apps draft` in that folder
+and review the local `digest` before using `--from-draft`.
 
-## Create a web App with One
+### Save the first App document in One or propose it on GitHub
+
+Use a version of `ever-one` that supports repository destinations. Pick an existing
+One App resource with no App document. Specify its resource ID and choose one path.
+
+- Use `--keep-in` for a One App without a Git source. Acceptance saves the first
+  document and its audit record in One. The original repository stays unchanged.
+- Use `--pull-request` for a One App connected to the same repository at its root.
+  Select the tracked branch. Acceptance asks One to open a pull request against it.
+
+Keep `ONE_URL` and `ONE_API_KEY` in your shell and use the same account throughout.
+Reviewing or accepting a destination requires both `deploy-flow:read` and
+`app-document:write`. A pull request also requires `sources:write`.
+For a connected App, replace the repository, branch and resource below.
+
+```bash
+repo=https://github.com/example/notes
+works apps draft notes --repository "$repo" --ref main --pull-request res_ID --json
+```
+
+Check the proposed document, commit, resource and branch. Repeat the command with
+the complete `sha256:…` value from `review_digest` in place of `REVIEWED_DIGEST`.
+
+```bash
+works apps draft notes --repository "$repo" --ref main --pull-request res_ID --accept-draft REVIEWED_DIGEST --json
+```
+
+For a stored document, replace `--pull-request res_ID` in **both** commands with
+`--keep-in res_ID` and review that destination's digest. One rechecks the proposal
+on acceptance. If anything changes, review again. If the connection drops, inspect
+the resource and any proposed branch before retrying. Neither choice merges code,
+creates a Works project or deploys the App.
+
+## Create an App from a One starter
+
+Use `works apps new NAME --starter ID` with a version of `ever-one` on PATH that
+includes the selected starter. Pick a private starter and a new folder name
+of up to 32 lowercase letters, digits and hyphens, beginning with a letter.
+
+| ID | What you can edit | Next step |
+| --- | --- | --- |
+| `web` | Notes page, SQLite worker and migrations | Preview with the people page below |
+| `worker` | Minimal handler in `dist/index.js` | Run `works apps dev --via one` |
+| `tools` | Read-only SQLite worker and `openapi.yml` | Preview as a member and visit `/health` and `/api/notes` |
+| `server-node`, `server-python`, `server-rust` | Notes page and PostgreSQL API in your preferred language | Follow the generated README for a container host, database and gateway |
+
+For example, to start with Python, run the following commands.
+
+```bash
+works apps new field-notes --starter server-python
+cd field-notes
+works apps check --rights
+```
+
+The server starters need a compatible container host. The local worker preview
+cannot supply their database or signed gateway identity.
+
+### Preview a web App
 
 Install the Linux x86-64 preview of `ever-one` with its bundled worker runtime on PATH.
 In a new parent folder, run the following commands.
@@ -322,14 +379,18 @@ exact tracked and effective revision. For separate steps, use
 the pinned Build route `POST /api/works/:id/deploy/builds/:buildId`. This route
 cannot approve a cluster change. An older server may return 404.
 
-Without `--wait` an accepted or queued request only confirms dispatch status.
-With `--wait` the CLI checks the matching Build and Deployment, then requires
-a fresh live runtime report. Each wait has a 30-minute limit. A timeout leaves
-the request running. Check progress with `works apps status <app-id>`.
+Using `deploy --commit` always waits for the Build. Without `--wait`, an accepted
+or queued Deployment only confirms dispatch status. Add `--wait` to check the matching
+Deployment and require a fresh live runtime report. The Build and Deployment waits
+run in sequence. Each has a 30-minute limit. A timeout leaves the request running.
+Check progress with `works apps status <app-id>`. If the effective revision lags
+behind the tracked commit, review the App in Works before retrying. A cluster
+change or dependency retry needs an interactive decision in Works.
 
 Use `--json` for machine-readable output. A Works command exits 3 when a person
-must act and 124 after a wait expires. The release installer prints One's own
-output and maps its person-action exit to 3.
+must act and 124 after a wait expires. The One release installer, draft and
+preview commands pass through One's output and exit codes, mapping its
+person-action exit 6 to Works exit 3.
 
 ## Test from the source checkout
 

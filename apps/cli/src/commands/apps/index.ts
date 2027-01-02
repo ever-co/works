@@ -2,7 +2,7 @@ import { Command } from 'commander';
 import { adoptDraft, draftApp } from './draft';
 import { installRelease } from './install';
 import { preview } from './preview';
-import { previewWithOne } from './one';
+import { oneStarters, previewWithOne } from './one';
 import { checkApp, initApp, newApp, portNumber } from './project';
 import { build, deploy, inspect, link, status } from './remote';
 import { runApp, usage } from './output';
@@ -19,13 +19,23 @@ function command(name: string, description: string) {
 }
 
 command('new <name>', 'Create a new App directory without a login or agent')
-    .option('--starter <id>', 'small (container), static or web (One worker and SQLite)', 'small')
+    .option(
+        '--starter <id>',
+        'small or static, or an offline One starter (' + Object.keys(oneStarters).join(', ') + ')',
+        'small',
+    )
     .option('--public', 'Propose public access for a static App')
     .action((name, options) => runApp(options.json, () => newApp(name, options)));
 
 command('draft [name]', 'Propose a private App with One without running project code')
     .option('--repository <github-url>', 'Inspect a GitHub repository in your One workspace')
     .option('--ref <ref>', 'Branch, tag or commit to inspect with --repository')
+    .option('--keep-in <resource>', 'Review storing the first document in a One App without Git')
+    .option('--pull-request <resource>', 'Review a new document for a Git-connected One App')
+    .option(
+        '--accept-draft <digest>',
+        'Accept the review_digest for the same repository and destination',
+    )
     .option(
         '--target-report <file>',
         'Compare a repository proposal with a saved One target report. Repeat for alternatives',

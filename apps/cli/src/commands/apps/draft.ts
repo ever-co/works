@@ -1,12 +1,15 @@
 import { resolve } from 'node:path';
 import { githubRepo } from './install';
-import { previewDraft, writeDraft } from './one';
+import { runDraft, writeDraft } from './one';
 import { usage, type AppResult } from './output';
 
 interface DraftOptions {
     repository?: string;
     ref?: string;
     targetReport?: string[];
+    keepIn?: string;
+    pullRequest?: string;
+    acceptDraft?: string;
     json?: boolean;
 }
 
@@ -24,10 +27,33 @@ function nameArgs(name: string | undefined) {
     return ['--name', name];
 }
 
-/** The local reader never receives account credentials. Only the repository path uses the One workspace. */
+function destinationArgs({ repository, keepIn, pullRequest, acceptDraft }: DraftOptions) {
+    if (keepIn !== undefined && pullRequest !== undefined)
+        usage('Choose one destination, --keep-in or --pull-request.');
+    const resource = keepIn ?? pullRequest;
+    if (resource === undefined) {
+        if (acceptDraft !== undefined)
+            usage('Repeat --keep-in or --pull-request with the reviewed resource.');
+        return [];
+    }
+    if (repository === undefined)
+        usage('Supply --repository when reviewing or accepting a One destination.');
+    if (!/^[A-Za-z0-9_][A-Za-z0-9_-]{0,127}$/.test(resource))
+        usage('Supply the One App resource ID for the reviewed destination.');
+    const args = [keepIn !== undefined ? '--keep-in' : '--pull-request', resource];
+    if (acceptDraft !== undefined) {
+        if (!/^sha256:[a-f0-9]{64}$/.test(acceptDraft))
+            usage('Supply the complete review_digest printed for this One destination.');
+        args.push('--accept-draft', acceptDraft);
+    }
+    return args;
+}
+
+/** Only an explicit repository can use the One workspace. One rechecks the digest on acceptance. */
 export async function draftApp(name: string | undefined, options: DraftOptions) {
     const args = nameArgs(name);
     const reports = options.targetReport ?? [];
+    const destination = destinationArgs(options);
     if (options.repository === undefined) {
         if (options.ref !== undefined || reports.length)
             usage('Use --ref and --target-report only with --repository.');
@@ -47,9 +73,10 @@ export async function draftApp(name: string | undefined, options: DraftOptions) 
         if (reports.length > 16 || reports.some((path) => !path.trim()))
             usage('Supply up to 16 nonempty target report paths.');
         for (const file of reports) args.push('--target-report', resolve(file));
+        args.push(...destination);
     }
     if (options.json) args.push('--json');
-    return previewDraft(args, options.repository !== undefined);
+    return runDraft(args, options.repository !== undefined);
 }
 
 export async function adoptDraft(name: string | undefined, options: Acceptance): Promise<AppResult> {

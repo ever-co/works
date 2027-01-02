@@ -38,6 +38,12 @@ async function asset(root: string, file: string) {
 
 export async function preview(root: string, port: number) {
     const { spec } = await readApp(root);
+    if (spec.runtime?.form === 'container') {
+        throw new AppError(
+            'unsupported_preview',
+            'Use a container host for this App. Check the project README for database and gateway setup.',
+        );
+    }
     if (spec.runtime?.form === 'worker') {
         throw new AppError(
             'unsupported_preview',

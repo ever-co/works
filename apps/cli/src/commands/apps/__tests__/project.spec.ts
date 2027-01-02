@@ -39,18 +39,19 @@ describe('local Apps', () => {
         await expect(checkApp(root, options)).rejects.toMatchObject({ exitCode: 2 });
     });
 
-    it('rejects invalid web starter options before invoking another program', async () => {
-        const dir = await parent();
-        await expect(newApp('demo', { starter: 'web', public: true }, dir)).rejects.toMatchObject({
-            code: 'invalid_input',
-        });
-        await expect(newApp('--help', { starter: 'web' }, dir)).rejects.toMatchObject({
-            code: 'invalid_input',
-        });
-        await expect(initApp('demo', { starter: 'web' }, dir)).rejects.toMatchObject({
-            code: 'invalid_input',
-        });
-    });
+    it.each(['web', 'worker', 'tools', 'server-node', 'server-python', 'server-rust'])(
+        'rejects invalid %s starter options before invoking another program',
+        async (starter) => {
+            const dir = await parent();
+            const invalid = { code: 'invalid_input' };
+            await expect(newApp('demo', { starter, public: true }, dir)).rejects.toMatchObject(
+                invalid,
+            );
+            await expect(newApp('--help', { starter }, dir)).rejects.toMatchObject(invalid);
+            await expect(newApp('x'.repeat(33), { starter }, dir)).rejects.toMatchObject(invalid);
+            await expect(initApp('demo', { starter }, dir)).rejects.toMatchObject(invalid);
+        },
+    );
 
     it.each(['small', 'static'])(
         'creates, validates and previews %s without login',

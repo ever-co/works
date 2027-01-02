@@ -72,11 +72,14 @@ async function run(args: string[], env: NodeJS.ProcessEnv) {
     process.exitCode = exit === 6 ? 3 : exit;
 }
 
-export function previewDraft(args: string[], repository: boolean) {
-    if (repository && (!workspaceEnvironment.ONE_URL || !workspaceEnvironment.ONE_API_KEY))
+export function runDraft(args: string[], repository: boolean) {
+    if (
+        repository &&
+        (!workspaceEnvironment.ONE_URL?.trim() || !workspaceEnvironment.ONE_API_KEY?.trim())
+    )
         throw new AppError(
             'one_workspace_required',
-            'Set ONE_URL and ONE_API_KEY in your shell to inspect a GitHub repository.',
+            'Set ONE_URL and ONE_API_KEY in your shell for the selected One workspace.',
             2,
         );
     return run(['app', 'draft', ...args], repository ? workspaceEnvironment : local);
@@ -119,13 +122,28 @@ async function creator() {
             // Continue to the next absolute PATH entry.
         }
     }
-    throw new AppError('one_unavailable', 'Install ever-one with the web starter on PATH.');
+    throw new AppError('one_unavailable', 'Install ever-one with App starters on PATH.');
 }
 
-export async function createWeb(parent: string, name: string) {
+export const oneStarters = {
+    web: 'worker',
+    worker: 'worker',
+    tools: 'worker',
+    'server-node': 'container',
+    'server-python': 'container',
+    'server-rust': 'container',
+} as const;
+
+type OneStarter = keyof typeof oneStarters;
+
+export function isOneStarter(value: string | undefined): value is OneStarter {
+    return value !== undefined && Object.hasOwn(oneStarters, value);
+}
+
+export async function createWithOne(parent: string, name: string, starter: OneStarter) {
     const command = await creator();
     const result = await new Promise<number | null>((done, reject) => {
-        const child = spawn(command, ['app', 'new', name, '--template', 'web', '--no-git'], {
+        const child = spawn(command, ['app', 'new', name, '--template', starter, '--no-git'], {
             cwd: resolve(parent),
             env: local,
             shell: false,
@@ -139,6 +157,6 @@ export async function createWeb(parent: string, name: string) {
     if (result !== 0)
         throw new AppError(
             'starter_failed',
-            'Check that the folder is new and ever-one supports --template web.',
+            'Check that the folder is new and ever-one supports --template ' + starter + '.',
         );
 }

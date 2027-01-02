@@ -61,13 +61,17 @@ export async function installRelease(url: string, options: Options): Promise<voi
             usage('Supply the 26-character ID of the One workspace.');
         if (
             remote ||
+            options.project !== undefined ||
+            options.approvePlan !== undefined ||
             options.releaseFile ||
             options.publisherKey ||
             options.publisherSha256 !== undefined ||
             options.rememberPublisher
         )
             usage(
-                'Use --publisher-workspace alone for a local GitHub install without a saved publisher decision.',
+                'Use --publisher-workspace for a local GitHub release. Omit --target, --resource, ' +
+                    '--server-group, --project, --approve-plan, --release-file, --publisher-key, ' +
+                    '--publisher-sha256 and --remember-publisher.',
             );
     }
     if (options.publisherSha256 !== undefined) {
