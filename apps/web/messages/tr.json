@@ -9056,17 +9056,15 @@
                     "subscription": "Abonelik",
                     "plan": "Plan",
                     "members": "Üyeler",
-                    "membersOf": "{used, number} / {covered, number} üye",
                     "membersOnly": "{used, plural, one {# üye} other {# üye}}",
                     "membersCounted": "Çalışma alanınızdaki kişiler ve etkin ajanlar",
-                    "addMembers": "Üye ekle",
+                    "manage": "Ever Platform’da yönet",
                     "seeLicences": "Üyelikleri görüntüle",
                     "open": "Aç",
                     "openAddress": "{address} adresini yeni sekmede aç",
                     "copyAddress": "{address} adresini kopyala",
                     "addressCopied": "Adres kopyalandı",
                     "addressNotCopied": "Kopyalanamadı. Kopyalamak için adresi seçin.",
-                    "licenceHint": "Ever Works’ü işletmeniz için mi kullanıyorsunuz? Ever Platform üyeliği {included, number} üyeyi kapsar. Her ek üye için aylık {price} ödenir.",
                     "connect": "Ever Platform’a bağlan",
                     "enableModule": "Bu kurulumda bağlanma kapalı. Kurulumun operatörü API için <code>EVER_CONNECT_ENABLED=true</code> değerini ayarlar ve API’yi yeniden başlatır. Ardından bu sayfada bağlantı kodu formu görünür.",
                     "askAdmin": "Bu kurulumun bir platform yöneticisi, kurulumu bu sayfadan Ever Platform’a bağlar.",
@@ -18990,16 +18988,6 @@
                 "tryAgain": "Yeniden dene",
                 "typeToFindMore": "Tümü gösterilmiyor. Diğerlerini bulmak için bir ad yazın."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "{used, number} üyeniz var. Üyeliğiniz {covered, number} üyeyi kapsıyor.",
-            "overLicenceDetail": "{gap, plural, one {# üye} other {# üye}} ekleyin: üye başına aylık {price}.",
-            "noLicence": "{used, number} üyeniz var. Ever Works ücretsiz ve açık kaynaklıdır.",
-            "noLicenceDetail": "Ever Works’ü işletmeniz için mi kullanıyorsunuz? Ever Platform üyeliği {included, number} üyeyi kapsar. Her ek üye için aylık {price} ödenir.",
-            "addMembers": "Üye ekle",
-            "seeLicences": "Üyelikleri görüntüle",
-            "opensInNewTab": "(yeni sekmede açılır)",
-            "dismiss": "Kapat"
         },
         "adminPluginAllowlist": {
             "package": "Paket",

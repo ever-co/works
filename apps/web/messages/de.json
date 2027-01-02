@@ -9439,17 +9439,15 @@
                     "subscription": "Abonnement",
                     "plan": "Plan",
                     "members": "Mitglieder",
-                    "membersOf": "{used, number} von {covered, number} Mitgliedern",
                     "membersOnly": "{used, plural, one {# Mitglied} other {# Mitglieder}}",
                     "membersCounted": "Personen und aktive Agenten Ihres Arbeitsbereichs",
-                    "addMembers": "Mitglieder hinzufügen",
+                    "manage": "Auf Ever Platform verwalten",
                     "seeLicences": "Mitgliedschaften anzeigen",
                     "open": "Öffnen",
                     "openAddress": "{address} in einem neuen Tab öffnen",
                     "copyAddress": "Adresse {address} kopieren",
                     "addressCopied": "Adresse kopiert",
                     "addressNotCopied": "Kopieren nicht möglich. Markieren Sie die Adresse, um sie zu kopieren.",
-                    "licenceHint": "Nutzen Sie Ever Works für Ihr Unternehmen? Die Mitgliedschaft bei Ever Platform umfasst {included, number} Mitglieder. Jedes weitere Mitglied kostet {price} pro Monat.",
                     "connect": "Mit Ever Platform verbinden",
                     "enableModule": "Das Verbinden ist auf dieser Installation deaktiviert. Der Betreiber setzt <code>EVER_CONNECT_ENABLED=true</code> für die API und startet sie neu. Danach erscheint auf dieser Seite das Formular für einen Verbindungscode.",
                     "askAdmin": "Ein Plattformadministrator dieser Installation verbindet sie auf dieser Seite mit Ever Platform.",
@@ -18989,16 +18987,6 @@
                 "tryAgain": "Erneut versuchen",
                 "typeToFindMore": "Es werden nicht alle angezeigt. Geben Sie einen Namen ein, um die übrigen zu finden."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Sie haben {used, number} Mitglieder. Ihre Mitgliedschaft umfasst {covered, number}.",
-            "overLicenceDetail": "{gap, plural, one {# Mitglied} other {# Mitglieder}} hinzufügen: {price} pro Mitglied und Monat.",
-            "noLicence": "Sie haben {used, number} Mitglieder. Ever Works ist kostenlos und quelloffen.",
-            "noLicenceDetail": "Nutzen Sie Ever Works für Ihr Unternehmen? Die Mitgliedschaft bei Ever Platform umfasst {included, number} Mitglieder. Jedes weitere Mitglied kostet {price} pro Monat.",
-            "addMembers": "Mitglieder hinzufügen",
-            "seeLicences": "Mitgliedschaften anzeigen",
-            "opensInNewTab": "(öffnet in einem neuen Tab)",
-            "dismiss": "Ausblenden"
         },
         "adminPluginAllowlist": {
             "package": "Paket",

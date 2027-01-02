@@ -9056,17 +9056,15 @@
                     "subscription": "Langganan",
                     "plan": "Paket",
                     "members": "Anggota",
-                    "membersOf": "{used, number} dari {covered, number} anggota",
                     "membersOnly": "{used, plural, other {# anggota}}",
                     "membersCounted": "Orang dan agen aktif di ruang kerja Anda",
-                    "addMembers": "Tambah anggota",
+                    "manage": "Kelola di Ever Platform",
                     "seeLicences": "Lihat keanggotaan",
                     "open": "Buka",
                     "openAddress": "Buka {address} di tab baru",
                     "copyAddress": "Salin alamat {address}",
                     "addressCopied": "Alamat disalin",
                     "addressNotCopied": "Tidak dapat menyalin. Pilih alamatnya untuk menyalinnya.",
-                    "licenceHint": "Menjalankannya untuk bisnis Anda? Keanggotaan Ever Platform mencakup {included, number} anggota. Biaya setiap anggota tambahan adalah {price} per bulan.",
                     "connect": "Hubungkan ke Ever Platform",
                     "enableModule": "Koneksi dinonaktifkan di instalasi ini. Operatornya menetapkan <code>EVER_CONNECT_ENABLED=true</code> untuk API lalu memulai ulang API. Setelah itu, formulir untuk kode koneksi muncul di halaman ini.",
                     "askAdmin": "Admin platform instalasi ini yang menghubungkannya ke Ever Platform, di halaman ini.",
@@ -18990,16 +18988,6 @@
                 "tryAgain": "Coba lagi",
                 "typeToFindMore": "Tidak semua ditampilkan. Ketik nama untuk menemukan yang lain."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Anda memiliki {used, number} anggota. Keanggotaan Anda mencakup {covered, number} anggota.",
-            "overLicenceDetail": "Tambah {gap, plural, other {# anggota}}: {price} per anggota per bulan.",
-            "noLicence": "Anda memiliki {used, number} anggota. Ever Works gratis dan bersumber terbuka.",
-            "noLicenceDetail": "Menjalankannya untuk bisnis Anda? Keanggotaan Ever Platform mencakup {included, number} anggota. Biaya setiap anggota tambahan adalah {price} per bulan.",
-            "addMembers": "Tambah anggota",
-            "seeLicences": "Lihat keanggotaan",
-            "opensInNewTab": "(terbuka di tab baru)",
-            "dismiss": "Tutup"
         },
         "adminPluginAllowlist": {
             "package": "Paket",

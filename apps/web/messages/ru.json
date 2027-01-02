@@ -9056,17 +9056,15 @@
                     "subscription": "Подписка",
                     "plan": "План",
                     "members": "Участники",
-                    "membersOf": "{used, number} из {covered, number} участников",
                     "membersOnly": "{used, plural, one {# участник} few {# участника} many {# участников} other {# участника}}",
                     "membersCounted": "Люди и активные агенты вашего рабочего пространства",
-                    "addMembers": "Добавить участников",
+                    "manage": "Управлять в Ever Platform",
                     "seeLicences": "Посмотреть варианты членства",
                     "open": "Открыть",
                     "openAddress": "Открыть {address} в новой вкладке",
                     "copyAddress": "Скопировать адрес {address}",
                     "addressCopied": "Адрес скопирован",
                     "addressNotCopied": "Не удалось скопировать. Выделите адрес, чтобы скопировать его.",
-                    "licenceHint": "Используете Ever Works для бизнеса? Членство в Ever Platform рассчитано на {included, number} участников. Каждый дополнительный участник стоит {price} в месяц.",
                     "connect": "Подключиться к Ever Platform",
                     "enableModule": "Подключение отключено в этой установке. Её оператор задаёт <code>EVER_CONNECT_ENABLED=true</code> для API и перезапускает его. После этого на этой странице появляется форма для кода подключения.",
                     "askAdmin": "Администратор платформы этой установки подключает её к Ever Platform на этой странице.",
@@ -18990,16 +18988,6 @@
                 "tryAgain": "Повторить",
                 "typeToFindMore": "Показаны не все. Введите название, чтобы найти остальные."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Общее число участников — {used, number}. Ваше членство рассчитано на {covered, number}.",
-            "overLicenceDetail": "Добавьте {gap, plural, one {# участника} few {# участников} many {# участников} other {# участника}}: {price} за участника в месяц.",
-            "noLicence": "Общее число участников — {used, number}. Ever Works — бесплатное ПО с открытым исходным кодом.",
-            "noLicenceDetail": "Используете Ever Works для бизнеса? Членство в Ever Platform рассчитано на {included, number} участников. Каждый дополнительный участник стоит {price} в месяц.",
-            "addMembers": "Добавить участников",
-            "seeLicences": "Посмотреть варианты членства",
-            "opensInNewTab": "(откроется в новой вкладке)",
-            "dismiss": "Закрыть"
         },
         "adminPluginAllowlist": {
             "package": "Пакет",

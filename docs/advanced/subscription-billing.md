@@ -76,6 +76,10 @@ the product. Free includes 15, Pro 25 and Unlimited 50 (Option 2), since the
   owner first; a full allowance surfaces as **402** with the counts. The check
   fails OPEN on everything else: subscriptions disabled, an unbounded plan, or
   any resolution error never blocks adding a teammate.
+- **No limit without subscriptions.** On an installation with
+  `SUBSCRIPTIONS_ENABLED` off, which is every self-hosted one,
+  `GET /api/billing/seats` answers `allowance: null`: the Billing page shows how
+  many seats are in use and compares that number with nothing.
 - **Adjustable.** `POST /api/billing/seats` takes the TOTAL wanted (a total,
   not a delta — a delta double-charges on a retry); the server bills
   `max(0, total − included)` from the stored plan row and refuses to drop the

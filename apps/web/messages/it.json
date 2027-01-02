@@ -9056,17 +9056,15 @@
                     "subscription": "Abbonamento",
                     "plan": "Piano",
                     "members": "Membri",
-                    "membersOf": "{used, number} di {covered, number} membri",
                     "membersOnly": "{used, plural, one {# membro} other {# membri}}",
                     "membersCounted": "Persone e agenti attivi del tuo workspace",
-                    "addMembers": "Aggiungi membri",
+                    "manage": "Gestisci su Ever Platform",
                     "seeLicences": "Vedi le adesioni",
                     "open": "Apri",
                     "openAddress": "Apri {address} in una nuova scheda",
                     "copyAddress": "Copia l'indirizzo {address}",
                     "addressCopied": "Indirizzo copiato",
                     "addressNotCopied": "Impossibile copiare. Seleziona l'indirizzo per copiarlo.",
-                    "licenceHint": "Usi Ever Works per la tua azienda? L’adesione a Ever Platform copre {included, number} membri. Ogni membro aggiuntivo costa {price} al mese.",
                     "connect": "Connetti a Ever Platform",
                     "enableModule": "La connessione è disattivata su questa installazione. Il suo operatore imposta <code>EVER_CONNECT_ENABLED=true</code> per l'API e la riavvia. Il modulo per un codice di connessione compare quindi in questa pagina.",
                     "askAdmin": "Un amministratore della piattaforma di questa installazione la connette a Ever Platform, in questa pagina.",
@@ -18990,16 +18988,6 @@
                 "tryAgain": "Riprova",
                 "typeToFindMore": "Non sono mostrati tutti. Scrivi un nome per trovare gli altri."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Hai {used, number} membri. La tua adesione ne copre {covered, number}.",
-            "overLicenceDetail": "Aggiungi {gap, plural, one {# membro} other {# membri}}: {price} al mese per membro.",
-            "noLicence": "Hai {used, number} membri. Ever Works è gratuito e open source.",
-            "noLicenceDetail": "Usi Ever Works per la tua azienda? L’adesione a Ever Platform copre {included, number} membri. Ogni membro aggiuntivo costa {price} al mese.",
-            "addMembers": "Aggiungi membri",
-            "seeLicences": "Vedi le adesioni",
-            "opensInNewTab": "(si apre in una nuova scheda)",
-            "dismiss": "Ignora"
         },
         "adminPluginAllowlist": {
             "package": "Pacchetto",

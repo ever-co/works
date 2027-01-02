@@ -9056,17 +9056,15 @@
                     "subscription": "订阅",
                     "plan": "套餐",
                     "members": "成员",
-                    "membersOf": "{used, number} / {covered, number} 名成员",
                     "membersOnly": "{used, plural, other {# 名成员}}",
                     "membersCounted": "工作区中的人员和活跃智能体",
-                    "addMembers": "添加成员",
+                    "manage": "在 Ever Platform 上管理",
                     "seeLicences": "查看会员方案",
                     "open": "打开",
                     "openAddress": "在新标签页中打开 {address}",
                     "copyAddress": "复制地址 {address}",
                     "addressCopied": "地址已复制",
                     "addressNotCopied": "无法复制。请选中地址进行复制。",
-                    "licenceHint": "用于企业运营？Ever Platform 会员方案包含 {included, number} 名成员，每增加一名成员每月收费 {price}。",
                     "connect": "连接到 Ever Platform",
                     "enableModule": "此安装已关闭连接功能。其运维人员需为 API 设置 <code>EVER_CONNECT_ENABLED=true</code> 并重启 API。之后此页面会显示用于输入连接码的表单。",
                     "askAdmin": "此安装的平台管理员会在此页面将其连接到 Ever Platform。",
@@ -18990,16 +18988,6 @@
                 "tryAgain": "重试",
                 "typeToFindMore": "未全部显示。输入名称可查找其他内容。"
             }
-        },
-        "licenceNotice": {
-            "overLicence": "您有 {used, number} 名成员。您的会员方案涵盖 {covered, number} 名成员。",
-            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 {price}。",
-            "noLicence": "您有 {used, number} 名成员。Ever Works 免费且开源。",
-            "noLicenceDetail": "用于企业运营？Ever Platform 会员方案包含 {included, number} 名成员，每增加一名成员每月收费 {price}。",
-            "addMembers": "添加成员",
-            "seeLicences": "查看会员方案",
-            "opensInNewTab": "（在新标签页中打开）",
-            "dismiss": "关闭"
         },
         "adminPluginAllowlist": {
             "package": "软件包",

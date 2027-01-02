@@ -41,12 +41,12 @@ function summary(overrides: Partial<EverLicenceSummaryView> = {}): EverLicenceSu
     };
 }
 
-const licensed = (used: number, covered: number | null, state: 'covered' | 'over') =>
+const licensed = (used: number) =>
     summary({
         connected: true,
         licence: { ids: ['EVER-WORKS-SB-1A2B3C4D'], planCode: 'business', tier: 'paid' },
-        members: { used, covered },
-        state,
+        members: { used, covered: null },
+        state: 'covered',
         connectAction: 'none',
         links: {
             connect: '/settings/ever-platform',
@@ -102,12 +102,9 @@ describe('EverPlatformLicenceCard', () => {
         expect(text('ever-platform-licence-ids')).toBe('No membership');
         expect(text('ever-platform-licence-members')).toBe('7 members');
         expect(screen.queryByTestId('ever-platform-licence-plan')).toBeNull();
-        // Where members are added is for a connected installation with a licence.
-        expect(screen.queryByTestId('ever-platform-licence-add-members')).toBeNull();
+        // Managing a licence is for a connected installation that has one.
+        expect(screen.queryByTestId('ever-platform-licence-manage')).toBeNull();
         expect(text('ever-platform-licence-pricing')).toBe('ever.works/pricing');
-        expect(text('ever-platform-licence-hint')).toBe(
-            'Running it for your business? Membership of Ever Platform covers 25 members, and $5 per additional member per month.',
-        );
         const connect = screen.getByRole('link', { name: 'Connect to Ever Platform' });
         expect(connect).toHaveAttribute('href', '/settings/ever-platform#connection');
         expect(errors).toEqual([]);
@@ -130,51 +127,48 @@ describe('EverPlatformLicenceCard', () => {
         expect(screen.queryByRole('link', { name: 'Connect to Ever Platform' })).toBeNull();
     });
 
-    it('connected, no licence: says so, and above 25 members the free notice', () => {
+    it('connected, no licence: says so, and has no licence to manage', () => {
         renderCard(
             summary({
                 connected: true,
                 state: 'no_licence',
                 connectAction: 'none',
-                members: { used: 31, covered: 25 },
             }),
         );
         expect(text('ever-platform-licence-connection')).toBe('Connected');
         expect(text('ever-platform-licence-ids')).toBe('No membership');
-        expect(text('ever-platform-licence-note')).toBe(
-            'You have 31 members. Free and open source. Running it for your business? Membership of Ever Platform covers 25 members, and $5 per additional member per month.',
-        );
-        expect(screen.queryByTestId('ever-platform-licence-add-members')).toBeNull();
+        expect(screen.queryByTestId('ever-platform-licence-manage')).toBeNull();
     });
 
-    it('a licence that covers everyone: the certificate, the plan and "N of M members"', () => {
-        const { errors } = renderCard(licensed(18, 25, 'covered'));
+    it('a licence: the certificate, the plan, the count and where it is managed', () => {
+        const { errors } = renderCard(licensed(18));
         expect(text('ever-platform-licence-ids')).toBe('EVER-WORKS-SB-1A2B3C4D');
         expect(text('ever-platform-licence-plan')).toBe('business');
-        expect(text('ever-platform-licence-members')).toBe('18 of 25 members');
-        expect(text('ever-platform-licence-add-members')).toBe('app.ever.co/o/acme/billing');
-        expect(screen.queryByTestId('ever-platform-licence-note')).toBeNull();
-        expect(screen.queryByTestId('ever-platform-licence-hint')).toBeNull();
+        expect(text('ever-platform-licence-members')).toBe('18 members');
+        expect(screen.getByText('Manage on Ever Platform')).toBeInTheDocument();
+        expect(text('ever-platform-licence-manage')).toBe('app.ever.co/o/acme/billing');
         expect(errors).toEqual([]);
     });
 
-    it('a licence whose number is unknown: "N members", and never "over"', () => {
-        renderCard(licensed(4000, null, 'covered'));
-        expect(text('ever-platform-licence-members')).toBe('4,000 members');
-        expect(screen.queryByTestId('ever-platform-licence-note')).toBeNull();
-    });
-
-    it('more members than the licence covers: the sentence of the notice', () => {
-        renderCard(licensed(27, 25, 'over'));
-        expect(text('ever-platform-licence-members')).toBe('27 of 25 members');
-        expect(text('ever-platform-licence-note')).toBe(
-            'You have 27 members. Your membership covers 25. Add 2 members: $5 per member per month.',
-        );
+    it.each([
+        ['not connected', { connected: false, licence: null, state: 'not_connected' as const }],
+        ['connected with no licence', { licence: null, state: 'no_licence' as const }],
+        ['a licence', {}],
+        // What an API of an earlier version answers.
+        [
+            'an earlier API that compares them with 25',
+            { members: { used: 40, covered: 25 }, state: 'over' as const },
+        ],
+    ])('40 members, %s: the count alone, and no sum of money', (_name, overrides) => {
+        const { container, errors } = renderCard({ ...licensed(40), ...overrides });
+        expect(text('ever-platform-licence-members')).toBe('40 members');
+        expect(container.textContent).not.toMatch(/[$€£]|\b25\b|per month|additional member/);
+        expect(errors).toEqual([]);
     });
 
     it('a subscription has no certificate id: says so, with its plan', () => {
         renderCard({
-            ...licensed(3, 25, 'covered'),
+            ...licensed(3),
             licence: { ids: [], planCode: 'pro', tier: 'paid' },
         });
         expect(text('ever-platform-licence-ids')).toBe('Subscription');
@@ -184,7 +178,7 @@ describe('EverPlatformLicenceCard', () => {
     it('renders no link to an Ever host and no field to fill in', () => {
         // jsdom serves this suite from a non-Ever origin, like a self-hosted install.
         expect(window.location.hostname).not.toMatch(/(^|\.)ever\.works$/);
-        for (const value of [summary(), licensed(27, 25, 'over')]) {
+        for (const value of [summary(), licensed(40)]) {
             const { container } = renderCard(value);
             const references = Array.from(
                 container.querySelectorAll('[href], [src], [action]'),
@@ -206,18 +200,18 @@ describe('EverPlatformLicenceCard', () => {
 
     it('Open is a button that opens the address in a new tab', () => {
         const open = vi.spyOn(window, 'open').mockImplementation(() => null);
-        renderCard(licensed(27, 25, 'over'));
+        renderCard(licensed(40));
 
-        const addMembers = screen.getByRole('button', {
+        const manage = screen.getByRole('button', {
             name: 'Open app.ever.co/o/acme/billing in a new tab',
         });
-        expect(addMembers).toBe(screen.getByTestId('ever-platform-licence-add-members-open'));
-        expect(addMembers).toHaveTextContent('Open');
-        expect(addMembers).not.toHaveAttribute('href');
+        expect(manage).toBe(screen.getByTestId('ever-platform-licence-manage-open'));
+        expect(manage).toHaveTextContent('Open');
+        expect(manage).not.toHaveAttribute('href');
         // Nothing is opened until the button is pressed.
         expect(open).not.toHaveBeenCalled();
 
-        fireEvent.click(addMembers);
+        fireEvent.click(manage);
         expect(open).toHaveBeenCalledTimes(1);
         expect(open).toHaveBeenLastCalledWith(
             'https://app.ever.co/o/acme/billing',
@@ -237,7 +231,7 @@ describe('EverPlatformLicenceCard', () => {
     });
 
     it('at most one filled button: the step the state suggests', () => {
-        const addMembersOpen = () => screen.getByTestId('ever-platform-licence-add-members-open');
+        const manageOpen = () => screen.getByTestId('ever-platform-licence-manage-open');
         const pricingOpen = () => screen.getByTestId('ever-platform-licence-pricing-open');
 
         // Not connected, and this person can connect: Connect to Ever Platform.
@@ -256,24 +250,18 @@ describe('EverPlatformLicenceCard', () => {
         expect(isFilled(pricingOpen())).toBe(true);
         cleanup();
 
-        // More members than the licence covers: Add members.
-        renderCard(licensed(27, 25, 'over'));
-        expect(isFilled(addMembersOpen())).toBe(true);
-        expect(isFilled(pricingOpen())).toBe(false);
-        cleanup();
-
-        // A licence that covers everyone: none.
-        renderCard(licensed(18, 25, 'covered'));
-        expect(isFilled(addMembersOpen())).toBe(false);
+        // A licence, for any number of members: none.
+        renderCard(licensed(40));
+        expect(isFilled(manageOpen())).toBe(false);
         expect(isFilled(pricingOpen())).toBe(false);
     });
 
     it('Copy stays the smaller of the two: an icon with a name, never filled', () => {
-        renderCard(licensed(27, 25, 'over'));
+        renderCard(licensed(40));
         const copy = screen.getByRole('button', {
             name: 'Copy the address app.ever.co/o/acme/billing',
         });
-        expect(copy).toBe(screen.getByTestId('ever-platform-licence-add-members-copy'));
+        expect(copy).toBe(screen.getByTestId('ever-platform-licence-manage-copy'));
         expect(copy.textContent).toBe('');
         expect(isFilled(copy)).toBe(false);
     });
@@ -281,9 +269,9 @@ describe('EverPlatformLicenceCard', () => {
     it('an address is copied whole, with its scheme', async () => {
         const writeText = vi.fn().mockResolvedValue(undefined);
         Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-        renderCard(licensed(27, 25, 'over'));
+        renderCard(licensed(40));
 
-        fireEvent.click(screen.getByTestId('ever-platform-licence-add-members-copy'));
+        fireEvent.click(screen.getByTestId('ever-platform-licence-manage-copy'));
         await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('Address copied'));
         expect(writeText).toHaveBeenCalledWith('https://app.ever.co/o/acme/billing');
 
@@ -295,9 +283,9 @@ describe('EverPlatformLicenceCard', () => {
     it('where the browser gives the page no clipboard, Copy says to select the address', async () => {
         // A page served over plain http has no `navigator.clipboard` at all.
         Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
-        renderCard(licensed(27, 25, 'over'));
+        renderCard(licensed(40));
 
-        fireEvent.click(screen.getByTestId('ever-platform-licence-add-members-copy'));
+        fireEvent.click(screen.getByTestId('ever-platform-licence-manage-copy'));
         await waitFor(() =>
             expect(toastError).toHaveBeenCalledWith(
                 'Could not copy. Select the address to copy it.',
@@ -305,14 +293,14 @@ describe('EverPlatformLicenceCard', () => {
         );
         expect(toastSuccess).not.toHaveBeenCalled();
         // The address is still there to select, and Open still works.
-        expect(text('ever-platform-licence-add-members')).toBe('app.ever.co/o/acme/billing');
+        expect(text('ever-platform-licence-manage')).toBe('app.ever.co/o/acme/billing');
         cleanup();
         toastError.mockClear();
 
         // A clipboard that refuses (no permission) says the same.
         const writeText = vi.fn().mockRejectedValue(new Error('denied'));
         Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-        renderCard(licensed(27, 25, 'over'));
+        renderCard(licensed(40));
         fireEvent.click(screen.getByTestId('ever-platform-licence-pricing-copy'));
         await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
         expect(toastSuccess).not.toHaveBeenCalled();
@@ -321,22 +309,21 @@ describe('EverPlatformLicenceCard', () => {
     it('an address that is not https is not shown at all: no text, no button, no row', () => {
         const open = vi.spyOn(window, 'open').mockImplementation(() => null);
         renderCard({
-            ...licensed(27, 25, 'over'),
+            ...licensed(40),
             links: {
                 connect: '/settings/ever-platform',
                 addMembers: 'http://app.ever.co/o/acme/billing',
                 pricing: 'javascript:alert(1)',
             },
         });
-        for (const row of ['ever-platform-licence-add-members', 'ever-platform-licence-pricing']) {
+        for (const row of ['ever-platform-licence-manage', 'ever-platform-licence-pricing']) {
             expect(screen.queryByTestId(row)).toBeNull();
             expect(screen.queryByTestId(`${row}-open`)).toBeNull();
             expect(screen.queryByTestId(`${row}-copy`)).toBeNull();
         }
-        // The rows' labels go with them (the note below still says what to do).
-        expect(screen.queryByText('Add members')).toBeNull();
+        // The rows' labels go with them.
+        expect(screen.queryByText('Manage on Ever Platform')).toBeNull();
         expect(screen.queryByText('See memberships')).toBeNull();
-        expect(screen.getByTestId('ever-platform-licence-note')).toBeInTheDocument();
         expect(open).not.toHaveBeenCalled();
     });
 
@@ -352,13 +339,13 @@ describe('EverPlatformLicenceCard', () => {
         });
 
         it('switched off: no row', () => {
-            renderCard(licensed(5, 25, 'covered'));
+            renderCard(licensed(5));
             expect(screen.queryByTestId('ever-platform-ever-ai')).toBeNull();
             expect(screen.queryByText('Ever AI')).toBeNull();
         });
 
         it('the credits a month the plan includes, and that it is available', () => {
-            const { errors } = renderCard({ ...licensed(5, 25, 'covered'), everAi: everAi() });
+            const { errors } = renderCard({ ...licensed(5), everAi: everAi() });
             expect(screen.getByText('Ever AI')).toBeInTheDocument();
             expect(text('ever-platform-ever-ai-credits')).toBe(
                 '3,000 credits a month with your plan',
@@ -375,7 +362,7 @@ describe('EverPlatformLicenceCard', () => {
 
         it('the last request Ever AI did not answer: sent to the own keys, or failed because it was debited', () => {
             const { errors } = renderCard({
-                ...licensed(5, 25, 'covered'),
+                ...licensed(5),
                 everAi: everAi({
                     lastNotAnswered: {
                         at: '2026-12-06T16:42:10.000Z',
@@ -394,7 +381,7 @@ describe('EverPlatformLicenceCard', () => {
             cleanup();
 
             renderCard({
-                ...licensed(5, 25, 'covered'),
+                ...licensed(5),
                 everAi: everAi({
                     lastNotAnswered: {
                         at: '2026-12-06T16:42:10.000Z',
@@ -410,7 +397,7 @@ describe('EverPlatformLicenceCard', () => {
             cleanup();
 
             renderCard({
-                ...licensed(5, 25, 'covered'),
+                ...licensed(5),
                 everAi: everAi({
                     lastNotAnswered: {
                         at: '2026-12-06T16:42:10.000Z',
@@ -429,7 +416,7 @@ describe('EverPlatformLicenceCard', () => {
 
             // Not taken while the organization's calls in flight held its credits (ever-co/platform#494).
             renderCard({
-                ...licensed(5, 25, 'covered'),
+                ...licensed(5),
                 everAi: everAi({
                     lastNotAnswered: {
                         at: '2026-12-06T16:42:10.000Z',
@@ -448,17 +435,17 @@ describe('EverPlatformLicenceCard', () => {
             );
             cleanup();
 
-            renderCard({ ...licensed(5, 25, 'covered'), everAi: everAi() });
+            renderCard({ ...licensed(5), everAi: everAi() });
             expect(screen.queryByTestId('ever-platform-ever-ai-last-not-answered')).toBeNull();
         });
 
         it('the balance, when it is known', () => {
-            renderCard({ ...licensed(5, 25, 'covered'), everAi: everAi({ balance: 1234 }) });
+            renderCard({ ...licensed(5), everAi: everAi({ balance: 1234 }) });
             expect(text('ever-platform-ever-ai-balance')).toBe('1,234 credits left');
         });
 
         it('a plan whose credits are not known: says it is included, with no number', () => {
-            renderCard({ ...licensed(5, 25, 'covered'), everAi: everAi({ monthlyCredits: null }) });
+            renderCard({ ...licensed(5), everAi: everAi({ monthlyCredits: null }) });
             expect(text('ever-platform-ever-ai-credits')).toContain('Included with your plan');
         });
 
@@ -474,7 +461,7 @@ describe('EverPlatformLicenceCard', () => {
             'a daily allowance of free credits used up (%s): whose, when it starts again, and that buying credits removes the limit',
             (scope, whose) => {
                 const { errors } = renderCard({
-                    ...licensed(5, 25, 'covered'),
+                    ...licensed(5),
                     everAi: everAi({
                         unavailableReason: 'free_daily_limit',
                         freeLimit: { scope, resetsAt: '2026-12-07T00:00:00.000Z' },
@@ -494,7 +481,7 @@ describe('EverPlatformLicenceCard', () => {
 
         it('free credits that do not pay for Ever AI at all (no reset): says so, and that buying credits lets it answer', () => {
             const { errors } = renderCard({
-                ...licensed(5, 25, 'covered'),
+                ...licensed(5),
                 everAi: everAi({
                     unavailableReason: 'free_daily_limit',
                     freeLimit: { scope: 'platform', resetsAt: null },
@@ -525,7 +512,7 @@ describe('EverPlatformLicenceCard', () => {
             ['misconfigured', 'Ever AI is unavailable'],
         ] as const)('%s: why, and that your own AI keys are used', (reason, why) => {
             const { errors } = renderCard({
-                ...licensed(5, 25, 'covered'),
+                ...licensed(5),
                 everAi: everAi({ unavailableReason: reason }),
             });
             const status = screen.getByTestId('ever-platform-ever-ai-status');

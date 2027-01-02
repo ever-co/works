@@ -389,6 +389,8 @@ export function BillingSettings({
     const [seatsInput, setSeatsInput] = useState<FieldNumber>(initialSeats?.allowance ?? null);
     const [seatsSaving, setSeatsSaving] = useState(false);
     const seatsManageable = canManageSeats(seats, paymentsEnabled);
+    const hasSeatLimit = seats !== null && seats.allowance !== null;
+    const showSeatsNotManageable = hasSeatLimit && !seatsManageable;
 
     const handleSaveSeats = useCallback(async () => {
         const numbers = numbersToSave({
@@ -1409,11 +1411,12 @@ export function BillingSettings({
                                     {t('seats.save')}
                                 </Button>
                             </div>
-                        ) : (
+                        ) : null}
+                        {showSeatsNotManageable ? (
                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('seats.notManageable')}
                             </p>
-                        )}
+                        ) : null}
                     </div>
                 </SectionCard>
             ) : null}

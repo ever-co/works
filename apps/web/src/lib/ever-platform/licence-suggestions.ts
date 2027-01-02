@@ -1,28 +1,17 @@
-import {
-    EVER_PLATFORM_SETTINGS_PATH,
-    everLicenceNoticeDismissalOf,
-    everLicenceNoticeOf,
-    isEverLicenceNoticeDismissed,
-    parseEverLicenceNoticeDismissal,
-    type EverLicenceNotice,
-    type EverLicenceSummaryView,
-} from '@ever-works/contracts';
+import { EVER_PLATFORM_SETTINGS_PATH, type EverLicenceSummaryView } from '@ever-works/contracts';
 
 /**
- * What the browser keeps for the two suggestions a self-hosted installation
- * shows its owners and administrators: the members notice a person dismissed,
- * and the "Connect to Ever Platform" card of the setup wizard a person
- * answered "Not now" to.
+ * What the browser keeps for the suggestion a self-hosted installation shows
+ * its owners and administrators: the "Connect to Ever Platform" card of the
+ * setup wizard a person answered "Not now" to.
  *
- * Both are kept in `localStorage`, per person (the app has no store of a
- * person's preferences on the server), under a versioned key. Nothing here is
- * sent anywhere, and nothing here ever holds an action back: these only decide
- * whether a suggestion is shown again.
+ * It is kept in `localStorage`, per person (the app has no store of a person's
+ * preferences on the server), under a versioned key. Nothing here is sent
+ * anywhere, and nothing here ever holds an action back: it only decides whether
+ * the suggestion is shown again.
  */
-const NOTICE_KEY = 'ew-licence-notice-dismissed:v1';
 const CONNECT_CARD_KEY = 'ew-connect-card-dismissed:v1';
 
-export const licenceNoticeStorageKey = (userId: string): string => `${NOTICE_KEY}:${userId}`;
 export const connectCardStorageKey = (userId: string): string => `${CONNECT_CARD_KEY}:${userId}`;
 
 /** `null` when there is nothing stored or the storage cannot be read (private mode, a quota). */
@@ -44,29 +33,6 @@ export function writeStored(key: string, value: string): void {
 }
 
 /**
- * The members notice to show now, or `null`: nothing to say (at or under the
- * number, or no summary at all), or the person dismissed it and it has not
- * come due again (30 days, and only when the gap has grown).
- */
-export function visibleLicenceNotice(
-    summary: Pick<EverLicenceSummaryView, 'state' | 'members'> | null | undefined,
-    stored: string | null,
-    now: Date = new Date(),
-): EverLicenceNotice | null {
-    if (!summary) return null;
-    const notice = everLicenceNoticeOf(summary);
-    if (!notice) return null;
-    return isEverLicenceNoticeDismissed(notice, parseEverLicenceNoticeDismissal(stored), now)
-        ? null
-        : notice;
-}
-
-/** What to store when a person dismisses `notice` at `now`. */
-export function dismissedLicenceNotice(notice: EverLicenceNotice, now: Date = new Date()): string {
-    return JSON.stringify(everLicenceNoticeDismissalOf(notice, now));
-}
-
-/**
  * A path inside this installation's web app, whatever the summary carried: a
  * suggestion never sends a person to another site.
  */
@@ -79,13 +45,6 @@ function inAppPath(path: unknown): string {
         !path.startsWith('//') &&
         !path.includes('\\');
     return inApp ? (path as string) : EVER_PLATFORM_SETTINGS_PATH;
-}
-
-/** The Licence section of Settings → Ever Platform, where the addresses are. */
-export function licenceSectionHref(
-    summary: Pick<EverLicenceSummaryView, 'links'> | null | undefined,
-): string {
-    return `${inAppPath(summary?.links?.connect)}#licence`;
 }
 
 /** The connection section of Settings → Ever Platform, where the form for a connect code is. */

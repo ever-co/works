@@ -145,8 +145,7 @@ export const everConnectAPI = {
     },
     /**
      * The licence and the members of this installation, for the Licence section
-     * of Settings → Ever Platform, the members notice and the card of the setup
-     * wizard. `null` whenever there is nothing to show: the person is not an
+     * of Settings → Ever Platform and the card of the setup wizard. `null` whenever there is nothing to show: the person is not an
      * owner or an administrator (403), the API is older than the route (404), the
      * installation is operated by Ever (`state: 'cloud'`), or the answer could not
      * be read. **Never throws**: a suggestion must never be what breaks a page.

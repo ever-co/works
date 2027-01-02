@@ -31,10 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
  *
  * - The licence (a self-hosted installation, its owners and administrators
  *   only; there whether or not `EVER_CONNECT_ENABLED` is set): whether the
- *   installation is connected, the licence it has, how many members it has
- *   next to how many the licence covers, and where members are added. It only
- *   informs: nothing on the installation depends on a licence. No section for
- *   a regular member or on an installation operated by Ever.
+ *   installation is connected, the membership it has, how many members it has,
+ *   and where the membership is managed. It only informs: nothing on the
+ *   installation depends on a membership. No section for a regular member or on
+ *   an installation operated by Ever.
  * - The connection to Ever Platform (the Ever Connect module, off unless
  *   `EVER_CONNECT_ENABLED=true`): platform admins only. Where the connection
  *   stands, the form for a connect code, Disconnect, and what the parts that

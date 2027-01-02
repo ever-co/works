@@ -9056,17 +9056,15 @@
                     "subscription": "Gói đăng ký",
                     "plan": "Gói",
                     "members": "Thành viên",
-                    "membersOf": "{used, number} / {covered, number} thành viên",
                     "membersOnly": "{used, plural, other {# thành viên}}",
                     "membersCounted": "Người và Agent đang hoạt động trong không gian làm việc của bạn",
-                    "addMembers": "Thêm thành viên",
+                    "manage": "Quản lý trên Ever Platform",
                     "seeLicences": "Xem các gói thành viên",
                     "open": "Mở",
                     "openAddress": "Mở {address} trong thẻ mới",
                     "copyAddress": "Sao chép địa chỉ {address}",
                     "addressCopied": "Đã sao chép địa chỉ",
                     "addressNotCopied": "Không thể sao chép. Hãy chọn địa chỉ để sao chép.",
-                    "licenceHint": "Bạn dùng cho doanh nghiệp? Gói thành viên Ever Platform bao gồm {included, number} thành viên. Phí cho mỗi thành viên bổ sung là {price} mỗi tháng.",
                     "connect": "Kết nối với Ever Platform",
                     "enableModule": "Tính năng kết nối đang tắt trên bản cài đặt này. Người vận hành đặt <code>EVER_CONNECT_ENABLED=true</code> cho API rồi khởi động lại API. Sau đó, biểu mẫu nhập mã kết nối sẽ xuất hiện trên trang này.",
                     "askAdmin": "Quản trị viên nền tảng của bản cài đặt này sẽ kết nối nó với Ever Platform trên trang này.",
@@ -18990,16 +18988,6 @@
                 "tryAgain": "Thử lại",
                 "typeToFindMore": "Chưa hiển thị hết. Nhập tên để tìm các mục còn lại."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "Bạn có {used, number} thành viên. Gói của bạn bao gồm {covered, number} thành viên.",
-            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: {price} cho mỗi thành viên mỗi tháng.",
-            "noLicence": "Bạn có {used, number} thành viên. Ever Works là phần mềm mã nguồn mở miễn phí.",
-            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Gói thành viên Ever Platform bao gồm {included, number} thành viên. Phí cho mỗi thành viên bổ sung là {price} mỗi tháng.",
-            "addMembers": "Thêm thành viên",
-            "seeLicences": "Xem các gói thành viên",
-            "opensInNewTab": "(mở trong thẻ mới)",
-            "dismiss": "Đóng"
         },
         "adminPluginAllowlist": {
             "package": "Gói",

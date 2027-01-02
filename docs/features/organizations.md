@@ -160,7 +160,7 @@ Today an `admin` can also do what a `member` cannot:
 - create [integration keys](./api-keys.md#integration-keys) for the Organization. They stop working when the person becomes a `member` again;
 - link the Organization to Ever Platform, or remove that link;
 - control the computers whose owner shares them with the Organization's admins;
-- on a self-hosted installation, see [its licence and how many members it covers](../ever-platform/licence-and-members.md).
+- on a self-hosted installation, see [its membership and how many members it has](../ever-platform/licence-and-members.md).
 
 If the workspace owner deletes their account while other people are still in the workspace, the admin who joined first becomes the owner. Without an admin, it is the member who joined first.
 

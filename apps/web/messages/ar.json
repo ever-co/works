@@ -9439,17 +9439,15 @@
                     "subscription": "الاشتراك",
                     "plan": "الخطة",
                     "members": "الأعضاء",
-                    "membersOf": "الأعضاء: {used, number} من {covered, number}",
                     "membersOnly": "{used, plural, zero {# عضو} one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضوًا} other {# عضو}}",
                     "membersCounted": "الأشخاص والوكلاء النشطون في مساحة العمل الخاصة بك",
-                    "addMembers": "إضافة أعضاء",
+                    "manage": "الإدارة على Ever Platform",
                     "seeLicences": "عرض العضويات",
                     "open": "فتح",
                     "openAddress": "فتح {address} في علامة تبويب جديدة",
                     "copyAddress": "نسخ العنوان {address}",
                     "addressCopied": "تم نسخ العنوان",
                     "addressNotCopied": "تعذّر النسخ. حدّد العنوان لنسخه.",
-                    "licenceHint": "هل تستخدم Ever Works لأعمالك؟ تشمل عضوية Ever Platform {included, number} من الأعضاء، وتبلغ تكلفة كل عضو إضافي {price} شهريًا.",
                     "connect": "الاتصال بـ Ever Platform",
                     "enableModule": "الاتصال مُعطّل في هذا التثبيت. يضبط مشغّله <code>EVER_CONNECT_ENABLED=true</code> لواجهة API ثم يعيد تشغيلها. بعد ذلك يظهر في هذه الصفحة نموذج إدخال رمز الاتصال.",
                     "askAdmin": "يتولّى أحد مشرفي المنصة في هذا التثبيت توصيله بـ Ever Platform من هذه الصفحة.",
@@ -18989,16 +18987,6 @@
                 "tryAgain": "حاول مرة أخرى",
                 "typeToFindMore": "لا تظهر كل العناصر. اكتب اسمًا للعثور على البقية."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "لديك {used, number} من الأعضاء. تشمل عضويتك {covered, number} منهم.",
-            "overLicenceDetail": "أضف {gap, plural, zero {# عضو} one {عضوًا واحدًا} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}: {price} لكل عضو شهريًا.",
-            "noLicence": "لديك {used, number} من الأعضاء. Ever Works مجاني ومفتوح المصدر.",
-            "noLicenceDetail": "هل تستخدم Ever Works لأعمالك؟ تشمل عضوية Ever Platform {included, number} من الأعضاء، وتبلغ تكلفة كل عضو إضافي {price} شهريًا.",
-            "addMembers": "إضافة أعضاء",
-            "seeLicences": "عرض العضويات",
-            "opensInNewTab": "(يُفتح في علامة تبويب جديدة)",
-            "dismiss": "إغلاق"
         },
         "adminPluginAllowlist": {
             "package": "الحزمة",

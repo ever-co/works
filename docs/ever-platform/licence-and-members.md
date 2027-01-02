@@ -8,16 +8,19 @@ description: What a self-hosted Ever Works installation shows its owners and adm
 # Licence and members on a self-hosted installation
 
 Ever Works is free and open source. A self-hosted installation works in full with no account on Ever
-Platform, no licence and no connection, for any number of members and agents.
+Platform, no membership and no connection, for any number of members and agents.
 
 What this page describes is a **suggestion**: the installation tells its owners and administrators
-how many members it has, what a membership covers, and where to get one. It never holds anything back.
+how many members it has, which membership it has, and where to get or manage one. It never holds
+anything back.
 
 ## What is never done
 
 - **Nothing is required.** There is no licence key to enter, in setup or anywhere else.
 - **Nothing is blocked.** Inviting a person, accepting an invitation and creating an agent succeed
   whatever the count is. There is no countdown, no reduced mode and no dialog that must be answered.
+- **Nothing is compared.** The members and the companies of a self-hosted installation are unlimited,
+  with a membership or without one. Their number is shown and measured against nothing.
 - **Nothing is shown to a regular member.** Only owners and administrators see any of it.
 - **Nothing is shown on Ever Works cloud.** An installation operated by Ever has a plan with seats of
   its own and shows none of this.
@@ -33,10 +36,9 @@ member. A deleted or switched-off agent is not counted.
 The count is per workspace. An installation that hosts several workspaces does not add them up: each
 owner sees the count of their own.
 
-**Covered** is how many members your membership covers, read from the signed
-[entitlement document](./connection.md#entitlement-documents) of a connected installation. When the
-installation is not connected, has no document, or the document does not say a number, the number is
-unknown. With an unknown number nobody is ever told they are over it.
+The [entitlement document](./connection.md#entitlement-documents) of a connected installation can name
+a number of members. Those are members of your organization on Ever Platform. The installation does not
+apply that number to its own members, and shows none.
 
 ## Who sees it
 
@@ -54,14 +56,14 @@ A regular member and a temporary account see nothing: the API answers them `403`
 
 **Settings → Ever Platform → Membership** shows:
 
-| Row             | What it says                                                                                                     |
-| --------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Ever Platform   | **Connected** or **Not connected**.                                                                              |
-| Membership      | The certificate ids (such as `EVER-WORKS-SB-1A2B3C4D`), **Subscription**, or **No membership**.                  |
-| Plan            | The plan of the membership, when there is one.                                                                   |
-| Members         | **27 of 25 members** when the number covered is known, **27 members** when it is not.                            |
-| Add members     | Where members are added to the membership, on app.ever.co. Shown for a connected installation with a membership. |
-| See memberships | Where the memberships for Ever Works are listed.                                                                 |
+| Row                     | What it says                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| Ever Platform           | **Connected** or **Not connected**.                                                                    |
+| Membership              | The certificate ids (such as `EVER-WORKS-SB-1A2B3C4D`), **Subscription**, or **No membership**.        |
+| Plan                    | The plan of the membership, when there is one.                                                         |
+| Members                 | How many there are, such as **40 members**.                                                            |
+| Manage on Ever Platform | Where the membership is managed, on app.ever.co. Shown for a connected installation with a membership. |
+| See memberships         | Where the memberships for Ever Works are listed.                                                       |
 
 Below the rows, a platform administrator of an installation that is not connected gets **Connect to
 Ever Platform**, which leads to the [form for a connect code](./connection.md#connecting-in-settings)
@@ -75,25 +77,8 @@ installation renders no link to an Ever host, so that opening a page of your ins
 contacts one. Your browser contacts the Ever host when you press **Open**, not before.
 
 At most one button of the section is filled, the step its state suggests: **Connect to Ever
-Platform** where you can connect, **Open** next to Add members when the installation has more members
-than the membership covers, **Open** next to See memberships on a connected installation with no membership.
-
-### The members notice
-
-One line, in Settings and the other pages where the installation is managed, when there is something
-to say:
-
-| Situation                                                        | The notice                                                                                                                                                        |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A membership that covers fewer members than the installation has | "You have 27 members. Your membership covers 25. Add 2 members: $5 per member per month."                                                                         |
-| No membership, connected or not, and more than 25 members        | "You have 31 members. Free and open source. Running it for your business? Membership of Ever Platform covers 25 members, and $5 per additional member per month." |
-| At or under the number, or the number is unknown                 | No notice.                                                                                                                                                        |
-
-The notice has one action, a button that opens a page of Ever in a new tab: **Add members** (where
-members are added to the membership) in the first situation, **See memberships** in the second. It is not a
-link, for the same reason as in the Membership section, which shows the same two addresses as text you
-can copy. The notice can be dismissed. A dismissed notice returns no sooner than 30 days later, and
-only when the gap has grown since. The dismissal is kept in your browser, for your account.
+Platform** where you can connect, **Open** next to See memberships on a connected installation with no
+membership.
 
 ### The setup wizard
 
@@ -111,8 +96,8 @@ The card asks for nothing, and the wizard's own **Next** works the same with or 
 
 | When                                              | What leaves the installation                                                                                              |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Not connected (the default)                       | Nothing. The count stays in your database, and the Membership section and the notice are built from it there.             |
-| You press **Open** or the action of the notice    | Your browser opens that page in a new tab, as with any address you type. The installation itself sends nothing.           |
+| Not connected (the default)                       | Nothing. The count stays in your database, and the Membership section is built from it there.                             |
+| You press **Open**                                | Your browser opens that page in a new tab, as with any address you type. The installation itself sends nothing.           |
 | You connect                                       | What [Connecting Ever Works to Ever Platform](./connection.md#what-connecting-does) describes, and nothing added by this. |
 | Connected, with entitlement documents switched on | The installation reads its signed document from Ever Platform. The member count is not sent for it.                       |
 
@@ -129,8 +114,8 @@ GET /api/ever-connect/licence-summary
 	"selfHosted": true,
 	"connected": true,
 	"licence": { "ids": ["EVER-WORKS-SB-1A2B3C4D"], "planCode": "business", "tier": "paid" },
-	"members": { "used": 27, "covered": 25 },
-	"state": "over",
+	"members": { "used": 40, "covered": null },
+	"state": "covered",
 	"connectAction": "none",
 	"links": {
 		"connect": "/settings/ever-platform",
@@ -140,8 +125,9 @@ GET /api/ever-connect/licence-summary
 }
 ```
 
-- `state` is one of `cloud`, `not_connected`, `no_licence`, `covered`, `over`.
-- `members.covered` is `null` when the number is unknown.
+- `state` is one of `cloud`, `not_connected`, `no_licence`, `covered`. Earlier versions could also
+  answer `over`, which means the same as `covered`.
+- `members.covered` is always `null`. The field stays for clients that read it.
 - `connectAction` says what the person asking can do about the connection: `connect` (the form is in
   Settings), `enable_module` (the operator sets `EVER_CONNECT_ENABLED=true` first), `ask_admin`
   (connecting is the platform administrator's) or `none` (connected, or operated by Ever).

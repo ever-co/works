@@ -9439,17 +9439,15 @@
                     "subscription": "מנוי",
                     "plan": "תוכנית",
                     "members": "חברים",
-                    "membersOf": "{used, number} מתוך {covered, number} חברים",
                     "membersOnly": "{used, plural, one {חבר אחד} two {שני חברים} other {# חברים}}",
                     "membersCounted": "אנשים וסוכנים פעילים בסביבת העבודה שלך",
-                    "addMembers": "הוסף חברים",
+                    "manage": "ניהול ב-Ever Platform",
                     "seeLicences": "הצגת אפשרויות החברות",
                     "open": "פתח",
                     "openAddress": "פתח את {address} בכרטיסייה חדשה",
                     "copyAddress": "העתק את הכתובת {address}",
                     "addressCopied": "הכתובת הועתקה",
                     "addressNotCopied": "לא ניתן היה להעתיק. בחר את הכתובת כדי להעתיק אותה.",
-                    "licenceHint": "משתמשים ב־Ever Works בעסק שלכם? החברות ב־Ever Platform כוללת {included, number} חברים. העלות לכל חבר נוסף היא {price} בחודש.",
                     "connect": "התחבר ל-Ever Platform",
                     "enableModule": "החיבור כבוי בהתקנה הזו. המפעיל שלה מגדיר <code>EVER_CONNECT_ENABLED=true</code> עבור ה-API ומפעיל אותו מחדש. לאחר מכן הטופס להזנת קוד חיבור מופיע בדף הזה.",
                     "askAdmin": "מנהל פלטפורמה של ההתקנה הזו מחבר אותה ל-Ever Platform, בדף הזה.",
@@ -18989,16 +18987,6 @@
                 "tryAgain": "נסה שוב",
                 "typeToFindMore": "לא הכול מוצג. הקלד שם כדי למצוא את השאר."
             }
-        },
-        "licenceNotice": {
-            "overLicence": "מספר החברים שלך הוא {used, number}. החברות שלך כוללת {covered, number} חברים.",
-            "overLicenceDetail": "הוסיפו {gap, plural, one {חבר אחד} two {שני חברים} other {# חברים}}: {price} לכל חבר לחודש.",
-            "noLicence": "מספר החברים שלך הוא {used, number}. Ever Works זמין בחינם ובקוד פתוח.",
-            "noLicenceDetail": "משתמשים ב־Ever Works בעסק שלכם? החברות ב־Ever Platform כוללת {included, number} חברים. העלות לכל חבר נוסף היא {price} בחודש.",
-            "addMembers": "הוסף חברים",
-            "seeLicences": "הצגת אפשרויות החברות",
-            "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
-            "dismiss": "סגור"
         },
         "adminPluginAllowlist": {
             "package": "חבילה",

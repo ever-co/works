@@ -112,14 +112,6 @@ describeAreaStrings({
 });
 
 describeAreaStrings({
-    name: 'Licence notice',
-    root: 'dashboard.licenceNotice',
-    leafCount: 8,
-    numericValues: { used: 3, covered: 3, gap: 3, price: 3, included: 3 },
-    requirePluralForms: true,
-});
-
-describeAreaStrings({
     name: 'Account deletion block',
     root: 'dashboard.dangerZone',
     leafCount: 36,
