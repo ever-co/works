@@ -1,5 +1,5 @@
 jest.mock('./terms-acceptance.service', () => ({
-    TermsAcceptanceService: class TermsAcceptanceService {},
+    TermsAcceptanceService: jest.fn(),
 }));
 
 import { Logger } from '@nestjs/common';
@@ -52,15 +52,15 @@ describe('TermsNoticeService', () => {
         seen = new Map();
         const termsAcceptance = {
             getRequiredDocuments: () => [TERMS, PRIVACY],
-            history: async () => accepted,
+            history: () => Promise.resolve(accepted),
         };
-        const users = { findById: async () => person };
+        const users = { findById: () => Promise.resolve(person) };
         const seenNotices = {
-            firstSeenAt: async (key: TermsNoticeKey) => seen.get(keyOf(key)) ?? null,
-            markSeen: async (key: TermsNoticeKey, seenAt: Date) => {
+            firstSeenAt: (key: TermsNoticeKey) => Promise.resolve(seen.get(keyOf(key)) ?? null),
+            markSeen: (key: TermsNoticeKey, seenAt: Date) => {
                 const first = seen.get(keyOf(key)) ?? seenAt;
                 seen.set(keyOf(key), first);
-                return first;
+                return Promise.resolve(first);
             },
         };
         service = new TermsNoticeService(

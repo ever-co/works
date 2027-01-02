@@ -1,5 +1,5 @@
 jest.mock('./terms-acceptance.service', () => ({
-    TermsAcceptanceService: class TermsAcceptanceService {},
+    TermsAcceptanceService: jest.fn(),
 }));
 
 import { BadRequestException } from '@nestjs/common';
