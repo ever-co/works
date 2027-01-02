@@ -10,6 +10,8 @@ import type { SubdomainState } from '@/lib/api/plugins-capabilities/deploy';
 import { getWorkSubdomain, setWorkSubdomain } from '@/app/actions/dashboard/deploy';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -41,8 +43,26 @@ export function SubdomainManagement({ work }: SubdomainManagementProps) {
     return <SubdomainManagementContent key={work.id} work={work} />;
 }
 
+/**
+ * The zone after the label, read from the address the API answers: a
+ * Cloudflare Workers Work on the member's own account lives under their zone,
+ * not the platform's. Null before a label is allocated.
+ */
+function hostSuffixOf(state: SubdomainState | null): string | null {
+    const fqdn = state?.fqdn;
+    const subdomain = state?.subdomain;
+    if (!fqdn || !subdomain) {
+        return null;
+    }
+    if (!fqdn.startsWith(`${subdomain}.`)) {
+        return null;
+    }
+    return fqdn.slice(subdomain.length);
+}
+
 function SubdomainManagementContent({ work }: SubdomainManagementProps) {
     const t = useTranslations('dashboard.workDetail.deploy.subdomain');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [state, setState] = useState<SubdomainState | null>(null);
@@ -75,7 +95,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                     recordOk: false,
                     editable: false,
                 });
-                setLoadError(err instanceof Error ? err.message : t('loadFailed'));
+                setLoadError(readableErrorMessage(err, t('loadFailed')));
             });
         return () => {
             cancelled = true;
@@ -84,12 +104,13 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
 
     const isLoading = state === null;
     const hasLoadError = loadError !== null;
+    const hostSuffix = hostSuffixOf(state) ?? t('helperSuffix');
 
     const handleSave = () => {
         const next = value.trim().toLowerCase();
         if (!next) return;
         startTransition(async () => {
-            const result = await setWorkSubdomain(work.id, next);
+            const result = await answerOf(setWorkSubdomain(work.id, next), { canRepeat: true });
             if (result.success) {
                 setState(result.subdomain);
                 setValue('');
@@ -127,11 +148,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                         </div>
                     ) : (
                         <div className="space-y-4">
-                            {hasLoadError && (
-                                <p className="text-sm text-error dark:text-error-dark">
-                                    {loadError}
-                                </p>
-                            )}
+                            {hasLoadError && <p className="text-sm text-danger">{loadError}</p>}
 
                             <div>
                                 <div className="text-xs font-medium text-text-secondary dark:text-text-secondary-dark mb-1">
@@ -146,7 +163,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                                 rel="noopener noreferrer"
                                                 className="inline-flex items-center gap-1.5 font-mono text-sm text-primary dark:text-primary-dark hover:underline break-all"
                                             >
-                                                {state.fqdn}
+                                                <bdi dir="ltr">{state.fqdn}</bdi>
                                                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                                                 <span className="sr-only">
                                                     {t('openLink', { url: state.url })}
@@ -154,16 +171,16 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                             </a>
                                         ) : (
                                             <span className="font-mono text-sm text-text dark:text-text-dark break-all">
-                                                {state.fqdn}
+                                                <bdi dir="ltr">{state.fqdn}</bdi>
                                             </span>
                                         )}
                                         {state.recordOk ? (
-                                            <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-success/10 dark:bg-success-dark/10 text-success dark:text-success-dark">
+                                            <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-success/10 text-success">
                                                 <CheckCircle2 className="w-3 h-3" />
                                                 {t('liveBadge')}
                                             </span>
                                         ) : (
-                                            <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-warning/10 dark:bg-warning-dark/10 text-warning dark:text-warning-dark">
+                                            <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-warning/10 text-warning">
                                                 <Clock className="w-3 h-3" />
                                                 {t('pendingDnsBadge')}
                                             </span>
@@ -188,8 +205,11 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                     >
                                         {t('editLabel')}
                                     </label>
-                                    <div className="flex gap-2">
-                                        <div className="flex-1 flex items-center gap-1">
+                                    <div className="flex flex-wrap gap-2">
+                                        <div
+                                            dir="ltr"
+                                            className="flex min-w-0 flex-1 basis-60 items-center gap-1"
+                                        >
                                             <Input
                                                 id={`subdomain-input-${work.id}`}
                                                 value={value}
@@ -209,8 +229,8 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                                 }}
                                                 className="font-mono"
                                             />
-                                            <span className="shrink-0 font-mono text-sm text-text-secondary dark:text-text-secondary-dark">
-                                                {t('helperSuffix')}
+                                            <span className="max-w-1/2 shrink-0 wrap-anywhere font-mono text-sm text-text-secondary dark:text-text-secondary-dark">
+                                                {hostSuffix}
                                             </span>
                                         </div>
                                         <Button
@@ -223,7 +243,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                             ) : (
                                                 <Save className="w-4 h-4" />
                                             )}
-                                            <span className="ml-1">{t('saveButton')}</span>
+                                            <span className="ms-1">{t('saveButton')}</span>
                                         </Button>
                                     </div>
                                     <p className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark">

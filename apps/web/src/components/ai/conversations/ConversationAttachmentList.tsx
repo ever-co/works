@@ -3,7 +3,11 @@
 import { useTranslations } from 'next-intl';
 import { FileText } from 'lucide-react';
 import type { ConversationAttachmentView } from '@ever-works/contracts';
-import { attachmentUploadIds, type ChatAttachmentRef } from '@/lib/ai/attachments';
+import {
+    attachmentUploadIds,
+    readableFileName,
+    type ChatAttachmentRef,
+} from '@/lib/ai/attachments';
 import type { OutboxRow } from '@/lib/hooks/use-conversation-outbox';
 import { cn } from '@/lib/utils/cn';
 
@@ -58,6 +62,21 @@ export function composerAttachmentsToConversation(
     return attachments;
 }
 
+/** The files a message names in its text. A repository has no upload id, its address stands for it. */
+export function writtenAttachmentsToConversation(
+    refs: readonly ChatAttachmentRef[],
+): ConversationAttachmentView[] {
+    return refs.map((ref) => {
+        const [uploadId = ref.url] = attachmentUploadIds([ref]);
+        return {
+            uploadId,
+            filename: readableFileName(ref.name),
+            mimeType: ref.mimeType ?? null,
+            url: ref.url,
+        };
+    });
+}
+
 export interface ConversationAttachmentListProps {
     attachments: readonly ConversationAttachmentView[];
     /** Aligns the chips with the bubble they belong to. */
@@ -107,7 +126,9 @@ export function ConversationAttachmentList({
                                 )}
                             >
                                 <FileText className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                <span className="truncate">{name}</span>
+                                <span dir="auto" className="truncate">
+                                    {name}
+                                </span>
                             </a>
                         ) : (
                             <span
@@ -115,7 +136,9 @@ export function ConversationAttachmentList({
                                 className={cn(chip, 'text-text-muted dark:text-text-muted-dark')}
                             >
                                 <FileText className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                <span className="truncate">{name}</span>
+                                <span dir="auto" className="truncate">
+                                    {name}
+                                </span>
                             </span>
                         )}
                     </li>

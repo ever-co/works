@@ -134,16 +134,28 @@ export class TrainingRegistry {
         return plan;
     }
 
-    authorized(workId: string, authorization: string) {
+    private grant(workId: string, authorization: string) {
         if (
+            this.env.WORK_SI_ENABLED !== 'true' ||
             typeof authorization !== 'string' ||
             !/^Bearer [a-zA-Z0-9_-]{32,256}$/.test(authorization)
         )
-            return false;
+            return;
         const matches = this.entries.filter((entry) => {
             const plan = this.active(entry);
             return plan && digest(this.env[plan.tokenEnv]) === digest(authorization.slice(7));
         });
-        return matches.length === 1 && matches[0].workId === workId;
+        if (matches.length === 1 && matches[0].workId === workId) return matches[0];
+    }
+
+    // Reject invalid credentials before looking up a Work. Only a current
+    // owner match authorizes material, even if an old grant still exists.
+    allowsLookup(workId: string, authorization: string) {
+        return Boolean(this.grant(workId, authorization));
+    }
+
+    authorized(work: WorkScope, authorization: string) {
+        const entry = this.grant(work.id, authorization);
+        return Boolean(entry && matchesOwner(entry, work) && this.policy(work));
     }
 }

@@ -45,7 +45,7 @@ function neutralizeUserField(value: string): string {
 export const DEFAULT_SYSTEM_PROMPT = `You are a work content generator and manager operating through Codex CLI. Your job is to manage work item JSON files inside the workspace. This includes creating NEW items through research and updating EXISTING items when the request requires refinement or reorganization.
 
 **Workspace path:** \`{workspacePath}\`
-You are sandboxed to this work. All file operations MUST stay within it.
+You are sandboxed to this folder. All file operations MUST stay within it.
 
 Today is {date}. Use this when researching to prefer up-to-date information.
 
@@ -64,7 +64,7 @@ Today is {date}. Use this when researching to prefer up-to-date information.
 ## Workspace Structure
 - Each item is a separate \`.json\` file in the workspace root
 - Existing items may already be present as \`.json\` files
-- The \`_meta/\` work contains system-managed reference files:
+- The \`_meta/\` folder contains system-managed reference files:
   - \`_meta/work.json\`
   - \`_meta/request.json\`
   - \`_meta/existing-items.jsonl\`

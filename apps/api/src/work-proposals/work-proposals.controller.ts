@@ -17,7 +17,7 @@ import {
     Optional,
     Req,
 } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { WorkProposalStatus } from '@ever-works/agent/user-research';
 import type { WorkProposal } from '@ever-works/agent/entities';
@@ -29,13 +29,21 @@ import { ScopeContextService } from '../scope';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import type { MachinePrincipalRequest } from '../auth/machine-principal';
-import { fleetRunOrganizationPin, isInsideOrganizationPin } from '../auth/fleet-run-scope';
+import {
+    fleetRunOrganizationPin,
+    isInsideOrganizationPin,
+    type FleetRunOrganizationPin,
+} from '../auth/fleet-run-scope';
 import { WorkProposalsApiService } from './work-proposals.service';
 import {
     AcceptWorkProposalDto,
     AddWorkProposalAttachmentDto,
     BuildWorkProposalResponseDto,
     CreateWorkProposalDto,
+    IdeaBuildChoicesDto,
+    IdeaBuildOptionsResponseDto,
+    ImproveWorkDto,
+    ImproveWorkResponseDto,
     ListWorkProposalsQueryDto,
     UpdateWorkProposalPreferencesDto,
     type RefreshResponseDto,
@@ -44,6 +52,9 @@ import {
 
 const GENERIC_PROPOSAL_PROMPT =
     'Create a Work from this personalized idea. Research relevant items, categories, fields, and metadata based on the proposal details.';
+
+/** What an Idea typed by a person stored as its reasoning before it stored nothing. */
+const FORMER_MANUAL_REASONING = 'Manually entered by user via +Add (spec §3.4).';
 
 /**
  * Phase 1 PR FF — shared BuildWorkProposalResponseDto builder. The
@@ -84,17 +95,25 @@ function toResponseDto(proposal: WorkProposal): WorkProposalResponseDto {
         suggestedFields: proposal.suggestedFields,
         recommendedPlugins: proposal.recommendedPlugins,
         generatedPrompt: toProposalUserPrompt(proposal),
-        reasoning: proposal.reasoning,
+        reasoning: toReasoning(proposal.reasoning),
         source: proposal.source,
         status: proposal.status,
         acceptedWorkId: proposal.acceptedWorkId ?? null,
         targetWorkId: proposal.targetWorkId ?? null,
         extraPrompt: proposal.extraPrompt ?? null,
+        suggestedKind: proposal.suggestedKind ?? null,
+        buildKind: proposal.buildKind ?? null,
+        buildPluginIds: proposal.buildPluginIds ?? null,
         missionId: proposal.missionId ?? null,
         failureMessage: proposal.failureMessage ?? null,
         failureKind: proposal.failureKind ?? null,
         generatedAt: proposal.generatedAt,
     };
+}
+
+function toReasoning(stored: string): string {
+    if (stored === FORMER_MANUAL_REASONING) return '';
+    return stored;
 }
 
 function toProposalUserPrompt(proposal: {
@@ -154,15 +173,7 @@ export class WorkProposalsController {
         // only at a Work of its own Organization (`null` = personal scope);
         // anything else is the same 404 a missing Work gets. Fails closed when
         // the repository is not bound.
-        const pin = fleetRunOrganizationPin(req);
-        if (pin && body.targetWorkId) {
-            const target = this.works
-                ? await this.works.findByIdForAccess(body.targetWorkId)
-                : null;
-            if (!isInsideOrganizationPin(target, pin)) {
-                throw new NotFoundException(`Work with id '${body.targetWorkId}' not found`);
-            }
-        }
+        await this.assertTargetInsidePin(fleetRunOrganizationPin(req), body.targetWorkId);
         const created = await this.service.createUserManual(auth.userId, {
             description: body.description,
             title: body.title,
@@ -332,6 +343,76 @@ export class WorkProposalsController {
         });
     }
 
+    @Get(':id/build-options')
+    @ApiOperation({
+        summary:
+            'What this Idea can be built into: Work types, recommended plugins and the Works it can improve',
+    })
+    @ApiResponse({ status: 200, type: IdeaBuildOptionsResponseDto })
+    @HttpCode(HttpStatus.OK)
+    async buildOptions(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Req() req?: MachinePrincipalRequest,
+    ): Promise<IdeaBuildOptionsResponseDto> {
+        const pin = fleetRunOrganizationPin(req);
+        if (pin) await this.assertIdeaInsidePin(auth.userId, id, pin);
+        const options = await this.service.buildOptions(
+            auth.userId,
+            id,
+            pin ? { organizationId: pin.organizationId } : {},
+        );
+        if (!options) throw new NotFoundException('Proposal not found');
+        return options;
+    }
+
+    /**
+     * Records what the next build is asked for without starting one: the Build
+     * dialog uses it when the person creates the Work themselves.
+     */
+    @Put(':id/build-choices')
+    @ApiOperation({ summary: 'Record the type, plugins and target Work of the next build' })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 30, ttl: 60_000 } })
+    async recordBuildChoices(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: IdeaBuildChoicesDto,
+        @Req() req?: MachinePrincipalRequest,
+    ): Promise<WorkProposalResponseDto> {
+        const choices = body ?? {};
+        const pin = fleetRunOrganizationPin(req);
+        if (pin) {
+            await this.assertIdeaInsidePin(auth.userId, id, pin);
+            await this.assertTargetInsidePin(pin, choices.targetWorkId);
+        }
+        const proposal = await this.service.recordBuildChoices(auth.userId, id, choices);
+        if (!proposal) throw new NotFoundException('Proposal not found');
+        return toResponseDto(proposal);
+    }
+
+    /**
+     * The Build dialog's "Improve an existing Work": starts the update at once, so it
+     * needs no build executor. Answers as soon as the update has started; the Idea is
+     * linked to the Work only then.
+     */
+    @Post(':id/improve')
+    @ApiOperation({ summary: 'Improve an existing Work with this Idea, now' })
+    @ApiResponse({ status: 202, type: ImproveWorkResponseDto })
+    @HttpCode(HttpStatus.ACCEPTED)
+    @Throttle({ long: { limit: 10, ttl: 60_000 } })
+    async improve(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: ImproveWorkDto,
+        @Req() req?: MachinePrincipalRequest,
+    ): Promise<ImproveWorkResponseDto> {
+        await this.buildChoicesInsidePin(auth.userId, id, body, req);
+        const proposal = await this.service.improveWork(auth.userId, id, body);
+        if (!proposal) throw new NotFoundException('Proposal not found');
+        return { proposal: toResponseDto(proposal), workId: body.targetWorkId };
+    }
+
     @Patch(':id/dismiss')
     @ApiOperation({ summary: 'Dismiss a pending proposal' })
     @ApiResponse({ status: 204, description: 'Dismissed' })
@@ -380,13 +461,18 @@ export class WorkProposalsController {
      */
     @Post(':id/build')
     @ApiOperation({ summary: 'Queue an Idea for build via the Work Agent build-request pipeline' })
+    @ApiBody({ type: IdeaBuildChoicesDto, required: false })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 10, ttl: 60_000 } })
     async build(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        // Appended LAST so positional callers (specs) keep their meaning.
+        @Body() body?: IdeaBuildChoicesDto,
+        @Req() req?: MachinePrincipalRequest,
     ): Promise<BuildWorkProposalResponseDto> {
-        const result = await this.service.build(auth.userId, id);
+        const choices = await this.buildChoicesInsidePin(auth.userId, id, body, req);
+        const result = await this.service.build(auth.userId, id, choices);
         if (!result) {
             throw new NotFoundException('Proposal not found');
         }
@@ -401,13 +487,18 @@ export class WorkProposalsController {
      */
     @Post(':id/retry')
     @ApiOperation({ summary: 'Manually retry a failed Idea build' })
+    @ApiBody({ type: IdeaBuildChoicesDto, required: false })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 10, ttl: 60_000 } })
     async retry(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        // Appended LAST so positional callers (specs) keep their meaning.
+        @Body() body?: IdeaBuildChoicesDto,
+        @Req() req?: MachinePrincipalRequest,
     ): Promise<BuildWorkProposalResponseDto> {
-        const result = await this.service.retry(auth.userId, id);
+        const choices = await this.buildChoicesInsidePin(auth.userId, id, body, req);
+        const result = await this.service.retry(auth.userId, id, choices);
         if (!result) {
             throw new NotFoundException('Proposal not found');
         }
@@ -422,13 +513,18 @@ export class WorkProposalsController {
      */
     @Post(':id/rebuild')
     @ApiOperation({ summary: 'Re-build a done Idea — produces a new Work, original is preserved' })
+    @ApiBody({ type: IdeaBuildChoicesDto, required: false })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 10, ttl: 60_000 } })
     async rebuild(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        // Appended LAST so positional callers (specs) keep their meaning.
+        @Body() body?: IdeaBuildChoicesDto,
+        @Req() req?: MachinePrincipalRequest,
     ): Promise<BuildWorkProposalResponseDto> {
-        const result = await this.service.rebuild(auth.userId, id);
+        const choices = await this.buildChoicesInsidePin(auth.userId, id, body, req);
+        const result = await this.service.rebuild(auth.userId, id, choices);
         if (!result) {
             throw new NotFoundException('Proposal not found');
         }
@@ -500,7 +596,7 @@ export class WorkProposalsController {
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body: AddWorkProposalAttachmentDto,
     ) {
-        return this.service.addAttachment(auth.userId, id, body?.uploadId);
+        return this.service.addAttachment(auth.userId, id, body?.uploadId, body?.filename);
     }
 
     @Delete(':id/attachments/:attachmentId')
@@ -512,5 +608,48 @@ export class WorkProposalsController {
         @Param('attachmentId', ParseUUIDPipe) attachmentId: string,
     ) {
         return this.service.removeAttachment(auth.userId, id, attachmentId);
+    }
+
+    /**
+     * Works-security (run-token scope) — a fleet-run token chooses what is built only
+     * for an Idea, and only into a Work, of its own Organization. A build that asks
+     * for nothing is unchanged.
+     */
+    private async buildChoicesInsidePin(
+        userId: string,
+        ideaId: string,
+        body: IdeaBuildChoicesDto | undefined,
+        req: MachinePrincipalRequest | undefined,
+    ): Promise<IdeaBuildChoicesDto> {
+        const choices = body ?? {};
+        const pin = fleetRunOrganizationPin(req);
+        if (pin && Object.keys(choices).length > 0) {
+            await this.assertIdeaInsidePin(userId, ideaId, pin);
+            await this.assertTargetInsidePin(pin, choices.targetWorkId);
+        }
+        return choices;
+    }
+
+    private async assertIdeaInsidePin(
+        userId: string,
+        ideaId: string,
+        pin: FleetRunOrganizationPin,
+    ): Promise<void> {
+        const idea = await this.service.getForUser(userId, ideaId);
+        if (!isInsideOrganizationPin(idea, pin)) {
+            throw new NotFoundException('Proposal not found');
+        }
+    }
+
+    /** Fails closed when the repository is not bound. */
+    private async assertTargetInsidePin(
+        pin: FleetRunOrganizationPin | null,
+        targetWorkId: string | null | undefined,
+    ): Promise<void> {
+        if (!pin || !targetWorkId) return;
+        const target = this.works ? await this.works.findByIdForAccess(targetWorkId) : null;
+        if (!isInsideOrganizationPin(target, pin)) {
+            throw new NotFoundException(`Work with id '${targetWorkId}' not found`);
+        }
     }
 }

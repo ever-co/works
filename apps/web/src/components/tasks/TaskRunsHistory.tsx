@@ -1,11 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ScrollText } from 'lucide-react';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { compactCount } from '@/lib/utils/number-text';
+import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
+import { useAgentNames } from '@/lib/hooks/use-agent-names';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { RepositoryNameCheck } from '@/components/works/RepositoryNameCheck';
+import { mayHaveMovedRepository } from '@/lib/works/repository-name-check.shared';
 import {
     isFleetRun,
     type AgentRunSession,
@@ -36,21 +42,25 @@ const STATUS_TONES: Record<AgentRunSessionStatus, string> = {
 };
 
 /** "48.2k" / "3.1M" — 3 significant figures, same rule as the board chip. */
-export function formatTokens(total: number | null | undefined): string | null {
+export function formatTokens(total: number | null | undefined, locale: string): string | null {
     if (total == null || !Number.isFinite(total) || total <= 0) return null;
+    if (locale !== 'en') return compactCount(total, locale);
     if (total >= 1_000_000) return `${(total / 1_000_000).toFixed(1)}M`;
     if (total >= 1_000) return `${(total / 1_000).toFixed(1)}k`;
     return String(total);
 }
 
 /** "1m 12s" / "820ms" — compact, never a bare millisecond count in the UI. */
-export function formatDuration(ms: number | null | undefined): string | null {
+export function formatDuration(
+    ms: number | null | undefined,
+    unitText: DurationUnitText,
+): string | null {
     if (ms == null || !Number.isFinite(ms) || ms < 0) return null;
-    if (ms < 1000) return `${Math.round(ms)}ms`;
+    if (ms < 1000) return unitText(ms, 'millisecond');
     const seconds = Math.round(ms / 1000);
-    if (seconds < 60) return `${seconds}s`;
+    if (seconds < 60) return unitText(seconds, 'second');
     const minutes = Math.floor(seconds / 60);
-    return `${minutes}m ${seconds % 60}s`;
+    return `${unitText(minutes, 'minute')} ${unitText(seconds % 60, 'second')}`;
 }
 
 /**
@@ -72,12 +82,29 @@ export function latestRunId(runs: readonly AgentRunSession[] | null | undefined)
     return latest?.id ?? null;
 }
 
-function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) {
+function RunRow({
+    run,
+    isLatest,
+    agentName,
+}: {
+    run: AgentRunSession;
+    isLatest: boolean;
+    agentName: string | undefined;
+}) {
     // Slice AU (review): the parked chip reuses the run controls' own strings.
     const t = useTranslations('dashboard.tasksPage.detail.runControls');
-    const tokens = formatTokens(run.totalTokens);
-    const duration = formatDuration(run.durationMs);
+    const tHistory = useTranslations('dashboard.tasksPage.runHistory');
+    const tChip = useTranslations('dashboard.tasksPage.runChip');
+    const tGate = useTranslations('dashboard.tasksPage.gateChip');
+    const tRepository = useTranslations('dashboard.workDetail.settings.repositoryNameCheck');
+    const dateTimeText = useDateTimeText();
+    const unitText = useDurationUnitText();
+    const locale = useLocale();
+    const tokens = formatTokens(run.totalTokens, locale);
+    const duration = formatDuration(run.durationMs, unitText);
     const started = run.startedAt ?? run.createdAt;
+    const isRepositoryRefusal =
+        isLatest && run.status === 'failed' && mayHaveMovedRepository(run.errorMessage);
 
     return (
         <li
@@ -92,7 +119,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                         STATUS_TONES[run.status],
                     )}
                 >
-                    {run.status}
+                    {tChip(run.status)}
                 </span>
                 {/* Self-build slice AU — a run PARKED on the owner: finished
                     (so its status chip reads "completed") but waiting for an
@@ -115,17 +142,18 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                     </span>
                 )}
                 <Link
+                    dir="auto"
                     href={ROUTES.DASHBOARD_AGENT(run.agentId)}
                     className="text-[11px] font-mono text-text-muted hover:text-primary truncate"
                 >
-                    {run.agentId.slice(0, 8)}
+                    {agentName ?? `${run.agentId.slice(0, 8)}…`}
                 </Link>
-                <span className="text-[10px] text-text-muted">
-                    {started ? new Date(started).toLocaleString() : '—'}
-                </span>
+                <span className="text-[10px] text-text-muted">{dateTimeText(started)}</span>
                 {duration && <span className="text-[10px] text-text-muted">{duration}</span>}
                 {tokens && (
-                    <span className="text-[10px] font-mono text-text-muted">{tokens} tok</span>
+                    <span className="text-[10px] font-mono text-text-muted">
+                        {tChip('tokens', { count: tokens })}
+                    </span>
                 )}
                 {run.changedFilesCount != null && (
                     <span className="text-[10px] font-mono text-text-muted">
@@ -134,7 +162,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                 )}
                 {run.gateStatus && (
                     <span className="text-[10px] font-mono text-text-muted">
-                        gate: {run.gateStatus}
+                        {tGate(run.gateStatus)}
                     </span>
                 )}
             </div>
@@ -150,7 +178,10 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     {/* Agent-authored text — rendered strictly as a text node. */}
                     {run.errorMessage && (
-                        <p className="text-[11px] text-danger line-clamp-2 min-w-0 flex-1">
+                        <p
+                            dir="auto"
+                            className="text-[11px] text-danger line-clamp-2 min-w-0 flex-1"
+                        >
                             {run.errorMessage}
                         </p>
                     )}
@@ -160,12 +191,22 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                         className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline shrink-0"
                     >
                         <ScrollText className="w-3 h-3" />
-                        View logs
+                        {tHistory('viewLogs')}
                     </Link>
                 </div>
             )}
+            {isRepositoryRefusal && run.workId && (
+                <RepositoryNameCheck workId={run.workId} movedHint={tRepository('runAgain')}>
+                    <span className="text-[11px] text-text-secondary dark:text-text-secondary-dark">
+                        {tRepository('runHint')}
+                    </span>
+                </RepositoryNameCheck>
+            )}
             {run.status !== 'failed' && run.summary && (
-                <p className="text-[11px] text-text-secondary dark:text-text-secondary-dark line-clamp-2">
+                <p
+                    dir="auto"
+                    className="text-[11px] text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                >
                     {run.summary}
                 </p>
             )}
@@ -181,6 +222,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
 const RUNS_PER_PAGE = 7;
 
 export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
+    const t = useTranslations('dashboard.tasksPage.runHistory');
     const [page, setPage] = useState(0);
 
     const total = runs?.length ?? 0;
@@ -193,6 +235,7 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
     const visible = runs?.slice(start, start + RUNS_PER_PAGE) ?? [];
     const tabbed = total > RUNS_PER_PAGE;
     const latestId = latestRunId(runs);
+    const agentNames = useAgentNames(total > 0);
 
     if (total === 0) return null;
 
@@ -221,7 +264,7 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
             data-testid="task-runs-history"
         >
             <div className="flex items-center justify-between gap-3 mb-2">
-                <h2 className="text-sm font-medium text-text dark:text-text-dark">Runs</h2>
+                <h2 className="text-sm font-medium text-text dark:text-text-dark">{t('title')}</h2>
                 <span className="text-[10px] text-text-muted" data-testid="task-runs-history-count">
                     {runs.length}
                 </span>
@@ -234,7 +277,12 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
                 className="flex flex-col"
             >
                 {visible.map((run) => (
-                    <RunRow key={run.id} run={run} isLatest={run.id === latestId} />
+                    <RunRow
+                        key={run.id}
+                        run={run}
+                        isLatest={run.id === latestId}
+                        agentName={agentNames.get(run.agentId)}
+                    />
                 ))}
             </ul>
 
@@ -245,7 +293,7 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
             {tabbed && (
                 <div
                     role="tablist"
-                    aria-label="Run history pages"
+                    aria-label={t('pages')}
                     onKeyDown={onTabKeyDown}
                     data-testid="task-runs-history-tabs"
                     className="flex flex-wrap items-center justify-end gap-1 mt-3 pt-3 border-t border-border/40 dark:border-border-dark/40"
@@ -263,7 +311,7 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
                                 aria-selected={selected}
                                 aria-controls="task-runs-history-panel"
                                 tabIndex={selected ? 0 : -1}
-                                title={`Runs ${from}–${to}`}
+                                title={t('range', { from, to })}
                                 onClick={() => setPage(index)}
                                 data-testid="task-runs-history-tab"
                                 className={cn(

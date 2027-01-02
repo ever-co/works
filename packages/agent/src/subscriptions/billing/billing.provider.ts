@@ -42,7 +42,14 @@ export class BillingProviderNotConfiguredError extends Error {
 
 export const BILLING_PROVIDER_ERROR_CODES = {
     CHECKOUT_SESSION_NOT_FOUND: 'checkout-session-not-found',
+    /** The provider gave no clear answer, so nobody knows whether the change went through. */
+    NO_ANSWER: 'no-answer',
+    /** The provider answered, and refused. */
+    REFUSED: 'refused',
 } as const;
+
+export type BillingProviderFailure =
+    typeof BILLING_PROVIDER_ERROR_CODES.NO_ANSWER | typeof BILLING_PROVIDER_ERROR_CODES.REFUSED;
 
 /** A provider call failed for a reason the caller may surface as 4xx. */
 export class BillingProviderError extends Error {
@@ -106,8 +113,8 @@ export interface BillingPlanDescriptor {
 
     /**
      * How the plan is bought. `subscription` (the default, and what every caller sent before this
-     * field existed) recurs; `payment` is a one-off perpetual commercial licence that lifts the
-     * buyer's AGPLv3 obligations.
+     * field existed) recurs; `payment` is a one-off purchase: lifetime membership of
+     * Ever Platform.
      *
      * 🛑 Read this from the SKU, never from a marketing toggle position: on self-hosted, the
      * "annual" slot is a yearly subscription on one tier and a one-time licence on another.
@@ -379,7 +386,7 @@ export interface SeatQuantityRequest {
      * cannot reliably identify a renewed monthly subscription.
      */
     readonly seatLookupKeys: Readonly<Record<'monthly' | 'annual', string>>;
-    /** Existing seat item, when the subscription already has one. */
+    /** The seat item as stored here. The provider also looks for one this side does not know. */
     readonly seatItemId?: string | null;
     readonly quantity: number;
 }

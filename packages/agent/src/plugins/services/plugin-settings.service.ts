@@ -29,6 +29,31 @@ const MASKED_SECRET_PLACEHOLDER = '********';
 const WORK_DEFAULT_SHADOWS_NORMALIZED_AT = 'settingsDefaultShadowsNormalizedAt';
 
 /**
+ * Options for saving settings
+ */
+export interface SettingsUpdateOptions {
+    /** Keys to store encrypted although the schema does not mark them as secret. */
+    secretKeys?: string[];
+
+    /**
+     * The caller has checked the settings together with everything they are used with. The row alone
+     * can look incomplete: a Work without its own API key uses the one of the account.
+     */
+    isChecked?: boolean;
+}
+
+/**
+ * The stored settings after a change. Null clears a setting, wherever it was stored.
+ */
+function withChanges(
+    stored: Record<string, unknown> | null | undefined,
+    changed: Record<string, unknown>,
+    given: Record<string, unknown> = changed,
+): Record<string, unknown> {
+    return pickBy({ ...stored, ...changed }, (_value, key) => given[key] !== null);
+}
+
+/**
  * Options for resolving settings
  */
 export interface SettingsResolutionOptions {
@@ -295,6 +320,7 @@ export class PluginSettingsService {
                 'global',
                 options,
                 validationSettings,
+                entity?.settings,
             );
 
         if (entity) {
@@ -322,16 +348,15 @@ export class PluginSettingsService {
         pluginId: string,
         userId: string,
         settings: Record<string, unknown>,
-        options?: { secretKeys?: string[] },
+        options?: SettingsUpdateOptions,
     ): Promise<void> {
         const existing = await this.userPluginRepository.findByUserAndPlugin(userId, pluginId);
         // C-08: validation/merge work in plaintext; persistence is encrypted.
         const existingSecretsPlain = this.decryptSecrets(existing?.secretSettings);
-        const validationSettings = {
-            ...(existing?.settings || {}),
-            ...existingSecretsPlain,
-            ...settings,
-        };
+        const validationSettings = withChanges(
+            { ...existing?.settings, ...existingSecretsPlain },
+            settings,
+        );
         const { regularSettings, secretSettings, filteredSettings } =
             await this.validateAndSeparateSettings(
                 pluginId,
@@ -351,16 +376,18 @@ export class PluginSettingsService {
             await this.userPluginRepository.updateSettings(
                 userId,
                 pluginId,
-                { ...existing.settings, ...regularSettings },
-                this.encryptSecrets({ ...existingSecretsPlain, ...secretSettings }),
+                withChanges(existing.settings, regularSettings, filteredSettings),
+                this.encryptSecrets(
+                    withChanges(existingSecretsPlain, secretSettings, filteredSettings),
+                ),
             );
         } else {
             await this.userPluginRepository.create({
                 userId,
                 pluginId,
                 pluginEntityId: pluginEntity.id,
-                settings: regularSettings,
-                secretSettings: this.encryptSecrets(secretSettings),
+                settings: withChanges({}, regularSettings),
+                secretSettings: this.encryptSecrets(withChanges({}, secretSettings)),
             });
         }
 
@@ -382,16 +409,15 @@ export class PluginSettingsService {
         pluginId: string,
         workId: string,
         settings: Record<string, unknown>,
-        options?: { secretKeys?: string[] },
+        options?: SettingsUpdateOptions,
     ): Promise<void> {
         const existing = await this.workPluginRepository.findByWorkAndPlugin(workId, pluginId);
         // C-08: validation/merge work in plaintext; persistence is encrypted.
         const existingSecretsPlain = this.decryptSecrets(existing?.secretSettings);
-        const validationSettings = {
-            ...(existing?.settings || {}),
-            ...existingSecretsPlain,
-            ...settings,
-        };
+        const validationSettings = withChanges(
+            { ...existing?.settings, ...existingSecretsPlain },
+            settings,
+        );
         const { regularSettings, secretSettings, filteredSettings } =
             await this.validateAndSeparateSettings(
                 pluginId,
@@ -411,16 +437,18 @@ export class PluginSettingsService {
             await this.workPluginRepository.updateSettings(
                 workId,
                 pluginId,
-                { ...existing.settings, ...regularSettings },
-                this.encryptSecrets({ ...existingSecretsPlain, ...secretSettings }),
+                withChanges(existing.settings, regularSettings, filteredSettings),
+                this.encryptSecrets(
+                    withChanges(existingSecretsPlain, secretSettings, filteredSettings),
+                ),
             );
         } else {
             await this.workPluginRepository.create({
                 workId,
                 pluginId,
                 pluginEntityId: pluginEntity.id,
-                settings: regularSettings,
-                secretSettings: this.encryptSecrets(secretSettings),
+                settings: withChanges({}, regularSettings),
+                secretSettings: this.encryptSecrets(withChanges({}, secretSettings)),
             });
         }
 
@@ -526,9 +554,9 @@ export class PluginSettingsService {
         pluginId: string,
         settings: Record<string, unknown>,
         scope: SettingScope,
-        options?: { secretKeys?: string[] },
+        options?: SettingsUpdateOptions,
         settingsForValidation: Record<string, unknown> = settings,
-        /** The settings already saved at this scope: an unchanged k8s `ingressHost` is not new. */
+        /** The settings already saved at this scope: a value that comes back unchanged is not new. */
         storedSettings?: Record<string, unknown>,
     ): Promise<{
         regularSettings: Record<string, unknown>;
@@ -580,7 +608,8 @@ export class PluginSettingsService {
             assertK8sIngressHostAllowed(pluginId, filteredSettings, storedSettings);
         }
 
-        if (this.settingsValidator) {
+        const isChecked = options?.isChecked === true;
+        if (this.settingsValidator && !isChecked) {
             // honorRuntimeFallbacks: this is the enable/persistence path — a
             // partial write (e.g. enabling a plugin with only its BYOK secret)
             // must not fail on required fields that ride a schema default or a
@@ -590,14 +619,14 @@ export class PluginSettingsService {
                 filteredValidationSettings,
                 schema,
                 scope as ValidatorSettingsScope,
-                { honorRuntimeFallbacks: true },
+                { honorRuntimeFallbacks: true, storedSettings },
             );
             if (!schemaValidation.valid) {
                 throw new Error(`Invalid settings: ${schemaValidation.errors.join(', ')}`);
             }
         }
 
-        if (registered.plugin.validateSettings) {
+        if (registered.plugin.validateSettings && !isChecked) {
             const pluginValidation = await registered.plugin.validateSettings(
                 filteredValidationSettings,
             );

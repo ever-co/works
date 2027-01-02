@@ -1,13 +1,15 @@
 'use client';
 
 import { Wallet } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
-import type { HomeBlock, HomeSpend } from '@ever-works/contracts';
+import { useLocale, useTranslations } from 'next-intl';
+import { shownShareOfCap, type HomeBlock, type HomeSpend } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { formatMoneyCents } from '@/lib/utils/money';
 import { HomeBlockShell } from './HomeBlockShell';
 import { formatCount, HOME_SPEND_WINDOW_DAYS, homeCapTone } from './home.shared';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 /** The costs surface with the 7-day window already selected. */
 export const HOME_MANAGE_SPEND_HREF = `${ROUTES.DASHBOARD_USAGE_COSTS}&windowDays=${HOME_SPEND_WINDOW_DAYS}`;
@@ -28,6 +30,15 @@ interface ThisWeekPanelProps {
     onRetry?: () => void;
 }
 
+/** The written share of the cap: $99.60 of $100 reads 99%, never the whole cap below it. */
+function shownCapShare(cap: HomeSpend['accountCap'] | undefined): number {
+    if (!cap) {
+        return 0;
+    }
+    const share = shownShareOfCap(cap.periodSpendCents, cap.periodCapCents ?? 0);
+    return Math.max(0, share);
+}
+
 /**
  * Home (AW-19) — the last 7 days of AI spend in the active scope, and —
  * visually separate and always labelled account-wide — how far this billing
@@ -38,17 +49,13 @@ interface ThisWeekPanelProps {
  */
 export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPanelProps) {
     const t = useTranslations('dashboard.home');
-    const format = useFormatter();
+    const locale = useLocale();
     const data = block?.status === 'ok' ? block.data : null;
 
     if (data && !data.everSpent) return null;
 
     const state = !block ? 'loading' : block.status === 'failed' || !data ? 'failed' : 'ready';
-    const money = (cents: number) =>
-        format.number(cents / 100, {
-            style: 'currency',
-            currency: (data?.currency || 'usd').toUpperCase(),
-        });
+    const money = (cents: number) => formatMoneyCents(cents, data?.currency || 'usd', locale);
     const scope =
         data?.scope.kind === 'organization'
             ? (organizationName ?? t('thisWeek.organizationScope'))
@@ -57,6 +64,7 @@ export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPane
     const cap = data?.accountCap;
     const percent = cap && cap.percentUsed !== null ? Math.max(0, cap.percentUsed) : null;
     const tone = percent !== null ? homeCapTone(percent) : 'neutral';
+    const shownPercent = shownCapShare(cap);
 
     return (
         <HomeBlockShell
@@ -73,7 +81,7 @@ export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPane
                     aria-describedby="home-this-week-manage-description"
                     className="font-medium text-primary hover:underline"
                 >
-                    {t('thisWeek.manage')} →
+                    {t('thisWeek.manage')} <TextArrow />
                     <span id="home-this-week-manage-description" className="sr-only">
                         {t('thisWeek.manageDescription')}
                     </span>
@@ -111,9 +119,9 @@ export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPane
                                     role="meter"
                                     aria-valuemin={0}
                                     aria-valuemax={100}
-                                    aria-valuenow={Math.min(100, Math.round(percent))}
+                                    aria-valuenow={Math.min(100, shownPercent)}
                                     aria-label={t('thisWeek.capBar', {
-                                        percent: formatCount(Math.round(percent)),
+                                        percent: formatCount(shownPercent),
                                     })}
                                     data-tone={tone}
                                     className="h-2 w-full overflow-hidden rounded-full bg-surface-secondary dark:bg-white/8"
@@ -134,7 +142,7 @@ export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPane
                                     )}
                                 >
                                     {t('thisWeek.capBar', {
-                                        percent: formatCount(Math.round(percent)),
+                                        percent: formatCount(shownPercent),
                                     })}
                                 </p>
                                 {percent >= 100 ? (
@@ -152,7 +160,7 @@ export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPane
                                     href={HOME_SET_CAP_HREF}
                                     className="font-medium text-primary hover:underline"
                                 >
-                                    {t('thisWeek.setCap')} →
+                                    {t('thisWeek.setCap')} <TextArrow />
                                 </Link>
                             </p>
                         )}

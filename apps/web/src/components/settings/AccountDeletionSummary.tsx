@@ -14,7 +14,7 @@ export function AccountDeletionSummary({ preview }: { preview: AccountDeletionPr
         <div className="space-y-3" data-testid="account-deletion-summary">
             <div className="rounded-lg border border-danger/25 bg-danger/5 p-4 space-y-2">
                 <p className="text-sm font-semibold text-danger">{t('deletedTitle')}</p>
-                <ul className="text-sm text-text-secondary dark:text-text-secondary-dark list-disc pl-5 space-y-1">
+                <ul className="text-sm text-text-secondary dark:text-text-secondary-dark list-disc ps-5 space-y-1">
                     <li>{t('profile')}</li>
                     <li>{t('works', { count: preview.worksDeleted })}</li>
                     <li>{t('apiKeys', { count: preview.apiKeys })}</li>
@@ -71,7 +71,7 @@ export function AccountDeletionSummary({ preview }: { preview: AccountDeletionPr
                 <p className="text-sm font-semibold text-text dark:text-text-dark">
                     {t('keptTitle')}
                 </p>
-                <ul className="text-xs text-text-secondary dark:text-text-secondary-dark list-disc pl-5 space-y-1">
+                <ul className="text-xs text-text-secondary dark:text-text-secondary-dark list-disc ps-5 space-y-1">
                     <li>{t('kept.invoices')}</li>
                     <li>{t('kept.audit')}</li>
                     <li>{t('kept.backups')}</li>

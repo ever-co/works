@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import { Octokit, RequestError } from 'octokit';
 import type {
+	GitFileBytes,
 	GitProviderRequestOptions,
 	GitRepository,
 	GitUser,
@@ -310,6 +311,16 @@ function createdRepository(data: CreatedRepositoryPayload): GitRepository {
 		cloneUrl: data.clone_url,
 		...(typeof data.id === 'number' || typeof data.id === 'bigint' ? { id: String(data.id) } : {})
 	};
+}
+
+/**
+ * Whether a create goes on although GitHub answered the name: the answer is a repository that was
+ * renamed or moved away from it (GitHub forwards the old name), and the caller asked to make the
+ * name itself. Every other create answers that repository, as before.
+ */
+function createsOverForwardedName(existing: GitRepository, options: CreateRepoOptions): boolean {
+	const forwarded = existing.movedFrom !== undefined;
+	return forwarded && options.createOverForwardedName === true;
 }
 
 /**
@@ -845,9 +856,11 @@ export class GitHubApiService {
 	 */
 	constructor(private readonly verifiedOrgService: GitHubVerifiedOrgService = new GitHubVerifiedOrgService()) {}
 
-	private createOctokit(token: string, baseUrl?: string): Octokit {
+	/** At a request limit the client sleeps until it is over, up to an hour, unless the caller asks to `failFast`. */
+	private createOctokit(token: string, baseUrl?: string, requestOptions?: GitProviderRequestOptions): Octokit {
 		return new Octokit({
 			...(token ? { auth: token } : {}),
+			...(requestOptions?.failFast ? { throttle: { enabled: false }, retry: { enabled: false } } : {}),
 			baseUrl: baseUrl || 'https://api.github.com'
 		});
 	}
@@ -864,17 +877,21 @@ export class GitHubApiService {
 	 *   the membership lookup so the operator doesn't need a second
 	 *   credential.
 	 * @param baseUrl GitHub Enterprise base URL, if any.
+	 * @param requestOptions With `failFast` nothing is asked, and `orgVerified` stays absent.
 	 */
 	private async buildPrAuthor(
 		user: { login?: string | null; type?: string | null } | null | undefined,
 		token: string,
-		baseUrl?: string
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<GitPullRequestAuthor | undefined> {
 		if (!user?.login) return undefined;
 
 		const verifiedOrgs = parseVerifiedOrgs(process.env.COMMUNITY_PR_VERIFIED_ORGS);
 		let orgVerified: boolean | undefined;
-		if (verifiedOrgs.length > 0) {
+		// The membership lookup waits at a request limit, and keeps a failed answer for later callers.
+		const canLookUp = verifiedOrgs.length > 0 && !requestOptions?.failFast;
+		if (canLookUp) {
 			try {
 				orgVerified = await this.verifiedOrgService.isVerifiedMember({
 					username: user.login,
@@ -928,7 +945,7 @@ export class GitHubApiService {
 		baseUrl?: string,
 		requestOptions?: GitProviderRequestOptions
 	): Promise<GitRepositoryWithPermissions | null> {
-		const octokit = this.createOctokit(token, baseUrl);
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 
 		try {
 			const { data } = await octokit.rest.repos.get(withSignal({ owner, repo }, requestOptions));
@@ -1148,7 +1165,7 @@ export class GitHubApiService {
 		let data;
 		if (options.organization) {
 			const existing = await this.getRepository(options.organization, options.name, token, baseUrl);
-			if (existing) return existing;
+			if (existing && !createsOverForwardedName(existing, options)) return existing;
 
 			const res = await octokit.rest.repos.createInOrg({
 				org: options.organization,
@@ -1160,7 +1177,7 @@ export class GitHubApiService {
 		} else {
 			const { data: user } = await octokit.rest.users.getAuthenticated();
 			const existing = await this.getRepository(user.login, options.name, token, baseUrl);
-			if (existing) return existing;
+			if (existing && !createsOverForwardedName(existing, options)) return existing;
 
 			const res = await octokit.rest.repos.createForAuthenticatedUser({
 				name: options.name,
@@ -1721,7 +1738,7 @@ export class GitHubApiService {
 		const targetOwner = options.organization || (await this.getUser(token, baseUrl)).login;
 
 		const existing = await this.getRepository(targetOwner, options.name, token, baseUrl);
-		if (existing) return existing;
+		if (existing && !createsOverForwardedName(existing, options)) return existing;
 
 		const { data: generated } = await octokit.rest.repos.createUsingTemplate({
 			template_owner: templateOwner,
@@ -1799,8 +1816,15 @@ export class GitHubApiService {
 		};
 	}
 
-	async deleteBranch(owner: string, repo: string, name: string, token: string, baseUrl?: string): Promise<void> {
-		const octokit = this.createOctokit(token, baseUrl);
+	async deleteBranch(
+		owner: string,
+		repo: string,
+		name: string,
+		token: string,
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<void> {
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 		await octokit.rest.git.deleteRef({
 			owner,
 			repo,
@@ -2092,9 +2116,10 @@ export class GitHubApiService {
 		repo: string,
 		ref: string,
 		token: string,
-		baseUrl?: string
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<string | null> {
-		const octokit = this.createOctokit(token, baseUrl);
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 		try {
 			const { data } = await octokit.rest.repos.getCommit({ owner, repo, ref, per_page: 1 });
 			return typeof data?.sha === 'string' && /^[0-9a-f]{40}$/i.test(data.sha) ? data.sha.toLowerCase() : null;
@@ -2167,9 +2192,10 @@ export class GitHubApiService {
 		repo: string,
 		prNumber: number,
 		token: string,
-		baseUrl?: string
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<GitPullRequest | null> {
-		const octokit = this.createOctokit(token, baseUrl);
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 
 		try {
 			const { data } = await octokit.rest.pulls.get({
@@ -2178,7 +2204,7 @@ export class GitHubApiService {
 				pull_number: prNumber
 			});
 
-			const author = await this.buildPrAuthor(data.user, token, baseUrl);
+			const author = await this.buildPrAuthor(data.user, token, baseUrl, requestOptions);
 			const labels = labelNames(data.labels);
 			return {
 				number: data.number,
@@ -2696,9 +2722,10 @@ export class GitHubApiService {
 		ancestorSha: string,
 		descendantSha: string,
 		token: string,
-		baseUrl?: string
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<boolean | null> {
-		const octokit = this.createOctokit(token, baseUrl);
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 		let status: string | undefined;
 		try {
 			const { data } = await octokit.rest.repos.compareCommitsWithBasehead({
@@ -3102,6 +3129,60 @@ export class GitHubApiService {
 			if ('content' in data && data.type === 'file') {
 				const content = Buffer.from(data.content, 'base64').toString('utf-8');
 				return { content, encoding: 'utf-8' };
+			}
+
+			return null;
+		} catch (err) {
+			if (err instanceof RequestError && err.status === 404) {
+				return null;
+			}
+			throw err;
+		}
+	}
+
+	/**
+	 * APW-18 — the same read as {@link getFileContent}, but the file's bytes as GitHub sent them (base64 undone, nothing
+	 * decoded), so a byte that is not UTF-8 reaches the caller unchanged. `null` for no such file or a path that is not
+	 * a file.
+	 *
+	 * The contents answer carries the file's `size` either way, so a file larger than `maxBytes` is answered with its
+	 * size and `bytes: null`, and nothing more is downloaded. Over 1 MB the contents API sends no content
+	 * (`encoding: 'none'`, `content: ''`); a file that size within `maxBytes` (or with none given) is then read through
+	 * the blob API by its `sha` (up to 100 MB), so it never reads as an empty file.
+	 */
+	async getFileBytes(
+		owner: string,
+		repo: string,
+		path: string,
+		token: string,
+		ref?: string,
+		baseUrl?: string,
+		maxBytes?: number
+	): Promise<GitFileBytes | null> {
+		const octokit = this.createOctokit(token, baseUrl);
+
+		try {
+			const { data } = await octokit.rest.repos.getContent({
+				owner,
+				repo,
+				path,
+				ref
+			});
+
+			if ('content' in data && data.type === 'file') {
+				const size = data.size;
+				if (maxBytes !== undefined && size > maxBytes) {
+					return { size, bytes: null };
+				}
+				if ((data.encoding === 'none' || data.content === '') && size > 0) {
+					const { data: blob } = await octokit.rest.git.getBlob({ owner, repo, file_sha: data.sha });
+					const bytes = new Uint8Array(
+						Buffer.from(blob.content, blob.encoding === 'base64' ? 'base64' : 'utf8')
+					);
+					return { size: bytes.length, bytes };
+				}
+				const bytes = new Uint8Array(Buffer.from(data.content, 'base64'));
+				return { size: bytes.length, bytes };
 			}
 
 			return null;

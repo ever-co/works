@@ -1,4 +1,5 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { renderInEnglish as render } from '@/lib/__tests__/english-texts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/i18n/navigation', () => ({
@@ -45,7 +46,7 @@ describe('ConnectEverPlatformCard', () => {
             'public profile and handle',
             'free credits',
             'Ever ID sign-in',
-            'licences and members in one place',
+            'your membership and members in one place',
         ]) {
             expect(element).toHaveTextContent(benefit);
         }

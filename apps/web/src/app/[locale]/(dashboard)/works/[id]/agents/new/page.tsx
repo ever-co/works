@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { NewAgentDialog } from '@/components/agents';
 import { createAgentAction } from '@/app/actions/agents';
+import { getFreeSeats } from '@/lib/api/free-seats';
 import { workAPI } from '@/lib/api/work';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 
 type Params = Promise<{ id: string; locale: string }>;
 
@@ -22,17 +24,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewWorkAgentPage({ params }: { params: Params }) {
     const { id } = await params;
     let workName: string | null = null;
+    let freeSeats: number | null = null;
     try {
-        const res = await workAPI.get(id);
+        const [res, seats] = await Promise.all([workAPI.get(id), getFreeSeats()]);
         workName = res?.work?.name ?? null;
-    } catch {
-        notFound();
+        freeSeats = seats;
+    } catch (error) {
+        notFoundOrThrow(error);
     }
     if (!workName) notFound();
     return (
         <NewAgentDialog
             createAgent={createAgentAction}
             pinned={{ scope: 'work', workId: id, parentLabel: workName }}
+            freeSeats={freeSeats}
         />
     );
 }

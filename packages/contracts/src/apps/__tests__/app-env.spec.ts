@@ -111,7 +111,8 @@ type SpecAppEnvApiErrorCode =
 	| 'tooManyValues'
 	| 'valuesTooLarge'
 	| 'malformedLine'
-	| 'rotateRateLimited'; // plan.md:798-802
+	| 'rotateRateLimited' // plan.md:798-802
+	| 'patternUnsupported';
 type SpecAppEnvErrorCode = SpecAppEnvValidationRefusalCode | SpecAppEnvApiErrorCode; // plan.md:907
 
 /**
@@ -181,7 +182,7 @@ describe('app-env — closed unions match plan §3.3 (tasks.md:51-64)', () => {
 			source,
 			refusal,
 			errorCode
-		]).toEqual([5, 3, 5, 4, 3, 2, 6, 8, 8, true, true, true, true, true, true, true, true, true, true, true]);
+		]).toEqual([5, 3, 5, 4, 3, 2, 6, 8, 9, true, true, true, true, true, true, true, true, true, true, true]);
 	});
 
 	it('lists the plan §3.3 members in the plan’s own order', () => {
@@ -421,7 +422,7 @@ describe('app-env — the API error codes carry copy (plan §5:798-805, §8:907;
 		}, messages);
 	}
 
-	it('names the sixteen codes of plan §8:907 — the eight refusals plus the eight API codes', () => {
+	it('names the sixteen codes of plan §8:907 and `patternUnsupported` — the eight refusals plus the nine API codes', () => {
 		expect([...APP_ENV_VALIDATION_REFUSAL_CODES]).toEqual([
 			'invalidName',
 			'reservedName',
@@ -440,13 +441,14 @@ describe('app-env — the API error codes carry copy (plan §5:798-805, §8:907;
 			'tooManyValues',
 			'valuesTooLarge',
 			'malformedLine',
-			'rotateRateLimited'
+			'rotateRateLimited',
+			'patternUnsupported'
 		]);
 		// `APP_ENV_ERROR_CODES` is the plan §8:907 leaf list, so it is the two
 		// subsets and nothing else — one error vocabulary, not two.
 		expect([...APP_ENV_ERROR_CODES]).toEqual([...APP_ENV_VALIDATION_REFUSAL_CODES, ...APP_ENV_API_ERROR_CODES]);
-		expect(APP_ENV_ERROR_CODES).toHaveLength(16);
-		expect(new Set(APP_ENV_ERROR_CODES).size).toBe(16);
+		expect(APP_ENV_ERROR_CODES).toHaveLength(17);
+		expect(new Set(APP_ENV_ERROR_CODES).size).toBe(17);
 	});
 
 	it('resolves every error code to exactly one message key under dashboard.workDetail.appEnv.errors.*', () => {

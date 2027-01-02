@@ -236,6 +236,24 @@ export class AgentEscalationRepository {
         return this.repository.count({ where: { agentId, userId, status: 'open' } });
     }
 
+    /** The same count for a whole page of agents in one query; an agent with none is absent. */
+    async countOpenForAgents(
+        agentIds: readonly string[],
+        userId: string,
+    ): Promise<Map<string, number>> {
+        if (agentIds.length === 0) return new Map();
+        const rows = await this.repository
+            .createQueryBuilder('esc')
+            .select('esc.agentId', 'agentId')
+            .addSelect('COUNT(*)', 'total')
+            .where('esc.userId = :userId', { userId })
+            .andWhere('esc.agentId IN (:...agentIds)', { agentIds: [...agentIds] })
+            .andWhere('esc.status = :open', { open: 'open' })
+            .groupBy('esc.agentId')
+            .getRawMany<{ agentId: string; total: string | number }>();
+        return new Map(rows.map((row) => [row.agentId, Number(row.total)]));
+    }
+
     /**
      * Close one escalation. Owner-scoped CAS on `status='open'` so a
      * double-click resolves once and a foreign row is untouched (and
@@ -256,6 +274,29 @@ export class AgentEscalationRepository {
             .where('id = :id', { id })
             .andWhere('userId = :userId', { userId })
             .andWhere('status = :open', { open: 'open' })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
+     * Open an escalation again because its owner took the resolution back.
+     * Only one THEY resolved: a card an Agent or the platform closed is not
+     * theirs to withdraw. The withdrawn words stay on the Inbox item.
+     */
+    async reopen(id: string, userId: string): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(AgentEscalation)
+            .set({
+                status: 'open' as AgentEscalationStatus,
+                resolvedByUserId: null,
+                resolutionNote: null,
+                resolvedAt: null,
+            })
+            .where('id = :id', { id })
+            .andWhere('userId = :userId', { userId })
+            .andWhere('status = :resolved', { resolved: 'resolved' })
+            .andWhere('resolvedByUserId = :resolvedBy', { resolvedBy: userId })
             .execute();
         return (result.affected ?? 0) > 0;
     }

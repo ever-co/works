@@ -234,7 +234,7 @@ export async function readGeneratedItems(
 		const dirEntries = await fs.readdir(workspacePath, { withFileTypes: true });
 		entries = dirEntries.filter((e) => !e.isDirectory() && e.name.endsWith('.json')).map((e) => e.name);
 	} catch {
-		logger?.warn('Could not read workspace work');
+		logger?.warn('Could not read workspace folder');
 		return [];
 	}
 

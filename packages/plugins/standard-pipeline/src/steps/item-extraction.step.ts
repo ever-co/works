@@ -1,17 +1,20 @@
 import { z } from 'zod';
 import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import type { StepExecutionContext, WebPageData, MutableItemData, FacadeOptions } from '@ever-works/plugin';
+import { entryNameKey } from '@ever-works/plugin/names';
 import type { MutableGenerationContext, StandardPipelineMetrics } from '../context/index.js';
 import { BasePipelineStep } from '../base-pipeline-step.js';
-import { slugifyText } from '../utils/text.utils.js';
-import { getErrorStack } from '../utils/error.utils.js';
+import { itemSlug } from '../utils/text.utils.js';
+import { getErrorStack, sanitizeErrorForUser } from '../utils/error.utils.js';
 import { appendCustomPrompt } from '../utils/prompt.utils.js';
+import { aiFacadeWithDocuments } from '../utils/documents.utils.js';
 import { PROMPT_KEYS } from '../prompt-keys.js';
 import {
 	extractedItemsSchema,
 	extractedItemsSchemaWithTags,
 	itemDataSchema,
-	itemDataWithCategoriesAndTagsSchema
+	itemDataWithCategoriesAndTagsSchema,
+	parseGeneratedItem
 } from '../schemas/item-extraction.schemas.js';
 
 // Inferred types from schemas
@@ -116,10 +119,48 @@ function sanitizeHintEntry(value: string, maxLength: number): string {
 	);
 }
 
+/** Stands where a page would, in the one call that is about the documents of the Work. */
+const NO_WEB_PAGE = '(No web page this time: the items come from the documents of the Work.)';
+
+const DOCUMENT_ITEMS_TASK = `## Documents of this Work
+
+This time there is no web page. The person stored the documents in the kb-tagged block at the end of this message. Extract every item they list or describe as an entry of this Work, with what they say about it, even when an item has no link. Give an item a source_url only when the documents give one for it. What they mention for another reason (their author, a tool used to write them, an example of what does not belong here, a rule about tone, brand or law) is no item. Answer with an empty list when they name no items.`;
+
+/** What a person wrote about an item wins, and a web page adds what the documents leave open, like the link. */
+function completeFromWeb(item: MutableItemData, webItem: MutableItemData | undefined): MutableItemData {
+	if (!webItem) return item;
+
+	const hasImages = Boolean(item.images?.length);
+	return {
+		...webItem,
+		name: item.name,
+		slug: item.slug,
+		description: item.description,
+		source_url: item.source_url || webItem.source_url,
+		featured: item.featured || webItem.featured,
+		brand: item.brand || webItem.brand,
+		brand_logo_url: item.brand_logo_url || webItem.brand_logo_url,
+		images: hasImages ? item.images : webItem.images
+	};
+}
+
+function mergeDocumentItems(documentItems: MutableItemData[], webItems: MutableItemData[]): MutableItemData[] {
+	if (documentItems.length === 0) return webItems;
+
+	const webItemsByKey = new Map(webItems.map((item) => [entryNameKey(item.name), item]));
+	const documentKeys = new Set(documentItems.map((item) => entryNameKey(item.name)));
+	const completedItems = documentItems.map((item) =>
+		completeFromWeb(item, webItemsByKey.get(entryNameKey(item.name)))
+	);
+	const otherWebItems = webItems.filter((item) => !documentKeys.has(entryNameKey(item.name)));
+	return [...completedItems, ...otherWebItems];
+}
+
 /**
  * Item Extraction Step
  *
- * Extracts items from web pages using AI.
+ * Extracts items from web pages using AI, and from the documents of the Work
+ * when it has some.
  */
 export class ItemExtractionStep extends BasePipelineStep {
 	readonly stepId = 'items-extraction' as const;
@@ -150,31 +191,87 @@ export class ItemExtractionStep extends BasePipelineStep {
 
 		logger.log(`[${work.slug}] AI-Driven Structured Data Extraction for Items from Web - Starting`);
 
-		const extractedWebItems = await this.extractItemsFromPages(
-			work.slug,
-			request.name || work.name,
-			request.prompt || '',
-			request.config || {},
-			webPages,
-			featuredItemHints,
-			false,
-			metrics,
-			advancedPrompts?.itemExtraction,
-			logger,
-			aiFacade,
-			facadeOptions,
-			promptFacade
-		);
+		const [documentItems, extractedWebItems] = await Promise.all([
+			this.extractItemsFromDocuments(context, execContext, facadeOptions),
+			this.extractItemsFromPages(
+				work.slug,
+				request.name || work.name,
+				request.prompt || '',
+				request.config || {},
+				webPages,
+				featuredItemHints,
+				false,
+				metrics,
+				advancedPrompts?.itemExtraction,
+				logger,
+				aiFacade,
+				facadeOptions,
+				promptFacade
+			)
+		]);
 
 		logger.log(`[${work.slug}] Extracted ${extractedWebItems.length} potential items from web pages.`);
 
-		context.extractedWebItems = extractedWebItems;
+		context.extractedWebItems = mergeDocumentItems(documentItems, extractedWebItems);
 
 		if (extractedWebItems.length === 0 && webPages.length > 0) {
 			this.addWarning(context, `Item extraction produced 0 items from ${webPages.length} pages.`);
 		}
 
 		return context;
+	}
+
+	/**
+	 * The items the documents of the Work list. A person who attaches a list expects its entries in the Work, and the
+	 * web search alone finds only the known ones. One call, whatever the number of pages.
+	 */
+	private async extractItemsFromDocuments(
+		context: MutableGenerationContext,
+		execContext: StepExecutionContext,
+		facadeOptions: FacadeOptions
+	): Promise<MutableItemData[]> {
+		const { request, work, featuredItemHints, metrics, advancedPrompts } = context;
+		const { logger, kbPrompt, promptFacade } = execContext;
+		const aiFacade = aiFacadeWithDocuments(execContext, DOCUMENT_ITEMS_TASK);
+		if (!kbPrompt || !aiFacade.isConfigured()) return [];
+
+		try {
+			const prompt = await this.resolveExtractionPrompt(advancedPrompts?.itemExtraction, promptFacade);
+			const { result, usage, cost } = await aiFacade.askJson<ExtractedItems>(
+				prompt,
+				extractedItemsSchema,
+				{
+					temperature: 0.1,
+					variables: {
+						topicName: request.name || work.name,
+						topicDescription: request.prompt || '',
+						page_content_snippet: NO_WEB_PAGE,
+						featured_hints_section: this.generateFeaturedHintsSection(featuredItemHints)
+					},
+					routing: {
+						complexity: 'complex',
+						taskId: 'item-extraction-documents'
+					}
+				},
+				facadeOptions
+			);
+
+			if (usage) {
+				this.accumulateMetrics(metrics, usage, cost);
+			}
+
+			const documentItems = this.deduplicateItems(this.toValidItems(result?.items || [], itemDataSchema));
+			logger.log(`[${work.slug}] Extracted ${documentItems.length} potential items from the Work's documents.`);
+			return documentItems;
+		} catch (error) {
+			const errorMessage = this.formatError(error);
+			logger.error(`[${work.slug}] Error extracting items from documents: ${errorMessage}`, getErrorStack(error));
+			this.addWarning(
+				context,
+				`The items in the documents of this work could not be read: ${sanitizeErrorForUser(errorMessage)}`
+			);
+			return [];
+		}
 	}
 
 	/**
@@ -223,12 +320,7 @@ export class ItemExtractionStep extends BasePipelineStep {
 		const featuredHintsSection = this.generateFeaturedHintsSection(featuredItemHints);
 		const schema = withTags ? extractedItemsSchemaWithTags : extractedItemsSchema;
 		const validationSchema = withTags ? itemDataWithCategoriesAndTagsSchema : itemDataSchema;
-		const resolvedPrompt = (
-			promptFacade
-				? await promptFacade.getPrompt(PROMPT_KEYS.ITEM_EXTRACTION, ITEMS_EXTRACTION_PROMPT)
-				: ITEMS_EXTRACTION_PROMPT
-		) as typeof ITEMS_EXTRACTION_PROMPT;
-		const finalPrompt = appendCustomPrompt(resolvedPrompt, customPrompt);
+		const finalPrompt = await this.resolveExtractionPrompt(customPrompt, promptFacade);
 
 		// Define the item extraction function
 		const extractItemsFromPage = async (page: WebPageData): Promise<MutableItemData[]> => {
@@ -287,20 +379,7 @@ export class ItemExtractionStep extends BasePipelineStep {
 					const allExtractedItems = chunkResults.flat();
 
 					if (allExtractedItems.length > 0) {
-						// Process and validate each extracted item
-						const validatedItems: MutableItemData[] = [];
-						for (const extractedItem of allExtractedItems) {
-							try {
-								const validatedItem = validationSchema.parse(
-									this.convertNullsToUndefined(extractedItem)
-								) as MutableItemData;
-
-								validatedItem.slug = slugifyText(validatedItem.name);
-								validatedItems.push(validatedItem);
-							} catch {
-								// Skip invalid items silently
-							}
-						}
+						const validatedItems = this.toValidItems(allExtractedItems, validationSchema);
 
 						// Deduplicate items from different chunks
 						const uniqueItems = this.deduplicateItems(validatedItems);
@@ -343,22 +422,7 @@ export class ItemExtractionStep extends BasePipelineStep {
 					}
 
 					if (extractionResult && extractionResult.items && extractionResult.items.length > 0) {
-						// Process and validate each extracted item
-						const validatedItems: MutableItemData[] = [];
-						for (const extractedItem of extractionResult.items) {
-							try {
-								const validatedItem = validationSchema.parse(
-									this.convertNullsToUndefined(extractedItem)
-								) as MutableItemData;
-
-								validatedItem.slug = slugifyText(validatedItem.name);
-								validatedItems.push(validatedItem);
-							} catch {
-								// Skip invalid items silently
-							}
-						}
-
-						extractedItems.push(...validatedItems);
+						extractedItems.push(...this.toValidItems(extractionResult.items, validationSchema));
 					} else {
 						logger.debug(`[${workSlug}] No items extracted by LLM from ${page.source_url}`);
 					}
@@ -405,15 +469,34 @@ export class ItemExtractionStep extends BasePipelineStep {
 		return uniqueExtractedItems;
 	}
 
-	/**
-	 * Convert null values to undefined for type compatibility
-	 */
-	private convertNullsToUndefined(item: Record<string, unknown>): Record<string, unknown> {
-		const result: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(item)) {
-			result[key] = value === null ? undefined : value;
+	private async resolveExtractionPrompt(
+		customPrompt: string | null | undefined,
+		promptFacade: StepExecutionContext['promptFacade']
+	): Promise<typeof ITEMS_EXTRACTION_PROMPT> {
+		const resolvedPrompt = (
+			promptFacade
+				? await promptFacade.getPrompt(PROMPT_KEYS.ITEM_EXTRACTION, ITEMS_EXTRACTION_PROMPT)
+				: ITEMS_EXTRACTION_PROMPT
+		) as typeof ITEMS_EXTRACTION_PROMPT;
+		return appendCustomPrompt(resolvedPrompt, customPrompt);
+	}
+
+	/** The items that fit the schema, with their slug; the others are left out silently. */
+	private toValidItems(
+		items: unknown[],
+		schema: typeof itemDataSchema | typeof itemDataWithCategoriesAndTagsSchema
+	): MutableItemData[] {
+		const validItems: MutableItemData[] = [];
+		for (const item of items) {
+			try {
+				const validItem = parseGeneratedItem(schema, item) as MutableItemData;
+				validItem.slug = itemSlug(validItem.name);
+				validItems.push(validItem);
+			} catch {
+				// Skip invalid items silently
+			}
 		}
-		return result;
+		return validItems;
 	}
 
 	/**

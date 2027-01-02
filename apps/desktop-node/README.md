@@ -12,11 +12,17 @@ app contributes the wizard, the status window, the tray and the credential-ownin
 1. **Setup wizard** (first launch): welcome → choose API host (local desktop install /
    self-hosted URL / cloud) → paste the one-time enrollment token → enroll → running.
 2. **Status window**: node id, API host, last heartbeat, capability tags, connection state and a
-   live log pane, with connect / disconnect / un-enroll.
+   live log pane, with connect / disconnect / un-enroll, and the local execution policy (shell
+   commands, skip-permissions, restricted mode), with the same defaults and warnings as
+   `ever-works-node policy`. Jobs at once, CPU and memory limits and the capabilities are changed
+   here too, on the same enrollment.
 3. **Tray**: status summary, connect, disconnect, quit. Closing the window minimizes to tray and
    keeps the node heartbeating.
 4. **Auto-start**: an already-enrolled machine starts heartbeating on launch, without the window
-   ever being opened.
+   ever being opened. "Start when I sign in to this computer" (window and tray, off by default)
+   makes the system launch the app, hidden in the tray.
+5. **Pause that lasts**: a pause is saved in `node-config.json` and told to the platform, the same as
+   `ever-works-node pause`, so a restart comes back paused.
 
 ## Layout
 
@@ -28,6 +34,16 @@ app contributes the wizard, the status window, the tray and the credential-ownin
   Ever Works Desktop wrote to `<appData>/ever-works-desktop/ever-works-desktop.env` after picking
   free ports, falling back to `http://127.0.0.1:3100` only when it wrote none. A node enrolled
   against it records that choice in `node-api-host.json` and follows the desktop's API when it moves.
+- `src/main/execution-policy.ts` — the execution policy switches: the main process keeps only a
+  literal boolean for each switch the window offers, re-reads `node-config.json` and saves it
+  through the node's config store, then reconnects so a running worker applies the change.
+- `src/main/machine-offer.ts`: the limits and capabilities changed after the enrollment. A running
+  node reconnects with them once its jobs have finished; the heartbeat goes on until then.
+- `src/main/pause-record.ts`: saves the pause and tells the platform, again after the next accepted
+  heartbeat when it could not be reached.
+- `src/main/login-start.ts`: the start at sign-in, a login item on Windows and macOS and
+  `<appData>/autostart/ever-works-desktop-node.desktop` on Linux.
+- `src/main/node-config-file.ts`: every change of `node-config.json` reads, edits and saves alone.
 - `src/main/preload.ts` — minimal typed IPC bridge (`window.everworksNode`).
 - `src/shared/` — IPC contract + status labels shared across processes.
 - `src/renderer/` — small React/Vite UI: wizard (`wizard/steps.ts` holds all sequencing) + status.

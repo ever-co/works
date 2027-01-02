@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { DEFAULT_TEMPLATE_SLUG, TaskTemplatesService } from '../task-templates.service';
+import { ActivityActionType } from '../../entities/activity-log.types';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
 import { TaskApprover } from '../../entities/task-approver.entity';
@@ -56,7 +57,10 @@ describe('TaskTemplatesService', () => {
         templates = makeTemplatesRepo();
         let slug = 100;
         counter = { nextSlug: jest.fn().mockImplementation(async () => ++slug) };
-        agents = { findByIdAndUser: jest.fn().mockResolvedValue({ id: 'agent-1' }) };
+        agents = {
+            findByIdAndUser: jest.fn().mockResolvedValue({ id: 'agent-1' }),
+            findByUserAndTemplateSlugs: jest.fn().mockResolvedValue([]),
+        };
         works = { findById: jest.fn().mockResolvedValue({ id: 'work-1', userId: 'u1' }) };
         // Owner repositories resolve only rows the acting user owns —
         // the real ones filter on `userId`, so a foreign id comes back null.
@@ -187,6 +191,52 @@ describe('TaskTemplatesService', () => {
             ).rejects.toBeInstanceOf(BadRequestException);
         });
 
+        it('names the reason and the step of a refusal', async () => {
+            const refusalOf = (attempt: Promise<unknown>) =>
+                attempt.then(
+                    () => null,
+                    (error: { getResponse: () => unknown }) => error.getResponse(),
+                );
+            const id = '11111111-1111-1111-1111-111111111111';
+
+            templates.findBySlugAndUser.mockResolvedValueOnce({ id: 'existing' });
+            expect(
+                await refusalOf(svc.create('u1', { name: 'My flow', steps: [{ title: 'One' }] })),
+            ).toMatchObject({ statusCode: 409, code: 'task_template_slug_taken' });
+
+            agents.findByIdAndUser.mockResolvedValueOnce(null);
+            expect(
+                await refusalOf(
+                    svc.create('u1', { name: 'X', steps: [{ title: 'A', agentId: id }] }),
+                ),
+            ).toMatchObject({ statusCode: 400, code: 'task_template_step_agent', step: 0 });
+
+            works.findById.mockResolvedValueOnce(null);
+            expect(
+                await refusalOf(
+                    svc.create('u1', {
+                        name: 'X',
+                        steps: [{ title: 'A' }, { title: 'B', workId: id }],
+                    }),
+                ),
+            ).toMatchObject({ statusCode: 400, code: 'task_template_step_work', step: 1 });
+        });
+
+        it('a refused step leaves the name of the template as it was', async () => {
+            templates.findByIdAndUser.mockResolvedValue({ id: 'tpl-1', userId: 'u1' });
+            agents.findByIdAndUser.mockResolvedValueOnce(null);
+
+            await expect(
+                svc.update('u1', 'tpl-1', {
+                    name: 'New name',
+                    steps: [{ title: 'A', agentId: '11111111-1111-1111-1111-111111111111' }],
+                }),
+            ).rejects.toBeInstanceOf(BadRequestException);
+
+            expect(templates.updateById).not.toHaveBeenCalled();
+            expect(templates.replaceSteps).not.toHaveBeenCalled();
+        });
+
         it('remove 404s cross-user before deleting anything', async () => {
             templates.findByIdAndUser.mockResolvedValueOnce(null);
             await expect(svc.remove('u1', 'foreign')).rejects.toBeInstanceOf(NotFoundException);
@@ -291,6 +341,32 @@ describe('TaskTemplatesService', () => {
             expect(result.subtasks).toHaveLength(2);
         });
 
+        it('names the new Task on the activity row of its creation', async () => {
+            arm();
+            const activityLog = { log: jest.fn().mockResolvedValue(undefined) };
+            const logged = new TaskTemplatesService(
+                templates as never,
+                counter,
+                agents,
+                works,
+                activityLog as never,
+                missions,
+                ideas,
+            );
+
+            await logged.instantiateTemplate('u1', 'tpl-1', { title: 'Ship feature X' });
+
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.TASK_CREATED,
+                    details: expect.objectContaining({
+                        templateSlug: 'flow',
+                        title: 'Ship feature X',
+                    }),
+                }),
+            );
+        });
+
         it('appends the per-step prompt under a "## Agent prompt" heading', async () => {
             const { saved } = arm();
             await svc.instantiateTemplate('u1', 'tpl-1', {
@@ -301,6 +377,21 @@ describe('TaskTemplatesService', () => {
             expect(tasks[1].description).toContain('Feature X does Y.');
             expect(tasks[1].description).toContain('## Agent prompt');
             expect(tasks[1].description).toContain('Write the spec.');
+        });
+
+        it('writes every Task title and description without the NUL character', async () => {
+            const { saved } = arm();
+            await svc.instantiateTemplate('u1', 'tpl-1', {
+                title: 'Ship feature X \u0000',
+                description: 'Feature\u0000 X does Y.',
+            });
+            const tasks = saved.filter((s) => s.entity === Task).map((s) => s.row);
+            expect(tasks[0].title).toBe('Ship feature X');
+            for (const task of tasks) {
+                expect(task.title).not.toContain('\u0000');
+                expect(task.description).not.toContain('\u0000');
+                expect(task.description).toContain('Feature X does Y.');
+            }
         });
 
         it('skips the assignee for an agent that is no longer reachable', async () => {

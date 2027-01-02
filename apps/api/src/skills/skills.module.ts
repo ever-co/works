@@ -1,9 +1,16 @@
 import { Module } from '@nestjs/common';
-import { SkillsModule as AgentSkillsModule } from '@ever-works/agent/skills';
+import {
+    SkillCaptureModule,
+    SkillRepairModule,
+    SkillsModule as AgentSkillsModule,
+} from '@ever-works/agent/skills';
 import { FacadesModule } from '@ever-works/agent/facades';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
+import { SkillCatalogUpdatesService } from './skill-catalog-updates.service';
 import { SkillsController } from './skills.controller';
+import { SkillCaptureController } from './skill-capture.controller';
+import { SkillRepairController } from './skill-repair.controller';
 import { SkillBindingsController } from './skill-bindings.controller';
 import { SkillFileContentReaderService } from './skill-file-content-reader.service';
 import { SkillReadinessSweepCronService } from './skill-readiness-sweep-cron.service';
@@ -17,6 +24,8 @@ import { UploadsModule } from '../uploads/uploads.module';
  *
  *   - SkillsController         — /api/skills/* (read + write + files)
  *   - SkillBindingsController  — /api/skill-bindings/:id (delete)
+ *   - SkillCaptureController   — /api/skills/from-run, /api/skills/:id/accept
+ *   - SkillRepairController    — /api/skills/:id/repair
  *
  * Skill files feature: UploadsModule supplies UploadsService (the
  * storage spine the file bytes live behind) and DatabaseModule the
@@ -32,10 +41,23 @@ import { UploadsModule } from '../uploads/uploads.module';
  * cached verdicts converge on every install.
  */
 @Module({
-    imports: [AgentSkillsModule, FacadesModule, DatabaseModule, UploadsModule],
-    controllers: [SkillsController, SkillBindingsController],
+    imports: [
+        AgentSkillsModule,
+        SkillCaptureModule,
+        SkillRepairModule,
+        FacadesModule,
+        DatabaseModule,
+        UploadsModule,
+    ],
+    controllers: [
+        SkillCaptureController,
+        SkillRepairController,
+        SkillsController,
+        SkillBindingsController,
+    ],
     providers: [
         SkillFileContentReaderService,
+        SkillCatalogUpdatesService,
         SkillReadinessSweepCronService,
         DistributedTaskLockService,
     ],

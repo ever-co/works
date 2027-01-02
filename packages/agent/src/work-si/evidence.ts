@@ -1,5 +1,9 @@
-import { plainPublicText } from './public-text';
-import { BadRequestException, ServiceUnavailableException } from '@nestjs/common';
+import { plainPublicText, publicPrefix, publicSourceText } from './public-text';
+import {
+    BadRequestException,
+    NotFoundException,
+    ServiceUnavailableException,
+} from '@nestjs/common';
 import type {
     WorkSiSource,
     WorkSiCandidate,
@@ -89,12 +93,12 @@ export function candidate(scope: string, items: unknown[]): WorkSiCandidate {
         const { slug, name, description } = row;
         if (!eligibleSlug(slug, seen)) continue;
         if (!nonempty(name) || !nonempty(description)) continue;
-        if (!plainPublicText(name + ' ' + description)) continue;
+        if (!publicSourceText(name + ' ' + description)) continue;
         seen.add(slug);
         sources.push({
             slug,
-            title: name.trim().slice(0, 160),
-            description: description.trim().slice(0, 1200),
+            title: publicPrefix(name.trim(), 160),
+            description: publicPrefix(description.trim(), 1200),
         });
     }
     sources.sort((a, b) => (a.slug < b.slug ? -1 : Number(a.slug > b.slug)));
@@ -114,7 +118,7 @@ function followup(key: string, release: string, cursor?: string): string[] {
     const [body, mac, extra] = cursor.split('.');
     if (extra !== undefined || !verified(key, [release, body], mac)) throw bad();
     const data = JSON.parse(Buffer.from(body, 'base64url').toString());
-    if (data.expires < Date.now()) return [];
+    if (data.expires <= Date.now()) return [];
     return data.slugs;
 }
 
@@ -148,9 +152,17 @@ export function retrieve(
             score: relevance(source, terms) + (previous.includes(source.slug) ? 2 : 0),
         }))
         .sort((a, b) => b.score - a.score);
-    return (mode === 'hybrid' ? hybridRank(lexical, query.question) : lexical)
-        .slice(0, 6)
-        .map((row) => row.source);
+    let ranked = lexical;
+    if (mode === 'hybrid') {
+        // Only the optional local ranking step may fall back. Cursor verification,
+        // authorization and lexical scoring must succeed independently.
+        try {
+            ranked = hybridRank(lexical, query.question);
+        } catch {
+            ranked = lexical.filter((row) => row.score > 0);
+        }
+    }
+    return ranked.slice(0, 6).map((row) => row.source);
 }
 
 export function visitorRequest(query: WorkSiQuestion, sources: WorkSiSource[]): Completion {
@@ -185,29 +197,90 @@ function answerFields(output: string, limit: number) {
     return { answer, sources };
 }
 
+function wholeDescription(description: string) {
+    return { field: 'description' as const, start: 0, end: description.length };
+}
+
+const withoutPeriod = (text: string) => text.replace(/[.。]$/u, '');
+
+function passageScore(part: string, excerpt: string, terms: Set<string>) {
+    // An omitted final period still beats a passage containing all the words in a different order.
+    if (withoutPeriod(part) === withoutPeriod(excerpt)) return terms.size + 1;
+    let matches = 0;
+    for (const word of words(part)) if (terms.has(word)) matches++;
+    return matches;
+}
+
 /** UTF-16 offsets into the approved description. A span identifies evidence,
  * not a claim that the model quoted the source verbatim. */
 export function citationSpan(source: WorkSiSource, answer: string) {
     const text = source.description;
-    const terms = words(answer);
-    let start = 0;
-    let end = text.length;
+    const excerpt = answer.trim();
+    if (!excerpt || withoutPeriod(text) === withoutPeriod(excerpt)) return wholeDescription(text);
+    const terms = words(excerpt);
+    let chosen = wholeDescription(text);
     let best = 0;
     let from = 0;
     // Keep decimals inside a phrase, and separate a KB
-    // summary from the directory entry that precedes it.
-    for (const boundary of text.matchAll(/\s+·\s+|(?<=[.!?。！？])\s+|$/gu)) {
+    // summary from the directory entry that precedes it. A full-width stop
+    // can separate sentences without a following space.
+    for (const boundary of text.matchAll(
+        /\s+·\s+|(?<=[.!?。！？])\s+|(?<=[。！？])(?=[^\s。！？])|$/gu,
+    )) {
         const part = text.slice(from, boundary.index);
-        let matches = 0;
-        for (const word of words(part)) if (terms.has(word)) matches++;
-        if (matches > best) {
-            start = from;
-            end = boundary.index;
-            best = matches;
-        }
+        const passage = { field: 'description' as const, start: from, end: boundary.index };
+        if (part === excerpt) return passage;
+        const matches = passageScore(part, excerpt, terms);
+        // Keep all the context instead of guessing between tied statements.
+        if (matches > best) chosen = passage;
+        else if (matches === best) chosen = wholeDescription(text);
+        best = Math.max(best, matches);
         from = boundary.index + boundary[0].length;
     }
-    return { field: 'description' as const, start, end };
+    return chosen;
+}
+
+export function abstention(release: string): WorkSiAnswer {
+    return {
+        answer: 'The published directory does not have enough evidence to answer this question.',
+        work_si_release: release,
+        claims: [],
+    };
+}
+
+const publicQuote = (row: WorkSiSource) => row.title + ' — ' + row.description;
+
+// A complete public quotation of a retrieved listing needs a supporting citation.
+// Preserve paraphrases and translated answers. A quoted line may itself appear
+// verbatim inside a different approved description.
+function citationContext(answer: string, selected: WorkSiSource[], evidence: WorkSiSource[]) {
+    const block = (text: string) =>
+        '\n' +
+        text
+            .split(/\r\n?|[\n\u2028\u2029]/)
+            .map((line) => line.trim())
+            .join('\n') +
+        '\n';
+    const body = block(answer);
+    const quotes = evidence
+        .map((row) => block(publicQuote(row)))
+        .filter((quote) => body.includes(quote));
+    const quoted = new Set<WorkSiSource>();
+    for (const quote of quotes) {
+        const matches = selected.filter(
+            (row) =>
+                block(publicQuote(row)).includes(quote) || block(row.description).includes(quote),
+        );
+        if (!matches.length) return;
+        for (const row of matches) quoted.add(row);
+    }
+    // Complete listing quotes describe their own rows. Other citations use
+    // only the remaining prose, even when a quote appears more than once.
+    let prose = body;
+    for (const quote of quotes.sort((a, b) => b.length - a.length)) {
+        while (prose.includes(quote)) prose = prose.replace(quote, '\n');
+    }
+    return { quoted, prose };
 }
 
 export function groundedAnswer(
@@ -227,12 +300,9 @@ export function groundedAnswer(
     const selected = evidence.filter((row) => parsed.sources.includes(row.slug));
     if (selected.length !== parsed.sources.length) throw invalid();
     if (!supportedDetails(parsed.answer, selected)) throw invalid();
-    if (!selected.length)
-        return {
-            answer: 'The published directory does not have enough evidence to answer this question.',
-            work_si_release: release,
-            claims: [],
-        };
+    if (!selected.length) return abstention(release);
+    const context = citationContext(parsed.answer, selected, evidence);
+    if (!context) throw invalid();
     const cards = selected.map(({ title, description, slug }) => ({
         title,
         description,
@@ -248,12 +318,64 @@ export function groundedAnswer(
             source: row.slug,
             path: cards[i].path,
             digest: digest(row),
-            span: citationSpan(row, parsed.answer),
+            span: context.quoted.has(row)
+                ? wholeDescription(row.description)
+                : citationSpan(row, context.prose),
         })),
         cursor: body + '.' + signature(key, [release, body]),
         canvas:
             cards.length === 1
                 ? { type: 'page', path: cards[0].path }
                 : { type: 'list', title: 'Directory matches', items: cards },
+    };
+}
+
+export const missing = () => new NotFoundException('Work SI is unavailable for this site.');
+
+function verifiedConsultation(value: unknown, releaseId: string) {
+    const response = value as {
+        release: string;
+        evidence: { id: string; text: string; url: string }[];
+    };
+    if (
+        response?.release !== releaseId ||
+        !Array.isArray(response.evidence) ||
+        response.evidence.length > 6
+    )
+        throw missing();
+
+    return response;
+}
+
+// Only verified public quotations may cross the delegation boundary. Never relay provider prose.
+export function consultationAnswer(
+    raw: unknown,
+    releaseId: string,
+    approved: WorkSiSource[],
+    origin: string,
+) {
+    const response = verifiedConsultation(raw, releaseId);
+    if (!response.evidence.length) return abstention(releaseId);
+    const citations = response.evidence.map((row) => {
+        const item = approved.find((candidate) => candidate.slug === row?.id);
+        if (!item || row.url !== origin + '/item/' + item.slug || row.text !== publicQuote(item))
+            throw missing();
+        return {
+            source: item.slug,
+            path: '/item/' + item.slug,
+            digest: digest(item),
+            span: { field: 'description' as const, start: 0, end: item.description.length },
+            text: row.text,
+        };
+    });
+    return {
+        answer: citations.map((row) => row.text).join('\n'),
+        claims: citations.map(({ source, path, digest, span }) => ({
+            source,
+            path,
+            digest,
+            span,
+        })),
+        work_si_release: releaseId,
     };
 }

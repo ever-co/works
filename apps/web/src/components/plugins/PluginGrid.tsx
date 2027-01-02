@@ -5,7 +5,8 @@ import { useTranslations } from 'next-intl';
 import { Search } from 'lucide-react';
 import { UserPlugin } from '@/lib/api/plugins';
 import { PluginCard } from './PluginCard';
-import { getCategoryLabel, compareCategoryOrder } from '@/lib/utils/plugin-category-icons';
+import { compareCategoryOrder } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from './use-plugin-names';
 
 interface PluginGridProps {
     plugins: UserPlugin[];
@@ -30,6 +31,7 @@ const GRID = 'grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4'
 
 export function PluginGrid({ plugins, grouped, searchQuery, onClearSearch }: PluginGridProps) {
     const t = useTranslations('dashboard.plugins');
+    const { categoryName } = usePluginNames();
 
     const containerRef = useRef<HTMLDivElement | null>(null);
     const [isHidden, setIsHidden] = useState(false);
@@ -88,7 +90,7 @@ export function PluginGrid({ plugins, grouped, searchQuery, onClearSearch }: Plu
                 .map(([category, categoryPlugins]) => (
                     <div key={category}>
                         <h2 className="text-lg font-semibold text-text dark:text-text-dark mb-4">
-                            {getCategoryLabel(category)}
+                            {categoryName(category)}
                         </h2>
                         <div className={`${GRID} min-h-0`}>
                             {!isHidden &&

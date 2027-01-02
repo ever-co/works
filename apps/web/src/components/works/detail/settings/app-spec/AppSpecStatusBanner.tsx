@@ -11,7 +11,7 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 import type { WorkAppSpecStateDto } from '@ever-works/contracts';
-import { formatUpstreamAge } from '@/components/works/app/UpstreamDivergenceBadge';
+import { useUpstreamAgeText } from '@/components/works/app/UpstreamDivergenceBadge';
 
 /**
  * APW-03 T17 — the App spec status banner (spec §6.2, `spec.md:593-603`;
@@ -47,9 +47,7 @@ import { formatUpstreamAge } from '@/components/works/app/UpstreamDivergenceBadg
  *
  * Every sentence comes from `dashboard.workDetail.settings.appSpec`, the
  * namespace plan §8:746-772 allocates for this surface (T18 lands the leaves in
- * the 21 locale files; this component reads them by name). `Checked {ago}` reuses
- * APW-02's `formatUpstreamAge` — the app has exactly one relative-time formatter
- * and a second copy of it would drift (see that function's own seam note).
+ * the 21 locale files; this component reads them by name).
  *
  * ## Keyboard, and who may press Re-check
  *
@@ -247,6 +245,7 @@ export function AppSpecStatusBanner({
     now,
 }: AppSpecStatusBannerProps) {
     const t = useTranslations('dashboard.workDetail.settings.appSpec');
+    const upstreamAgeText = useUpstreamAgeText();
 
     const bannerState = appSpecBannerState(state, checking || state.evaluationPending);
     const Icon = APP_SPEC_BANNER_ICONS[bannerState];
@@ -380,7 +379,7 @@ export function AppSpecStatusBanner({
                             >
                                 {t('statusMeta', {
                                     sha: shortCommitSha(state.headCommitSha) ?? '',
-                                    ago: formatUpstreamAge(state.lastEvaluatedAt as string, now),
+                                    ago: upstreamAgeText(state.lastEvaluatedAt as string, now),
                                 })}
                             </p>
                         )}

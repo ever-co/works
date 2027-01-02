@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, useTransition } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 import { withUploadServeScope } from '@/lib/api/upload-serve-url';
 import Image from 'next/image';
@@ -16,8 +17,12 @@ import {
     Upload,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
+import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Generic per-entity attachment panel — shared by the Mission, Idea,
@@ -30,8 +35,8 @@ import { uploadFile, UploadError } from '@/lib/api/uploads';
  *      returns `{ id: <sha256>, url, filename, size, mimeType, hash }`.
  *      Callers whose bytes belong elsewhere (Tasks upload through the
  *      Work KB proxy) pass their own `uploader` instead.
- *   3. Caller-supplied `onAttach(uploadId)` wires the upload to the
- *      entity (calls one of the new
+ *   3. Caller-supplied `onAttach(uploadId, filename)` wires the upload to
+ *      the entity (calls one of the new
  *      `attachUploadTo{Mission,Idea,Agent}Action` server actions).
  *   4. The returned row is prepended to the local list with the
  *      client-known filename + size in `meta` so the user sees
@@ -160,14 +165,16 @@ export interface EntityAttachmentsSectionProps<TRow extends EntityAttachmentRow>
      * `attachUploadTo{Mission,Idea,Agent}Action` server action and
      * return the new attachment row.
      */
-    readonly onAttach: (uploadId: string) => Promise<TRow>;
+    readonly onAttach: (uploadId: string, filename: string) => Promise<TRow>;
     /**
      * Called when the user clicks the trash icon. Implementations
      * should call the matching `detach{...}Action`.
      */
     readonly onDetach: (attachmentId: string) => Promise<{ deleted: true }>;
-    /** Visible heading. Defaults to "Attachments". */
+    /** Visible heading. Defaults to the translated "Attachments". */
     readonly title?: string;
+    /** Whose files they are, for the line that says which Agents can read them. */
+    readonly agentHint?: 'task' | 'mission' | 'idea' | 'agent';
     /** Stable test hook prefix. */
     readonly testId?: string;
     /**
@@ -185,6 +192,10 @@ export interface EntityAttachmentsSectionProps<TRow extends EntityAttachmentRow>
      */
     readonly disabled?: boolean;
     readonly disabledMessage?: string;
+    /** The person may see the files but not add or remove any: only the tiles are shown. */
+    readonly readOnly?: boolean;
+    /** A line above the tiles of a read-only panel, such as that there is no file. */
+    readonly readOnlyNote?: string;
     /** Server-side load error surfaced on first paint. */
     readonly initialError?: string | null;
 }
@@ -193,11 +204,14 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
     initial,
     onAttach,
     onDetach,
-    title = 'Attachments',
+    title,
+    agentHint,
     testId,
     uploader,
     disabled = false,
     disabledMessage,
+    readOnly = false,
+    readOnlyNote,
     initialError = null,
 }: EntityAttachmentsSectionProps<TRow>) {
     const [rows, setRows] = useState<TRow[]>([...initial]);
@@ -210,6 +224,14 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
     // Thumbnails and the open link are browser requests, so the tab's
     // workspace rides on the serve URL at render time.
     const workspace = useWorkspaceScope();
+    const tComposer = useTranslations('common.promptComposer');
+    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
+    // The panel started on the Task page, whose bundle group still holds its labels.
+    const tPanel = useTranslations('dashboard.tasksPage.detail');
+    const tHint = useTranslations('common.agentFileHints');
+    const heading = title ?? tPanel('attachments');
+    const uploadErrorMessage = useUploadErrorMessage();
     const [error, setError] = useState<string | null>(initialError);
     const [busy, setBusy] = useState(false);
     const inputRef = useRef<HTMLInputElement | null>(null);
@@ -223,7 +245,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                 for (const file of files) {
                     try {
                         const res = uploader ? await uploader(file) : await uploadFile(file);
-                        const row = await onAttach(res.id);
+                        const row = await onAttach(res.id, file.name);
                         setRows((prev) => [row, ...prev]);
                         setMeta((prev) => ({
                             ...prev,
@@ -235,12 +257,12 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                             },
                         }));
                     } catch (err) {
-                        const message =
-                            err instanceof UploadError
-                                ? err.message
-                                : err instanceof Error
-                                  ? err.message
-                                  : 'Upload failed';
+                        let message = tComposer('uploadFailed');
+                        if (err instanceof UploadError) {
+                            message = uploadErrorMessage(err);
+                        } else if (err instanceof Error) {
+                            message = readableErrorMessage(err, message);
+                        }
                         setError(message);
                     }
                 }
@@ -274,16 +296,21 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                         return next;
                     });
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : 'Detach failed');
+                    setError(readableErrorMessage(err, tPanel('detachFailed')));
                 }
             })();
         });
     };
 
+    let browseLabel = tPanel('browse');
+    if (busy) {
+        browseLabel = tPanel('uploading');
+    }
+
     const formatSize = (bytes: number): string => {
-        if (bytes < 1024) return `${bytes} B`;
-        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+        if (bytes < 1024) return sizeText(bytes, 'B', locale);
+        if (bytes < 1024 * 1024) return sizeText(bytes / 1024, 'KB', locale, 1);
+        return sizeText(bytes / (1024 * 1024), 'MB', locale, 1);
     };
 
     return (
@@ -292,19 +319,33 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
             data-testid={testId}
         >
             <header className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-medium text-text dark:text-text-dark">{title}</h2>
+                <h2 className="text-sm font-medium text-text dark:text-text-dark">{heading}</h2>
                 <p className="text-[11px] text-text-muted dark:text-text-muted-dark">
-                    {rows.length} file{rows.length === 1 ? '' : 's'}
+                    {tPanel('fileCount', { count: rows.length })}
                 </p>
             </header>
+            {agentHint && !disabled && !readOnly && (
+                <p className="-mt-2 mb-3 text-xs text-text-muted dark:text-text-muted-dark">
+                    {tHint(agentHint)} {tHint('ownComputer')}
+                </p>
+            )}
 
-            {disabled ? (
+            {readOnly && readOnlyNote && (
+                <p
+                    className="text-xs text-text-muted dark:text-text-muted-dark"
+                    data-testid={testId ? `${testId}-note` : undefined}
+                >
+                    {readOnlyNote}
+                </p>
+            )}
+            {!readOnly && disabled && (
                 <div className="rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface-secondary/40 dark:bg-surface-secondary-dark/30 p-4">
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
                         {disabledMessage}
                     </p>
                 </div>
-            ) : (
+            )}
+            {!readOnly && !disabled && (
                 <div
                     onDragOver={(e) => {
                         e.preventDefault();
@@ -322,7 +363,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                 >
                     <Upload className="w-5 h-5 text-text-muted dark:text-text-muted-dark" />
                     <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                        Drag &amp; drop a file here or
+                        {tPanel('dropFiles')}
                     </p>
                     <Button
                         type="button"
@@ -332,7 +373,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                         disabled={busy}
                         data-testid={testId ? `${testId}-browse` : undefined}
                     >
-                        {busy ? 'Uploading…' : 'Browse'}
+                        {browseLabel}
                     </Button>
                     <input
                         ref={inputRef}
@@ -423,7 +464,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                         href={openUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        title={`Open ${filename}`}
+                                        title={tPanel('openFile', { filename })}
                                         className={cn(
                                             'relative flex aspect-4/3 items-center justify-center overflow-hidden',
                                             kind.previewBg,
@@ -445,7 +486,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                 {/* Role chip (Tasks upgrades) — corner badge. */}
                                 {r.badge && (
                                     <span
-                                        className="absolute top-1.5 left-1.5 z-10 rounded bg-card/90 dark:bg-card-primary-dark/90 border border-border/60 dark:border-border-dark/60 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark"
+                                        className="absolute top-1.5 start-1.5 z-10 rounded bg-card/90 dark:bg-card-primary-dark/90 border border-border/60 dark:border-border-dark/60 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark"
                                         data-testid={testId ? `${testId}-badge` : undefined}
                                     >
                                         {r.badge}
@@ -460,6 +501,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                     />
                                     <div className="min-w-0 flex-1">
                                         <span
+                                            dir="auto"
                                             className="block truncate text-xs font-medium text-text dark:text-text-dark"
                                             title={filename}
                                         >
@@ -467,23 +509,27 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                         </span>
                                         <span className="block truncate text-[10px] text-text-muted dark:text-text-muted-dark">
                                             {size ? `${size} · ` : ''}
-                                            {new Date(r.createdAt).toLocaleDateString()}
+                                            {dateTimeText(r.createdAt, SHORT_DATE)}
                                         </span>
                                     </div>
                                 </div>
 
                                 {/* Detach — reveals on hover, Drive-style */}
-                                <button
-                                    type="button"
-                                    onClick={() => handleRemove(r.id)}
-                                    disabled={pending}
-                                    title="Detach"
-                                    aria-label={`Detach ${filename}`}
-                                    data-testid={testId ? `${testId}-detach-${r.id}` : undefined}
-                                    className="absolute top-1.5 right-1.5 grid h-7 w-7 place-items-center rounded-md bg-card/90 dark:bg-card-primary-dark/90 text-text-muted opacity-0 shadow-sm backdrop-blur transition-opacity hover:text-danger group-hover:opacity-100 focus-visible:opacity-100 disabled:cursor-not-allowed disabled:opacity-50"
-                                >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                </button>
+                                {!readOnly && (
+                                    <button
+                                        type="button"
+                                        onClick={() => handleRemove(r.id)}
+                                        disabled={pending}
+                                        title={tPanel('detach')}
+                                        aria-label={tPanel('detachFile', { filename })}
+                                        data-testid={
+                                            testId ? `${testId}-detach-${r.id}` : undefined
+                                        }
+                                        className="absolute top-1.5 end-1.5 grid h-7 w-7 place-items-center rounded-md bg-card/90 dark:bg-card-primary-dark/90 text-text-muted opacity-0 shadow-sm backdrop-blur transition-opacity hover:text-danger group-hover:opacity-100 focus-visible:opacity-100 disabled:cursor-not-allowed disabled:opacity-50"
+                                    >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                )}
                             </li>
                         );
                     })}

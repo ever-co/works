@@ -101,9 +101,14 @@ GET https://api.ever.works/.well-known/agent.json
 	"status": "queued",
 	"statusUrl": "https://api.ever.works/api/register-work/0c4e8f3e-…",
 	"subdomain": "my-site.ever.works",
-	"warnings": []
+	"warnings": [],
+	"webhookSecret": "…"
 }
 ```
+
+`webhookSecret` is present only when the request gave a `webhookUrl`, and only in the
+response that created the registration. Store it: it is shown once, and it is the key
+you verify webhooks with (see [Webhook callbacks](#webhook-callbacks)).
 
 ### Errors
 
@@ -124,8 +129,8 @@ Every error carries a `code` slug you can branch on:
 ### Idempotency
 
 A second call for the same GitHub identity and `repo` returns the same
-`onboardingId` and `workId`. To make a safe retry that distinguishes a
-fresh try from a duplicate, supply `Idempotency-Key`.
+`onboardingId` and `workId`, without `webhookSecret`. To make a safe retry
+that distinguishes a fresh try from a duplicate, supply `Idempotency-Key`.
 
 ## REST: `GET /api/register-work/:id`
 
@@ -140,21 +145,45 @@ Agents that speak MCP can invoke the tool directly. The MCP server is
 hosted at `https://mcp.ever.works` and lists `register_work` among its
 public tools (no Ever Works credential required to call this one
 specifically — it bootstraps your account). Parameters mirror the
-REST body; the response shape is identical.
+REST body; the response shape is identical, `webhookSecret` included, so
+store it from the tool result the same way.
 
 ## Webhook callbacks
 
-If you supply `webhookUrl`, the platform delivers POSTs with the
-following headers on every terminal status transition:
+If you supply `webhookUrl`, the platform sends one signed `POST` to it when
+your Work's first deployment finishes, with status `deployed`, or `failed` and
+the code `deploy_failed`. After a canceled deployment it waits for the next
+one. The status URL answers the same status from then on.
 
-| Header                  | Value                                                                   |
-| ----------------------- | ----------------------------------------------------------------------- |
-| `Content-Type`          | `application/json; charset=utf-8`                                       |
-| `X-Hub-Signature-256`   | `sha256=<hmac>` over the raw body using a per-account secret.           |
-| `X-Ever-Works-Event`    | One of `onboarding.terminal`, `work.regenerated`, `work.deploy_failed`. |
-| `X-Ever-Works-Delivery` | UUID for idempotent consumption on your side.                           |
+| Header                       | Value                                                               |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `Content-Type`               | `application/json; charset=utf-8`                                   |
+| `X-Hub-Signature-256`        | `sha256=<hmac>` over the raw body, keyed with your `webhookSecret`. |
+| `X-Ever-Works-Signature-256` | The same value.                                                     |
+| `X-Ever-Works-Event`         | `onboarding.terminal`                                               |
+| `X-Ever-Works-Delivery`      | The body's `deliveryId`, for idempotent consumption on your side.   |
 
-Verification example (Node.js):
+Body:
+
+```json
+{
+	"event": "onboarding.terminal",
+	"deliveryId": "…uuid…",
+	"occurredAt": "2026-05-04T12:34:56Z",
+	"onboardingId": "0c4e8f3e-…",
+	"workId": "fdb1a02b-…",
+	"status": "deployed",
+	"subdomain": "my-site.ever.works",
+	"deploymentUrl": "https://my-site.ever.works",
+	"updatedAt": "2026-05-04T12:34:56Z"
+}
+```
+
+`failureCode` and `failureMessage` are added when `status` is `failed`.
+`updatedAt` carries the same time as `occurredAt`.
+
+Verification example (Node.js), where `secret` is the `webhookSecret` from your
+register-work response:
 
 ```ts
 import { createHmac, timingSafeEqual } from 'node:crypto';
@@ -165,14 +194,22 @@ function verify(rawBody: Buffer, header: string, secret: string) {
 }
 ```
 
-Retries: exponential backoff up to 6 attempts spanning at least 24 hours.
-After the final failure, the subscription is marked `failed`; status is
-still surfaced via the status endpoint and the state marker file.
+The webhook is sent once. If your receiver is down or answers with an error,
+it is not sent again: the status URL and `.works/state.json` report the same
+outcome, so read one of them when the webhook does not arrive.
+
+A registration made before webhook secrets were issued has no `webhookSecret`.
+Its webhook is signed with the server's `WEBHOOK_FALLBACK_SECRET` (at least 32
+characters, set by whoever runs the server). A deployed server without it does
+not send that webhook; the status URL and the state marker still report the
+outcome.
 
 ## State marker (GitOps callback)
 
 If you prefer a Git-native callback, every terminal status transition
-also commits `.works/state.json` to your manifest repo:
+also commits `.works/state.json` to your manifest repo, with the GitHub
+credential you registered with. When the file already holds the same
+content, no commit is made:
 
 ```json
 {

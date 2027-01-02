@@ -20,8 +20,9 @@ import {
     Put,
     Query,
     Req,
+    ServiceUnavailableException,
 } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import {
     AgentFileService,
@@ -34,11 +35,14 @@ import {
     AgentScheduleDispatcherService,
     AGENT_HEARTBEAT_TRIGGER,
     AgentsService,
+    AgentScorecardService,
     AgentExportService,
     AgentScope,
     AgentStatus,
     AGENT_RUN_CANCELLER,
     type AgentRunCanceller,
+    ContextBudgetService,
+    type ContextLoadReport,
     QUEUED_REASON_AGENT_PAUSED,
     RunDispatchGateService,
     RunSteeringService,
@@ -46,6 +50,8 @@ import {
     type AgentDto,
     type AgentExportEnvelope,
     type AgentFileName,
+    type AgentFileVersionPage,
+    type RestoredAgentFile,
     type AgentHeartbeatTrigger,
     type AgentImportConflictMode,
     type AgentImportResult,
@@ -54,6 +60,9 @@ import {
     type AgentTemplate,
     AgentTemplatesService,
     PluginUsageRepository,
+    getCurrentPeriodStart,
+    getNextPeriodStart,
+    type AgentBudgetRead,
 } from '@ever-works/agent/agents';
 import {
     AGENT_TASK_EXECUTE_DISPATCHER,
@@ -62,6 +71,7 @@ import {
 } from '@ever-works/agent/tasks-domain';
 import {
     ActivityLogService,
+    type CreateActivityLogDto,
     ActivityActionType,
     ActivityStatus,
 } from '@ever-works/agent/activity-log';
@@ -83,12 +93,14 @@ import {
 } from '../auth/machine-principal';
 import { ScopeContextService } from '../scope';
 import {
+    AGENT_BROWSER_TZ_DESCRIPTION,
     AddAgentAttachmentDto,
     AgentStatusQueryDto,
     AgentTargetBodyDto,
     AssignTaskToAgentDto,
     CreateAgentDto,
     CreateAgentFromTemplateDto,
+    ListAgentFileVersionsQueryDto,
     ListAgentHeldQueryDto,
     ListAgentRunsQueryDto,
     ListAgentsQueryDto,
@@ -97,6 +109,7 @@ import {
     ResumeRunDto,
     SessionDetailQueryDto,
     SteerRunDto,
+    UpdateAgentBudgetDto,
     UpdateAgentDto,
     UpdateAgentGuardrailsDto,
 } from './dto/agent.dto';
@@ -104,6 +117,7 @@ import { AgentIdentityService } from './agent-identity.service';
 // Type-only (erased at compile time) so the spec-side jest.mock factories
 // for '@ever-works/agent/agents' never have to know about entity shapes.
 import type { AgentRun, AgentRunLog } from '@ever-works/agent/entities';
+import type { OwnershipScope } from '@ever-works/agent/database';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 3 API surface.
@@ -118,8 +132,9 @@ import type { AgentRun, AgentRunLog } from '@ever-works/agent/entities';
  *   POST   /api/agents/:id/targets  assign an Agent to a Mission/Idea/Work
  *   DELETE /api/agents/:id/targets/:targetType/:targetId   unassign it
  *
- * Runtime endpoints (`/run-now`, `/dry-run`, `/export`, `/import`,
- * `/files/:name`, `/runs`, `/skills`, `/budget`) land in later phases.
+ * Runtime endpoints (`/run-now`, `/export`, `/import`, `/files/:name`,
+ * `/runs`, `/skills`, `/budget`) land in later phases. `/dry-run` has its own
+ * controller, `AgentPromptPreviewController`.
  *
  * Rate limits per `agents/plan.md §7.1`:
  *   - POST     /agents         30/min/user
@@ -137,12 +152,23 @@ import type { AgentRun, AgentRunLog } from '@ever-works/agent/entities';
  * `details.resourceId = agentId`, so adding a type here is enough to
  * surface any future tryLog() emitter.
  */
+/** `GET` / `PUT /api/agents/:id/budget` answer. `intervalUnit` is `null` when no cap is enforced. */
+interface AgentBudgetSnapshot {
+    currentSpendCents: number;
+    capCents: number | null;
+    intervalUnit: string | null;
+    periodStart: string;
+    periodEnd: string;
+    currency: string;
+}
+
 const AGENT_LIFECYCLE_EVENT_TYPES: ActivityActionType[] = [
     ActivityActionType.AGENT_CREATED,
     ActivityActionType.AGENT_PAUSED,
     ActivityActionType.AGENT_RESUMED,
     ActivityActionType.AGENT_ARCHIVED,
     ActivityActionType.AGENT_UNARCHIVED,
+    ActivityActionType.AGENT_UPDATED,
     ActivityActionType.AGENT_EXPORTED,
     ActivityActionType.AGENT_IMPORTED,
     ActivityActionType.AGENT_BUDGET_EXCEEDED,
@@ -290,6 +316,28 @@ function timelineCursorOf(log: AgentRunLog, tieBreak?: string): string {
     return `${log.createdAt.getTime()}_${tieBreak ?? log.id}`;
 }
 
+interface AgentActivity {
+    userId: string;
+    agentId: string;
+    actionType: ActivityActionType;
+    details?: Record<string, unknown>;
+}
+
+function agentActivityEntry(args: AgentActivity): CreateActivityLogDto {
+    return {
+        userId: args.userId,
+        action: args.actionType,
+        actionType: args.actionType,
+        status: ActivityStatus.COMPLETED,
+        summary: `agent ${args.agentId} — ${args.actionType}`,
+        details: {
+            ...(args.details ?? {}),
+            resourceType: 'agent',
+            resourceId: args.agentId,
+        },
+    };
+}
+
 @ApiTags('agents')
 @Controller('api/agents')
 export class AgentsController {
@@ -352,7 +400,23 @@ export class AgentsController {
         private readonly halt?: AgentHaltService,
         @Optional()
         private readonly identity?: AgentIdentityService,
+        @Optional()
+        private readonly contextBudget?: ContextBudgetService,
+        // Counts the scorecard metrics the platform counts by itself.
+        // Trailing + Optional for the same positional-spec reason; unbound,
+        // such a metric is answered as "not available".
+        @Optional()
+        private readonly scorecards?: AgentScorecardService,
     ) {}
+
+    private async withScorecardCounts(
+        auth: AuthenticatedUser,
+        agents: AgentDto[],
+        browserTimezone?: string,
+    ): Promise<AgentDto[]> {
+        if (!this.scorecards) return agents;
+        return this.scorecards.withCounts(auth.userId, agents, browserTimezone);
+    }
 
     @Get()
     @ApiOperation({ summary: 'List my Agents (filter by scope/status/target/search)' })
@@ -368,7 +432,7 @@ export class AgentsController {
             {
                 view: normalizeRecordListView(query.view),
                 scope: query.scope,
-                status: query.status,
+                status: query.status ?? query.statuses,
                 missionId: query.missionId,
                 ideaId: query.ideaId,
                 workId: query.workId,
@@ -380,7 +444,8 @@ export class AgentsController {
             },
             this.scopeContext?.getScope(),
         );
-        return { data: rows, meta: { total, limit, offset } };
+        const data = await this.withScorecardCounts(auth, rows, query.browserTz);
+        return { data, meta: { total, limit, offset } };
     }
 
     @Post()
@@ -775,33 +840,41 @@ export class AgentsController {
             ids,
             this.scopeContext?.getScope(),
         );
-        return {
-            statuses: rows.map((row) => this.identity!.buildStatus(row, { openDecisionCount: 0 })),
-        };
+        return { statuses: await this.identity.buildStatuses(auth.userId, rows) };
     }
 
     @Get(':id')
     @ApiOperation({ summary: 'Get one Agent' })
+    @ApiQuery({ name: 'browserTz', required: false, description: AGENT_BROWSER_TZ_DESCRIPTION })
     @HttpCode(HttpStatus.OK)
     async getOne(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        @Query('browserTz') browserTimezone?: string,
     ): Promise<AgentDto> {
         // Record visibility (EW-P1-3): READ through the access policy; every other
         // route keeps the owner-only `service.getOne` gate.
-        return this.service.getReadable(auth.userId, id, this.scopeContext?.getScope());
+        const agent = await this.service.getReadable(
+            auth.userId,
+            id,
+            this.scopeContext?.getScope(),
+        );
+        const [counted] = await this.withScorecardCounts(auth, [agent], browserTimezone);
+        return counted;
     }
 
     @Patch(':id')
     @ApiOperation({ summary: 'Update Agent fields (partial)' })
+    @ApiQuery({ name: 'browserTz', required: false, description: AGENT_BROWSER_TZ_DESCRIPTION })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
     async update(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body: UpdateAgentDto,
+        @Query('browserTz') browserTimezone?: string,
     ): Promise<AgentDto> {
-        return this.service.update(
+        const updated = await this.service.update(
             auth.userId,
             id,
             {
@@ -833,9 +906,12 @@ export class AgentsController {
                 mergePolicy: body.mergePolicy,
                 // Capabilities tab — init script (advisory v1).
                 initScript: body.initScript,
+                maxRunDurationSeconds: body.maxRunDurationSeconds,
             },
             this.scopeContext?.getScope(),
         );
+        const [counted] = await this.withScorecardCounts(auth, [updated], browserTimezone);
+        return counted;
     }
 
     /**
@@ -940,9 +1016,12 @@ export class AgentsController {
     @Post(':id/pause')
     @ApiOperation({
         summary:
-            'Pause an active Agent (ACTIVE → PAUSED). Optional body records why. ' +
-            'A paused Agent picks up nothing new: scheduled runs, assigned tasks, ' +
-            'chat replies and delegated work are all held until it resumes.',
+            'Pause an Agent (ACTIVE, RUNNING or ERROR → PAUSED). A run in progress ' +
+            'finishes first. Optional body records why. Pausing an Agent that is already ' +
+            'paused changes nothing and answers 200 with `alreadyPaused: true`. ' +
+            'A paused Agent picks up ' +
+            'nothing new: scheduled runs, assigned tasks, chat replies and delegated ' +
+            'work are all held until it resumes.',
     })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
@@ -950,7 +1029,7 @@ export class AgentsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body?: PauseAgentDto,
-    ): Promise<AgentDto & { heldCount?: number; inFlightCount?: number }> {
+    ): Promise<AgentDto & { alreadyPaused?: boolean; heldCount?: number; inFlightCount?: number }> {
         const note = typeof body?.note === 'string' ? body.note.trim() : '';
         if (note && containsSecret(note)) {
             // 🛑 The value is never echoed back — naming the field is
@@ -962,12 +1041,13 @@ export class AgentsController {
         }
 
         const dto = await this.service.pause(auth.userId, id, this.scopeContext?.getScope());
+        const alreadyPaused = dto.alreadyPaused === true;
 
         // Record WHY. A second pause on an already-paused agent (a stale
         // tab, a double click) is a no-op that preserves the first note,
         // time and author — and writes no second activity row.
-        let wrote = true;
-        if (this.halt) {
+        let wrote = !alreadyPaused;
+        if (this.halt && !alreadyPaused) {
             const result = await this.halt.halt(id, AgentHaltReason.USER, {
                 note: note || null,
                 byUserId: auth.userId,
@@ -1015,7 +1095,8 @@ export class AgentsController {
     @Post(':id/resume')
     @ApiOperation({
         summary:
-            'Resume a paused/errored Agent (→ ACTIVE). Clears the stored halt reason and ' +
+            'Resume a paused/errored Agent (→ ACTIVE, or RUNNING while the run it was ' +
+            'paused in still works). Clears the stored halt reason and ' +
             'releases work held while it was paused, oldest first.',
     })
     @HttpCode(HttpStatus.OK)
@@ -1249,20 +1330,29 @@ export class AgentsController {
     private async requestStopInFlight(userId: string, agentId: string): Promise<void> {
         if (!this.steering) return;
         try {
-            const run = await this.agentRuns.findNewestInFlightForAgent(agentId);
-            if (!run) return;
-            const scope = this.scopeContext?.getScope();
-            await (scope
-                ? this.steering.interrupt(run.id, userId, scope)
-                : this.steering.interrupt(run.id, userId));
-            void this.tryLog({
-                userId,
-                agentId,
-                actionType: ActivityActionType.AGENT_RUN_CANCELLED,
-                details: { runId: run.id, control: 'interrupt', source: 'pause' },
-            });
+            const runs = await this.agentRuns.listInFlightForAgent(agentId);
+            for (const run of runs) {
+                await this.requestStop(userId, agentId, run.id);
+            }
         } catch (err) {
             this.logger.warn(`Agent ${agentId}: stop-in-flight request failed: ${err}`);
+        }
+    }
+
+    /** One run that ended in the meantime must not keep the others going. */
+    private async requestStop(userId: string, agentId: string, runId: string): Promise<void> {
+        if (!this.steering) return;
+        try {
+            const scope = this.scopeContext?.getScope();
+            await (scope
+                ? this.steering.interrupt(runId, userId, scope)
+                : this.steering.interrupt(runId, userId));
+            void this.tryLogRunStop(userId, agentId, runId, {
+                control: 'interrupt',
+                source: 'pause',
+            });
+        } catch (err) {
+            this.logger.warn(`Agent ${agentId}: stop request for run ${runId} failed: ${err}`);
         }
     }
 
@@ -1298,7 +1388,7 @@ export class AgentsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Param('name') name: string,
-        @Body() body: { body: string; expectedHash?: string },
+        @Body() body: { body: string; expectedHash?: string; keepReplaced?: boolean },
     ): Promise<{ newHash: string }> {
         this.assertValidFileName(name);
         await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
@@ -1311,7 +1401,106 @@ export class AgentsController {
             name: name as AgentFileName,
             body: body.body,
             expectedHash: body.expectedHash,
+            keepReplaced: body.keepReplaced,
         });
+    }
+
+    @Get(':id/files/:name/revisions')
+    @ApiOperation({
+        summary: 'List the earlier versions of one Agent definition file, newest first',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listFileVersions(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Query() query: ListAgentFileVersionsQueryDto,
+    ): Promise<AgentFileVersionPage> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        return this.files.listVersions(auth.userId, id, name as AgentFileName, query);
+    }
+
+    @Get(':id/files/:name/revisions/:revisionId')
+    @ApiOperation({ summary: 'Read the text of one version of an Agent definition file' })
+    @HttpCode(HttpStatus.OK)
+    async readFileVersion(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Param('revisionId', ParseUUIDPipe) revisionId: string,
+    ): Promise<{ id: string; savedAt: string; body: string }> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        return this.files.readVersion(auth.userId, id, name as AgentFileName, revisionId);
+    }
+
+    @Post(':id/files/:name/revisions')
+    @ApiOperation({
+        summary:
+            'Keep a text among the versions of an Agent definition file without making it the current one',
+    })
+    @HttpCode(HttpStatus.CREATED)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async keepFileVersion(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Body() body: { body: string },
+    ): Promise<{ kept: true }> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        if (typeof body?.body !== 'string') {
+            throw new BadRequestException('Request body must include a string `body` field.');
+        }
+        return this.files.keepVersionAside({
+            userId: auth.userId,
+            agentId: id,
+            name: name as AgentFileName,
+            body: body.body,
+        });
+    }
+
+    @Post(':id/files/:name/revisions/:revisionId/restore')
+    @ApiOperation({
+        summary:
+            'Make an earlier version the text of an Agent definition file again. The text it replaces stays among the versions.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async restoreFileVersion(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Param('revisionId', ParseUUIDPipe) revisionId: string,
+    ): Promise<RestoredAgentFile> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        return this.files.restoreVersion({
+            userId: auth.userId,
+            agentId: id,
+            name: name as AgentFileName,
+            versionId: revisionId,
+        });
+    }
+
+    @Get(':id/context-load')
+    @ApiOperation({
+        summary:
+            'How much of each section an Agent reads in a scheduled run, measured from the saved texts. Starts no run.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async readContextLoad(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<ContextLoadReport> {
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        if (!this.contextBudget) {
+            throw new ServiceUnavailableException(
+                'The Agent could not be measured right now. Try again in a moment.',
+            );
+        }
+        return this.contextBudget.report(auth.userId, id);
     }
 
     private assertValidFileName(name: string): void {
@@ -1327,15 +1516,19 @@ export class AgentsController {
     @Get(':id/export')
     @ApiOperation({
         summary:
-            'Export one Agent as a JSON envelope (identity, files, runtime, avatar, skill bindings, budget).',
+            'Export one Agent as a JSON envelope (identity, files, runtime, avatar, skill bindings, budget). `portable=true` leaves out every id of this workspace, for a file that goes elsewhere.',
     })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
     async exportOne(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        @Query('portable') portable?: string,
     ): Promise<AgentExportEnvelope> {
-        return this.exportService.exportOne(auth.userId, id, this.scopeContext?.getScope());
+        const scope = this.scopeContext?.getScope();
+        return this.exportService.exportOne(auth.userId, id, scope, {
+            portable: portable === 'true',
+        });
     }
 
     @Post('import')
@@ -1647,11 +1840,8 @@ export class AgentsController {
             }
         }
         if (wasOpen) {
-            void this.tryLog({
-                userId: auth.userId,
-                agentId: id,
-                actionType: ActivityActionType.AGENT_RUN_CANCELLED,
-                details: { runId, previousStatus: result.previousStatus },
+            void this.tryLogRunStop(auth.userId, id, runId, {
+                previousStatus: result.previousStatus,
             });
             // Run orchestration (Wave 4 M2) — the cancel freed a concurrency
             // slot; promote the oldest parked run for the same Work. Fire-
@@ -1738,12 +1928,7 @@ export class AgentsController {
         const outcome = scope
             ? await steering.interrupt(runId, auth.userId, scope)
             : await steering.interrupt(runId, auth.userId);
-        void this.tryLog({
-            userId: auth.userId,
-            agentId: id,
-            actionType: ActivityActionType.AGENT_RUN_CANCELLED,
-            details: { runId, control: 'interrupt' },
-        });
+        void this.tryLogRunStop(auth.userId, id, runId, { control: 'interrupt' });
         return outcome;
     }
 
@@ -1872,47 +2057,50 @@ export class AgentsController {
     @Get(':id/budget')
     @ApiOperation({
         summary:
-            'Current-period spend rollup for this Agent (from PluginUsageEvent rows attributed via ownerType=agent).',
+            'Current-period spend rollup for this Agent (from the PluginUsageEvent rows that name it).',
     })
     @HttpCode(HttpStatus.OK)
     async getBudget(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
-    ): Promise<{
-        currentSpendCents: number;
-        capCents: number | null;
-        periodStart: string;
-        periodEnd: string;
-        currency: string;
-    }> {
-        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
-        // Default window — caller-tunable in a future revision; this
-        // covers the rolling-30-day view shown in the budgets tab.
-        const now = new Date();
-        const periodStart = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-        const periodEnd = now;
-        const currency = 'USD';
-        const currentSpendCents = await this.pluginUsage.getTotalSpendCentsForOwner(
-            'agent',
-            id,
-            periodStart,
-            periodEnd,
-            undefined,
-            currency,
+    ): Promise<AgentBudgetSnapshot> {
+        const stored = await this.service.getBudget(auth.userId, id, this.scopeContext?.getScope());
+        return this.budgetSnapshot(stored);
+    }
+
+    @Put(':id/budget')
+    @ApiOperation({
+        summary:
+            'Set this Agent\'s spending cap in cents for its budget period (a calendar month unless the row already has another interval). Pass {"capCents": null} to remove the cap. Answers the same snapshot as the GET.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 30, ttl: 60_000 } })
+    async setBudget(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: UpdateAgentBudgetDto,
+        // Appended LAST so positional callers (specs) keep their meaning.
+        @Req() req?: MachinePrincipalRequest,
+    ): Promise<AgentBudgetSnapshot> {
+        // The cap decides whether later unattended runs may spend: raising or
+        // removing it is a person's call, never a fleet run's or an integration's.
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            "change an Agent's spending cap",
+            'a person sets the cap in the app.',
         );
-        return {
-            currentSpendCents,
-            capCents: null,
-            periodStart: periodStart.toISOString(),
-            periodEnd: periodEnd.toISOString(),
-            currency,
-        };
+        const scope = this.scopeContext?.getScope();
+        // Cross-user 404 (never 403) and the value check both live in the service.
+        await this.service.setBudgetCap(auth.userId, id, body.capCents, scope);
+        const stored = await this.service.getBudget(auth.userId, id, scope);
+        return this.budgetSnapshot(stored);
     }
 
     @Post(':id/assign-task')
     @ApiOperation({
         summary:
-            'Assign a Task to this Agent — pre-creates an AgentRun for the (taskId, agentId) pair and enqueues `agent-task-execute`. Over the concurrency valve the run is created parked (`queued: true`) and promoted by the drain when a slot frees.',
+            'Assign a Task to this Agent: the Agent becomes an assignee of the Task (`assigned: true`, also when it was one already), then an AgentRun is pre-created for the (taskId, agentId) pair and `agent-task-execute` is enqueued. Over the concurrency valve the run is created parked (`queued: true`) and promoted by the drain when a slot frees.',
     })
     @HttpCode(HttpStatus.ACCEPTED)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
@@ -1920,7 +2108,7 @@ export class AgentsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body: AssignTaskToAgentDto,
-    ): Promise<{ runId: string; queued?: boolean; queuedReason?: string }> {
+    ): Promise<{ runId: string; assigned: true; queued?: boolean; queuedReason?: string }> {
         await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
         // Cross-user 404 on the Task too — surfaces via TasksService.
         const scope = this.scopeContext?.getScope();
@@ -1935,13 +2123,16 @@ export class AgentsController {
                 'AGENT_TASK_EXECUTE_DISPATCHER not bound — assign-task is unavailable until the Trigger.dev adapter wires up.',
             );
         }
+        // Before the run, so the Task names the Agent that works on it even
+        // when the run has to wait or cannot be started.
+        await this.assignAgentToTask(auth.userId, body.taskId, id, scope);
         // Dedup: re-use an in-flight run for the same (taskId, agentId) pair
         // rather than spawning a parallel one.
         const inflight = scope
             ? await this.agentRuns.findInFlightForTaskAgent(body.taskId, id, auth.userId, scope)
             : await this.agentRuns.findInFlightForTaskAgent(body.taskId, id);
         if (inflight) {
-            return { runId: inflight.id };
+            return { runId: inflight.id, assigned: true };
         }
         // Run orchestration — this endpoint used to enqueue straight past
         // the concurrency valve, so an assign-task loop could put
@@ -2020,7 +2211,12 @@ export class AgentsController {
                     queuedReason: admission.queuedReason,
                 },
             });
-            return { runId: run.id, queued: true, queuedReason: admission.queuedReason };
+            return {
+                runId: run.id,
+                assigned: true,
+                queued: true,
+                queuedReason: admission.queuedReason,
+            };
         }
         let handle: { runId: string } | undefined;
         try {
@@ -2045,7 +2241,9 @@ export class AgentsController {
             await this.agentRuns
                 .markDispatchFailed(run.id, `enqueue-failed: ${message}`)
                 .catch(() => undefined);
-            throw new InternalServerErrorException(`assign-task enqueue failed: ${message}`);
+            throw new InternalServerErrorException(
+                `The Agent is assigned to the Task, but its run did not start (assign-task enqueue failed: ${message}).`,
+            );
         }
         // Stamp OUTSIDE the try above: the enqueue has already succeeded, so a
         // stamp failure must not take the rollback path and 500 a request that
@@ -2059,29 +2257,104 @@ export class AgentsController {
             actionType: ActivityActionType.AGENT_TASK_ASSIGNED,
             details: { runId: run.id, taskId: body.taskId },
         });
-        return { runId: run.id };
+        return { runId: run.id, assigned: true };
     }
 
-    private async tryLog(args: {
-        userId: string;
-        agentId: string;
-        actionType: ActivityActionType;
-        details?: Record<string, unknown>;
-    }): Promise<void> {
+    /** The rules of the Task page apply; an Agent that is on the Task already stays on it. */
+    private async assignAgentToTask(
+        userId: string,
+        taskId: string,
+        agentId: string,
+        scope?: OwnershipScope,
+    ): Promise<void> {
+        try {
+            await this.tasks.addAssignee(userId, taskId, 'agent', agentId, scope);
+        } catch (error) {
+            const isAssignedAlready = error instanceof ConflictException;
+            if (!isAssignedAlready) throw error;
+        }
+    }
+
+    /**
+     * With an enforced cap, the period and the spend are the ones the run
+     * precheck (`AgentRunService.checkBudget`) compares against it, so the
+     * Budgets tab never reads "under the cap" while runs are refused.
+     * Without one, the rolling 30-day readout is unchanged.
+     */
+    private async budgetSnapshot({ agent, budget }: AgentBudgetRead): Promise<AgentBudgetSnapshot> {
+        const isEnforced = budget !== null && budget.intervalUnit !== 'unlimited';
+        if (!isEnforced) {
+            return this.rollingSpendSnapshot(agent.id);
+        }
+        const now = new Date();
+        const periodStart = getCurrentPeriodStart(budget.intervalUnit, now);
+        const periodEnd = getNextPeriodStart(budget.intervalUnit, now);
+        const currentSpendCents = await this.pluginUsage.getTotalSpendCentsForAgent(
+            agent.userId,
+            agent.id,
+            periodStart,
+            periodEnd,
+            budget.currency,
+        );
+        return {
+            currentSpendCents,
+            capCents: budget.capCents,
+            intervalUnit: budget.intervalUnit,
+            periodStart: periodStart.toISOString(),
+            periodEnd: periodEnd.toISOString(),
+            currency: budget.currency.toUpperCase(),
+        };
+    }
+
+    private async rollingSpendSnapshot(agentId: string): Promise<AgentBudgetSnapshot> {
+        const now = new Date();
+        const periodStart = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        const periodEnd = now;
+        const currency = 'USD';
+        const currentSpendCents = await this.pluginUsage.getTotalSpendCentsForOwner(
+            'agent',
+            agentId,
+            periodStart,
+            periodEnd,
+            undefined,
+            // Usage rows store the currency in lower case.
+            currency.toLowerCase(),
+        );
+        return {
+            currentSpendCents,
+            capCents: null,
+            intervalUnit: null,
+            periodStart: periodStart.toISOString(),
+            periodEnd: periodEnd.toISOString(),
+            currency,
+        };
+    }
+
+    private async tryLog(args: AgentActivity): Promise<void> {
         if (!this.activityLog) return;
         try {
-            await this.activityLog.log({
-                userId: args.userId,
-                action: args.actionType,
-                actionType: args.actionType,
-                status: ActivityStatus.COMPLETED,
-                summary: `agent ${args.agentId} — ${args.actionType}`,
-                details: {
-                    ...(args.details ?? {}),
-                    resourceType: 'agent',
-                    resourceId: args.agentId,
-                },
-            });
+            await this.activityLog.log(agentActivityEntry(args));
+        } catch {
+            // best-effort — log failure should never break the request.
+        }
+    }
+
+    /** A run has one entry for how it ended: this adds how the person stopped it. */
+    private async tryLogRunStop(
+        userId: string,
+        agentId: string,
+        runId: string,
+        details: Record<string, unknown>,
+    ): Promise<void> {
+        if (!this.activityLog) return;
+        const entry = agentActivityEntry({
+            userId,
+            agentId,
+            actionType: ActivityActionType.AGENT_RUN_CANCELLED,
+            details: { runId, ...details },
+        });
+        try {
+            await this.activityLog.logRunEnd(runId, entry);
         } catch {
             // best-effort — log failure should never break the request.
         }
@@ -2119,6 +2392,7 @@ export class AgentsController {
             id,
             body?.uploadId,
             this.scopeContext?.getScope(),
+            body?.filename,
         );
     }
 

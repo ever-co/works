@@ -1,8 +1,10 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { confirmEmailAddressAction } from '@/app/actions/email-addresses';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 type Outcome = 'idle' | 'confirmed' | 'invalid' | 'error';
 
@@ -11,6 +13,9 @@ type Outcome = 'idle' | 'confirmed' | 'invalid' | 'error';
  * `/email-address/verify/[token]` page for why it is a click, not a load).
  */
 export function ConfirmEmailAddressButton({ token }: { token: string }) {
+    const t = useTranslations('emailAddressVerify');
+    const tSettings = useTranslations('dashboard.settings');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [outcome, setOutcome] = useState<Outcome>('idle');
     const [error, setError] = useState<string | null>(null);
@@ -18,7 +23,7 @@ export function ConfirmEmailAddressButton({ token }: { token: string }) {
     const confirm = () => {
         setError(null);
         startTransition(async () => {
-            const result = await confirmEmailAddressAction(token);
+            const result = await answerOf(confirmEmailAddressAction(token));
             if (!result.success) {
                 setOutcome('error');
                 setError(result.error);
@@ -31,15 +36,18 @@ export function ConfirmEmailAddressButton({ token }: { token: string }) {
     if (outcome === 'confirmed') {
         return (
             <p className="text-sm font-medium" role="status" data-testid="email-address-verified">
-                Address confirmed. Agents can now send email from it.
+                {t('confirmed')}
             </p>
         );
     }
     if (outcome === 'invalid') {
         return (
             <p className="text-sm" role="status" data-testid="email-address-verify-invalid">
-                This link is invalid or has expired (links work for 24 hours). Send a new one from
-                Settings → Integrations → Email addresses.
+                {t('invalid', {
+                    settings: tSettings('title'),
+                    integrations: tSettings('groups.integrations'),
+                    emails: tSettings('tabs.emails'),
+                })}
             </p>
         );
     }
@@ -50,7 +58,7 @@ export function ConfirmEmailAddressButton({ token }: { token: string }) {
                 disabled={isPending}
                 data-testid="email-address-verify-button"
             >
-                {isPending ? 'Confirming…' : 'Confirm this address'}
+                {isPending ? t('confirming') : t('confirm')}
             </Button>
             {error && (
                 <p role="alert" className="text-sm text-red-600">

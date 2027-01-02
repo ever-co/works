@@ -1,5 +1,8 @@
 import { Type } from 'class-transformer';
 import {
+    ArrayMaxSize,
+    ArrayMinSize,
+    IsArray,
     IsBoolean,
     IsIn,
     IsInt,
@@ -11,9 +14,10 @@ import {
     MaxLength,
     Min,
 } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, PickType } from '@nestjs/swagger';
 import { INBOX_DECISION_CURSOR_MAX_CHARS } from '@ever-works/agent/inbox';
 import {
+    INBOX_DECISION_ARCHIVE_ALL_MAX,
     INBOX_DECISION_KINDS,
     INBOX_DECISION_MAX_LIMIT,
     INBOX_DECISION_PAGE_SIZE,
@@ -132,6 +136,17 @@ export class ReplyInboxItemDto {
     @IsOptional()
     @IsBoolean()
     requireReason?: boolean;
+
+    @ApiProperty({
+        required: false,
+        maxLength: 120,
+        description:
+            'Approving a stopped action that changed since: the `staleReason` of the 409 the person has seen.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(120)
+    confirmedChange?: string;
 }
 
 /**
@@ -140,6 +155,15 @@ export class ReplyInboxItemDto {
  * `uuid`, and Postgres answers a malformed comparison with a 500.
  */
 export class ListInboxDecisionsQueryDto {
+    @ApiProperty({
+        required: false,
+        format: 'uuid',
+        description: 'Only this decision, wherever it ranks in the queue.',
+    })
+    @IsOptional()
+    @IsUUID()
+    id?: string;
+
     @ApiProperty({
         required: false,
         enum: [...INBOX_ITEM_STATUSES],
@@ -233,6 +257,35 @@ export class ListInboxDecisionsQueryDto {
     @MaxLength(INBOX_DECISION_CURSOR_MAX_CHARS)
     @Matches(/^[A-Za-z0-9_-]+$/)
     cursor?: string;
+}
+
+/** The filters of the decision view, for what acts on the whole filtered queue. */
+export class InboxDecisionFiltersQueryDto extends PickType(ListInboxDecisionsQueryDto, [
+    'kind',
+    'agentId',
+    'taskId',
+    'missionId',
+    'q',
+] as const) {}
+
+/**
+ * "Archive all" — the ids the preview named and the person confirmed. Ids
+ * rather than filters: a decision raised while the dialog was open is not in
+ * the list, so nothing is put aside that the person did not count.
+ */
+export class ArchiveInboxDecisionsDto {
+    @ApiProperty({
+        type: [String],
+        format: 'uuid',
+        minItems: 1,
+        maxItems: INBOX_DECISION_ARCHIVE_ALL_MAX,
+        description: 'Ids of the open decisions to archive.',
+    })
+    @IsArray()
+    @ArrayMinSize(1)
+    @ArrayMaxSize(INBOX_DECISION_ARCHIVE_ALL_MAX)
+    @IsUUID(undefined, { each: true })
+    ids: string[];
 }
 
 export class SetInboxReadStateDto {

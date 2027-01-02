@@ -45,6 +45,8 @@ export interface FormFieldValidation {
 	readonly min?: number;
 	/** Maximum value (number) or length (string) */
 	readonly max?: number;
+	/** A number field takes decimals as well. Without it a form asks for a whole number. */
+	readonly decimals?: boolean;
 	/** Regular expression pattern for validation */
 	readonly pattern?: string;
 	/** Custom error message */

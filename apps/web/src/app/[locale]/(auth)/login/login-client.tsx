@@ -12,6 +12,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { REDIRECT_SEARCH_PARAM, ROUTES } from '@/lib/constants';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useMounted } from '@/lib/hooks/use-mounted';
 import { OAuthProvider } from '@/lib/api/enums';
 import { DemoLoginCard } from '@/components/demo/DemoLoginCard';
 import {
@@ -24,6 +26,7 @@ import {
     isSaveAccountOAuthProvider,
 } from '@/lib/anonymous/save-account-oauth';
 import { EVER_ID_SIGNED_OUT_PARAM, EVER_ID_SIGNED_OUT_VALUE } from '@/lib/auth/ever-id';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface LoginClientProps {
     availableSocialProviders: OAuthProvider[];
@@ -137,6 +140,7 @@ export function LoginClient({
     const t = useTranslations('auth.login');
     const tEverId = useTranslations('auth.everId');
     const tDemo = useTranslations('demo.login');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
     // APW-12 — S7 ("Also sign out of Ever ID" came back) takes precedence over S6.
@@ -160,6 +164,14 @@ export function LoginClient({
         password: '',
     });
     const [magicLinkEmail, setMagicLinkEmail] = useState('');
+    const isPageReady = useMounted();
+    const formRef = useEarlyInput((textOf) => {
+        if (tab === 'magic-link') {
+            setMagicLinkEmail(textOf('email'));
+            return;
+        }
+        setFormData({ email: textOf('email'), password: textOf('password') });
+    });
     const [magicLinkSentTo, setMagicLinkSentTo] = useState<string | null>(null);
     const [error, setError] = useState('');
     const [showResetSuccess, setShowResetSuccess] = useState(isPasswordReset);
@@ -182,7 +194,10 @@ export function LoginClient({
         setShowResetSuccess(false);
 
         startTransition(async () => {
-            const response = await loginAction(formData.email, formData.password, redirectUrl);
+            const response = await answerOf(
+                loginAction(formData.email, formData.password, redirectUrl),
+                { canRepeat: true },
+            );
             if (response && !response.success) {
                 setError(response.error || t('errors.invalidCredentials'));
             }
@@ -197,7 +212,7 @@ export function LoginClient({
         setMagicLinkSentTo(null);
 
         startTransition(async () => {
-            const response = await issueMagicLink(magicLinkEmail);
+            const response = await answerOf(issueMagicLink(magicLinkEmail), { canRepeat: true });
             if (response.success) {
                 setMagicLinkSentTo(magicLinkEmail);
             } else {
@@ -253,7 +268,7 @@ export function LoginClient({
             )}
 
             {tab === 'password' ? (
-                <form method="post" onSubmit={handleSubmit} className="space-y-4">
+                <form ref={formRef} method="post" onSubmit={handleSubmit} className="space-y-4">
                     {showResetSuccess && <PasswordResetSuccessMessage />}
 
                     {error && (
@@ -300,7 +315,7 @@ export function LoginClient({
 
                     <Button
                         type="submit"
-                        disabled={isPending}
+                        disabled={!isPageReady || isPending}
                         loading={isPending}
                         fullWidth
                         className="bg-primary hover:bg-primary-hover"
@@ -315,7 +330,7 @@ export function LoginClient({
                                     <div className="w-full border-t border-border dark:border-border-dark" />
                                 </div>
                                 <div className="relative flex justify-center text-sm">
-                                    <span className="bg-background dark:bg-background-dark px-2 text-text-muted dark:text-text-muted-dark">
+                                    <span className="bg-background dark:bg-surface-dark px-2 text-text-muted dark:text-text-muted-dark">
                                         {t('socialLogin.divider')}
                                     </span>
                                 </div>
@@ -339,6 +354,7 @@ export function LoginClient({
                 </form>
             ) : (
                 <form
+                    ref={formRef}
                     method="post"
                     onSubmit={handleMagicLinkSubmit}
                     data-testid="magic-link-form"
@@ -392,7 +408,7 @@ export function LoginClient({
 
                             <Button
                                 type="submit"
-                                disabled={isPending}
+                                disabled={!isPageReady || isPending}
                                 loading={isPending}
                                 fullWidth
                                 data-testid="magic-link-submit"
@@ -412,7 +428,7 @@ export function LoginClient({
                                     <div className="w-full border-t border-border dark:border-border-dark" />
                                 </div>
                                 <div className="relative flex justify-center text-sm">
-                                    <span className="bg-background dark:bg-background-dark px-2 text-text-muted dark:text-text-muted-dark">
+                                    <span className="bg-background dark:bg-surface-dark px-2 text-text-muted dark:text-text-muted-dark">
                                         {t('socialLogin.divider')}
                                     </span>
                                 </div>

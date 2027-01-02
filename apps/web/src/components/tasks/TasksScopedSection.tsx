@@ -1,13 +1,28 @@
 import { ListChecks, Plus } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import type { TasksWithStatus } from '@/lib/api/scoped-tasks';
 import type { Task } from '@/lib/api/tasks';
 import type { TaskScopeKey } from '@/lib/api/tasks.shared';
 import type { WorkRunsSummary } from '@/lib/api/types-only';
+import { countTasks, type TaskCounts } from '@/lib/task-counts';
+import { percentText } from '@/lib/utils/number-text';
 import { WorkRunsSummaryBadges } from '@/components/works/detail/WorkRunsSummaryBadges';
 import { AddExistingTaskButton } from './AddExistingTaskButton';
 import { TasksList } from './TasksList';
+
+type SectionTranslator = ReturnType<typeof useTranslations<'dashboard.tasksPage.scopedSection'>>;
+
+function openTasksSummary(t: SectionTranslator, openCount: number, totalCount: number): string {
+    if (openCount > 0) {
+        return t('openCount', { count: openCount });
+    }
+    if (totalCount === 0) {
+        return t('noneYet');
+    }
+    return t('allComplete');
+}
 
 /**
  * Tasks feature — Phase 14.3-14.5.
@@ -20,12 +35,21 @@ import { TasksList } from './TasksList';
  */
 export function TasksScopedSection({
     tasks,
+    total = tasks.length,
+    counts = countTasks(tasks),
+    withStatus = null,
     scopeLabel,
     scopeId,
     runsSummary = null,
     canFileTasks = true,
 }: {
     tasks: Task[];
+    /** Every Task of the scope, those not in `tasks` included. */
+    total?: number;
+    /** Of every Task of the scope; null when they could not be read. */
+    counts?: TaskCounts | null;
+    /** The answer to the status filter of the list, when `tasks` cannot answer it alone. */
+    withStatus?: TasksWithStatus | null;
     scopeLabel: 'Work' | 'Mission' | 'Idea';
     scopeId: string;
     /** Wave 4 M4 — per-Work AgentRun summary counts (Work scope only). */
@@ -41,43 +65,51 @@ export function TasksScopedSection({
     // Shared with `AddExistingTaskButton` next to it in the header: the
     // two CTAs sit side by side, so they have to speak the same language.
     const t = useTranslations('dashboard.tasksPage.scopedSection');
-    const doneCount = tasks.filter((task) => task.status === 'done').length;
-    const openCount = tasks.filter((task) => !['done', 'cancelled'].includes(task.status)).length;
-    const progressPct = tasks.length > 0 ? Math.round((doneCount / tasks.length) * 100) : 0;
+    const tTasks = useTranslations('dashboard.tasksPage');
+    const locale = useLocale();
+    const showsProgress = counts !== null && total > 0;
+    const doneCount = counts?.done ?? 0;
+    const progressPct = showsProgress ? Math.round((doneCount / total) * 100) : 0;
     const scopeParam: TaskScopeKey =
         scopeLabel === 'Work' ? 'workId' : scopeLabel === 'Mission' ? 'missionId' : 'ideaId';
+    const scopeText = t(`scopes.${scopeParam}`);
+    const subtitle = counts
+        ? `${openTasksSummary(t, counts.open, total)} · ${scopeText}`
+        : scopeText;
     const newTaskHref = `${ROUTES.DASHBOARD_TASK_NEW}?${scopeParam}=${encodeURIComponent(scopeId)}`;
 
     return (
         <div className="space-y-5">
             {/* ── Section header ───────────────────────────────────────────── */}
-            <div className="flex items-start justify-between gap-3">
-                <div className="flex items-start gap-3 min-w-0">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-1 basis-60 items-start gap-3">
                     <div className="shrink-0 w-9 h-9 rounded-lg bg-info/10 border border-info/20 flex items-center justify-center">
                         <ListChecks className="w-4 h-4 text-info" />
                     </div>
                     <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                             <h2 className="text-base font-semibold text-text dark:text-text-dark">
-                                Tasks
+                                {tTasks('title')}
                             </h2>
-                            {tasks.length > 0 && (
+                            {showsProgress && (
                                 <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full border border-border dark:border-border-dark text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-surface-secondary-dark">
-                                    <span className="text-success font-semibold">{doneCount}</span>
-                                    <span>/</span>
-                                    <span>{tasks.length}</span>
-                                    <span>done</span>
+                                    {t.rich('doneOfTotal', {
+                                        done: doneCount,
+                                        total,
+                                        pair: (chunks) => <bdi dir="ltr">{chunks}</bdi>,
+                                        strong: (chunks) => (
+                                            <span className="text-success font-semibold">
+                                                {chunks}
+                                            </span>
+                                        ),
+                                    })}
                                 </span>
                             )}
                             {/* Wave 4 M4 — per-Work fleet summary chips. */}
                             {runsSummary && <WorkRunsSummaryBadges summary={runsSummary} />}
                         </div>
                         <p className="text-xs text-text-secondary dark:text-text-secondary-dark mt-0.5">
-                            {openCount > 0
-                                ? `${openCount} open task${openCount !== 1 ? 's' : ''} · ${scopeLabel}-scoped`
-                                : tasks.length === 0
-                                  ? `No tasks yet · ${scopeLabel}-scoped`
-                                  : `All tasks complete · ${scopeLabel}-scoped`}
+                            {subtitle}
                         </p>
                     </div>
                 </div>
@@ -87,7 +119,7 @@ export function TasksScopedSection({
                     what a scope wants was raised elsewhere long before the
                     scope existed. "Add existing" opens a picker of it. */}
                 {canFileTasks && (
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2">
                         <AddExistingTaskButton scopeKey={scopeParam} scopeId={scopeId} />
                         <Link
                             href={newTaskHref}
@@ -101,7 +133,7 @@ export function TasksScopedSection({
             </div>
 
             {/* ── Progress bar ─────────────────────────────────────────────── */}
-            {tasks.length > 0 && (
+            {showsProgress && (
                 <div className="flex items-center gap-3 mt-6">
                     <div className="flex-1 h-0.5 bg-surface-secondary dark:bg-surface-secondary-dark rounded-full overflow-hidden">
                         <div
@@ -110,7 +142,7 @@ export function TasksScopedSection({
                         />
                     </div>
                     <span className="text-[11px] font-medium tabular-nums text-text-muted dark:text-text-muted-dark shrink-0">
-                        {progressPct}%
+                        {percentText(progressPct, locale)}
                     </span>
                 </div>
             )}
@@ -121,7 +153,12 @@ export function TasksScopedSection({
             {/* ── Tasks list ───────────────────────────────────────────────── */}
             {/* `scope` turns on the per-row detach — the inverse of the
                 "Add existing" button above, and only meaningful here. */}
-            <TasksList tasks={tasks} scope={{ key: scopeParam, id: scopeId }} />
+            <TasksList
+                tasks={tasks}
+                total={total}
+                withStatus={withStatus}
+                scope={{ key: scopeParam, id: scopeId }}
+            />
         </div>
     );
 }

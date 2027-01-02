@@ -3,6 +3,7 @@ import {
     type ComputerStateResolution,
     type FleetNodeView,
     type NeedsALookItem,
+    type NeedsALookMessage,
 } from '@ever-works/contracts';
 import type { NeedsALookContext, NeedsALookProducer } from '../needs-a-look.producer';
 import {
@@ -29,6 +30,26 @@ function throttledTitle(state: ComputerStateResolution): string {
         return `Pausing new work — free disk is below its floor (${formatBinaryBytes(value)} of ${formatBinaryBytes(limit)})`;
     }
     return reason ? `Pausing new work — ${reason}` : 'Pausing new work';
+}
+
+function throttledMessage(state: ComputerStateResolution): NeedsALookMessage {
+    const { dimension, value, limit, reason } = state.params;
+    if (value !== undefined && limit !== undefined) {
+        switch (dimension) {
+            case 'cpu':
+                return { code: 'cpu-above-ceiling', facts: { value, limit } };
+            case 'memory':
+                return { code: 'memory-above-ceiling', facts: { valueMb: value, limitMb: limit } };
+            case 'disk':
+                return {
+                    code: 'disk-below-floor',
+                    facts: { freeBytes: value, floorBytes: limit },
+                };
+            default:
+                break;
+        }
+    }
+    return { code: 'work-paused', facts: { reason } };
 }
 
 /**
@@ -73,6 +94,10 @@ export function nodeThrottledItems(
                         ? `Waiting for model limits to reset — the first, ${cliDisplayName(provider)}, at ${formatUtcInstant(until)}`
                         : `Waiting for ${cliDisplayName(provider)}'s limit to reset at ${formatUtcInstant(until)}`,
                 detail: throttle?.reason ?? '',
+                message: {
+                    code: count > 1 ? 'model-limits' : 'model-limit',
+                    facts: { provider: cliDisplayName(provider), until },
+                },
                 action: {
                     label: count > 1 ? 'Clear limits now' : 'Clear limit now',
                     command: CLEAR_MODEL_THROTTLE_COMMAND,
@@ -92,6 +117,7 @@ export function nodeThrottledItems(
                 kind: 'node-throttled',
                 title: throttledTitle(state),
                 detail: state.params.dimension ? (node.workerStateReason ?? '') : '',
+                message: throttledMessage(state),
                 action: { label: 'Change limits', route: CHANGE_LIMITS_ROUTE },
                 since: firstInstant(context.now, node.workerStateChangedAt, node.lastHeartbeatAt),
             });

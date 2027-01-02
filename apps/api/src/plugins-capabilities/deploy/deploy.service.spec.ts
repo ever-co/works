@@ -170,6 +170,9 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
 
         const websiteUpdateService = {
             updateRepository: jest.fn().mockResolvedValue(undefined),
+            updateDeployWorkflows: jest.fn().mockResolvedValue(true),
+            addMissingStartFile: jest.fn().mockResolvedValue({ added: [], isFilled: false }),
+            makeTemplateBranchDefault: jest.fn().mockResolvedValue(undefined),
         };
 
         const websiteTemplateResolver = {
@@ -403,7 +406,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             },
         });
 
-        const result = await service.deploy('work-1', 'user-1', {});
+        await service.deploy('work-1', 'user-1', {});
 
         const { dispatches } = captureCalls(githubPlugin);
         const workflows = dispatches.map((d: any) => d.workflow);
@@ -491,7 +494,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
                 },
             );
 
-        it('detects a missing workflow (null answer) and syncs the template before dispatching', async () => {
+        it('adds only the missing start file before it dispatches', async () => {
             let present: readonly string[] = [];
             const getFileContent = contractGetFileContent(() => present);
             const { service, githubPlugin, websiteUpdateService } = buildService({
@@ -502,28 +505,94 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
                 },
                 githubPluginOverrides: { getFileContent },
             });
-            websiteUpdateService.updateRepository.mockImplementation(async () => {
+            websiteUpdateService.addMissingStartFile.mockImplementation(async () => {
                 present = ['deploy_k8s.yaml'];
+                return { added: ['.github/workflows/deploy_k8s.yaml'], isFilled: false };
             });
             jest.spyOn(service as any, 'delay').mockResolvedValue(undefined);
+            const triggerCommit = jest.spyOn(service as any, 'createTriggerCommit');
 
             const result = await service.deploy('work-1', 'user-1', {});
 
             expect(result.dispatched).toBe(true);
-            // The doomed first dispatch is skipped: the repository is synced
-            // first, then the workflow is dispatched exactly once.
-            expect(websiteUpdateService.updateRepository).toHaveBeenCalledTimes(1);
-            expect(githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
-            expect(websiteUpdateService.updateRepository.mock.invocationCallOrder[0]).toBeLessThan(
-                githubPlugin.dispatchWorkflow.mock.invocationCallOrder[0],
+            expect(result.addedStartFiles).toEqual(['.github/workflows/deploy_k8s.yaml']);
+            // The pages somebody wrote stay: the full update of the template would replace them.
+            expect(websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+            expect(websiteUpdateService.addMissingStartFile).toHaveBeenCalledWith(
+                expect.objectContaining({ id: 'work-1' }),
+                expect.anything(),
+                { branch: 'main', workflowFiles: ['deploy_k8s.yaml'] },
             );
+            expect(triggerCommit).not.toHaveBeenCalled();
+            // The doomed first dispatch is skipped: the file is added first, then the
+            // workflow is dispatched exactly once.
+            expect(githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
+            const addedAt = websiteUpdateService.addMissingStartFile.mock.invocationCallOrder[0];
+            expect(addedAt).toBeLessThan(githubPlugin.dispatchWorkflow.mock.invocationCallOrder[0]);
             for (const call of getFileContent.mock.calls) {
                 expect(call[3]).toBe('main');
                 expect(call[4]).toBe('gh-token');
             }
         });
 
-        it('stops without dispatching when the synced repository still lacks every workflow', async () => {
+        it('says that the start file could not be added, and leaves the pages alone', async () => {
+            const getFileContent = contractGetFileContent(() => []);
+            const { service, githubPlugin, websiteUpdateService, deploymentRepository } =
+                buildService({
+                    plugin: {
+                        id: 'k8s',
+                        getWorkflowFilenames: () => ['deploy_k8s.yaml'],
+                        getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+                    },
+                    githubPluginOverrides: { getFileContent },
+                });
+            websiteUpdateService.addMissingStartFile.mockRejectedValue(
+                new Error('protected branch hook declined'),
+            );
+            jest.spyOn(service as any, 'delay').mockResolvedValue(undefined);
+
+            const result = await service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: {
+                    reason: 'start-file-not-added',
+                    detail: 'protected branch hook declined',
+                },
+            });
+            expect(websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+            expect(githubPlugin.dispatchWorkflow).not.toHaveBeenCalled();
+            expect(deploymentRepository.markTerminal).toHaveBeenCalledWith(
+                expect.any(String),
+                'ERROR',
+                { lastError: expect.stringContaining('Your pages were not changed.') },
+            );
+        });
+
+        it('goes on when another start added the file in the meantime', async () => {
+            let present: readonly string[] = [];
+            const getFileContent = contractGetFileContent(() => present);
+            const { service, websiteUpdateService } = buildService({
+                plugin: {
+                    id: 'k8s',
+                    getWorkflowFilenames: () => ['deploy_k8s.yaml'],
+                    getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+                },
+                githubPluginOverrides: { getFileContent },
+            });
+            websiteUpdateService.addMissingStartFile.mockImplementation(async () => {
+                present = ['deploy_k8s.yaml'];
+                throw new Error('the branch moved on');
+            });
+            jest.spyOn(service as any, 'delay').mockResolvedValue(undefined);
+
+            const result = await service.deploy('work-1', 'user-1', {});
+
+            expect(result.dispatched).toBe(true);
+            expect(result.addedStartFiles).toBeUndefined();
+        });
+
+        it('stops without dispatching when the template has no start file for the provider', async () => {
             const getFileContent = contractGetFileContent(() => []);
             const { service, githubPlugin, websiteUpdateService } = buildService({
                 plugin: {
@@ -537,8 +606,11 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
 
             const result = await service.deploy('work-1', 'user-1', {});
 
-            expect(result.dispatched).toBe(false);
-            expect(websiteUpdateService.updateRepository).toHaveBeenCalledTimes(1);
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'start-file-unknown' },
+            });
+            expect(websiteUpdateService.updateRepository).not.toHaveBeenCalled();
             expect(githubPlugin.dispatchWorkflow).not.toHaveBeenCalled();
         });
 
@@ -602,12 +674,188 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
         );
     });
 
+    describe('a start GitHub refuses while the deploy workflow is there', () => {
+        const refusal = (status: number, message: string) =>
+            Object.assign(new Error(message), { status });
+
+        const buildRefused = (refusals: Error[]) => {
+            const built = buildService({
+                plugin: {
+                    id: 'k8s',
+                    getWorkflowFilenames: () => ['deploy_k8s.yaml'],
+                    getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+                },
+                githubPluginOverrides: {
+                    getFileContent: jest
+                        .fn()
+                        .mockResolvedValue({ content: 'name: deploy', encoding: 'utf-8' }),
+                },
+            });
+            for (const error of refusals) {
+                built.githubPlugin.dispatchWorkflow.mockRejectedValueOnce(error);
+            }
+            jest.spyOn(built.service as any, 'delay').mockResolvedValue(undefined);
+            const triggerCommit = jest
+                .spyOn(built.service as any, 'createTriggerCommit')
+                .mockResolvedValue(undefined);
+            return { ...built, triggerCommit };
+        };
+        const always = (error: Error) => Array.from({ length: 10 }, () => error);
+
+        it.each([
+            [401, 'Bad credentials', 'permission'],
+            [403, 'Resource not accessible by integration', 'permission'],
+            [403, 'You have exceeded a secondary rate limit', 'rate-limit'],
+            [429, 'Too many requests', 'rate-limit'],
+        ])(
+            'leaves the website alone after a %i (%s) and says why',
+            async (status, text, reason) => {
+                const built = buildRefused(always(refusal(status, text)));
+
+                const result = await built.service.deploy('work-1', 'user-1', {});
+
+                expect(result).toMatchObject({ dispatched: false, refusal: { reason } });
+                expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+                expect(built.websiteUpdateService.updateDeployWorkflows).not.toHaveBeenCalled();
+                expect(built.triggerCommit).not.toHaveBeenCalled();
+                expect(built.githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
+                expect(built.deploymentRepository.markTerminal).toHaveBeenCalledWith(
+                    'deployment-1',
+                    'ERROR',
+                    { lastError: expect.stringContaining('Your pages were not changed') },
+                );
+            },
+        );
+
+        it('tries again after a 500 without touching the website', async () => {
+            const built = buildRefused([refusal(500, 'Server error')]);
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result.dispatched).toBe(true);
+            expect(built.githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(2);
+            expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+            expect(built.triggerCommit).not.toHaveBeenCalled();
+        });
+
+        it('gives up on a GitHub that stays away, the website as it was', async () => {
+            const built = buildRefused(always(new Error('connect ECONNREFUSED')));
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'unavailable' },
+            });
+            expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+        });
+
+        it('brings only the deploy workflow up to date after a 422, then starts', async () => {
+            const built = buildRefused([refusal(422, 'Unexpected inputs provided')]);
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result.dispatched).toBe(true);
+            expect(built.websiteUpdateService.updateDeployWorkflows).toHaveBeenCalledWith(
+                built.work,
+                built.work.user,
+                { branch: 'main', workflowFiles: ['deploy_k8s.yaml'] },
+            );
+            expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+        });
+
+        it('says so when GitHub refuses a workflow that is already up to date', async () => {
+            const built = buildRefused(always(refusal(422, 'Unexpected inputs provided')));
+            built.websiteUpdateService.updateDeployWorkflows.mockResolvedValue(false);
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'workflow-rejected' },
+            });
+            expect(built.githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
+            expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+        });
+
+        it('leaves a workflow alone that is only switched off', async () => {
+            const text = "Cannot trigger a 'workflow_dispatch' on a disabled workflow";
+            const built = buildRefused(always(refusal(422, text)));
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'workflow-rejected' },
+            });
+            expect(built.websiteUpdateService.updateDeployWorkflows).not.toHaveBeenCalled();
+            expect(built.githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
+        });
+
+        it('answers with the refusal when the workflow cannot be brought up to date', async () => {
+            const built = buildRefused(always(refusal(422, 'Unexpected inputs provided')));
+            built.websiteUpdateService.updateDeployWorkflows.mockRejectedValue(
+                new Error('push rejected'),
+            );
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'workflow-rejected' },
+            });
+            expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+        });
+
+        it('helps GitHub find a workflow that is there, without the template', async () => {
+            const built = buildRefused([refusal(404, 'Not Found')]);
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result.dispatched).toBe(true);
+            expect(built.triggerCommit).toHaveBeenCalledTimes(1);
+            expect(built.websiteUpdateService.makeTemplateBranchDefault).toHaveBeenCalledTimes(1);
+            expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+        });
+
+        it("commits nothing after a 404 when the repository is not this Work's", async () => {
+            const built = buildRefused(always(refusal(404, 'Not Found')));
+            built.websiteUpdateService.makeTemplateBranchDefault.mockRejectedValue(
+                new Error('the website of another Work'),
+            );
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'workflow-not-found' },
+            });
+            expect(built.triggerCommit).not.toHaveBeenCalled();
+            expect(built.githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
+        });
+
+        it('adds the start file when the 404 means that the workflow is missing', async () => {
+            const built = buildRefused([refusal(404, 'Not Found')]);
+            // Not readable at first, then readable and missing, then there once it was added.
+            const plugin: Record<string, unknown> = built.githubPlugin;
+            const getFileContent = plugin.getFileContent as jest.Mock;
+            getFileContent.mockRejectedValueOnce(refusal(500, 'Server error'));
+            getFileContent.mockResolvedValueOnce(null);
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result.dispatched).toBe(true);
+            expect(built.websiteUpdateService.addMissingStartFile).toHaveBeenCalledTimes(1);
+            expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+        });
+    });
+
     it('falls back to deploy_prod.yaml for plugins without getWorkflowFilenames', async () => {
         const { service, githubPlugin } = buildService({
             plugin: { id: 'legacy' },
         });
 
-        const result = await service.deploy('work-1', 'user-1', {});
+        await service.deploy('work-1', 'user-1', {});
 
         const { dispatches } = captureCalls(githubPlugin);
         expect(dispatches.map((d: any) => d.workflow)).toEqual(['deploy_prod.yaml']);
@@ -641,6 +889,38 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
         expect(dispatches[0].inputs).toEqual(
             expect.objectContaining({ environment: 'production', commit_sha: 'abc123' }),
         );
+    });
+
+    it('records the newest commit of the branch, without sending it with the start', async () => {
+        const { service, githubPlugin, gitFacade, deploymentRepository } = buildService({
+            plugin: { id: 'legacy' },
+        });
+        const newest = 'c'.repeat(40);
+        Object.assign(gitFacade, { getLatestCommit: jest.fn().mockResolvedValue({ sha: newest }) });
+        Object.assign(deploymentRepository, { update: jest.fn().mockResolvedValue(undefined) });
+
+        await service.deploy('work-1', 'user-1');
+
+        expect((deploymentRepository as any).update).toHaveBeenCalledWith('deployment-1', {
+            commitSha: newest,
+        });
+        const { dispatches } = captureCalls(githubPlugin);
+        expect(dispatches[0].inputs).not.toHaveProperty('commit_sha');
+    });
+
+    it('starts as before when the newest commit cannot be read', async () => {
+        const { service, gitFacade, deploymentRepository } = buildService({
+            plugin: { id: 'legacy' },
+        });
+        Object.assign(gitFacade, {
+            getLatestCommit: jest.fn().mockRejectedValue(new Error('no answer')),
+        });
+        Object.assign(deploymentRepository, { update: jest.fn() });
+
+        const result = await service.deploy('work-1', 'user-1');
+
+        expect(result.dispatched).toBe(true);
+        expect((deploymentRepository as any).update).not.toHaveBeenCalled();
     });
 
     it('pushes plugin.getDeploymentSecrets() entries as GitHub Actions secrets', async () => {
@@ -2095,6 +2375,26 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
         expect(event.payload.providerName).toBe('kubernetes');
     });
 
+    it('names the deployment row it created in DeploymentDispatchedEvent', async () => {
+        const { service, eventEmitter, deploymentRepository } = buildService({
+            plugin: {
+                id: 'k8s',
+                providerName: 'kubernetes',
+                getWorkflowFilenames: () => ['deploy_k8s.yaml'],
+                getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+            },
+        });
+        deploymentRepository.create.mockResolvedValueOnce({ id: 'deployment-7' });
+
+        const result = await service.deploy('work-1', 'user-1', {});
+
+        const emitCall = eventEmitter.emit.mock.calls.find(
+            (c: any[]) => c[0] === 'deployment.dispatched',
+        );
+        expect(emitCall?.[1].payload.deploymentId).toBe('deployment-7');
+        expect(result.deploymentId).toBe('deployment-7');
+    });
+
     it('does not emit DeploymentDispatchedEvent when dispatch fails entirely', async () => {
         const { service, githubPlugin, eventEmitter } = buildService({
             plugin: {
@@ -3011,6 +3311,48 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             await service.deploy('work-1', 'user-1', {});
 
             expect(githubPlugin.dispatchWorkflow).toHaveBeenCalled();
+        });
+    });
+
+    describe('batch deploy of a shared Work', () => {
+        it("deploys with the owner's credentials when a team member asks, as the single route does", async () => {
+            const { service, work, deployFacade, deploymentRepository } = buildService({
+                plugin: {
+                    id: 'vercel',
+                    getWorkflowFilenames: () => ['deploy_vercel.yaml'],
+                    getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+                },
+            });
+            Object.assign(work, { userId: 'user-1' });
+
+            await service.deployBatch([{ workId: 'work-1' }] as never, 'member-2');
+
+            expect(deployFacade.getPluginAndTokenAndSettings).toHaveBeenCalledWith({
+                userId: 'user-1',
+                workId: 'work-1',
+            });
+            expect(deploymentRepository.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    triggeredByUserId: 'user-1',
+                    requestedByUserId: 'member-2',
+                }),
+            );
+        });
+
+        it('names nobody on a deploy the platform starts by itself', async () => {
+            const { service, deploymentRepository } = buildService({
+                plugin: {
+                    id: 'vercel',
+                    getWorkflowFilenames: () => ['deploy_vercel.yaml'],
+                    getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+                },
+            });
+
+            await service.deploy('work-1', 'user-1', {});
+
+            expect(deploymentRepository.create).toHaveBeenCalledWith(
+                expect.objectContaining({ requestedByUserId: null }),
+            );
         });
     });
 
@@ -4022,6 +4364,101 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             );
             await expect(service.describeDeploy('work-1', 'user-1')).resolves.toMatchObject({
                 target: 'cloudflare:platform',
+            });
+        });
+
+        describe('describeCloudflareHostname (the hostname a deploy publishes, with no side effect)', () => {
+            const memberZonePlugin = () => {
+                const plugin = cloudflarePlugin();
+                plugin.getDeploymentSecrets.mockResolvedValue({
+                    CLOUDFLARE_ACCOUNT_ID: 'a'.repeat(32),
+                    CLOUDFLARE_WORKER_NAME: 'ew-crm',
+                    CLOUDFLARE_HOSTNAME: 'crm.acme.dev',
+                });
+                return plugin;
+            };
+
+            it('names the member’s own zone, from the settings the deploy hands the plugin', async () => {
+                const plugin = memberZonePlugin();
+                const built = buildService({
+                    plugin,
+                    deployProvider: 'cloudflare',
+                    token: 'cf-member-token',
+                    settings: { accountId: 'a'.repeat(32), zoneName: 'acme.dev' },
+                });
+                (built.work as any).managedSubdomain = 'crm';
+
+                await expect(
+                    built.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBe('crm.acme.dev');
+
+                expect(built.deployFacade.getPluginAndTokenAndSettings).toHaveBeenCalledWith({
+                    userId: 'owner-1',
+                    workId: 'work-1',
+                });
+                expect(plugin.getDeploymentSecrets).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        zoneName: 'acme.dev',
+                        managedSubdomain: 'crm',
+                        platformManaged: false,
+                    }),
+                );
+                expect(built.githubPlugin.setActionSecret).not.toHaveBeenCalled();
+                expect(built.githubPlugin.dispatchWorkflow).not.toHaveBeenCalled();
+                expect(built.deploymentRepository.create).not.toHaveBeenCalled();
+                expect(built.subdomainAllocator.allocate).not.toHaveBeenCalled();
+                expect(built.workRepository.update).not.toHaveBeenCalled();
+            });
+
+            it('is null before a label is allocated, and for another provider', async () => {
+                const unallocated = buildService({
+                    plugin: memberZonePlugin(),
+                    deployProvider: 'cloudflare',
+                    token: 'cf-member-token',
+                });
+                await expect(
+                    unallocated.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBeNull();
+                expect(unallocated.subdomainAllocator.allocate).not.toHaveBeenCalled();
+
+                const vercel = buildService({
+                    plugin: memberZonePlugin(),
+                    deployProvider: 'vercel',
+                });
+                (vercel.work as any).managedSubdomain = 'crm';
+                await expect(
+                    vercel.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBeNull();
+            });
+
+            it('is null when the deploy context cannot be resolved', async () => {
+                const missing = buildService({
+                    plugin: memberZonePlugin(),
+                    deployProvider: 'cloudflare',
+                });
+                missing.deployFacade.getPluginAndTokenAndSettings.mockRejectedValue(
+                    new Error('No deploy credentials'),
+                );
+                await expect(
+                    missing.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBeNull();
+
+                // The platform token on a repository outside the Ever Works orgs: the deploy refuses it.
+                const refused = buildService({
+                    plugin: memberZonePlugin(),
+                    deployProvider: 'cloudflare',
+                    token: 'cf-platform-token',
+                    websiteOwner: 'acme',
+                });
+                (refused.work as any).managedSubdomain = 'crm';
+                const resolved = await refused.deployFacade.getPluginAndTokenAndSettings();
+                refused.deployFacade.getPluginAndTokenAndSettings.mockResolvedValue({
+                    ...resolved,
+                    settingSources: { apiToken: 'env' },
+                });
+                await expect(
+                    refused.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBeNull();
             });
         });
     });

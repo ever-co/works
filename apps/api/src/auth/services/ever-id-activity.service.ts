@@ -1,11 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { ActivityLogService } from '@ever-works/agent/activity-log';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
+import type { EmailLocale } from '../../mail/email-locale';
 
 /** The request facts every sign-in row carries, as the other sign-in rows do (FR-49). */
 export interface EverIdRequestContext {
     ipAddress: string | null;
     userAgent: string | null;
+    /** The language of the web page the request came from; never written to the Activity rows. */
+    locale?: EmailLocale | null;
 }
 
 /**

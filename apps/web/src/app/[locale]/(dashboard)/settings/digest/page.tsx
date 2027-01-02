@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { digestAPI, type DigestSettingsResponse } from '@/lib/api/digest';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { DigestSettings } from '@/components/settings/DigestSettings';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,7 +39,7 @@ export default async function DigestSettingsPage() {
         initialSettings = await digestAPI.getSettings();
     } catch (error) {
         initialSettings = fallbackSettings();
-        loadError = error instanceof Error ? error.message : 'Failed to load digest settings';
+        loadError = await loadErrorText(error);
     }
 
     return <DigestSettings initialSettings={initialSettings} loadError={loadError} />;

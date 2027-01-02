@@ -2,11 +2,14 @@
 
 import { AuthUser } from '@/lib/auth';
 import React, { Suspense, useState, useCallback, useRef, useEffect, useMemo } from 'react';
-import { ChevronRight } from 'lucide-react';
-import { useTranslations } from 'next-intl';
 import DashboardToasts from './toasts';
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import {
+    screenIsDesktop,
+    toggledSidebarOpen,
+    type SidebarOpenState,
+} from '@/components/dashboard/sidebar-open';
 import { Footer } from '@/components/footer';
 import { HelpDrawer, type HelpDrawerTab } from '@/components/dashboard/HelpDrawer';
 import { HelpCenterProvider } from '@/components/help/HelpCenterProvider';
@@ -20,6 +23,7 @@ import {
     useCommandPalette,
 } from '@/components/command-palette/CommandPaletteProvider';
 import { WhatsNewPanel } from '@/components/whats-new/WhatsNewPanel';
+import { WhatsNewUnreadContext } from '@/components/whats-new/whats-new-unread-context';
 import { ChatProvider } from '@/components/ai/ChatProvider';
 import {
     ChatPanel,
@@ -45,6 +49,7 @@ import {
 import { useKeyboardShortcuts } from '@/lib/hooks/use-keyboard-shortcuts';
 import { ConnectGithubModal } from '@/components/auth/connect-github-modal';
 import { BackgroundActivityProvider } from '@/lib/hooks/use-background-activity';
+import { useBringBackChecklist } from '@/components/get-started/use-bring-back-checklist';
 import { EverWorksOnboardingWizard } from '@/components/onboarding/EverWorksOnboardingWizard';
 import { PostHogIdentify } from '@/components/posthog/PostHogIdentify';
 import { computeStepList } from '@/components/onboarding/useOnboardingFlow';
@@ -56,19 +61,33 @@ import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import type { ApiVersion } from '@/lib/api/version';
+import type { PendingTermsNotice } from '@/lib/api/terms';
 import { DemoErrorToaster } from '@/components/demo/DemoErrorToaster';
 import { DemoSignUpUrlContext } from '@/lib/demo/demo-sign-up-url';
 import { ChatRetentionContext, type ChatRetention } from '@/lib/ai/chat-disclosure';
 import { DemoStrip, type DemoStripProps } from '@/components/demo/DemoStrip';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { AnonymousAccountContext } from '@/lib/anonymous/anonymous-account-context';
+import { AccountRequiredToaster } from '@/components/anonymous/AccountRequiredToaster';
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 import { JobRuntimeDegradedBanner } from '@/components/dashboard/JobRuntimeDegradedBanner';
-import { LicenceMembersNotice } from '@/components/dashboard/LicenceMembersNotice';
+import { ModelAccountHealthBanner } from '@/components/dashboard/ModelAccountHealthBanner';
+import { TermsUpdateNotice } from '@/components/dashboard/TermsUpdateNotice';
 import { connectSuggestionOf } from '@/lib/ever-platform/licence-suggestions';
 import type { EverLicenceSummaryView } from '@ever-works/contracts';
 import { ScrollTopOnNavigate } from '@/components/dashboard/ScrollTopOnNavigate';
+import {
+    offersSetupWizard,
+    opensSetupWizard,
+} from '@/components/onboarding/setup-wizard-visibility';
 import { FleetHubFlagProvider } from '@/components/fleet/FleetHubFlagProvider';
+
+/** Where the setup wizard starts when it is opened by hand and its state could not be read. */
+const UNREAD_ONBOARDING_STATE: OnboardingStateResponse = {
+    completedAt: null,
+    dismissedAt: null,
+    state: ONBOARDING_DEFAULT_STATE,
+};
 
 interface DashboardLayoutClientProps {
     user: AuthUser;
@@ -82,14 +101,16 @@ interface DashboardLayoutClientProps {
     initialChatOpen?: boolean | null;
     initialSidebarCollapsed?: boolean;
     hasGithubConnected?: boolean;
-    onboardingTotalWorks: number;
+    /** How many Works the person has; `null` when they could not be counted. */
+    onboardingTotalWorks: number | null;
     onboardingPlugins: UserPlugin[];
     initialOnboardingConnections: Record<
         string,
         OAuthConnectionInfo | GitProviderConnectionInfo | null
     >;
     initialOnboardingDeviceAuthStatuses: Record<string, PluginDeviceAuthStatus | null>;
-    initialOnboardingState: OnboardingStateResponse;
+    /** What the person did with the setup wizard before; `null` when that could not be read. */
+    initialOnboardingState: OnboardingStateResponse | null;
     initialOnboardingCatalog: OnboardingCatalogResponse;
     /** Build/release identity of the API, fetched once in the server layout. */
     apiVersion?: ApiVersion | null;
@@ -111,6 +132,8 @@ interface DashboardLayoutClientProps {
     licenceSummary?: EverLicenceSummaryView | null;
     /** What's new (AW-14) — unread product changelog entries; null = unknown (no badge). */
     changelogUnreadCount?: number | null;
+    /** New Terms of Service this person has not accepted; null = nothing to tell them. */
+    termsNotice?: PendingTermsNotice;
     /**
      * APW-11 — whether this installation (and this person) has the App Launcher
      * at all. Computed once in the server layout by
@@ -179,6 +202,7 @@ export function DashboardLayoutClient({
     saveAccountStrip = null,
     licenceSummary = null,
     changelogUnreadCount = null,
+    termsNotice = null,
     appLauncherEnabled = false,
     fleetHubEnabled = false,
     fleetMachineFactsEnabled = false,
@@ -187,24 +211,28 @@ export function DashboardLayoutClient({
     fleetUsageEnabled = false,
     fleetActionsRunnersEnabled = false,
 }: DashboardLayoutClientProps) {
-    const tChat = useTranslations('dashboard.aiChat');
     // Platform demo mode: the sign-up host the chat panel's demo error messages name.
     const demoSignUpUrl = demoStrip?.signUpUrl ?? null;
     // Ever SI's disclosure line (A7): a temporary account or a demo workspace
     // loses its conversations with it.
     const chatRetention: ChatRetention =
         demoStrip !== null || saveAccountStrip !== null ? 'temporary' : 'kept';
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState<SidebarOpenState>(null);
     const [helpOpen, setHelpOpen] = useState(false);
     // Tab the Help drawer opens on when a palette command asks for one.
     const [helpTab, setHelpTab] = useState<HelpDrawerTab | undefined>(undefined);
     // Help centre (AW-25): the manual article a help link asked for, if any.
     const [helpTarget, setHelpTarget] = useState<string | null>(null);
+    const [helpArticleRequest, setHelpArticleRequest] = useState(0);
     // What's new (AW-14): the panel's open state mirrors `helpOpen`; the count
     // is seeded once from the server layout and then only updated from the
     // panel's own responses — no polling (spec FR-31).
     const [whatsNewOpen, setWhatsNewOpen] = useState(false);
     const [whatsNewUnread, setWhatsNewUnread] = useState<number | null>(changelogUnreadCount);
+    const whatsNewUnreadShared = useMemo(
+        () => ({ unreadCount: whatsNewUnread, setUnreadCount: setWhatsNewUnread }),
+        [whatsNewUnread],
+    );
     const [onboardingOpenManually, setOnboardingOpenManually] = useState(false);
     // Server and first client render agree on "open" when there is no choice
     // yet; the effect below then closes it in a window too narrow for it.
@@ -223,10 +251,19 @@ export function DashboardLayoutClient({
     const showsAppLauncherRail = useShowsAppLauncherRail(appLauncherEnabled);
     // The palette's "Open App Launcher" opens the drawer first when the mark is in it.
     const revealSidebar = useCallback(() => setSidebarOpen(true), []);
+    const toggleSidebar = useCallback(() => {
+        const isDesktop = screenIsDesktop();
+        setSidebarOpen((state) => toggledSidebarOpen(state, isDesktop));
+    }, []);
 
     // Server-authoritative onboarding state; mutated optimistically by the
     // wizard's own server-action calls and by close/dismiss handlers below.
-    const [onboardingState, setOnboardingState] = useState(initialOnboardingState);
+    const [onboardingState, setOnboardingState] = useState(
+        initialOnboardingState ?? UNREAD_ONBOARDING_STATE,
+    );
+    // Fixed for as long as the shell stays mounted, like the state above: a later read of the
+    // page does not fill it in.
+    const [isOnboardingStateRead] = useState(initialOnboardingState !== null);
 
     const [isMobile, setIsMobile] = useState<boolean>(false);
 
@@ -247,10 +284,13 @@ export function DashboardLayoutClient({
         onboardingTotalSteps,
     );
 
-    const isOnboardingDismissed = Boolean(onboardingState.dismissedAt);
-    const isOnboardingCompleted = Boolean(onboardingState.completedAt);
-    const shouldAutoOpenOnboarding =
-        onboardingTotalWorks === 0 && !isOnboardingDismissed && !isOnboardingCompleted;
+    const setupWizardFacts = {
+        totalWorks: onboardingTotalWorks,
+        isOnboardingRead: isOnboardingStateRead,
+        onboarding: onboardingState,
+    };
+    const shouldAutoOpenOnboarding = opensSetupWizard(setupWizardFacts);
+    const isSetupWizardOffered = offersSetupWizard(setupWizardFacts);
     const isOnboardingOpen = onboardingOpenManually || shouldAutoOpenOnboarding;
     // Track header-badge dismissal separately from wizard dismissal — both share
     // `dismissedAt` on the server, but dismissing the badge X must not require
@@ -274,12 +314,7 @@ export function DashboardLayoutClient({
         }
         setHeaderHydrated(true);
     }, [headerDismissedKey]);
-    const showOnboardingBadge =
-        headerHydrated &&
-        onboardingTotalWorks === 0 &&
-        isOnboardingDismissed &&
-        !isOnboardingCompleted &&
-        !headerDismissed;
+    const showOnboardingBadge = headerHydrated && isSetupWizardOffered && !headerDismissed;
 
     /**
      * Opens or closes Ever SI. Either way it leaves the full page: the panel
@@ -391,6 +426,16 @@ export function DashboardLayoutClient({
         },
         [openHelpAt, reportHelpOpened],
     );
+    const openHelpArticleFromPalette = useCallback(
+        (target: string) => {
+            reportHelpOpened('palette');
+            setHelpTab(undefined);
+            setHelpTarget(target);
+            setHelpArticleRequest((count) => count + 1);
+            setHelpOpen(true);
+        },
+        [reportHelpOpened],
+    );
     // A help link: open the drawer on its Manual tab at one article, in place.
     const openHelpArticle = useCallback(
         (target: string) => {
@@ -420,6 +465,7 @@ export function DashboardLayoutClient({
         [setChatOpen],
     );
     const openOnboarding = useCallback(() => setOnboardingOpenManually(true), []);
+    const bringBackChecklist = useBringBackChecklist();
     const closeOnboarding = useCallback(() => {
         setOnboardingOpenManually(false);
         // Optimistically flip dismissedAt so the badge appears and we don't
@@ -581,7 +627,7 @@ export function DashboardLayoutClient({
                                 <DashboardSidebar
                                     user={user}
                                     isOpen={sidebarOpen}
-                                    onToggle={() => setSidebarOpen(!sidebarOpen)}
+                                    onToggle={toggleSidebar}
                                     isCollapsed={sidebarCollapsed}
                                     onCollapsedChange={handleSidebarCollapsedChange}
                                     onOpenHelp={openHelpFromSidebar}
@@ -667,36 +713,19 @@ export function DashboardLayoutClient({
                                             />
                                             <div className="relative w-full h-full bg-transparent">
                                                 <div className="h-full bg-white dark:bg-surface-dark shadow-lg">
-                                                    <div className="flex items-center justify-between px-4 py-2 border-b border-border">
-                                                        <div className="text-sm font-medium">
-                                                            {tChat('panelTitle')}
-                                                        </div>
-                                                        <div className="flex items-center gap-2">
-                                                            <button
-                                                                aria-label={tChat('closeChat')}
-                                                                onClick={() => setChatOpen(false)}
-                                                                className="w-8 h-8 flex items-center justify-center rounded-md hover:bg-surface-secondary"
-                                                            >
-                                                                <ChevronRight className="w-4 h-4 rotate-180" />
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <div className="h-[calc(100%-48px)]">
-                                                        <ChatRetentionContext value={chatRetention}>
-                                                            <DemoSignUpUrlContext
-                                                                value={demoSignUpUrl}
-                                                            >
-                                                                <ChatPanel
-                                                                    open={chatOpen}
-                                                                    onClose={toggleChat}
-                                                                    style={{
-                                                                        width: '100%',
-                                                                        height: '100%',
-                                                                    }}
-                                                                />
-                                                            </DemoSignUpUrlContext>
-                                                        </ChatRetentionContext>
-                                                    </div>
+                                                    {/* The panel's own header names Ever SI and closes it. */}
+                                                    <ChatRetentionContext value={chatRetention}>
+                                                        <DemoSignUpUrlContext value={demoSignUpUrl}>
+                                                            <ChatPanel
+                                                                open={chatOpen}
+                                                                onClose={toggleChat}
+                                                                style={{
+                                                                    width: '100%',
+                                                                    height: '100%',
+                                                                }}
+                                                            />
+                                                        </DemoSignUpUrlContext>
+                                                    </ChatRetentionContext>
                                                 </div>
                                             </div>
                                         </div>
@@ -706,11 +735,14 @@ export function DashboardLayoutClient({
                                 {/* Main content — uses @container so children respond to available space, not viewport */}
                                 {/* On Ever SI's full page the page steps aside (kept
                                     mounted, so it is as it was when the panel docks). */}
+                                {/* `overflow-clip`, because a hidden overflow can still be
+                                    scrolled by a focus or a scroll into view, and no person
+                                    could bring the page back. It needs `min-w-0` to shrink. */}
                                 <div
                                     className={
                                         isChatExpanded
                                             ? 'hidden'
-                                            : 'flex-1 flex flex-col overflow-hidden @container/main'
+                                            : 'flex-1 min-w-0 flex flex-col overflow-clip @container/main'
                                     }
                                     aria-hidden={isChatExpanded || undefined}
                                 >
@@ -720,10 +752,15 @@ export function DashboardLayoutClient({
                                             <DemoStrip {...demoStrip} />
                                         </>
                                     )}
-                                    {saveAccountStrip && <SaveAccountStrip {...saveAccountStrip} />}
+                                    {saveAccountStrip && (
+                                        <>
+                                            <AccountRequiredToaster />
+                                            <SaveAccountStrip {...saveAccountStrip} />
+                                        </>
+                                    )}
                                     <DashboardHeader
                                         user={user}
-                                        onMenuClick={() => setSidebarOpen(!sidebarOpen)}
+                                        onMenuClick={toggleSidebar}
                                         isSidebarOpen={sidebarOpen}
                                         onHelpClick={openHelpFromHeader}
                                         appLauncherEnabled={appLauncherEnabled}
@@ -745,7 +782,7 @@ export function DashboardLayoutClient({
                                     />
 
                                     <main
-                                        className="relative flex-1 flex flex-col overflow-y-auto bg-white dark:bg-surface-dark min-h-0"
+                                        className="relative flex-1 flex flex-col overflow-y-auto bg-white dark:bg-surface-dark min-h-0 focus:outline-none"
                                         id="main-content"
                                     >
                                         {/* Help links (AW-25) anywhere in the page open the
@@ -754,10 +791,11 @@ export function DashboardLayoutClient({
                                             <JobRuntimeDegradedBanner
                                                 configured={jobRuntimeConfigured}
                                             />
-                                            <LicenceMembersNotice
-                                                summary={licenceSummary}
+                                            <TermsUpdateNotice
+                                                notice={termsNotice}
                                                 userId={user.id}
                                             />
+                                            <ModelAccountHealthBanner />
                                             <div className="flex-1 mx-auto w-full px-4 @sm/main:px-6 @3xl/main:px-8 py-6 @3xl/main:py-8 max-w-full @5xl/main:max-w-7xl">
                                                 <ChatPanelProvider
                                                     open={chatOpen}
@@ -766,7 +804,11 @@ export function DashboardLayoutClient({
                                                     <AnonymousAccountContext
                                                         value={saveAccountStrip}
                                                     >
-                                                        {children}
+                                                        <WhatsNewUnreadContext
+                                                            value={whatsNewUnreadShared}
+                                                        >
+                                                            {children}
+                                                        </WhatsNewUnreadContext>
                                                     </AnonymousAccountContext>
                                                 </ChatPanelProvider>
                                             </div>
@@ -787,11 +829,13 @@ export function DashboardLayoutClient({
                                 onClose={closeHelp}
                                 initialTab={helpTab}
                                 initialTarget={helpTarget}
+                                articleRequest={helpArticleRequest}
                                 onboarding={{
                                     currentStep: onboardingCurrentStep,
                                     totalSteps: onboardingTotalSteps,
                                     onOpen: openOnboarding,
                                 }}
+                                onShowChecklist={bringBackChecklist}
                             />
                             <WhatsNewPanel
                                 open={whatsNewOpen}
@@ -803,6 +847,7 @@ export function DashboardLayoutClient({
                             <CommandPalette
                                 userId={user.id}
                                 onOpenHelp={openHelpFromPalette}
+                                onOpenHelpArticle={openHelpArticleFromPalette}
                                 sidebarCollapsed={sidebarCollapsed}
                                 onSidebarCollapsedChange={handleSidebarCollapsedChange}
                                 chatOpen={chatOpen}

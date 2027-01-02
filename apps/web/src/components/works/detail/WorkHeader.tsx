@@ -1,6 +1,7 @@
 'use client';
 
 import { Work } from '@/lib/api/types-only';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { getGenerationStatusConfig } from '@/lib/utils/generation-status';
 import { useTranslations } from 'next-intl';
@@ -8,16 +9,22 @@ import { WorkMemberRole, WorkScheduleStatus } from '@/lib/api/enums';
 import { Link as IconLink, Users, Cog, Github, Clock, AlertTriangle, Pause } from 'lucide-react';
 import { useWorkDetail, useWorkPermissions } from './WorkDetailContext';
 import { buildPublicComparisonUrl } from '@/lib/utils/comparison';
+import { getComparisonSlug } from '@/lib/utils/work-route';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { Link, usePathname } from '@/i18n/navigation';
 import { ShinyText } from '@/components/ui/ShinyText';
 import { AnimatedClock } from '@/components/ui/AnimatedClock';
 import { WorkAgentsDropdown } from './WorkAgentsDropdown';
 import { WorkPauseControl } from './WorkPauseControl';
+import { WorkHeaderMenu } from './WorkHeaderMenu';
 import { WorkKindBadge } from '../shared/WorkKindBadge';
 import { AppSourceRelation } from '../app/AppSourceRelation';
 import type { AppSourceRelationSummary } from '@/lib/works/app-source-relation';
 import type { Agent } from '@/lib/api/agents';
+import { workKindHasRepository } from '@ever-works/contracts';
 import { safeWebUrl } from '@/lib/utils/safe-link';
+import { workAccount } from '@/lib/works/work-account.shared';
+import { workSiteAddress } from '@/lib/works/work-site';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 
 interface WorkHeaderProps {
@@ -40,6 +47,8 @@ export function WorkHeader({
     appSource = null,
 }: WorkHeaderProps) {
     const t = useTranslations('dashboard.workDetail');
+    const account = workAccount(work);
+    const dateTimeText = useDateTimeText();
     const { repoLinks } = useWorkDetail();
     const { role, canEdit } = useWorkPermissions();
     // Work pause — set while nothing new starts for this Work.
@@ -54,24 +63,22 @@ export function WorkHeader({
     });
     const isScheduled = work.scheduledStatus === WorkScheduleStatus.ACTIVE;
     const isGenerating = statusStyle.labelKey === 'generating';
-    const showStatusBadge = !isScheduled || isGenerating;
+    // A Project is never generated, so "not started" would stand beside its name for ever.
+    const hasRepository = workKindHasRepository(work.kind);
+    const showStatusBadge = hasRepository && (!isScheduled || isGenerating);
     const showScheduledBadge = isScheduled && !isGenerating;
     const statusLabel =
         statusStyle.labelKey === 'generatedWithWarnings'
             ? t('status.generated')
             : t(`status.${statusStyle.labelKey}`);
-    const pathSegments = pathname.split('/').filter(Boolean);
-    const comparisonsIndex = pathSegments.indexOf('comparisons');
-    const comparisonSlug =
-        comparisonsIndex >= 0 && comparisonsIndex < pathSegments.length - 1
-            ? pathSegments[comparisonsIndex + 1]
-            : null;
+    const comparisonSlug = getComparisonSlug(withoutWorkspacePrefix(pathname));
+    const siteAddress = workSiteAddress(work);
     // C-12: `work.website` is what a deployment plugin reported, so it is linked
     // only as an http(s) URL — on the comparison route and off it.
     const externalWebsiteUrl = safeWebUrl(
-        work.website && comparisonSlug
-            ? buildPublicComparisonUrl(work.website, comparisonSlug)
-            : work.website,
+        siteAddress && comparisonSlug
+            ? buildPublicComparisonUrl(siteAddress, comparisonSlug)
+            : siteAddress,
     );
 
     return (
@@ -128,6 +135,8 @@ export function WorkHeader({
                                     {t(`role.${role}`)}
                                 </span>
                             )}
+
+                            {isShared && <WorkHeaderMenu workId={work.id} workName={work.name} />}
                         </div>
 
                         {/* Description */}
@@ -156,14 +165,15 @@ export function WorkHeader({
                                 </code>
                             </div>
 
-                            {work.organization && work.owner && (
+                            {work.organization && account && (
                                 <div className="flex items-center gap-1 text-[11px] text-text-secondary dark:text-text-secondary-dark">
                                     <Users className="w-3.5 h-3.5 opacity-60" />
-                                    <span>{work.owner}</span>
+                                    <span>{account}</span>
                                 </div>
                             )}
 
                             {(() => {
+                                if (!hasRepository) return null;
                                 const inner = (
                                     <>
                                         <Github className="w-3.5 h-3.5 opacity-60" />
@@ -191,7 +201,7 @@ export function WorkHeader({
 
                             <div className="flex items-center gap-1 text-[11px] text-text-secondary dark:text-text-secondary-dark">
                                 <Clock className="w-3.5 h-3.5 opacity-60" />
-                                <span>{new Date(work.createdAt).toLocaleDateString()}</span>
+                                <span>{dateTimeText(work.createdAt, SHORT_DATE)}</span>
                             </div>
                         </div>
                     </div>

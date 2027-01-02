@@ -105,7 +105,7 @@ export class AgentPipelinePlugin implements IPlugin, IPipelinePlugin<AgentPipeli
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: true,
 			systemPlugin: true,

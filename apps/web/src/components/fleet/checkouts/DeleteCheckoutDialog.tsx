@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import type { FleetCheckoutView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { deleteCheckoutAction } from '@/app/actions/fleet-checkouts';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { homeRelativePath } from './checkouts.shared';
 
 /** What the API's first answer (`confirmation_required`) carried. */
@@ -62,6 +63,7 @@ export function DeleteCheckoutDialog({
     const [typed, setTyped] = useState('');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const answerOf = useCheckoutAnswerOf();
     const destructive = preview.class === 'confirm-destructive';
     const allowed = !destructive || typed.trim() === preview.name;
 
@@ -69,10 +71,11 @@ export function DeleteCheckoutDialog({
         if (!allowed) return;
         setBusy(true);
         setError(null);
-        const result = await deleteCheckoutAction(row.id, {
+        const answer = deleteCheckoutAction(row.id, {
             mode,
             ...(destructive ? { confirmName: typed.trim() } : { confirm: true }),
         });
+        const result = await answerOf(answer);
         setBusy(false);
         if (result.success) {
             const data = result.data;
@@ -108,10 +111,12 @@ export function DeleteCheckoutDialog({
                 </p>
             ) : null}
             <p>
-                {preview.summary ??
-                    t(mode === 'forget' ? 'forgetSummary' : 'cleanSummary', {
-                        path: homeRelativePath(row.path),
-                    })}
+                <bdi>
+                    {preview.summary ??
+                        t(mode === 'forget' ? 'forgetSummary' : 'cleanSummary', {
+                            path: homeRelativePath(row.path),
+                        })}
+                </bdi>
             </p>
             {destructive ? (
                 <label className="flex flex-col gap-1">

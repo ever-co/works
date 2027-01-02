@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowLeft, Monitor } from 'lucide-react';
 import type {
     ComputerChannel,
@@ -11,6 +11,7 @@ import type {
     NodeAgentProfileView,
 } from '@ever-works/contracts';
 import { Link, useRouter } from '@/i18n/navigation';
+import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { ComputerBriefOverlay, type ComputerWorkingBrief } from './ComputerBriefOverlay';
 import { ComputerControls } from './ComputerControls';
@@ -43,7 +44,6 @@ import {
     closeReasonKey,
     computerStallAgeMs,
     controlRefusalKey,
-    formatClockTime,
     formatCountdown,
     idleWarningMs,
     msUntil,
@@ -118,6 +118,8 @@ export function AgentComputerClient({
     stageSeams,
 }: AgentComputerClientProps) {
     const t = useTranslations('dashboard.computer');
+    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [selectedNodeId, setSelectedNodeId] = useState<string | null>(
         () => selectInitialNode(nodes ?? [], initialNodeId)?.id ?? null,
@@ -368,6 +370,7 @@ export function AgentComputerClient({
                 nodes={nodes}
                 selectedNodeId={nodeId}
                 onSelect={selectNode}
+                alignEnd={!surfaceShown}
             />
         ) : null;
 
@@ -378,14 +381,14 @@ export function AgentComputerClient({
                     href={ROUTES.DASHBOARD_AGENT(agentId)}
                     className="inline-flex items-center gap-1 text-sm text-text-secondary hover:text-text dark:text-text-secondary-dark"
                 >
-                    <ArrowLeft className="h-4 w-4" aria-hidden />
+                    <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
                     {t('backToAgent', { agent: agentName })}
                 </Link>
                 <h2 className="inline-flex items-center gap-2 text-lg font-semibold text-text dark:text-text-dark">
                     <Monitor className="h-5 w-5" aria-hidden />
                     {t('title', { agent: agentName })}
                 </h2>
-                {picker && !surfaceShown ? <div className="ml-auto text-sm">{picker}</div> : null}
+                {picker && !surfaceShown ? <div className="ms-auto text-sm">{picker}</div> : null}
             </header>
 
             {renderBody()}
@@ -697,7 +700,7 @@ export function AgentComputerClient({
                                 nodeName={current.name}
                                 agentName={agentName}
                                 msLeft={idleMs}
-                                waitingSince={formatClockTime(holder?.since)}
+                                waitingSince={dateTimeText(holder?.since, CLOCK_TIME)}
                                 busy={control.busy}
                                 onKeepControl={() => void keepControl()}
                                 onGiveBack={() => void giveBack()}
@@ -706,7 +709,7 @@ export function AgentComputerClient({
                             <ComputerHeldElsewherePrompt
                                 nodeName={current.name}
                                 holderIsYou={heldElsewhere.you}
-                                since={formatClockTime(heldElsewhere.since)}
+                                since={dateTimeText(heldElsewhere.since, CLOCK_TIME)}
                                 requestMsLeft={
                                     myRequestPending
                                         ? Math.max(0, msUntil(request?.expiresAt, now, offset) ?? 0)
@@ -761,7 +764,7 @@ export function AgentComputerClient({
                         channel={currentChannel}
                         servableChannels={current.servableChannels}
                         quality={quality}
-                        bandwidth={formatBandwidth(attach.stats?.bytesOut)}
+                        bandwidth={formatBandwidth(attach.stats?.bytesOut, locale)}
                         canRefresh={attach.state === 'live' && currentChannel === 'screen'}
                         onChannel={switchChannel}
                         onQuality={changeQuality}

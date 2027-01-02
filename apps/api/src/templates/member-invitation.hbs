@@ -1,8 +1,8 @@
-<html lang='en'>
+<html lang='{{lang}}'{{#if rtl}} dir='rtl'{{/if}}>
     <head>
         <meta charset='UTF-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-        <title>You've been invited to collaborate</title>
+        <title>{{{text.title}}}</title>
         <style>
             body {
                 margin: 0;
@@ -117,11 +117,11 @@
         </style>
     </head>
     <body>
-        <div class='container'>
+        <div class='container'{{#if rtl}} dir='rtl'{{/if}}>
             <!-- Logo Section -->
             <div class='logo-section'>
                 <h1 class='logo-title'>{{appName}}</h1>
-                <p class='logo-subtitle'>by {{companyOwner}}</p>
+                <p class='logo-subtitle'>{{{text.byline}}}</p>
             </div>
 
             <!-- Main Card -->
@@ -131,12 +131,11 @@
 
                 <!-- Title -->
                 <h2 class='title'>
-                    You've been invited!
+                    {{{text.heading}}}
                 </h2>
 
                 <p class='subtitle'>
-                    {{inviterName}}
-                    has invited you to collaborate on a Work.
+                    {{{text.intro}}}
                 </p>
 
                 <!-- Invitation Details -->
@@ -150,7 +149,7 @@
                         <tr>
                             <td
                                 style='padding: 8px 0; font-size: 14px; color: #94a3b8; width: 100px;'
-                            >Work</td>
+                            >{{{text.workLabel}}}</td>
                             <td
                                 style='padding: 8px 0; font-size: 14px; color: #1e293b; font-weight: 500;'
                             >{{directoryName}}</td>
@@ -158,7 +157,7 @@
                         <tr>
                             <td
                                 style='padding: 8px 0; font-size: 14px; color: #94a3b8; width: 100px;'
-                            >Your Role</td>
+                            >{{{text.roleLabel}}}</td>
                             <td style='padding: 8px 0;'>
                                 <span class='role-badge'>{{roleName}}</span>
                             </td>
@@ -166,7 +165,7 @@
                         <tr>
                             <td
                                 style='padding: 8px 0; font-size: 14px; color: #94a3b8; width: 100px;'
-                            >Invited by</td>
+                            >{{{text.invitedByLabel}}}</td>
                             <td
                                 style='padding: 8px 0; font-size: 14px; color: #1e293b; font-weight: 500;'
                             >{{inviterName}}</td>
@@ -177,7 +176,7 @@
                 <!-- CTA Button -->
                 <div class='button-container'>
                     <a href='{{directoryUrl}}' class='button'>
-                        View Work
+                        {{{text.button}}}
                     </a>
                 </div>
             </div>
@@ -185,12 +184,9 @@
             <!-- Footer -->
             <div class='footer'>
                 <p class='footer-text'>
-                    If you didn't expect this invitation, you can safely ignore this email.<br /><br
+                    {{{text.ignore}}}<br /><br
                     />
-                    ©
-                    {{currentYear}}
-                    {{companyOwner}}
-                    All rights reserved.
+                    {{{text.copyright}}}
                 </p>
             </div>
         </div>

@@ -458,6 +458,31 @@ describe('agent/dto submodule', () => {
             await expectValid(plainToInstance(UpdateWorkDto, { organization: false }));
         });
 
+        it('requires websiteTemplateAutoRedeploy to be a boolean, and leaves it out when not sent', async () => {
+            for (const value of ['true', 1, null]) {
+                const dto = plainToInstance(UpdateWorkDto, { websiteTemplateAutoRedeploy: value });
+                // `@IsOptional()` lets null through, as for the other template settings.
+                if (value === null) await expectValid(dto);
+                else expect(await expectValidationErrors(dto)).toContain('isBoolean');
+            }
+            await expectValid(
+                plainToInstance(UpdateWorkDto, { websiteTemplateAutoRedeploy: true }),
+            );
+            expect(plainToInstance(UpdateWorkDto, {}).websiteTemplateAutoRedeploy).toBeUndefined();
+        });
+
+        it('declares comparisonsEnabled, so the API pipe (forbidNonWhitelisted) lets it through', async () => {
+            const apiPipe = { whitelist: true, forbidNonWhitelisted: true };
+            for (const value of [true, false]) {
+                const dto = plainToInstance(UpdateWorkDto, { comparisonsEnabled: value });
+                expect(await validate(dto, apiPipe)).toEqual([]);
+                expect(dto.comparisonsEnabled).toBe(value);
+            }
+            const notBoolean = plainToInstance(UpdateWorkDto, { comparisonsEnabled: 'true' });
+            expect(await expectValidationErrors(notBoolean)).toContain('isBoolean');
+            expect(plainToInstance(UpdateWorkDto, {}).comparisonsEnabled).toBeUndefined();
+        });
+
         it('rejects an invalid committerEmail', async () => {
             const dto = plainToInstance(UpdateWorkDto, {
                 committerEmail: 'not-an-email',
@@ -542,6 +567,10 @@ describe('agent/dto submodule', () => {
             await expectValid(plainToInstance(UpdateCategoryDto, {}));
         });
 
+        it('UpdateCategoryDto: accepts null as "no priority"', async () => {
+            await expectValid(plainToInstance(UpdateCategoryDto, { priority: null }));
+        });
+
         it('CreateCollectionDto: same schema as CreateCategoryDto (smoke check)', async () => {
             await expectValid(plainToInstance(CreateCollectionDto, { name: 'Best of 2026' }));
             const dto = plainToInstance(CreateCollectionDto, { name: 'a'.repeat(150) });
@@ -550,6 +579,10 @@ describe('agent/dto submodule', () => {
 
         it('UpdateCollectionDto: accepts an empty payload', async () => {
             await expectValid(plainToInstance(UpdateCollectionDto, {}));
+        });
+
+        it('UpdateCollectionDto: accepts null as "no priority"', async () => {
+            await expectValid(plainToInstance(UpdateCollectionDto, { priority: null }));
         });
 
         it('CreateTagDto: Transform truncates name to 50 chars (tighter cap than category/collection)', () => {

@@ -159,7 +159,7 @@ export const WAVE5_OPERATIONS: OperationSpec[] = [
             { name: 'id', in: 'path', required: true, type: 'string', description: 'Task id' },
         ],
         body: true,
-        bodyHint: 'uploadId (the sha256 id of a previously uploaded file).',
+        bodyHint: 'uploadId (the sha256 id of a previously uploaded file), filename (string)',
     },
     {
         toolName: 'remove_task_attachment',

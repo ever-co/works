@@ -1,5 +1,6 @@
 import 'server-only';
 import { serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 
 /**
  * Teams & Prebuilt Companies — web-side mirror of the api-side wire shapes
@@ -125,18 +126,34 @@ export interface TeamsOrganization {
 export interface OrgUser {
     id: string;
     username: string;
+    /** The name the person chose for others to see. Null = show the username. */
+    displayName?: string | null;
     email: string | null;
     avatar: string | null;
 }
 
 export const teamsAPI = {
-    /** Organizations of the current user's Tenant (server-side). */
+    /** Organizations of the current user's Tenant (server-side). Empty also when the read failed. */
     async listOrganizations(): Promise<TeamsOrganization[]> {
+        const organizations = await teamsAPI.findOrganizations();
+        return organizations ?? [];
+    },
+
+    /**
+     * {@link listOrganizations} for a page that offers to create the first one: `null` when the
+     * read failed, so that somebody who has an Organization is never told that there is none.
+     */
+    async findOrganizations(): Promise<TeamsOrganization[] | null> {
         try {
-            return await serverFetch<TeamsOrganization[]>('/organizations', { method: 'GET' });
+            return await teamsAPI.readOrganizations();
         } catch {
-            return [];
+            return null;
         }
+    },
+
+    /** {@link listOrganizations} for a page that cannot go on without the answer: a failure throws. */
+    async readOrganizations(): Promise<TeamsOrganization[]> {
+        return serverFetch<TeamsOrganization[]>('/organizations', { method: 'GET' });
     },
 
     async list(orgId: string): Promise<Team[]> {
@@ -162,13 +179,9 @@ export const teamsAPI = {
     },
 
     async get(orgId: string, teamId: string): Promise<TeamDetail | null> {
-        try {
-            return await serverFetch<TeamDetail>(`/organizations/${orgId}/teams/${teamId}`, {
-                method: 'GET',
-            });
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(
+            serverFetch<TeamDetail>(`/organizations/${orgId}/teams/${teamId}`, { method: 'GET' }),
+        );
     },
 
     async create(orgId: string, input: CreateTeamInput): Promise<Team> {

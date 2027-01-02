@@ -42,6 +42,7 @@ export const instanceStatsAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         }),
     sendNow: () =>
         serverMutation<{ results: StatsSendResult[] }>({

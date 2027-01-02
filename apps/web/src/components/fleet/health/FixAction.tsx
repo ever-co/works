@@ -126,7 +126,10 @@ export function FixAction({
                     {t(commandHintKey(action.command), { name: nodeName })}
                 </span>
                 <span className="flex items-center gap-2">
-                    <code className="min-w-0 flex-1 truncate rounded bg-surface-hover px-2 py-1 font-mono text-xs dark:bg-surface-hover-dark">
+                    <code
+                        dir="ltr"
+                        className="min-w-0 flex-1 truncate rounded bg-surface-hover px-2 py-1 font-mono text-xs dark:bg-surface-hover-dark"
+                    >
                         {action.command}
                     </code>
                     <Button

@@ -31,6 +31,20 @@ interface PromptSettingsResult {
     secretSettings: Record<string, unknown>;
 }
 
+/**
+ * How a choice reads in the terminal: the label the schema gives it, with the
+ * stored value beside it for scripts and the API, or the value alone.
+ */
+function choiceName(prop: PluginSettingsSchemaProperty, value: unknown): string {
+    const raw = String(value);
+    const branch = prop.oneOf?.find((candidate) => candidate.const === value);
+    const label = branch?.title;
+    if (!label) {
+        return raw;
+    }
+    return `${label} ${chalk.gray(`(${raw})`)}`;
+}
+
 export class PluginSettingsPromptService extends BasePromptService {
     private modelCache = new Map<string, readonly AiModel[]>();
 
@@ -138,7 +152,9 @@ export class PluginSettingsPromptService extends BasePromptService {
         }
         if (scope === 'work' && inheritedValue !== undefined && inheritedValue !== null) {
             const preview =
-                typeof inheritedValue === 'string' && prop.secret ? '••••' : String(inheritedValue);
+                typeof inheritedValue === 'string' && prop.secret
+                    ? '••••'
+                    : choiceName(prop, inheritedValue);
             console.log(chalk.blue(`  Inherited: ${preview}`));
         }
     }
@@ -164,7 +180,7 @@ export class PluginSettingsPromptService extends BasePromptService {
 
         if (prop.enum && prop.enum.length > 0) {
             const choices = prop.enum.map((v) => ({
-                name: String(v),
+                name: choiceName(prop, v),
                 value: String(v),
             }));
             return this.promptSelect(label, choices, defaultValue as string | undefined);

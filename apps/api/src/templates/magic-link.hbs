@@ -1,8 +1,8 @@
-<html lang='en'>
+<html lang='{{lang}}'{{#if rtl}} dir='rtl'{{/if}}>
     <head>
         <meta charset='UTF-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-        <title>Sign in to {{appName}}</title>
+        <title>{{{text.title}}}</title>
         <style>
             body {
                 margin: 0;
@@ -102,51 +102,42 @@
         </style>
     </head>
     <body>
-        <div class='container'>
+        <div class='container'{{#if rtl}} dir='rtl'{{/if}}>
             <div class='logo-section'>
                 <h1 class='logo-title'>{{appName}}</h1>
-                <p class='logo-subtitle'>by {{companyOwner}}</p>
+                <p class='logo-subtitle'>{{{text.byline}}}</p>
             </div>
 
             <div class='main-card'>
                 <div class='icon'>✨</div>
 
-                <h2 class='title'>Sign in to {{appName}}</h2>
+                <h2 class='title'>{{{text.heading}}}</h2>
 
                 <p class='subtitle'>
-                    {{#if firstName}}Hi {{firstName}}, click{{else}}Click{{/if}}
-                    the button below to sign in to your
-                    {{appName}}
-                    account. No password needed.
+                    {{{text.intro}}}
                 </p>
 
                 <div class='button-container'>
                     <a href='{{magicLinkUrl}}' class='button'>
-                        Sign in to
-                        {{appName}}
+                        {{{text.button}}}
                     </a>
                 </div>
 
                 <p class='security-notice'>
-                    This link expires in
-                    {{expiresIn}}
-                    and can only be used once.
+                    {{{text.expiry}}}
                 </p>
 
                 <hr class='divider' />
 
                 <p class='help-text'>
-                    Didn't request this? You can safely ignore this email.<br />
-                    Someone may have typed your email address by mistake.
+                    {{{text.ignore}}}<br />
+                    {{{text.mistake}}}
                 </p>
             </div>
 
             <div class='footer'>
                 <p class='footer-text'>
-                    ©
-                    {{currentYear}}
-                    {{companyOwner}}
-                    All rights reserved.
+                    {{{text.copyright}}}
                 </p>
             </div>
         </div>

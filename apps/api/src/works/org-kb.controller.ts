@@ -1,27 +1,63 @@
 import {
+    BadRequestException,
     Body,
     Controller,
+    Delete,
     ForbiddenException,
     Get,
+    Headers,
     HttpCode,
     HttpStatus,
     NotFoundException,
     Param,
+    ParseUUIDPipe,
+    Patch,
     Post,
     Query,
+    Req,
     UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { KnowledgeBaseService, WorkOwnershipService } from '@ever-works/agent/services';
-import { CreateKbDocumentDto, KbDocumentQueryDto } from '@ever-works/agent/dto';
+import {
+    CreateKbDocumentDto,
+    KbDocumentQueryDto,
+    UpdateKbDocumentDto,
+    UpdateKbInheritanceDto,
+} from '@ever-works/agent/dto';
+import { KB_BASE_CONTENT_HASH_HEADER } from '@ever-works/contracts';
 import { OrganizationMembershipService } from '../organizations/organization-membership.service';
 import {
     OrganizationOwnershipGuard,
     OrgAdmin,
 } from '../organizations/guards/organization-ownership.guard';
-import type { KbDocumentClass, KbDocumentStatus } from '@ever-works/agent/entities';
+import type { KbDocumentClass, KbDocumentStatus, KbReviewState } from '@ever-works/agent/entities';
 import { AuthSessionGuard, CurrentUser } from '../auth';
+import {
+    isHumanSession,
+    refuseMachinePrincipalAction,
+    type MachinePrincipalRequest,
+} from '../auth/machine-principal';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
+import {
+    changesKbContent,
+    kbNonSessionWritesProposed,
+    parseKbBaseContentHash,
+} from './kb-write-review';
+
+/** As for the documents of a Work (`KbDocumentQueryDto.q`). */
+const SEARCH_MAX_LENGTH = 200;
+
+function inheritedSearchWords(q?: string): string {
+    if (q === undefined) return '';
+    const readable = typeof q === 'string' && q.length <= SEARCH_MAX_LENGTH;
+    if (!readable) {
+        throw new BadRequestException(
+            `q must be a text of at most ${SEARCH_MAX_LENGTH} characters`,
+        );
+    }
+    return q.trim();
+}
 
 /**
  * Organization-level KB administration.
@@ -138,26 +174,185 @@ export class OrgKbController {
         });
     }
 
+    @Get('organizations/:orgId/kb/documents/*idOrPath')
+    @UseGuards(OrganizationOwnershipGuard)
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Read one organization-level KB document',
+        description: 'By its id or by its path (e.g. `legal/privacy.md`), whatever its status.',
+    })
+    @ApiResponse({ status: 200, description: 'Org KB document with its text' })
+    @ApiResponse({ status: 404, description: 'No such document in this organization' })
+    async getOrgDocument(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('orgId') orgId: string,
+        // Express 5 hands a catch-all segment over as an array.
+        @Param('idOrPath') idOrPath: string | string[],
+    ) {
+        await this.membership.ensureMember(orgId, auth.userId);
+        const joinedIdOrPath = Array.isArray(idOrPath) ? idOrPath.join('/') : idOrPath;
+        const document = await this.kb.getOrgDocument(orgId, joinedIdOrPath);
+        if (!document) throw this.documentNotFound(joinedIdOrPath);
+        return document;
+    }
+
+    @Patch('organizations/:orgId/kb/documents/:docId')
+    @UseGuards(OrganizationOwnershipGuard)
+    @OrgAdmin()
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Update an organization-level KB document',
+        description:
+            'Every Work that inherits the document reads the new version. `status: archived` takes it away from all of them, another status brings an archived document back. A Work that has its own version keeps it.',
+    })
+    @ApiResponse({ status: 200, description: 'Org KB document updated' })
+    @ApiResponse({ status: 403, description: 'The document is locked' })
+    @ApiResponse({ status: 404, description: 'No such document in this organization' })
+    @ApiResponse({ status: 409, description: 'The text changed since the edit began' })
+    async updateOrgDocument(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('orgId') orgId: string,
+        @Param('docId', new ParseUUIDPipe()) docId: string,
+        @Body() body: UpdateKbDocumentDto,
+        @Req() req?: MachinePrincipalRequest,
+        /** The body fingerprint the edit was made on, as on `PATCH works/:id/kb/documents/:docId`. */
+        @Headers(KB_BASE_CONTENT_HASH_HEADER) baseContentHashHeader?: string,
+    ) {
+        await this.membership.ensureAdmin(orgId, auth.userId);
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'edit an organization document',
+            'every Work of the organization reads it; a person edits it in the app.',
+        );
+        const baseContentHash = parseKbBaseContentHash(baseContentHashHeader);
+        const { reviewState: requestedReviewState, ...patch } = body;
+        const isUnattendedEdit =
+            changesKbContent(patch) && !isHumanSession(auth) && kbNonSessionWritesProposed();
+        const reenterReview = requestedReviewState === 'proposed' || isUnattendedEdit;
+        const document = await this.kb.editOrgDocument(
+            orgId,
+            docId,
+            auth.userId,
+            {
+                ...patch,
+                status: patch.status as KbDocumentStatus | undefined,
+                class: patch.class as KbDocumentClass | undefined,
+                ...(reenterReview ? { reviewState: 'proposed' as KbReviewState } : {}),
+            },
+            { baseContentHash },
+        );
+        if (!document) throw this.documentNotFound(docId);
+        return document;
+    }
+
+    @Delete('organizations/:orgId/kb/documents/:docId')
+    @UseGuards(OrganizationOwnershipGuard)
+    @OrgAdmin()
+    @HttpCode(HttpStatus.NO_CONTENT)
+    @ApiOperation({
+        summary: 'Delete an organization-level KB document',
+        description:
+            'For good. No Work inherits it any more; a Work that has its own version keeps it. To take a document away and be able to bring it back, archive it (`PATCH` with `status: archived`).',
+    })
+    @ApiResponse({ status: 204, description: 'Org KB document deleted' })
+    @ApiResponse({ status: 403, description: 'The document is locked' })
+    @ApiResponse({ status: 404, description: 'No such document in this organization' })
+    async deleteOrgDocument(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('orgId') orgId: string,
+        @Param('docId', new ParseUUIDPipe()) docId: string,
+        @Req() req?: MachinePrincipalRequest,
+    ): Promise<void> {
+        await this.membership.ensureAdmin(orgId, auth.userId);
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'delete an organization document',
+            'every Work of the organization reads it; a person deletes it in the app.',
+        );
+        const deleted = await this.kb.deleteOrgDocument(orgId, docId, auth.userId);
+        if (!deleted) throw this.documentNotFound(docId);
+    }
+
+    /** The same answer for a missing document and for one of another organization. */
+    private documentNotFound(idOrPath: string): NotFoundException {
+        return new NotFoundException(`KB document not found: ${idOrPath}`);
+    }
+
+    @Get('works/:id/kb/inheritance')
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Which documents of the organization a Work uses',
+        description:
+            'One mode per class (legal / style / seo): `inherit` uses the documents of the organization next to those of the Work, `override` only those of the Work, `disabled` puts no document of the class into a prompt. `companyDocuments` counts what the organization has published; it is null for a Work without an organization.',
+    })
+    @ApiResponse({ status: 200, description: 'The mode of each class' })
+    async getInheritance(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', new ParseUUIDPipe()) workId: string,
+    ) {
+        return this.kb.getInheritanceSettings(workId, auth.userId);
+    }
+
+    @Patch('works/:id/kb/inheritance')
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Choose which documents of the organization a Work uses',
+        description: 'For people who may edit the Work. A class that is left out keeps its mode.',
+    })
+    @ApiResponse({ status: 200, description: 'The mode of each class after the change' })
+    @ApiResponse({ status: 400, description: 'Not one of the three modes' })
+    @ApiResponse({ status: 403, description: 'The Work is read-only for the caller' })
+    @ApiResponse({ status: 409, description: 'The Work has no organization' })
+    async updateInheritance(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', new ParseUUIDPipe()) workId: string,
+        @Body() body: UpdateKbInheritanceDto,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'choose which company documents a Work uses',
+            'every later run of the Work is written with them; a person changes it in the app.',
+        );
+        return this.kb.updateInheritanceSettings(workId, auth.userId, body);
+    }
+
     @Get('works/:id/kb/inheritable')
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
         summary: 'Resolve effective inheritable documents for a Work',
         description:
-            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes. Used by agent context formatting and by the workbench overlay tab.',
+            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes, without those `GET works/:id/kb/inheritance` leaves out. Used by agent context formatting and by the workbench overlay tab.',
     })
     @ApiQuery({ name: 'orgId', required: true })
+    @ApiQuery({
+        name: 'q',
+        required: false,
+        description: 'Only documents with these words in their title or description',
+    })
+    @ApiQuery({ name: 'searchBody', required: false, description: 'Look for `q` in the text too' })
     @ApiResponse({ status: 200, description: 'Effective inheritable documents' })
     async resolveInheritable(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') workId: string,
         @Query('orgId') orgId: string,
+        @Query('q') q?: string,
+        @Query('searchBody') searchBody?: string,
     ) {
         // Security: `resolveInheritableDocuments` has no internal access
         // gate, and the `orgId` query param is attacker-controlled. Gate on
         // view-access to the Work and derive the org scope from the Work
         // itself so a foreign `orgId` can't leak another tenant's org docs.
         const orgScope = await this.resolveWorkOrgScope(workId, auth.userId, orgId ?? null);
-        return this.kb.resolveInheritableDocuments(workId, orgScope);
+        const words = inheritedSearchWords(q);
+        if (!words) return this.kb.resolveInheritableDocuments(workId, orgScope);
+        return this.kb.searchInheritableDocuments(workId, orgScope, {
+            q: words,
+            searchBody: searchBody === 'true' || searchBody === '1',
+        });
     }
 
     /**

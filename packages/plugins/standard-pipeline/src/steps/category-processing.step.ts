@@ -10,7 +10,7 @@ import type {
 } from '@ever-works/plugin';
 import type { MutableGenerationContext, StandardPipelineMetrics } from '../context/index.js';
 import { BasePipelineStep } from '../base-pipeline-step.js';
-import { slugifyText, unSlugifyText } from '../utils/text.utils.js';
+import { itemSlug, slugifyText, unSlugifyText } from '../utils/text.utils.js';
 import { getErrorStack } from '../utils/error.utils.js';
 import { appendCustomPrompt } from '../utils/prompt.utils.js';
 import { PROMPT_KEYS } from '../prompt-keys.js';
@@ -208,7 +208,7 @@ export class CategoryProcessingStep extends BasePipelineStep {
 				...item,
 				category: 'uncategorized',
 				tags: [],
-				slug: item.slug || slugifyText(item.name)
+				slug: item.slug || itemSlug(item.name)
 			})) as MutableItemData[];
 
 			context.finalItems = finalItems;
@@ -399,7 +399,7 @@ export class CategoryProcessingStep extends BasePipelineStep {
 				...item,
 				tags: [],
 				category: 'others',
-				slug: item.slug || slugifyText(item.name)
+				slug: item.slug || itemSlug(item.name)
 			})) as MutableItemData[];
 
 			return {
@@ -527,7 +527,7 @@ export class CategoryProcessingStep extends BasePipelineStep {
 				...item,
 				tags: [],
 				category: 'others',
-				slug: item.slug || slugifyText(item.name)
+				slug: item.slug || itemSlug(item.name)
 			})) as MutableItemData[];
 		}
 	}
@@ -651,7 +651,7 @@ export class CategoryProcessingStep extends BasePipelineStep {
 					...item,
 					category: fallbackCategory,
 					tags: [],
-					slug: item.slug || slugifyText(item.name)
+					slug: item.slug || itemSlug(item.name)
 				})) as MutableItemData[];
 
 				allCategorizedItems.push(...fallbackItems);
@@ -877,7 +877,7 @@ export class CategoryProcessingStep extends BasePipelineStep {
 					)
 				: [],
 			collection: item.collection ? slugifyText(item.collection) : undefined,
-			slug: item.slug || slugifyText(item.name || ''),
+			slug: item.slug || itemSlug(item.name || ''),
 			brand: brandSlug,
 			brand_logo_url: brandLogoUrl || null
 		};

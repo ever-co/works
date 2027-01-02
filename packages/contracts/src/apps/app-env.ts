@@ -336,7 +336,8 @@ export const APP_ENV_API_ERROR_CODES = [
 	'tooManyValues',
 	'valuesTooLarge',
 	'malformedLine',
-	'rotateRateLimited'
+	'rotateRateLimited',
+	'patternUnsupported'
 ] as const;
 
 /** An API-level Environment error code — plan §5:798-802. */
@@ -344,8 +345,9 @@ export type AppEnvApiErrorCode = (typeof APP_ENV_API_ERROR_CODES)[number];
 
 /**
  * Every code that carries copy under `dashboard.workDetail.appEnv.errors.*` —
- * the eight validation refusals of plan §4.4:409-410 **plus** the eight API
- * codes above, which is exactly the sixteen leaves plan §8:907 lists.
+ * the eight validation refusals of plan §4.4:409-410 **plus** the nine API
+ * codes above: the sixteen leaves plan §8:907 lists, and `patternUnsupported`,
+ * a value whose pattern in the App spec cannot be run on it.
  *
  * The two lists are concatenated rather than re-typed so a refusal code can
  * never drift out of the error vocabulary: the split is by WHERE the refusal is
@@ -382,7 +384,8 @@ export const APP_ENV_ERROR_MESSAGE_LEAVES = {
 	tooManyValues: 'tooManyValues',
 	valuesTooLarge: 'valuesTooLarge',
 	malformedLine: 'malformedLine',
-	rotateRateLimited: 'rotateRateLimited'
+	rotateRateLimited: 'rotateRateLimited',
+	patternUnsupported: 'patternUnsupported'
 } as const satisfies Record<AppEnvErrorCode, string>;
 
 /** The i18n subtree every Environment error code's copy lives under — plan §8:907. */

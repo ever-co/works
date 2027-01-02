@@ -2,14 +2,18 @@
 
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { getWorkPart } from '@/lib/utils/work-route';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { Work } from '@/lib/api';
 import { useWorkDetail, useWorkPermissions } from './WorkDetailContext';
+import { useActiveTabInView } from './shared/use-active-tab-in-view';
 import {
     getWorkCapabilities,
     isAppWorkKind,
     isRepositoryWorkKind,
+    workKindHasRepository,
     type AppRepositoryMode,
 } from '@ever-works/contracts';
 
@@ -28,14 +32,24 @@ interface WorkTabsProps {
     appRelation?: AppRepositoryMode | null;
 }
 
+function currentPageMarker(isActive: boolean): 'page' | undefined {
+    if (isActive) {
+        return 'page';
+    }
+    return undefined;
+}
+
 export function WorkTabs({ work, appRelation }: WorkTabsProps) {
     const t = useTranslations('dashboard.workDetail.tabs');
     const tUpstream = useTranslations('dashboard.workDetail.upstream');
     const tTooltip = useTranslations('dashboard.workDetail.tabs.tooltips');
-    const pathname = usePathname();
+    const pathname = withoutWorkspacePrefix(usePathname());
+    const openPart = getWorkPart(pathname);
     const { config } = useWorkDetail();
     const permissions = useWorkPermissions();
-    const itemsCapability = getWorkCapabilities(work.kind).items;
+    const { items: itemsCapability, kb: hasKnowledgeBase } = getWorkCapabilities(work.kind);
+    // A Project has none: nothing to generate, and no pull request to show.
+    const hasRepository = workKindHasRepository(work.kind);
 
     const tabs = [
         {
@@ -78,7 +92,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/activity'),
+            isActive: openPart === 'activity',
         },
         {
             // Kind-aware: a directory has "Items", a blog has "Posts", a
@@ -104,7 +118,30 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/items'),
+            isActive: openPart === 'items',
+        },
+        {
+            // A landing page has no Items tab at all, so this is where its text is edited.
+            name: t('homePage'),
+            tooltip: tTooltip('homePage'),
+            href: ROUTES.DASHBOARD_WORK_HOME_PAGE(work.id),
+            visible: getWorkCapabilities(work.kind).homePageCopy,
+            icon: (
+                <svg
+                    className="w-4 h-4 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM4 9h16M8 13h8M8 16h5"
+                    />
+                </svg>
+            ),
+            isActive: openPart === 'home-page',
         },
         {
             // The `/works/[id]/tasks` route already existed but was never
@@ -127,7 +164,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/tasks'),
+            isActive: openPart === 'tasks',
         },
         {
             // Wave 7 feature h — open PRs across the Work's repos, with
@@ -136,6 +173,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             name: t('pullRequests'),
             tooltip: tTooltip('pullRequests'),
             href: ROUTES.DASHBOARD_WORK_PULL_REQUESTS(work.id),
+            visible: hasRepository,
             icon: (
                 <svg
                     className="w-4 h-4 shrink-0"
@@ -151,12 +189,13 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/pull-requests'),
+            isActive: openPart === 'pull-requests',
         },
         {
             name: t('kb'),
             tooltip: tTooltip('kb'),
             href: ROUTES.DASHBOARD_WORK_KB(work.id),
+            visible: hasKnowledgeBase,
             icon: (
                 <svg
                     className="w-4 h-4 shrink-0"
@@ -172,7 +211,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/kb'),
+            isActive: openPart === 'kb',
         },
         {
             name: t('generator'),
@@ -187,6 +226,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             // its code is somebody else's repository, built and deployed as is.
             visible:
                 permissions.canGenerate &&
+                hasRepository &&
                 !isRepositoryWorkKind(work.kind) &&
                 !isAppWorkKind(work.kind),
             icon: (
@@ -204,7 +244,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/generator'),
+            isActive: openPart === 'generator',
         },
         {
             // APW-02 T30 (Resolution R-8, FR-59) — the ONE Upstream tab. It is
@@ -232,7 +272,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/upstream'),
+            isActive: openPart === 'upstream',
         },
         {
             // APW-05 T25–T28 — the Builds tab: every Build of the App Work's
@@ -257,7 +297,30 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/builds'),
+            isActive: openPart === 'builds',
+        },
+        {
+            name: t('skills'),
+            tooltip: undefined as string | undefined,
+            href: ROUTES.DASHBOARD_WORK_SKILLS(work.id),
+            // The API lets only the owner of a Work attach Skills to it.
+            visible: permissions.isOwner,
+            icon: (
+                <svg
+                    className="w-4 h-4 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 3l1.9 5.1a3 3 0 001.8 1.8L21 12l-5.3 2.1a3 3 0 00-1.8 1.8L12 21l-1.9-5.1a3 3 0 00-1.8-1.8L3 12l5.3-2.1a3 3 0 001.8-1.8L12 3z"
+                    />
+                </svg>
+            ),
+            isActive: openPart === 'skills',
         },
         {
             name: t('plugins'),
@@ -279,7 +342,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/plugins'),
+            isActive: openPart === 'plugins',
         },
         {
             name: t('deploy'),
@@ -303,7 +366,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/deploy'),
+            isActive: openPart === 'deploy',
         },
         {
             name: t('settings'),
@@ -331,19 +394,27 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/settings'),
+            isActive: openPart === 'settings',
         },
     ].filter((tab) => tab.visible !== false);
 
+    // The strip scrolls sideways with its scrollbar hidden, so a tab past its
+    // edge shows only what fits: a long label, a narrow window or the docked
+    // chat panel can leave the active tab as a bare icon at the end.
+    const activeHref = tabs.find((tab) => tab.isActive)?.href;
+    const visibleTabsKey = tabs.map((tab) => tab.href).join(' ');
+    const stripRef = useActiveTabInView<HTMLDivElement>(activeHref, visibleTabsKey);
+
     return (
         <nav className="border-b border-border dark:border-border-dark">
-            <div className="-mb-px flex overflow-x-auto scrollbar-none">
+            <div ref={stripRef} className="-mb-px flex overflow-x-auto scrollbar-none">
                 <div className="flex min-w-full @sm/main:min-w-0 gap-0.5 @sm/main:gap-1 @2xl/main:gap-2 @3xl/main:gap-3 px-1">
                     {tabs.map((tab) => (
                         <Link
                             key={tab.name}
                             href={tab.href}
                             title={tab.tooltip}
+                            aria-current={currentPageMarker(tab.isActive)}
                             aria-label={tab.tooltip ? `${tab.name} — ${tab.tooltip}` : tab.name}
                             className={cn(
                                 'flex items-center gap-1 @sm/main:gap-1.5 py-3 px-2 @2xl/main:px-2.5 border-b-2 font-medium text-sm whitespace-nowrap transition-colors',

@@ -26,7 +26,7 @@ export function SchedulesEmptyState(
         return (
             <div
                 data-testid="schedules-empty-filtered"
-                className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border py-12 text-center dark:border-border-dark"
+                className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border px-4 py-12 text-center dark:border-border-dark"
             >
                 <SearchX
                     className="mb-3 h-6 w-6 text-text-muted dark:text-text-muted-dark"

@@ -103,6 +103,9 @@ export const CATEGORY_ICONS: Record<PluginCategory, LucideIcon> = {
 /**
  * Mapping of plugin categories to human-readable labels
  * Uses PluginCategory type from @ever-works/plugin for type safety
+ *
+ * These are the English names. A page shows `usePluginNames()`, which reads
+ * `dashboard.settings.pluginCategories` and falls back to this map.
  */
 export const CATEGORY_LABELS: Record<PluginCategory, string> = {
     'git-provider': 'Git Providers',
@@ -132,9 +135,7 @@ export const CATEGORY_LABELS: Record<PluginCategory, string> = {
     'app-dependency': 'App Dependencies',
     // APW-05 T2 — the `build` category (see the icon map above).
     build: 'Builds',
-    // APW-12 T4 — the `identity` category (see the icon map above). Plain
-    // English like every other label in this map: the file reads no i18n
-    // bundle, so there is no locale leaf to add beside it.
+    // APW-12 T4 — the `identity` category (see the icon map above).
     identity: 'Identity Providers',
     // FL-17 — the `machine-provider` category (see the icon map above).
     'machine-provider': 'Machine Providers',

@@ -27,6 +27,7 @@ const POLL_MS = 5_000;
  */
 export default function SessionsByComputer({ nodes }: FleetHubTabProps) {
     const t = useTranslations('fleet.sessions');
+    const tConsents = useTranslations('fleet.consents');
     const nowMs = useNow(15_000);
     const now = useMemo(() => new Date(nowMs), [nowMs]);
     const [board, setBoard] = useState<FleetSessionBoardResponse | null>(null);
@@ -81,8 +82,8 @@ export default function SessionsByComputer({ nodes }: FleetHubTabProps) {
                 const consents = readNodeConsents(node);
                 const online = node.status !== 'offline';
                 const consentWords = [
-                    consents.work ? 'work' : null,
-                    consents.manage ? 'manage' : null,
+                    consents.work ? tConsents('short.work') : null,
+                    consents.manage ? tConsents('short.manage') : null,
                 ].filter((word): word is string => word !== null);
                 return (
                     <div
@@ -126,14 +127,14 @@ export default function SessionsByComputer({ nodes }: FleetHubTabProps) {
                             {online && (consents.manage || consents.work) && (
                                 <Link
                                     href={ROUTES.DASHBOARD_FLEET_COMPUTER(node.id, 'sessions')}
-                                    className="ml-auto text-xs font-medium text-primary hover:underline"
+                                    className="ms-auto text-xs font-medium text-primary hover:underline"
                                 >
                                     {t('byComputer.newSession')}
                                 </Link>
                             )}
                         </header>
                         {sessions.length > 0 && (
-                            <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+                            <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
                                 {sessions.map((session) => (
                                     <SessionCard
                                         key={session.id}

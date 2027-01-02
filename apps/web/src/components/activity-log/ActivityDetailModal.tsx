@@ -1,14 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
+import { useTranslations } from 'next-intl';
 import { Dialog, DialogContent, DialogClose, DialogTitle } from '@/components/ui/dialog';
+import { useDateTimeText, useRelativeTimeText } from '@/components/ui/show-datetime';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import type { GenerationStepLog } from '@/lib/api/types-only';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
 import { formatActivitySummary } from './activity-summary';
+import { ActivitySummaryText } from './ActivitySummaryText';
 import { TerminalLogViewer } from '@/components/works/detail/shared/TerminalLogViewer';
 import { CancelGenerationButton } from '@/components/works/detail/generator/CancelGenerationButton';
 import { Link } from '@/i18n/navigation';
@@ -18,27 +19,14 @@ import { useMounted } from '@/lib/hooks/use-mounted';
 
 // ─── Timestamp ──────────────────────────────────────────────────────────────
 
-const dateTimeFormatterCache = new Map<string, Intl.DateTimeFormat>();
-
-function formatAbsolute(value: string, locale: string) {
-    if (!dateTimeFormatterCache.has(locale)) {
-        dateTimeFormatterCache.set(
-            locale,
-            new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }),
-        );
-    }
-    return dateTimeFormatterCache.get(locale)!.format(new Date(value));
-}
-
 function ActivityTimestamp({ value, className }: { value: string; className?: string }) {
-    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
+    const relativeTimeText = useRelativeTimeText();
     const mounted = useMounted();
     if (!mounted) return <time dateTime={value} className={className} />;
-    const absolute = formatAbsolute(value, locale);
-    const relative = formatDistanceToNow(new Date(value), { addSuffix: true });
     return (
-        <time dateTime={value} title={relative} className={className}>
-            {absolute}
+        <time dateTime={value} title={relativeTimeText(value)} className={className}>
+            {dateTimeText(value)}
         </time>
     );
 }
@@ -85,7 +73,7 @@ function DetailPanel({ details }: { details: Record<string, unknown> }) {
                     key={key}
                     className="grid grid-cols-[160px_1fr] items-start bg-card dark:bg-transparent hover:bg-muted/20 dark:hover:bg-muted/10 transition-colors"
                 >
-                    <div className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark border-r border-border dark:border-border-dark bg-muted/30 dark:bg-muted/10 self-stretch flex items-start">
+                    <div className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark border-e border-border dark:border-border-dark bg-muted/30 dark:bg-muted/10 self-stretch flex items-start">
                         {key.replace(/_/g, ' ')}
                     </div>
                     <div className="px-3 py-2.5 text-xs text-text dark:text-text-dark min-w-0">
@@ -203,7 +191,7 @@ export function ActivityDetailModal({ entry, onClose, onStopRequested }: Activit
                 <DialogClose onClose={onClose} />
 
                 {/* Header */}
-                <div className="flex items-start gap-3 pr-6 mb-4">
+                <div className="flex items-start gap-3 pe-6 mb-4">
                     <div className="flex-1 min-w-0 space-y-2">
                         <DialogTitle className="text-base font-semibold text-text dark:text-text-dark leading-tight">
                             {t('detail.title')}
@@ -262,7 +250,11 @@ export function ActivityDetailModal({ entry, onClose, onStopRequested }: Activit
                                             {t('columns.summary')}:
                                         </span>{' '}
                                         <span className="text-text dark:text-text-dark">
-                                            {resolvedSummary}
+                                            <ActivitySummaryText
+                                                activity={activity}
+                                                fallback={resolvedSummary}
+                                                linkTask
+                                            />
                                         </span>
                                     </p>
                                 )}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useState, useTransition, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Bot, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
@@ -20,9 +20,12 @@ import { addTeamMemberAction } from '@/app/actions/dashboard/teams';
 // template catalog so the templates flow has an actual on-ramp into
 // Agent creation.
 import { listAstTemplates, type AstTemplateEntry } from '@/lib/api/agent-templates';
+import { AGENT_SCOPE_KEY } from './agent-card.shared';
+import { FreeSeatsHint, NoFreeSeatsNotice } from './PlanSeatsNote';
 // Security: shared sanitizer used to strip control characters from
 // untrusted URL-derived input (mirrors use-start-from-prompt.tsx).
 import { sanitizeName } from '@/lib/utils/sanitize';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 type CreateAgentFn = (input: CreateAgentInput) => Promise<{ id: string }>;
 
@@ -92,7 +95,16 @@ export interface NewAgentDialogProps {
     teams?: ScopeParentOption[];
     /** Existing Agents (Reports-to select candidates). */
     agentOptions?: ScopeParentOption[];
+    /** Seats left on the plan. Nothing is said about seats when there is no number. */
+    freeSeats?: number | null;
 }
+
+const FREE_SEATS_HINT_ID = 'agent-create-free-seats';
+
+/** The scope and the parent's name stand out in the line above the name field. */
+const emphasized = (chunks: ReactNode) => (
+    <span className="font-medium text-text dark:text-text-dark">{chunks}</span>
+);
 
 export function NewAgentDialog({
     createAgent,
@@ -104,8 +116,12 @@ export function NewAgentDialog({
     activeOrgId,
     teams = [],
     agentOptions = [],
+    freeSeats = null,
 }: NewAgentDialogProps) {
     const t = useTranslations('dashboard.agentsPage.newDialog');
+    const tCreate = useTranslations('dashboard.agentsPage.createAgent');
+    const tCard = useTranslations('dashboard.agentsPage.card');
+    const scopeName = (value: AgentScope): string => tCard(AGENT_SCOPE_KEY[value]);
     const router = useRouter();
     const searchParams = useSearchParams();
     const [step, setStep] = useState<WizardStep>(
@@ -224,6 +240,10 @@ export function NewAgentDialog({
     const parentOptions =
         scope === 'mission' ? missions : scope === 'work' ? works : scope === 'idea' ? ideas : [];
 
+    const parentName = parentOptions.find((option) => option.id === parentId)?.label ?? '';
+
+    const hasFreeSeats = freeSeats !== null && freeSeats > 0;
+
     const canAdvance =
         scope === 'tenant' || (!!parentId && parentOptions.some((o) => o.id === parentId));
 
@@ -247,49 +267,46 @@ export function NewAgentDialog({
             return;
         }
         setError(null);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const created = await createAgent({
-                        scope,
-                        name: name.trim(),
-                        title: title.trim() || null,
-                        // FU-3 — when the dialog is pinned to a parent
-                        // entity, forward the matching id to the API.
-                        missionId:
-                            pinned?.missionId ?? (scope === 'mission' ? parentId : undefined),
-                        workId: pinned?.workId ?? (scope === 'work' ? parentId : undefined),
-                        ideaId: pinned?.ideaId ?? (scope === 'idea' ? parentId : undefined),
-                    });
-                    // Teams & Companies spec §4.3 — best-effort org
-                    // placement AFTER the Agent exists. Each wiring
-                    // failure toasts but never blocks the navigation:
-                    // the Agent was created and stays editable from
-                    // its Settings page.
-                    if (reportsToId) {
-                        try {
-                            await updateAgentAction(created.id, {
-                                reportsToAgentId: reportsToId,
-                            });
-                        } catch {
-                            toast.error('Agent created, but setting its manager failed');
-                        }
+        startTransition(async () => {
+            try {
+                const created = await createAgent({
+                    scope,
+                    name: name.trim(),
+                    title: title.trim() || null,
+                    // FU-3 — when the dialog is pinned to a parent
+                    // entity, forward the matching id to the API.
+                    missionId: pinned?.missionId ?? (scope === 'mission' ? parentId : undefined),
+                    workId: pinned?.workId ?? (scope === 'work' ? parentId : undefined),
+                    ideaId: pinned?.ideaId ?? (scope === 'idea' ? parentId : undefined),
+                });
+                // Teams & Companies spec §4.3 — best-effort org
+                // placement AFTER the Agent exists. Each wiring
+                // failure toasts but never blocks the navigation:
+                // the Agent was created and stays editable from
+                // its Settings page.
+                if (reportsToId) {
+                    try {
+                        await updateAgentAction(created.id, {
+                            reportsToAgentId: reportsToId,
+                        });
+                    } catch {
+                        toast.error(tCreate('managerFailed'));
                     }
-                    if (activeOrgId && teamId) {
-                        try {
-                            await addTeamMemberAction(activeOrgId, teamId, {
-                                memberType: 'agent',
-                                memberId: created.id,
-                            });
-                        } catch {
-                            toast.error('Agent created, but adding it to the Team failed');
-                        }
-                    }
-                    router.push(ROUTES.DASHBOARD_AGENT(created.id));
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : 'Failed to create Agent');
                 }
-            })();
+                if (activeOrgId && teamId) {
+                    try {
+                        await addTeamMemberAction(activeOrgId, teamId, {
+                            memberType: 'agent',
+                            memberId: created.id,
+                        });
+                    } catch {
+                        toast.error(tCreate('teamFailed'));
+                    }
+                }
+                startTransition(() => router.push(ROUTES.DASHBOARD_AGENT(created.id)));
+            } catch (err) {
+                setError(readableErrorMessage(err, tCreate('failed')));
+            }
         });
     };
 
@@ -304,6 +321,8 @@ export function NewAgentDialog({
                 </h1>
             </div>
 
+            {freeSeats === 0 && <NoFreeSeatsNotice />}
+
             {step === 'template' && (
                 <section>
                     <h2 className="text-sm font-medium text-text dark:text-text-dark mb-3">
@@ -315,13 +334,16 @@ export function NewAgentDialog({
                                 key={tpl.slug}
                                 type="button"
                                 onClick={() => handlePickTemplate(tpl)}
-                                className="text-left rounded-lg border border-border dark:border-border-dark p-3 transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50"
+                                className="text-start rounded-lg border border-border dark:border-border-dark p-3 transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50"
                                 data-testid={`agent-template-step-${tpl.slug}`}
                             >
                                 <div className="text-sm font-medium text-text dark:text-text-dark">
                                     {tpl.title}
                                 </div>
-                                <div className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                                <div
+                                    dir="auto"
+                                    className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                                >
                                     {tpl.description}
                                 </div>
                             </button>
@@ -338,7 +360,7 @@ export function NewAgentDialog({
                             className="gap-1.5"
                         >
                             {t('startFromScratch')}
-                            <ChevronRight className="w-3.5 h-3.5" />
+                            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                         </Button>
                     </div>
                 </section>
@@ -360,18 +382,19 @@ export function NewAgentDialog({
                                         if (c.value === 'tenant') setParentId('');
                                     }}
                                     disabled={c.disabled}
-                                    className={`w-full text-left rounded-lg border p-3 transition-colors ${
+                                    className={`w-full text-start rounded-lg border p-3 transition-colors ${
                                         scope === c.value
                                             ? 'border-primary bg-primary/5'
                                             : 'border-border dark:border-border-dark hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50'
                                     } disabled:opacity-50 disabled:cursor-not-allowed`}
                                 >
-                                    <div className="text-sm font-medium text-text dark:text-text-dark capitalize">
-                                        {c.value}
+                                    <div className="text-sm font-medium text-text dark:text-text-dark">
+                                        {scopeName(c.value)}
                                     </div>
                                     <div className="text-xs text-text-muted dark:text-text-muted-dark">
-                                        {c.desc}
-                                        {c.disabled ? ' — coming soon' : ''}
+                                        {c.disabled
+                                            ? tCreate('comingSoon', { description: c.desc })
+                                            : c.desc}
                                     </div>
                                     {c.emptyHint && scope === c.value && (
                                         <div className="mt-1 text-xs text-warning">
@@ -389,7 +412,7 @@ export function NewAgentDialog({
                                 htmlFor="agent-scope-parent"
                                 className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                             >
-                                {t('parentLabel', { scope })}
+                                {t('parentLabel', { scope: scopeName(scope) })}
                             </label>
                             <select
                                 id="agent-scope-parent"
@@ -415,7 +438,7 @@ export function NewAgentDialog({
                                 onClick={() => setStep('template')}
                                 className="gap-1.5"
                             >
-                                <ChevronLeft className="w-3.5 h-3.5" />
+                                <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                                 {t('back')}
                             </Button>
                         ) : (
@@ -429,8 +452,8 @@ export function NewAgentDialog({
                             scope always advances. */}
                         <div className="flex flex-col items-end gap-1">
                             {!canAdvance && (
-                                <p className="text-xs text-text-muted dark:text-text-muted-dark text-right">
-                                    {t('pickParentHint', { scope })}
+                                <p className="text-xs text-text-muted dark:text-text-muted-dark text-end">
+                                    {t('pickParentHint', { scope: scopeName(scope) })}
                                 </p>
                             )}
                             <Button
@@ -441,7 +464,7 @@ export function NewAgentDialog({
                                 className="gap-1.5"
                             >
                                 {t('next')}
-                                <ChevronRight className="w-3.5 h-3.5" />
+                                <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                             </Button>
                         </div>
                     </div>
@@ -452,29 +475,25 @@ export function NewAgentDialog({
                 <section>
                     {pinned && (
                         <div className="mb-4 rounded-md border border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-2 text-xs text-text-secondary dark:text-text-secondary-dark">
-                            <span className="font-medium text-text dark:text-text-dark capitalize">
-                                {pinned.scope}
-                            </span>{' '}
-                            scope
-                            {pinned.parentLabel ? (
-                                <>
-                                    {' — '}
-                                    <span className="font-medium text-text dark:text-text-dark">
-                                        {pinned.parentLabel}
-                                    </span>
-                                </>
-                            ) : null}
+                            {pinned.parentLabel
+                                ? tCreate.rich('scopeWithParent', {
+                                      scope: scopeName(pinned.scope),
+                                      parent: pinned.parentLabel,
+                                      strong: emphasized,
+                                  })
+                                : tCreate.rich('scopeOnly', {
+                                      scope: scopeName(pinned.scope),
+                                      strong: emphasized,
+                                  })}
                         </div>
                     )}
                     {!pinned && scope !== 'tenant' && parentId && (
                         <div className="mb-4 rounded-md border border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-2 text-xs text-text-secondary dark:text-text-secondary-dark">
-                            <span className="font-medium text-text dark:text-text-dark capitalize">
-                                {scope}
-                            </span>{' '}
-                            scope —{' '}
-                            <span className="font-medium text-text dark:text-text-dark">
-                                {parentOptions.find((o) => o.id === parentId)?.label}
-                            </span>
+                            {tCreate.rich('scopeWithParent', {
+                                scope: scopeName(scope),
+                                parent: parentName,
+                                strong: emphasized,
+                            })}
                         </div>
                     )}
                     <h2 className="text-sm font-medium text-text dark:text-text-dark mb-3">
@@ -490,13 +509,17 @@ export function NewAgentDialog({
                         placeholder={t('namePlaceholder')}
                         className="w-full rounded-md border border-border dark:border-border-dark bg-card dark:bg-card-primary-dark px-3 h-9 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20"
                         maxLength={120}
+                        aria-describedby={hasFreeSeats ? FREE_SEATS_HINT_ID : undefined}
                         autoFocus
                     />
+                    {hasFreeSeats && (
+                        <FreeSeatsHint id={FREE_SEATS_HINT_ID} freeSeats={freeSeats} />
+                    )}
                     <input
                         type="text"
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
-                        placeholder="Title (optional)"
+                        placeholder={tCreate('titlePlaceholder')}
                         className="w-full mt-2 rounded-md border border-border dark:border-border-dark bg-card dark:bg-card-primary-dark px-3 h-9 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20"
                         maxLength={120}
                     />
@@ -574,7 +597,7 @@ export function NewAgentDialog({
                                 onClick={() => setStep('scope')}
                                 className="gap-1.5"
                             >
-                                <ChevronLeft className="w-3.5 h-3.5" />
+                                <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                                 {t('back')}
                             </Button>
                         )}

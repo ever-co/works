@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { LogOut } from 'lucide-react';
 import { WorkMember, AssignableMemberRole } from '@/lib/api';
 import { WorkMemberRole } from '@/lib/api/enums';
 import { Button } from '@/components/ui/button';
@@ -15,21 +16,35 @@ import {
     DialogFooter,
 } from '@/components/ui/dialog';
 import { updateMemberRole, removeMember } from '@/app/actions/dashboard/members';
+import { LeaveWorkDialog } from './LeaveWorkDialog';
 import { toast } from 'sonner';
 
 interface MemberRowProps {
     workId: string;
     member: WorkMember;
     canManage: boolean;
+    /** Set on the signed-in person's own row: they leave the Work instead of removing somebody. */
+    ownWorkName?: string;
     onRemoved: () => void;
     onUpdated: (member: WorkMember) => void;
 }
 
-export function MemberRow({ workId, member, canManage, onRemoved, onUpdated }: MemberRowProps) {
+export function MemberRow({
+    workId,
+    member,
+    canManage,
+    ownWorkName,
+    onRemoved,
+    onUpdated,
+}: MemberRowProps) {
     const t = useTranslations('dashboard.workDetail.members');
+    const tLeave = useTranslations('dashboard.workDetail.leave');
+    const isOwnRow = ownWorkName !== undefined;
+    const canRemove = canManage && !isOwnRow;
     const [isUpdating, setIsUpdating] = useState(false);
     const [isRemoving, setIsRemoving] = useState(false);
     const [confirmRemoveOpen, setConfirmRemoveOpen] = useState(false);
+    const [leaveOpen, setLeaveOpen] = useState(false);
 
     const handleRoleChange = async (newRole: AssignableMemberRole) => {
         if (newRole === member.role) return;
@@ -76,21 +91,28 @@ export function MemberRow({ workId, member, canManage, onRemoved, onUpdated }: M
 
     return (
         <>
-            <div className="px-4 py-3 flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-surface-tertiary dark:bg-surface-tertiary-dark flex items-center justify-center text-text-secondary dark:text-text-secondary-dark font-medium">
+            <div className="px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-2 @lg/main:flex-nowrap">
+                <div className="w-10 h-10 shrink-0 rounded-full bg-surface-tertiary dark:bg-surface-tertiary-dark flex items-center justify-center text-text-secondary dark:text-text-secondary-dark font-medium">
                     {member.username.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                        <span className="font-medium text-text dark:text-text-dark truncate">
+                        <span
+                            dir="auto"
+                            className="min-w-0 font-medium text-text dark:text-text-dark [overflow-wrap:anywhere]"
+                        >
                             {member.username}
                         </span>
                     </div>
-                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark truncate">
+                    <p
+                        dir="auto"
+                        className="text-sm text-text-secondary dark:text-text-secondary-dark [overflow-wrap:anywhere]"
+                    >
                         {member.email}
                     </p>
                 </div>
-                <div className="flex items-center gap-2">
+                {/* On a phone the controls take a line of their own, below the name and as far in. */}
+                <div className="flex basis-full items-center gap-2 ps-14 @lg/main:basis-auto @lg/main:ps-0">
                     {canManage ? (
                         <Select
                             value={member.role}
@@ -109,13 +131,26 @@ export function MemberRow({ workId, member, canManage, onRemoved, onUpdated }: M
                             {t(`roles.${member.role}`)}
                         </span>
                     )}
-                    {canManage && (
+                    {isOwnRow && (
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setLeaveOpen(true)}
+                            aria-label={tLeave('action')}
+                            title={tLeave('action')}
+                            className="gap-2 px-2 text-danger dark:text-danger hover:text-danger hover:bg-danger/10 sm:px-3"
+                        >
+                            <LogOut className="w-4 h-4 rtl:-scale-x-100" />
+                            <span className="hidden sm:inline">{tLeave('action')}</span>
+                        </Button>
+                    )}
+                    {canRemove && (
                         <Button
                             variant="ghost"
                             size="icon"
                             onClick={() => setConfirmRemoveOpen(true)}
                             disabled={isRemoving}
-                            className="text-danger hover:text-danger hover:bg-danger/10"
+                            className="text-danger dark:text-danger hover:text-danger hover:bg-danger/10"
                         >
                             <svg
                                 className="w-4 h-4"
@@ -159,6 +194,15 @@ export function MemberRow({ workId, member, canManage, onRemoved, onUpdated }: M
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
+
+            {isOwnRow && (
+                <LeaveWorkDialog
+                    workId={workId}
+                    workName={ownWorkName}
+                    open={leaveOpen}
+                    onOpenChange={setLeaveOpen}
+                />
+            )}
         </>
     );
 }

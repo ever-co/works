@@ -62,7 +62,7 @@ export function SchedulesCreateMenu({ onNewTrigger }: { onNewTrigger?: () => voi
                     menu uses, and a click on it bubbles to the item. */}
                 <DropdownMenuItem className="gap-2 text-xs" onClick={() => onNewTrigger?.()}>
                     <Webhook className="h-3.5 w-3.5" />
-                    <span className="flex flex-col items-start text-left">
+                    <span className="flex flex-col items-start text-start">
                         <span data-testid="schedules-create-inbound-trigger">
                             {tTriggers('new')}
                         </span>

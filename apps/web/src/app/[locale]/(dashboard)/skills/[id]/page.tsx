@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { skillsAPI, type SkillBinding, type SkillFile } from '@/lib/api/skills';
 import { SkillDetailClient } from '@/components/skills/SkillDetailClient';
@@ -9,8 +10,11 @@ export async function generateMetadata({
     params: Promise<{ id: string }>;
 }): Promise<Metadata> {
     const { id } = await params;
-    const skill = await skillsAPI.get(id);
-    return { title: skill?.title ?? 'Skill' };
+    const skill = await skillsAPI.get(id).catch(() => null);
+    if (skill) return { title: skill.title };
+
+    const t = await getTranslations('dashboard.skillsPage');
+    return { title: t('skillTitle') };
 }
 
 /**
@@ -34,5 +38,15 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ id
     ]);
     if (!skill) notFound();
 
-    return <SkillDetailClient skill={skill} initialBindings={bindings} initialFiles={files} />;
+    const draftedFrom = skill.reviewState === 'proposed' ? skill.capturedFromRunId : null;
+    const captureStatus = draftedFrom ? await skillsAPI.captureStatus(draftedFrom) : null;
+
+    return (
+        <SkillDetailClient
+            skill={skill}
+            initialBindings={bindings}
+            initialFiles={files}
+            captureStatus={captureStatus}
+        />
+    );
 }

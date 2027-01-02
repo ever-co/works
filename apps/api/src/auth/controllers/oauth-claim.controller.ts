@@ -26,6 +26,7 @@ import { SocialClaimService } from '../services/social-claim.service';
 import { TermsAcceptanceService } from '../../terms/terms-acceptance.service';
 import { SavedAccountSessionService } from '../services/saved-account-session.service';
 import { trustedClientIp } from '../../config/trust-proxy';
+import { readRequestLocale } from '../utils/request-locale';
 
 /** The providers a temporary account can be saved with (the web offers the same two). */
 const SAVE_WITH_PROVIDERS: ReadonlySet<string> = new Set(['github', 'google']);
@@ -173,9 +174,14 @@ export class OAuthClaimController {
         }
 
         const socialUser = await this.socialAuthService.fetchSocialUser(providerId, body.code);
-        const saved = await this.socialClaimService.claim(userId, socialUser, {
+        const claimOptions: Parameters<SocialClaimService['claim']>[2] = {
             emailVerificationCallbackUrl: body.emailVerificationCallbackUrl,
-        });
+        };
+        const locale = readRequestLocale(req.headers);
+        if (locale) {
+            claimOptions.locale = locale;
+        }
+        const saved = await this.socialClaimService.claim(userId, socialUser, claimOptions);
 
         // Rotate the session as the password claim does: a fresh session first, then every other
         // session row and the account's personal / integration API keys are ended

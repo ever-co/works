@@ -17,6 +17,7 @@ import {
     MAX_ATTACHMENTS_PER_MESSAGE,
     MAX_CONVERSATION_BODY_BYTES,
 } from '@ever-works/contracts';
+import { SentFileName } from '../../common/sent-file-name.decorator';
 
 /**
  * Named Conversations — request bodies for the routes added beside the
@@ -48,6 +49,9 @@ export class ConversationAttachmentRefDto {
     @IsString()
     @MaxLength(64)
     uploadId: string;
+
+    @SentFileName()
+    filename?: string | null;
 }
 
 /**

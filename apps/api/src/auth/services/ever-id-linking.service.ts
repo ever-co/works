@@ -17,6 +17,7 @@ import {
     UserRepository,
 } from '@ever-works/agent/database';
 import { AuthAccount, User, type ExternalIdentity } from '@ever-works/agent/entities';
+import type { EmailLocale } from '../../mail/email-locale';
 import {
     EverIdIdentityLinkedEvent,
     EverIdIdentityUnlinkedEvent,
@@ -184,7 +185,7 @@ export class EverIdLinkingService {
                 { ipAddress: ctx.ipAddress, userAgent: ctx.userAgent },
                 { externalIdentityId: identity.id, externalSid: claims.sid },
             );
-            await this.recordSignIn(identity.id, user.id);
+            await this.recordSignIn(identity.id, user.id, ctx.locale);
             this.activity.signedIn(user.id, identity.id, displayName, ctx);
             this.events.emit(
                 EverIdSignedInEvent.EVENT_NAME,
@@ -295,7 +296,7 @@ export class EverIdLinkingService {
         const username = await this.usernames.allocateUsername(
             pending.name?.trim() || pending.email.split('@')[0],
         );
-        const user = await this.users.create({
+        const newUser: Partial<User> = {
             username,
             // Stored as every account email is: trimmed and lower case. The checks above
             // already compared it case-insensitively; this only drops the claim's casing.
@@ -307,7 +308,12 @@ export class EverIdLinkingService {
             emailVerified: true,
             isActive: true,
             lastLoginAt: new Date(),
-        });
+        };
+        // The welcome e-mail below is written in the language of the page the sign-up came from.
+        if (ctx.locale) {
+            newUser.locale = ctx.locale;
+        }
+        const user = await this.users.create(newUser);
 
         // (4) the connection — the unique constraint decides the S24 race. The loser
         // is compensated: the account it just created is removed again.
@@ -548,11 +554,22 @@ export class EverIdLinkingService {
     // Helpers
     // ------------------------------------------------------------------
 
-    /** Record a sign-in through an identity on both rows FR-31/FR-32 keep. */
-    async recordSignIn(identityId: string, userId: string): Promise<void> {
+    /**
+     * Record a sign-in through an identity on both rows FR-31/FR-32 keep. `locale`: the
+     * language of the web page the sign-in came from, kept like at every web sign-in.
+     */
+    async recordSignIn(
+        identityId: string,
+        userId: string,
+        locale: EmailLocale | null = null,
+    ): Promise<void> {
         const now = new Date();
         await this.identities.touchLogin(identityId, now);
-        await this.users.update(userId, { lastLoginAt: now }).catch(() => undefined);
+        const changes: Partial<User> = { lastLoginAt: now };
+        if (locale) {
+            changes.locale = locale;
+        }
+        await this.users.update(userId, changes).catch(() => undefined);
     }
 
     /** The provider's display name for Activity rows and the card (FR-2's default otherwise). */

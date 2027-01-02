@@ -475,12 +475,12 @@ describe('Actions jobs — the panel', () => {
 
     it('formats how long a job has waited or run', () => {
         const now = Date.parse('2026-10-27T10:00:00.000Z');
-        expect(formatWaited('2026-10-27T09:53:30.000Z', now)).toBe('6 min');
-        expect(formatWaited('2026-10-27T09:59:59.000Z', now)).toBe('1 min');
-        expect(formatWaited('2026-10-27T07:00:00.000Z', now)).toBe('3 h');
-        expect(formatWaited('2026-10-24T10:00:00.000Z', now)).toBe('3 d');
-        expect(formatWaited(null, now)).toBeNull();
-        expect(formatWaited('nope', now)).toBeNull();
+        expect(formatWaited('2026-10-27T09:53:30.000Z', 'en', now)).toBe('6 min');
+        expect(formatWaited('2026-10-27T09:59:59.000Z', 'en', now)).toBe('1 min');
+        expect(formatWaited('2026-10-27T07:00:00.000Z', 'en', now)).toBe('3 h');
+        expect(formatWaited('2026-10-24T10:00:00.000Z', 'en', now)).toBe('3 d');
+        expect(formatWaited(null, 'en', now)).toBeNull();
+        expect(formatWaited('nope', 'en', now)).toBeNull();
     });
 
     it('shows no panel to someone with nothing to show', () => {

@@ -146,7 +146,7 @@ function RunsHere({
                     </span>
                 ))}
                 <Link
-                    className="ml-auto text-xs underline"
+                    className="ms-auto text-xs underline"
                     href={ROUTES.DASHBOARD_FLEET_COMPUTER(nodeId, 'docker')}
                 >
                     {t('runsHere.open')}

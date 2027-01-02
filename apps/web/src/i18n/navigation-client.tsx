@@ -1,7 +1,23 @@
 'use client';
 
-import { forwardRef, useMemo, type ComponentProps, type ComponentRef } from 'react';
-import { buildWorkspaceHref, isWorkspaceExitPath, parseWorkspacePath } from '@/lib/workspace-scope';
+import {
+    forwardRef,
+    useEffect,
+    useMemo,
+    useState,
+    type ComponentProps,
+    type ComponentRef,
+    type MouseEvent,
+} from 'react';
+import {
+    buildWorkspaceHref,
+    isWorkspaceExitPath,
+    parseWorkspacePath,
+    serializeWorkspaceScope,
+} from '@/lib/workspace-scope';
+import { openDocument } from '@/lib/leave-page';
+import { opensInThisTab } from '@/lib/opens-in-this-tab';
+import { cn } from '@/lib/utils/cn';
 import { navigationBase } from './navigation-base';
 
 type LinkProps = ComponentProps<typeof navigationBase.Link>;
@@ -56,11 +72,77 @@ export function withWorkspaceHref<T extends WorkspaceNavigableHref>(
     ) as T;
 }
 
-/** Workspace-aware drop-in replacement for next-intl's Link. */
+function leadsIntoAnotherOrganization(href: LinkHref, currentPathname: string): href is string {
+    const namesOrganization = typeof href === 'string' && href.startsWith('/org/');
+    if (!namesOrganization) return false;
+    try {
+        const target = serializeWorkspaceScope(parseWorkspacePath(href));
+        return target !== serializeWorkspaceScope(parseWorkspacePath(currentPathname));
+    } catch {
+        return false;
+    }
+}
+
+const ROUTER_PROPS = new Set(['locale', 'onNavigate', 'prefetch', 'replace', 'scroll', 'shallow']);
+
+function anchorProps(props: Omit<LinkProps, 'href'>): ComponentProps<'a'> {
+    const own = Object.entries(props).filter(([name]) => !ROUTER_PROPS.has(name));
+    return Object.fromEntries(own);
+}
+
+type AnchorProps = Omit<ComponentProps<'a'>, 'ref'> & { href: string };
+
+/** Loads a new document after the saves of this page, and shows at once that it is on its way. */
+const NewDocumentLink = forwardRef<HTMLAnchorElement, AnchorProps>(function NewDocumentLink(
+    { href, onClick, className, ...props },
+    ref,
+) {
+    const [isLeaving, setIsLeaving] = useState(false);
+
+    // A page the browser brings back from its cache is not on its way any more.
+    useEffect(() => {
+        const onPageShow = (event: PageTransitionEvent) => {
+            if (event.persisted) setIsLeaving(false);
+        };
+        window.addEventListener('pageshow', onPageShow);
+        return () => window.removeEventListener('pageshow', onPageShow);
+    }, []);
+
+    const openAnew = (event: MouseEvent<HTMLAnchorElement>) => {
+        onClick?.(event);
+        if (event.defaultPrevented || !opensInThisTab(event, event.currentTarget)) return;
+        event.preventDefault();
+        if (isLeaving) return;
+        setIsLeaving(true);
+        void openDocument(href).then(setIsLeaving);
+    };
+
+    return (
+        <a
+            ref={ref}
+            {...props}
+            href={href}
+            onClick={openAnew}
+            aria-busy={isLeaving || undefined}
+            className={cn(className, isLeaving && 'animate-pulse cursor-progress')}
+        />
+    );
+});
+
+/**
+ * Workspace-aware drop-in replacement for next-intl's Link.
+ *
+ * A link into another workspace loads a new document, as the workspace switcher does. Otherwise a
+ * save still waiting on this page would be sent to the new address and run in that workspace. The
+ * saves of this page finish first.
+ */
 export const Link = forwardRef<ComponentRef<typeof navigationBase.Link>, LinkProps>(
     function WorkspaceLink({ href, ...props }, ref) {
         const pathname = navigationBase.usePathname();
         const scopedHref = withWorkspaceHref(href as WorkspaceNavigableHref, pathname) as LinkHref;
+        if (leadsIntoAnotherOrganization(scopedHref, pathname)) {
+            return <NewDocumentLink ref={ref} {...anchorProps(props)} href={scopedHref} />;
+        }
         return <navigationBase.Link ref={ref} href={scopedHref} {...props} />;
     },
 );

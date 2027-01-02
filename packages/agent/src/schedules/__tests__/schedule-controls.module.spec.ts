@@ -22,6 +22,7 @@ import { PluginContextFactoryService } from '@src/plugins/services/plugin-contex
 import { PluginUsageService } from '@src/usage/plugin-usage.service';
 import { BudgetGuardService } from '@src/budgets/budget-guard.service';
 import { WorkPluginRepository } from '@src/plugins/repositories/work-plugin.repository';
+import { UserPluginRepository } from '@src/plugins/repositories/user-plugin.repository';
 import { WorkCustomDomainRepository } from '@src/database/repositories/work-custom-domain.repository';
 import { EverWorksK8sDeployProvider } from '@src/ever-works-providers/ever-works-k8s-deploy.provider';
 import { TasksService } from '@src/tasks-domain/tasks.service';
@@ -37,6 +38,7 @@ import { MissionsModule } from '@src/missions/missions.module';
 import { InboundTriggersModule } from '@src/triggers/inbound-triggers.module';
 import { ActivityLogModule } from '@src/activity-log/activity-log.module';
 import { ScheduleControlsModule } from '../schedule-controls.module';
+import { ScheduleBreakerService } from '../schedule-breaker.service';
 import { ScheduleControlService } from '../schedule-control.service';
 import { ScheduleHealthService } from '../schedule-health.service';
 import { SchedulesModule } from '../schedules.module';
@@ -73,6 +75,7 @@ const APP_ROOT_PROVIDERS = [
     PluginUsageService,
     BudgetGuardService,
     WorkPluginRepository,
+    UserPluginRepository,
     WorkCustomDomainRepository,
     EverWorksK8sDeployProvider,
 ];
@@ -123,6 +126,7 @@ describe('ScheduleControlsModule — dependency injection', () => {
     it('compiles the REAL module and resolves both exported services', () => {
         expect(moduleRef.get(ScheduleControlService)).toBeInstanceOf(ScheduleControlService);
         expect(moduleRef.get(ScheduleHealthService)).toBeInstanceOf(ScheduleHealthService);
+        expect(moduleRef.get(ScheduleBreakerService)).toBeInstanceOf(ScheduleBreakerService);
     });
 
     it('hands the control service the read projection it resolves ids against', () => {
@@ -214,7 +218,11 @@ describe('ScheduleControlsModule — module shape', () => {
 
     it('exports the control and health services for the API module', () => {
         expect(exports_()).toEqual(
-            expect.arrayContaining([ScheduleControlService, ScheduleHealthService]),
+            expect.arrayContaining([
+                ScheduleControlService,
+                ScheduleBreakerService,
+                ScheduleHealthService,
+            ]),
         );
     });
 

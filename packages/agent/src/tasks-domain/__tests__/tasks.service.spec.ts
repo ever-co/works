@@ -1,5 +1,6 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { TasksService } from '../tasks.service';
+import { httpRefusalOf } from './http-refusal';
 import { TaskPriority, TaskStatus, type Task } from '../../entities/task.entity';
 
 function makeTask(overrides: Partial<Task> = {}): Task {
@@ -73,6 +74,7 @@ function makeService(overrides: Record<string, any> = {}) {
         },
         workUploads: {
             findById: jest.fn(),
+            findByIds: jest.fn(),
         },
         works: {
             findById: jest.fn(),
@@ -304,17 +306,11 @@ describe('TasksService authorization guardrails', () => {
         const task = makeTask({ userId: taskOwnerId, ...personalScope });
         const { service, repos } = makeService();
         repos.tasks.findByIdAndUser.mockResolvedValue(task);
-        repos.users.findById
-            .mockResolvedValueOnce({
-                id: taskOwnerId,
-                tenantId: everScope.tenantId,
-                isActive: true,
-            })
-            .mockResolvedValueOnce({
-                id: everMemberId,
-                tenantId: everScope.tenantId,
-                isActive: true,
-            });
+        repos.users.findById.mockImplementation(async (id: string) => ({
+            id,
+            tenantId: everScope.tenantId,
+            isActive: true,
+        }));
 
         await expect(
             service.addReviewer(taskOwnerId, task.id, 'user', taskOwnerId, personalScope),
@@ -705,6 +701,26 @@ describe('TasksService authorization guardrails', () => {
         expect(repos.tasks.updateById).toHaveBeenCalledWith(task.id, { parentTaskId: parent.id });
     });
 
+    it('answers a sub-task cycle with the same body as before plus its code', async () => {
+        const task = makeTask();
+        const parent = makeTask({ id: 'parent-1' });
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task).mockResolvedValueOnce(parent);
+        repos.tasks.wouldCreateCycle.mockResolvedValueOnce(true);
+
+        const refusal = await httpRefusalOf(
+            service.update('user-1', task.id, { parentTaskId: parent.id }),
+        );
+
+        expect(refusal.getResponse()).toEqual({
+            statusCode: 409,
+            error: 'Conflict',
+            message: 'Cannot set parent — would create a sub-task cycle.',
+            code: 'TASK_PARENT_CYCLE',
+        });
+        expect(repos.tasks.updateById).not.toHaveBeenCalled();
+    });
+
     it('does not remove an assignee row unless it belongs to the task', async () => {
         const task = makeTask();
         const { service, repos } = makeService();
@@ -737,6 +753,28 @@ describe('TasksService authorization guardrails', () => {
         await expect(service.removeAttachment('user-1', task.id, 'attachment-row')).rejects.toThrow(
             NotFoundException,
         );
+    });
+
+    it('describes the input files of a Task only for its owner', async () => {
+        const task = makeTask({ workId: 'work-1' });
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task);
+        repos.attachments.findByTaskId.mockResolvedValue([
+            { uploadId: 'upload-1', role: 'initial' },
+        ]);
+        repos.workUploads.findByIds.mockResolvedValue([
+            { id: 'upload-1', originalFilename: 'a.txt', mimeType: 'text/plain', fileSize: 3 },
+        ]);
+
+        await expect(service.describeInputFiles('user-1', task.id)).resolves.toEqual([
+            { filename: 'a.txt', mimeType: 'text/plain', sizeBytes: 3 },
+        ]);
+
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(null);
+        await expect(service.describeInputFiles('someone-else', task.id)).rejects.toThrow(
+            NotFoundException,
+        );
+        expect(repos.attachments.findByTaskId).toHaveBeenCalledTimes(1);
     });
 
     it('requires Work scope before attaching a KB upload', async () => {
@@ -774,5 +812,80 @@ describe('TasksService authorization guardrails', () => {
             attachment,
         );
         expect(repos.workUploads.findById).toHaveBeenCalledWith('work-1', 'upload-1');
+    });
+
+    it.each([
+        { sentName: 'notes.txt', kept: 'notes.txt' },
+        { sentName: undefined, kept: 'draft.txt' },
+    ])('attaches an upload sent as $sentName under the name $kept', async ({ sentName, kept }) => {
+        const task = makeTask({ workId: 'work-1' });
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task);
+        repos.workUploads.findById.mockResolvedValueOnce({
+            id: 'upload-1',
+            workId: 'work-1',
+            originalFilename: 'draft.txt',
+        });
+
+        await service.addAttachment('user-1', task.id, 'upload-1', 'result', undefined, sentName);
+
+        expect(repos.attachments.add).toHaveBeenCalledWith(
+            task.id,
+            'upload-1',
+            'result',
+            undefined,
+            kept,
+        );
+    });
+
+    it('rejects a new title made only of the NUL character', async () => {
+        const { service, repos } = makeService();
+
+        await expect(
+            service.create('user-1', {
+                title: '\u0000\u0000',
+                createdByType: 'user',
+                createdById: 'user-1',
+            }),
+        ).rejects.toThrow('Task title is required.');
+        expect(repos.tasks.create).not.toHaveBeenCalled();
+    });
+
+    it('checks and stores a new title without the NUL character', async () => {
+        const { service, repos } = makeService();
+        repos.tasks.create.mockResolvedValueOnce(makeTask({ id: 'task-nul' }));
+
+        await service.create('user-1', {
+            title: 'Rotate the keys \u0000',
+            createdByType: 'user',
+            createdById: 'user-1',
+        });
+
+        expect(repos.tasks.create).toHaveBeenCalledWith(
+            expect.objectContaining({ title: 'Rotate the keys' }),
+        );
+    });
+
+    it('rejects an edited title made only of the NUL character', async () => {
+        const task = makeTask();
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task);
+
+        await expect(service.update('user-1', task.id, { title: '\u0000' })).rejects.toThrow(
+            'Task title is required.',
+        );
+        expect(repos.tasks.updateById).not.toHaveBeenCalled();
+    });
+
+    it('checks and stores an edited title without the NUL character', async () => {
+        const task = makeTask();
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task).mockResolvedValueOnce(task);
+
+        await service.update('user-1', task.id, { title: 'Rotate the old keys \u0000' });
+
+        expect(repos.tasks.updateById).toHaveBeenCalledWith(task.id, {
+            title: 'Rotate the old keys',
+        });
     });
 });

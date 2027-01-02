@@ -32,6 +32,7 @@ import {
 	type FleetGitLine,
 	type FleetGitLinePullRequest
 } from './fleet-checkout.types.js';
+import { branchWildcardMatches } from '../policy/branch-wildcard.js';
 import type { FleetSessionKind, FleetSessionProvider, FleetSessionState } from './fleet-sessions.types.js';
 
 // ─── The session's git ref (spec FR-1, FR-6) ────────────────────────────────
@@ -585,13 +586,7 @@ export function isFleetProtectedBranch(branch: string | null, patterns: readonly
 		const pattern = raw.trim();
 		if (!pattern) continue;
 		if (pattern === branch) return true;
-		if (pattern.includes('*')) {
-			const escaped = pattern
-				.split('*')
-				.map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))
-				.join('.*');
-			if (new RegExp(`^${escaped}$`).test(branch)) return true;
-		}
+		if (pattern.includes('*') && branchWildcardMatches(pattern, branch)) return true;
 	}
 	return false;
 }

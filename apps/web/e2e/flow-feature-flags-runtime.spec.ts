@@ -34,6 +34,7 @@ import { loadSeededTestUser } from './helpers/seeded-test-user';
  *        emailVerificationRequired: boolean,   // env REQUIRE_EMAIL_VERIFICATION !== 'false'
  *        appLauncherEnabled: boolean           // env EVER_WORKS_APP_LAUNCHER_ENABLED === 'true'
  *                                              // (APW-11; `config.appLauncher.isEnabled()`),
+ *        projectWorksEnabled: boolean,         // env EVER_WORKS_PROJECT_WORKS_ENABLED === 'true'
  *        demoMode: boolean                     // env DEMO truthy (`config.demo.isEnabled()`)
  *      },
  *      auth:     { providers: { github: boolean, google: boolean, facebook: boolean } },
@@ -88,6 +89,7 @@ type PublicConfig = {
         anonymousAuthEnabled: boolean;
         emailVerificationRequired: boolean;
         appLauncherEnabled: boolean;
+        projectWorksEnabled: boolean;
         demoMode: boolean;
     };
     auth: { providers: { github: boolean; google: boolean; facebook: boolean } };
@@ -126,13 +128,14 @@ test.describe('Feature flags — runtime config contract & consistency', () => {
         // installation switch, read through the same accessor as its route guard).
         // The exact-key assertion below is what made that addition visible here — e2e run
         // 35455975352, job 105940305971 — so the key is added, not the check loosened.
-        // `flow-config-public-contract.spec.ts` pins the same six keys.
+        // `flow-config-public-contract.spec.ts` pins the same keys.
         const FLAG_KEYS = [
             'subscriptionsEnabled',
             'magicLinkEnabled',
             'anonymousAuthEnabled',
             'emailVerificationRequired',
             'appLauncherEnabled',
+            'projectWorksEnabled',
             'demoMode',
         ] as const;
         expect(Object.keys(cfg.features).sort()).toEqual([...FLAG_KEYS].sort());

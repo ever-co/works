@@ -185,7 +185,7 @@ function ChatEditor({ workId, initial }: { workId: string; initial: DirectoryCha
             className="min-w-0 space-y-5 text-sm text-text dark:text-text-dark"
         >
             <fieldset className="flex items-center gap-4">
-                <legend className="float-left mr-auto font-medium">{t('visibility')}</legend>
+                <legend className="float-left me-auto font-medium">{t('visibility')}</legend>
                 {[true, false].map((value) => (
                     <label className="flex cursor-pointer items-center gap-2" key={String(value)}>
                         <input
@@ -265,7 +265,7 @@ export function DirectoryChatSettings({ workId }: { workId: string }) {
                 className="overflow-hidden rounded-lg border border-card-border bg-card dark:border-border-secondary-dark dark:bg-card-primary-dark/30"
             >
                 <AccordionTrigger className="px-5 py-3.5 hover:bg-surface/50 hover:no-underline dark:hover:bg-surface-dark/50">
-                    <span className="text-left">
+                    <span className="text-start">
                         <span className="block text-sm font-semibold text-text dark:text-text-dark">
                             {t('title')}
                         </span>

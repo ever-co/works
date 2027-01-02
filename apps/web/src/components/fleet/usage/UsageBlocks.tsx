@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { RefreshCw } from 'lucide-react';
 import {
     FLEET_USAGE_PERIODS,
@@ -13,8 +13,9 @@ import { rescanFleetUsageAction } from '@/app/actions/fleet/usage';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import { UsagePayerNote } from './UsagePayerNote';
-import { usageAge, usageMoney, usageTokens, usageTotalTokens } from './usage.shared';
+import { usageAge, usageCount, usageMoney, usageTokens, usageTotalTokens } from './usage.shared';
 import { usageExclusionNotes, usagePeriodKey, usagePriceListLine } from './usage-tab.shared';
 
 /**
@@ -50,7 +51,7 @@ export function UsagePeriodControl({
                     aria-keyshortcuts={String(index + 1)}
                     onClick={() => onChange(period)}
                     className={cn(
-                        'px-3 py-1 text-xs first:rounded-l-md last:rounded-r-md',
+                        'px-3 py-1 text-xs first:rounded-s-md last:rounded-e-md',
                         period === days
                             ? 'bg-primary/10 font-medium text-text dark:text-text-dark'
                             : muted,
@@ -66,15 +67,16 @@ export function UsagePeriodControl({
 
 export function UsageTotals({ view }: { view: FleetUsageView }) {
     const t = useTranslations('fleet.usage.tab');
-    const cost = usageMoney(view.totals.costCents);
+    const locale = useLocale();
+    const cost = usageMoney(view.totals.costCents, locale);
     const price = usagePriceListLine(view);
     return (
         <section className="space-y-1" data-testid="fleet-usage-totals">
             <p className="text-base font-medium text-text dark:text-text-dark tabular-nums">
                 {t('totals', {
                     cost: cost ?? t('tokensOnly'),
-                    tokens: usageTokens(usageTotalTokens(view.totals.tokens)),
-                    requests: view.totals.requests,
+                    tokens: usageTokens(usageTotalTokens(view.totals.tokens), locale),
+                    requests: usageCount(view.totals.requests, locale),
                 })}
                 {view.totals.topModel ? ` · ${t('topModel', { model: view.totals.topModel })}` : ''}
             </p>
@@ -82,7 +84,7 @@ export function UsageTotals({ view }: { view: FleetUsageView }) {
             {view.unknownModels.requests > 0 && (
                 <p className={muted} data-testid="fleet-usage-unknown-models">
                     {t('unknownModels', {
-                        count: view.unknownModels.requests,
+                        count: usageCount(view.unknownModels.requests, locale),
                         models: view.unknownModels.models.join(', '),
                     })}
                 </p>
@@ -126,6 +128,7 @@ export function UsageByModel({
     onModel: (model: string) => void;
 }) {
     const t = useTranslations('fleet.usage.tab');
+    const locale = useLocale();
     return (
         <section
             className={card}
@@ -146,7 +149,8 @@ export function UsageByModel({
                         >
                             <button
                                 type="button"
-                                className="min-w-0 truncate text-left font-mono text-xs hover:underline"
+                                dir="auto"
+                                className="min-w-0 truncate font-mono text-xs hover:underline"
                                 onClick={() => onModel(line.model)}
                             >
                                 {line.costCents === null
@@ -154,8 +158,8 @@ export function UsageByModel({
                                     : line.model}
                             </button>
                             <span className="shrink-0 text-xs">
-                                {t('requests', { count: line.requests })} ·{' '}
-                                {usageMoney(line.costCents) ?? t('tokensOnly')}
+                                {t('requests', { count: usageCount(line.requests, locale) })} ·{' '}
+                                {usageMoney(line.costCents, locale) ?? t('tokensOnly')}
                             </span>
                         </li>
                     ))}
@@ -171,6 +175,7 @@ function NodeRescan({ nodeId }: { nodeId: string }) {
         busy: false,
         message: null,
     });
+    const answerOf = useFleetAnswerOf();
     return (
         <span className="inline-flex items-center gap-1">
             <button
@@ -179,7 +184,8 @@ function NodeRescan({ nodeId }: { nodeId: string }) {
                 disabled={state.busy}
                 onClick={() => {
                     setState({ busy: true, message: null });
-                    void rescanFleetUsageAction(nodeId).then((result) =>
+                    const answer = answerOf(rescanFleetUsageAction(nodeId), { canRepeat: true });
+                    void answer.then((result) =>
                         setState({
                             busy: false,
                             message: result.ok
@@ -209,6 +215,7 @@ export function UsageByComputer({
     now: number;
 }) {
     const t = useTranslations('fleet.usage.tab');
+    const locale = useLocale();
     const roles = new Map(nodes.map((node) => [node.id, node.viewerRole ?? 'owner']));
     return (
         <section
@@ -221,7 +228,7 @@ export function UsageByComputer({
             </h3>
             <ul className="space-y-1">
                 {view.byNode.map((line) => {
-                    const age = usageAge(line.scan.lastScanAt, now);
+                    const age = usageAge(line.scan.lastScanAt, now, locale);
                     const scan =
                         line.scan.state === 'on'
                             ? [
@@ -246,7 +253,7 @@ export function UsageByComputer({
                             </button>
                             <span className="text-xs tabular-nums">
                                 {line.scan.state === 'on'
-                                    ? (usageMoney(line.costCents) ?? t('tokensOnly'))
+                                    ? (usageMoney(line.costCents, locale) ?? t('tokensOnly'))
                                     : '—'}
                             </span>
                             <span className={cn(muted, 'w-full')}>
@@ -267,6 +274,7 @@ export function UsageByComputer({
 
 export function UsageBusiestCheckouts({ view }: { view: FleetUsageView }) {
     const t = useTranslations('fleet.usage.tab');
+    const locale = useLocale();
     if (view.busiestCheckouts.length === 0) return null;
     return (
         <p className="text-sm" data-testid="fleet-usage-checkouts">
@@ -277,6 +285,7 @@ export function UsageBusiestCheckouts({ view }: { view: FleetUsageView }) {
                     {line.path ? (
                         <Link
                             href={ROUTES.DASHBOARD_FLEET_COMPUTER(line.nodeId, 'checkouts')}
+                            dir="ltr"
                             className="font-mono text-xs hover:underline"
                         >
                             {line.path}
@@ -286,7 +295,7 @@ export function UsageBusiestCheckouts({ view }: { view: FleetUsageView }) {
                     )}{' '}
                     <span className={muted}>
                         {t('onComputer', { computer: line.nodeName })}{' '}
-                        {usageMoney(line.costCents) ?? t('tokensOnly')}
+                        {usageMoney(line.costCents, locale) ?? t('tokensOnly')}
                     </span>
                 </span>
             ))}
@@ -296,13 +305,17 @@ export function UsageBusiestCheckouts({ view }: { view: FleetUsageView }) {
 
 export function UsageSessionsBreakdown({ view }: { view: FleetUsageView }) {
     const t = useTranslations('fleet.usage.tab');
+    const locale = useLocale();
     const parts: string[] = view.sessions.agents.map((agent) =>
-        t('agentSessions', { name: agent.name ?? t('unknownAgent'), count: agent.sessions }),
+        t('agentSessions', {
+            name: agent.name ?? t('unknownAgent'),
+            count: usageCount(agent.sessions, locale),
+        }),
     );
     if (view.sessions.owner.sessions > 0)
-        parts.push(t('ownerSessions', { count: view.sessions.owner.sessions }));
+        parts.push(t('ownerSessions', { count: usageCount(view.sessions.owner.sessions, locale) }));
     if (view.sessions.other)
-        parts.push(t('otherSessions', { count: view.sessions.other.sessions }));
+        parts.push(t('otherSessions', { count: usageCount(view.sessions.other.sessions, locale) }));
     else parts.push(t('otherNotShown'));
     return (
         <p className="text-sm" data-testid="fleet-usage-sessions">

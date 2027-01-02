@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 vi.mock('next-intl', () => ({
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+    useLocale: () => 'en',
 }));
 
 vi.mock('next/navigation', () => ({
@@ -19,6 +21,11 @@ vi.mock('@/i18n/navigation', () => ({
     ),
 }));
 
+const pageTimeZone = vi.hoisted(() => ({ saved: undefined as string | undefined }));
+vi.mock('@/components/time-zone/PageTimeZone', () => ({
+    usePageTimeZone: () => pageTimeZone.saved,
+}));
+
 vi.mock('@/app/actions/tasks', () => ({
     clearTaskRecurringAction: vi.fn(),
     setTaskRecurringAction: vi.fn(),
@@ -26,7 +33,7 @@ vi.mock('@/app/actions/tasks', () => ({
 
 import { TaskRecurringSection } from './TaskRecurringSection';
 import type { Task } from '@/lib/api/tasks';
-import { setTaskRecurringAction } from '@/app/actions/tasks';
+import { clearTaskRecurringAction, setTaskRecurringAction } from '@/app/actions/tasks';
 
 function makeTask(overrides: Partial<Task> = {}): Task {
     return {
@@ -80,9 +87,27 @@ describe('TaskRecurringSection', () => {
             />,
         );
 
-        expect(screen.getByText('FREQ=WEEKLY;BYDAY=MO')).toBeTruthy();
+        expect(screen.getByText('FREQ=WEEKLY;BYDAY=MO')).toHaveAttribute('dir', 'ltr');
         expect(screen.getByText('Europe/Berlin')).toBeTruthy();
         expect(screen.getByTestId('task-recurring-demote')).toBeTruthy();
+    });
+
+    it("shows the panel's own text when a production build hides the refusal to stop", async () => {
+        const user = userEvent.setup();
+        const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
+        vi.mocked(clearTaskRecurringAction).mockRejectedValueOnce(hiddenServerError());
+        render(
+            <TaskRecurringSection
+                task={makeTask({ isRecurring: true, recurrenceRule: 'FREQ=WEEKLY;BYDAY=MO' })}
+            />,
+        );
+
+        await user.click(screen.getByTestId('task-recurring-demote'));
+
+        expect((await screen.findByRole('alert')).textContent).toBe(
+            'dashboard.tasksPage.recurring.stopError',
+        );
+        confirmSpy.mockRestore();
     });
 
     it('refuses a Daily schedule with no time of day instead of saving a time-less rule', async () => {
@@ -102,6 +127,72 @@ describe('TaskRecurringSection', () => {
         expect(save.disabled).toBe(true);
         await user.click(save);
         expect(setTaskRecurringAction).not.toHaveBeenCalled();
+    });
+
+    async function openAndType(id: string, text: string) {
+        const user = userEvent.setup();
+        vi.mocked(setTaskRecurringAction).mockClear();
+        render(<TaskRecurringSection task={makeTask()} />);
+        await user.click(screen.getByTestId('task-recurring-promote'));
+        await user.click(screen.getByTestId('task-recurring-frequency'));
+        await user.click(await screen.findByRole('option', { name: /monthly/i }));
+        const field = document.getElementById(id) as HTMLInputElement;
+        await user.clear(field);
+        if (text) await user.type(field, text);
+        await user.click(screen.getByTestId('task-recurring-save'));
+        return field;
+    }
+
+    it.each([
+        ['task-recurring-max', '1,000', '1000', { recurrenceMaxOccurrences: 1000 }],
+        ['task-recurring-max', '12000', '9999', { recurrenceMaxOccurrences: 9999 }],
+        ['task-recurring-max', '', '', { recurrenceMaxOccurrences: undefined }],
+        [
+            'task-recurring-day-of-month',
+            '45',
+            '31',
+            { recurrenceRule: 'FREQ=MONTHLY;BYHOUR=9;BYMINUTE=0;BYMONTHDAY=31' },
+        ],
+        [
+            'task-recurring-day-of-month',
+            '',
+            '',
+            { recurrenceRule: 'FREQ=MONTHLY;BYHOUR=9;BYMINUTE=0' },
+        ],
+    ])('saves what the field %s shows for "%s"', async (id, typed, shown, saved) => {
+        const field = await openAndType(id, typed);
+
+        expect(field).toHaveDisplayValue(shown);
+        expect(setTaskRecurringAction).toHaveBeenCalledWith('t-1', expect.objectContaining(saved));
+    });
+
+    it.each([
+        ['task-recurring-max', 'soon'],
+        ['task-recurring-day-of-month', '1.5'],
+    ])('asks for a whole number when %s is "%s"', async (id, typed) => {
+        await openAndType(id, typed);
+
+        expect(setTaskRecurringAction).not.toHaveBeenCalled();
+        expect(screen.getByRole('alert')).toHaveTextContent('wholeNumbersNeeded');
+    });
+
+    it('repeats in the time zone saved in Settings, or in the one typed over it', async () => {
+        const user = userEvent.setup();
+        pageTimeZone.saved = 'Asia/Tokyo';
+        vi.mocked(setTaskRecurringAction).mockClear();
+        render(<TaskRecurringSection task={makeTask()} />);
+        await user.click(screen.getByTestId('task-recurring-promote'));
+        const field = document.getElementById('task-recurring-timezone') as HTMLInputElement;
+        expect(field).toHaveDisplayValue('Asia/Tokyo');
+
+        await user.clear(field);
+        await user.type(field, 'Europe/Berlin');
+        await user.click(screen.getByTestId('task-recurring-save'));
+        expect(setTaskRecurringAction).toHaveBeenCalledWith(
+            't-1',
+            expect.objectContaining({ recurrenceTimezone: 'Europe/Berlin' }),
+        );
+        pageTimeZone.saved = undefined;
     });
 
     it('does not hold a Custom rule hostage to the hidden time field', async () => {

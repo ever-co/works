@@ -9,6 +9,7 @@ vi.mock('next-intl', () => ({
         // the values so specs can assert on them without duplicating copy.
         return `${key} ${Object.values(vars).join(' ')}`;
     },
+    useLocale: () => 'en',
 }));
 
 const routerRefreshMock = vi.fn();
@@ -42,6 +43,7 @@ vi.mock('@/app/actions/works/kb-review', () => ({
     listSupersedeCandidatesAction: (...args: unknown[]) => candidatesMock(...args),
 }));
 
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 import { KbReviewQueue, truncate } from './KbReviewQueue';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
@@ -142,6 +144,26 @@ describe('KbReviewQueue', () => {
         expect(bodyMock).toHaveBeenCalledWith('work-1', 'doc-1');
     });
 
+    it('keeps the document in the queue and says so when the connection drops', async () => {
+        acceptMock.mockRejectedValue(lostConnection());
+        render(<KbReviewQueue workId="work-1" initialDocuments={[doc()]} />);
+        fireEvent.click(screen.getByTestId('kb-review-row-doc-1-accept'));
+
+        expect(await screen.findByText('noAnswerToChange')).toBeInTheDocument();
+        expect(screen.getByTestId('kb-review-row-doc-1-accept')).toBeEnabled();
+    });
+
+    it('reads a preview again after the connection dropped', async () => {
+        bodyMock.mockRejectedValueOnce(lostConnection());
+        bodyMock.mockResolvedValue({ success: true, data: { body: 'the note body' } });
+        render(<KbReviewQueue workId="work-1" initialDocuments={[doc()]} />);
+        fireEvent.click(screen.getByTestId('kb-review-row-doc-1-toggle'));
+        expect(await screen.findByText('noAnswer')).toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('kb-review-row-doc-1-toggle'));
+
+        expect(await screen.findByText('the note body')).toBeInTheDocument();
+    });
+
     it('accepts a document and drops it from the queue', async () => {
         acceptMock.mockResolvedValue({ success: true, data: doc({ reviewState: 'accepted' }) });
         render(<KbReviewQueue workId="work-1" initialDocuments={[doc()]} />);
@@ -161,6 +183,25 @@ describe('KbReviewQueue', () => {
 
         fireEvent.click(screen.getByTestId('kb-review-row-doc-1-archive'));
         await waitFor(() => expect(archiveMock).toHaveBeenCalled());
+    });
+
+    it("shows the page's own text when the list fails to load without a reason", async () => {
+        listProposedMock.mockResolvedValue({ success: false });
+        render(<KbReviewQueue workId="work-1" />);
+        const error = await screen.findByTestId('kb-review-queue-error');
+        expect(error.textContent).toContain('listLoadFailed');
+        expect(listProposedMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("shows the page's own text when an action fails without a reason", async () => {
+        acceptMock.mockResolvedValue({ success: false });
+        render(<KbReviewQueue workId="work-1" initialDocuments={[doc()]} />);
+        fireEvent.click(screen.getByTestId('kb-review-row-doc-1-accept'));
+        await waitFor(() =>
+            expect(screen.getByTestId('kb-review-row-doc-1-error').textContent).toBe(
+                'workbench.contextMenu.updateFailed',
+            ),
+        );
     });
 
     it('surfaces a per-row error and keeps the row when an action fails', async () => {

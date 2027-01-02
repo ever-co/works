@@ -31,7 +31,7 @@ export interface GoalFormFields {
     metricId: string;
     params?: Record<string, unknown>;
     comparator: GoalComparator;
-    /** Raw text from the number input — validated here, never coerced first. */
+    /** The target as a plain number in text, `''` when nothing or no number was typed. */
     targetValue: string;
     unit: string;
     window: GoalWindow;

@@ -1,7 +1,8 @@
 'use client';
 
 import { cn } from '@/lib/utils/cn';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatMoneyCents } from '@/lib/utils/money';
 import {
     Bot,
     FolderClosed,
@@ -14,13 +15,15 @@ import {
     Wallet,
     type LucideIcon,
 } from 'lucide-react';
+import { NOT_KNOWN } from '@/components/common/ListLoadFailed';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 
 interface StatsOverviewProps {
-    totalWorks?: number;
-    totalItems?: number;
-    activeWebsites?: number;
+    /** A total that could not be read is `null`, and its tile says so instead of 0. */
+    totalWorks?: number | null;
+    totalItems?: number | null;
+    activeWebsites?: number | null;
     /**
      * Phase 2 PR F — Missions/Ideas/Works v6 spec §5.1.
      * Dashboard tiles, rendered in this order (LEFT to RIGHT):
@@ -38,8 +41,8 @@ interface StatsOverviewProps {
      * when the chat panel is collapsed (`@7xl/main` and up). Replaces
      * the previous Phase 18.1 standalone tile row.
      */
-    totalMissions?: number;
-    totalIdeas?: number;
+    totalMissions?: number | null;
+    totalIdeas?: number | null;
     /** Phase 7 PR II — current-month account-wide spend in cents. */
     monthSpendCents?: number;
     /** Phase 7 PR II — currency for monthSpendCents (default 'usd'). */
@@ -58,18 +61,6 @@ interface StatsOverviewProps {
     teamsTotal?: number;
 }
 
-function formatMoney(cents: number, currency: string): string {
-    try {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: currency.toUpperCase(),
-            maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
-        }).format(cents / 100);
-    } catch {
-        return `$${(cents / 100).toFixed(2)}`;
-    }
-}
-
 export function StatsOverview({
     totalWorks = 0,
     totalItems = 0,
@@ -85,6 +76,8 @@ export function StatsOverview({
     teamsTotal,
 }: StatsOverviewProps) {
     const t = useTranslations('dashboard.stats');
+    const locale = useLocale();
+    const wholeMonthSpend = monthSpendCents % 100 === 0;
 
     const statCards: Array<{
         title: string;
@@ -105,7 +98,7 @@ export function StatsOverview({
     }> = [
         {
             title: t('totalMissions'),
-            value: totalMissions,
+            value: totalMissions ?? NOT_KNOWN,
             icon: Target,
             dotColor: 'bg-amber-500',
             change: '+0%',
@@ -114,7 +107,7 @@ export function StatsOverview({
         },
         {
             title: t('totalIdeas'),
-            value: totalIdeas,
+            value: totalIdeas ?? NOT_KNOWN,
             icon: Lightbulb,
             dotColor: 'bg-yellow-500',
             change: '+0%',
@@ -123,7 +116,7 @@ export function StatsOverview({
         },
         {
             title: t('totalWorks'),
-            value: totalWorks,
+            value: totalWorks ?? NOT_KNOWN,
             icon: FolderClosed,
             dotColor: 'bg-blue-500',
             change: '+12%',
@@ -132,7 +125,7 @@ export function StatsOverview({
         },
         {
             title: t('totalItems'),
-            value: totalItems,
+            value: totalItems ?? NOT_KNOWN,
             icon: ListTodo,
             dotColor: 'bg-violet-500',
             change: '+23%',
@@ -140,7 +133,7 @@ export function StatsOverview({
         },
         {
             title: t('activeWebsites'),
-            value: activeWebsites,
+            value: activeWebsites ?? NOT_KNOWN,
             icon: Globe,
             dotColor: 'bg-emerald-500',
             change: '0%',
@@ -148,7 +141,9 @@ export function StatsOverview({
         },
         {
             title: t('monthSpend'),
-            value: formatMoney(monthSpendCents, monthSpendCurrency),
+            value: formatMoneyCents(monthSpendCents, monthSpendCurrency, locale, {
+                maximumFractionDigits: wholeMonthSpend ? 0 : 2,
+            }),
             icon: Wallet,
             dotColor: 'bg-rose-500',
             change: '+0%',
@@ -216,15 +211,15 @@ export function StatsOverview({
                         {/* Decorative top-center glow accent */}
                         <div className="card-top-accent pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-2/5 h-px z-10 opacity-30 rounded-full" />
 
-                        {/* Line 1 — icon + value */}
-                        <div className="flex items-end gap-2 min-w-0">
+                        {/* Line 1 — icon + value; a long amount moves below the icon */}
+                        <div className="flex flex-wrap items-end gap-2 min-w-0">
                             <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-surface-secondary dark:bg-white/6 border border-border/40 dark:border-white/8">
                                 <stat.icon
                                     className="w-3.5 h-3.5 text-text-secondary dark:text-text-secondary-dark"
                                     strokeWidth={1.4}
                                 />
                             </div>
-                            <p className="text-xl font-semibold tracking-tight tabular-nums text-text dark:text-text-dark leading-none truncate">
+                            <p className="text-xl font-semibold tracking-tight tabular-nums text-text dark:text-text-dark leading-none min-w-0 wrap-anywhere">
                                 {stat.value}
                             </p>
                         </div>

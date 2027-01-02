@@ -13,6 +13,7 @@ import {
     ForbiddenException,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
+import { RequireConfiguredThrottle } from '../config/throttler.config';
 import { SiSessionGuard } from '../auth/guards/si-session.guard';
 import { WorkSiService } from '@ever-works/agent/services';
 import { AuthService, AuthSessionGuard, CurrentUser, Public } from '../auth';
@@ -76,6 +77,7 @@ export class WorkSiController {
     }
 
     @Post('feedback')
+    @RequireConfiguredThrottle()
     @HttpCode(200)
     @Header('Cache-Control', 'no-store')
     @Throttle({ long: { limit: 24, ttl: 60000 } })
@@ -125,6 +127,7 @@ export class WorkSiController {
     }
 
     @Put('release')
+    @RequireConfiguredThrottle()
     @Throttle({ long: { limit: 10, ttl: 60000 } })
     async activate(
         @Param('workId') id: string,
@@ -147,6 +150,7 @@ export class WorkSiController {
     }
 
     @Post('consultation')
+    @RequireConfiguredThrottle()
     @Header('Cache-Control', 'no-store')
     @HttpCode(200)
     @Throttle({ long: { limit: 12, ttl: 60000 } })
@@ -160,6 +164,7 @@ export class WorkSiController {
     }
 
     @Post('global-ask')
+    @RequireConfiguredThrottle()
     @HttpCode(200)
     @Header('Cache-Control', 'no-store')
     @Throttle({ long: { limit: 10, ttl: 60000 } })
@@ -173,6 +178,7 @@ export class WorkSiController {
     }
 
     @Post('draft')
+    @RequireConfiguredThrottle()
     @HttpCode(200)
     @Header('Cache-Control', 'no-store')
     @Throttle({ long: { limit: 10, ttl: 60000 } })
@@ -210,6 +216,7 @@ export class WorkSiController {
     }
 
     @Post('ask')
+    @RequireConfiguredThrottle()
     @HttpCode(200)
     @Header('Cache-Control', 'no-store')
     @Throttle({ long: { limit: 20, ttl: 60000 } })
@@ -224,6 +231,7 @@ export class WorkSiController {
 }
 
 @Controller('api/work-si')
+@RequireConfiguredThrottle()
 export class WorkSiVisitorController {
     constructor(private readonly si: WorkSiService) {}
 

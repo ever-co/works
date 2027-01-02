@@ -1,0 +1,118 @@
+import { describeAreaStrings } from './area-strings';
+
+/** The frame around every page and the small blocks of the dashboard. */
+describeAreaStrings({
+    name: 'Page header',
+    root: 'dashboard.header',
+    sameAsEnglishIn: {
+        'onboarding.badge': ['id'],
+        'notifications.title': ['fr'],
+        'help.tabs.tips': ['id', 'nl'],
+        'help.tabs.faq': ['de', 'fr', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'th', 'vi'],
+        'help.onboarding.title': ['id'],
+        'help.links.docs': ['fr'],
+        'help.version': [
+            'ar',
+            'bg',
+            'de',
+            'es',
+            'fr',
+            'hi',
+            'id',
+            'it',
+            'ja',
+            'ko',
+            'nl',
+            'pl',
+            'pt',
+            'ru',
+            'th',
+            'tr',
+            'uk',
+            'vi',
+            'zh',
+        ],
+        'help.system.title': ['de', 'pl'],
+    },
+    leafCount: 69,
+});
+
+describeAreaStrings({
+    name: 'Side menu',
+    root: 'dashboard.sidebar',
+    sameInEveryLocale: ['aiChat', 'navigation.memory'],
+    sameAsEnglishIn: {
+        menu: ['fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
+        'navigation.dashboard': ['de', 'it', 'nl'],
+        'navigation.inbox': ['it', 'nl'],
+        'navigation.runs': ['nl'],
+        'navigation.missions': ['fr'],
+        'navigation.ideas': ['es'],
+        'navigation.agents': ['fr'],
+        'navigation.meetings': ['de'],
+        'navigation.plugins': ['de', 'fr', 'pt'],
+        'navigation.teams': ['de', 'nl'],
+        'profileMenu.support': ['de', 'fr'],
+    },
+    leafCount: 41,
+});
+
+describeAreaStrings({
+    name: 'Dashboard numbers',
+    root: 'dashboard.stats',
+    sameAsEnglishIn: {
+        agents: ['fr'],
+        teams: ['de', 'nl'],
+        totalWorks: ['id'],
+    },
+    notRendered: ['tasksNoBlockers'],
+    leafCount: 12,
+});
+
+describeAreaStrings({
+    name: 'Agents block',
+    root: 'dashboard.agentsPreview',
+    sameInEveryLocale: ['scope.work'],
+    sameAsEnglishIn: {
+        title: ['fr'],
+        'scope.mission': ['de', 'fr'],
+        'scope.idea': ['es', 'it'],
+    },
+    leafCount: 11,
+});
+
+describeAreaStrings({
+    name: 'Approvals',
+    root: 'dashboard.approvals',
+    sameAsEnglishIn: {
+        'actionType.other': ['fr'],
+        'held.line.branch': ['de', 'it', 'nl', 'pt'],
+    },
+    leafCount: 61,
+});
+
+describeAreaStrings({
+    name: 'Attention list',
+    root: 'dashboard.attention',
+    leafCount: 18,
+});
+
+describeAreaStrings({
+    name: 'Budget summary',
+    root: 'dashboard.budgetSummary',
+    sameInEveryLocale: ['period'],
+    notRendered: ['loading', 'empty'],
+    leafCount: 7,
+});
+
+describeAreaStrings({
+    name: 'Spend blocks',
+    root: 'dashboard.budgets',
+    leafCount: 10,
+});
+
+describeAreaStrings({
+    name: 'Account deletion block',
+    root: 'dashboard.dangerZone',
+    leafCount: 36,
+});

@@ -4,6 +4,7 @@ import inquirer from 'inquirer';
 import { MarkdownReadmeConfigDto } from '@ever-works/agent/dto';
 import { WorkRepository, WorkMemberRepository, UserRepository } from '@ever-works/agent/database';
 import { Work, WorkMemberRole } from '@ever-works/agent/entities';
+import { truncateWorkSlug } from '@ever-works/agent/utils';
 import { validateSlug, BasePromptService } from '@ever-works/cli-shared';
 
 export interface WorkInputData {
@@ -41,7 +42,7 @@ export class WorkPromptService extends BasePromptService {
         orgs?: { name: string; value: any }[],
     ): Promise<WorkInputData> {
         this.displaySectionHeader('Work Creation');
-        this.displayInfo('Please provide the following information to create a new work:');
+        this.displayInfo('Please provide the following information to create a new Work:');
 
         // Required fields - start with name first
         const name = await this.promptRequiredText(
@@ -50,8 +51,8 @@ export class WorkPromptService extends BasePromptService {
             this.validateName.bind(this),
         );
 
-        // Generate initial slug from name
-        const initialSlug = this.slugifyName(name);
+        // Generate initial slug from name, short enough for a new Work
+        const initialSlug = truncateWorkSlug(this.slugifyName(name));
 
         const description = await this.promptRequiredText(
             'Work description:',
@@ -113,7 +114,7 @@ export class WorkPromptService extends BasePromptService {
         const action = await this.promptSelect('What would you like to do?', [
             { name: `Use suggested slug: "${suggestedSlug}"`, value: 'use_suggested' },
             { name: 'Modify the slug manually', value: 'modify' },
-            { name: 'Cancel work creation', value: 'cancel' },
+            { name: 'Cancel Work creation', value: 'cancel' },
         ]);
 
         if (action === 'modify') {
@@ -232,15 +233,15 @@ export class WorkPromptService extends BasePromptService {
             });
 
             if (works.length === 0) {
-                console.log(chalk.yellow('\n⚠ No works found.'));
+                console.log(chalk.yellow('\n⚠ No Works found.'));
                 console.log(
-                    chalk.gray('Create your first work with: ') + chalk.cyan('work create'),
+                    chalk.gray('Create your first Work with: ') + chalk.cyan('work create'),
                 );
                 return { work: null, cancelled: true };
             }
 
             this.displaySectionHeader('Work Selection');
-            this.displayInfo(`Found ${works.length} works. Please select one:`);
+            this.displayInfo(`Found ${works.length} Works. Please select one:`);
 
             type Choice = { name: string; value: Work | null; short: string };
 
@@ -269,7 +270,7 @@ export class WorkPromptService extends BasePromptService {
                 {
                     type: 'list',
                     name: 'selectedWork',
-                    message: 'Select a work:',
+                    message: 'Select a Work:',
                     choices,
                     pageSize: 10,
                 },
@@ -292,7 +293,7 @@ export class WorkPromptService extends BasePromptService {
                 isShared: !isOwned,
             };
         } catch (error) {
-            console.log(chalk.red('\n✗ Failed to load works:'), error.message);
+            console.log(chalk.red('\n✗ Failed to load Works:'), error.message);
             return { work: null, cancelled: true };
         }
     }

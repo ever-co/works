@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { type EntityManager, In, IsNull, LessThan, Repository } from 'typeorm';
+import { type EntityManager, In, IsNull, LessThan, Not, Repository } from 'typeorm';
 import {
     approverDecisionCountsTowardDone,
     isCommitBoundApproverDecision,
@@ -16,6 +16,7 @@ import { TaskAttachment } from '../../entities/task-attachment.entity';
 import { TaskWatcher } from '../../entities/task-watcher.entity';
 import { TaskKbMention } from '../../entities/task-kb-mention.entity';
 import { UserTaskCounter } from '../../entities/user-task-counter.entity';
+import { optionalTextWithoutNul, withoutNulCharacters } from '../../utils/sanitize.util';
 
 /**
  * Tasks feature — Phase 11.5. Side-table repositories for the Task
@@ -24,12 +25,15 @@ import { UserTaskCounter } from '../../entities/user-task-counter.entity';
  * support the service.
  */
 
+/** The people of a Task in the order they were added, so that an answer never moves a row. */
+const IN_ORDER_ADDED = { createdAt: 'ASC', id: 'ASC' } as const;
+
 @Injectable()
 export class TaskAssigneeRepository {
     constructor(@InjectRepository(TaskAssignee) private readonly repo: Repository<TaskAssignee>) {}
 
     async findByTaskId(taskId: string): Promise<TaskAssignee[]> {
-        return this.repo.find({ where: { taskId } });
+        return this.repo.find({ where: { taskId }, order: IN_ORDER_ADDED });
     }
     async findAgentAssignees(taskId: string): Promise<TaskAssignee[]> {
         return this.repo.find({ where: { taskId, assigneeType: 'agent' } });
@@ -75,7 +79,7 @@ export class TaskReviewerRepository {
     constructor(@InjectRepository(TaskReviewer) private readonly repo: Repository<TaskReviewer>) {}
 
     async findByTaskId(taskId: string): Promise<TaskReviewer[]> {
-        return this.repo.find({ where: { taskId } });
+        return this.repo.find({ where: { taskId }, order: IN_ORDER_ADDED });
     }
     async add(
         taskId: string,
@@ -91,21 +95,34 @@ export class TaskReviewerRepository {
         id: string,
         reviewState: 'pending' | 'requested-changes' | 'approved',
         taskId?: string,
+        manager?: EntityManager,
     ): Promise<void> {
+        const repo = manager ? manager.getRepository(TaskReviewer) : this.repo;
         // Security (IDOR): optional `taskId` scopes the update so a
         // reviewer row from another task can't be mutated by PK alone.
-        await this.repo.update(taskId ? { id, taskId } : id, {
+        await repo.update(taskId ? { id, taskId } : id, {
             reviewState,
             reviewedAt: new Date(),
         });
+    }
+    /** Take back what people answered, so that they are asked again. An Agent's row stays. */
+    async clearAnswersOfPeople(
+        taskId: string,
+        answers: readonly ('requested-changes' | 'approved')[],
+    ): Promise<void> {
+        await this.repo.update(
+            { taskId, reviewerType: 'user', reviewState: In([...answers]) },
+            { reviewState: 'pending', reviewedAt: null },
+        );
     }
     // Security (IDOR): optional `taskId` scopes the delete (see
     // TaskAssigneeRepository.remove). Behavior unchanged when omitted.
     async remove(id: string, taskId?: string): Promise<void> {
         await this.repo.delete(taskId ? { id, taskId } : id);
     }
-    async removeForTask(taskId: string, id: string): Promise<boolean> {
-        const result = await this.repo.delete({ id, taskId });
+    async removeForTask(taskId: string, id: string, manager?: EntityManager): Promise<boolean> {
+        const repo = manager ? manager.getRepository(TaskReviewer) : this.repo;
+        const result = await repo.delete({ id, taskId });
         return (result.affected ?? 0) > 0;
     }
 }
@@ -115,7 +132,7 @@ export class TaskApproverRepository {
     constructor(@InjectRepository(TaskApprover) private readonly repo: Repository<TaskApprover>) {}
 
     async findByTaskId(taskId: string): Promise<TaskApprover[]> {
-        return this.repo.find({ where: { taskId } });
+        return this.repo.find({ where: { taskId }, order: IN_ORDER_ADDED });
     }
     /** Tasks upgrades — batch lookup for the sub-tasks projection
      *  (approval badge per row). Owner-scoping is the caller's job. */
@@ -142,8 +159,8 @@ export class TaskApproverRepository {
      * as they were. An AGENT verdict does not come through here: it is
      * written by `TaskAgentReviewRepository.recordVerdict`, in the same
      * transaction as the review ledger transition it depends on (Greptile
-     * P1-B on PR #2419). A future human-decision route should supply
-     * `decidedVia: 'user'`.
+     * P1-B on PR #2419). A person's decision (`TasksService.decideApproval`)
+     * supplies `decidedVia: 'user'`.
      *
      * These columns are provenance, never authorization: `task_approvers`
      * gates `in_review → done` and nothing else, and the merge gate reads
@@ -158,7 +175,9 @@ export class TaskApproverRepository {
             decidedByRunId?: string | null;
             decidedHeadSha?: string | null;
         },
+        manager?: EntityManager,
     ): Promise<void> {
+        const repo = manager ? manager.getRepository(TaskApprover) : this.repo;
         const patch: Partial<TaskApprover> = {
             approvalState,
             approvedAt: new Date(),
@@ -170,15 +189,16 @@ export class TaskApproverRepository {
         }
         // Security (IDOR): optional `taskId` scopes the update so an
         // approver row from another task can't be mutated by PK alone.
-        await this.repo.update(taskId ? { id, taskId } : id, patch);
+        await repo.update(taskId ? { id, taskId } : id, patch);
     }
     // Security (IDOR): optional `taskId` scopes the delete (see
     // TaskAssigneeRepository.remove). Behavior unchanged when omitted.
     async remove(id: string, taskId?: string): Promise<void> {
         await this.repo.delete(taskId ? { id, taskId } : id);
     }
-    async removeForTask(taskId: string, id: string): Promise<boolean> {
-        const result = await this.repo.delete({ id, taskId });
+    async removeForTask(taskId: string, id: string, manager?: EntityManager): Promise<boolean> {
+        const repo = manager ? manager.getRepository(TaskApprover) : this.repo;
+        const result = await repo.delete({ id, taskId });
         return (result.affected ?? 0) > 0;
     }
     /**
@@ -341,6 +361,10 @@ export class TaskBlockRepository {
     async findBlockingTasks(blockedByTaskId: string): Promise<TaskBlock[]> {
         return this.repo.find({ where: { blockedByTaskId } });
     }
+    /** The blocks of a Task in both directions: what it waits for, and what waits for it. */
+    async findAround(taskId: string): Promise<TaskBlock[]> {
+        return this.repo.find({ where: [{ taskId }, { blockedByTaskId: taskId }] });
+    }
 
     /**
      * Review-fix I1 helper. Returns the IDs of every Task that's
@@ -352,6 +376,20 @@ export class TaskBlockRepository {
     async findTasksBlockedBy(blockerTaskId: string): Promise<string[]> {
         const rows = await this.repo.find({ where: { blockedByTaskId: blockerTaskId } });
         return rows.map((r) => r.taskId);
+    }
+
+    /** Whether `taskId` waits for `blockerTaskId`, directly or through other Tasks. */
+    async waitsFor(taskId: string, blockerTaskId: string): Promise<boolean> {
+        const seen = new Set<string>([taskId]);
+        let step = [taskId];
+        while (step.length > 0) {
+            const rows = await this.repo.find({ where: { taskId: In(step) } });
+            const blockers = new Set(rows.map((row) => row.blockedByTaskId));
+            if (blockers.has(blockerTaskId)) return true;
+            step = [...blockers].filter((id) => !seen.has(id));
+            step.forEach((id) => seen.add(id));
+        }
+        return false;
     }
     async add(
         taskId: string,
@@ -381,6 +419,10 @@ export class TaskRelationRepository {
     async findByTaskId(taskId: string): Promise<TaskRelation[]> {
         return this.repo.find({ where: { taskId } });
     }
+    /** The relations of a Task in both directions: made on it, or made on another Task to it. */
+    async findAround(taskId: string): Promise<TaskRelation[]> {
+        return this.repo.find({ where: [{ taskId }, { relatedTaskId: taskId }] });
+    }
     async add(
         taskId: string,
         relatedTaskId: string,
@@ -403,6 +445,9 @@ export class TaskRelationRepository {
     }
 }
 
+/** How many Task chat messages one insert writes, well under every engine's parameter limit. */
+export const CHAT_INSERT_GROUP = 500;
+
 @Injectable()
 export class TaskChatMessageRepository {
     constructor(
@@ -417,19 +462,59 @@ export class TaskChatMessageRepository {
             skip: offset,
         });
     }
+    /**
+     * The newest `limit` messages of a Task, in the order they were written. Messages of the
+     * same instant keep the order `findByTaskId` gives them: SQLite stores whole seconds, and
+     * the id is random, so ordering by it as well would mix them up.
+     */
+    async findNewestByTaskId(taskId: string, limit: number): Promise<TaskChatMessage[]> {
+        const newestFirst = await this.repo.find({
+            where: { taskId },
+            order: { createdAt: 'DESC' },
+            take: limit,
+        });
+        return newestFirst.reverse();
+    }
+    /** The last `limit` messages of a Task that carry a file, newest first. */
+    async findNewestWithAttachments(taskId: string, limit: number): Promise<TaskChatMessage[]> {
+        return this.repo.find({
+            where: { taskId, attachments: Not(IsNull()) },
+            order: { createdAt: 'DESC' },
+            take: limit,
+        });
+    }
+    async countByTaskId(taskId: string): Promise<number> {
+        return this.repo.count({ where: { taskId } });
+    }
     async findById(id: string): Promise<TaskChatMessage | null> {
         return this.repo.findOne({ where: { id } });
+    }
+    /**
+     * Writes many messages as they are, in groups of {@link CHAT_INSERT_GROUP} rows per
+     * insert: no mention, reply or notification follows. Returns how many were written.
+     */
+    async insertMany(rows: Partial<TaskChatMessage>[], manager?: EntityManager): Promise<number> {
+        const repo = manager ? manager.getRepository(TaskChatMessage) : this.repo;
+        let written = 0;
+        for (let start = 0; start < rows.length; start += CHAT_INSERT_GROUP) {
+            const group = rows
+                .slice(start, start + CHAT_INSERT_GROUP)
+                .map((row) => ({ ...row, body: optionalTextWithoutNul(row.body) }));
+            await repo.insert(group);
+            written += group.length;
+        }
+        return written;
     }
     async create(
         data: Partial<TaskChatMessage>,
         manager?: EntityManager,
     ): Promise<TaskChatMessage> {
         const repo = manager ? manager.getRepository(TaskChatMessage) : this.repo;
-        const entity = repo.create(data);
+        const entity = repo.create({ ...data, body: optionalTextWithoutNul(data.body) });
         return repo.save(entity);
     }
     async updateBody(id: string, body: string): Promise<void> {
-        await this.repo.update(id, { body, editedAt: new Date() });
+        await this.repo.update(id, { body: withoutNulCharacters(body), editedAt: new Date() });
     }
     /**
      * Review-fix I3: persist re-parsed mentions on chat edit so the
@@ -444,7 +529,7 @@ export class TaskChatMessageRepository {
     ): Promise<void> {
         const repo = manager ? manager.getRepository(TaskChatMessage) : this.repo;
         await repo.update(id, {
-            body,
+            body: withoutNulCharacters(body),
             mentions: mentions && mentions.length > 0 ? mentions : null,
             editedAt: new Date(),
         });
@@ -483,9 +568,10 @@ export class TaskAttachmentRepository {
         uploadId: string,
         role: 'initial' | 'result' = 'initial',
         manager?: EntityManager,
+        filename: string | null = null,
     ): Promise<TaskAttachment> {
         const repo = manager ? manager.getRepository(TaskAttachment) : this.repo;
-        const entity = repo.create({ taskId, uploadId, role });
+        const entity = repo.create({ taskId, uploadId, role, filename });
         return repo.save(entity);
     }
     // Security (IDOR): optional `taskId` scopes the delete (see
@@ -510,10 +596,20 @@ export class TaskWatcherRepository {
     async findByUserId(userId: string): Promise<TaskWatcher[]> {
         return this.repo.find({ where: { userId } });
     }
-    async add(taskId: string, userId: string, manager?: EntityManager): Promise<TaskWatcher> {
+    /** `selfAdded`: the person watches by themselves, which gives them no right to read the task. */
+    async add(
+        taskId: string,
+        userId: string,
+        manager?: EntityManager,
+        selfAdded = false,
+    ): Promise<TaskWatcher> {
         const repo = manager ? manager.getRepository(TaskWatcher) : this.repo;
-        const entity = repo.create({ taskId, userId });
+        const entity = repo.create({ taskId, userId, selfAdded });
         return repo.save(entity);
+    }
+    /** Somebody else adds a person who already watches by themselves. */
+    async markAddedBySomebodyElse(id: string, taskId: string): Promise<void> {
+        await this.repo.update({ id, taskId }, { selfAdded: false });
     }
     // Security (IDOR): optional `taskId` scopes the delete (see
     // TaskAssigneeRepository.remove). Behavior unchanged when omitted.

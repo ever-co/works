@@ -1,4 +1,4 @@
-import { plainPublicText } from './public-text';
+import { publicPrefix, publicSourceText } from './public-text';
 import type { WorkKnowledgeDocument } from '../entities/work-knowledge-document.entity';
 import type { Binding } from './bindings';
 import type { WorkSiSource } from '@ever-works/contracts';
@@ -117,13 +117,14 @@ export function publicSummaries(binding: Binding, rows: KnowledgeRow[], now = Da
         if (!row || !matchesPublishedRevision(row, binding, grant, now) || !row.description?.trim())
             return [];
         const value = row.description.trim();
-        if (!plainPublicText(value) || /[\r\n]/.test(value)) return [];
+        if (!publicSourceText(value) || /[\r\n]/.test(value)) return [];
         const correctedAt = grant.correctedAt;
         if (correctedAt && value.length > 600) return [];
         return [
             {
                 slug: grant.itemSlug,
                 version: row.version,
+                // Keep the historical proof. Only ordinary summaries can be truncated.
                 text: value.slice(0, 600),
                 ...(correctedAt ? { correctedAt } : {}),
             },
@@ -150,7 +151,9 @@ export function withSummaries(
                 ...source,
                 description: summary.correctedAt
                     ? summary.text
-                    : source.description.slice(0, 600) + ' · ' + summary.text,
+                    : publicPrefix(source.description, 600) +
+                      ' · ' +
+                      publicPrefix(summary.text, 600),
             },
         ];
     });

@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
+    useLocale: () => 'en',
 }));
 
 import { BudgetSummaryCard } from './BudgetSummaryCard';
@@ -28,10 +29,7 @@ function mkSummary(overrides: Partial<OwnerBudgetSummary> = {}): OwnerBudgetSumm
 describe('BudgetSummaryCard (Phase 7 PR V)', () => {
     it('renders the period header derived from periodStart', () => {
         const { container } = render(<BudgetSummaryCard summary={mkSummary()} />);
-        // The component renders the formatted month-year period label
-        // directly via formatPeriod() (toLocaleDateString month:long,
-        // year:numeric) — no i18n key wrapper. Under UTC, periodStart
-        // 2026-05-01 formats as "May 2026".
+        // Under UTC, periodStart 2026-05-01 formats as "May 2026".
         expect(container.textContent).toContain('May 2026');
     });
 
@@ -43,10 +41,26 @@ describe('BudgetSummaryCard (Phase 7 PR V)', () => {
     });
 
     it('formats the cap line when capCents is set', () => {
-        const { container } = render(<BudgetSummaryCard summary={mkSummary({ capCents: 9999 })} />);
+        const { container } = render(
+            <BudgetSummaryCard summary={mkSummary({ currentSpendCents: 3000, capCents: 9999 })} />,
+        );
         expect(container.textContent).toContain('$99.99');
         expect(container.textContent).toContain('percentUsed');
         expect(container.textContent).toContain('"percent":"30.0"');
+    });
+
+    it('never writes the whole cap while the spend is below it', () => {
+        const { container } = render(
+            <BudgetSummaryCard
+                summary={mkSummary({
+                    currentSpendCents: 9_996,
+                    capCents: 10_000,
+                    percentUsed: 99.96,
+                })}
+            />,
+        );
+        expect(container.textContent).toContain('"percent":"99.9"');
+        expect(container.textContent).not.toContain('overCap');
     });
 
     it('renders the "No cap set" hint when capCents is null', () => {
@@ -119,7 +133,7 @@ describe('BudgetSummaryCard (Phase 7 PR V)', () => {
         expect((bar as HTMLElement | null)?.style.width).toBe('100%');
     });
 
-    it('falls back to plain dollars for unrecognized currency codes', () => {
+    it('shows an unrecognized currency code instead of a dollar sign', () => {
         render(
             <BudgetSummaryCard
                 summary={mkSummary({
@@ -128,8 +142,8 @@ describe('BudgetSummaryCard (Phase 7 PR V)', () => {
                 })}
             />,
         );
-        // Intl.NumberFormat throws on a bad currency code; the
-        // helper falls back to the plain `$X.YY` shape.
-        expect(screen.getByText('$25.00')).toBeTruthy();
+        // Intl.NumberFormat throws on a bad currency code. An amount that is not in dollars
+        // must not read as one.
+        expect(screen.getByText('25.00 !!NOT-A-CURRENCY!!')).toBeTruthy();
     });
 });

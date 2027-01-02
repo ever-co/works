@@ -1,3 +1,4 @@
+import { NotFoundException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { ENTITIES } from '../_entities-inventory';
 import { Agent, AgentScope, AgentStatus } from '../../entities/agent.entity';
@@ -6,9 +7,12 @@ import { Conversation } from '../../entities/conversation.entity';
 import { ConversationMessage } from '../../entities/conversation-message.entity';
 import { ConversationParticipant } from '../../entities/conversation-participant.entity';
 import { User } from '../../entities/user.entity';
+import { UserUpload } from '../../entities/user-upload.entity';
 import { AgentRunRepository } from './agent-run.repository';
 import { ConversationParticipantRepository } from './conversation-participant.repository';
 import { ConversationRepository } from './conversation.repository';
+import { UserUploadRepository } from './user-upload.repository';
+import { ConversationAttachmentResolver } from '../../conversations/conversation-attachment.resolver';
 import { ConversationService } from '../../conversations/conversation.service';
 import {
     ConversationMessageService,
@@ -211,6 +215,7 @@ describe('named Conversations — repository integration (better-sqlite3)', () =
         for (const change of [
             { content: 'withheld', parts: [{ handling: marker }] },
             { content: 'withheld', parts: [{ receipt }] },
+            { content: 'withheld', parts: [{ result: JSON.stringify(receipt, null, 2) }] },
             { content: 'x'.repeat(200) + marker, parts: [] },
             { content: 'x'.repeat(200) + JSON.stringify(receipt), parts: [] },
         ]) {
@@ -790,5 +795,140 @@ ${'x'.repeat(400)}`,
             authorId: agentId,
             replyToMessageId: question.id,
         });
+    });
+
+    describe('the files a reply may open', () => {
+        const OFFER = 'a'.repeat(64);
+        const SALARIES = 'b'.repeat(64);
+        const files = () =>
+            new ConversationMessageService(
+                conversations,
+                {} as any,
+                {} as any,
+                {} as any,
+                new ConversationAttachmentResolver(
+                    new UserUploadRepository(dataSource.getRepository(UserUpload)),
+                ),
+            );
+        const sendFile = (conversationId: string, uploadId?: string) =>
+            conversations.insertMessage({
+                conversationId,
+                role: 'user',
+                content: 'please read this',
+                authorType: 'user',
+                authorId: userId,
+                attachments: uploadId ? [{ uploadId }] : null,
+            });
+
+        beforeAll(async () => {
+            const uploads = dataSource.getRepository(UserUpload);
+            for (const [sha256, originalFilename] of [
+                [OFFER, 'offer.pdf'],
+                [SALARIES, 'salaries.pdf'],
+            ]) {
+                await uploads.save(
+                    uploads.create({
+                        userId,
+                        tenantId: TENANT,
+                        organizationId: ORG,
+                        sha256,
+                        storageProvider: 'local-fs',
+                        storagePath: `${userId}/${sha256}.pdf`,
+                        originalFilename,
+                        mimeType: 'application/pdf',
+                        fileSize: 2048,
+                    }),
+                );
+            }
+        });
+
+        it('are those of its own Conversation, each once', async () => {
+            const asked = await openDirect(ORG);
+            const other = await openDirect(ORG);
+            const question = await sendFile(asked.id);
+            await sendFile(asked.id, OFFER);
+            await sendFile(asked.id, OFFER);
+            await sendFile(other.id, SALARIES);
+
+            const found = await files().listConversationUploads(userId, question.id);
+
+            expect(found).toEqual([
+                expect.objectContaining({
+                    filename: 'offer.pdf',
+                    sizeBytes: 2048,
+                    storagePath: `${userId}/${OFFER}.pdf`,
+                }),
+            ]);
+        });
+
+        it('are refused to a person whose Conversation it is not', async () => {
+            const asked = await openDirect(ORG);
+            const question = await sendFile(asked.id, OFFER);
+            const stranger = '99999999-9999-4999-8999-999999999999';
+
+            await expect(files().listConversationUploads(stranger, question.id)).rejects.toThrow(
+                NotFoundException,
+            );
+        });
+
+        it('leave out an upload of another Organization', async () => {
+            const elsewhere = await openDirect(OTHER_ORG);
+            const question = await sendFile(elsewhere.id, OFFER);
+
+            await expect(files().listConversationUploads(userId, question.id)).resolves.toEqual([]);
+        });
+    });
+
+    it('filters marked older titles before projection, counts and pagination in both lists', async () => {
+        const users = dataSource.getRepository(User);
+        const owner = await users.save(
+            users.create({
+                username: 'list-owner',
+                email: 'list-owner@example.com',
+                password: 'x',
+            } as Partial<User>),
+        );
+        const scope = { tenantId: TENANT, organizationId: ORG };
+        const repository = dataSource.getRepository(Conversation);
+        const handling = 'urn:ever:conversation:display-only:v1';
+        const receipt = { run: 'one', expiresAt: 1, proof: 'a'.repeat(64), digest: 'b'.repeat(64) };
+        // Simulate records that predate write guards. Newer protected records must not
+        // consume the only slot on this page or appear in either total.
+        const ordinary = await repository.save(
+            repository.create({
+                ...scope,
+                userId: owner.id,
+                title: 'Visible',
+                metadata: {
+                    note: 'internal',
+                    run: 'a',
+                    expiresAt: 1,
+                    proof: 'short',
+                    digest: 'short',
+                },
+                updatedAt: new Date('2020-01-01'),
+            }),
+        );
+        for (const fields of [
+            { metadata: { result: { handling } } },
+            { metadata: { receipt } },
+            { metadata: { result: JSON.stringify(receipt) } },
+            { title: handling },
+            { providerId: handling },
+            { model: handling },
+        ]) {
+            await repository.save(
+                repository.create({ ...scope, userId: owner.id, title: 'Temporary', ...fields }),
+            );
+        }
+        for (const list of [
+            await conversations.findByUser(owner.id, { limit: 1 }),
+            await conversations.findSummariesByUser(owner.id, { limit: 1 }, scope),
+        ]) {
+            expect(list.total).toBe(1);
+            expect(list.conversations).toHaveLength(1);
+            expect(list.conversations[0]).toMatchObject({ id: ordinary.id, title: 'Visible' });
+            expect(list.conversations[0].metadata).toBeUndefined();
+        }
     });
 });

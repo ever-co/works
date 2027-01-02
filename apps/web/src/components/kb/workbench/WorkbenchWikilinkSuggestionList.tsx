@@ -3,6 +3,7 @@
 import { useEffect, useImperativeHandle, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { useKbValueLabel } from '../use-kb-value-label';
 import type { WikilinkSuggestionItem } from './extensions/wikilink-suggestion';
 
 export interface WorkbenchWikilinkSuggestionListHandle {
@@ -36,6 +37,7 @@ export function WorkbenchWikilinkSuggestionList({
     ref,
 }: WorkbenchWikilinkSuggestionListProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench');
+    const valueLabel = useKbValueLabel();
     const [activeIndex, setActiveIndex] = useState(0);
 
     useEffect(() => {
@@ -115,15 +117,17 @@ export function WorkbenchWikilinkSuggestionList({
                                     onMouseEnter={() => setActiveIndex(index)}
                                     onClick={() => onSelect(item)}
                                     className={cn(
-                                        'flex w-full items-center gap-2 rounded px-3 py-1.5 text-left text-sm',
+                                        'flex w-full items-center gap-2 rounded px-3 py-1.5 text-start text-sm',
                                         isActive
                                             ? 'bg-primary/10 text-primary dark:bg-primary/20'
                                             : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                                     )}
                                 >
-                                    <span className="grow truncate">{item.title || item.path}</span>
+                                    <span dir="auto" className="grow truncate rtl:text-right">
+                                        {item.title || item.path}
+                                    </span>
                                     <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-primary dark:bg-primary/20">
-                                        {item.class}
+                                        {valueLabel('type', item.class)}
                                     </span>
                                 </button>
                             </li>

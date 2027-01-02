@@ -8,9 +8,9 @@
  */
 
 /**
- * Every record kind the palette can return. The first ten ship with the live
- * fan-out; the remaining kinds are reserved so a later index-backed read can
- * add them without a wire change.
+ * Every record kind the palette can return. The live fan-out answers all of
+ * them but `run`, `node` and `connection`; those names are reserved so a later
+ * read can add them without a wire change.
  */
 export const WORKSPACE_SEARCH_KINDS = [
 	'mission',
@@ -55,7 +55,7 @@ export interface WorkspaceSearchHit {
 	kind: WorkspaceSearchKind;
 	sourceId: string;
 	title: string;
-	/** Breadcrumb, path, identifier or owner. */
+	/** Breadcrumb, path, identifier or owner. For a meeting its start, as `YYYY-MM-DD HH:MM UTC`. */
 	subtitle: string | null;
 	/** Raw status value of the source record (rendered as a badge). */
 	statusLabel: string | null;

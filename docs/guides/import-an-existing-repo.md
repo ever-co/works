@@ -14,7 +14,7 @@ An import does one of two things, and the difference matters:
 - **Copy.** The source is read once and written into three new repositories created under your account or organization. The source is never modified.
 - **Link.** The repository you already own becomes the Work's data repository. Nothing is copied, nothing is moved, and the platform commits back into it — which is why linking requires write access.
 
-Routes are written the way you type them, without the locale prefix — the address bar shows `/en/works/new`, this guide says `/works/new`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/works/new` has no locale prefix.
 
 ```mermaid
 flowchart TD
@@ -219,11 +219,11 @@ POST /api/works/:id/sync
 
 The manual escape valve. It bypasses the dispatcher cadence and returns `202` with the same three-gate outcome the dispatcher would have produced:
 
-| Response                                         | Meaning                                                                            |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `{ "status": "enqueued", "outcome": "success" }` | The run started and the render completed.                                          |
-| `{ "status": "skipped", "reason": … }`           | A gate declined: `retry-backoff`, `sync-in-progress`, or `generation-in-progress`. |
-| `{ "status": "failed", "errorClass": … }`        | The run failed; the class tells you whether retrying is worthwhile.                |
+| Response                                         | Meaning                                                                                                                                                                                 |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{ "status": "enqueued", "outcome": "success" }` | The run started and the render completed.                                                                                                                                               |
+| `{ "status": "skipped", "reason": … }`           | A gate declined: `retry-backoff`, `sync-in-progress`, or `generation-in-progress`; or the render gate found nothing to sync: `data-repo-too-large`, `no-data-dir` or `data-repo-empty`. |
+| `{ "status": "failed", "errorClass": … }`        | The run failed; the class tells you whether retrying is worthwhile.                                                                                                                     |
 
 Editor role or higher on the Work is required — an unknown Work returns `404`, a Work you cannot edit returns `403`.
 
@@ -237,7 +237,7 @@ If the repository already carries `.works/works.yml`, you do not need the dashbo
 ever-works work register --repo https://github.com/octocat/awesome-mcp
 ```
 
-The command reads `$GITHUB_TOKEN` when `--github-token` is not passed, prints the onboarding id, work id, status, subdomain and status URL, and exits non-zero on rejection.
+The command reads `$GITHUB_TOKEN` when `--github-token` is not passed, prints the onboarding id, work id, status, subdomain and status URL, and exits non-zero on rejection. With `--webhook-url` it also prints the webhook secret, once: store it to check the signature of the webhook.
 
 | Option                    | Notes                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -264,7 +264,7 @@ Content-Type: application/json
 { "repo": "https://github.com/octocat/awesome-mcp", "subdomain": "awesome-mcp" }
 ```
 
-`202 Accepted` comes back with `onboardingId`, `workId`, `status`, `statusUrl` and the assigned `subdomain`. Poll `GET /api/register-work/:id` with the **same** `X-GitHub-Token` to follow it. Agents can discover the whole capability without reading docs first: `GET /.well-known/agent.json` returns an agent card naming the REST endpoint, the MCP tool and a `manifestSchema` link to the [works.yml schema](../agent-services/works-yml-schema.md) documentation page — the docs page, not the JSON Schema endpoint in section 3.
+`202 Accepted` comes back with `onboardingId`, `workId`, `status`, `statusUrl` and the assigned `subdomain`, plus `webhookSecret` when the request gave a `webhookUrl`, in that first response only. Poll `GET /api/register-work/:id` with the **same** `X-GitHub-Token` to follow it. Agents can discover the whole capability without reading docs first: `GET /.well-known/agent.json` returns an agent card naming the REST endpoint, the MCP tool and a `manifestSchema` link to the [works.yml schema](../agent-services/works-yml-schema.md) documentation page — the docs page, not the JSON Schema endpoint in section 3.
 
 Two operational notes: registration is rate-limited to 10 requests per minute per IP, and an operator can disable the public surface with `FEATURE_ZERO_FRICTION_ONBOARDING=false` (default on), in which case the endpoint answers `404` with `code: "feature_disabled"`. The full contract is in [Zero-Friction Onboarding](../agent-services/zero-friction-onboarding.md).
 

@@ -63,10 +63,13 @@ export type {
 	OnboardingMilestoneKey,
 	MilestoneStatus,
 	MilestoneRecord,
+	ChecklistContext,
+	ChecklistResponse,
 	RosterProvisionState,
 	LaneOutcome,
 	LaneFailureReason,
 	RosterLaneResult,
+	RosterLaneHolder,
 	RosterProvisionRecord
 } from './first-hour.js';
 export {

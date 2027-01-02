@@ -56,7 +56,7 @@ export function ChatProviderSelector({
                 type="button"
                 onClick={() => !isStreaming && setOpen((p) => !p)}
                 className={cn(
-                    'inline-flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-lg text-[11px] font-medium',
+                    'inline-flex items-center gap-1.5 ps-1.5 pe-2 py-1 rounded-lg text-[11px] font-medium',
                     'border border-border dark:border-white/8',
                     'text-text-secondary dark:text-text-secondary-dark',
                     'hover:bg-surface-secondary dark:hover:bg-white/[0.04]',
@@ -83,7 +83,7 @@ export function ChatProviderSelector({
             {open && (
                 <div
                     className={cn(
-                        'absolute right-0 mt-1.5 z-50',
+                        'absolute end-0 mt-1.5 z-50',
                         'w-56 rounded-xl overflow-hidden',
                         'bg-white dark:bg-surface-dark',
                         'border border-border dark:border-white/10',
@@ -135,7 +135,7 @@ export function ChatProviderSelector({
                                             <div className="w-4 h-4 rounded bg-surface-tertiary dark:bg-surface-tertiary-dark" />
                                         )}
                                     </div>
-                                    <span className="flex-1 text-left font-medium whitespace-nowrap">
+                                    <span className="flex-1 text-start font-medium whitespace-nowrap">
                                         {provider.name}
                                     </span>
                                     {isDisabled && (

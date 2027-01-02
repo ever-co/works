@@ -40,7 +40,8 @@ vi.mock('isomorphic-git', () => ({
 		init: vi.fn(),
 		addRemote: vi.fn(),
 		currentBranch: vi.fn().mockResolvedValue('main'),
-		listBranches: vi.fn().mockResolvedValue(['main'])
+		listBranches: vi.fn().mockResolvedValue(['main']),
+		resolveRef: vi.fn().mockResolvedValue('0123456789abcdef0123456789abcdef01234567')
 	}
 }));
 

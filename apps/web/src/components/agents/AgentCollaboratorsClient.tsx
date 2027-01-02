@@ -122,13 +122,19 @@ export function AgentCollaboratorsClient({ agentId, initial }: Props) {
                                 )}
                             </div>
                             <div className="min-w-0 flex-1">
-                                <div className="text-sm text-text dark:text-text-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="text-sm text-text dark:text-text-dark truncate"
+                                >
                                     {row.name}{' '}
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         ({row.slug})
                                     </span>
                                 </div>
-                                <p className="text-xs text-text-muted dark:text-text-muted-dark truncate">
+                                <p
+                                    dir="auto"
+                                    className="text-xs text-text-muted dark:text-text-muted-dark truncate"
+                                >
                                     {row.title ?? t('noTitle')}
                                 </p>
                             </div>

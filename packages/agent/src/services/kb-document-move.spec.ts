@@ -4,6 +4,7 @@ import {
     KB_MIRROR_RETIRED_PATHS_MAX,
     KB_MOVE_PATH_PATTERN,
     kbPathParents,
+    kbSidecarPath,
     nextRetiredPaths,
     retiredPathsOf,
     rewriteKbDocumentLinks,
@@ -282,6 +283,13 @@ describe('kb-document-move', () => {
             expect(classFolderOfKbPath('legal/2026/terms.md')).toBe('legal');
             expect(kbPathParents('brand/guide.md/voice.md')).toEqual(['brand', 'brand/guide.md']);
             expect(kbPathParents('brand/voice.md')).toEqual(['brand']);
+        });
+
+        it('names the metadata file after the document, whatever its extension', () => {
+            expect(kbSidecarPath('brand/voice.md')).toBe('brand/voice.yml');
+            expect(kbSidecarPath('brand/voice.txt')).toBe('brand/voice.yml');
+            expect(kbSidecarPath('brand/voice')).toBe('brand/voice.yml');
+            expect(kbSidecarPath('brand/v1.0/voice')).toBe('brand/v1.0/voice.yml');
         });
 
         /**

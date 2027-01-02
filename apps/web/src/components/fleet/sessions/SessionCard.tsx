@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Bot, Folder, TerminalSquare } from 'lucide-react';
 import { isFleetSessionLive, type FleetSessionView } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
@@ -93,6 +93,7 @@ export function SessionCard({
     onAnswered?: () => void;
 }) {
     const t = useTranslations('fleet.sessions');
+    const locale = useLocale();
     const glyph = sessionGlyph(session);
     const words = sessionStateWords(session);
     const stateText = words.qualifier
@@ -104,7 +105,7 @@ export function SessionCard({
     const tint = sessionTint(session);
     const unread = isSessionUnread(session);
     const body = sessionCardBody(session);
-    const elapsed = sessionElapsedSlot(session, now);
+    const elapsed = sessionElapsedSlot(session, now, locale);
     const source = statusSourceNote(session);
     const providerName = t(`providers.${providerKey(session.provider)}`);
     const who =
@@ -151,29 +152,32 @@ export function SessionCard({
                 node: nodeName,
             })}
         >
-            <header className="flex items-center gap-2 min-w-0">
-                <KindIcon
-                    className="w-3.5 h-3.5 shrink-0 text-text-muted dark:text-text-muted-dark"
-                    aria-hidden="true"
-                />
-                <Link
-                    href={ROUTES.DASHBOARD_FLEET_SESSION(session.id)}
-                    className={cn(
-                        'min-w-0 truncate text-sm text-text dark:text-text-dark hover:underline',
-                        unread ? 'font-semibold' : 'font-medium',
-                    )}
-                    data-testid="fleet-session-card-title"
-                >
-                    {session.title}
-                </Link>
+            <header className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                <div className="flex min-w-0 flex-[1_1_10rem] items-center gap-2">
+                    <KindIcon
+                        className="w-3.5 h-3.5 shrink-0 text-text-muted dark:text-text-muted-dark"
+                        aria-hidden="true"
+                    />
+                    <Link
+                        href={ROUTES.DASHBOARD_FLEET_SESSION(session.id)}
+                        className={cn(
+                            'min-w-0 truncate text-sm text-text dark:text-text-dark hover:underline',
+                            unread ? 'font-semibold' : 'font-medium',
+                        )}
+                        dir="auto"
+                        data-testid="fleet-session-card-title"
+                    >
+                        {session.title}
+                    </Link>
+                </div>
                 <span
-                    className="ml-auto flex items-center gap-1.5 shrink-0 text-xs text-text-muted dark:text-text-muted-dark"
+                    className="ms-auto flex items-center gap-1.5 shrink-0 text-xs text-text-muted dark:text-text-muted-dark"
                     data-testid="fleet-session-card-state"
                 >
                     <SessionStateGlyph glyph={glyph} />
                     <span>{stateText}</span>
                     <span className="hidden sm:inline">· {providerName}</span>
-                    {menu}
+                    {menu && <div className="shrink-0">{menu}</div>}
                 </span>
             </header>
 
@@ -188,7 +192,7 @@ export function SessionCard({
                         className="rounded-md border border-warning/50 bg-warning/10 px-2.5 py-1.5 text-text dark:text-text-dark space-y-1.5"
                         data-testid="fleet-session-card-attention"
                     >
-                        <p className="line-clamp-2 break-words">
+                        <p dir="auto" className="line-clamp-2 break-words">
                             {body.attention.prompt || t('card.needsYouNoPrompt')}
                         </p>
                         {answerBox}
@@ -245,7 +249,7 @@ export function SessionCard({
                     </span>
                 )}
                 {/* FL-20 (spec FR-10): the session's model work at list price fills the cost slot. */}
-                {(slots?.cost || sessionCostChipModel(session)) && (
+                {(slots?.cost || sessionCostChipModel(session, locale)) && (
                     <span data-slot="cost">
                         {slots?.cost ?? (
                             <SessionCostChip
@@ -288,7 +292,7 @@ export function SessionCard({
                 <span>{startedBy}</span>
                 <span className="inline-flex items-center gap-1 min-w-0">
                     <Folder className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    <span className="truncate font-mono" title={session.cwd}>
+                    <span dir="ltr" className="truncate font-mono" title={session.cwd}>
                         {session.cwd}
                     </span>
                 </span>

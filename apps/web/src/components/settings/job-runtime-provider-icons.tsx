@@ -172,11 +172,14 @@ export function ProviderBrandIcon({ providerId, ...props }: ProviderBrandIconPro
  * Prebuilt `iconMap` for the `Select` component: provider id → brand badge.
  * Consumed by the provider picker in `JobRuntimeSettings`.
  */
-export function providerIconMap(size = 18): Record<string, React.ReactNode> {
+export function providerIconMap(
+    size = 18,
+    titles: Partial<Record<TenantJobRuntimeProviderId, string>> = {},
+): Record<string, React.ReactNode> {
     return Object.fromEntries(
         (Object.keys(ICON_BY_PROVIDER) as TenantJobRuntimeProviderId[]).map((id) => [
             id,
-            <ProviderBrandIcon key={id} providerId={id} size={size} />,
+            <ProviderBrandIcon key={id} providerId={id} size={size} title={titles[id]} />,
         ]),
     );
 }

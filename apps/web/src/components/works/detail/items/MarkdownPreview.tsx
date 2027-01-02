@@ -26,7 +26,7 @@ const previewClass = cn(
     'prose-pre:my-2 prose-pre:rounded-md prose-pre:bg-black/5 dark:prose-pre:bg-white/5',
     'prose-table:my-2',
     'prose-a:text-primary prose-a:no-underline hover:prose-a:underline',
-    'prose-blockquote:my-2 prose-blockquote:border-l-primary/30',
+    'prose-blockquote:my-2 prose-blockquote:border-s-primary/30',
     'prose-hr:my-3 prose-hr:border-border dark:prose-hr:border-white/10',
 );
 

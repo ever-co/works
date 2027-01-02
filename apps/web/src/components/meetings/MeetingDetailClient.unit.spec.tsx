@@ -12,10 +12,15 @@ import { cleanup, configure, fireEvent, render, screen, waitFor } from '@testing
 // appear: waitFor polls and returns as soon as it is there.
 configure({ asyncUtilTimeout: 10_000 });
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
-    useLocale: () => 'en',
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en' });
+    return {
+        useTranslations: () => (key: string) => key,
+        useLocale: () => 'en',
+        useFormatter: () => format,
+    };
+});
 
 const routerPushMock = vi.fn();
 const routerRefreshMock = vi.fn();

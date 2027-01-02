@@ -196,6 +196,9 @@ export const UPSTREAM_POLLING = {
 	maxRequestsPerRead: 4
 } as const;
 
+/** The `upstream-pr-status` schedule, shared by the Trigger.dev task and the API's own cron (plan §7). */
+export const UPSTREAM_PR_STATUS_CRON = '3-59/10 * * * *' as const;
+
 export const UPSTREAM_TEXT = {
 	titleMax: 72,
 	bodyMax: 8_000,

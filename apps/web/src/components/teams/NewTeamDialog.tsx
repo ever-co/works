@@ -77,7 +77,10 @@ export function NewTeamDialog({ org, teams, agents }: NewTeamDialogProps) {
                         {t('newDialog.title')}
                     </h1>
                 </div>
-                <span className="rounded-full border border-border/60 dark:border-border-dark/60 px-2.5 py-1 text-xs text-text-secondary dark:text-text-secondary-dark max-w-40 truncate">
+                <span
+                    dir="auto"
+                    className="rounded-full border border-border/60 dark:border-border-dark/60 px-2.5 py-1 text-xs text-text-secondary dark:text-text-secondary-dark max-w-40 truncate"
+                >
                     {org.displayName}
                 </span>
             </div>

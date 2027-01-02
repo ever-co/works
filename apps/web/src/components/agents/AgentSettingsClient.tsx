@@ -1,7 +1,7 @@
 'use client';
 
 import { RecordVisibilityPanel } from '@/components/record-visibility';
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import {
     Archive,
@@ -18,6 +18,7 @@ import {
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { MarkdownField, isOverMarkdownLimit } from '@/components/markdown/MarkdownField';
 
 import { Select } from '@/components/ui/select';
@@ -32,34 +33,40 @@ import {
 // Teams & Companies spec §4.3 — roster mutations for the Organization
 // card's Team select (v1 UI: one team per Agent).
 import { addTeamMemberAction, removeTeamMemberAction } from '@/app/actions/dashboard/teams';
+import { AgentModelPanel, type AgentModelPair } from '@/components/agents/AgentModelPanel';
 import { AgentScorecardCard } from '@/components/agents/AgentScorecardCard';
+import { AgentTimeLimitField } from '@/components/agents/AgentTimeLimitField';
 import { ArchiveAgentDialog } from '@/components/agents/ArchiveAgentDialog';
 import { DeleteAgentDialog } from '@/components/agents/DeleteAgentDialog';
+import { ExportAgentButton } from '@/components/agents/ExportAgentButton';
+import { RunAgentNowButton } from '@/components/agents/RunAgentNowButton';
+import { AgentPromptPreviewButton } from '@/components/agents/AgentPromptPreviewButton';
+import { AGENT_STATUS_KEY } from '@/components/agents/agent-card.shared';
+import { AGENT_PERMISSION_KEYS } from '@/components/agents/agent-permissions.shared';
+import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
+import { minutesToSeconds, secondsToMinutes } from '@/components/agents/agent-time-limit.shared';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
-import type { MergePolicyOverride } from '@ever-works/contracts';
+import type { MergePolicyOverride, ModelProviderView, ModelSelection } from '@ever-works/contracts';
 import { SearchableSelect, type SearchableSelectOption } from '@/components/ui/searchable-select';
-import { PluginModelSelect } from '@/components/plugins/form/PluginModelSelect';
 import type { Agent, AgentIdleBehavior, AgentPermissions } from '@/lib/api/agents';
+import { AGENT_IDLE_BEHAVIORS, isAgentIdleBehavior } from '@/lib/api/agents.shared';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
 /** `UpdateAgentDto.capabilities` @MaxLength. */
 const CAPABILITIES_MAX_LENGTH = 5000;
 
-const permissionLabels: Array<{ key: keyof AgentPermissions; label: string }> = [
-    { key: 'canCreateAgents', label: 'Create agents' },
-    { key: 'canAssignTasks', label: 'Assign tasks' },
-    { key: 'canEditSkills', label: 'Edit skills' },
-    { key: 'canEditAgentFiles', label: 'Edit instructions' },
-    { key: 'canSpend', label: 'Spend budget' },
-    { key: 'canCommitToRepo', label: 'Commit to repo' },
-    { key: 'canOpenPullRequests', label: 'Open pull requests' },
-    { key: 'canCallExternalTools', label: 'Call external tools' },
-];
-
-const idleBehaviorOptions: Array<{ value: AgentIdleBehavior; label: string }> = [
-    { value: 'propose', label: 'Propose work' },
-    { value: 'sleep', label: 'Sleep' },
-    { value: 'self-improve', label: 'Self improve' },
-];
+/**
+ * A stored value the API does not accept (one an imported envelope carried)
+ * is left out of the update, so the Agent's other settings still save.
+ */
+function idleBehaviorUpdate(value: string): { idleBehavior?: AgentIdleBehavior } {
+    if (isAgentIdleBehavior(value)) {
+        return { idleBehavior: value };
+    }
+    return {};
+}
 
 /**
  * Teams & Companies spec §4.3 — server-computed context for the
@@ -75,19 +82,28 @@ export interface AgentSettingsOrganization {
 }
 
 /**
- * Common heartbeat cadences, offered as presets.
+ * Common heartbeat cadences, offered as presets, with their key under
+ * `dashboard.agentsPage.settings.cadence`.
  *
  * The field accepts any cron expression, so this is a shortcut list rather
  * than an enumeration — `allowCustom` keeps arbitrary crons reachable.
  */
-const heartbeatCadenceOptions: SearchableSelectOption[] = [
-    { value: 'manual', label: 'Manual', description: 'Only runs when you trigger it' },
-    { value: '0 * * * *', label: 'Hourly', description: '0 * * * *' },
-    { value: '0 */6 * * *', label: 'Every 6 hours', description: '0 */6 * * *' },
-    { value: '0 9 * * *', label: 'Daily at 09:00', description: '0 9 * * *' },
-    { value: '0 9 * * 1', label: 'Weekly on Monday', description: '0 9 * * 1' },
-    { value: '0 9 1 * *', label: 'Monthly on the 1st', description: '0 9 1 * *' },
-];
+const CRON_PRESETS = [
+    { cron: '0 * * * *', key: 'hourly' },
+    { cron: '0 */6 * * *', key: 'everySixHours' },
+    { cron: '0 9 * * *', key: 'daily' },
+    { cron: '0 9 * * 1', key: 'weekly' },
+    { cron: '0 9 1 * *', key: 'monthly' },
+] as const;
+
+type StatusToastKey = 'paused' | 'pausedDuringRun' | 'activated';
+
+/** A pause lets the run in progress finish, so it says so when there is one. */
+function statusToastKey(action: 'pause' | 'resume', previous: Agent['status']): StatusToastKey {
+    if (action === 'resume') return 'activated';
+    if (previous === 'running') return 'pausedDuringRun';
+    return 'paused';
+}
 
 interface AgentSettingsClientProps {
     agent: Agent;
@@ -99,6 +115,15 @@ interface AgentSettingsClientProps {
      * affordance rather than blocking the page.
      */
     aiProviders?: Array<{ id: string; name: string; category?: string }>;
+    /**
+     * The workspace's default model, used by an Agent without a choice of its
+     * own. Null when none is set, undefined when it could not be read.
+     */
+    workspaceModel?: ModelSelection | null;
+    /** Which AI providers have a key, for an Agent that uses the workspace's keys. */
+    modelProviders?: readonly ModelProviderView[];
+    /** Whether the reader may change the workspace's model accounts. */
+    canManageModels?: boolean;
     /**
      * Environments (Settings → Environments) — the user's PUBLISHED
      * Environments for the Runtime picker (the server enforces the
@@ -114,6 +139,9 @@ export function AgentSettingsClient({
     agent: initialAgent,
     organization,
     aiProviders = [],
+    workspaceModel,
+    modelProviders,
+    canManageModels,
     environments = [],
 }: AgentSettingsClientProps) {
     const router = useRouter();
@@ -135,20 +163,47 @@ export function AgentSettingsClient({
         [environments],
     );
     const [agent, setAgent] = useState(initialAgent);
+    // The search box can pause or resume this Agent and then refresh the page.
+    useEffect(() => setAgent(initialAgent), [initialAgent]);
     const [isSaving, startSaving] = useTransition();
     const [isChangingStatus, startChangingStatus] = useTransition();
     const [name, setName] = useState(agent.name);
     const [title, setTitle] = useState(agent.title ?? '');
     const [capabilities, setCapabilities] = useState(agent.capabilities ?? '');
-    const [aiProviderId, setAiProviderId] = useState(agent.aiProviderId ?? '');
-    const [modelId, setModelId] = useState(agent.modelId ?? '');
+    const [modelPair, setModelPair] = useState<AgentModelPair>({
+        aiProviderId: agent.aiProviderId ?? '',
+        modelId: agent.modelId ?? '',
+    });
     const [environmentId, setEnvironmentId] = useState(agent.environmentId ?? '');
     const [heartbeatCadence, setHeartbeatCadence] = useState(agent.heartbeatCadence ?? 'manual');
-    const [idleBehavior, setIdleBehavior] = useState<AgentIdleBehavior>(agent.idleBehavior);
-    const [maxSkillContextTokens, setMaxSkillContextTokens] = useState(
-        String(agent.maxSkillContextTokens),
+    const [idleBehavior, setIdleBehavior] = useState<string>(agent.idleBehavior);
+    const tIdleBehavior = useTranslations('dashboard.agentsPage.settings.idleBehavior');
+    const t = useTranslations('dashboard.agentsPage.settings.form');
+    const tToast = useTranslations('dashboard.agentsPage.settings.toast');
+    const tPermissions = useTranslations('dashboard.agentsPage.permissions');
+    const tCard = useTranslations('dashboard.agentsPage.card');
+    const tCadence = useTranslations('dashboard.agentsPage.settings.cadence');
+    const heartbeatCadenceOptions = useMemo<SearchableSelectOption[]>(
+        () => [
+            { value: 'manual', label: tCadence('manual'), description: tCadence('manualHint') },
+            ...CRON_PRESETS.map(({ cron, key }) => ({
+                value: cron,
+                label: tCadence(key),
+                description: cron,
+            })),
+        ],
+        [tCadence],
     );
-    const [pauseAfterFailures, setPauseAfterFailures] = useState(String(agent.pauseAfterFailures));
+    const [maxSkillContextTokens, setMaxSkillContextTokens] = useState<FieldNumber>(
+        agent.maxSkillContextTokens,
+    );
+    const [pauseAfterFailures, setPauseAfterFailures] = useState<FieldNumber>(
+        agent.pauseAfterFailures,
+    );
+    const [timeLimitMinutes, setTimeLimitMinutes] = useState<FieldNumber>(
+        secondsToMinutes(agent.maxRunDurationSeconds),
+    );
+    const numbersToSave = useNumbersToSave();
     const [permissions, setPermissions] = useState<AgentPermissions>(agent.permissions);
     // Both terminal actions in the Identity header confirm through a
     // dialog rather than `window.confirm`: archive because it takes the
@@ -208,12 +263,10 @@ export function AgentSettingsClient({
                 }
                 setSavedTeamIds(teamId ? [teamId] : []);
             }
-            toast.success('Organization settings saved');
+            toast.success(tToast('organizationSaved'));
             router.refresh();
-        } catch (error) {
-            toast.error(
-                error instanceof Error ? error.message : 'Could not save organization settings',
-            );
+        } catch {
+            toast.error(tToast('organizationSaveFailed'));
         } finally {
             setIsOrgSaving(false);
         }
@@ -222,6 +275,23 @@ export function AgentSettingsClient({
     const save = () => {
         // The capabilities field shows its own "too long" message.
         if (isOverMarkdownLimit(capabilities.trim(), CAPABILITIES_MAX_LENGTH)) return;
+        const numbers = numbersToSave({
+            maxSkillContextTokens: {
+                label: t('skillContextTokens'),
+                value: maxSkillContextTokens,
+                isNeeded: true,
+            },
+            pauseAfterFailures: {
+                label: t('pauseAfterFailures'),
+                value: pauseAfterFailures,
+                isNeeded: true,
+            },
+            timeLimitMinutes: { label: t('timeLimit'), value: timeLimitMinutes },
+        });
+        if (!numbers) return;
+        const { timeLimitMinutes: minutes, ...neededNumbers } = numbers;
+        const maxRunDurationSeconds = minutesToSeconds(minutes);
+        const isNewTimeLimit = maxRunDurationSeconds !== (agent.maxRunDurationSeconds ?? null);
         startSaving(async () => {
             try {
                 const normalizedCadence = heartbeatCadence.trim();
@@ -229,23 +299,23 @@ export function AgentSettingsClient({
                     name: name.trim(),
                     title: title.trim() ? title.trim() : null,
                     capabilities: capabilities.trim() ? capabilities.trim() : null,
-                    aiProviderId: aiProviderId.trim() ? aiProviderId.trim() : null,
-                    modelId: modelId.trim() ? modelId.trim() : null,
+                    aiProviderId: modelPair.aiProviderId.trim() || null,
+                    modelId: modelPair.modelId.trim() || null,
                     environmentId: environmentId ? environmentId : null,
                     heartbeatCadence:
                         normalizedCadence.length === 0 || normalizedCadence === 'manual'
                             ? null
                             : normalizedCadence,
-                    idleBehavior,
-                    maxSkillContextTokens: Number(maxSkillContextTokens),
-                    pauseAfterFailures: Number(pauseAfterFailures),
+                    ...idleBehaviorUpdate(idleBehavior),
+                    ...neededNumbers,
+                    ...(isNewTimeLimit ? { maxRunDurationSeconds } : {}),
                     permissions,
                 });
                 setAgent(updated);
-                toast.success('Agent settings saved');
+                toast.success(tToast('saved'));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : 'Could not save settings');
+            } catch {
+                toast.error(tToast('saveFailed'));
             }
         });
     };
@@ -262,14 +332,16 @@ export function AgentSettingsClient({
             const updated = await updateAgentAction(agent.id, { mergePolicy: next });
             setAgent(updated);
             return { success: true };
-        } catch (error) {
+        } catch {
             return {
                 success: false,
-                error: error instanceof Error ? error.message : 'Could not save the merge policy',
+                error: tToast('mergePolicySaveFailed'),
             };
         }
     };
 
+    // A production build hides the message of a refused server action, so the
+    // refusals on this page are said in the words of the page.
     const changeStatus = (action: 'pause' | 'resume') => {
         startChangingStatus(async () => {
             try {
@@ -278,10 +350,10 @@ export function AgentSettingsClient({
                         ? await pauseAgentAction(agent.id)
                         : await resumeAgentAction(agent.id);
                 setAgent(updated);
-                toast.success(action === 'pause' ? 'Agent paused' : 'Agent activated');
+                toast.success(tToast(statusToastKey(action, agent.status)));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : 'Could not update status');
+            } catch {
+                toast.error(tToast('statusFailed'));
             }
         });
     };
@@ -298,16 +370,17 @@ export function AgentSettingsClient({
                 setAgent(updated);
                 toast.success(tArchived('unarchiveSuccess', { name: updated.name }));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : tArchived('unarchiveError'));
+            } catch {
+                toast.error(tArchived('unarchiveError'));
             }
         });
     };
 
     const isArchived = agent.status === 'archived';
-    const canPause = agent.status === 'active';
-    const canResume =
-        agent.status === 'draft' || agent.status === 'paused' || agent.status === 'error';
+    const canPause = canPauseAgent(agent.status);
+    const canResume = canResumeAgent(agent.status);
+    const cadence = heartbeatCadence.trim();
+    const runsOnItsOwn = cadence !== '' && cadence !== 'manual';
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto space-y-4">
@@ -327,7 +400,7 @@ export function AgentSettingsClient({
                         </div>
                         <div>
                             <h2 className="text-sm font-medium text-text dark:text-text-dark">
-                                Identity
+                                {t('identity')}
                             </h2>
                             <p className="text-xs text-text-muted dark:text-text-muted-dark font-mono">
                                 {agent.slug}
@@ -335,8 +408,8 @@ export function AgentSettingsClient({
                         </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full border border-border/60 px-2.5 py-1 text-xs capitalize text-text-secondary dark:border-border-dark/60 dark:text-text-secondary-dark">
-                            {agent.status}
+                        <span className="rounded-full border border-border/60 px-2.5 py-1 text-xs text-text-secondary dark:border-border-dark/60 dark:text-text-secondary-dark">
+                            {tCard(AGENT_STATUS_KEY[agent.status])}
                         </span>
                         {canPause ? (
                             <Button
@@ -364,6 +437,9 @@ export function AgentSettingsClient({
                                     : tIdentity('resume')}
                             </Button>
                         ) : null}
+                        <RunAgentNowButton agentId={agent.id} status={agent.status} />
+                        <ExportAgentButton agentId={agent.id} slug={agent.slug} />
+                        <AgentPromptPreviewButton agentId={agent.id} />
                         {/* Archive is reversible (the archived tab restores
                             it), so it stays a secondary control and only
                             Delete carries the danger treatment — otherwise
@@ -412,13 +488,13 @@ export function AgentSettingsClient({
 
                 <div className="grid gap-4 md:grid-cols-2">
                     <Input
-                        label="Name"
+                        label={t('name')}
                         variant="form"
                         value={name}
                         onChange={(event) => setName(event.target.value)}
                     />
                     <Input
-                        label="Title"
+                        label={t('jobTitle')}
                         variant="form"
                         value={title}
                         onChange={(event) => setTitle(event.target.value)}
@@ -428,7 +504,7 @@ export function AgentSettingsClient({
                     5000 = `UpdateAgentDto.capabilities` @MaxLength. */}
                 <MarkdownField
                     id="agent-settings-capabilities"
-                    label="Capabilities"
+                    label={t('capabilities')}
                     rows={6}
                     maxLength={CAPABILITIES_MAX_LENGTH}
                     value={capabilities}
@@ -445,124 +521,93 @@ export function AgentSettingsClient({
                     </div>
                     <div>
                         <h2 className="text-sm font-medium text-text dark:text-text-dark">
-                            Runtime
+                            {t('runtime')}
                         </h2>
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            Model, cadence, and idle behavior for this Agent.
+                            {t('runtimeHint')}
                         </p>
                     </div>
                 </div>
+                <AgentModelPanel
+                    pair={modelPair}
+                    onChange={setModelPair}
+                    providers={aiProviderOptions}
+                    workspaceModel={workspaceModel}
+                    belongsToWork={Boolean(agent.workId)}
+                    modelProviders={modelProviders}
+                    canManageModels={canManageModels}
+                />
                 <div className="grid gap-4 md:grid-cols-2">
-                    {/* Provider and model were free-text id fields, which
-                        required the user to already know the exact string.
-                        Both are pickers now; both still accept a typed value
-                        so an id this build doesn't know about stays reachable. */}
-                    <SearchableSelect
-                        label="AI provider"
-                        value={aiProviderId}
-                        onChange={(value) => {
-                            setAiProviderId(value);
-                            // The model list is provider-specific, so a model
-                            // chosen under the previous provider is almost
-                            // certainly invalid under the new one. Clearing
-                            // falls back to the provider default rather than
-                            // silently keeping an unroutable id.
-                            //
-                            // Only when the provider ACTUALLY changes: the
-                            // picker fires onChange even when the user
-                            // re-selects what was already chosen, and
-                            // clearing then would silently discard a
-                            // configured model on a no-op interaction.
-                            if (value !== aiProviderId) {
-                                setModelId('');
-                            }
-                        }}
-                        options={aiProviderOptions}
-                        emptyOptionLabel="Account default"
-                        placeholder="Account default"
-                        allowCustom
-                        customLabel="Enter a provider id…"
-                        customPlaceholder="e.g. openrouter"
-                        testId="agent-ai-provider"
-                    />
-                    <div>
-                        <label className="block text-xs font-medium text-text dark:text-text-dark mb-2">
-                            Model
-                        </label>
-                        <PluginModelSelect
-                            pluginId={aiProviderId}
-                            value={modelId}
-                            onChange={setModelId}
-                            // NOT `!aiProviderId` alone: an Agent can hold a
-                            // pinned modelId with no provider (the DTO fields
-                            // are independent), and disabling then would make
-                            // that model uneditable without first adopting a
-                            // provider — which clears the model.
-                            disabled={!aiProviderId && !modelId}
-                        />
-                        <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
-                            {aiProviderId || modelId
-                                ? 'Leave empty to use the provider default.'
-                                : 'Pick an AI provider first.'}
-                        </p>
-                    </div>
                     {/* Environments — published Environments only (the
                         server refuses drafts with a 422; this filter is
                         the matching UI affordance). "None (default)"
                         clears back to the platform default runtime. */}
                     <SearchableSelect
-                        label="Environment"
+                        label={t('environment')}
                         value={environmentId}
                         onChange={setEnvironmentId}
                         options={environmentOptions}
-                        emptyOptionLabel="None (default)"
-                        placeholder="None (default)"
+                        emptyOptionLabel={t('environmentNone')}
+                        placeholder={t('environmentNone')}
                         testId="agent-environment"
                     />
                     <SearchableSelect
-                        label="Heartbeat cadence"
+                        label={t('heartbeatCadence')}
                         value={heartbeatCadence}
                         onChange={setHeartbeatCadence}
                         options={heartbeatCadenceOptions}
-                        placeholder="manual or cron expression"
+                        placeholder={t('heartbeatCadencePlaceholder')}
                         allowCustom
-                        customLabel="Enter a cron expression…"
+                        customLabel={t('customCadence')}
                         customPlaceholder="0 9 * * *"
                         testId="agent-heartbeat-cadence"
                     />
+                    {runsOnItsOwn && (
+                        <AccountRequiredNote action="schedule" className="md:col-span-2" />
+                    )}
                     <div>
                         <label className="block text-xs font-medium text-text dark:text-text-dark mb-2">
-                            Idle behavior
+                            {t('idleBehavior')}
                         </label>
+                        {/* The placeholder shows a stored value none of the
+                            options match, rather than an empty trigger. */}
                         <Select
                             value={idleBehavior}
-                            onValueChange={(value) => setIdleBehavior(value as AgentIdleBehavior)}
+                            onValueChange={setIdleBehavior}
+                            placeholder={idleBehavior}
                         >
-                            {idleBehaviorOptions.map((option) => (
-                                <option key={option.value} value={option.value}>
-                                    {option.label}
+                            {AGENT_IDLE_BEHAVIORS.map((behavior) => (
+                                <option key={behavior} value={behavior}>
+                                    {tIdleBehavior(behavior)}
                                 </option>
                             ))}
                         </Select>
                     </div>
-                    <Input
-                        label="Skill context tokens"
+                    <NumberInput
+                        label={t('skillContextTokens')}
                         variant="form"
-                        type="number"
                         min={500}
                         max={20000}
+                        isWhole
                         value={maxSkillContextTokens}
-                        onChange={(event) => setMaxSkillContextTokens(event.target.value)}
+                        onChange={setMaxSkillContextTokens}
                     />
-                    <Input
-                        label="Pause after failures"
+                    <NumberInput
+                        label={t('pauseAfterFailures')}
                         variant="form"
-                        type="number"
                         min={1}
                         max={20}
+                        isWhole
                         value={pauseAfterFailures}
-                        onChange={(event) => setPauseAfterFailures(event.target.value)}
+                        onChange={setPauseAfterFailures}
                     />
+                    {agent.runTimeLimitDefaults && (
+                        <AgentTimeLimitField
+                            minutes={timeLimitMinutes}
+                            defaults={agent.runTimeLimitDefaults}
+                            onChange={setTimeLimitMinutes}
+                        />
+                    )}
                 </div>
             </section>
 
@@ -574,27 +619,27 @@ export function AgentSettingsClient({
                     </div>
                     <div>
                         <h2 className="text-sm font-medium text-text dark:text-text-dark">
-                            Permissions
+                            {t('permissions')}
                         </h2>
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            Control what this Agent is allowed to do on its own.
+                            {t('permissionsHint')}
                         </p>
                     </div>
                 </div>
                 <div className="grid gap-3 md:grid-cols-2">
-                    {permissionLabels.map((permission) => (
+                    {AGENT_PERMISSION_KEYS.map((permission) => (
                         <div
-                            key={permission.key}
+                            key={permission}
                             className="flex items-center justify-between gap-3 rounded-lg border border-border/50 px-3 py-2.5 text-sm text-text-secondary dark:border-border-dark/50 dark:text-text-secondary-dark"
                         >
-                            <span>{permission.label}</span>
+                            <span>{tPermissions(permission)}</span>
                             <Switch
                                 className="mt-0"
-                                checked={permissions[permission.key]}
+                                checked={permissions[permission]}
                                 onChange={(checked) =>
                                     setPermissions((current) => ({
                                         ...current,
-                                        [permission.key]: checked,
+                                        [permission]: checked,
                                     }))
                                 }
                             />
@@ -609,7 +654,7 @@ export function AgentSettingsClient({
                         className="gap-1.5 px-2.5 py-1 text-xs"
                     >
                         <Save className="h-3.5 w-3.5" />
-                        Save settings
+                        {t('save')}
                     </Button>
                 </div>
             </section>
@@ -700,8 +745,8 @@ export function AgentSettingsClient({
                 agentId={agent.id}
                 storedOverride={agent.mergePolicy ?? null}
                 onSave={saveMergePolicy}
-                title="Merge policy"
-                subtitle="Whether this Agent may land the pull requests it opens, and under what conditions."
+                title={t('mergePolicy')}
+                subtitle={t('mergePolicyHint')}
                 testIdPrefix="agent-merge-policy"
             />
 

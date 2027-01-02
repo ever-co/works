@@ -8,6 +8,7 @@ import { listRepoConnections } from '@/app/actions/repo-connections';
 import type { RepoConnectionDto } from '@/lib/api/repo-connections';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 interface Props {
     /** The Task's current extra repositories (connection ids + options). */
@@ -48,7 +49,7 @@ export function TaskExtraReposPicker({ value, onChange, disabled, connections, t
                 if (!cancelled) setLoaded(rows);
             } catch (err) {
                 // Empty string = "use the translated generic message" at render.
-                if (!cancelled) setError(err instanceof Error && err.message ? err.message : '');
+                if (!cancelled) setError(readableErrorMessage(err, ''));
             }
         })();
         return () => {
@@ -129,9 +130,14 @@ export function TaskExtraReposPicker({ value, onChange, disabled, connections, t
                             <span className="min-w-0 flex-1">
                                 <span className="flex items-center gap-1.5 text-text dark:text-text-dark">
                                     <GitBranch className="w-3.5 h-3.5 shrink-0 text-text-muted" />
-                                    <span className="truncate font-medium">{row.name}</span>
+                                    <span dir="auto" className="truncate font-medium">
+                                        {row.name}
+                                    </span>
                                 </span>
-                                <span className="block truncate text-text-muted dark:text-text-muted-dark">
+                                <span
+                                    dir="auto"
+                                    className="block truncate text-text-muted dark:text-text-muted-dark"
+                                >
                                     {row.url}
                                 </span>
                                 <span className="block font-mono text-[11px] text-text-muted dark:text-text-muted-dark">

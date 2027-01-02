@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { ComparisonData } from '@/lib/api/work';
 import { ROUTES } from '@/lib/constants';
 import { formatComparisonDate } from '@/lib/utils/comparison';
@@ -85,7 +85,7 @@ function ScoreBar({ score, max = 10, side }: { score: number; max?: number; side
                     style={{ width: `${width}%` }}
                 />
             </div>
-            <span className="text-xs font-semibold tabular-nums text-text-secondary dark:text-text-secondary-dark shrink-0 w-8 text-right">
+            <span className="text-xs font-semibold tabular-nums text-text-secondary dark:text-text-secondary-dark shrink-0 w-8 text-end">
                 {score}
                 <span className="font-normal opacity-40">/10</span>
             </span>
@@ -102,6 +102,7 @@ export function ComparisonDetailClient({
     extendedAnalysisMarkdown,
 }: ComparisonDetailClientProps) {
     const t = useTranslations('dashboard.workDetail.comparisons');
+    const locale = useLocale();
     const [isExtendedOpen, setIsExtendedOpen] = useState(false);
     const [mounted, setMounted] = useState(false);
 
@@ -143,7 +144,7 @@ export function ComparisonDetailClient({
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark transition-colors group"
                 >
                     <svg
-                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -168,8 +169,8 @@ export function ComparisonDetailClient({
             >
                 {/* Ambient blobs */}
                 <div className="pointer-events-none absolute inset-0">
-                    <div className="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-sky-500/10 blur-3xl dark:bg-sky-500/15" />
-                    <div className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl dark:bg-violet-500/15" />
+                    <div className="absolute -start-16 -top-16 h-48 w-48 rounded-full bg-sky-500/10 blur-3xl dark:bg-sky-500/15" />
+                    <div className="absolute -bottom-16 -end-16 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl dark:bg-violet-500/15" />
                 </div>
 
                 <div className="relative px-6 py-7 sm:px-8">
@@ -181,7 +182,7 @@ export function ComparisonDetailClient({
                             </span>
                         )}
                         <span className="text-[11px] text-text-secondary dark:text-text-secondary-dark opacity-60">
-                            {formatComparisonDate(comparison.generated_at)}
+                            {formatComparisonDate(comparison.generated_at, locale)}
                         </span>
                     </div>
 
@@ -192,7 +193,10 @@ export function ComparisonDetailClient({
                             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-sky-500 dark:text-sky-400">
                                 A
                             </p>
-                            <h2 className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl">
+                            <h2
+                                dir="auto"
+                                className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl"
+                            >
                                 {comparison.item_a_name}
                             </h2>
                         </div>
@@ -207,11 +211,14 @@ export function ComparisonDetailClient({
                         </div>
 
                         {/* Item B */}
-                        <div className="min-w-0 flex-1 text-right">
+                        <div className="min-w-0 flex-1 text-end">
                             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-violet-500 dark:text-violet-400">
                                 B
                             </p>
-                            <h2 className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl">
+                            <h2
+                                dir="auto"
+                                className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl"
+                            >
                                 {comparison.item_b_name}
                             </h2>
                         </div>
@@ -236,7 +243,10 @@ export function ComparisonDetailClient({
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-text-secondary dark:text-text-secondary-dark opacity-50">
                     {t('detail.summary')}
                 </p>
-                <p className="text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark">
+                <p
+                    dir="auto"
+                    className="text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark"
+                >
                     {comparison.summary}
                 </p>
             </div>
@@ -318,7 +328,7 @@ export function ComparisonDetailClient({
                 }`}
                 style={{ transitionDelay: `${150 + dimCount * 55 + 60}ms` }}
             >
-                <div className="pointer-events-none absolute right-0 top-0 h-24 w-24 translate-x-1/3 -translate-y-1/3 rounded-full bg-amber-400/20 blur-2xl dark:bg-amber-400/10" />
+                <div className="pointer-events-none absolute end-0 top-0 h-24 w-24 translate-x-1/3 rtl:-translate-x-1/3 -translate-y-1/3 rounded-full bg-amber-400/20 blur-2xl dark:bg-amber-400/10" />
                 <div className="relative">
                     <div className="mb-2 flex flex-wrap items-center gap-2">
                         <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-400 opacity-70">
@@ -405,14 +415,14 @@ export function ComparisonDetailClient({
                                         ) : (
                                             <span
                                                 className="break-all text-text-secondary dark:text-text-secondary-dark line-through"
-                                                title="Unsafe URL scheme (blocked by L-10 allow-list)"
+                                                title={t('notAWebAddress')}
                                             >
                                                 {source.url}
                                             </span>
                                         );
                                     })()}
                                     {source.note && (
-                                        <span className="ml-1 text-text-secondary dark:text-text-secondary-dark opacity-60">
+                                        <span className="ms-1 text-text-secondary dark:text-text-secondary-dark opacity-60">
                                             ({source.note})
                                         </span>
                                     )}

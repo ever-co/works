@@ -1,10 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { FileText, Loader2, Paperclip, X } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
+import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
 import { AttachmentPreview } from '@/components/common/composer/AttachmentPreview';
 import {
     isImageFile,
@@ -61,8 +63,49 @@ const MAX_BYTES = 25 * 1024 * 1024;
 let seq = 0;
 const nextLocalId = () => `att-${Date.now()}-${(seq += 1)}`;
 
-export function useChatAttachments() {
+/** A file that is uploaded already, without the bytes the browser once had. */
+function uploadedAttachment(ref: ChatAttachmentRef): ChatAttachment {
+    return {
+        kind: 'file',
+        localId: nextLocalId(),
+        file: new File([], ref.name, { type: ref.mimeType }),
+        displayName: ref.name,
+        progress: 100,
+        uploading: false,
+        url: ref.url,
+        mimeType: ref.mimeType,
+        ref,
+    };
+}
+
+/** What an uploader gives back about a stored file. */
+export interface StoredChatFile {
+    readonly id: string;
+    readonly url: string;
+    readonly mimeType: string;
+    readonly filename?: string;
+}
+
+export interface ChatAttachmentsOptions {
+    /** Stores a file. Without it the file goes to the person's own uploads. Keep it stable. */
+    readonly upload?: (
+        file: File,
+        onProgress: (percent: number) => void,
+    ) => Promise<StoredChatFile>;
+    /** The largest file taken. The default is the cap of the person's own uploads. */
+    readonly maxBytes?: number;
+}
+
+function uploadOwnFile(file: File, onProgress: (percent: number) => void): Promise<StoredChatFile> {
+    return uploadFile(file, { onProgress });
+}
+
+export function useChatAttachments({
+    upload = uploadOwnFile,
+    maxBytes = MAX_BYTES,
+}: ChatAttachmentsOptions = {}) {
     const t = useTranslations('dashboard.aiChat.attachments');
+    const uploadErrorMessage = useUploadErrorMessage();
     const [items, setItems] = useState<ChatAttachment[]>([]);
 
     // An object URL pins the whole file in memory until revoked, so every one
@@ -91,7 +134,7 @@ export function useChatAttachments() {
             if (list.length === 0) return;
 
             const staged: ChatAttachment[] = list.map((file) => {
-                const tooLarge = file.size > MAX_BYTES;
+                const tooLarge = file.size > maxBytes;
 
                 // Minted at pick time so an image's thumbnail and preview are
                 // there immediately, not once the upload resolves.
@@ -121,17 +164,16 @@ export function useChatAttachments() {
             list.forEach((file, index) => {
                 const entry = staged[index];
                 if (entry.error) return;
-                uploadFile(file, {
-                    onProgress: (percent) => patch(entry.localId, { progress: percent }),
-                })
+                upload(file, (percent) => patch(entry.localId, { progress: percent }))
                     .then((res) => {
                         patch(entry.localId, {
                             progress: 100,
                             uploading: false,
+                            uploadId: res.id,
                             url: res.url,
                             mimeType: res.mimeType,
                             ref: {
-                                name: res.filename || file.name,
+                                name: file.name || res.filename || res.id,
                                 url: res.url,
                                 mimeType: res.mimeType,
                                 kind: 'upload',
@@ -139,14 +181,15 @@ export function useChatAttachments() {
                         });
                     })
                     .catch((err: unknown) => {
-                        patch(entry.localId, {
-                            uploading: false,
-                            error: err instanceof UploadError ? err.message : t('failed'),
-                        });
+                        let message = t('failed');
+                        if (err instanceof UploadError) {
+                            message = uploadErrorMessage(err);
+                        }
+                        patch(entry.localId, { uploading: false, error: message });
                     });
             });
         },
-        [patch, t],
+        [maxBytes, patch, t, upload, uploadErrorMessage],
     );
 
     const remove = useCallback(
@@ -158,10 +201,23 @@ export function useChatAttachments() {
         },
         [items, releaseUrl],
     );
+
+    // The files of the last message stay at hand until the next one: that message may come back.
+    const sentRef = useRef<ReadonlyArray<ChatAttachment>>([]);
     const clear = useCallback(() => {
-        items.forEach((i) => releaseUrl(i.previewUrl));
+        sentRef.current.forEach((i) => releaseUrl(i.previewUrl));
+        sentRef.current = items;
         setItems([]);
     }, [items, releaseUrl]);
+
+    const restore = useCallback((refs: ReadonlyArray<ChatAttachmentRef>) => {
+        const sent = sentRef.current;
+        sentRef.current = [];
+        const back = refs.map(
+            (ref) => sent.find((i) => i.ref?.url === ref.url) ?? uploadedAttachment(ref),
+        );
+        setItems((prev) => [...back, ...prev]);
+    }, []);
 
     /**
      * Only fully-uploaded attachments are worth sending.
@@ -177,7 +233,7 @@ export function useChatAttachments() {
     );
     const uploading = items.some((i) => i.uploading);
 
-    return { items, addFiles, remove, clear, readyRefs, uploading };
+    return { items, addFiles, remove, clear, restore, readyRefs, uploading };
 }
 
 export function ChatAttachmentChips({
@@ -188,6 +244,7 @@ export function ChatAttachmentChips({
     readonly onRemove: (localId: string) => void;
 }) {
     const t = useTranslations('dashboard.aiChat.attachments');
+    const locale = useLocale();
     // Exactly the set whose chips are clickable (see `canPreview` below).
     // A failed attachment renders its error instead of a preview button, so
     // letting the overlay's arrow keys step onto it would open something the
@@ -247,21 +304,27 @@ export function ChatAttachmentChips({
                                     className="flex min-w-0 cursor-pointer items-center gap-1.5 rounded underline-offset-2 hover:text-text hover:underline dark:hover:text-white"
                                 >
                                     {face}
-                                    <span className="truncate">{item.displayName}</span>
+                                    <span dir="auto" className="truncate">
+                                        {item.displayName}
+                                    </span>
                                 </button>
                             ) : (
                                 <>
                                     {face}
-                                    <span className="truncate">{item.displayName}</span>
+                                    <span dir="auto" className="truncate">
+                                        {item.displayName}
+                                    </span>
                                 </>
                             )}
-                            {item.uploading ? <span>{item.progress}%</span> : null}
+                            {item.uploading ? (
+                                <span>{percentText(item.progress, locale)}</span>
+                            ) : null}
                             <button
                                 type="button"
                                 aria-label={t('remove')}
                                 data-testid="chat-attachment-remove"
                                 onClick={() => onRemove(item.localId)}
-                                className="ml-0.5 shrink-0 rounded hover:text-text dark:hover:text-white"
+                                className="ms-0.5 shrink-0 rounded hover:text-text dark:hover:text-white"
                             >
                                 <X className="h-3 w-3" />
                             </button>

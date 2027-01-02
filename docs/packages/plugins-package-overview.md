@@ -7,7 +7,7 @@ sidebar_position: 12
 
 # Plugins Package Overview
 
-The `packages/plugins/` work contains all first-party plugin implementations for the Ever Works platform. Each plugin is a standalone ESM package that extends the platform with capabilities such as AI content generation, web search, content extraction, screenshot capture, git integration, deployment, and pipeline orchestration.
+The `packages/plugins/` folder contains all first-party plugin implementations for the Ever Works platform. Each plugin is a standalone ESM package that extends the platform with capabilities such as AI content generation, web search, content extraction, screenshot capture, git integration, deployment, and pipeline orchestration.
 
 ## Overview
 
@@ -19,11 +19,11 @@ The `packages/plugins/` work contains all first-party plugin implementations for
 | **Test runner**     | Vitest                                      |
 | **Plugin contract** | `@ever-works/plugin` (workspace dependency) |
 | **Total plugins**   | 30                                          |
-| **License**         | AGPL-3.0 (individual packages)              |
+| **License**         | Apache-2.0 (individual packages)            |
 
 ## Module Structure
 
-Each plugin follows a consistent work layout:
+Each plugin follows a consistent folder layout:
 
 ```
 packages/plugins/<plugin-name>/
@@ -142,7 +142,7 @@ Every plugin declares its identity and capabilities in the `everworks.plugin` fi
 			"capabilities": ["ai-provider"],
 			"description": "OpenAI AI provider plugin for Ever Works platform",
 			"author": { "name": "Ever Works Team" },
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"builtIn": true,
 			"autoEnable": false
 		}
@@ -271,7 +271,7 @@ cd packages/plugins/openai && pnpm test:watch
 
 ### Registering Plugins with the Platform
 
-Plugins are discovered and loaded by the `PluginsModule` in the agent package. Built-in plugins are loaded from the `packages/plugins/` work at startup:
+Plugins are discovered and loaded by the `PluginsModule` in the agent package. Built-in plugins are loaded from the `packages/plugins/` folder at startup:
 
 ```typescript
 import { PluginsModule } from '@ever-works/agent/plugins';
@@ -301,7 +301,7 @@ export class ApiModule implements OnApplicationBootstrap {
 
 To add a new plugin to the platform:
 
-1. Create a new work under `packages/plugins/<plugin-name>/`
+1. Create a new folder under `packages/plugins/<plugin-name>/`
 2. Add a `package.json` with the `everworks.plugin` manifest
 3. Implement the plugin class extending the appropriate base class
 4. Export the plugin from `src/index.ts`
@@ -335,7 +335,7 @@ export class MySearchPlugin implements IPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: false
 		};

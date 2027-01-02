@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import {
     Brackets,
     EntityManager,
+    FindOptionsWhere,
     In,
     IsNull,
     Like,
@@ -61,6 +62,8 @@ export interface KbDocumentListOptions {
      * never backfilled pre-existing rows).
      */
     reviewState?: KbReviewState;
+    /** Leaves out the documents that a merged one replaced. */
+    excludeSuperseded?: boolean;
     q?: string;
     /**
      * Memory facets — widen the `q` predicate to the document BODY.
@@ -124,6 +127,8 @@ export interface KbLibraryListOptions extends KbLibraryScope {
     folderId?: string | null;
     archived: 'exclude' | 'only' | 'include';
     classes?: KbDocumentClass[];
+    /** Only these documents (the reader's pins); the other filters still apply. */
+    documentIds?: string[];
     /** Title, description or slug contains. */
     q?: string;
     sort: 'recent' | 'title' | 'unread';
@@ -159,6 +164,12 @@ export interface OrgMemoryFacetCount {
     value: string;
     count: number;
 }
+
+/**
+ * Whose paths a lookup is about: the documents of a Work (its id), or the
+ * documents an Organization holds itself.
+ */
+export type KbPathOwner = string | { readonly organizationId: string };
 
 /**
  * Repository for WorkKnowledgeDocument.
@@ -274,9 +285,8 @@ export class WorkKnowledgeDocumentRepository {
      *
      * `workId IS NULL` is asserted at the DB level so a Work-scope row
      * that happens to share the same path can NEVER leak via this
-     * lookup. The composite `(organizationId, path)` uniqueness
-     * (migration `1779971000000-CreateWorkKnowledgeDocuments`) means
-     * at most one row matches.
+     * lookup. No index makes `(organizationId, path)` unique: a create
+     * takes a free path, but documents written before it did can share one.
      */
     async findOrgByPath(
         organizationId: string,
@@ -371,41 +381,15 @@ export class WorkKnowledgeDocumentRepository {
             });
         }
 
-        if (opts.q) {
-            // Security: escape LIKE wildcards (%/_/\) in the user-supplied
-            // search term and pair each predicate with an explicit ESCAPE
-            // clause. The value is already bound, so this is not SQLi, but
-            // unescaped wildcards otherwise let a caller bypass the filter
-            // (e.g. `%`) or force an index-defeating leading-wildcard scan
-            // (DoS amplification within the caller's authorized Work/Org).
-            //
-            // Both sides are lower-cased (LOWER() on the column via
-            // `buildCaseInsensitiveLikeClause`, `.toLowerCase()` on the
-            // pattern via `prepareCaseInsensitiveContainsPattern`). SQLite's
-            // LIKE folds ASCII case for free; PostgreSQL's does not, so the
-            // previous bare LIKE made KB search case-SENSITIVE in stage and
-            // production while CI (SQLite) saw the correct results.
-            // Mirrors agent.repository.ts / work.repository.ts.
-            const searchPattern = prepareCaseInsensitiveContainsPattern(opts.q);
-            if (searchPattern) {
-                qb.andWhere(
-                    new Brackets((searchQb) => {
-                        searchQb
-                            .where(buildCaseInsensitiveLikeClause('doc.title', 'q'), {
-                                q: searchPattern,
-                            })
-                            .orWhere(buildCaseInsensitiveLikeClause('doc.description', 'q'), {
-                                q: searchPattern,
-                            });
-                        if (opts.searchBody) {
-                            searchQb.orWhere(buildCaseInsensitiveLikeClause('doc.metadata', 'q'), {
-                                q: searchPattern,
-                            });
-                        }
-                    }),
-                );
-            }
+        if (opts.excludeSuperseded) {
+            // `consolidation` is `simple-json`: compact JSON in a TEXT column on every driver.
+            qb.andWhere(
+                '(doc.consolidation IS NULL OR doc.consolidation NOT LIKE :supersededMark)',
+                { supersededMark: '%"state":"superseded"%' },
+            );
         }
+
+        if (opts.q) this.andWhereContains(qb, opts.q, opts.searchBody);
 
         qb.orderBy('doc.updatedAt', 'DESC');
 
@@ -421,6 +405,58 @@ export class WorkKnowledgeDocumentRepository {
         const items = await qb.getMany();
 
         return { items, total };
+    }
+
+    /**
+     * Which of these documents contain the words in their title or description,
+     * and with `searchBody` in their text: the rule of `list`.
+     */
+    async findIdsContaining(ids: string[], q: string, searchBody = false): Promise<Set<string>> {
+        if (ids.length === 0) return new Set();
+        const qb = this.repository
+            .createQueryBuilder('doc')
+            .select('doc.id', 'id')
+            .where('doc.id IN (:...ids)', { ids });
+        this.andWhereContains(qb, q, searchBody);
+        const rows = await qb.getRawMany<{ id: string }>();
+        return new Set(rows.map((row) => row.id));
+    }
+
+    private andWhereContains(
+        qb: SelectQueryBuilder<WorkKnowledgeDocument>,
+        q: string,
+        searchBody = false,
+    ): void {
+        // Security: escape LIKE wildcards (%/_/\) in the user-supplied
+        // search term and pair each predicate with an explicit ESCAPE
+        // clause. The value is already bound, so this is not SQLi, but
+        // unescaped wildcards otherwise let a caller bypass the filter
+        // (e.g. `%`) or force an index-defeating leading-wildcard scan
+        // (DoS amplification within the caller's authorized Work/Org).
+        //
+        // Both sides are lower-cased (LOWER() on the column via
+        // `buildCaseInsensitiveLikeClause`, `.toLowerCase()` on the
+        // pattern via `prepareCaseInsensitiveContainsPattern`). SQLite's
+        // LIKE folds ASCII case for free; PostgreSQL's does not, so the
+        // previous bare LIKE made KB search case-SENSITIVE in stage and
+        // production while CI (SQLite) saw the correct results.
+        // Mirrors agent.repository.ts / work.repository.ts.
+        const searchPattern = prepareCaseInsensitiveContainsPattern(q);
+        if (!searchPattern) return;
+        qb.andWhere(
+            new Brackets((searchQb) => {
+                searchQb
+                    .where(buildCaseInsensitiveLikeClause('doc.title', 'q'), { q: searchPattern })
+                    .orWhere(buildCaseInsensitiveLikeClause('doc.description', 'q'), {
+                        q: searchPattern,
+                    });
+                if (searchBody) {
+                    searchQb.orWhere(buildCaseInsensitiveLikeClause('doc.metadata', 'q'), {
+                        q: searchPattern,
+                    });
+                }
+            }),
+        );
     }
 
     /**
@@ -632,6 +668,28 @@ export class WorkKnowledgeDocumentRepository {
             return [];
         }
 
+        return this.publishedForOrg(organizationId, inheritableClasses)
+            .orderBy('doc.path', 'ASC')
+            .getMany();
+    }
+
+    /** How many documents {@link listInheritableForOrg} answers with, per class. */
+    async countInheritableForOrg(
+        organizationId: string,
+    ): Promise<Array<{ documentClass: KbDocumentClass; count: number }>> {
+        const rows = await this.publishedForOrg(organizationId, KB_ORG_INHERITABLE_CLASSES)
+            .select('doc.kbDocumentClass', 'documentClass')
+            .addSelect('COUNT(*)', 'count')
+            .groupBy('doc.kbDocumentClass')
+            .getRawMany<{ documentClass: KbDocumentClass; count: string | number }>();
+        return rows.map((row) => ({ ...row, count: Number(row.count) }));
+    }
+
+    /** The active, reviewed documents of the organization itself, none of its Works'. */
+    private publishedForOrg(
+        organizationId: string,
+        classes: ReadonlyArray<KbDocumentClass>,
+    ): SelectQueryBuilder<WorkKnowledgeDocument> {
         // Defense in depth for the review gate.
         //
         // `KnowledgeBaseService.resolveInheritableDocuments` already
@@ -648,13 +706,13 @@ export class WorkKnowledgeDocumentRepository {
             .createQueryBuilder('doc')
             .where('doc.organizationId = :organizationId', { organizationId })
             .andWhere('doc.workId IS NULL')
-            .andWhere('doc.kbDocumentClass IN (:...inheritableClasses)', { inheritableClasses })
+            .andWhere('doc.kbDocumentClass IN (:...inheritableClasses)', {
+                inheritableClasses: [...classes],
+            })
             .andWhere('doc.status = :status', { status: 'active' as KbDocumentStatus })
             .andWhere('(doc.reviewState IS NULL OR doc.reviewState != :proposed)', {
                 proposed: KbReviewState.PROPOSED,
-            })
-            .orderBy('doc.path', 'ASC')
-            .getMany();
+            });
     }
 
     async listWorkOverridesForClasses(
@@ -696,44 +754,70 @@ export class WorkKnowledgeDocumentRepository {
         return qb.getMany();
     }
 
+    /** `id` and `path` of the documents of `owner`. */
+    private pathsOf(owner: KbPathOwner): SelectQueryBuilder<WorkKnowledgeDocument> {
+        const qb = this.repository.createQueryBuilder('doc').select(['doc.id', 'doc.path']);
+        if (typeof owner === 'string') {
+            return qb.where('doc.workId = :workId', { workId: owner });
+        }
+        return qb
+            .where('doc.organizationId = :organizationId', {
+                organizationId: owner.organizationId,
+            })
+            .andWhere('doc.workId IS NULL');
+    }
+
     /**
-     * A document of the Work, other than `excludeId`, that would clash with
+     * A document of the owner, other than `excludeId`, that would clash with
      * `path` as a file and a folder clash on disk: one AT a parent of it
      * (`parents`, e.g. `brand/guide.md` for `brand/guide.md/voice.md`) or
      * one NESTED under it (`path/…`). Its path, or `null`.
      */
     async findPathNestingClash(
-        workId: string,
+        owner: KbPathOwner,
         path: string,
         parents: string[],
         excludeId?: string,
     ): Promise<string | null> {
         // `_` and `%` are LIKE wildcards and `_` is a legal path character.
         const nested = `${path.replace(/[\\%_]/g, (c) => `\\${c}`)}/%`;
-        const qb = this.repository
-            .createQueryBuilder('doc')
-            .select(['doc.id', 'doc.path'])
-            .where('doc.workId = :workId', { workId })
-            .andWhere(
-                new Brackets((clash) => {
-                    clash.where("doc.path LIKE :nested ESCAPE '\\'", { nested });
-                    if (parents.length > 0) {
-                        clash.orWhere('doc.path IN (:...parents)', { parents });
-                    }
-                }),
-            );
+        const qb = this.pathsOf(owner).andWhere(
+            new Brackets((clash) => {
+                clash.where("doc.path LIKE :nested ESCAPE '\\'", { nested });
+                if (parents.length > 0) {
+                    clash.orWhere('doc.path IN (:...parents)', { parents });
+                }
+            }),
+        );
         if (excludeId) qb.andWhere('doc.id != :excludeId', { excludeId });
         const row = await qb.getOne();
         return row?.path ?? null;
     }
 
-    /** The first of `paths` a document of the Work is at, or `null` (one query). */
-    async findExistingPath(workId: string, paths: string[]): Promise<string | null> {
+    /**
+     * The paths of the owner's documents, other than `excludeId`, that begin
+     * with `stem` and a dot, or are `stem` itself: every document whose
+     * metadata file in the git mirror may be the one of `stem`.
+     */
+    async findPathsWithStem(
+        owner: KbPathOwner,
+        stem: string,
+        excludeId?: string,
+    ): Promise<string[]> {
+        const variants = `${stem.replace(/[\\%_]/g, (c) => `\\${c}`)}.%`;
+        const qb = this.pathsOf(owner).andWhere(
+            "(doc.path = :stem OR doc.path LIKE :variants ESCAPE '\\')",
+            { stem, variants },
+        );
+        if (excludeId) qb.andWhere('doc.id != :excludeId', { excludeId });
+        const rows = await qb.getMany();
+        return rows.map((row) => row.path);
+    }
+
+    /** The first of `paths` a document of the owner is at, or `null` (one query). */
+    async findExistingPath(owner: KbPathOwner, paths: string[]): Promise<string | null> {
         if (paths.length === 0) return null;
-        const row = await this.repository
-            .createQueryBuilder('doc')
-            .select(['doc.id', 'doc.path'])
-            .where('doc.workId = :workId', { workId })
+        const row = await this.pathsOf(owner)
             .andWhere('doc.path IN (:...paths)', { paths })
             .getOne();
         return row?.path ?? null;
@@ -742,8 +826,15 @@ export class WorkKnowledgeDocumentRepository {
     /**
      * Path-collision check used to suffix on conflict (see service).
      */
-    async pathExists(workId: string, path: string, excludeId?: string): Promise<boolean> {
-        const where = excludeId ? { workId, path, id: Not(excludeId) } : { workId, path };
+    async pathExists(owner: KbPathOwner, path: string, excludeId?: string): Promise<boolean> {
+        const where: FindOptionsWhere<WorkKnowledgeDocument> = { path };
+        if (typeof owner === 'string') {
+            where.workId = owner;
+        } else {
+            where.organizationId = owner.organizationId;
+            where.workId = IsNull();
+        }
+        if (excludeId) where.id = Not(excludeId);
         const count = await this.repository.count({ where });
         return count > 0;
     }
@@ -834,9 +925,9 @@ export class WorkKnowledgeDocumentRepository {
      * `recent` orders by `revisionAt` (the last SUBSTANTIVE change), never
      * `updatedAt`, which background mirror / embed writes move; a row with
      * no revision timestamp falls back to `createdAt`, so the order is the
-     * same on every driver. `title` is case-insensitive A→Z. `unread` has no
-     * read state to order by until per-person read state is wired in, so it
-     * orders like `recent`. Every sort ends on `id`, a total order.
+     * same on every driver. `title` is case-insensitive A→Z. `unread` does
+     * not order by the reader's state yet and orders like `recent`. Every
+     * sort ends on `id`, a total order.
      *
      * Pagination is keyset: `nextAfter` is the boundary of the last row
      * returned (`null` on the last page), and passing it back as `after`
@@ -863,6 +954,9 @@ export class WorkKnowledgeDocumentRepository {
         }
         if (opts.classes && opts.classes.length > 0) {
             qb.andWhere('doc.kbDocumentClass IN (:...libClasses)', { libClasses: opts.classes });
+        }
+        if (opts.documentIds) {
+            qb.andWhere('doc.id IN (:...libDocumentIds)', { libDocumentIds: opts.documentIds });
         }
         const pattern = prepareCaseInsensitiveContainsPattern(opts.q);
         if (pattern) {
@@ -953,6 +1047,27 @@ export class WorkKnowledgeDocumentRepository {
         this.applyOrgAggregateScope(qb, scope);
         qb.andWhere('doc.id IN (:...libIds)', { libIds: ids });
         return qb.getMany();
+    }
+
+    /**
+     * The non-archived documents filed in any of `folderIds`, with how many
+     * there are. More than `max` of them returns the number alone, so asking
+     * for a huge folder never loads its texts.
+     */
+    async findInLibraryFolders(
+        scope: KbLibraryScope,
+        folderIds: string[],
+        max: number,
+    ): Promise<{ total: number; documents: WorkKnowledgeDocument[] }> {
+        if (folderIds.length === 0) return { total: 0, documents: [] };
+        const qb = this.repository.createQueryBuilder('doc');
+        this.applyOrgAggregateScope(qb, scope);
+        this.applyArchivedFilter(qb, 'exclude');
+        qb.andWhere('doc.folderId IN (:...libFolderIds)', { libFolderIds: folderIds });
+        const total = await qb.getCount();
+        if (total > max) return { total, documents: [] };
+        const documents = await qb.getMany();
+        return { total, documents };
     }
 
     /**

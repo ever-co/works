@@ -162,9 +162,9 @@ describe('ActionsJobsPanel', () => {
             (line) => line.textContent,
         );
         expect(lines).toEqual([
-            'no runner can take it — no runner has the label windows',
-            'no runner can take it — the only matching runner is offline',
-            'no runner can take it — no runner is registered to other/app',
+            'no runner can take it · no runner has the label windows',
+            'no runner can take it · the only matching runner is offline',
+            'no runner can take it · no runner is registered to other/app',
             'waiting for build-01-2',
         ]);
         const rows = screen.getAllByTestId('fleet-actions-job');

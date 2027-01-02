@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Bot, CheckCircle2, Circle, ShieldCheck, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -8,9 +8,10 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import type { Task, TaskStatus, TaskSubtaskRow, TaskSubtasksMeta } from '@/lib/api/tasks';
-import type { AgentPickerOption } from '@/lib/api/agents.shared';
-import { listAgentOptionsAction } from '@/app/actions/agents';
+import { useAgentNames } from '@/lib/hooks/use-agent-names';
 import { createTaskAction } from '@/app/actions/tasks';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { TASK_SUBTASKS_ANCHOR } from '@/lib/tasks/task-board-family';
 
 /**
  * Tasks upgrades — the Task-detail Subtasks checklist.
@@ -39,11 +40,14 @@ export function TaskSubtasksSection({
     initial = [],
     initialMeta = { total: 0, doneCount: 0 },
     initialError = null,
+    canAdd = true,
 }: {
     task: Task;
     initial?: TaskSubtaskRow[];
     initialMeta?: TaskSubtasksMeta;
     initialError?: string | null;
+    /** The API takes a new sub-task from the Task's owner only. */
+    canAdd?: boolean;
 }) {
     const t = useTranslations('dashboard.tasksPage.subtasks');
     const tStatus = useTranslations('dashboard.tasksPage.status');
@@ -51,31 +55,17 @@ export function TaskSubtasksSection({
     const [title, setTitle] = useState('');
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
-    const [agents, setAgents] = useState<AgentPickerOption[]>([]);
 
     // Resolve agent chips to names. Only fetched when at least one row
     // actually carries an agent — an all-human checklist stays free.
-    const hasAgentChips = initial.some((row) => row.agentAssigneeIds.length > 0);
-    useEffect(() => {
-        if (!hasAgentChips) return;
-        let cancelled = false;
-        void (async () => {
-            try {
-                const options = await listAgentOptionsAction();
-                if (!cancelled) setAgents(options);
-            } catch {
-                // Best-effort: without names the chip falls back to the id.
-            }
-        })();
-        return () => {
-            cancelled = true;
-        };
-    }, [hasAgentChips]);
-
-    const agentNameById = useMemo(
-        () => new Map(agents.map((agent) => [agent.id, agent.name])),
-        [agents],
+    const hasUnnamedAgents = initial.some((row) =>
+        row.agentAssigneeIds.some((agentId) => !row.agentAssigneeNames?.[agentId]),
     );
+    const agentNameById = useAgentNames(hasUnnamedAgents);
+    const agentName = (row: TaskSubtaskRow, agentId: string) =>
+        row.agentAssigneeNames?.[agentId] ??
+        agentNameById.get(agentId) ??
+        `${agentId.slice(0, 8)}…`;
 
     const handleAdd = (e: React.FormEvent) => {
         e.preventDefault();
@@ -106,7 +96,7 @@ export function TaskSubtasksSection({
                     setTitle('');
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('addError'));
+                    setError(readableErrorMessage(err, t('addError')));
                 }
             })();
         });
@@ -114,7 +104,8 @@ export function TaskSubtasksSection({
 
     return (
         <section
-            className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5"
+            id={TASK_SUBTASKS_ANCHOR}
+            className="scroll-mt-6 rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5"
             data-testid="task-subtasks-section"
         >
             <div className="flex items-center justify-between mb-3">
@@ -152,6 +143,7 @@ export function TaskSubtasksSection({
                                     aria-hidden
                                 />
                                 <Link
+                                    dir="auto"
                                     href={ROUTES.DASHBOARD_TASK(row.id)}
                                     className={cn(
                                         'min-w-0 flex-1 truncate text-xs text-text dark:text-text-dark hover:underline',
@@ -167,7 +159,7 @@ export function TaskSubtasksSection({
                                         data-testid="task-subtask-agent-chip"
                                     >
                                         <Bot className="w-3 h-3" aria-hidden />
-                                        {agentNameById.get(agentId) ?? `${agentId.slice(0, 8)}…`}
+                                        {agentName(row, agentId)}
                                     </span>
                                 ))}
                                 {row.requiresApproval && (
@@ -203,21 +195,23 @@ export function TaskSubtasksSection({
                 </ul>
             )}
 
-            <form onSubmit={handleAdd} className="mt-4 flex items-center gap-2">
-                <input
-                    type="text"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    maxLength={200}
-                    placeholder={t('addPlaceholder')}
-                    disabled={pending}
-                    data-testid="task-subtask-input"
-                    className="flex-1 rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 h-8 text-xs text-text dark:text-text-dark"
-                />
-                <Button type="submit" size="sm" disabled={pending || !title.trim()}>
-                    {pending ? '…' : t('add')}
-                </Button>
-            </form>
+            {canAdd && (
+                <form onSubmit={handleAdd} className="mt-4 flex items-center gap-2">
+                    <input
+                        type="text"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        maxLength={200}
+                        placeholder={t('addPlaceholder')}
+                        disabled={pending}
+                        data-testid="task-subtask-input"
+                        className="min-w-0 flex-1 rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 h-8 text-xs text-text dark:text-text-dark"
+                    />
+                    <Button type="submit" size="sm" disabled={pending || !title.trim()}>
+                        {pending ? '…' : t('add')}
+                    </Button>
+                </form>
+            )}
             {error && (
                 <p className="text-xs text-danger mt-2" role="alert">
                     {error}

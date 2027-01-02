@@ -1,5 +1,7 @@
 import { buildScheduleControls } from '../schedule-controls';
-import type { ScheduleHealth, ScheduleView } from '../schedule-view.types';
+import type { ScheduleHealth } from '../schedule-view.types';
+
+type ControlState = Parameters<typeof buildScheduleControls>[0];
 
 const OK: ScheduleHealth = {
     ok: true,
@@ -9,7 +11,7 @@ const OK: ScheduleHealth = {
     checkedAt: null,
 };
 
-function row(over: Partial<Pick<ScheduleView, 'sourceType' | 'status' | 'pausedAt' | 'health'>>) {
+function row(over: Partial<ControlState>) {
     return {
         sourceType: 'recurring_task' as const,
         status: 'active' as const,
@@ -50,7 +52,7 @@ describe('buildScheduleControls', () => {
         const active = buildScheduleControls(row({}));
         expect(active).toMatchObject({ runNow: true, pause: true, resume: false });
         expect(active.disabledReasons.resume).toBe('notPaused');
-        expect(active.disabledReasons.duplicate).toBe('notAvailableYet');
+        expect(active).toMatchObject({ duplicate: true, reassign: true });
 
         const paused = buildScheduleControls(
             row({ status: 'paused', pausedAt: '2026-09-14T09:00:00.000Z' }),
@@ -58,6 +60,12 @@ describe('buildScheduleControls', () => {
         // Run now on a paused Schedule is allowed and does not resume it (FR-16).
         expect(paused).toMatchObject({ runNow: true, pause: false, resume: true });
         expect(paused.disabledReasons.pause).toBe('alreadyPaused');
+    });
+
+    it('recurring Task: a session on a computer keeps its Agent, and can still be copied', () => {
+        const session = buildScheduleControls({ ...row({}), agentSession: true });
+        expect(session).toMatchObject({ duplicate: true, reassign: false });
+        expect(session.disabledReasons.reassign).toBe('runsOnComputer');
     });
 
     it('recurring Task: refuses run now for the reason health already states', () => {
@@ -149,23 +157,74 @@ describe('buildScheduleControls', () => {
         });
     });
 
-    it.each(['work_schedule', 'source_validation', 'data_sync'] as const)(
-        '%s is managed on its Work',
-        (sourceType) => {
-            const controls = buildScheduleControls(row({ sourceType }));
-            expect(controls).toMatchObject({
-                runNow: false,
-                pause: false,
-                resume: false,
-                edit: true,
-            });
-            expect(controls.disabledReasons).toMatchObject({
-                runNow: 'managedOnWork',
-                pause: 'managedOnWork',
-                resume: 'managedOnWork',
+    it('source validation is managed on its Work', () => {
+        const controls = buildScheduleControls(row({ sourceType: 'source_validation' }));
+        expect(controls).toMatchObject({
+            runNow: false,
+            pause: false,
+            resume: false,
+            edit: true,
+        });
+        expect(controls.disabledReasons).toMatchObject({
+            runNow: 'managedOnWork',
+            pause: 'managedOnWork',
+            resume: 'managedOnWork',
+            duplicate: 'noAuthoredForm',
+            reassign: 'noAuthoredForm',
+        });
+    });
+
+    describe('the schedules of a Work', () => {
+        it('the content update runs and pauses while active, and only resumes while paused', () => {
+            const active = buildScheduleControls(row({ sourceType: 'work_schedule' }));
+            expect(active).toMatchObject({ runNow: true, pause: true, resume: false, edit: true });
+            expect(active.disabledReasons).toMatchObject({
+                resume: 'notPaused',
                 duplicate: 'noAuthoredForm',
                 reassign: 'noAuthoredForm',
             });
-        },
-    );
+
+            const paused = buildScheduleControls(
+                row({ sourceType: 'work_schedule', status: 'paused' }),
+            );
+            expect(paused).toMatchObject({ runNow: false, pause: false, resume: true });
+            expect(paused.disabledReasons).toMatchObject({
+                runNow: 'resumeFirst',
+                pause: 'alreadyPaused',
+            });
+        });
+
+        it('the data sync runs now; its interval stays in the settings of the Work', () => {
+            const sync = buildScheduleControls(row({ sourceType: 'data_sync' }));
+            expect(sync).toMatchObject({ runNow: true, pause: false, resume: false });
+            expect(sync.disabledReasons).toMatchObject({
+                pause: 'managedOnWork',
+                resume: 'managedOnWork',
+            });
+        });
+
+        it('a paused Work says so, and offers nothing that would start it', () => {
+            const paused = { status: 'paused' as const, workPaused: true };
+            const update = buildScheduleControls(row({ sourceType: 'work_schedule', ...paused }));
+            expect(update).toMatchObject({ runNow: false, pause: false, resume: false });
+            expect(update.disabledReasons).toMatchObject({
+                runNow: 'workPaused',
+                resume: 'workPaused',
+            });
+            const sync = buildScheduleControls(row({ sourceType: 'data_sync', ...paused }));
+            expect(sync.disabledReasons.runNow).toBe('workPaused');
+        });
+
+        it('a person who may only look at the Work gets every control with that reason', () => {
+            const viewer = buildScheduleControls(
+                row({ sourceType: 'work_schedule', workReadOnly: true }),
+            );
+            expect(viewer).toMatchObject({ runNow: false, pause: false, resume: false });
+            expect(viewer.disabledReasons).toMatchObject({
+                runNow: 'workReadOnly',
+                pause: 'workReadOnly',
+                resume: 'workReadOnly',
+            });
+        });
+    });
 });

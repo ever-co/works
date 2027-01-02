@@ -7,6 +7,10 @@ import {
     sanitizeStringTransform,
     sanitizeDescriptionTransform,
     sanitizeStringArray,
+    withoutNulCharacters,
+    optionalTextWithoutNul,
+    withNulCharactersMarked,
+    optionalTextWithNulMarked,
     type SanitizeTextOptions,
 } from '../sanitize.util';
 
@@ -310,5 +314,49 @@ describe('sanitizeStringArray', () => {
 
     it('preserves order of surviving entries', () => {
         expect(sanitizeStringArray(['z', '   ', 'a', '   ', 'm'])).toEqual(['z', 'a', 'm']);
+    });
+});
+
+describe('withoutNulCharacters', () => {
+    it('removes every NUL character', () => {
+        expect(withoutNulCharacters('exit\u0000 code\u0000\u0000 1')).toBe('exit code 1');
+    });
+
+    it('keeps line breaks, tabs and every other character', () => {
+        const text = 'Step 2 failed:\n\tnpm ERR! code E404 \u00e9 \ud83d\ude80';
+        expect(withoutNulCharacters(text)).toBe(text);
+    });
+});
+
+describe('optionalTextWithoutNul', () => {
+    it('removes every NUL character from a text', () => {
+        expect(optionalTextWithoutNul('Done.\u0000')).toBe('Done.');
+    });
+
+    it.each([null, undefined])('leaves %s as it is', (absent) => {
+        expect(optionalTextWithoutNul(absent)).toBe(absent);
+    });
+});
+
+describe('withNulCharactersMarked', () => {
+    it('replaces every NUL character with U+FFFD and keeps the length', () => {
+        const marked = withNulCharactersMarked('ow\u0000ner@example.com\u0000');
+        expect(marked).toBe('ow\ufffdner@example.com\ufffd');
+        expect(marked).toHaveLength('ow\u0000ner@example.com\u0000'.length);
+    });
+
+    it('keeps line breaks, tabs and every other character', () => {
+        const text = 'Ada <ada@example.com>\n\t\u00e9';
+        expect(withNulCharactersMarked(text)).toBe(text);
+    });
+});
+
+describe('optionalTextWithNulMarked', () => {
+    it('replaces every NUL character in a text', () => {
+        expect(optionalTextWithNulMarked('id\u0000@example.com')).toBe('id\ufffd@example.com');
+    });
+
+    it.each([null, undefined])('leaves %s as it is', (absent) => {
+        expect(optionalTextWithNulMarked(absent)).toBe(absent);
     });
 });

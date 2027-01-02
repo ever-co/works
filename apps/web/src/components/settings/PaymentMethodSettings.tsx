@@ -21,6 +21,7 @@ import {
     type PaymentMethodListPage,
     type PaymentMethodRow,
 } from '@/lib/api/billing.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface PaymentMethodSettingsProps {
     paymentsEnabled: boolean;
@@ -54,6 +55,7 @@ export function PaymentMethodSettings({
     onPaidPlan,
 }: PaymentMethodSettingsProps) {
     const t = useTranslations('dashboard.settings.billing.paymentMethod');
+    const answerOf = useAnswerOf();
     const router = useRouter();
 
     const methods = initialMethods?.methods ?? [];
@@ -67,7 +69,7 @@ export function PaymentMethodSettings({
         setAddPending(true);
         try {
             // The URL points at the PROVIDER'S hosted card element.
-            const result = await startPaymentMethodSetupAction();
+            const result = await answerOf(startPaymentMethodSetupAction(), { canRepeat: true });
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -76,13 +78,15 @@ export function PaymentMethodSettings({
         } finally {
             setAddPending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleSetDefault = useCallback(
         async (method: PaymentMethodRow) => {
             setPendingId(method.id);
             try {
-                const result = await setDefaultPaymentMethodAction(method.id);
+                const result = await answerOf(setDefaultPaymentMethodAction(method.id), {
+                    canRepeat: true,
+                });
                 if (result.success) {
                     toast.success(t('defaultUpdated'));
                     router.refresh();
@@ -93,14 +97,14 @@ export function PaymentMethodSettings({
                 setPendingId(null);
             }
         },
-        [router, t],
+        [answerOf, router, t],
     );
 
     const handleRemove = useCallback(
         async (method: PaymentMethodRow) => {
             setPendingId(method.id);
             try {
-                const result = await removePaymentMethodAction(method.id);
+                const result = await answerOf(removePaymentMethodAction(method.id));
                 if (result.success) {
                     toast.success(t('removed'));
                     router.refresh();
@@ -111,7 +115,7 @@ export function PaymentMethodSettings({
                 setPendingId(null);
             }
         },
-        [router, t],
+        [answerOf, router, t],
     );
 
     return (
@@ -122,7 +126,7 @@ export function PaymentMethodSettings({
                     data-testid="payment-method-back"
                     className="inline-flex items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 >
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                     {t('backToBilling')}
                 </Link>
                 <h2 className="mt-2 text-xl font-semibold text-text dark:text-text-dark">

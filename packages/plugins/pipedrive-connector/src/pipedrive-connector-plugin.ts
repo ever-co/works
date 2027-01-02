@@ -23,7 +23,7 @@ import type {
 	PluginSettings,
 	JsonSchema
 } from '@ever-works/plugin';
-import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError } from '@ever-works/plugin';
+import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError, eventSourcePartStart } from '@ever-works/plugin';
 import type { IngestedEventEnvelope } from '@ever-works/contracts';
 
 /**
@@ -140,14 +140,24 @@ export function isoToPipedriveTime(iso: string): string {
 	return date.toISOString().replace('T', ' ').slice(0, 19);
 }
 
+/** The SDK's error interceptor rejects with the answer body itself, not an axios error. */
+function rejectedBodyReason(err: { error?: unknown }): string | undefined {
+	if (typeof err.error === 'string') {
+		return err.error;
+	}
+	return undefined;
+}
+
 /** Extract a readable message from a `pipedrive` SDK error. */
 function pipedriveErrorMessage(err: unknown): string {
 	const e = err as {
 		message?: string;
+		error?: unknown;
 		response?: { data?: { error?: string; error_info?: string }; status?: number };
 	};
 	return (
 		e.response?.data?.error ??
+		rejectedBodyReason(e) ??
 		e.message ??
 		(typeof e.response?.status === 'number' ? `HTTP ${e.response.status}` : 'unknown error')
 	);
@@ -591,16 +601,38 @@ export class PipedriveConnectorPlugin implements IConnectorPlugin, IEventSourceP
 			typeof input.settings?.companyDomain === 'string' ? input.settings.companyDomain.trim() : undefined;
 		const client = this.createClient(apiToken);
 
-		const page = await client.getRecents({
-			since_timestamp: isoToPipedriveTime(since),
-			items: meta.recentsItem,
-			limit: PIPEDRIVE_PULL_PAGE_SIZE,
-			...(typeof start === 'number' ? { start } : {})
-		});
+		const partStart = eventSourcePartStart(input, entityType, { since, backfill });
+		const nextType = entityTypes[typeIndex + 1];
+		let advanced: PipedrivePullCursor | undefined;
+		if (nextType) {
+			// Advance to the next entity type (page counter resets per phase).
+			advanced = { t: nextType, s: since, ...(backfill ? { f: 1 as const } : {}), b: 0 };
+		}
+
+		let page: PipedriveRecentsResponse;
+		try {
+			page = await client.getRecents({
+				since_timestamp: isoToPipedriveTime(partStart.since),
+				items: meta.recentsItem,
+				limit: PIPEDRIVE_PULL_PAGE_SIZE,
+				...(typeof start === 'number' ? { start } : {})
+			});
+		} catch (err) {
+			// The answer itself goes along as the cause: its number tells a refused key from a missing right.
+			const refusal = new Error(`Pipedrive getRecents failed: ${pipedriveErrorMessage(err)}`);
+			const error = Object.assign(refusal, { cause: err });
+			if (entityTypes.length === 1) throw error;
+			const failed: EventSourcePullResult = {
+				events: [],
+				failedParts: [{ part: entityType, start: partStart, error }]
+			};
+			if (advanced) failed.nextCursor = JSON.stringify(advanced);
+			return failed;
+		}
 
 		const events: IngestedEventEnvelope[] = [];
 		for (const item of page.data ?? []) {
-			const envelope = this.normalizeRecent(item, entityType, since, companyDomain);
+			const envelope = this.normalizeRecent(item, entityType, partStart.since, companyDomain);
 			if (envelope) events.push(envelope);
 		}
 
@@ -611,14 +643,11 @@ export class PipedriveConnectorPlugin implements IConnectorPlugin, IEventSourceP
 				: undefined;
 
 		pagesUsed += 1;
-		const pageBudgetExhausted = backfill && pagesUsed >= PIPEDRIVE_BACKFILL_MAX_PAGES;
+		const pageBudgetExhausted = partStart.backfill && pagesUsed >= PIPEDRIVE_BACKFILL_MAX_PAGES;
 
-		let next: PipedrivePullCursor | undefined;
+		let next = advanced;
 		if (nextStart !== undefined && !pageBudgetExhausted) {
 			next = { t: entityType, n: nextStart, s: since, ...(backfill ? { f: 1 as const } : {}), b: pagesUsed };
-		} else if (typeIndex + 1 < entityTypes.length) {
-			// Advance to the next entity type (page counter resets per phase).
-			next = { t: entityTypes[typeIndex + 1], s: since, ...(backfill ? { f: 1 as const } : {}), b: 0 };
 		}
 
 		return next ? { events, nextCursor: JSON.stringify(next) } : { events };

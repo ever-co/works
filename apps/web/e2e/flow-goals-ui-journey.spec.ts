@@ -213,7 +213,7 @@ test.describe('Goals — /goals list catalog (UI)', () => {
         // gte comparator glyph.
         await expect(card).toContainText('≥');
         // Draft (non-active) card shows the Window line, not "Next check:".
-        await expect(card).toContainText('draft');
+        await expect(card).toContainText('Draft');
         await expect(card).toContainText('Window:');
         await expect(card).toContainText('Monthly');
     });
@@ -230,7 +230,7 @@ test.describe('Goals — /goals list catalog (UI)', () => {
         await page.goto('/en/goals', { waitUntil: 'domcontentloaded' });
         const card = cardFor(page, goal.id);
         await expect(card).toBeVisible({ timeout: 30_000 });
-        await expect(card).toContainText('active');
+        await expect(card).toContainText('Active');
         await expect(card).toContainText('Next check:');
     });
 

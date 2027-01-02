@@ -79,6 +79,15 @@ describe('workbench KbTreePanel', () => {
         vi.restoreAllMocks();
     });
 
+    it('says that the list could not be loaded, never the status number', async () => {
+        (globalThis as { fetch: typeof fetch }).fetch = vi.fn(
+            async () => new Response('{}', { status: 503 }),
+        ) as unknown as typeof fetch;
+        render(<KbTreePanel workId="work-1" />);
+        const error = await screen.findByTestId('kb-workbench-tree-error');
+        expect(error.textContent).toBe('listLoadFailed');
+    });
+
     it('sends the Type and Source chips as `classes` / `sources`, the keys the API takes', async () => {
         // `?class=a&class=b` and any `?source=` are refused with 400 by
         // `KbDocumentQueryDto`; the repeatable facets are `classes` / `sources`.
@@ -146,6 +155,16 @@ describe('workbench KbTreePanel', () => {
 
         const row = screen.getByTestId('kb-workbench-row-d3');
         expect(row.getAttribute('href')).toBe('/works/work-1/kb/legal/terms.md');
+    });
+
+    it('links to a document whose name no address can carry as it is', async () => {
+        mockFetchOnce([doc({ id: 'd1', class: 'brand', title: 'All', path: 'brand/100% Öl?.md' })]);
+
+        render(<KbTreePanel workId="work-1" currentDocPath="brand/100% Öl?.md" />);
+
+        const row = await screen.findByTestId('kb-workbench-row-d1');
+        expect(row.getAttribute('href')).toBe('/works/work-1/kb/brand/100%25%20%C3%96l%3F.md');
+        expect(row.getAttribute('aria-current')).toBe('page');
     });
 
     it('lists the uploaded originals when the Originals tab is active', async () => {
@@ -250,6 +269,30 @@ describe('workbench KbTreePanel', () => {
         await waitFor(() => {
             expect(screen.getByTestId('kb-workbench-tree-empty')).toBeTruthy();
         });
+    });
+
+    it('tells a viewer that they can read here, and an editor to add a document', async () => {
+        mockFetchOnce([]);
+        const { unmount } = render(<KbTreePanel workId="work-1" />);
+        const forViewer = await screen.findByTestId('kb-workbench-tree-empty');
+        expect(forViewer.textContent).toBe('workbench.forViewers.tree');
+        fireEvent.click(screen.getByTestId('kb-workbench-tab-originals'));
+        const originals = await screen.findByTestId('kb-workbench-originals-empty');
+        expect(originals.textContent).toBe('originals');
+        unmount();
+
+        render(<KbTreePanel workId="work-1" canCreateDocument />);
+        const forEditor = await screen.findByTestId('kb-workbench-tree-empty');
+        expect(forEditor.textContent).toBe('panes.tree.empty');
+    });
+
+    it('writes nothing in the faint grey that the dark theme makes unreadable', async () => {
+        mockFetchOnce([doc({ id: 'd1', status: 'draft' }), doc({ id: 'd2', class: 'legal' })]);
+        const { container } = render(
+            <KbTreePanel workId="work-1" currentDocPath="brand/voice.md" />,
+        );
+        await screen.findByTestId('kb-workbench-row-d1-status');
+        expect(container.innerHTML).not.toMatch(/text-text-muted-dark\/\d/);
     });
 
     it('marks the lock icon on locked rows', async () => {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, KeyRound, Pin, PinOff, Plus, X } from 'lucide-react';
 import {
     describeFleetModelProvider,
@@ -12,6 +12,7 @@ import {
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import {
     Dialog,
     DialogClose,
@@ -21,6 +22,7 @@ import {
 } from '@/components/ui/dialog';
 import type { FleetJobView, FleetNodeDetailView, FleetNodeView } from '@/lib/api/fleet';
 import { formatBytes } from '@/components/dashboard/runner-status.shared';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { AgentReadinessList } from '@/components/fleet/agents/AgentReadinessList';
 import { summarizeNodeAgents } from '@/components/fleet/agents/agent-readiness.shared';
 import {
@@ -28,6 +30,8 @@ import {
     formatCeilingCents,
     usdInputToCents,
 } from '@/components/settings/fleet-cost-ceiling.shared';
+import { AmountChoice } from '@/components/ui/amount-choice';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
 import {
     draftToLimitCeiling,
     FLEET_NODE_LIMIT_FIELDS,
@@ -50,6 +54,8 @@ import {
     hasFleetNodeHousekeeping,
     type FleetJobFilter,
 } from './fleet-node-drawer.shared';
+import { percentText } from '@/lib/utils/number-text';
+import { sizeText } from '@/lib/utils/size-text';
 
 interface FleetNodeDrawerProps {
     node: FleetNodeView | null;
@@ -82,20 +88,6 @@ interface FleetNodeDrawerProps {
 /** Max tags the API accepts; mirrored here so the UI refuses first. */
 const MAX_TAGS = 16;
 const MAX_TAG_LENGTH = 32;
-
-function formatMoment(value: string | null): string {
-    if (!value) return '-';
-    try {
-        return new Date(value).toLocaleString(undefined, {
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    } catch {
-        return value;
-    }
-}
 
 /** Tailwind classes for the job status badge; `failed` is the one that must stand out. */
 function jobStatusBadgeClass(status: FleetJobView['status']): string {
@@ -141,15 +133,19 @@ export function FleetNodeDrawer({
     onDrain,
 }: FleetNodeDrawerProps) {
     const t = useTranslations('dashboard.settings.fleet');
+    const dateTimeText = useDateTimeText();
+    const unitText = useDurationUnitText();
+    const formatMoment = (value: string | null) => dateTimeText(value, DAY_AND_TIME);
     // Fleet agent readiness: the Agents block.
     const tAgents = useTranslations('fleet.agents');
+    const locale = useLocale();
     const [tags, setTags] = useState<string[]>([]);
     const [pinned, setPinned] = useState(false);
     const [draft, setDraft] = useState('');
     const [jobFilter, setJobFilter] = useState<FleetJobFilter>('all');
     // Fleet cost accounting (EW-777): the per-node daily ceiling, edited
     // in dollars and sent as whole cents.
-    const [ceilingDraft, setCeilingDraft] = useState('');
+    const ceilingInput = useMoneyDraft(usdInputToCents);
 
     // Re-seed the editor whenever a different node (or fresher data for
     // the same node) arrives, so the form never shows another machine's
@@ -179,7 +175,7 @@ export function FleetNodeDrawer({
     const serverCeiling = detail?.node.dailyCostCeilingCents ?? node?.dailyCostCeilingCents ?? null;
     const ceilingSeedKey = `${nodeId}|${serverCeiling ?? ''}`;
     useEffect(() => {
-        setCeilingDraft(centsToUsdInput(serverCeiling));
+        ceilingInput.changeDraft(centsToUsdInput(serverCeiling, locale));
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [ceilingSeedKey]);
 
@@ -206,18 +202,20 @@ export function FleetNodeDrawer({
         onSaveLimitCeiling(parsed.ceiling);
     };
     const formatCpu = (value: number | null | undefined) =>
-        typeof value === 'number' ? `${value}%` : t('limits.noCeilingValue');
+        typeof value === 'number' ? percentText(value, locale) : t('limits.noCeilingValue');
     const formatMemory = (value: number | null | undefined) =>
-        typeof value === 'number' ? `${value} MB` : t('limits.noCeilingValue');
+        typeof value === 'number' ? sizeText(value, 'MB', locale) : t('limits.noCeilingValue');
     const limitCeiling = node.limitCeiling ?? null;
     const effectiveLimits = node.effectiveLimits ?? null;
 
     const saveCeiling = () => {
-        const cents = usdInputToCents(ceilingDraft);
-        if (cents === undefined) {
-            toast.error(t('costCeiling.invalid'));
-            return;
-        }
+        const typed = ceilingInput.readDraft();
+        if (typed.kind === 'invalid') toast.error(t('costCeiling.invalid'));
+        if (typed.kind === 'empty') onSaveCostCeiling(null);
+        if (typed.kind === 'amount') onSaveCostCeiling(typed.cents);
+    };
+    const chooseCeiling = (cents: number) => {
+        ceilingInput.changeDraft(centsToUsdInput(cents, locale));
         onSaveCostCeiling(cents);
     };
 
@@ -406,7 +404,7 @@ export function FleetNodeDrawer({
                                                     type="button"
                                                     variant="ghost"
                                                     size="sm"
-                                                    className="ml-2"
+                                                    className="ms-2"
                                                     disabled={isPending}
                                                     onClick={() =>
                                                         onClearModelThrottle(throttle.provider)
@@ -447,11 +445,11 @@ export function FleetNodeDrawer({
                                 <span data-testid="fleet-node-drawer-disk-figures">
                                     {t('housekeeping.diskFigures', {
                                         free:
-                                            formatBytes(node.diskFreeBytes) ??
+                                            formatBytes(node.diskFreeBytes, locale) ??
                                             t('housekeeping.unknownValue'),
                                         floor:
                                             typeof node.minFreeDiskBytes === 'number'
-                                                ? (formatBytes(node.minFreeDiskBytes) ??
+                                                ? (formatBytes(node.minFreeDiskBytes, locale) ??
                                                   t('housekeeping.unknownValue'))
                                                 : t('housekeeping.noFloor'),
                                     })}
@@ -467,7 +465,7 @@ export function FleetNodeDrawer({
                                                     ? node.workspaceCount
                                                     : t('housekeeping.unknownValue'),
                                             size:
-                                                formatBytes(node.workspaceBytes) ??
+                                                formatBytes(node.workspaceBytes, locale) ??
                                                 t('housekeeping.unknownValue'),
                                         })}
                                     </span>
@@ -490,7 +488,7 @@ export function FleetNodeDrawer({
                                         {t('housekeeping.lastReclaim', {
                                             time: formatMoment(node.lastReclaimAt),
                                             freed:
-                                                formatBytes(node.lastReclaimFreedBytes) ??
+                                                formatBytes(node.lastReclaimFreedBytes, locale) ??
                                                 t('housekeeping.unknownValue'),
                                         })}
                                     </span>
@@ -585,7 +583,7 @@ export function FleetNodeDrawer({
                                 className="text-text dark:text-text-dark"
                                 data-testid="fleet-node-drawer-ceiling"
                             >
-                                {formatCeilingCents(node.dailyCostCeilingCents) ??
+                                {formatCeilingCents(node.dailyCostCeilingCents, locale) ??
                                     t('costCeiling.nodeInherit')}
                                 {node.dailyCostTrippedOn ? (
                                     <span className="block text-xs text-warning">
@@ -606,21 +604,25 @@ export function FleetNodeDrawer({
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {t('costCeiling.nodeHint')}
                         </p>
-                        <div className="flex items-center gap-2">
-                            <Input
-                                inputMode="decimal"
-                                value={ceilingDraft}
-                                onChange={(event) => setCeilingDraft(event.target.value)}
-                                onKeyDown={(event) => {
-                                    if (event.key === 'Enter') {
-                                        event.preventDefault();
-                                        saveCeiling();
+                        <div className="flex flex-wrap items-center gap-2">
+                            <div className="min-w-0 flex-[1_1_18rem]">
+                                <Input
+                                    inputMode="decimal"
+                                    value={ceilingInput.draft}
+                                    onChange={(event) =>
+                                        ceilingInput.changeDraft(event.target.value)
                                     }
-                                }}
-                                placeholder={t('costCeiling.inputPlaceholder')}
-                                aria-label={t('costCeiling.nodeTitle')}
-                                data-testid="fleet-node-cost-ceiling-input"
-                            />
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'Enter') {
+                                            event.preventDefault();
+                                            saveCeiling();
+                                        }
+                                    }}
+                                    placeholder={t('costCeiling.inputPlaceholder')}
+                                    aria-label={t('costCeiling.nodeTitle')}
+                                    data-testid="fleet-node-cost-ceiling-input"
+                                />
+                            </div>
                             <Button
                                 onClick={saveCeiling}
                                 loading={isPending}
@@ -637,6 +639,12 @@ export function FleetNodeDrawer({
                                 {t('costCeiling.clear')}
                             </Button>
                         </div>
+                        <AmountChoice
+                            choices={ceilingInput.choices}
+                            currency="usd"
+                            disabled={isPending}
+                            onChoose={chooseCeiling}
+                        />
                     </section>
 
                     {/* Remote node limits (self-build slice AS): what the node
@@ -702,7 +710,7 @@ export function FleetNodeDrawer({
                                 </label>
                             ))}
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                             <Button
                                 onClick={saveLimitCeiling}
                                 loading={isPending}
@@ -776,20 +784,22 @@ export function FleetNodeDrawer({
                                 ))
                             )}
                         </div>
-                        <div className="flex items-center gap-2">
-                            <Input
-                                value={draft}
-                                onChange={(event) => setDraft(event.target.value)}
-                                onKeyDown={(event) => {
-                                    if (event.key === 'Enter') {
-                                        event.preventDefault();
-                                        addTag();
-                                    }
-                                }}
-                                maxLength={MAX_TAG_LENGTH}
-                                placeholder={t('capabilities.placeholder')}
-                                data-testid="fleet-capability-input"
-                            />
+                        <div className="flex flex-wrap items-center gap-2">
+                            <div className="min-w-40 flex-1">
+                                <Input
+                                    value={draft}
+                                    onChange={(event) => setDraft(event.target.value)}
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'Enter') {
+                                            event.preventDefault();
+                                            addTag();
+                                        }
+                                    }}
+                                    maxLength={MAX_TAG_LENGTH}
+                                    placeholder={t('capabilities.placeholder')}
+                                    data-testid="fleet-capability-input"
+                                />
+                            </div>
                             <Button
                                 variant="secondary"
                                 onClick={addTag}
@@ -910,7 +920,7 @@ export function FleetNodeDrawer({
                                     const failed = outcome === 'failed';
                                     const outcomeText = fleetJobOutcomeText(job);
                                     const durationMs = fleetJobDurationMs(job, now);
-                                    const duration = formatFleetJobDuration(durationMs);
+                                    const duration = formatFleetJobDuration(durationMs, unitText);
                                     return (
                                         <li
                                             key={job.id}
@@ -924,7 +934,10 @@ export function FleetNodeDrawer({
                                         >
                                             <div className="flex items-center justify-between gap-3 flex-wrap">
                                                 <span className="flex items-center gap-2 min-w-0">
-                                                    <span className="font-medium font-mono text-text dark:text-text-dark truncate">
+                                                    <span
+                                                        dir="auto"
+                                                        className="font-medium font-mono text-text dark:text-text-dark truncate"
+                                                    >
                                                         {job.kind}
                                                     </span>
                                                     <span

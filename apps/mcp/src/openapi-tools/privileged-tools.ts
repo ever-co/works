@@ -49,6 +49,7 @@ export const MCP_PRIVILEGED_TOOLS: Readonly<Record<string, string>> = Object.fre
 	build_idea: 'starts a paid build',
 	retry_idea: 'starts a paid build',
 	rebuild_idea: 'starts a paid build',
+	improve_work_with_idea: 'starts paid AI generation',
 	accept_idea: 'closes an Idea against a Work',
 	run_tasks_batch: 'starts agent runs',
 	run_task: 'starts an agent run',
@@ -65,6 +66,9 @@ export const MCP_PRIVILEGED_TOOLS: Readonly<Record<string, string>> = Object.fre
 	delete_inbox_item: 'hides a notice from the owner',
 	delete_comparison: 'destructive',
 	remove_item: 'deletes an item from the Work data repository',
+	delete_category: 'deletes a category from the Work data repository',
+	delete_tag: 'deletes a tag from the Work data repository',
+	delete_collection: 'deletes a collection from the Work data repository',
 	// Cloud computers (FL-17) — real money on the owner's own provider account.
 	fleet_cloud_create: 'creates a machine billed to the owner’s cloud provider account until destroyed',
 	fleet_cloud_power: 'powers a billed cloud machine on or off',

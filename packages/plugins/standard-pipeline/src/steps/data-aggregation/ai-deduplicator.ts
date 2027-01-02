@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { MutableItemData, StepExecutionContext, FacadeOptions, IPromptFacade } from '@ever-works/plugin';
 import type { StandardPipelineMetrics } from '../../context/index.js';
-import { slugifyText } from '../../utils/text.utils.js';
+import { itemSlug } from '../../utils/text.utils.js';
 import { extractedItemsSchema } from '../../schemas/item-extraction.schemas.js';
 import { getErrorMessage, getErrorStack } from '../../utils/error.utils.js';
 import { appendCustomPrompt } from '../../utils/prompt.utils.js';
@@ -126,11 +126,21 @@ export class AiDeduplicator {
 
 			this.accumulateMetrics(metrics, usage, cost);
 
-			return (result?.items || []).map(
+			const dedupedItems = result?.items || [];
+			// Removing duplicates always leaves at least one item of each group, so an empty
+			// answer is a failed answer (a truncated reply repaired to `{"items":[]}` gives one).
+			if (dedupedItems.length === 0) {
+				this.logger.warn(
+					`AI deduplication answered no items for ${items.length} items; keeping them unchanged`
+				);
+				return items;
+			}
+
+			return dedupedItems.map(
 				(item) =>
 					({
 						...item,
-						slug: slugifyText(item.name),
+						slug: itemSlug(item.name),
 						category: '',
 						tags: [],
 						featured: item.featured ?? undefined

@@ -1,5 +1,6 @@
 import {
     BACKUP_EXCLUSIONS,
+    hasDisplayOnlyContext,
     type BackupExclusion,
     type BackupExclusionCode,
 } from '@ever-works/contracts';
@@ -8,9 +9,10 @@ import {
  * Workspace backup (AW-22) — the one place that decides what never reaches an
  * archive.
  *
- * Spec FR-18 lists nine categories that must not appear in any form, at any
- * option setting. This module implements them as three rule families, applied
- * by every collector to every row, so a domain can never opt out:
+ * Spec FR-18 lists thirteen categories that must not appear in any form, at any
+ * option setting. The last three need no rule here, because no collector writes
+ * their tables. This module implements the others as three rule families,
+ * applied by every collector to every row, so a domain can never opt out:
  *
  *  1. **Drop the row entirely.** Tables whose whole purpose is a credential,
  *     a session, a derived cache or a delivery outbox never produce a line.
@@ -77,7 +79,7 @@ export interface RedactedSecret {
 
 /**
  * Re-exported so the manifest builder and the coverage drawer render the
- * same nine categories the collectors enforce. The list itself lives in
+ * same thirteen categories the collectors enforce. The list itself lives in
  * `@ever-works/contracts` because `apps/web` reads it too.
  */
 export { BACKUP_EXCLUSIONS };
@@ -154,6 +156,10 @@ export const BACKUP_DROPPED_ENTITIES: readonly string[] = Object.freeze([
     'EverConnectMembershipSync',
     // A keyed import belongs to the creation that ran it.
     'OrganizationCompanyImport',
+    // Hashes of the Actions secrets this installation wrote in a website
+    // repository, under its own key: meaningless anywhere else, and a restored
+    // one would describe writes the new installation never made.
+    'SiteBuildSecretRecord',
 ]);
 
 const DROPPED_ENTITY_SET = new Set(BACKUP_DROPPED_ENTITIES);
@@ -401,6 +407,12 @@ const ENTITY_DROPPED_COLUMNS: Readonly<Record<string, readonly string[]>> = Obje
     // index it), which is the part a reader needs; a restore mints a fresh
     // link rather than resurrecting an old one.
     SharedView: Object.freeze(['token', 'tokenHash', 'tokenEncrypted']),
+    // APW-18 T7 — two free-form state bags of the App spec state, not exported until their
+    // writers exist and can be checked: `comparison` is re-made by the next evaluation (the
+    // last result per target, T10 to T12) and `draft` is gone at the first valid file. A
+    // restore loses nothing a reader needs; the task that first writes either decides again,
+    // with the shape in hand.
+    WorkAppSpecState: Object.freeze(['comparison', 'draft']),
     OrganizationInvitation: Object.freeze(['tokenHash']),
     WorkInvitation: Object.freeze(['tokenHash']),
     AgentRun: Object.freeze(['resumeClaimToken']),
@@ -580,6 +592,8 @@ export const BACKUP_BENIGN_COLUMNS: Readonly<Record<string, string>> = Object.fr
     maxSkillContextTokens: 'A configured ceiling on context size.',
     tokenType: 'The OAuth token TYPE (e.g. "bearer"), never the token.',
     contentHash: 'A content digest used to detect drift in a file we wrote.',
+    sourceContentHash:
+        'A digest of the public catalog text a Skill was installed from, used to tell an edited Skill from an untouched one.',
     credentialMode: 'Which KIND of credential a repo connection uses — never a credential.',
     credentialVersion: 'A monotonic version number for credential rotation.',
     credentialIssuedAt: 'A timestamp.',
@@ -606,6 +620,12 @@ export const BACKUP_BENIGN_COLUMNS: Readonly<Record<string, string>> = Object.fr
         'A sha256 of the spec the Work is actually running under (head, or a pinned earlier commit). A content digest for change detection, not a credential.',
     licenseRegistryHash:
         'A sha256 of the license registry the App spec resolved against, used to notice a registry change between evaluations. The registry is public template metadata.',
+    // APW-18 T7 — the App spec state's version 2 digest.
+    acceptedNewerHash:
+        'A sha256 of a newer App spec file a manager accepted as it is read (APW-18 FR-6), compared with the next file to tell whether it is the one accepted. The file is in the member’s own repository, which the archive does not carry; the digest is for change detection, not a credential.',
+    // APW-18 T6 — the hash of the file bytes an evaluation read, which that acceptance names.
+    headFileHash:
+        'A sha256 of the App spec file bytes the last evaluation read at the repository head (APW-18 FR-6), compared with the hash a manager accepted. The file is in the member’s own repository, which the archive does not carry; the digest is for change detection, not a credential.',
     // APW-04 T7 / APW-05 T4 — the provisioning and build tables. The guard fired on
     // these the moment those entities landed (2026-09-18, caught by APW-09 T43's
     // full-suite run rather than by the slice that added them), which is precisely
@@ -775,6 +795,68 @@ export function redactSecretBag(value: unknown): Record<string, RedactedSecret> 
     return out;
 }
 
+function redactValue(value: unknown) {
+    // A bag of named secret fields keeps its names; a single opaque
+    // secret column keeps only the fact that it was set.
+    //
+    // Which of the two a bag COLUMN gets is decided upstream, not
+    // here: `BackupRowSource.page` reads with `getRawMany()` and
+    // nothing parses JSON on the way, so a `simple-json` column
+    // arrives as the stored TEXT and takes the opaque branch, while a
+    // Postgres `json`/`jsonb` column is parsed by the driver and takes
+    // the named one. Pinned in `redaction.spec.ts` ("gives a raw JSON
+    // string the opaque shape"). It fails closed either way — the
+    // opaque shape publishes strictly less — so this is a fidelity
+    // limit, not a hole: on sqlite the owner learns that a bag was
+    // set without learning which fields to re-credential.
+    return value && typeof value === 'object' && !Array.isArray(value)
+        ? redactSecretBag(value)
+        : { wasSet: value != null && value !== '' };
+}
+
+/**
+ * Check the complete historical envelope before the usual metadata redaction loses the
+ * mark. Raw database rows contain TypeORM's simple-json TEXT. Decode that one layer so a
+ * serialized receipt in a nested property is inspected with its original quotes.
+ */
+function protectedConversation(row: Record<string, unknown>): boolean {
+    if (hasDisplayOnlyContext(row)) return true;
+    let metadata = row.metadata;
+    if (typeof metadata === 'string') {
+        try {
+            metadata = JSON.parse(metadata);
+        } catch {
+            // Unreadable historical metadata cannot establish that the generated title is safe.
+            return true;
+        }
+        if (hasDisplayOnlyContext(metadata)) return true;
+    }
+    // The usual bag redaction preserves field names. Check each one as a string too.
+    return (
+        metadata !== null &&
+        typeof metadata === 'object' &&
+        Object.keys(metadata).some(hasDisplayOnlyContext)
+    );
+}
+
+const HISTORY_FIELDS = [
+    'id',
+    'userId',
+    'tenantId',
+    'organizationId',
+    'createdAt',
+    'updatedAt',
+    'lastMessageAt',
+];
+
+function conversationHistory(row: Record<string, unknown>) {
+    const history: Record<string, unknown> = {};
+    for (const field of HISTORY_FIELDS) {
+        if (Object.hasOwn(row, field) && row[field] !== undefined) history[field] = row[field];
+    }
+    return hasDisplayOnlyContext(history) ? null : history;
+}
+
 /**
  * Apply every rule to one row.
  *
@@ -789,6 +871,9 @@ export function redactRow(
     if (shouldDropEntirely(entityName)) {
         return null;
     }
+    if (entityName === 'Conversation' && protectedConversation(row)) {
+        return conversationHistory(row);
+    }
 
     const out: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(row)) {
@@ -796,23 +881,7 @@ export function redactRow(
             continue;
         }
         if (isRedactedColumn(entityName, key)) {
-            // A bag of named secret fields keeps its names; a single opaque
-            // secret column keeps only the fact that it was set.
-            //
-            // Which of the two a bag COLUMN gets is decided upstream, not
-            // here: `BackupRowSource.page` reads with `getRawMany()` and
-            // nothing parses JSON on the way, so a `simple-json` column
-            // arrives as the stored TEXT and takes the opaque branch, while a
-            // Postgres `json`/`jsonb` column is parsed by the driver and takes
-            // the named one. Pinned in `redaction.spec.ts` ("gives a raw JSON
-            // string the opaque shape"). It fails closed either way — the
-            // opaque shape publishes strictly less — so this is a fidelity
-            // limit, not a hole: on sqlite the owner learns that a bag was
-            // set without learning which fields to re-credential.
-            out[key] =
-                value && typeof value === 'object' && !Array.isArray(value)
-                    ? redactSecretBag(value)
-                    : { wasSet: value != null && value !== '' };
+            out[key] = redactValue(value);
             continue;
         }
         out[key] = value;

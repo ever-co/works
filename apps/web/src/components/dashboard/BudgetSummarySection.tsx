@@ -1,4 +1,6 @@
+import { getLocale } from 'next-intl/server';
 import { budgetsAPI } from '@/lib/api/budgets';
+import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { BudgetOverviewCard } from './BudgetOverviewCard';
 import { TopPluginsCard } from './TopPluginsCard';
 import { SpendTrendCard } from './SpendTrendCard';
@@ -27,19 +29,22 @@ export async function BudgetSummarySection({ workId }: BudgetSummarySectionProps
         return null;
     }
 
+    const locale = await getLocale();
+    const periodLabel = formatPeriodMonth(summary.periodStart, locale);
+
     return (
         <div className="grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-6">
             <BudgetOverviewCard
                 totalSpendCents={summary.totalSpendCents}
                 currency={summary.currency}
-                periodLabel={summary.periodLabel}
+                periodLabel={periodLabel}
                 globalBudget={summary.globalBudget}
             />
             <TopPluginsCard perPlugin={summary.perPlugin} currency={summary.currency} />
             <SpendTrendCard
                 buckets={trend.buckets}
                 currency={summary.currency}
-                periodLabel={summary.periodLabel}
+                periodLabel={periodLabel}
             />
         </div>
     );

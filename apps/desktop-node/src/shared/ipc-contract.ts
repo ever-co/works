@@ -225,6 +225,86 @@ export interface DesktopConsentsView {
  */
 export const DEFAULT_DESKTOP_CONSENTS: DesktopConsentsView = { work: true, attend: false, manage: false };
 
+/**
+ * Control 18 — the switches of the machine owner's local execution policy the
+ * status window offers, the same ones `ever-works-node policy` sets. They are
+ * stored in `node-config.json` and decided on this machine only; the platform
+ * cannot change them.
+ */
+export interface DesktopExecutionPolicyView {
+	/** Let a job run the model CLI with its permission checks off. Off by default. */
+	allowSkipPermissions: boolean;
+	/** Let a job make this node run setup, command steps and acceptance checks. Off by default. */
+	allowShellCommands: boolean;
+	/** Start Claude Code in restricted mode when the CLI supports it. On by default. */
+	restrictedMode: boolean;
+}
+
+export type DesktopExecutionPolicySwitch = keyof DesktopExecutionPolicyView;
+
+/** The answer to a change: what is stored now, and what the owner should know about it. */
+export interface DesktopExecutionPolicyOutcome {
+	ok: boolean;
+	policy: DesktopExecutionPolicyView;
+	/** The warnings `ever-works-node policy` prints for what the stored policy allows. */
+	notices: string[];
+	/** Why the change was not saved; the stored policy is unchanged. */
+	error?: string;
+}
+
+/** The limits the window offers. The free disk floor stays with the command line. */
+export type DesktopLimitsView = Pick<NodeResourceLimits, 'maxConcurrentJobs' | 'maxCpuPercent' | 'maxMemoryMb'>;
+
+export type DesktopLimitsChange = Partial<DesktopLimitsView>;
+
+export interface DesktopCapabilityView {
+	tag: string;
+	/** The owner lets the platform send work that needs it. */
+	offered: boolean;
+	/** False for a capability chosen before that this computer does not have right now. */
+	found: boolean;
+}
+
+/** What this computer offers the platform, as stored and as found on it now. */
+export interface DesktopMachineOfferView {
+	limits: DesktopLimitsView;
+	capabilities: DesktopCapabilityView[];
+	/** Tags that are no choice: what the computer is, and what every job needs. */
+	alwaysReported: string[];
+}
+
+/** Only what the owner changed; the rest stays as stored. */
+export interface DesktopMachineOfferChange {
+	limits?: DesktopLimitsChange;
+	/** The tags to offer from now on. */
+	capabilities?: string[];
+}
+
+export interface DesktopMachineOfferOutcome {
+	ok: boolean;
+	offer?: DesktopMachineOfferView;
+	/** Jobs that finish before the change counts; null when this computer is not connected. */
+	jobsToFinish?: number | null;
+	/** Why nothing was saved. */
+	error?: string;
+}
+
+/** Whether this app starts when the person signs in to the computer. Off until they ask for it. */
+export interface DesktopLoginStartView {
+	/** False when this app cannot register itself, for example when it runs from source. */
+	supported: boolean;
+	enabled: boolean;
+	/** Why it is not possible, or what the person still has to do in the system settings. */
+	note?: string;
+}
+
+export interface DesktopLoginStartOutcome {
+	ok: boolean;
+	/** What the system has registered now. */
+	loginStart: DesktopLoginStartView;
+	error?: string;
+}
+
 export interface EnrollOutcome {
 	ok: boolean;
 	identity?: NodeIdentityView;
@@ -264,6 +344,13 @@ export const IpcChannels = {
 	unenroll: 'node:unenroll',
 	getConsents: 'consents:get',
 	setConsents: 'consents:set',
+	getExecutionPolicy: 'policy:get',
+	setExecutionPolicy: 'policy:set',
+	getMachineOffer: 'machine-offer:get',
+	setMachineOffer: 'machine-offer:set',
+	getLoginStart: 'login-start:get',
+	setLoginStart: 'login-start:set',
+	loginStartEvent: 'login-start:event',
 	statusEvent: 'node:status-event',
 	logEvent: 'node:log-event'
 } as const;
@@ -293,6 +380,22 @@ export interface DesktopNodeBridge {
 	getConsents(): Promise<DesktopConsentsView>;
 	/** Change them; the connection restarts so the node reports the new set. */
 	setConsents(next: DesktopConsentsView): Promise<DesktopConsentsView>;
+	/** Control 18 — this machine's local execution policy. */
+	getExecutionPolicy(): Promise<DesktopExecutionPolicyView>;
+	/**
+	 * Change the switches named in `change`; the main process checks the request, saves it the way
+	 * `ever-works-node policy` does and reconnects so a running worker applies it.
+	 */
+	setExecutionPolicy(change: Partial<DesktopExecutionPolicyView>): Promise<DesktopExecutionPolicyOutcome>;
+	/** Limits and capabilities. It looks for the capabilities again, which takes a few seconds. */
+	getMachineOffer(): Promise<DesktopMachineOfferView>;
+	/** Save a change; the node reconnects with it once the jobs running now have finished. */
+	setMachineOffer(change: DesktopMachineOfferChange): Promise<DesktopMachineOfferOutcome>;
+	/** Whether this app starts, hidden in the tray, when the person signs in to the computer. */
+	getLoginStart(): Promise<DesktopLoginStartView>;
+	setLoginStart(enabled: boolean): Promise<DesktopLoginStartOutcome>;
+	/** Told when it was changed from the tray while the window is open. */
+	onLoginStart(listener: (loginStart: DesktopLoginStartView) => void): () => void;
 	onStatus(listener: (status: ConnectionStatusView) => void): () => void;
 	onLog(listener: (entry: LogEntry) => void): () => void;
 }

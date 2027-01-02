@@ -20,10 +20,15 @@ export interface WorkCapabilities {
 	 * `labelKey` lets a kind keep the machinery but rename it — a blog's
 	 * items are "posts", a website's are "pages", a knowledge base's are
 	 * "articles", a store's are "products".
+	 * `sitePath` is set when each item is a page of the Work's own site: the
+	 * path it is published under. Such an item needs no outside link.
+	 * `hasPrice` is set when each item is a product with a price.
 	 */
 	readonly items: {
 		readonly enabled: boolean;
 		readonly labelKey: 'items' | 'posts' | 'pages' | 'articles' | 'products';
+		readonly sitePath?: '/blog' | '/pages';
+		readonly hasPrice?: true;
 	};
 	/** Categories / tags / collections CRUD and their tiles. */
 	readonly taxonomy: boolean;
@@ -35,6 +40,11 @@ export interface WorkCapabilities {
 	readonly itemImportExport: boolean;
 	/** Source-URL validation for items. */
 	readonly sourceValidation: boolean;
+	/**
+	 * The Home page tab and the `/site-content` endpoints: the site of this kind has a home page
+	 * whose copy the platform writes and a person edits.
+	 */
+	readonly homePageCopy: boolean;
 	/** The Deploy tab and deployment endpoints. */
 	readonly deploy: boolean;
 	/** The knowledge-base workbench. */
@@ -85,6 +95,7 @@ const DIRECTORY_CAPABILITIES: WorkCapabilities = {
 	communityPr: true,
 	itemImportExport: true,
 	sourceValidation: true,
+	homePageCopy: false,
 	deploy: true,
 	kb: true,
 	builds: false,
@@ -106,6 +117,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 		communityPr: true,
 		itemImportExport: true,
 		sourceValidation: true,
+		homePageCopy: false,
 		deploy: true,
 		kb: true,
 		builds: false,
@@ -115,12 +127,13 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 	},
 
 	blog: {
-		items: { enabled: true, labelKey: 'posts' },
+		items: { enabled: true, labelKey: 'posts', sitePath: '/blog' },
 		taxonomy: true,
 		comparisons: false,
 		communityPr: false,
 		itemImportExport: false,
 		sourceValidation: false,
+		homePageCopy: true,
 		deploy: true,
 		kb: true,
 		builds: false,
@@ -130,12 +143,13 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 	},
 
 	website: {
-		items: { enabled: true, labelKey: 'pages' },
+		items: { enabled: true, labelKey: 'pages', sitePath: '/pages' },
 		taxonomy: false,
 		comparisons: false,
 		communityPr: false,
 		itemImportExport: false,
 		sourceValidation: false,
+		homePageCopy: true,
 		deploy: true,
 		kb: true,
 		builds: false,
@@ -150,12 +164,13 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 	// else item-shaped applies (no outbound source to validate, no community
 	// intake, no CSV import of articles).
 	'knowledge-base': {
-		items: { enabled: true, labelKey: 'articles' },
+		items: { enabled: true, labelKey: 'articles', sitePath: '/pages' },
 		taxonomy: true,
 		comparisons: false,
 		communityPr: false,
 		itemImportExport: false,
 		sourceValidation: false,
+		homePageCopy: true,
 		deploy: true,
 		kb: true,
 		builds: false,
@@ -170,12 +185,13 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 	// links checked. Comparisons and community submissions are directory
 	// affordances a shop does not need.
 	store: {
-		items: { enabled: true, labelKey: 'products' },
+		items: { enabled: true, labelKey: 'products', hasPrice: true },
 		taxonomy: true,
 		comparisons: false,
 		communityPr: false,
 		itemImportExport: true,
 		sourceValidation: true,
+		homePageCopy: false,
 		deploy: true,
 		kb: true,
 		builds: false,
@@ -191,6 +207,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 		communityPr: false,
 		itemImportExport: false,
 		sourceValidation: false,
+		homePageCopy: true,
 		deploy: true,
 		kb: true,
 		builds: false,
@@ -217,6 +234,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 		communityPr: false,
 		itemImportExport: false,
 		sourceValidation: false,
+		homePageCopy: false,
 		deploy: false,
 		kb: true,
 		builds: false,
@@ -234,6 +252,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 		communityPr: false,
 		itemImportExport: false,
 		sourceValidation: false,
+		homePageCopy: false,
 		deploy: false,
 		kb: true,
 		builds: false,
@@ -256,6 +275,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 		communityPr: false,
 		itemImportExport: false,
 		sourceValidation: false,
+		homePageCopy: false,
 		deploy: false,
 		kb: true,
 		builds: false,
@@ -287,6 +307,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 		communityPr: false,
 		itemImportExport: false,
 		sourceValidation: false,
+		homePageCopy: false,
 		deploy: true,
 		kb: true,
 		builds: true,
@@ -308,6 +329,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 		communityPr: false,
 		itemImportExport: false,
 		sourceValidation: false,
+		homePageCopy: false,
 		deploy: false,
 		kb: false,
 		builds: false,

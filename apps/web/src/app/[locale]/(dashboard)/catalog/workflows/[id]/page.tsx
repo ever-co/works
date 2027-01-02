@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getFormatter, getTranslations } from 'next-intl/server';
+import { getFormatter, getNow, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { CatalogPager } from '@/components/catalog/CatalogPager';
 import { WorkflowList } from '@/components/catalog/WorkflowList';
 import { WorkflowRunTrace } from '@/components/catalog/WorkflowRunTrace';
+import { WorkflowStepAgents } from '@/components/catalog/WorkflowStepAgents';
 import {
     WORKFLOW_RUNS_PAGE_SIZE,
     catalogHref,
@@ -16,7 +17,9 @@ import {
     parseCatalogOffset,
     runForWorkflow,
 } from '@/components/catalog/workflow-pages';
+import { agentStepsOf } from '@/components/catalog/workflow-step-agents';
 import { workflowsAPI } from '@/lib/api/workflows';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 type Params = Promise<{ id: string }>;
 type SearchParams = Promise<{ run?: string | string[]; runsOffset?: string | string[] }>;
@@ -46,6 +49,7 @@ export default async function CatalogWorkflowPage({
     const runsOffset = parseCatalogOffset(query.runsOffset);
     const t = await getTranslations('dashboard.catalogPage.workflows');
     const format = await getFormatter();
+    const now = await getNow();
 
     const [workflowResult, runsResult] = await Promise.all([
         workflowsAPI.get(id),
@@ -56,6 +60,7 @@ export default async function CatalogWorkflowPage({
         throw new Error(workflowResult.message);
     }
     const workflow = workflowResult.data;
+    const agentSteps = agentStepsOf(workflow.graph);
     const runs = runsResult.ok ? runsResult.data.items : [];
     const requestedRun = firstSearchParam(query.run);
     const requestedRunId = isCatalogUuid(requestedRun) ? requestedRun : null;
@@ -86,14 +91,17 @@ export default async function CatalogWorkflowPage({
                 href={ROUTES.DASHBOARD_CATALOG_WORKFLOWS}
                 className="text-xs text-text-muted hover:text-text"
             >
-                ← {t('backToList')}
+                <TextArrow to="back" /> {t('backToList')}
             </Link>
             <div className="space-y-1">
                 <h1 className="text-2xl font-semibold text-text dark:text-text-dark">
                     {workflow.name}
                 </h1>
                 {workflow.description && (
-                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                    <p
+                        dir="auto"
+                        className="text-sm text-text-secondary dark:text-text-secondary-dark"
+                    >
                         {workflow.description}
                     </p>
                 )}
@@ -109,11 +117,16 @@ export default async function CatalogWorkflowPage({
                         nodeCount: workflow.graph?.nodes?.length ?? 0,
                         runCount: workflow.runCount ?? 0,
                         lastRunAt: workflow.lastRunAt ?? null,
+                        activeRun: workflow.activeRun ?? null,
                     },
                 ]}
             />
 
-            <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
+            {agentSteps.length > 0 && (
+                <WorkflowStepAgents workflowId={workflow.id} steps={agentSteps} />
+            )}
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
                 <section aria-labelledby="workflow-run-history" className="space-y-2">
                     <h2 id="workflow-run-history" className="text-sm font-semibold">
                         {t('history')}
@@ -139,7 +152,7 @@ export default async function CatalogWorkflowPage({
                                         <span className="block text-xs text-text-muted">
                                             {t(`runStatus.${run.status}`)} ·{' '}
                                             {t('stepCount', { count: run.stepCount })} ·{' '}
-                                            {format.relativeTime(new Date(run.createdAt))}
+                                            {format.relativeTime(new Date(run.createdAt), now)}
                                         </span>
                                     </Link>
                                 </li>

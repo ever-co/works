@@ -150,22 +150,22 @@ workGenerationHistory(workId: string): Promise<WorkGenerationHistory[]>
 
 Validated with `class-validator` decorators:
 
-| Field            | Validation                                        | Required |
-| ---------------- | ------------------------------------------------- | -------- |
-| `slug`           | Regex `^[a-z0-9]+(?:-[a-z0-9]+)*$`, max 100 chars | Yes      |
-| `name`           | Max 100 characters, sanitized                     | Yes      |
-| `description`    | Max 500 characters, sanitized                     | Yes      |
-| `owner`          | Optional string                                   | No       |
-| `organization`   | Boolean                                           | No       |
-| `gitProvider`    | Default `github`                                  | No       |
-| `deployProvider` | Default `vercel`                                  | No       |
-| `readmeConfig`   | `MarkdownReadmeConfigDto` (header/footer)         | No       |
+| Field            | Validation                                                                      | Required |
+| ---------------- | ------------------------------------------------------------------------------- | -------- |
+| `slug`           | Regex `^[a-z0-9]+(?:-[a-z0-9]+)*$`, max 92 chars (not for kind `repo` or `app`) | Yes      |
+| `name`           | Max 100 characters, sanitized                                                   | Yes      |
+| `description`    | Max 500 characters, sanitized                                                   | Yes      |
+| `owner`          | Optional string                                                                 | No       |
+| `organization`   | Boolean                                                                         | No       |
+| `gitProvider`    | Default `github`                                                                | No       |
+| `deployProvider` | Default `vercel`                                                                | No       |
+| `readmeConfig`   | `MarkdownReadmeConfigDto` (header/footer)                                       | No       |
 
 Input sanitization is applied via `sanitizeName`, `sanitizeDescription`, and `sanitizeText` transforms that strip HTML tags, trim whitespace, and normalize unicode.
 
 ### UpdateWorkDto
 
-Optional fields: `name`, `description`, `owner`, `organization`, `deployProvider`, `readmeConfig`, `websiteTemplateAutoUpdate`, `websiteTemplateUseBeta`, `communityPrEnabled`, `communityPrAutoClose`.
+Optional fields: `name`, `description`, `owner`, `organization`, `deployProvider`, `readmeConfig`, `websiteTemplateAutoUpdate`, `websiteTemplateAutoRedeploy`, `websiteTemplateUseBeta`, `communityPrEnabled`, `communityPrAutoClose`.
 
 ## Dependencies
 

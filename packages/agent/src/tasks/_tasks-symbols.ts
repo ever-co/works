@@ -104,6 +104,8 @@ export const TASKS_BARREL_RUNTIME_SYMBOLS: ReadonlyArray<string> = [
     'parseMemoryFactEmbedPayload',
     'runMemoryFactEmbedJob',
     'runMemoryFactGcJob',
+    'parseSkillCapturePayload',
+    'runSkillCaptureJob',
     // EW-742 P3.1 / T22 — enqueue-site `credentialVersion` capture helper.
     // Dispatchers `await stamper.stamp(tenantId)` and write the result into
     // the run record so the worker host can later resolve THAT snapshot
@@ -127,6 +129,12 @@ export const TASKS_BARREL_RUNTIME_SYMBOLS: ReadonlyArray<string> = [
     // EW-742 P3.2 — DI token for SecretStoreResolver implementations.
     // Symbol, not string — the value's reference is the unique identity.
     'SECRET_STORE_RESOLVER',
+    // AW-08: drafts a Skill from a finished run, and the runtime-neutral job
+    // handler each provider registers for it.
+    'SKILL_CAPTURE_DISPATCHER',
+    'SKILL_CAPTURE_JOB_ID',
+    'SKILL_CAPTURE_JOB_LOOKS_MAX',
+    'SKILL_CAPTURE_JOB_WAIT_MS',
     'TEMPLATE_CUSTOMIZATION_DISPATCHER',
     // EW-742 P3 / EW-747 (T20 + T23) — tenant-aware resolver wrapping
     // the EW-685 binding factory registry. See

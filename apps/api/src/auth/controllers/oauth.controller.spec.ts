@@ -151,6 +151,22 @@ describe('OAuthController', () => {
             };
         }
 
+        it('hands the language of the page the sign-in came from to the account it signs in or creates', async () => {
+            socialAuth.authenticate.mockResolvedValue({ id: 'u1' } as any);
+            socialAuth.getProviderDisplayName.mockReturnValue('GitHub');
+            authProvider.issueSession.mockResolvedValue({ access_token: 'tok' } as any);
+            const { state, req } = mintAndMakeReq({ headers: { 'x-ever-locale': 'he' } });
+
+            await controller.authRedirect('github', 'code-abc', state, req, makeRes());
+
+            expect(socialAuth.authenticate).toHaveBeenCalledWith(
+                'github',
+                'code-abc',
+                undefined,
+                'he',
+            );
+        });
+
         it('verifies state, exchanges code, issues session, and emits a per-provider login activity log', async () => {
             socialAuth.authenticate.mockResolvedValue({ id: 'u1' } as any);
             socialAuth.getProviderDisplayName.mockReturnValue('GitHub');
@@ -160,7 +176,12 @@ describe('OAuthController', () => {
 
             const result = await controller.authRedirect('github', 'code-abc', state, req, res);
 
-            expect(socialAuth.authenticate).toHaveBeenCalledWith('github', 'code-abc');
+            expect(socialAuth.authenticate).toHaveBeenCalledWith(
+                'github',
+                'code-abc',
+                undefined,
+                null,
+            );
             expect(authProvider.issueSession).toHaveBeenCalledWith('u1', {
                 ipAddress: '203.0.113.5',
                 userAgent: 'Mozilla/5.0',

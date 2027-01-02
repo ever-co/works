@@ -5,6 +5,7 @@ import {
     changedFileStatusKey,
     diffLineTone,
     formatBytes,
+    ledgerCostText,
     gitLineAgeTone,
     minutesSince,
     prChecksGlyph,
@@ -77,10 +78,19 @@ describe('FL-06 session git — shared rules', () => {
         ).toBe('missing');
     });
 
+    it.each([
+        ['en', '14.9k', '$0.12'],
+        ['de', '14.900', '0,12\u00a0$'],
+    ])('writes what an action cost the way %s does it', (locale, tokens, cost) => {
+        const entry = { tokens: 14_900, costCents: 12, costScope: 'action' as const };
+        expect(ledgerCostText(entry, locale)).toEqual({ kind: 'known', tokens, cost });
+    });
+
     it('formats the Changes footer and file rows as text', () => {
-        expect(formatBytes(300)).toBe('300 B');
-        expect(formatBytes(12 * 1024)).toBe('12 KiB');
-        expect(formatBytes(1.4 * 1024 * 1024)).toBe('1.4 MiB');
+        expect(formatBytes(300, 'en')).toBe('300 B');
+        expect(formatBytes(12 * 1024, 'en')).toBe('12 KiB');
+        expect(formatBytes(1.4 * 1024 * 1024, 'en')).toBe('1.4 MiB');
+        expect(formatBytes(1.4 * 1024 * 1024, 'fr')).toBe('1,4 Mio');
         expect(changedFileCounts({ added: 12, removed: 3 })).toBe('+12 −3');
         expect(changedFileCounts({ added: null, removed: null })).toBeNull();
         expect(changedFileStatusKey('type-changed')).toBe('typeChanged');

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
-    getAuthFromCookieOrThrow: vi.fn(),
+    getAuthFromCookie: vi.fn(),
     getDemoConfig: vi.fn(),
     redirect: vi.fn((): never => {
         throw new Error('NEXT_REDIRECT');
@@ -10,16 +10,13 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('next-intl/server', () => ({ getLocale: async () => 'en' }));
 vi.mock('@/i18n/navigation', () => ({ redirect: mocks.redirect }));
-vi.mock('@/lib/auth', () => ({
-    getAuthFromCookieOrThrow: mocks.getAuthFromCookieOrThrow,
-}));
+vi.mock('@/lib/auth', () => ({ getAuthFromCookie: mocks.getAuthFromCookie }));
 vi.mock('@/lib/feature-flags/demo', () => ({ getDemoConfig: mocks.getDemoConfig }));
 vi.mock('@/lib/api/plugins', () => ({ pluginsAPI: { list: vi.fn() } }));
 vi.mock('@/lib/api/onboarding', () => ({
     onboardingAPI: { getState: vi.fn(), getCatalog: vi.fn() },
 }));
 vi.mock('./onboarding-page-client', () => ({ OnboardingPageClient: () => null }));
-vi.mock('./onboarding-no-answer', () => ({ OnboardingNoAnswer: () => null }));
 vi.mock('./anonymous-bootstrap', () => ({ AnonymousOnboardingBootstrap: () => null }));
 
 import OnboardingPage from './page';
@@ -28,7 +25,7 @@ import { AnonymousOnboardingBootstrap } from './anonymous-bootstrap';
 describe('OnboardingPage — signed-out visitor', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        mocks.getAuthFromCookieOrThrow.mockResolvedValue(null);
+        mocks.getAuthFromCookie.mockResolvedValue(null);
     });
 
     it('demo off: mounts the anonymous bootstrap, as before', async () => {

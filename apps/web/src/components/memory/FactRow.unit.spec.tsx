@@ -4,6 +4,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
+    useFormatter: () => ({ relativeTime: () => '2 hours ago' }),
 }));
 
 import { FactRow } from './FactRow';
@@ -55,6 +57,18 @@ describe('FactRow', () => {
         expect(screen.getByTestId('fact-forget-button-f-1')).toBeInTheDocument();
         expect(screen.queryByTestId('fact-restore-button-f-1')).toBeNull();
         expect(screen.queryByTestId('fact-accept-button-f-1')).toBeNull();
+    });
+
+    it('puts the actions under the text where both have no room in one line', () => {
+        render(<FactRow fact={fact()} {...actions()} />);
+        const row = screen.getByTestId('fact-row-f-1');
+        const text = screen.getByTestId('fact-body-f-1').parentElement;
+        const buttons = screen.getByTestId('fact-edit-button-f-1').parentElement;
+
+        expect(row).toHaveClass('flex-wrap');
+        expect(text).toHaveClass('basis-60');
+        expect(buttons).toHaveClass('flex-wrap');
+        expect(buttons).not.toHaveClass('shrink-0');
     });
 
     it('offers accept / discard on a proposal, labelled as proposed', () => {

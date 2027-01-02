@@ -2,6 +2,13 @@ import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import chalk from 'chalk';
 import { getCredentials } from '../commands/auth';
 import { API_URL } from '../utils/constants';
+import {
+    chooseOrganization,
+    isOrganizationRefusal,
+    isPersonalRequest,
+    ORGANIZATION_HEADER,
+    OrganizationRefusedError,
+} from './organization-scope';
 
 // Security: `credentials.apiUrl` is read from `~/.ever-works/.credentials.json`
 // on every request and used as the base URL the Bearer JWT is sent to. A tampered
@@ -39,14 +46,10 @@ function assertApiUrlSafeForToken(apiUrl: string): void {
 
 export class HttpClient {
     private client: AxiosInstance;
-    private apiUrl: string;
 
     constructor(apiUrl?: string) {
-        this.apiUrl = apiUrl || API_URL;
-        this.apiUrl = this.ensureApiEndpoint(this.apiUrl);
-
         this.client = axios.create({
-            baseURL: this.apiUrl,
+            baseURL: this.ensureApiEndpoint(apiUrl || API_URL),
             timeout: 30000,
             headers: {
                 'Content-Type': 'application/json',
@@ -63,10 +66,14 @@ export class HttpClient {
                     // cannot silently exfiltrate the token to an attacker-controlled host.
                     assertApiUrlSafeForToken(credentials.apiUrl);
                     config.headers.Authorization = `Bearer ${credentials.token}`;
-                    // Update base URL if different from stored credentials
-                    if (credentials.apiUrl !== this.apiUrl) {
-                        this.apiUrl = this.ensureApiEndpoint(credentials.apiUrl);
-                        config.baseURL = this.apiUrl;
+                    // On every request: each one starts with the address the client was built with.
+                    config.baseURL = this.ensureApiEndpoint(credentials.apiUrl);
+                    // Reading the choice can fail, and that must not stop a personal request.
+                    if (!isPersonalRequest(config.url)) {
+                        const organization = chooseOrganization(credentials.organization);
+                        if (organization.slug) {
+                            config.headers[ORGANIZATION_HEADER] = organization.slug;
+                        }
                     }
                 }
                 return config;
@@ -79,14 +86,24 @@ export class HttpClient {
         // Add response interceptor for error handling
         this.client.interceptors.response.use(
             (response) => response,
-            (error) => {
+            async (error) => {
                 if (error.response?.status === 401) {
                     console.error(
                         chalk.red(
-                            '\n✗ Authentication failed. Please login again with "ever-works auth login".',
+                            '\n✗ Authentication failed. Please login again with "works auth login".',
                         ),
                     );
                     process.exit(1);
+                }
+                const sentOrganization = error.config?.headers?.[ORGANIZATION_HEADER];
+                if (sentOrganization && isOrganizationRefusal(error.response)) {
+                    const credentials = await getCredentials();
+                    const { source } = chooseOrganization(credentials?.organization);
+                    throw new OrganizationRefusedError(
+                        sentOrganization,
+                        source ?? 'saved',
+                        error.response.status,
+                    );
                 }
                 return Promise.reject(error);
             },

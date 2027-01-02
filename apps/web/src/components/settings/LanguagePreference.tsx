@@ -3,6 +3,7 @@
 import { useId, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
+import { keepLanguage } from '@/i18n/keep-language';
 import { LOCALES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 
@@ -58,9 +59,9 @@ export function endonym(locale: Locale): string {
 
 /**
  * Language (shared Ever shell, A5): a plain select in Preferences, so a
- * signed-in person changes it where the other preferences live. Ever Works
- * keeps no language on the account, so — like the footer select, which stays —
- * the choice lives in this browser (next-intl's `NEXT_LOCALE` cookie).
+ * signed-in person changes it where the other preferences live. Like the footer
+ * select, the choice lives in this browser (next-intl's `NEXT_LOCALE` cookie)
+ * and is also kept on the account, so the person's e-mails follow it.
  */
 export function LanguagePreference({ className }: { className?: string }) {
     const t = useTranslations('dashboard.settings.preferences');
@@ -86,6 +87,7 @@ export function LanguagePreference({ className }: { className?: string }) {
                     const query = queryOf(new URLSearchParams(window.location.search));
                     const href = Object.keys(query).length > 0 ? { pathname, query } : pathname;
                     startTransition(() => router.replace(href, { locale: next }));
+                    keepLanguage(next);
                 }}
                 className={cn(
                     'h-9 w-full max-w-xs rounded-lg border px-3 text-sm',

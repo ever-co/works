@@ -9,6 +9,8 @@ import {
     type FleetNodeView,
 } from '@ever-works/contracts';
 import type { SessionErrorRead } from '../sessions/sessions.shared';
+import { wallClock } from '@/lib/tasks/recurrence-ends-at.shared';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Logs on computers (FL-08, T-12) — the pure half of the Logs tab: the state
@@ -327,6 +329,7 @@ export interface LogFooterInput {
 /** The footer as ordered message keys + values (`fleet.logs.viewer.*`); the component translates. */
 export function logFooterParts(
     input: LogFooterInput,
+    locale: string,
 ): Array<{ key: string; values?: Record<string, string | number> }> {
     const parts: Array<{ key: string; values?: Record<string, string | number> }> = [];
     if (input.paused) parts.push({ key: 'footerPaused', values: { count: input.pausedCount } });
@@ -341,7 +344,7 @@ export function logFooterParts(
     } else {
         parts.push({ key: 'footerHeld', values: { count: input.held } });
     }
-    parts.push({ key: 'footerBytes', values: { bytes: formatLogBytes(input.bytes) } });
+    parts.push({ key: 'footerBytes', values: { bytes: formatLogBytes(input.bytes, locale) } });
     parts.push({ key: 'footerRedactions', values: { count: input.redactions } });
     if (input.dropped > 0) parts.push({ key: 'footerDropped', values: { count: input.dropped } });
     if (input.discarded > 0)
@@ -349,20 +352,38 @@ export function logFooterParts(
     return parts;
 }
 
-export function formatLogBytes(bytes: number): string {
-    if (!Number.isFinite(bytes) || bytes < 1024) return `${Math.max(0, Math.round(bytes || 0))} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-    return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+export function formatLogBytes(bytes: number, locale: string): string {
+    if (!Number.isFinite(bytes) || bytes < 1024) {
+        return sizeText(Math.max(0, Math.round(bytes || 0)), 'B', locale);
+    }
+    if (bytes < 1024 * 1024) return sizeText(bytes / 1024, 'KB', locale, 1);
+    if (bytes < 1024 * 1024 * 1024) return sizeText(bytes / (1024 * 1024), 'MB', locale, 1);
+    return sizeText(bytes / (1024 * 1024 * 1024), 'GB', locale, 1);
+}
+
+const logClocks = new Map<string | undefined, Intl.DateTimeFormat>();
+
+/** One formatter per zone: a log has thousands of lines, and making one is slow. */
+function logClock(timeZone: string | undefined): Intl.DateTimeFormat {
+    const known = logClocks.get(timeZone);
+    if (known) return known;
+    const clock = new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23',
+    });
+    logClocks.set(timeZone, clock);
+    return clock;
 }
 
 /** `09:41:02` in the viewer's zone, or '' for a line without a stamp. */
-export function formatLogTime(ts: string | null): string {
+export function formatLogTime(ts: string | null, timeZone?: string): string {
     if (!ts) return '';
     const at = new Date(ts);
     if (Number.isNaN(at.getTime())) return '';
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${pad(at.getHours())}:${pad(at.getMinutes())}:${pad(at.getSeconds())}`;
+    return logClock(timeZone).format(at);
 }
 
 /** Copy text (FR-19): plain text, one line per line, the time first when the line has one. */
@@ -376,15 +397,20 @@ export function logsCopyText(lines: readonly HeldLine[]): string {
 }
 
 /** `build-01-nginx.service-20261021-094102.log` (P3 download name, spec FR-40). */
-export function logsDownloadName(computer: string, source: string, at: Date): string {
+export function logsDownloadName(
+    computer: string,
+    source: string,
+    at: Date,
+    timeZone?: string,
+): string {
     const safe = (value: string) =>
         value
             .replace(/^[a-z]+:/, '')
             .replace(/[^A-Za-z0-9._-]+/g, '-')
             .replace(/^-+|-+$/g, '')
             .slice(0, 60) || 'log';
-    const pad = (n: number) => String(n).padStart(2, '0');
-    const stamp = `${at.getFullYear()}${pad(at.getMonth() + 1)}${pad(at.getDate())}-${pad(at.getHours())}${pad(at.getMinutes())}${pad(at.getSeconds())}`;
+    const [day, time] = new Date(wallClock(at, timeZone)).toISOString().split('T');
+    const stamp = `${day.replaceAll('-', '')}-${time.slice(0, 8).replaceAll(':', '')}`;
     return `${safe(computer)}-${safe(source)}-${stamp}.log`;
 }
 

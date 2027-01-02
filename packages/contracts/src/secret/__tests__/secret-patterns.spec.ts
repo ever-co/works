@@ -123,6 +123,23 @@ describe('redactSecrets', () => {
 		expect(cleaned).not.toContain('abcdefghij1234567890');
 		expect(cleaned).not.toContain('​');
 	});
+
+	it('finds and redacts a token split by a NUL character', () => {
+		const token = 'sk-abcd\u0000efghij1234567890';
+		expect(scanForSecrets(token).map((hit) => hit.pattern)).not.toEqual([]);
+		expect(redactSecrets(`prefix ${token} suffix`)).toEqual({
+			cleaned: 'prefix [redacted secret] suffix',
+			redactions: 1
+		});
+	});
+
+	it('redacts the whole token when the NUL character sits late in it', () => {
+		const token = 'sk-abcdefghijklmn\u0000opqrstuvwxyz1234';
+		expect(redactSecrets(`prefix ${token} suffix`)).toEqual({
+			cleaned: 'prefix [redacted secret] suffix',
+			redactions: 1
+		});
+	});
 });
 
 /**

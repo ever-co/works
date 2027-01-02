@@ -43,9 +43,9 @@ export function ProviderChoiceButton({
             )}
         >
             {icon && <PluginIcon icon={icon} name={name} size={14} plain />}
-            <span className="min-w-0 text-left">
+            <span className="min-w-0 text-start">
                 <span className="flex items-center gap-1.5">
-                    <span className={cn(nameClassName)}>
+                    <span dir="auto" className={cn(nameClassName)}>
                         {name}
                         {notConfigured && notConfiguredLabel ? ` (${notConfiguredLabel})` : ''}
                     </span>

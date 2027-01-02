@@ -8,11 +8,13 @@ import { oauthAPI, OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oa
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getCategoryLabel } from '@/lib/utils/plugin-category-icons';
+import { pluginCategoryName } from '@/components/settings/plugin-category-name';
 import { isPluginCategory } from '@ever-works/plugin';
 import { PluginSettingsInline } from '@/components/settings/PluginSettingsInline';
 import { PipelineDefaultSelector } from '@/components/settings/PipelineDefaultSelector';
 import { VoiceProviderDefaultSelector } from '@/components/settings/VoiceProviderDefaultSelector';
 import type { VoiceProvidersResponse } from '@/lib/api/plugins';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -39,7 +41,7 @@ export default async function PluginCategoryPage({ params }: PageProps) {
         plugins = await pluginsAPI.listByCategory(category);
     } catch (error) {
         console.error('Failed to fetch plugins for category:', error);
-        notFound();
+        notFoundOrThrow(error);
     }
 
     if (category !== 'pipeline' && plugins.length === 0) {
@@ -87,7 +89,7 @@ export default async function PluginCategoryPage({ params }: PageProps) {
         }
     }
 
-    const categoryLabel = getCategoryLabel(category);
+    const categoryLabel = pluginCategoryName(category, t, getCategoryLabel(category));
 
     const isSinglePlugin = pluginsWithConnections.length === 1;
 
@@ -98,7 +100,7 @@ export default async function PluginCategoryPage({ params }: PageProps) {
                     {categoryLabel}
                 </h2>
                 <p className="text-sm text-text-muted dark:text-text-muted-dark mt-1">
-                    {t('plugins.configure')} {categoryLabel.toLowerCase()}
+                    {t('plugins.configureCategory', { category: categoryLabel })}
                 </p>
             </div>
 

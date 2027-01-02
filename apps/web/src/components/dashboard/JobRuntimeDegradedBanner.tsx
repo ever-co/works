@@ -85,7 +85,7 @@ export function JobRuntimeDegradedBanner({ configured }: { configured: boolean |
                     target="job-runtimes#settings--job-runtime"
                     variant="error"
                     surface="error_banner"
-                    className="ml-2 text-amber-800 hover:text-amber-950 dark:text-amber-200 dark:hover:text-amber-100"
+                    className="ms-2 text-amber-800 hover:text-amber-950 dark:text-amber-200 dark:hover:text-amber-100"
                 />
             </div>
             <button

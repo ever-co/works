@@ -51,6 +51,8 @@ import {
     type MachinePrincipalRequest,
 } from '../auth/machine-principal';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
+import { contentDisposition } from '../common/content-disposition';
+import { readUploadedFileName } from '../common/uploaded-file-name';
 import {
     KB_BASE_CONTENT_HASH_HEADER,
     KB_DOCUMENT_CLASSES,
@@ -59,6 +61,13 @@ import {
 } from '@ever-works/contracts';
 import { DuplicateKbDocumentDto } from './dto/duplicate-kb-document.dto';
 import { MoveKbDocumentDto } from './dto/move-kb-document.dto';
+import {
+    changesKbContent,
+    kbNonSessionWritesProposed,
+    nonSessionKbReviewState,
+    parseKbBaseContentHash,
+} from './kb-write-review';
+export { parseKbBaseContentHash } from './kb-write-review';
 import type {
     KbDecisionStatus,
     KbDocumentClass,
@@ -97,48 +106,6 @@ function machineAuthoredKbFields(
 }
 
 /**
- * Works-security (2026-10-18) — `KB_NON_SESSION_WRITES_PROPOSED` (default on):
- * a KB write made with anything but a person's interactive session — a
- * personal API key (`ew_live_…`, what an MCP client or the CLI holds) — lands
- * `proposed`, so the M7 review gate keeps it out of agent context until a
- * person accepts it. The API cannot tell an MCP client holding the owner's
- * key from the owner, and that client is a model that may be reading hostile
- * content. `false` restores the previous behaviour (accepted on write).
- * Read per request so an operator can flip it without a rebuild.
- */
-export function kbNonSessionWritesProposed(env: NodeJS.ProcessEnv = process.env): boolean {
-    return env.KB_NON_SESSION_WRITES_PROPOSED?.trim().toLowerCase() !== 'false';
-}
-
-/**
- * The `KB_BASE_CONTENT_HASH_HEADER` value: `undefined` when the header is
- * absent or empty (no check), 400 `KbBaseContentHashInvalid` when it is not a
- * SHA-256 hex digest (what `KbDocumentDto.contentHash` carries).
- */
-export function parseKbBaseContentHash(raw: string | string[] | undefined): string | undefined {
-    const value = (Array.isArray(raw) ? raw[0] : raw)?.trim();
-    if (!value) return undefined;
-    if (/^[0-9a-f]{64}$/i.test(value)) return value.toLowerCase();
-    throw new BadRequestException({
-        statusCode: 400,
-        error: 'Bad Request',
-        code: 'KbBaseContentHashInvalid',
-        message: `${KB_BASE_CONTENT_HASH_HEADER} must be a SHA-256 hex digest: ${value.slice(0, 80)}`,
-    });
-}
-
-/**
- * `{ reviewState: 'proposed' }` for a non-session write while
- * `KB_NON_SESSION_WRITES_PROPOSED` is on, else `{}` — for the routes that
- * create a document from something other than a request body (uploads).
- */
-function nonSessionKbReviewState(auth: AuthenticatedUser): { reviewState?: KbReviewState } {
-    return !isHumanSession(auth) && kbNonSessionWritesProposed()
-        ? { reviewState: 'proposed' as KbReviewState }
-        : {};
-}
-
-/**
  * What a KB create carries beyond its content: the machine-principal rule
  * above, the non-session rule, and the downgrade a client may ask for itself
  * (`reviewState: 'proposed'`, `source: 'agent'` — the DTO accepts nothing
@@ -162,21 +129,6 @@ function authoredKbFields(
         fields.reviewState = 'proposed' as KbReviewState;
     }
     return { ...fields, ...machineAuthoredKbFields(auth, req) };
-}
-
-/** Whether an update touches what a model reads (title, body, description, class). */
-function changesKbContent(body: {
-    title?: unknown;
-    body?: unknown;
-    description?: unknown;
-    class?: unknown;
-}): boolean {
-    return (
-        body.title !== undefined ||
-        body.body !== undefined ||
-        body.description !== undefined ||
-        body.class !== undefined
-    );
 }
 
 /** Page-size bounds for `GET works/:id/kb/uploads` (limit 1…200, offset 0…100 000). */
@@ -604,10 +556,19 @@ export class KbController {
     @ApiOperation({
         summary: 'Restore a KB document to a prior Git commit',
         description:
-            'Reads the body at the supplied commit SHA from the Work data repo, applies it to the document row, and enqueues a fresh Git mirror so the head commit moves forward with the restored content. This restores a BODY from history; to bring an archived document back to the shelf use `/unarchive`.',
+            'Reads the body at the supplied commit SHA from the Work data repo, applies it to the document row, and enqueues a fresh Git mirror so the head commit moves forward with the restored content. The text it replaces is committed first when the repo does not have it yet. This restores a BODY from history; to bring an archived document back to the shelf use `/unarchive`.',
     })
     @ApiResponse({ status: 200, description: 'KB document restored' })
     @ApiResponse({ status: 404, description: 'Document or commit not found' })
+    @ApiResponse({
+        status: 409,
+        description:
+            'The document was changed meanwhile, or it belongs to an App Work and its current text is not in Git. Nothing was restored.',
+    })
+    @ApiResponse({
+        status: 503,
+        description: 'The current text could not be committed first. Nothing was restored.',
+    })
     async restoreDocument(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', new ParseUUIDPipe()) workId: string,
@@ -648,7 +609,7 @@ export class KbController {
     @ApiOperation({
         summary: 'Transition the status of a decision-class KB document',
         description:
-            'Platform-side decision status machine (proposed → accepted → superseded → archived; archived reachable from every non-terminal state). Owner-scoped; validates the transition and returns 409 on an illegal move. Transitioning to superseded with `supersededByDocId` records the replacement chain on both documents.',
+            'Platform-side decision status machine (proposed → accepted → superseded → archived; a proposed decision can also be superseded directly; archived reachable from every non-terminal state). Owner-scoped; validates the transition and returns 409 on an illegal move. Transitioning to superseded with `supersededByDocId` records the replacement chain on both documents.',
     })
     @ApiResponse({ status: 200, description: 'Decision status transitioned' })
     @ApiResponse({ status: 400, description: 'Not a decision-class document' })
@@ -992,12 +953,13 @@ export class KbController {
         // Security: `filename` is the raw multipart `originalFilename`
         // stored verbatim (unlike the sibling `uploads.controller.ts`
         // serve route whose filename is the validated `<hex64>.<ext>`
-        // shape). Strip `"`/CR/LF before interpolating into the quoted
-        // header value so an attacker-chosen filename containing a double
-        // quote can't terminate the quoted-string and inject additional
+        // shape). `contentDisposition` replaces `"`/`\`/CR/LF so an
+        // attacker-chosen filename containing a double quote can't
+        // terminate the quoted-string and inject additional
         // `Content-Disposition` parameters (disposition / filename spoof).
-        const safeFilename = filename.replace(/["\r\n]/g, '_');
-        res.setHeader('Content-Disposition', `inline; filename="${safeFilename}"`);
+        // Older rows hold the name as raw bytes, so it is read here once more.
+        const storedName = readUploadedFileName(filename);
+        res.setHeader('Content-Disposition', contentDisposition('inline', storedName));
         res.send(buffer);
     }
 
@@ -1006,12 +968,15 @@ export class KbController {
     @ApiOperation({
         summary: 'Re-run extraction for a failed or skipped KB upload',
         description:
-            'Owner / manager only. Reads the persisted bytes from storage and runs extract+materialize again. If the MIME type still has no extractor route (Phase 1B/b text passthrough only), the upload stays skipped with an updated reason.',
+            'Owner / manager only. Reads the persisted bytes from storage and runs extract+materialize again; the text of a failed PDF, DOCX or XLSX fills the empty document its first pass left. If the MIME type has no extractor route, the upload stays skipped with an updated reason.',
     })
     @ApiResponse({ status: 200, description: 'Re-extraction kicked off / completed' })
     @ApiResponse({ status: 403, description: 'Manager+ role required' })
     @ApiResponse({ status: 404, description: 'Upload not found' })
-    @ApiResponse({ status: 409, description: 'Upload already produced a KB document' })
+    @ApiResponse({
+        status: 409,
+        description: 'Upload already produced a KB document that has text',
+    })
     async retryUploadExtraction(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', new ParseUUIDPipe()) workId: string,

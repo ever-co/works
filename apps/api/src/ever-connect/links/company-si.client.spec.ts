@@ -20,9 +20,10 @@ const env = {
     EVER_COMPANY_SI_INSTANCE_A: 'a'.repeat(40),
     EVER_COMPANY_SI_ADMIN_A: 'b'.repeat(40),
 };
+const epoch = 'e'.repeat(64);
 const policy = {
     revision: 3,
-    policy: 'epoch',
+    policy: epoch,
     available: {
         links: ['tie-a', 'tie-b'],
         profiles: [
@@ -267,6 +268,195 @@ describe('Company SI client', () => {
             .mockRejectedValueOnce(new Error('revoked'));
         await expect(client.consult(query, changed)).rejects.toThrow('revoked');
     });
+    it.each([
+        { policy: { secret: 'private' } },
+        { policy: 'not-a-digest' },
+        { revision: -1 },
+        { revision: Number.MAX_SAFE_INTEGER + 1 },
+        { available: { ...policy.available, links: ['tie-a', 'tie-a'] } },
+        {
+            available: {
+                ...policy.available,
+                profiles: [{ scope: 'company:b', profile: 'other' }],
+            },
+        },
+        { selected: { ...policy.selected, links: ['tie-a', 'stale'] } },
+        {
+            selected: {
+                ...policy.selected,
+                profiles: [{ scope: 'company:a', profile: 'expired' }],
+            },
+        },
+        {
+            selected: {
+                ...policy.selected,
+                profiles: [{ ...policy.selected.profiles[0], secret: 'private' }],
+            },
+        },
+    ])(
+        'refuses malformed administrative snapshots before display or replacement (%#)',
+        async (patch) => {
+            post.mockImplementation(() => Promise.resolve(Response.json({ ...policy, ...patch })));
+            await expect(client.configure(valid)).rejects.toMatchObject({ status: 404 });
+            await expect(
+                client.configure(valid, { revision: 3, policy: epoch, profile: null }),
+            ).rejects.toMatchObject({ status: 404 });
+            expect(post.mock.calls.map(([, init]) => init.method)).toEqual(['GET', 'GET']);
+        },
+    );
+
+    it('checks current authority before accessing the admin endpoint and again before PUT', async () => {
+        const revoked = new Error('admin revoked');
+        const check = jest.fn(valid).mockRejectedValueOnce(revoked);
+        post.mockImplementation(() => Promise.resolve(Response.json(policy)));
+        await expect(client.configure(check)).rejects.toBe(revoked);
+        expect(post).not.toHaveBeenCalled();
+        check.mockResolvedValueOnce(undefined).mockRejectedValueOnce(revoked);
+        await expect(
+            client.configure(check, { revision: 3, policy: epoch, profile: null }),
+        ).rejects.toBe(revoked);
+        expect(post.mock.calls.map(([, init]) => init.method)).toEqual(['GET']);
+    });
+
+    it.each([
+        { revision: 3, selected: { ...policy.selected, links: ['tie-b'] } },
+        { revision: 4, selected: policy.selected },
+        { revision: 4, selected: { profiles: [], links: ['tie-b'] } },
+        { revision: 4, policy: 'b'.repeat(64), selected: { ...policy.selected, links: ['tie-b'] } },
+    ])(
+        'never reports a stale or different administrative write as applied (%#)',
+        async (result) => {
+            post.mockResolvedValueOnce(Response.json(policy)).mockResolvedValueOnce(
+                Response.json({ ...policy, ...result }),
+            );
+            await expect(
+                client.configure(valid, { revision: 3, policy: epoch, profile: null }),
+            ).rejects.toMatchObject({ status: 409 });
+            expect(post).toHaveBeenCalledTimes(2);
+        },
+    );
+
+    it('never sends a change without an exactly representable next revision', async () => {
+        const revision = Number.MAX_SAFE_INTEGER;
+        post.mockResolvedValueOnce(Response.json({ ...policy, revision }));
+        await expect(
+            client.configure(valid, { revision, policy: epoch, profile: null }),
+        ).rejects.toMatchObject({ status: 409 });
+        expect(post).toHaveBeenCalledTimes(1);
+    });
+
+    it('confirms the first selection from revision zero and the exact submitted links', async () => {
+        const selected = { links: ['tie-a'], profiles: [policy.available.profiles[0]] };
+        post.mockResolvedValueOnce(
+            Response.json({
+                ...policy,
+                revision: 0,
+                selected: { links: [], profiles: [] },
+            }),
+        ).mockResolvedValueOnce(Response.json({ ...policy, revision: 1, selected }));
+        const result = await client.configure(valid, {
+            revision: 0,
+            policy: epoch,
+            profile: 'owned',
+        });
+        expect(result).toEqual({
+            revision: 1,
+            policy: epoch,
+            profile: 'owned',
+            profiles: ['owned'],
+        });
+        expect(JSON.parse(post.mock.calls[1][1].body)).toEqual({
+            revision: 0,
+            policy: epoch,
+            selected,
+        });
+    });
+
+    it('withholds the result if admin access is lost during the replacement', async () => {
+        const revoked = new Error('admin revoked');
+        const check = jest
+            .fn(valid)
+            .mockResolvedValueOnce(undefined)
+            .mockResolvedValueOnce(undefined)
+            .mockRejectedValueOnce(revoked);
+        post.mockResolvedValueOnce(Response.json(policy)).mockResolvedValueOnce(
+            Response.json({
+                ...policy,
+                revision: 4,
+                selected: { ...policy.selected, links: ['tie-b'] },
+            }),
+        );
+        await expect(
+            client.configure(check, { revision: 3, policy: epoch, profile: null }),
+        ).rejects.toBe(revoked);
+        expect(post.mock.calls.map(([, init]) => init.method)).toEqual(['GET', 'PUT']);
+    });
+
+    it('accepts sorted acknowledgements and preserves a no-op revision for dotted profile names', async () => {
+        const profiles = [
+            { scope: 'company:a', profile: 'profile.v1' },
+            policy.selected.profiles[1],
+        ];
+        const current = {
+            ...policy,
+            available: { ...policy.available, profiles },
+            selected: { ...policy.selected, profiles },
+        };
+        post.mockImplementation(() => Promise.resolve(Response.json(current)));
+        const view = await client.configure(valid, {
+            revision: 3,
+            policy: epoch,
+            profile: 'profile.v1',
+        });
+        expect(view).toEqual({
+            revision: 3,
+            policy: epoch,
+            profiles: ['profile.v1'],
+            profile: 'profile.v1',
+        });
+        expect(post).toHaveBeenCalledTimes(2);
+    });
+
+    it.each([
+        { scope: 'company:a', profile: '.' },
+        { scope: 'company:a', profile: '..' },
+        { scope: 'work:.', profile: 'public' },
+        { scope: 'work:..', profile: 'public' },
+        { scope: 'work:' + 'w'.repeat(161), profile: 'public' },
+    ])('refuses unusable catalog identifiers before replacement (%#)', async (entry) => {
+        const available = { ...policy.available, profiles: [...policy.available.profiles, entry] };
+        post.mockResolvedValueOnce(Response.json({ ...policy, available }));
+        await expect(
+            client.configure(valid, { revision: 3, policy: epoch, profile: null }),
+        ).rejects.toMatchObject({ status: 404 });
+        expect(post).toHaveBeenCalledTimes(1);
+    });
+
+    it('removes just the final link and preserves company and full-length Work selections', async () => {
+        const profiles = [
+            policy.selected.profiles[0],
+            { scope: 'work:' + 'w'.repeat(160), profile: 'public.v2' },
+        ];
+        const available = { links: ['tie-a'], profiles };
+        const selected = { links: [], profiles };
+        post.mockResolvedValueOnce(
+            Response.json({ ...policy, available, selected: available }),
+        ).mockResolvedValueOnce(Response.json({ ...policy, available, selected, revision: 4 }));
+        const view = await client.configure(valid, { revision: 3, policy: epoch, profile: null });
+        expect(view.profile).toBeNull();
+        expect(view.revision).toBe(4);
+        expect(JSON.parse(post.mock.calls[1][1].body).selected).toEqual(selected);
+    });
+
+    it('does not drop an independently selected model when this link is already off', async () => {
+        const selected = { ...policy.selected, links: [] };
+        post.mockImplementation(() => Promise.resolve(Response.json({ ...policy, selected })));
+        const view = await client.configure(valid, { revision: 3, policy: epoch, profile: null });
+        expect(view.profile).toBeNull();
+        expect(view.revision).toBe(3);
+        expect(JSON.parse(post.mock.calls[1][1].body).selected).toEqual(selected);
+    });
+
     it('preserves the other app and all Work profiles on disconnect', async () => {
         post.mockResolvedValueOnce(Response.json(policy)).mockResolvedValueOnce(
             Response.json({
@@ -275,10 +465,10 @@ describe('Company SI client', () => {
                 selected: { ...policy.selected, links: ['tie-b'] },
             }),
         );
-        const view = await client.configure(valid, { revision: 3, policy: 'epoch', profile: null });
-        expect(view).toEqual({ revision: 4, profiles: ['owned'], profile: null, policy: 'epoch' });
+        const view = await client.configure(valid, { revision: 3, policy: epoch, profile: null });
+        expect(view).toEqual({ revision: 4, profiles: ['owned'], profile: null, policy: epoch });
         expect(JSON.parse(post.mock.calls[1][1].body)).toEqual({
-            policy: 'epoch',
+            policy: epoch,
             revision: 3,
             selected: { ...policy.selected, links: ['tie-b'] },
         });
@@ -292,7 +482,7 @@ describe('Company SI client', () => {
             { profile: null, revision: 1 },
         ]) {
             await expect(
-                client.configure(valid, { revision: 3, policy: 'epoch', ...change }),
+                client.configure(valid, { revision: 3, policy: epoch, ...change }),
             ).rejects.toThrow();
         }
         expect(post.mock.calls.every(([, init]) => init.method === 'GET')).toBe(true);

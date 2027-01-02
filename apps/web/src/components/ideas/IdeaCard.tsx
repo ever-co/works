@@ -1,6 +1,6 @@
 'use client';
 
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { AlertTriangle, Bot, CheckCircle2, ChevronRight, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
@@ -12,6 +12,8 @@ import type { WorkProposal } from '@/lib/api/work-proposals';
 import { dismissProposalAction } from '@/app/actions/dashboard/work-proposals';
 import { BUILT_BADGE_STYLE, STATUS_STYLES, deriveIdeaBadge } from './idea-status';
 import { deriveIdeaBuiltState } from './idea-built';
+import { isAddedByHand } from './idea-origin';
+import { BuildIdeaDialog } from './BuildIdeaDialog';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 
 /**
@@ -45,6 +47,7 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
     const tPage = useTranslations('dashboard.ideasPage');
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
+    const [buildOpen, setBuildOpen] = useState(false);
 
     // "View Work" CTA. Whenever the Idea already produced a Work —
     // regardless of its status — the "Build" CTA is swapped for
@@ -71,20 +74,19 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
 
     const handleAccept = () => {
         // If a Work already exists for this Idea, jump straight to it.
-        // Every other status opens the manual build flow at /works/new
-        // (pre-filled from this Idea).
-        //
-        // We deliberately do NOT call the build endpoint directly from
-        // the card. That endpoint (a) rejects any status other than
-        // pending/failed and (b) needs git/provider config that only the
-        // /works/new form collects — so an in-place queue attempt errors
-        // for un-configured accounts and for queued/building Ideas.
-        // Routing to /works/new is reliable for every status.
+        // Every other status opens the Build dialog, which ends in the Work
+        // form at /works/new (pre-filled from this Idea) unless the server
+        // can run the build on its own.
         if (hasWork && workId) {
             router.push(ROUTES.DASHBOARD_WORK(workId));
             return;
         }
-        router.push(`/works/new?proposal=${proposal.id}`);
+        // A running build already read its choices: there is nothing to choose.
+        if (isBuilding) {
+            router.push(`/works/new?proposal=${proposal.id}`);
+            return;
+        }
+        setBuildOpen(true);
     };
 
     const handleDismiss = () => {
@@ -93,7 +95,7 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 await dismissProposalAction(proposal.id);
                 onDismissed?.(proposal.id);
             } catch {
-                toast.error('Could not dismiss Idea.');
+                toast.error(tPage('toasts.ideaDismissError'));
             }
         });
     };
@@ -119,7 +121,7 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 onClick={handleDismiss}
                 disabled={isPending}
                 aria-label={t('actions.dismissAria')}
-                className="absolute top-3.5 right-3.5 z-10 p-1 rounded-md text-text-muted hover:text-text dark:hover:text-text-dark hover:bg-surface dark:hover:bg-surface-dark transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 disabled:opacity-40"
+                className="absolute top-3.5 end-3.5 z-10 p-1 rounded-md text-text-muted hover:text-text dark:hover:text-text-dark hover:bg-surface dark:hover:bg-surface-dark transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 disabled:opacity-40"
             >
                 <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -141,7 +143,7 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 built Idea reads "Built (1)" rather than "Dismissed" — or,
                 worse, both at once, which is what this used to render. A
                 live build is the sole exception and keeps its status. */}
-            <div className="mb-3 pr-7 flex flex-wrap items-center gap-1.5">
+            <div className="mb-3 pe-7 flex flex-wrap items-center gap-1.5">
                 {badge.kind === 'built' ? (
                     <span
                         data-testid="idea-card-built-badge"
@@ -170,11 +172,16 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 )}
             </div>
 
-            <h3 className="mb-2 pr-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
-                {proposal.title}
+            <h3 className="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug">
+                <span dir="auto" className="line-clamp-2">
+                    {proposal.title}
+                </span>
             </h3>
 
-            <p className="text-xs leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-3 min-h-[3lh] mb-3">
+            <p
+                dir="auto"
+                className="text-xs leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-3 min-h-[3lh] mb-3"
+            >
                 {markdownExcerpt(proposal.description)}
             </p>
 
@@ -201,8 +208,13 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
             )}
 
             {proposal.reasoning && (
-                <p className="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-l-2 border-border/60 dark:border-white/10 pl-2.5">
-                    &quot;{proposal.reasoning}&quot;
+                <p className="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-s-2 border-border/60 dark:border-white/10 ps-2.5">
+                    <bdi>&quot;{proposal.reasoning}&quot;</bdi>
+                </p>
+            )}
+            {isAddedByHand(proposal) && (
+                <p className="mb-2 text-[10px] text-text-secondary dark:text-text-secondary-dark">
+                    {tPage('addedByHand')}
                 </p>
             )}
 
@@ -231,7 +243,10 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                                 </div>
                             )}
                             {proposal.failureMessage && (
-                                <p className="line-clamp-3 mt-0.5 text-text-secondary dark:text-text-secondary-dark">
+                                <p
+                                    dir="auto"
+                                    className="line-clamp-3 mt-0.5 text-text-secondary dark:text-text-secondary-dark"
+                                >
                                     {proposal.failureMessage}
                                 </p>
                             )}
@@ -252,36 +267,39 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                         // CTA drops to a plain "View Work →" text link —
                         // no fill, no padding, one step down in type size —
                         // instead of a second solid button competing with
-                        // the Build state. `mr-auto` keeps the Agent
+                        // the Build state. `me-auto` keeps the Agent
                         // shortcut pinned right now that the link no longer
                         // stretches. Every other status (pending/queued/
                         // building/failed) keeps the filled Build styling
                         // and stays clickable — clicking opens the
-                        // /works/new build flow.
+                        // Build dialog.
                         hasWork
-                            ? 'mr-auto text-xs text-success hover:text-success/80'
+                            ? 'me-auto text-xs text-success hover:text-success/80'
                             : 'flex-1 justify-center rounded-md px-3 py-2 text-sm text-white bg-black hover:bg-black/80 dark:bg-white/6 dark:hover:bg-white/10',
                     )}
                 >
                     {hasWork ? (
                         <>
                             {t('actions.viewWork')}
-                            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ChevronRight
+                                className="w-3.5 h-3.5 rtl:rotate-180"
+                                aria-hidden="true"
+                            />
                         </>
                     ) : isBuilding ? (
                         <>
                             {tPage('filters.building')}
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </>
                     ) : isQueued ? (
                         <>
                             {tPage('filters.queued')}
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </>
                     ) : (
                         <>
                             {t('actions.accept')}
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </>
                     )}
                 </button>
@@ -292,11 +310,13 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 <Link
                     href={`/ideas/${proposal.id}/agents/new`}
                     className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md border border-border dark:border-border-dark px-2.5 py-2 text-xs font-medium text-text-secondary dark:text-text-secondary-dark hover:border-primary/40 hover:text-primary dark:hover:text-primary transition-colors"
-                    title="Create a new Idea-scoped Agent"
+                    title={t('actions.createAgent')}
                 >
                     <Bot className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
             </div>
+
+            <BuildIdeaDialog idea={proposal} open={buildOpen} onOpenChange={setBuildOpen} />
         </div>
     );
 }

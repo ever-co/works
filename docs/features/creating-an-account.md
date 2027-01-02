@@ -29,7 +29,7 @@ Then tick **I agree to the Terms of Service and Privacy Policy** and choose **Cr
 checkbox is required: without it the form shows "Please accept the Terms of Service and Privacy
 Policy to continue" and nothing is submitted.
 
-Beyond the 8-character minimum shown in the form, a password must also contain at least one
+The hint under the field lists the main rules: a password needs at least 8 characters, at least one
 lowercase letter and at least one number or special character, and it cannot begin with a dot or a
 newline. If it does not, the form tells you which rule failed instead of creating the account.
 
@@ -72,7 +72,7 @@ configured. Ever Works supports four:
 The list is resolved from the API at page load, so an installation that has configured only some of
 them shows only those, and one that has configured none shows no social section at all. The same
 buttons appear on the sign-in page under **Or continue with** — for a social provider, signing up
-and signing in are the same action.
+and signing in are the same action. When an administrator has enabled it, a **Sign up with Ever ID** button (**Sign in with Ever ID** on the sign-in page) appears there too. See [Ever ID](./ever-id.md).
 
 :::note
 Connecting **GitHub** as a sign-in provider is not the same thing as connecting GitHub as your Git
@@ -125,6 +125,30 @@ Once it succeeds you are sent back to sign-in with a "Password reset successful"
 `/reset-password` without a valid token, the page says the link is invalid and offers **Request New
 Reset Link** instead of an unusable form.
 
+## Setting a password when you signed up another way
+
+An account made with GitHub, Google or Ever ID has no password. **Settings → Security** says so and offers **Send me a link**. The link goes to the email address of your account and works for one hour. Choose a password on the page it opens, then sign in again: setting a password signs you out everywhere. Your other way to sign in keeps working.
+
+The same button sits in the **Change Password** form, for when you do not know your current password.
+
+## If you lost a device
+
+Open **Settings → Security** on another device and look under **Where you are signed in**. It names every browser and app that is signed in to your account, with the date you signed in there and when it was last used. **Sign out** ends one of them at once, and **Sign out everywhere else** ends all but the one you are using. If somebody else may know your password, change it on the same page: changing it alone signs nobody out.
+
+A place is called "Unknown browser or app" when it did not say what it is, as scripts and older sign-ins do. API keys are not in this list. Revoke them under **Settings → API Keys**.
+
+## If the server does not answer
+
+When the connection drops while you create an account, sign in or ask for a reset link, the page
+stays and keeps what you typed. "The server did not answer" means that nothing is confirmed yet:
+press the button again when you are back online.
+
+## Saving a temporary account
+
+If you started from the [onboarding page](./onboarding.md) without signing up, you are on a temporary account. A strip on every dashboard page says so, with **Save my account**. That opens **Save your account** (`/save-account`), where you add an email address and a password, or use GitHub or Google when your installation offers them. Your Works, their repositories and your settings stay where they are. Going to `/register` while on a temporary account brings you to the same page, so you never end up with a second account.
+
+Until you save it, a temporary account cannot publish, invite people, buy a plan or credits, add a domain, create API keys or run anything on a schedule: each of these asks you to sign up first. A temporary account that is never saved is deleted, with its Works, after a few days.
+
 ## What happens right after you sign up
 
 Creating an account signs you in immediately — there is no "now go and log in" step — and takes you
@@ -132,7 +156,7 @@ straight to the dashboard as a new user. Two things follow:
 
 1. **A verification email is sent to your address.** Until you confirm it, **Settings → Profile**
    shows a banner with a button to resend the message.
-2. **The setup wizard opens.** It is the 10-step walkthrough that picks your AI, Git storage,
+2. **The setup wizard opens.** It is the 11-step walkthrough that picks your AI, Git storage,
    database, deployment and more. Every step can be skipped, and every choice can be changed later
    in Settings — see [Onboarding & Setup Wizard](./onboarding.md).
 

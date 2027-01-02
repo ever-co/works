@@ -37,7 +37,7 @@ export function FleetSettingsLinkCard() {
                     data-testid="fleet-settings-hub-link-cta"
                 >
                     {t('cta')}
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
                 </Link>
             </div>
         </section>

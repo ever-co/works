@@ -1,10 +1,11 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { GoalSession } from '@/lib/api/goals';
-import { formatDateTime } from './goal-ui';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { formatCents, formatDuration } from './goal-loop-ui';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 
 /**
  * Autonomy layer — the Sessions tab.
@@ -29,6 +30,9 @@ function isKnownRunStatus(status: string): status is KnownRunStatus {
 
 export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
     const t = useTranslations('dashboard.goalDetail.sessions');
+    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
+    const unitText = useDurationUnitText();
     const runStatusLabel = (status: string | null) => {
         if (!status) return '—';
         if (!isKnownRunStatus(status)) return status;
@@ -48,7 +52,7 @@ export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
 
     return (
         <div className="overflow-x-auto rounded-xl border border-border/60 dark:border-border-dark/60">
-            <table className="w-full min-w-[720px] text-left text-xs">
+            <table className="w-full min-w-[720px] text-start text-xs">
                 <thead className="bg-surface-secondary/60 dark:bg-surface-secondary-dark/40">
                     <tr className="text-text-muted dark:text-text-muted-dark">
                         <th className="px-3 py-2 font-medium">{t('columns.iteration')}</th>
@@ -70,25 +74,25 @@ export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
                                 >
                                     {session.taskSlug}
                                 </Link>
-                                <span className="ml-2 text-text-muted dark:text-text-muted-dark">
+                                <span className="ms-2 text-text-muted dark:text-text-muted-dark">
                                     {session.taskTitle}
                                 </span>
                             </td>
                             <td className="px-3 py-2">{runStatusLabel(session.runStatus)}</td>
                             <td className="px-3 py-2">
                                 {session.startedAt ? (
-                                    <time dateTime={session.startedAt} suppressHydrationWarning>
-                                        {formatDateTime(session.startedAt)}
+                                    <time dateTime={session.startedAt}>
+                                        {dateTimeText(session.startedAt, DAY_AND_TIME)}
                                     </time>
                                 ) : (
                                     '—'
                                 )}
                             </td>
                             <td className="px-3 py-2 tabular-nums">
-                                {formatDuration(session.durationMs)}
+                                {formatDuration(session.durationMs, unitText)}
                             </td>
                             <td className="px-3 py-2 tabular-nums">
-                                {formatCents(session.costCents)}
+                                {formatCents(session.costCents, locale)}
                             </td>
                         </tr>
                     ))}

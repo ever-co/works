@@ -1,6 +1,5 @@
 import {
     BadRequestException,
-    ConflictException,
     Injectable,
     Logger,
     NotFoundException,
@@ -24,9 +23,25 @@ import { RepoConnectionRepository } from '../database/repositories/repo-connecti
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
 import { normalizeTaskExtraRepos } from './task-extra-repos';
+import { withTaskTitle } from './task-activity-details';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { invalidGitBranchNameReason, protectedTaskBranchReason } from './task-isolation';
+import { withoutNulCharacters } from '../utils/sanitize.util';
+import { taskTemplateSlugTaken, taskTemplateStepRefused } from './task-template-refusals';
+import {
+    readyMadeOf,
+    suitedAgentOf,
+    templateSlugsOf,
+    toTemplateAgent,
+    type TaskTemplateAgent,
+    type TaskTemplateAgentChoices,
+    type TaskTemplatePlace,
+    type TaskTemplateStepAgents,
+} from './task-template-agents';
+import { AgentStatus, type Agent } from '../entities/agent.entity';
+import { isUuid } from '../activity-log/feed-actor';
+import type { OwnershipScope } from '../database/ownership-scope';
 
 export interface TaskTemplateStepInput {
     title: string;
@@ -77,6 +92,8 @@ export interface InstantiateTemplateInput {
     /** Pre-names the parent Task's isolated branch (`branchRef`). */
     branchName?: string | null;
     priority?: TaskPriority;
+    /** Who the person put on the steps. A step that is not named gets its own Agent. */
+    agents?: TaskTemplateAgentChoices;
 }
 
 export interface InstantiatedTemplateResult {
@@ -156,8 +173,9 @@ const DEFAULT_TEMPLATE_STEPS: TaskTemplateStepInput[] = [
  * instantiation path that expands a template into a parent Task + one
  * sub-task per step, all inside ONE transaction: dependency edges become
  * `task_blocks` rows keyed by step position, steps with a reachable
- * `agentId` get a `task_assignees` row, and `requiresApproval` steps get
- * a `task_approvers` row for the owner.
+ * `agentId`, or with an Agent the person made from their
+ * `agentTemplateSlug`, get a `task_assignees` row, and `requiresApproval`
+ * steps get a `task_approvers` row for the owner.
  *
  * Owner-scoped throughout: cross-user template ids 404 (no existence
  * leak), and agent bindings are validated against the acting user before
@@ -231,7 +249,7 @@ export class TaskTemplatesService {
         const slug = this.slugify(input.slug || input.name);
         const existing = await this.templates.findBySlugAndUser(slug, userId);
         if (existing) {
-            throw new ConflictException(`A task template with slug '${slug}' already exists.`);
+            throw taskTemplateSlugTaken(slug);
         }
         const created = await this.templates.createWithSteps(
             {
@@ -259,13 +277,17 @@ export class TaskTemplatesService {
         }
         if (input.description !== undefined) patch.description = input.description;
         if (input.labels !== undefined) patch.labels = input.labels;
+        // The steps are checked before the first write: a refused step leaves the template as it was.
+        let steps: Partial<TaskTemplateStep>[] | null = null;
+        if (input.steps !== undefined) {
+            steps = this.normalizeSteps(input.steps);
+            await this.assertStepAgentsReachable(userId, steps);
+            await this.assertStepScopesReachable(userId, steps);
+        }
         if (Object.keys(patch).length > 0) {
             await this.templates.updateById(id, patch);
         }
-        if (input.steps !== undefined) {
-            const steps = this.normalizeSteps(input.steps);
-            await this.assertStepAgentsReachable(userId, steps);
-            await this.assertStepScopesReachable(userId, steps);
+        if (steps) {
             await this.templates.replaceSteps(id, steps);
         }
         return this.getOne(userId, id);
@@ -278,6 +300,39 @@ export class TaskTemplatesService {
     }
 
     /**
+     * Who does which step of the person's workflows when one of them starts in `place` now, by the
+     * rule {@link instantiateTemplate} assigns with.
+     */
+    async listStepAgents(
+        userId: string,
+        place: TaskTemplatePlace = {},
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskTemplateStepAgents[]> {
+        const templates = await this.templates.findByUserId(userId);
+        const stepsByTemplate = await this.templates.findStepsByTemplateIds(
+            templates.map((template) => template.id),
+        );
+        const allSteps = [...stepsByTemplate.values()].flat();
+        const named = await this.readNamedAgents(userId, allSteps);
+        const suited = await this.readSuitedAgents(userId, allSteps, ownershipScope);
+
+        const agentOf = (step: TaskTemplateStep): TaskTemplateAgent | null => {
+            const agent = step.agentId
+                ? named.get(step.agentId)
+                : suitedAgentOf(step, suited, place);
+            return agent ? toTemplateAgent(agent) : null;
+        };
+        return templates.map((template) => ({
+            templateId: template.id,
+            steps: (stepsByTemplate.get(template.id) ?? []).map((step) => ({
+                position: step.position,
+                agent: agentOf(step),
+                readyMade: readyMadeOf(step),
+            })),
+        }));
+    }
+
+    /**
      * Expand a template into a parent Task + one sub-task per step —
      * the whole tree in one transaction, so a failure mid-way leaves
      * nothing behind.
@@ -286,6 +341,7 @@ export class TaskTemplatesService {
         userId: string,
         templateId: string,
         input: InstantiateTemplateInput,
+        ownershipScope?: OwnershipScope,
     ): Promise<InstantiatedTemplateResult> {
         const template = await this.getOne(userId, templateId);
         if (!input.title || input.title.trim().length === 0) {
@@ -310,17 +366,14 @@ export class TaskTemplatesService {
         // branches — against the wrong repository, which is strictly worse
         // than a refusal the operator can fix.
         const stepExtraRepos = await this.assertStepScopesReachable(userId, template.steps);
-        // Validate agent bindings BEFORE allocating slugs / opening the
-        // transaction, and remember which are assignable.
-        const reachableAgentIds = new Set<string>();
-        for (const step of template.steps) {
-            if (step.agentId && this.agents) {
-                const agent = await this.agents
-                    .findByIdAndUser(step.agentId, userId)
-                    .catch(() => null);
-                if (agent) reachableAgentIds.add(step.agentId);
-            }
-        }
+        // Resolved BEFORE allocating slugs / opening the transaction: a refused choice leaves
+        // nothing behind.
+        const agentIdByStep = await this.resolveStepAgents(
+            userId,
+            template.steps,
+            input,
+            ownershipScope,
+        );
 
         // Slug pre-allocation happens outside the transaction: the counter
         // uses its own atomic upsert, and a rolled-back instantiation
@@ -360,13 +413,17 @@ export class TaskTemplatesService {
             );
         }
 
+        const parentTitle = withoutNulCharacters(input.title).trim();
+        const parentDescription = withoutNulCharacters(
+            this.buildParentDescription(template, input),
+        );
         const result = await this.templates.withTransaction(async (manager: EntityManager) => {
             const parent = await manager.save(
                 manager.create(Task, {
                     userId,
                     slug: `T-${slugNumbers[0]}`,
-                    title: input.title.trim(),
-                    description: this.buildParentDescription(template, input),
+                    title: parentTitle,
+                    description: parentDescription,
                     status: TaskStatus.TODO,
                     priority: input.priority ?? TaskPriority.P2,
                     labels: template.labels ?? null,
@@ -386,8 +443,8 @@ export class TaskTemplatesService {
                     manager.create(Task, {
                         userId,
                         slug: `T-${slugNumbers[i + 1]}`,
-                        title: step.title,
-                        description: this.buildStepDescription(step, input),
+                        title: withoutNulCharacters(step.title),
+                        description: withoutNulCharacters(this.buildStepDescription(step, input)),
                         status: TaskStatus.TODO,
                         priority: input.priority ?? TaskPriority.P2,
                         labels: template.labels ?? null,
@@ -425,12 +482,13 @@ export class TaskTemplatesService {
             // Agent assignees + owner approvers per step.
             for (let i = 0; i < template.steps.length; i++) {
                 const step = template.steps[i];
-                if (step.agentId && reachableAgentIds.has(step.agentId)) {
+                const agentId = agentIdByStep.get(step.position);
+                if (agentId) {
                     await manager.save(
                         manager.create(TaskAssignee, {
                             taskId: subtasks[i].id,
                             assigneeType: 'agent' as const,
-                            assigneeId: step.agentId,
+                            assigneeId: agentId,
                         }),
                     );
                 }
@@ -461,6 +519,95 @@ export class TaskTemplatesService {
     }
 
     // ── internals ─────────────────────────────────────────────────
+
+    /** Step position to the Agent that does it: the person's choice, the step's own, a suited one. */
+    private async resolveStepAgents(
+        userId: string,
+        steps: readonly TaskTemplateStep[],
+        input: InstantiateTemplateInput,
+        ownershipScope?: OwnershipScope,
+    ): Promise<Map<number, string>> {
+        const choices = await this.readChoices(userId, steps, input.agents, ownershipScope);
+        const openSteps = steps.filter((step) => !choices.has(step.position));
+        const suited = await this.readSuitedAgents(userId, openSteps, ownershipScope);
+
+        const agentIds = new Map<number, string>();
+        for (const [position, agentId] of choices) {
+            if (agentId) agentIds.set(position, agentId);
+        }
+        for (const step of openSteps) {
+            const agent = step.agentId
+                ? await this.readNamedAgent(userId, step.agentId)
+                : suitedAgentOf(step, suited, input);
+            if (agent) agentIds.set(step.position, agent.id);
+        }
+        return agentIds;
+    }
+
+    /** Checks what the person chose: it refuses instead of leaving a step to somebody else. */
+    private async readChoices(
+        userId: string,
+        steps: readonly TaskTemplateStep[],
+        choices: TaskTemplateAgentChoices | undefined,
+        ownershipScope?: OwnershipScope,
+    ): Promise<Map<number, string | null>> {
+        const checked = new Map<number, string | null>();
+        const positions = new Map(steps.map((step) => [String(step.position), step.position]));
+        for (const [key, agentId] of Object.entries(choices ?? {})) {
+            const position = positions.get(key);
+            if (position === undefined) {
+                throw new BadRequestException(`agents names step ${key}, which does not exist.`);
+            }
+            if (agentId !== null) {
+                await this.assertAssignable(userId, position, agentId, ownershipScope);
+            }
+            checked.set(position, agentId);
+        }
+        return checked;
+    }
+
+    private async assertAssignable(
+        userId: string,
+        position: number,
+        agentId: unknown,
+        ownershipScope?: OwnershipScope,
+    ): Promise<void> {
+        const agent = isUuid(agentId)
+            ? await this.agents?.findByIdAndUser(agentId, userId, ownershipScope)
+            : null;
+        if (agent && agent.status !== AgentStatus.ARCHIVED) return;
+        throw taskTemplateStepRefused(
+            'task_template_step_agent',
+            position,
+            `The Agent chosen for step ${position} is not one you can assign.`,
+        );
+    }
+
+    /** An Agent a step names itself. One that is gone leaves the step open. */
+    private async readNamedAgent(userId: string, agentId: string): Promise<{ id: string } | null> {
+        if (!this.agents) return null;
+        const agent = await this.agents.findByIdAndUser(agentId, userId).catch(() => null);
+        return agent ? { id: agentId } : null;
+    }
+
+    private async readNamedAgents(
+        userId: string,
+        steps: readonly TaskTemplateStep[],
+    ): Promise<Map<string, Agent>> {
+        const ids = steps.flatMap((step) => (step.agentId ? [step.agentId] : []));
+        const agents = (await this.agents?.findManyByIdsForUser(userId, ids)) ?? [];
+        return new Map(agents.map((agent) => [agent.id, agent]));
+    }
+
+    private async readSuitedAgents(
+        userId: string,
+        steps: readonly TaskTemplateStep[],
+        ownershipScope?: OwnershipScope,
+    ): Promise<Agent[]> {
+        const slugs = templateSlugsOf(steps);
+        if (slugs.length === 0 || !this.agents) return [];
+        return this.agents.findByUserAndTemplateSlugs(userId, slugs, ownershipScope);
+    }
 
     private async seedDefaultsIfEmpty(userId: string): Promise<void> {
         try {
@@ -613,7 +760,9 @@ export class TaskTemplatesService {
             if (!step.agentId) continue;
             const agent = await this.agents.findByIdAndUser(step.agentId, userId).catch(() => null);
             if (!agent) {
-                throw new BadRequestException(
+                throw taskTemplateStepRefused(
+                    'task_template_step_agent',
+                    step.position ?? 0,
                     `Agent ${step.agentId} on step ${step.position} is not reachable for this user.`,
                 );
             }
@@ -639,6 +788,20 @@ export class TaskTemplatesService {
         const work = await this.works.findById(workId);
         if (!work || work.userId !== userId) {
             throw new BadRequestException(notFoundMessage);
+        }
+    }
+
+    private async assertStepWorkReachable(
+        userId: string,
+        workId: string,
+        position: number,
+    ): Promise<void> {
+        const message = `Work ${workId} on step ${position} is not reachable for this user.`;
+        try {
+            await this.assertWorkReachable(userId, workId, message);
+        } catch (err) {
+            if (!(err instanceof BadRequestException)) throw err;
+            throw taskTemplateStepRefused('task_template_step_work', position, err.message);
         }
     }
 
@@ -675,11 +838,7 @@ export class TaskTemplatesService {
         for (const step of steps) {
             const position = step.position ?? 0;
             if (step.workId) {
-                await this.assertWorkReachable(
-                    userId,
-                    step.workId,
-                    `Work ${step.workId} on step ${position} is not reachable for this user.`,
-                );
+                await this.assertStepWorkReachable(userId, step.workId, position);
             }
             let normalized: TaskExtraRepo[] | null = null;
             if (step.extraRepos !== undefined && step.extraRepos !== null) {
@@ -695,7 +854,11 @@ export class TaskTemplatesService {
                     // "Repository connection X is disabled" alone does not
                     // say which one to fix.
                     const message = err instanceof Error ? err.message : String(err);
-                    throw new BadRequestException(`Step ${position}: ${message}`);
+                    throw taskTemplateStepRefused(
+                        'task_template_step_repository',
+                        position,
+                        `Step ${position}: ${message}`,
+                    );
                 }
             }
             step.extraRepos = normalized;
@@ -763,13 +926,16 @@ export class TaskTemplatesService {
                 actionType: ActivityActionType.TASK_CREATED,
                 status: ActivityStatus.COMPLETED,
                 summary: `Task ${result.parentTask.id} — instantiated from template ${template.slug} (${result.subtasks.length} steps)`,
-                details: {
-                    resourceType: 'task',
-                    resourceId: result.parentTask.id,
-                    templateId: template.id,
-                    templateSlug: template.slug,
-                    subtaskCount: result.subtasks.length,
-                },
+                details: withTaskTitle(
+                    {
+                        resourceType: 'task',
+                        resourceId: result.parentTask.id,
+                        templateId: template.id,
+                        templateSlug: template.slug,
+                        subtaskCount: result.subtasks.length,
+                    },
+                    result.parentTask.title,
+                ),
             });
         } catch (err) {
             this.logger.warn(`Failed to log template instantiation: ${err}`);

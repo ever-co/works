@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
@@ -36,7 +37,7 @@ import {
     DropdownMenuItem,
     DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import {
     createGithubForMeTriggerAction,
@@ -62,12 +63,16 @@ import type {
     UpdateInboundTriggerInput,
 } from '@/lib/api/inbound-triggers';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import {
     isValidTriggerReplayWindow,
     MAX_TRIGGER_REPLAY_WINDOW_SEC,
     MIN_TRIGGER_REPLAY_WINDOW_SEC,
     triggerVariablesProblem,
 } from '@/lib/tasks/inbound-trigger-form.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 export interface AgentOption {
     id: string;
@@ -103,7 +108,7 @@ interface TriggerFormState {
     targetAgentId: string;
     autoStart: InboundTriggerAutoStart;
     showOnBoard: boolean;
-    replayWindowSec: number;
+    replayWindowSec: FieldNumber;
     /** Free-text variable editor: one `key` or `key*` (required) per line. */
     variables: string;
     enabled: boolean;
@@ -221,6 +226,9 @@ export function TaskTriggersClient({
 }: TaskTriggersClientProps) {
     const t = useTranslations('dashboard.taskTriggers');
     const tGithub = useTranslations('fleet.githubTrigger');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
+    const router = useRouter();
     const [triggers, setTriggers] = useState<InboundTriggerView[]>(initialTriggers);
     const [presetBusy, setPresetBusy] = useState(false);
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -277,7 +285,8 @@ export function TaskTriggersClient({
         !isSubmitting;
 
     const handleSubmit = async () => {
-        if (!canSubmit) return;
+        const { replayWindowSec } = form;
+        if (!canSubmit || !isValidTriggerReplayWindow(replayWindowSec)) return;
         setIsSubmitting(true);
         if (editing) {
             const input: UpdateInboundTriggerInput = {
@@ -290,12 +299,14 @@ export function TaskTriggersClient({
                 agentPrompt: form.agentPrompt.trim() || null,
                 autoStart: form.autoStart,
                 showOnBoard: form.showOnBoard,
-                replayWindowSec: form.replayWindowSec,
+                replayWindowSec,
                 defaultVariables: parseVariables(form.variables),
             };
             const matcher = formToMatcher(form);
             if (editing.sourceType === 'event' && matcher) input.eventMatcher = matcher;
-            const res = await updateInboundTriggerAction(editing.id, input);
+            const res = await answerOf(updateInboundTriggerAction(editing.id, input), {
+                canRepeat: true,
+            });
             setIsSubmitting(false);
             if (res.success) {
                 setTriggers((prev) => prev.map((row) => (row.id === editing.id ? res.data : row)));
@@ -313,7 +324,7 @@ export function TaskTriggersClient({
             mode: form.mode,
             autoStart: form.autoStart,
             showOnBoard: form.showOnBoard,
-            replayWindowSec: form.replayWindowSec,
+            replayWindowSec,
         };
         const variables = parseVariables(form.variables);
         if (variables.length > 0) input.defaultVariables = variables;
@@ -328,7 +339,7 @@ export function TaskTriggersClient({
         const matcher = formToMatcher(form);
         if (matcher) input.eventMatcher = matcher;
 
-        const res = await createInboundTriggerAction(input);
+        const res = await answerOf(createInboundTriggerAction(input));
         if (!res.success) {
             setIsSubmitting(false);
             toast.error(res.error || t('toast.createFailed'));
@@ -338,8 +349,11 @@ export function TaskTriggersClient({
         // "Enabled" unchecked at create time — the API creates active,
         // so immediately pause (additive: no new create-DTO field).
         if (!form.enabled) {
-            const paused = await pauseInboundTriggerAction(created.id);
+            const paused = await answerOf(pauseInboundTriggerAction(created.id), {
+                canRepeat: true,
+            });
             if (paused.success) created = paused.data;
+            else toast.error(t('toast.toggleFailed'), { description: paused.error });
         }
         setIsSubmitting(false);
         setTriggers((prev) => [created, ...prev]);
@@ -354,7 +368,7 @@ export function TaskTriggersClient({
     const handleGithubForMe = async () => {
         if (presetBusy) return;
         setPresetBusy(true);
-        const res = await createGithubForMeTriggerAction({});
+        const res = await answerOf(createGithubForMeTriggerAction({}));
         setPresetBusy(false);
         if (res.success) {
             setTriggers((prev) => [res.data.trigger, ...prev]);
@@ -377,8 +391,8 @@ export function TaskTriggersClient({
         setBusyId(row.id);
         const res =
             row.status === 'active'
-                ? await pauseInboundTriggerAction(row.id)
-                : await resumeInboundTriggerAction(row.id);
+                ? await answerOf(pauseInboundTriggerAction(row.id), { canRepeat: true })
+                : await answerOf(resumeInboundTriggerAction(row.id), { canRepeat: true });
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.map((r) => (r.id === row.id ? res.data : r)));
@@ -387,13 +401,18 @@ export function TaskTriggersClient({
         }
     };
 
+    const openTrigger = (row: InboundTriggerView) =>
+        router.push(ROUTES.DASHBOARD_TASK_TRIGGER(row.id));
+
     const handleTestFire = async (row: InboundTriggerView) => {
         if (busyId) return;
         setBusyId(row.id);
-        const res = await testFireInboundTriggerAction(row.id);
+        const res = await answerOf(testFireInboundTriggerAction(row.id));
         setBusyId(null);
         if (res.success) {
             toast.success(t('toast.testFired', { title: res.data.taskTitle }));
+        } else if (isLostAnswer(res)) {
+            tellLostStart(res.error, () => openTrigger(row));
         } else {
             toast.error(res.error || t('toast.testFireFailed'));
         }
@@ -402,7 +421,7 @@ export function TaskTriggersClient({
     const handleFireNow = async (row: InboundTriggerView) => {
         if (busyId) return;
         setBusyId(row.id);
-        const res = await fireNowInboundTriggerAction(row.id);
+        const res = await answerOf(fireNowInboundTriggerAction(row.id));
         setBusyId(null);
         if (res.success) {
             // A real fire moved the counters — reflect them without a reload.
@@ -418,6 +437,8 @@ export function TaskTriggersClient({
                 ),
             );
             toast.success(t('toast.fired', { title: res.data.taskTitle }));
+        } else if (isLostAnswer(res)) {
+            tellLostStart(res.error, () => openTrigger(row));
         } else {
             toast.error(res.error || t('toast.fireFailed'));
         }
@@ -426,7 +447,7 @@ export function TaskTriggersClient({
     const handleRotate = async (row: InboundTriggerView) => {
         if (busyId) return;
         setBusyId(row.id);
-        const res = await rotateInboundTriggerSecretAction(row.id);
+        const res = await answerOf(rotateInboundTriggerSecretAction(row.id));
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.map((r) => (r.id === row.id ? res.data.trigger : r)));
@@ -443,7 +464,7 @@ export function TaskTriggersClient({
         // as the Activity-page TriggersManager.
         if (!window.confirm(t('confirmDelete'))) return;
         setBusyId(row.id);
-        const res = await deleteInboundTriggerAction(row.id);
+        const res = await answerOf(deleteInboundTriggerAction(row.id));
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.filter((r) => r.id !== row.id));
@@ -455,9 +476,11 @@ export function TaskTriggersClient({
 
     return (
         <div data-testid="task-triggers">
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('lead')}</p>
-                <div className="flex items-center gap-2">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="min-w-0 flex-1 basis-60 text-xs text-text-muted dark:text-text-muted-dark">
+                    {t('lead')}
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
                     {/* FL-15 P3 (§5.5): the preset beside New trigger. */}
                     <Button
                         size="sm"
@@ -466,23 +489,23 @@ export function TaskTriggersClient({
                         disabled={presetBusy}
                         data-testid="task-triggers-github-for-me"
                     >
-                        {presetBusy ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : null}
+                        {presetBusy ? <Loader2 className="me-1 h-4 w-4 animate-spin" /> : null}
                         {tGithub('preset.button')}
                     </Button>
                     <Button size="sm" onClick={openCreate} data-testid="task-triggers-new">
-                        <Plus className="mr-1 h-4 w-4" />
+                        <Plus className="me-1 h-4 w-4" />
                         {t('new')}
                     </Button>
                 </div>
             </div>
 
             {triggers.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-border py-10 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
+                <p className="rounded-lg border border-dashed border-border px-4 py-10 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
                     {t('empty')}
                 </p>
             ) : (
                 <div className="overflow-x-auto rounded-lg border border-border dark:border-border-dark">
-                    <table className="w-full text-left text-sm">
+                    <table className="w-full text-start text-sm">
                         <thead>
                             <tr className="border-b border-border bg-surface text-xs text-text-muted dark:border-border-dark dark:bg-surface-dark dark:text-text-muted-dark">
                                 <th className="px-4 py-2.5 font-medium">{t('columns.name')}</th>
@@ -492,7 +515,7 @@ export function TaskTriggersClient({
                                 <th className="px-4 py-2.5 font-medium">
                                     {t('columns.lastFired')}
                                 </th>
-                                <th className="px-4 py-2.5 font-medium text-right">
+                                <th className="px-4 py-2.5 font-medium text-end">
                                     {t('columns.fires')}
                                 </th>
                                 <th className="px-4 py-2.5" />
@@ -529,7 +552,10 @@ export function TaskTriggersClient({
                                             ) : null}
                                         </div>
                                         {row.description ? (
-                                            <p className="mt-0.5 max-w-72 truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                            <p
+                                                dir="auto"
+                                                className="mt-0.5 max-w-72 truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                            >
                                                 {row.description}
                                             </p>
                                         ) : null}
@@ -547,7 +573,10 @@ export function TaskTriggersClient({
                                                 : t('mode.task')}
                                         </span>
                                     </td>
-                                    <td className="max-w-56 truncate px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark">
+                                    <td
+                                        dir="auto"
+                                        className="max-w-56 truncate px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark"
+                                    >
                                         {row.taskTemplateSlug ??
                                             row.taskTitleTemplate ??
                                             t('target.default')}
@@ -568,10 +597,10 @@ export function TaskTriggersClient({
                                             t('neverFired')
                                         )}
                                     </td>
-                                    <td className="px-4 py-3 text-right text-xs tabular-nums text-text dark:text-text-dark">
+                                    <td className="px-4 py-3 text-end text-xs tabular-nums text-text dark:text-text-dark">
                                         {row.fireCount}
                                     </td>
-                                    <td className="px-4 py-3 text-right">
+                                    <td className="px-4 py-3 text-end">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger
                                                 aria-label={t('actions.menu')}
@@ -592,30 +621,30 @@ export function TaskTriggersClient({
                                                 <DropdownMenuItem
                                                     onClick={() => handleFireNow(row)}
                                                 >
-                                                    <Play className="mr-2 h-4 w-4" />
+                                                    <Play className="me-2 h-4 w-4" />
                                                     {t('actions.fireNow')}
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem
                                                     onClick={() => handleTestFire(row)}
                                                 >
-                                                    <FlaskConical className="mr-2 h-4 w-4" />
+                                                    <FlaskConical className="me-2 h-4 w-4" />
                                                     {t('actions.testFire')}
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem onClick={() => openEdit(row)}>
-                                                    <Pencil className="mr-2 h-4 w-4" />
+                                                    <Pencil className="me-2 h-4 w-4" />
                                                     {t('actions.edit')}
                                                 </DropdownMenuItem>
                                                 {row.sourceType === 'webhook' ? (
                                                     <DropdownMenuItem
                                                         onClick={() => handleRotate(row)}
                                                     >
-                                                        <RefreshCw className="mr-2 h-4 w-4" />
+                                                        <RefreshCw className="me-2 h-4 w-4" />
                                                         {t('actions.rotate')}
                                                     </DropdownMenuItem>
                                                 ) : null}
                                                 <DropdownMenuSeparator />
                                                 <DropdownMenuItem onClick={() => handleDelete(row)}>
-                                                    <Trash2 className="mr-2 h-4 w-4 text-danger" />
+                                                    <Trash2 className="me-2 h-4 w-4 text-danger" />
                                                     {t('actions.delete')}
                                                 </DropdownMenuItem>
                                             </DropdownMenuContent>
@@ -631,7 +660,7 @@ export function TaskTriggersClient({
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogContent className="max-h-[85vh] overflow-y-auto">
                     <DialogHeader>
-                        <h2 className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
+                        <h2 className="text-lg font-semibold text-text dark:text-text-dark">
                             {editing ? t('editTitle') : t('createTitle')}
                         </h2>
                         <DialogDescription>
@@ -640,7 +669,7 @@ export function TaskTriggersClient({
                     </DialogHeader>
                     <div className="space-y-4">
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.name')}
                             </label>
                             <Input
@@ -652,7 +681,7 @@ export function TaskTriggersClient({
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.description')}
                             </label>
                             <Textarea
@@ -664,7 +693,7 @@ export function TaskTriggersClient({
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.source')}
                             </label>
                             {editing ? (
@@ -765,7 +794,7 @@ export function TaskTriggersClient({
                             </div>
                         ) : null}
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.mode')}
                             </label>
                             {editing ? (
@@ -788,7 +817,7 @@ export function TaskTriggersClient({
                         </div>
                         {form.mode === 'single-task' ? (
                             <div>
-                                <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                                <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                     {t('form.agentPrompt')}
                                 </label>
                                 <Textarea
@@ -805,7 +834,7 @@ export function TaskTriggersClient({
                             </div>
                         ) : null}
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.taskTitle')}
                             </label>
                             <Input
@@ -819,7 +848,7 @@ export function TaskTriggersClient({
                             </p>
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.taskDescription')}
                             </label>
                             <Textarea
@@ -831,7 +860,7 @@ export function TaskTriggersClient({
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.templateSlug')}
                             </label>
                             <Input
@@ -845,7 +874,7 @@ export function TaskTriggersClient({
                             </p>
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.agent')}
                             </label>
                             <Select
@@ -868,10 +897,11 @@ export function TaskTriggersClient({
                             ) : null}
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.variables')}
                             </label>
                             <Textarea
+                                dir="ltr"
                                 value={form.variables}
                                 onChange={(e) => patch({ variables: e.target.value })}
                                 rows={3}
@@ -893,7 +923,7 @@ export function TaskTriggersClient({
                         </div>
                         <div className="grid gap-3 sm:grid-cols-2">
                             <div>
-                                <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                                <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                     {t('form.autoStart')}
                                 </label>
                                 <Select
@@ -908,20 +938,15 @@ export function TaskTriggersClient({
                                 </Select>
                             </div>
                             <div>
-                                <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                                <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                     {t('form.replayWindow')}
                                 </label>
-                                <Input
-                                    type="number"
+                                <NumberInput
                                     min={MIN_TRIGGER_REPLAY_WINDOW_SEC}
                                     max={MAX_TRIGGER_REPLAY_WINDOW_SEC}
-                                    step={1}
-                                    value={String(form.replayWindowSec)}
-                                    onChange={(e) =>
-                                        patch({
-                                            replayWindowSec: Number(e.target.value) || 300,
-                                        })
-                                    }
+                                    isWhole
+                                    value={form.replayWindowSec}
+                                    onChange={(replayWindowSec) => patch({ replayWindowSec })}
                                     aria-invalid={replayWindowInvalid ? true : undefined}
                                     data-testid="task-trigger-form-replay-window"
                                 />
@@ -972,7 +997,7 @@ export function TaskTriggersClient({
                             data-testid="task-trigger-form-submit"
                         >
                             {isSubmitting ? (
-                                <Loader2 className="mr-1 h-4 w-4 animate-spin" />
+                                <Loader2 className="me-1 h-4 w-4 animate-spin" />
                             ) : null}
                             {editing ? t('actions.save') : t('actions.create')}
                         </Button>
@@ -1043,7 +1068,7 @@ function TriggerSecretReveal({ reveal, apiBaseUrl, onClose }: TriggerSecretRevea
         <Dialog open={reveal !== null} onOpenChange={(open) => (!open ? onClose() : undefined)}>
             <DialogContent>
                 <DialogHeader>
-                    <h2 className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
+                    <h2 className="text-lg font-semibold text-text dark:text-text-dark">
                         {t('title')}
                     </h2>
                     <DialogDescription>{t('warning')}</DialogDescription>

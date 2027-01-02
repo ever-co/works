@@ -10,9 +10,11 @@ import {
     Optional,
     ServiceUnavailableException,
 } from '@nestjs/common';
+import { isUUID } from 'class-validator';
 import type { IStoragePlugin } from '@ever-works/plugin';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import type { OrgMemoryGroup, OrgMemoryGroups } from './org-memory-groups.service';
 import { WorkOwnershipService } from './work-ownership.service';
 import { KnowledgeBaseGitMirrorService } from './knowledge-base-git-mirror.service';
 import { KnowledgeBaseBufferExtractorService } from './knowledge-base-buffer-extractor.service';
@@ -20,6 +22,7 @@ import { WorkKnowledgeUpload } from '../entities/work-knowledge-upload.entity';
 import { KbUploadExtractionStatus } from '../entities/kb-types';
 import {
     WorkKnowledgeDocumentRepository,
+    type KbPathOwner,
     type OrgMemoryFacetCount,
 } from '../database/repositories/work-knowledge-document.repository';
 import { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
@@ -40,6 +43,8 @@ import {
     KB_MIRROR_RETIRED_PATHS_KEY,
     KB_MOVE_PATH_PATTERN,
     kbPathParents,
+    kbPathStem,
+    kbSidecarPath,
     nextRetiredPaths,
     retiredPathsOf,
     rewriteKbDocumentLinks,
@@ -50,7 +55,22 @@ import {
     KB_LAST_CONTENT_WRITE_KEY,
     type KbContentWrite,
 } from '../integrations-api/kb-content-provenance';
+import {
+    companyDocumentsForPrompt,
+    fitCompanyDocuments,
+    isCompanyDocument,
+    KB_COMPANY_PROMPT_CLASSES,
+    mergeInheritableDocuments,
+} from './kb-company-documents';
 import { buildKbContextBundle, type KbContextBundle } from './kb-context-bundle';
+import {
+    disabledClasses,
+    inheritanceOf,
+    inheritsClass,
+    type KbInheritance,
+    type KbInheritanceModes,
+} from './kb-inheritance';
+import { whyWithheldFromModels, type KbWithheldReason } from './kb-withheld-documents';
 import type { KbConsolidationMarker } from './memory-consolidation';
 import type { EntityManager } from 'typeorm';
 import { WorkKnowledgeDocument } from '../entities/work-knowledge-document.entity';
@@ -91,6 +111,7 @@ import type {
     KbDocumentClass as KbDocumentClassContract,
     KbDocumentDto,
     KbDocumentHistoryResult,
+    KbInheritanceSettings,
     KbRetrievalTrail,
     KbTagDto,
 } from '@ever-works/contracts';
@@ -203,6 +224,9 @@ interface CreateDocumentInput {
 /** Inserts a create tries when another write takes its free path first (the unique index refuses it). */
 const KB_CREATE_PATH_ATTEMPTS = 3;
 
+export type KbDocumentForModel =
+    { withheld: KbWithheldReason; path: string } | { document: KbDocumentBodyDto };
+
 interface UpdateDocumentInput {
     title?: string;
     description?: string | null;
@@ -271,6 +295,8 @@ interface ListOptions {
      * column is still NULL. Omit for the historical "everything" list.
      */
     reviewState?: KbReviewState;
+    /** Leaves out the documents that a merged one replaced. */
+    excludeSuperseded?: boolean;
     q?: string;
     limit?: number;
     offset?: number;
@@ -296,6 +322,14 @@ export interface OrgMemoryAggregateQuery {
      * documents.
      */
     workIds?: string[];
+    /** Missions and Teams this person may narrow the feed to, with their Works. */
+    groups?: OrgMemoryGroups;
+    /** Whose access decides `canOpen` on the documents of a Work. */
+    readerId?: string;
+    /** Narrows to the Works of these Missions. An id that is not in `groups` matches nothing. */
+    missionIds?: string[];
+    /** Narrows to the Works of these Teams. An id that is not in `groups` matches nothing. */
+    teamIds?: string[];
     q?: string;
     limit?: number;
     offset?: number;
@@ -316,6 +350,12 @@ export interface OrgMemoryDocumentItem {
     workId: string | null;
     /** Display name of the source Work; null for org-scoped documents. */
     workName: string | null;
+    /**
+     * Whether the reader may open the source Work. The feed lists the
+     * documents of every Work of the org, also of those they are no member of.
+     * Absent for org-scoped documents and when no reader was given.
+     */
+    canOpen?: boolean;
     class: KbDocumentClass;
     status: KbDocumentStatus;
     source: KbDocumentSource;
@@ -351,6 +391,8 @@ export interface OrgMemoryAggregateResult {
     facets: {
         types: OrgMemoryFacet[];
         works: OrgMemoryFacet[];
+        missions: OrgMemoryFacet[];
+        teams: OrgMemoryFacet[];
         statuses: OrgMemoryFacet[];
         sources: OrgMemoryFacet[];
     };
@@ -707,10 +749,9 @@ export class KnowledgeBaseService {
      *
      * NOT called from the per-Work `createDocument` / `updateDocument`
      * / `deleteDocument` paths — those only touch `workId !== null`
-     * rows and use the existing `enqueueMirror` per-Work fanout. The
-     * single producer on develop today is `createOrgDocument`;
-     * `updateOrgDocument` / `deleteOrgDocument` are tracked as
-     * follow-up rows (37e) since those service methods don't yet exist.
+     * rows and use the existing `enqueueMirror` per-Work fanout. Its
+     * producers are the organization writes: create, edit, accept, archive,
+     * restore and delete.
      */
     private async enqueueOrgOverlayFanout(
         organizationId: string,
@@ -834,6 +875,7 @@ export class KnowledgeBaseService {
                 locked: opts.locked,
                 language: opts.language,
                 reviewState: opts.reviewState,
+                excludeSuperseded: opts.excludeSuperseded,
                 q: undefined,
                 limit: opts.limit,
                 offset: opts.offset,
@@ -860,6 +902,7 @@ export class KnowledgeBaseService {
                 locked: opts.locked,
                 language: opts.language,
                 reviewState: opts.reviewState,
+                excludeSuperseded: opts.excludeSuperseded,
                 q: trimmedQ,
                 searchBody: opts.searchBody,
                 limit: fusionLimit,
@@ -927,6 +970,7 @@ export class KnowledgeBaseService {
         // semantic leg.
         const filtered = materialized.filter((d) => {
             if (opts.reviewState && !this.matchesReviewState(d, opts.reviewState)) return false;
+            if (opts.excludeSuperseded && d.consolidation?.state === 'superseded') return false;
             if (classFilter && !classFilter.includes(d.kbDocumentClass)) return false;
             if (opts.sources && opts.sources.length > 0 && !opts.sources.includes(d.source)) {
                 return false;
@@ -978,6 +1022,24 @@ export class KnowledgeBaseService {
         }
 
         return this.toBodyDto(doc);
+    }
+
+    /** Like {@link getDocument}, for a model: a document it must not read comes without its text. */
+    async getDocumentForModel(
+        workId: string,
+        idOrPath: string,
+        userId: string,
+    ): Promise<KbDocumentForModel> {
+        await this.ownershipService.ensureCanView(workId, userId);
+
+        const doc = await this.documentRepository.findByWorkOrPath(workId, idOrPath);
+        if (!doc) {
+            throw new NotFoundException(`KB document not found: ${idOrPath}`);
+        }
+
+        const withheld = whyWithheldFromModels(doc);
+        if (withheld) return { withheld, path: doc.path };
+        return { document: this.toBodyDto(doc) };
     }
 
     /**
@@ -1074,7 +1136,10 @@ export class KnowledgeBaseService {
      * Spec §15.4 priority:
      *   1. `alwaysInjected` — all `active` docs whose class is in the
      *      default `KB_ALWAYS_INJECTED_CLASSES` whitelist (brand /
-     *      legal / style / glossary). Per-Work `classFilters` override
+     *      legal / style / glossary), then the `legal` and `style` docs
+     *      the Work inherits from its organization. The Work's
+     *      `kbConfig.inheritance` can leave out the organization's
+     *      docs of a class, or the class. Per-Work `classFilters` override
      *      is a row 41 (budget gauge) concern; for now we use the
      *      constant whitelist directly.
      *   2. `queryRetrieved` — docs underlying the top RRF-fused chunks
@@ -1113,9 +1178,15 @@ export class KnowledgeBaseService {
              * surfaces, demoted and labelled historical.
              */
             excludeArchived?: boolean;
+            /**
+             * Documents to read whatever the query finds, ahead of its hits. An id that is not an
+             * accepted document of this Work is left out.
+             */
+            documentIds?: readonly string[];
         } = {},
     ): Promise<KbContextBundle> {
-        const alwaysInjected = await this.fetchAlwaysInjectedDocs(workId);
+        const inheritance = await this.inheritanceOfWork(workId);
+        const alwaysInjected = await this.fetchAlwaysInjectedDocs(workId, inheritance);
 
         // M5 — the Work's ACCEPTED decisions ride along on every bundle,
         // rendered in their own labelled `<kb>` section (status-prefixed)
@@ -1126,20 +1197,29 @@ export class KnowledgeBaseService {
         const decisions = await this.fetchAcceptedDecisionDocs(workId);
 
         const trimmedQuery = opts.query?.trim() ?? '';
-        const queryRetrieved =
+        const found =
             trimmedQuery.length > 0
                 ? await this.fetchQueryRetrievedDocs(workId, trimmedQuery, opts.limit ?? 8, {
                       excludeArchived: opts.excludeArchived,
+                      excludeClasses: disabledClasses(inheritance),
                   })
                 : [];
+        const named = await this.fetchNamedDocs(workId, opts.documentIds ?? []);
+        const namedIds = new Set(named.map((doc) => doc.id));
+        const queryRetrieved = [...named, ...found.filter((doc) => !namedIds.has(doc.id))];
 
         // Memory upgrades M10 — record what we just injected, for which
         // question. Fire-and-forget by construction: `logRetrieval`
         // swallows everything, so the eval loop can never slow down or
         // fail a prompt assembly.
+        //
+        // Without the organization's documents: every prompt of every Work carries them, so one
+        // published disclaimer would make each question count as answered, and it would head the
+        // list of documents nobody cites.
+        const injected = [...alwaysInjected, ...decisions, ...queryRetrieved];
         void this.logRetrieval(workId, {
             query: trimmedQuery.length > 0 ? trimmedQuery : null,
-            documents: [...alwaysInjected, ...decisions, ...queryRetrieved],
+            documents: injected.filter((doc) => !isCompanyDocument(doc)),
             consumerKind: opts.consumerKind ?? null,
         });
 
@@ -1244,10 +1324,14 @@ export class KnowledgeBaseService {
 
     /**
      * Helper for `resolveContext` — fetch the default always-injected
-     * KB documents for a Work. Returns a materialized body DTO list so
+     * KB documents for a Work: its own, then those of its organization. Returns a materialized body DTO list so
      * `formatKbContext` can render each entry directly.
      */
-    private async fetchAlwaysInjectedDocs(workId: string): Promise<KbDocumentBodyDto[]> {
+    private async fetchAlwaysInjectedDocs(
+        workId: string,
+        inheritance: KbInheritance,
+    ): Promise<KbDocumentBodyDto[]> {
+        const withheldClasses = disabledClasses(inheritance);
         const { items } = await this.documentRepository.list({
             workId,
             classes: [...KB_ALWAYS_INJECTED_CLASSES],
@@ -1264,10 +1348,40 @@ export class KnowledgeBaseService {
         // from injection until a human accepts them: nothing an agent
         // wrote teaches other agents before review (the double-learning
         // circuit breaker).
-        return items
+        const ownDocuments = items
             .filter((d) => d.consolidation?.state !== 'superseded')
             .filter((d) => d.reviewState !== KbReviewState.PROPOSED)
-            .map((d) => this.toBodyDto(d));
+            .filter((d) => !withheldClasses.includes(d.kbDocumentClass));
+        const companyDocuments = await this.fetchCompanyDocs(workId, inheritance, ownDocuments);
+        return [
+            ...ownDocuments.map((d) => this.toBodyDto(d)),
+            ...fitCompanyDocuments(companyDocuments.map((d) => this.toBodyDto(d))),
+        ];
+    }
+
+    /**
+     * The `legal` and `style` documents the Work inherits. The organization is the one of the Work's
+     * own row, never one a caller names.
+     */
+    private async fetchCompanyDocs(
+        workId: string,
+        inheritance: KbInheritance,
+        ownDocuments: WorkKnowledgeDocument[],
+    ): Promise<WorkKnowledgeDocument[]> {
+        const { organizationId } = inheritance;
+        const classes = KB_COMPANY_PROMPT_CLASSES.filter((c) => inheritsClass(inheritance, c));
+        if (!organizationId || classes.length === 0) return [];
+
+        const published = await this.documentRepository.listInheritableForOrg(
+            organizationId,
+            classes,
+        );
+        if (published.length === 0) return [];
+
+        const workVersions = await this.documentRepository.listWorkOverridesForClasses(workId, [
+            ...KB_ORG_INHERITABLE_CLASSES,
+        ]);
+        return companyDocumentsForPrompt(published, workVersions, ownDocuments);
     }
 
     /**
@@ -1295,6 +1409,21 @@ export class KnowledgeBaseService {
             .map((d) => this.toBodyDto(d));
     }
 
+    /** The accepted documents of this Work among `documentIds`, in the order they were named. */
+    private async fetchNamedDocs(
+        workId: string,
+        documentIds: readonly string[],
+    ): Promise<KbDocumentBodyDto[]> {
+        const named: KbDocumentBodyDto[] = [];
+        for (const documentId of documentIds) {
+            const doc = await this.documentRepository.findById(workId, documentId);
+            const isActive = doc?.status === KbDocumentStatus.ACTIVE;
+            const isAccepted = doc?.reviewState !== KbReviewState.PROPOSED;
+            if (doc && isActive && isAccepted) named.push(this.toBodyDto(doc));
+        }
+        return named;
+    }
+
     /**
      * Helper for `resolveContext` — run semantic retrieval, dedupe to
      * unique document IDs, and materialize each as a body DTO.
@@ -1307,7 +1436,7 @@ export class KnowledgeBaseService {
         workId: string,
         query: string,
         limit: number,
-        opts: { excludeArchived?: boolean } = {},
+        opts: { excludeArchived?: boolean; excludeClasses?: readonly KbDocumentClass[] } = {},
     ): Promise<KbDocumentBodyDto[]> {
         // Over-fetch chunk hits: supersession substitution below can
         // CONVERGE several hits onto one survivor (and dead chains drop
@@ -1337,6 +1466,7 @@ export class KnowledgeBaseService {
             // context (a decision archived through the review action relies
             // on that), exactly as before the library existed.
             if (opts.excludeArchived === true && doc.status === KbDocumentStatus.ARCHIVED) continue;
+            if (opts.excludeClasses?.includes(doc.kbDocumentClass)) continue;
             // M7 — unreviewed (`proposed`) docs never reach a prompt, not
             // even via a direct semantic hit. They stay retrievable through
             // the normal list/get endpoints (the review queue), only the
@@ -1479,18 +1609,7 @@ export class KnowledgeBaseService {
         // input boundary so a bad row never lands in the DB. The mirror
         // service repeats the check defense-in-depth.
         KnowledgeBaseGitMirrorService.validateRelativeKbPath(input.path);
-        // A `.` or empty segment (`brand/./x.md`, `brand//x.md`, a trailing
-        // `/`) is stored as written, but the git mirror writes it at the
-        // normalized path: the path checks below would look at one path and
-        // the file land at another. A move refuses them too (the move pattern).
-        if (input.path.split('/').some((segment) => segment === '' || segment === '.')) {
-            throw new BadRequestException({
-                statusCode: 400,
-                error: 'Bad Request',
-                code: 'KbPathInvalid',
-                message: `A document path cannot have an empty or "." segment: ${input.path}`,
-            });
-        }
+        this.assertNoEmptySegment(input.path);
 
         const slug = this.slugFromPath(input.path);
         let path = await this.resolvePathCollision(input.workId, input.path, {
@@ -1611,6 +1730,7 @@ export class KnowledgeBaseService {
         // checks the base fingerprint against that row again.
         const updated = await this.writeAtRevision(workId, docId, existing, (row) => {
             this.assertBaseContent(row, options.baseContentHash);
+            this.assertAdditionsOnlyKept(row, input.body);
             return this.contentPatch(row, userId, input);
         });
 
@@ -1742,7 +1862,7 @@ export class KnowledgeBaseService {
         await this.assertMoveKeepsOrgInheritance(workId, oldPath, newPath);
 
         const linking = await this.findLinkingDocuments(workId, docId, oldPath, newPath);
-        const lockedLinking = linking.filter((doc) => this.isFullyLocked(doc));
+        const lockedLinking = linking.filter((doc) => this.isTextLocked(doc));
         if (lockedLinking.length > 0) {
             const names = lockedLinking
                 .slice(0, 5)
@@ -1798,6 +1918,12 @@ export class KnowledgeBaseService {
                 const before = this.bodyOf(row);
                 const { body } = rewriteKbDocumentLinks(before, { workId, oldPath, newPath });
                 self.rewrote = body !== before;
+                if (self.rewrote) {
+                    this.refuseUnderAdditionsLock(
+                        row,
+                        'renaming it would rewrite the links it has to itself',
+                    );
+                }
                 const content = this.revisionPatch(row, {
                     title: row.title,
                     description: row.description,
@@ -1852,6 +1978,10 @@ export class KnowledgeBaseService {
                 }
                 if (this.isFullyLocked(fresh)) {
                     skip(fresh, 'The document is fully locked.');
+                    continue;
+                }
+                if (this.isLockedForAdditions(fresh)) {
+                    skip(fresh, 'The document is locked for additions only.');
                     continue;
                 }
                 // Whether the round that ended the write had links to rewrite (a
@@ -1961,6 +2091,53 @@ export class KnowledgeBaseService {
         return row.kbDocumentClass === KbDocumentClass.DECISION ? { decision: null } : {};
     }
 
+    /**
+     * A `.` or empty segment (`brand/./x.md`, `brand//x.md`, a trailing `/`)
+     * is stored as written, but the git mirror writes it at the normalized
+     * path: the path checks of a create would look at one path and the file
+     * land at another. A move refuses them too (the move pattern).
+     */
+    private assertNoEmptySegment(path: string): void {
+        const segments = path.split('/');
+        if (!segments.some((segment) => segment === '' || segment === '.')) return;
+        throw new BadRequestException({
+            statusCode: 400,
+            error: 'Bad Request',
+            code: 'KbPathInvalid',
+            message: `A document path cannot have an empty or "." segment: ${path}`,
+        });
+    }
+
+    /**
+     * The document whose metadata file in the git mirror would be the one of
+     * `path` too (`brand/voice.md` and `brand/voice.txt` both keep theirs in
+     * `brand/voice.yml`), or `null`.
+     */
+    private async findSidecarClash(
+        owner: KbPathOwner,
+        path: string,
+        excludeId?: string,
+    ): Promise<string | null> {
+        const sidecar = kbSidecarPath(path);
+        const candidates = await this.documentRepository.findPathsWithStem(
+            owner,
+            kbPathStem(path),
+            excludeId,
+        );
+        return candidates.find((candidate) => kbSidecarPath(candidate) === sidecar) ?? null;
+    }
+
+    /** 409 `KbPathTaken`: the document at `clash` has the metadata file `path` would need. */
+    private sidecarTakenError(path: string, clash: string): ConflictException {
+        return new ConflictException({
+            statusCode: 409,
+            error: 'Conflict',
+            code: 'KbPathTaken',
+            message: `${clash} already uses the file name ${kbSidecarPath(path)} for its details; choose another name than ${path}.`,
+            path: clash,
+        });
+    }
+
     /** 409 `KbPathTaken`: another document of the Work is at `path`. */
     private pathTakenError(path: string): ConflictException {
         return new ConflictException({
@@ -1993,6 +2170,8 @@ export class KnowledgeBaseService {
             docId,
         );
         if (clash) throw this.pathNestingError(newPath, clash);
+        const sameSidecar = await this.findSidecarClash(workId, newPath, docId);
+        if (sameSidecar) throw this.sidecarTakenError(newPath, sameSidecar);
     }
 
     /**
@@ -2142,6 +2321,42 @@ export class KnowledgeBaseService {
         return doc.locked && doc.lockMode === KbLockMode.FULL;
     }
 
+    private isLockedForAdditions(doc: WorkKnowledgeDocument): boolean {
+        return doc.locked && doc.lockMode === KbLockMode.ADDITIONS_ONLY;
+    }
+
+    /** Either lock: the document's existing text cannot be rewritten. */
+    private isTextLocked(doc: WorkKnowledgeDocument): boolean {
+        if (this.isFullyLocked(doc)) return true;
+        return this.isLockedForAdditions(doc);
+    }
+
+    /**
+     * 403 when `row` is locked for additions and `nextBody` changes its
+     * existing text. An addition is text after the existing body; only the
+     * whitespace at its very end may change, as an editor adding a line does.
+     */
+    private assertAdditionsOnlyKept(
+        row: WorkKnowledgeDocument,
+        nextBody: string | undefined,
+    ): void {
+        if (nextBody === undefined) return;
+        if (!this.isLockedForAdditions(row)) return;
+        const existingText = this.bodyOf(row).trimEnd();
+        if (nextBody.startsWith(existingText)) return;
+        throw lockedException(
+            `KB document is locked (mode=additions-only): its existing text cannot change. Keep it as it is and add new text after it, or unlock the document first: ${row.path}`,
+        );
+    }
+
+    /** 403 for a write an additions-only lock refuses whatever the text: `consequence` says why. */
+    private refuseUnderAdditionsLock(doc: WorkKnowledgeDocument, consequence: string): void {
+        if (!this.isLockedForAdditions(doc)) return;
+        throw lockedException(
+            `KB document is locked (mode=additions-only): ${consequence}. Unlock it first: ${doc.path}`,
+        );
+    }
+
     /**
      * Memory upgrades M7 — derive the review state for a freshly created
      * document. Explicit input wins; otherwise agent-authored docs are
@@ -2173,8 +2388,10 @@ export class KnowledgeBaseService {
      * writes degrades to a dangling forward-pointer on the survivor
      * (benign), never to a superseded doc without its replacement.
      *
-     * Accepting a `proposed` decision also flips `reviewState` to
-     * `accepted` — an explicit status acceptance IS the human review.
+     * Accepting or superseding a `proposed` decision also flips
+     * `reviewState` to `accepted`: that explicit choice IS the human
+     * review, so the document leaves the review queue. A superseded
+     * decision still stays out of default context injection.
      */
     async transitionDecisionStatus(
         workId: string,
@@ -2244,7 +2461,9 @@ export class KnowledgeBaseService {
         }
 
         const patch: Partial<WorkKnowledgeDocument> = { decision, updatedById: userId };
-        if (current === KbDecisionStatus.PROPOSED && next === KbDecisionStatus.ACCEPTED) {
+        const settlesProposal =
+            next === KbDecisionStatus.ACCEPTED || next === KbDecisionStatus.SUPERSEDED;
+        if (current === KbDecisionStatus.PROPOSED && settlesProposal) {
             patch.reviewState = KbReviewState.ACCEPTED;
         }
 
@@ -2408,7 +2627,8 @@ export class KnowledgeBaseService {
      *
      * The inverse of {@link archiveDocument}. NOT `restoreDocumentFromHistory`
      * (that one restores a body from an old commit). Flips `status` back to
-     * `active`, clears the archive bookkeeping, and leaves the folder, the
+     * what it was (`active` when nothing is noted), clears the archive
+     * bookkeeping, and leaves the folder, the
      * version history and everyone's read state exactly as they were. The
      * document returns to the folder it was archived from; when that folder
      * was deleted meanwhile the folder column is already `NULL`, so it lands
@@ -2473,6 +2693,7 @@ export class KnowledgeBaseService {
             throw new NotFoundException(`KB document not found: ${docId}`);
         }
         this.assertNotLockedFull(existing);
+        this.refuseUnderAdditionsLock(existing, 'deleting it would remove its existing text');
 
         // EW-642 slice 2 — wipe the chunk set from the resolved vector
         // store + the coordinate row BEFORE the DB delete. Doing it
@@ -2618,6 +2839,10 @@ export class KnowledgeBaseService {
             throw new NotFoundException(`KB document not found: ${docId}`);
         }
         this.assertNotLockedFull(existing);
+        this.refuseUnderAdditionsLock(
+            existing,
+            'restoring an earlier version would replace its existing text',
+        );
 
         const result = await this.mirrorService.restoreDocumentFromGit(workId, docId, commitSha);
         if (!result.restored) {
@@ -3036,6 +3261,15 @@ export class KnowledgeBaseService {
             );
         }
 
+        // The mirror writes the document to one file per path in every Work, the
+        // same as a Work's own documents: a path another document of the
+        // Organization uses would replace that document's text there.
+        KnowledgeBaseGitMirrorService.validateRelativeKbPath(input.path, {
+            requireClassFolder: false,
+        });
+        this.assertNoEmptySegment(input.path);
+        const path = await this.resolvePathCollision({ organizationId }, input.path);
+
         const slug = this.slugFromPath(input.path);
         const body = input.body ?? '';
         const wordCount = this.countWords(body);
@@ -3044,7 +3278,7 @@ export class KnowledgeBaseService {
         const doc = await this.insertDocument(options.withinCreate, {
             workId: null,
             organizationId,
-            path: input.path,
+            path,
             slug,
             title: input.title,
             description: input.description ?? null,
@@ -3097,7 +3331,8 @@ export class KnowledgeBaseService {
         // into every Work repository: a `proposed` one (machine-written,
         // review-gated) is materialized when a person accepts it
         // (`acceptOrgDocument` runs the same fanout).
-        if (isInheritable && doc.reviewState !== KbReviewState.PROPOSED) {
+        const isPublished = doc.status === KbDocumentStatus.ACTIVE;
+        if (isInheritable && isPublished && doc.reviewState !== KbReviewState.PROPOSED) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 doc.id,
@@ -3112,9 +3347,119 @@ export class KnowledgeBaseService {
     }
 
     /**
+     * One document of the Organization, by id or by path, whatever its class
+     * and status. `null` when the Organization has none there. Authorization
+     * (Organization membership) is the caller's, as for {@link listOrgDocuments}.
+     */
+    async getOrgDocument(
+        organizationId: string,
+        idOrPath: string,
+    ): Promise<KbDocumentBodyDto | null> {
+        const doc = isUUID(idOrPath)
+            ? await this.documentRepository.findOrgById(organizationId, idOrPath)
+            : await this.documentRepository.findOrgByPath(organizationId, idOrPath);
+        return doc ? this.toBodyDto(doc) : null;
+    }
+
+    /**
+     * The app's edit of an organization document: {@link updateOrgDocument}
+     * for its content, while a `status` that archives or restores it goes
+     * through {@link archiveOrgDocument} / {@link unarchiveOrgDocument}, which
+     * keep who did it and when.
+     *
+     * The order gives every Work's repository one run at most: a document is
+     * archived before its content changes, and restored after.
+     */
+    async editOrgDocument(
+        organizationId: string,
+        docId: string,
+        userId: string,
+        input: UpdateDocumentInput,
+        options: { readonly baseContentHash?: string } = {},
+    ): Promise<KbDocumentBodyDto | null> {
+        const existing = await this.documentRepository.findOrgById(organizationId, docId);
+        if (!existing) return null;
+
+        const { status, ...content } = input;
+        const isArchived = existing.status === KbDocumentStatus.ARCHIVED;
+        const archives = status === KbDocumentStatus.ARCHIVED;
+        const restores = isArchived && status !== undefined && !archives;
+        const movesStatus = archives || restores;
+        const edit: UpdateDocumentInput = movesStatus ? content : input;
+        const hasEdit = Object.values(edit).some((value) => value !== undefined);
+
+        // Before anything is written: a refused edit must not leave the
+        // document archived.
+        if (hasEdit || movesStatus) this.assertNotLockedFull(existing);
+        if (hasEdit) {
+            this.assertBaseContent(existing, options.baseContentHash);
+            this.assertAdditionsOnlyKept(existing, edit.body);
+        }
+        if (archives) await this.archiveOrgDocument(organizationId, docId, userId);
+        if (hasEdit) {
+            await this.updateOrgDocument(organizationId, docId, userId, edit, options);
+        }
+        if (restores) {
+            const restored = await this.unarchiveOrgDocument(organizationId, docId, userId);
+            const isAsAsked = restored?.document.status === status;
+            if (!isAsAsked) {
+                await this.updateOrgDocument(organizationId, docId, userId, { status });
+            }
+        }
+        return this.getOrgDocument(organizationId, docId);
+    }
+
+    /**
+     * Delete an organization document for good. The Work twin is
+     * {@link deleteDocument}, with one step less: an organization document is
+     * never embedded, so the search index holds nothing of it. The copy in the
+     * repository of every Work goes away; a Work's own document at the same
+     * path (its override) is another row and stays.
+     *
+     * Authorization (organization admin) is the caller's, as for
+     * {@link createOrgDocument}. `false` when the document is not this
+     * organization's.
+     */
+    async deleteOrgDocument(
+        organizationId: string,
+        docId: string,
+        userId: string,
+    ): Promise<boolean> {
+        const existing = await this.documentRepository.findOrgById(organizationId, docId);
+        if (!existing) return false;
+        this.assertNotLockedFull(existing);
+        this.refuseUnderAdditionsLock(existing, 'deleting it would remove its existing text');
+
+        const tombstone = await this.kbDocumentTombstone(docId);
+        await this.documentRepository.delete(docId);
+        await this.recordKbDocumentDeleted(docId, tombstone);
+        await this.recordDocumentActivity(
+            userId,
+            ActivityActionType.KB_DOCUMENT_DELETED,
+            `Deleted knowledge document ${existing.title}`,
+            existing,
+            { path: existing.path, class: existing.kbDocumentClass },
+        );
+
+        const isInheritable = (
+            KB_ORG_INHERITABLE_CLASSES as ReadonlyArray<KbDocumentClass>
+        ).includes(existing.kbDocumentClass);
+        if (isInheritable) {
+            await this.enqueueOrgOverlayFanout(
+                organizationId,
+                existing.id,
+                'delete',
+                existing.path,
+                existing.kbDocumentClass,
+            );
+        }
+        return true;
+    }
+
+    /**
      * EW-P3-2 — edit an organization document (the integration `PATCH
-     * /kb/documents/:id` of an organization-scoped document; the app edits
-     * organization knowledge through review and consolidation). The Work
+     * /kb/documents/:id` of an organization-scoped document, and the app
+     * through {@link editOrgDocument}). The Work
      * twin is {@link updateDocument}: content, fingerprint and revision land in
      * one compare-and-set on the revision the patch is computed from, a
      * fully locked document refuses, and an inheritable class re-runs the
@@ -3129,6 +3474,8 @@ export class KnowledgeBaseService {
         docId: string,
         userId: string,
         input: UpdateDocumentInput,
+        /** The body the edit was made on, as in {@link updateDocument}: 409 when it changed since. */
+        options: { readonly baseContentHash?: string } = {},
     ): Promise<KbDocumentBodyDto | null> {
         const existing = await this.documentRepository.findOrgById(organizationId, docId);
         if (!existing) return null;
@@ -3144,7 +3491,11 @@ export class KnowledgeBaseService {
             null,
             docId,
             existing,
-            (row) => this.contentPatch(row, userId, input),
+            (row) => {
+                this.assertBaseContent(row, options.baseContentHash);
+                this.assertAdditionsOnlyKept(row, input.body);
+                return this.contentPatch(row, userId, input);
+            },
             () => this.documentRepository.findOrgById(organizationId, docId),
         );
         await this.recordDocumentUpdated(userId, existing, updated, input);
@@ -3158,11 +3509,9 @@ export class KnowledgeBaseService {
         // Works-security lane 3a — an edit that left the document `proposed`
         // (review-gated) is not copied into the Work repositories; the last
         // accepted copy stays until a person accepts the new one.
-        if (
-            isInheritable &&
-            updated.status !== KbDocumentStatus.ARCHIVED &&
-            updated.reviewState !== KbReviewState.PROPOSED
-        ) {
+        const isPublished = updated.status === KbDocumentStatus.ACTIVE;
+        const isWithdrawn = existing.status === KbDocumentStatus.ACTIVE && !isPublished;
+        if (isInheritable && isPublished && updated.reviewState !== KbReviewState.PROPOSED) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,
@@ -3170,8 +3519,9 @@ export class KnowledgeBaseService {
                 updated.path,
                 updated.kbDocumentClass,
             );
-        } else if (wasInheritable && !isInheritable) {
-            // Re-classed out of the inheritable set: take the overlay back.
+        } else if (wasInheritable && (!isInheritable || isWithdrawn)) {
+            // Re-classed out of the inheritable set, or no longer active (a
+            // Work inherits active documents only): take the overlay back.
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,
@@ -3281,10 +3631,14 @@ export class KnowledgeBaseService {
             KB_ORG_INHERITABLE_CLASSES as ReadonlyArray<KbDocumentClass>
         ).includes(existing.kbDocumentClass);
 
-        const updated = await this.documentRepository.update(docId, {
+        const patch: Partial<WorkKnowledgeDocument> = {
             status: KbDocumentStatus.ARCHIVED,
             updatedById: userId,
-        });
+        };
+        if (this.needsArchiveNote(existing, KbDocumentStatus.ARCHIVED)) {
+            patch.metadata = this.withArchivedFrom(existing, KbDocumentStatus.ARCHIVED);
+        }
+        const updated = await this.documentRepository.update(docId, patch);
         if (!updated) return null;
 
         // Retract the overlay for every inheritable document, whatever
@@ -3417,7 +3771,8 @@ export class KnowledgeBaseService {
     /**
      * Knowledge library — restore an archived organization document.
      *
-     * Flips `status` back to `active`, clears the archive bookkeeping, and
+     * Flips `status` back to what it was (`active` when nothing is noted),
+     * clears the archive bookkeeping, and
      * re-runs the overlay fanout for an inheritable class (the counterpart
      * of the retraction archive performed). `reviewState` is untouched, so a
      * still-`proposed` document stays withheld from context injection.
@@ -3441,11 +3796,11 @@ export class KnowledgeBaseService {
         });
         if (!updated) return null;
 
-        if (
-            (KB_ORG_INHERITABLE_CLASSES as ReadonlyArray<KbDocumentClass>).includes(
-                updated.kbDocumentClass,
-            )
-        ) {
+        const isInheritable = (
+            KB_ORG_INHERITABLE_CLASSES as ReadonlyArray<KbDocumentClass>
+        ).includes(updated.kbDocumentClass);
+        // A draft goes into no Work's repository, restored or new.
+        if (isInheritable && updated.status !== KbDocumentStatus.DRAFT) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,
@@ -3516,16 +3871,23 @@ export class KnowledgeBaseService {
         const allWorkIds = workRows.map((w) => w.id);
         const workNameById = new Map(workRows.map((w) => [w.id, w.name]));
 
-        // Work facet selection: intersect with the org's own Work ids so a
-        // caller-supplied id outside the org can never widen the scope.
-        const hasWorkFilter = !!query.workIds && query.workIds.length > 0;
-        const selectedWorkIds = hasWorkFilter ? new Set(query.workIds) : null;
-        const scopedWorkIds = selectedWorkIds
-            ? allWorkIds.filter((id) => selectedWorkIds.has(id))
-            : allWorkIds;
-        // A specific-Work selection is about Work documents — drop the
+        // Work, Mission and Team selections each name a set of Works, and a
+        // document has to be in every set that was chosen. Starting from the
+        // org's own Work ids means a caller-supplied id outside the org can
+        // never widen the scope.
+        const missionGroups = query.groups?.missions ?? [];
+        const teamGroups = query.groups?.teams ?? [];
+        const chosenWorkSets = [
+            this.chosenWorks(query.workIds),
+            this.worksOfChosenGroups(missionGroups, query.missionIds),
+            this.worksOfChosenGroups(teamGroups, query.teamIds),
+        ].filter((works) => works !== null);
+        const scopedWorkIds = allWorkIds.filter((id) =>
+            chosenWorkSets.every((works) => works.has(id)),
+        );
+        // A selection of Works is about Work documents — drop the
         // org-level rows in that case.
-        const includeOrgScoped = !hasWorkFilter;
+        const includeOrgScoped = chosenWorkSets.length === 0;
 
         // Facets are computed over the FULL org scope (+ q) so chip counts
         // stay stable as the user toggles selections. The org is always in
@@ -3563,10 +3925,15 @@ export class KnowledgeBaseService {
               })
             : Promise.resolve({ items: [], total: 0 });
 
-        const [{ items, total }, facets, indexedTotal] = await Promise.all([
+        const openableWorksPromise = query.readerId
+            ? this.ownershipService.viewableWorkIds(scopedWorkIds, query.readerId)
+            : null;
+
+        const [{ items, total }, facets, indexedTotal, openableWorks] = await Promise.all([
             listPromise,
             facetsPromise,
             indexedTotalPromise,
+            openableWorksPromise,
         ]);
 
         const documents: OrgMemoryDocumentItem[] = items.map((d) => ({
@@ -3576,6 +3943,7 @@ export class KnowledgeBaseService {
             path: d.path,
             workId: d.workId ?? null,
             workName: d.workId ? (workNameById.get(d.workId) ?? null) : null,
+            canOpen: d.workId ? openableWorks?.has(d.workId) : undefined,
             class: d.kbDocumentClass,
             status: d.status,
             source: d.source,
@@ -3596,10 +3964,46 @@ export class KnowledgeBaseService {
                     label: workNameById.get(f.value) ?? f.value,
                     count: f.count,
                 })),
+                missions: this.groupFacets(missionGroups, facets.works, query.missionIds),
+                teams: this.groupFacets(teamGroups, facets.works, query.teamIds),
                 statuses: this.labelFacets(facets.statuses),
                 sources: this.labelFacets(facets.sources),
             },
         };
+    }
+
+    /** The chosen Works, or `null` when nothing was chosen and every Work counts. */
+    private chosenWorks(workIds?: string[]): Set<string> | null {
+        if (!workIds || workIds.length === 0) return null;
+        return new Set(workIds);
+    }
+
+    private worksOfChosenGroups(
+        groups: OrgMemoryGroup[],
+        chosenIds?: string[],
+    ): Set<string> | null {
+        if (!chosenIds || chosenIds.length === 0) return null;
+        const chosen = groups.filter((group) => chosenIds.includes(group.id));
+        return new Set(chosen.flatMap((group) => group.workIds));
+    }
+
+    /**
+     * One bucket per Mission or Team, counted over the documents of its Works. A
+     * chosen one stays listed at zero, so the person can always take it off again.
+     */
+    private groupFacets(
+        groups: OrgMemoryGroup[],
+        workBuckets: OrgMemoryFacetCount[],
+        chosenIds: string[] = [],
+    ): OrgMemoryFacet[] {
+        const countByWork = new Map(workBuckets.map((bucket) => [bucket.value, bucket.count]));
+        return groups
+            .map((group) => ({
+                value: group.id,
+                label: group.label,
+                count: group.workIds.reduce((sum, id) => sum + (countByWork.get(id) ?? 0), 0),
+            }))
+            .filter((facet) => facet.count > 0 || chosenIds.includes(facet.value));
     }
 
     /** Map `{ value, count }` buckets to `{ value, label, count }` (label = value). */
@@ -3620,13 +4024,17 @@ export class KnowledgeBaseService {
             return [];
         }
 
+        const inheritance = await this.inheritanceOfWork(workId);
+        const inheritedClasses = targetClasses.filter((c) => inheritsClass(inheritance, c));
+        const withheldClasses = disabledClasses(inheritance);
+
         const orgDocs = organizationId
-            ? await this.documentRepository.listInheritableForOrg(organizationId, targetClasses)
+            ? await this.documentRepository.listInheritableForOrg(organizationId, inheritedClasses)
             : [];
 
         const workOverrides = await this.documentRepository.listWorkOverridesForClasses(
             workId,
-            targetClasses,
+            targetClasses.filter((c) => !withheldClasses.includes(c)),
         );
 
         // Withhold anything still awaiting review.
@@ -3648,21 +4056,105 @@ export class KnowledgeBaseService {
         // Only an explicit 'proposed' is withheld: `reviewState` is null on
         // every document predating the review gate, and the repository's own
         // accepted-filter already treats NULL as accepted.
-        const awaitingReview = (d: WorkKnowledgeDocument): boolean =>
-            (d.reviewState as string | null | undefined) === 'proposed';
+        return mergeInheritableDocuments(orgDocs, workOverrides).map((d) => this.toDto(d));
+    }
 
-        // Build a map keyed by path with Work overriding org.
-        const byPath = new Map<string, WorkKnowledgeDocument>();
-        for (const d of orgDocs) {
-            if (awaitingReview(d)) continue;
-            byPath.set(d.path, d);
-        }
-        for (const d of workOverrides) {
-            if (awaitingReview(d)) continue;
-            byPath.set(d.path, d);
+    private async inheritanceOfWork(workId: string): Promise<KbInheritance> {
+        return inheritanceOf(await this.workRepository?.findById(workId));
+    }
+
+    /** What the Work does with the organization's documents, for anyone who may see the Work. */
+    async getInheritanceSettings(workId: string, userId: string): Promise<KbInheritanceSettings> {
+        const { work } = await this.ownershipService.ensureCanView(workId, userId);
+        return this.toInheritanceSettings(inheritanceOf(work));
+    }
+
+    /** Changes the classes that are named; the others and the rest of `kbConfig` stay as they are. */
+    async updateInheritanceSettings(
+        workId: string,
+        userId: string,
+        changes: Partial<KbInheritanceModes>,
+    ): Promise<KbInheritanceSettings> {
+        const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
+        const current = inheritanceOf(work);
+        if (!current.organizationId) {
+            throw new ConflictException({
+                statusCode: 409,
+                error: 'Conflict',
+                code: 'KbWorkHasNoOrganization',
+                message: 'This Work has no organization, so there are no company documents to use.',
+            });
         }
 
-        return [...byPath.values()].map((d) => this.toDto(d));
+        const named = Object.entries(changes).filter(([, mode]) => mode !== undefined);
+        const modes: KbInheritanceModes = { ...current.modes, ...Object.fromEntries(named) };
+        if (named.length > 0) {
+            const kbConfig = { ...work.kbConfig, inheritance: modes };
+            await this.workRepository?.update(workId, { kbConfig });
+            await this.recordInheritanceActivity(workId, userId, modes);
+        }
+        return this.toInheritanceSettings({ ...current, modes });
+    }
+
+    private async toInheritanceSettings({
+        organizationId,
+        modes,
+    }: KbInheritance): Promise<KbInheritanceSettings> {
+        if (!organizationId) return { modes, companyDocuments: null };
+
+        const counted = await this.documentRepository.countInheritableForOrg(organizationId);
+        const countOf = (documentClass: KbDocumentClass): number =>
+            counted.find((row) => row.documentClass === documentClass)?.count ?? 0;
+        return {
+            modes,
+            companyDocuments: {
+                legal: countOf(KbDocumentClass.LEGAL),
+                style: countOf(KbDocumentClass.STYLE),
+                seo: countOf(KbDocumentClass.SEO),
+            },
+        };
+    }
+
+    private async recordInheritanceActivity(
+        workId: string,
+        userId: string,
+        modes: KbInheritanceModes,
+    ): Promise<void> {
+        try {
+            await this.activityLog?.log({
+                userId,
+                workId,
+                actionType: ActivityActionType.WORK_UPDATED,
+                action: 'work.kb_inheritance_updated',
+                status: ActivityStatus.COMPLETED,
+                summary: 'Updated which company documents the Work uses',
+                details: { modes },
+            });
+        } catch (error) {
+            this.logger.warn(
+                `Failed to record the company documents choice of work ${workId}: ${(error as Error).message}`,
+            );
+        }
+    }
+
+    /**
+     * The inheritable documents of a Work that contain the words. What applies to
+     * the Work is settled first: a document the Work replaced with its own version
+     * is not found by the text of the Organization's one.
+     */
+    async searchInheritableDocuments(
+        workId: string,
+        organizationId: string | null,
+        search: { q: string; searchBody?: boolean },
+    ): Promise<KbDocumentDto[]> {
+        const documents = await this.resolveInheritableDocuments(workId, organizationId);
+        const ids = documents.map((doc) => doc.id);
+        const found = await this.documentRepository.findIdsContaining(
+            ids,
+            search.q,
+            search.searchBody,
+        );
+        return documents.filter((doc) => found.has(doc.id));
     }
 
     // ─── TAGS ────────────────────────────────────────────────────────────────
@@ -4168,11 +4660,7 @@ export class KnowledgeBaseService {
         if (!upload) {
             throw new NotFoundException(`KB upload not found: ${uploadId}`);
         }
-        if (upload.extractedDocumentId) {
-            throw new ConflictException(
-                `Upload ${uploadId} already produced a KB document (${upload.extractedDocumentId})`,
-            );
-        }
+        const stub = await this.retryTargetOf(workId, upload);
 
         const fetched = await this.storage.getObject(upload.storagePath);
 
@@ -4196,6 +4684,7 @@ export class KnowledgeBaseService {
             description: null,
             title: undefined,
             reviewState: opts.reviewState,
+            into: stub ?? undefined,
         });
         // Same stale-state hazard as createUpload (see comment there): the
         // extract path updates the row but returns only the document, so
@@ -4205,6 +4694,37 @@ export class KnowledgeBaseService {
         // from the earlier RUNNING-write at line 1342.)
         const terminalUpload = await this.uploadRepository.findById(workId, upload.id);
         return { upload: terminalUpload ?? current, document };
+    }
+
+    /**
+     * The document a retry fills: the empty viewable stub a failed PDF, DOCX
+     * or XLSX extraction leaves linked to its upload. Null when the upload
+     * links no document, or one deleted since: the retry creates one, as
+     * before. A linked document with text (a real extraction, or someone's
+     * edits) is never overwritten: 409.
+     */
+    private async retryTargetOf(
+        workId: string,
+        upload: WorkKnowledgeUpload,
+    ): Promise<WorkKnowledgeDocument | null> {
+        if (!upload.extractedDocumentId) return null;
+        const linked = await this.documentRepository.findById(workId, upload.extractedDocumentId);
+        if (!linked) return null;
+        const isEmptyStub = this.bodyOf(linked).trim().length === 0;
+        if (isEmptyStub) return linked;
+        throw new ConflictException(this.retryConflictMessage(upload, linked));
+    }
+
+    /** Either lock refuses both a rewrite and a deletion, so the way out of a locked one starts with unlocking it. */
+    private retryConflictMessage(
+        upload: WorkKnowledgeUpload,
+        linked: WorkKnowledgeDocument,
+    ): string {
+        const produced = `Upload ${upload.id} already produced a KB document (${linked.id}) that has text.`;
+        if (this.isTextLocked(linked)) {
+            return `${produced} It is locked: unlock ${linked.path} first, then edit it directly, or delete it and retry.`;
+        }
+        return `${produced} Edit ${linked.path} directly, or delete it and retry.`;
     }
 
     /**
@@ -4258,6 +4778,8 @@ export class KnowledgeBaseService {
             title?: string;
             autoClassify?: boolean;
             reviewState?: KbReviewState;
+            /** A retry's empty stub ({@link retryTargetOf}): the text fills it instead of a new document. */
+            into?: WorkKnowledgeDocument;
         },
     ): Promise<WorkKnowledgeDocument | null> {
         let body: string | null = null;
@@ -4331,7 +4853,7 @@ export class KnowledgeBaseService {
             await this.uploadRepository.update(upload.id, {
                 extractionStatus: KbUploadExtractionStatus.SKIPPED,
                 extractionFinishedAt: new Date(),
-                extractionError: `No extractor route for ${input.file.mimeType} yet (PDF/DOCX/XLSX/PPTX/Notion arrive in follow-up Phase 1B/c commits)`,
+                extractionError: `No extractor route for ${input.file.mimeType}. The original file is kept, but no text was taken from it. To use its text, upload a Markdown or plain-text copy.`,
             });
             await this.recordUploadActivity(
                 input.workId,
@@ -4367,6 +4889,9 @@ export class KnowledgeBaseService {
         const title = input.title?.trim() || this.humanizeFilename(input.file.originalFilename);
 
         try {
+            if (input.into) {
+                return await this.fillUploadStub(upload, input.into, body, extractedVia, input);
+            }
             const doc = await this.createDocument({
                 workId: input.workId,
                 userId: input.userId,
@@ -4386,24 +4911,7 @@ export class KnowledgeBaseService {
                 throw new NotFoundException(`KB document vanished mid-ingest: ${doc.id}`);
             }
 
-            await this.uploadRepository.update(upload.id, {
-                extractionStatus: KbUploadExtractionStatus.SUCCEEDED,
-                extractionFinishedAt: new Date(),
-                extractedDocumentId: docRow.id,
-            });
-
-            await this.recordUploadActivity(
-                input.workId,
-                input.userId,
-                ActivityActionType.KB_UPLOAD_EXTRACTED,
-                `Extracted ${input.file.originalFilename}`,
-                {
-                    uploadId: upload.id,
-                    documentId: docRow.id,
-                    extractedVia,
-                    mimeType: input.file.mimeType,
-                },
-            );
+            await this.markUploadExtracted(upload, docRow, extractedVia, input);
             await this.recordUploadActivity(
                 input.workId,
                 input.userId,
@@ -4414,6 +4922,7 @@ export class KnowledgeBaseService {
                     path,
                     class: klass,
                     source: 'imported',
+                    title: docRow.title,
                 },
             );
             return docRow;
@@ -4437,6 +4946,69 @@ export class KnowledgeBaseService {
             );
             throw error;
         }
+    }
+
+    /**
+     * Put a retried extraction's text into the stub the failed pass linked,
+     * so the upload keeps a single document. Written as an edit: 409
+     * `KbContentConflict` when the stub's body changed since it was read,
+     * and the stub's locks apply.
+     */
+    private async fillUploadStub(
+        upload: WorkKnowledgeUpload,
+        stub: WorkKnowledgeDocument,
+        body: string,
+        extractedVia: string | null,
+        input: {
+            workId: string;
+            userId: string;
+            file: { mimeType: string; originalFilename: string };
+            reviewState?: KbReviewState;
+        },
+    ): Promise<WorkKnowledgeDocument> {
+        const edit: UpdateDocumentInput = { body };
+        if (input.reviewState !== undefined) {
+            edit.reviewState = input.reviewState;
+        }
+        await this.updateDocument(input.workId, stub.id, input.userId, edit, {
+            baseContentHash: this.contentHashOf(stub),
+        });
+        const docRow = await this.documentRepository.findById(input.workId, stub.id);
+        if (!docRow) {
+            throw new NotFoundException(`KB document vanished mid-ingest: ${stub.id}`);
+        }
+        await this.markUploadExtracted(upload, docRow, extractedVia, input);
+        return docRow;
+    }
+
+    /** The upload's terminal SUCCEEDED state, linked to `docRow`, and its activity row. */
+    private async markUploadExtracted(
+        upload: WorkKnowledgeUpload,
+        docRow: WorkKnowledgeDocument,
+        extractedVia: string | null,
+        input: {
+            workId: string;
+            userId: string;
+            file: { mimeType: string; originalFilename: string };
+        },
+    ): Promise<void> {
+        await this.uploadRepository.update(upload.id, {
+            extractionStatus: KbUploadExtractionStatus.SUCCEEDED,
+            extractionFinishedAt: new Date(),
+            extractedDocumentId: docRow.id,
+        });
+        await this.recordUploadActivity(
+            input.workId,
+            input.userId,
+            ActivityActionType.KB_UPLOAD_EXTRACTED,
+            `Extracted ${input.file.originalFilename}`,
+            {
+                uploadId: upload.id,
+                documentId: docRow.id,
+                extractedVia,
+                mimeType: input.file.mimeType,
+            },
+        );
     }
 
     /**
@@ -4590,9 +5162,10 @@ export class KnowledgeBaseService {
      *
      * Body is empty — no text was extracted. The upload's terminal
      * `extractionStatus` (SKIPPED / FAILED) is left exactly as the caller
-     * set it; only `extractedDocumentId` is linked to the stub, so
-     * retry-extraction still applies. Returns null (and logs) if the stub
-     * itself can't be created so a viewer gap never fails the POST.
+     * set it; only `extractedDocumentId` is linked to the stub, and a
+     * retry-extraction fills this stub ({@link retryTargetOf}). Returns null
+     * (and logs) if the stub itself can't be created so a viewer gap never
+     * fails the POST.
      */
     private async createViewableUploadStub(
         upload: WorkKnowledgeUpload,
@@ -4637,7 +5210,13 @@ export class KnowledgeBaseService {
                 input.userId,
                 ActivityActionType.KB_DOCUMENT_CREATED,
                 `Created KB document ${path}`,
-                { documentId: docRow.id, path, class: klass, source: 'imported' },
+                {
+                    documentId: docRow.id,
+                    path,
+                    class: klass,
+                    source: 'imported',
+                    title: docRow.title,
+                },
             );
             return docRow;
         } catch (error) {
@@ -4754,14 +5333,16 @@ export class KnowledgeBaseService {
 
     /**
      * The path a new document gets: `path`, or the first free `-2`, `-3`…
-     * variant of it. A path is not free when a document is at it, nor when
+     * variant of it, among the documents of `owner` (a Work, or an
+     * Organization). A path is not free when a document is at it, when
      * documents are stored UNDER it (`brand/notes.md/a.md` makes
-     * `brand/notes.md` a folder in the git mirror): both take the next
+     * `brand/notes.md` a folder in the git mirror), nor when a document has
+     * its metadata file ({@link findSidecarClash}): all take the next
      * variant. A path UNDER a document (`brand/guide.md/voice.md` while
      * `brand/guide.md` exists) has no free variant, since every one is under
      * the same document: 409 `KbPathNesting`. The mirror writes every
-     * document as the file at its path, so either clash made every later
-     * mirror run of the Work fail.
+     * document as the file at its path, so a file and folder clash made every
+     * later mirror run of the Work fail.
      *
      * The suffix goes before the extension of the LAST segment only, so a
      * variant stays in the same folder (`brand/v1.0/notes` → `brand/v1.0/notes-2`)
@@ -4769,11 +5350,11 @@ export class KnowledgeBaseService {
      * a path that is not free is a 409 (`KbPathTaken` / `KbPathNesting`).
      */
     private async resolvePathCollision(
-        workId: string,
+        owner: KbPathOwner,
         path: string,
         options: { readonly exact?: boolean } = {},
     ): Promise<string> {
-        const parent = await this.documentRepository.findExistingPath(workId, kbPathParents(path));
+        const parent = await this.documentRepository.findExistingPath(owner, kbPathParents(path));
         if (parent) throw this.pathNestingError(path, parent);
 
         const slash = path.lastIndexOf('/');
@@ -4785,17 +5366,9 @@ export class KnowledgeBaseService {
 
         let candidate = path;
         for (let n = 2; ; n += 1) {
-            if (await this.documentRepository.pathExists(workId, candidate)) {
-                if (options.exact) throw this.pathTakenError(candidate);
-            } else {
-                const nested = await this.documentRepository.findPathNestingClash(
-                    workId,
-                    candidate,
-                    [],
-                );
-                if (!nested) return candidate;
-                if (options.exact) throw this.pathNestingError(candidate, nested);
-            }
+            const clash = await this.findPathClash(owner, candidate);
+            if (!clash) return candidate;
+            if (options.exact) throw clash;
             if (n > 100) {
                 throw new BadRequestException(
                     `Too many path collisions for '${path}'; refusing to suffix further`,
@@ -4805,9 +5378,23 @@ export class KnowledgeBaseService {
         }
     }
 
+    /** Why no document can be created at `path`, or `null` when one can. */
+    private async findPathClash(
+        owner: KbPathOwner,
+        path: string,
+    ): Promise<ConflictException | null> {
+        if (await this.documentRepository.pathExists(owner, path)) {
+            return this.pathTakenError(path);
+        }
+        const nested = await this.documentRepository.findPathNestingClash(owner, path, []);
+        if (nested) return this.pathNestingError(path, nested);
+        const sameSidecar = await this.findSidecarClash(owner, path);
+        return sameSidecar ? this.sidecarTakenError(path, sameSidecar) : null;
+    }
+
     private assertNotLockedFull(doc: WorkKnowledgeDocument): void {
         if (doc.locked && doc.lockMode === ('full' as KbLockMode)) {
-            throw new ForbiddenException(
+            throw lockedException(
                 `KB document is locked (mode=full); unlock before editing: ${doc.path}`,
             );
         }
@@ -4961,12 +5548,15 @@ export class KnowledgeBaseService {
         if (input.status !== undefined) patch.status = input.status;
         if (input.class !== undefined) patch.kbDocumentClass = input.class;
         if (input.reviewState !== undefined) patch.reviewState = input.reviewState;
+        if (this.movesArchiveNote(row, input.status)) {
+            patch.metadata = this.withArchivedFrom(row, input.status);
+        }
 
         if (input.body !== undefined) {
             patch.wordCount = this.countWords(input.body);
             patch.tokenCount = this.estimateTokens(input.body);
             patch.metadata = {
-                ...(row.metadata ?? {}),
+                ...(patch.metadata ?? row.metadata ?? {}),
                 body: input.body,
             } as Record<string, unknown>;
         }
@@ -5116,7 +5706,7 @@ export class KnowledgeBaseService {
     /**
      * Archive bookkeeping: who and when, plus the folder the document sat in
      * (kept in `metadata` so a later restore can tell "was never filed" from
-     * "its folder was deleted meanwhile").
+     * "its folder was deleted meanwhile") and the state it had.
      */
     private archiveBookkeeping(
         existing: WorkKnowledgeDocument,
@@ -5126,18 +5716,60 @@ export class KnowledgeBaseService {
             archivedAt: new Date(),
             archivedById: userId,
             metadata: {
-                ...(existing.metadata ?? {}),
+                ...this.withArchivedFrom(existing, KbDocumentStatus.ARCHIVED),
                 archivedFromFolderId: existing.folderId ?? null,
-            } as Record<string, unknown>,
+            },
         };
     }
 
+    /** An edit of the status that sets the note of {@link withArchivedFrom} or makes it stale. */
+    private movesArchiveNote(
+        row: WorkKnowledgeDocument,
+        next: KbDocumentStatus | undefined,
+    ): boolean {
+        if (next === undefined || next === row.status) return false;
+        const isNoted = (row.metadata ?? {}).archivedFromStatus !== undefined;
+        return isNoted || this.needsArchiveNote(row, next);
+    }
+
+    private needsArchiveNote(
+        row: WorkKnowledgeDocument,
+        next: KbDocumentStatus | undefined,
+    ): boolean {
+        return next === KbDocumentStatus.ARCHIVED && row.status === KbDocumentStatus.DRAFT;
+    }
+
+    /**
+     * The metadata of `row` once it moves to `next`: an archived draft keeps a
+     * note of what it was, or a restore would publish it. No note means
+     * published, which is also what a document archived before the note existed
+     * comes back as.
+     */
+    private withArchivedFrom(
+        row: WorkKnowledgeDocument,
+        next: KbDocumentStatus | undefined,
+    ): Record<string, unknown> {
+        const metadata = { ...(row.metadata ?? {}) } as Record<string, unknown>;
+        delete metadata.archivedFromStatus;
+        if (this.needsArchiveNote(row, next)) metadata.archivedFromStatus = row.status;
+        return metadata;
+    }
+
+    /** The noted state of an archived document, when it is one a document can come back in. */
+    private archivedFromStatus(doc: WorkKnowledgeDocument): KbDocumentStatus | undefined {
+        if (doc.status !== KbDocumentStatus.ARCHIVED) return undefined;
+        const isDraft = (doc.metadata ?? {}).archivedFromStatus === KbDocumentStatus.DRAFT;
+        if (!isDraft) return undefined;
+        return KbDocumentStatus.DRAFT;
+    }
+
     private unarchivePatch(existing: WorkKnowledgeDocument): Partial<WorkKnowledgeDocument> {
-        const metadata = { ...(existing.metadata ?? {}) } as Record<string, unknown>;
+        const status = this.archivedFromStatus(existing) ?? KbDocumentStatus.ACTIVE;
+        const metadata = this.withArchivedFrom(existing, status);
         delete metadata.archivedFromFolderId;
         delete metadata.archivedFromDecisionStatus;
         return {
-            status: KbDocumentStatus.ACTIVE,
+            status,
             archivedAt: null,
             archivedById: null,
             metadata,
@@ -5199,6 +5831,7 @@ export class KnowledgeBaseService {
                     documentId: doc.id,
                     workId: doc.workId ?? null,
                     organizationId: doc.organizationId ?? null,
+                    title: doc.title,
                     ...details,
                 },
             });
@@ -5239,6 +5872,7 @@ export class KnowledgeBaseService {
             lastIndexedAt: doc.lastIndexedAt ? doc.lastIndexedAt.toISOString() : null,
             decision: doc.decision ?? null,
             reviewState: doc.reviewState ?? null,
+            archivedFromStatus: this.archivedFromStatus(doc),
             revision: doc.revision ?? 1,
             contentHash: this.contentHashOf(doc),
         };
@@ -5252,6 +5886,16 @@ export class KnowledgeBaseService {
             assets: [],
         };
     }
+}
+
+/** 403 with a code, so a screen can tell a lock from a missing permission. */
+function lockedException(message: string): ForbiddenException {
+    return new ForbiddenException({
+        statusCode: 403,
+        error: 'Forbidden',
+        code: 'KbDocumentLocked',
+        message,
+    });
 }
 
 /**

@@ -45,7 +45,7 @@ export const toolsCommand = new Command('tools')
                 entry.name,
                 annotation(entry),
                 entry.permissionFamily,
-                entry.cli ? `ever-works ${entry.cli}` : '—',
+                entry.cli ? `works ${entry.cli}` : '—',
                 entry.status === 'live' ? entry.status : chalk.gray(entry.status),
             ]);
         }

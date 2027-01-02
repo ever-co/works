@@ -9,6 +9,7 @@ import {
     APP_LICENSE_ROUTE_UNAVAILABLE,
     type WorkAppLicenseView,
 } from '@/lib/api/app-license.types';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { AppLicenseAttestationDialog } from './AppLicenseAttestationDialog';
 
@@ -32,6 +33,7 @@ export interface AppLicenseCardProps {
  */
 export function AppLicenseCard({ workId, initialLicense = null }: AppLicenseCardProps) {
     const t = useTranslations('dashboard.workDetail.appDeploy.license');
+    const dateTimeText = useDateTimeText();
     const [state, setState] = useState<CardState>(
         initialLicense ? { kind: 'ready', license: initialLicense } : { kind: 'loading' },
     );
@@ -122,7 +124,7 @@ export function AppLicenseCard({ workId, initialLicense = null }: AppLicenseCard
                             data-testid="app-license-confirmed"
                         >
                             {t('confirmed', {
-                                date: new Date(attestation.attestedAt).toLocaleDateString(),
+                                date: dateTimeText(attestation.attestedAt, SHORT_DATE),
                             })}
                         </p>
                     )}

@@ -3,7 +3,8 @@
 import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import { useTranslations } from 'next-intl';
+import { useItemWords } from './item-words';
+import { useItemsContext } from './ItemsContext';
 
 interface ItemsEmptyStateProps {
     workId: string;
@@ -11,7 +12,8 @@ interface ItemsEmptyStateProps {
 
 export function ItemsEmptyState({ workId }: ItemsEmptyStateProps) {
     const router = useRouter();
-    const t = useTranslations('dashboard.workDetail.items');
+    const { itemsName = 'items' } = useItemsContext();
+    const words = useItemWords(itemsName);
 
     return (
         <div className="flex flex-col items-center justify-center py-16">
@@ -31,10 +33,10 @@ export function ItemsEmptyState({ workId }: ItemsEmptyStateProps) {
                 </svg>
             </div>
             <h3 className="text-xl font-semibold text-text dark:text-text-dark mb-2">
-                {t('noItemsTitle')}
+                {words.emptyTitle}
             </h3>
             <p className="text-text-secondary dark:text-text-secondary-dark text-center max-w-md mb-6">
-                {t('noItemsDescription')}
+                {words.emptyDescription}
             </p>
             <Button
                 onClick={() => router.push(`${ROUTES.DASHBOARD_WORK(workId)}/generator`)}
@@ -42,7 +44,7 @@ export function ItemsEmptyState({ workId }: ItemsEmptyStateProps) {
                 size="md"
                 className="text-sm"
             >
-                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -50,7 +52,7 @@ export function ItemsEmptyState({ workId }: ItemsEmptyStateProps) {
                         d="M13 10V3L4 14h7v7l9-11h-7z"
                     />
                 </svg>
-                {t('generateItems')}
+                {words.generate}
             </Button>
         </div>
     );

@@ -1,5 +1,6 @@
 import {
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceUnavailableException,
@@ -14,6 +15,7 @@ import { RuntimeBindingStamperService } from '../../tasks/runtime-binding-stampe
 import { OrganizationRepository } from '../../database/repositories/organization.repository';
 import { WorkRepository } from '../../database/repositories/work.repository';
 import { KnowledgeBaseBufferExtractorService } from '../knowledge-base-buffer-extractor.service';
+import { KnowledgeBaseGitMirrorService } from '../knowledge-base-git-mirror.service';
 import { WorkKnowledgeDocumentRepository } from '../../database/repositories/work-knowledge-document.repository';
 import { WorkKnowledgeUploadRepository } from '../../database/repositories/work-knowledge-upload.repository';
 import { WorkKnowledgeTagRepository } from '../../database/repositories/work-knowledge-tag.repository';
@@ -94,9 +96,11 @@ describe('KnowledgeBaseService', () => {
             findByWorkOrPath: jest.fn(),
             list: jest.fn(),
             listInheritableForOrg: jest.fn(),
+            findIdsContaining: jest.fn(),
             listWorkOverridesForClasses: jest.fn(),
             pathExists: jest.fn().mockResolvedValue(false),
             findPathNestingClash: jest.fn().mockResolvedValue(null),
+            findPathsWithStem: jest.fn().mockResolvedValue([]),
             findExistingPath: jest.fn().mockResolvedValue(null),
             create: jest.fn(),
             update: jest.fn(),
@@ -489,6 +493,24 @@ describe('KnowledgeBaseService', () => {
             await service.resolveContext(WORK_ID, { query: '   \n  ' });
 
             expect(chunkRepoStub.findNearestByEmbedding).not.toHaveBeenCalled();
+        });
+
+        it('reads the documents a run names, though the search does not know them yet', async () => {
+            const attached = buildDocument({ id: 'attached', title: 'Price list' });
+            const unread = buildDocument({ id: 'unread', reviewState: 'proposed' as never });
+            const old = buildDocument({ id: 'old', status: 'archived' as never });
+            docRepo.list.mockResolvedValue({ items: [], total: 0 });
+            docRepo.findById.mockImplementation(async (workId: string, id: string) => {
+                expect(workId).toBe(WORK_ID);
+                return [attached, unread, old].find((doc) => doc.id === id) ?? null;
+            });
+
+            const bundle = await service.resolveContext(WORK_ID, {
+                query: 'balcony pots',
+                documentIds: ['unread', 'attached', 'old', 'of-another-work'],
+            });
+
+            expect(bundle.queryRetrieved.map((doc) => doc.id)).toEqual(['attached']);
         });
 
         it('layers queryRetrieved (semantic hits) on top of alwaysInjected, dedup by id', async () => {
@@ -1041,6 +1063,125 @@ describe('KnowledgeBaseService', () => {
         });
     });
 
+    describe('the additions-only lock', () => {
+        // Its promise (web banner, docs, MCP tool): appending is fine, edits
+        // or deletions of existing lines are refused by the server. Only the
+        // full lock was ever checked, so every write below used to land.
+        const EXISTING = '# Glossary\n\nLead: a person who may buy.\n';
+        const lockedForAdditions = () =>
+            buildDocument({
+                id: 'doc-77',
+                path: 'glossary/terms.md',
+                locked: true,
+                lockMode: 'additions-only' as KbLockMode,
+                metadata: { body: EXISTING },
+            });
+
+        beforeEach(() => {
+            docRepo.findById.mockResolvedValue(lockedForAdditions());
+            docRepo.update.mockImplementation(async (_id, patch) => ({
+                ...lockedForAdditions(),
+                ...patch,
+            }));
+        });
+
+        it('saves text added after the existing body', async () => {
+            const appended = `${EXISTING}\nChurn: a customer who leaves.\n`;
+
+            const result = await service.updateDocument(WORK_ID, 'doc-77', USER_ID, {
+                body: appended,
+            });
+
+            expect(result.body).toBe(appended);
+            expect(docRepo.update).toHaveBeenCalledTimes(1);
+        });
+
+        it('lets only the trailing whitespace of the existing body change', async () => {
+            const appended = `${EXISTING.trimEnd()} Also called a prospect.`;
+
+            await expect(
+                service.updateDocument(WORK_ID, 'doc-77', USER_ID, { body: appended }),
+            ).resolves.toBeDefined();
+        });
+
+        it.each([
+            ['a rewritten line', EXISTING.replace('may buy', 'will buy')],
+            ['a deleted line', '# Glossary\n'],
+            ['text added before the existing body', `Intro.\n${EXISTING}`],
+        ])('refuses %s (403) and writes nothing', async (_label, body) => {
+            const error = await service
+                .updateDocument(WORK_ID, 'doc-77', USER_ID, { body })
+                .catch((e: unknown) => e);
+
+            expect(error).toBeInstanceOf(ForbiddenException);
+            expect((error as ForbiddenException).message).toContain('locked (mode=additions-only)');
+            expect((error as ForbiddenException).getResponse()).toMatchObject({
+                code: 'KbDocumentLocked',
+            });
+            expect(docRepo.update).not.toHaveBeenCalled();
+        });
+
+        it('keeps the title, description and tags editable', async () => {
+            await service.updateDocument(WORK_ID, 'doc-77', USER_ID, {
+                title: 'Sales glossary',
+                description: 'Words the sales team uses',
+                tags: ['sales'],
+            });
+
+            expect(docRepo.update).toHaveBeenCalledWith(
+                'doc-77',
+                expect.objectContaining({ title: 'Sales glossary' }),
+                expect.anything(),
+            );
+        });
+
+        it('refuses a delete (403) before anything is removed', async () => {
+            await expect(service.deleteDocument(WORK_ID, 'doc-77', USER_ID)).rejects.toBeInstanceOf(
+                ForbiddenException,
+            );
+            expect(docRepo.delete).not.toHaveBeenCalled();
+        });
+
+        it('refuses a restore of an earlier version (403) before the mirror writes it', async () => {
+            const mirror = { restoreDocumentFromGit: jest.fn() };
+            const moduleRef: TestingModule = await Test.createTestingModule({
+                providers: [
+                    KnowledgeBaseService,
+                    { provide: WorkKnowledgeDocumentRepository, useValue: docRepo },
+                    { provide: WorkKnowledgeUploadRepository, useValue: uploadRepo },
+                    { provide: WorkKnowledgeTagRepository, useValue: tagRepo },
+                    {
+                        provide: WorkKnowledgeCitationRepository,
+                        useValue: { listForDocument: jest.fn().mockResolvedValue([]) },
+                    },
+                    { provide: WorkOwnershipService, useValue: ownership },
+                    { provide: KnowledgeBaseGitMirrorService, useValue: mirror },
+                ],
+            }).compile();
+            ownership.ensureCanEdit.mockResolvedValue({ role: 'owner' } as any);
+
+            await expect(
+                moduleRef
+                    .get(KnowledgeBaseService)
+                    .restoreDocumentFromHistory(WORK_ID, 'doc-77', USER_ID, 'abc1234'),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+            expect(mirror.restoreDocumentFromGit).not.toHaveBeenCalled();
+        });
+
+        it('holds for an organization document too', async () => {
+            docRepo.findOrgById.mockResolvedValue({
+                ...lockedForAdditions(),
+                workId: null,
+                organizationId: ORG_ID,
+            });
+
+            await expect(
+                service.updateOrgDocument(ORG_ID, 'doc-77', USER_ID, { body: '# Glossary\n' }),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+            expect(docRepo.update).not.toHaveBeenCalled();
+        });
+    });
+
     describe('lockDocument / unlockDocument', () => {
         it('requires manager+ role', async () => {
             (ownership.ensureCanEdit as jest.Mock).mockResolvedValue({ role: 'editor' });
@@ -1450,6 +1591,35 @@ describe('KnowledgeBaseService', () => {
             expect(result).toHaveLength(2);
         });
 
+        it('searches what applies to the Work, not a document the Work replaced', async () => {
+            const orgPrivacy = buildDocument({
+                id: 'org-privacy',
+                workId: null,
+                path: 'legal/privacy.md',
+            });
+            const orgTerms = buildDocument({
+                id: 'org-terms',
+                workId: null,
+                path: 'legal/terms.md',
+            });
+            const workPrivacy = buildDocument({ id: 'work-privacy', path: 'legal/privacy.md' });
+            docRepo.listInheritableForOrg.mockResolvedValue([orgPrivacy, orgTerms]);
+            docRepo.listWorkOverridesForClasses.mockResolvedValue([workPrivacy]);
+            docRepo.findIdsContaining.mockResolvedValue(new Set(['org-terms']));
+
+            const result = await service.searchInheritableDocuments(WORK_ID, ORG_ID, {
+                q: 'refund',
+                searchBody: true,
+            });
+
+            expect(docRepo.findIdsContaining).toHaveBeenCalledWith(
+                ['work-privacy', 'org-terms'],
+                'refund',
+                true,
+            );
+            expect(result.map((doc) => doc.id)).toEqual(['org-terms']);
+        });
+
         it('returns empty when no inheritable classes match', async () => {
             const result = await service.resolveInheritableDocuments(WORK_ID, ORG_ID, [
                 'brand' as KbDocumentClass,
@@ -1546,6 +1716,12 @@ describe('KnowledgeBaseService', () => {
                     ActivityActionType.KB_UPLOAD_EXTRACTED,
                     ActivityActionType.KB_DOCUMENT_CREATED,
                 ]),
+            );
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.KB_DOCUMENT_CREATED,
+                    details: expect.objectContaining({ title: 'Brand voice' }),
+                }),
             );
         });
 
@@ -1678,6 +1854,34 @@ describe('KnowledgeBaseService', () => {
             expect(kinds).not.toContain(ActivityActionType.KB_DOCUMENT_CREATED);
         });
 
+        it('a MIME with no extractor route says what is kept and what to do, not a release plan', async () => {
+            // The reason is shown to the person in the Originals panel.
+            storage.putObject.mockResolvedValue({ key: 'kb-originals/freeform/abc.bin', url: '' });
+            const uploadRow = buildUpload({
+                mimeType: 'application/octet-stream',
+                originalFilename: 'spec.bin',
+            });
+            uploadRepo.create.mockResolvedValue(uploadRow);
+            uploadRepo.update.mockResolvedValue(uploadRow);
+            uploadRepo.findById.mockResolvedValue(uploadRow);
+
+            await service.createUpload({
+                ...buildUploadInput({
+                    mimeType: 'application/octet-stream',
+                    originalFilename: 'spec.bin',
+                }),
+                targetClass: undefined,
+            });
+
+            const skipped = uploadRepo.update.mock.calls.find(
+                (c) => (c[1] as Partial<WorkKnowledgeUpload>).extractionStatus === 'skipped',
+            );
+            const reason = (skipped?.[1] as { extractionError: string }).extractionError;
+            expect(reason).toMatch(/^No extractor route for application\/octet-stream\./);
+            expect(reason).toContain('upload a Markdown or plain-text copy');
+            expect(reason).not.toMatch(/phase|commit/i);
+        });
+
         it('viewable binary with no extractor route (image): SKIPPED branch creates a viewable stub doc', async () => {
             storage.putObject.mockResolvedValue({ key: 'kb-originals/freeform/abc.png', url: '' });
             const uploadRow = buildUpload({
@@ -1732,6 +1936,12 @@ describe('KnowledgeBaseService', () => {
             );
             expect(kinds).toContain(ActivityActionType.KB_UPLOAD_EXTRACTION_SKIPPED);
             expect(kinds).toContain(ActivityActionType.KB_DOCUMENT_CREATED);
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.KB_DOCUMENT_CREATED,
+                    details: expect.objectContaining({ title: stubDoc.title }),
+                }),
+            );
         });
 
         it('viewable binary whose extraction FAILS (pdf): FAILED branch creates a viewable stub doc', async () => {
@@ -1934,6 +2144,164 @@ describe('KnowledgeBaseService', () => {
             expect(result).toBe(existingStub);
             expect(docRepo.create).not.toHaveBeenCalled();
             expect(docRepo.findById).toHaveBeenCalledWith(WORK_ID, existingStub.id);
+        });
+
+        describe('retryUploadExtraction of a failed PDF that left a viewable stub', () => {
+            // A failed PDF / DOCX / XLSX extraction links an empty viewable
+            // stub to its upload, so the Originals panel's Retry used to
+            // answer 409 "already produced a KB document" every time.
+            const STUB_ID = '00000000-0000-0000-0000-000000000080';
+            const EXTRACTED = '# Q3 report\n\nRevenue grew in every region.';
+            // `buildUpload` ignores its overrides: spread it, as the retry stub test above does.
+            const failedPdf = () =>
+                ({
+                    ...buildUpload(),
+                    mimeType: 'application/pdf',
+                    originalFilename: 'q3-report.pdf',
+                    storagePath: 'kb-originals/freeform/abc.pdf',
+                    extractionStatus: 'failed' as KbUploadExtractionStatus,
+                    extractionError: 'KB PDF extraction failed: OCR service unavailable',
+                    extractedDocumentId: STUB_ID,
+                }) as WorkKnowledgeUpload;
+            const linkedDocument = (body: string) =>
+                buildDocument({
+                    id: STUB_ID,
+                    path: 'freeform/q3-report.md',
+                    kbDocumentClass: 'freeform' as KbDocumentClass,
+                    source: 'imported' as KbDocumentSource,
+                    sourceUploadId: failedPdf().id,
+                    metadata: { body },
+                });
+
+            async function serviceWithWorkingExtractor(): Promise<KnowledgeBaseService> {
+                const extractor = {
+                    extract: jest.fn().mockResolvedValue({ markdown: EXTRACTED, via: 'pdf' }),
+                    supports: jest.fn().mockReturnValue(true),
+                };
+                const moduleRef: TestingModule = await Test.createTestingModule({
+                    providers: [
+                        KnowledgeBaseService,
+                        { provide: WorkKnowledgeDocumentRepository, useValue: docRepo },
+                        { provide: WorkKnowledgeUploadRepository, useValue: uploadRepo },
+                        { provide: WorkKnowledgeTagRepository, useValue: tagRepo },
+                        {
+                            provide: WorkKnowledgeCitationRepository,
+                            useValue: { listForDocument: jest.fn().mockResolvedValue([]) },
+                        },
+                        { provide: WorkOwnershipService, useValue: ownership },
+                        { provide: KB_STORAGE_PLUGIN, useValue: storage },
+                        { provide: ActivityLogService, useValue: activityLog },
+                        { provide: KnowledgeBaseBufferExtractorService, useValue: extractor },
+                    ],
+                }).compile();
+                return moduleRef.get(KnowledgeBaseService);
+            }
+
+            beforeEach(() => {
+                ownership.ensureCanEdit.mockResolvedValue({ role: 'owner' } as any);
+                storage.getObject.mockResolvedValue({
+                    buffer: Buffer.from('%PDF-1.7'),
+                    mimeType: 'application/pdf',
+                });
+                uploadRepo.findById.mockResolvedValue(failedPdf());
+                uploadRepo.update.mockImplementation(async (_id, patch) => ({
+                    ...failedPdf(),
+                    ...patch,
+                }));
+            });
+
+            it('fills the empty stub with the extracted text instead of answering 409', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                let stored = linkedDocument('');
+                docRepo.findById.mockImplementation(async () => stored);
+                docRepo.update.mockImplementation(async (_id, patch) => {
+                    stored = { ...stored, ...patch } as WorkKnowledgeDocument;
+                    return stored;
+                });
+
+                const result = await wired.retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID);
+
+                expect(docRepo.create).not.toHaveBeenCalled();
+                expect(docRepo.update).toHaveBeenCalledWith(
+                    STUB_ID,
+                    expect.objectContaining({
+                        metadata: expect.objectContaining({ body: EXTRACTED }),
+                    }),
+                    expect.objectContaining({ expectedRevision: expect.any(Number) }),
+                );
+                expect(uploadRepo.update).toHaveBeenCalledWith(
+                    failedPdf().id,
+                    expect.objectContaining({
+                        extractionStatus: 'succeeded',
+                        extractedDocumentId: STUB_ID,
+                    }),
+                );
+                expect(result.document?.id).toBe(STUB_ID);
+            });
+
+            it('still answers 409 when the linked document has text, before reading the file', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                docRepo.findById.mockResolvedValue(linkedDocument('Notes the owner typed.'));
+
+                const error = await wired
+                    .retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID)
+                    .catch((e: unknown) => e);
+
+                expect(error).toBeInstanceOf(ConflictException);
+                expect((error as ConflictException).message).toContain('freeform/q3-report.md');
+                expect(storage.getObject).not.toHaveBeenCalled();
+                expect(uploadRepo.update).not.toHaveBeenCalled();
+                expect(docRepo.update).not.toHaveBeenCalled();
+            });
+
+            it('says to unlock first when the linked document with text is locked', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                docRepo.findById.mockResolvedValue({
+                    ...linkedDocument('Notes the owner typed.'),
+                    locked: true,
+                    lockMode: 'additions-only' as KbLockMode,
+                });
+
+                const error = await wired
+                    .retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID)
+                    .catch((e: unknown) => e);
+
+                expect(error).toBeInstanceOf(ConflictException);
+                expect((error as ConflictException).message).toContain(
+                    'unlock freeform/q3-report.md first',
+                );
+            });
+
+            it('does not mention unlocking when the linked document is not locked', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                docRepo.findById.mockResolvedValue(linkedDocument('Notes the owner typed.'));
+
+                const error = await wired
+                    .retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID)
+                    .catch((e: unknown) => e);
+
+                expect((error as ConflictException).message).not.toContain('unlock');
+            });
+
+            it('creates a document when the linked one was deleted since', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                const created = buildDocument({
+                    id: '00000000-0000-0000-0000-000000000081',
+                    path: 'freeform/q3-report.md',
+                    kbDocumentClass: 'freeform' as KbDocumentClass,
+                    source: 'imported' as KbDocumentSource,
+                    metadata: { body: EXTRACTED },
+                });
+                docRepo.findById.mockImplementation(async (_workId, id) =>
+                    id === created.id ? created : null,
+                );
+                docRepo.create.mockResolvedValue(created);
+
+                const result = await wired.retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID);
+
+                expect(docRepo.create).toHaveBeenCalledTimes(1);
+                expect(result.document?.id).toBe(created.id);
+            });
         });
 
         it('rejects when storage plugin is not configured', async () => {

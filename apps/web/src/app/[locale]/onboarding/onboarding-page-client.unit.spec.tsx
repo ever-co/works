@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, screen } from '@testing-library/react';
+import { renderInEnglish as render } from '@/lib/__tests__/english-texts';
 import userEvent from '@testing-library/user-event';
 import { ONBOARDING_DEFAULT_STATE } from '@ever-works/contracts/api';
 

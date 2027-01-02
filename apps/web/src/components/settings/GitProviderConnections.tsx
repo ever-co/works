@@ -13,6 +13,7 @@ import {
 } from '@/lib/api/plugins-capabilities/git-providers';
 import Image from 'next/image';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     Github,
     GitlabIcon,
@@ -213,6 +214,7 @@ function GitProviderCard({
     const [isPending, startTransition] = useTransition();
     const t = useTranslations('dashboard.gitProvider.settings');
     const tSelector = useTranslations('dashboard.gitProvider.selector');
+    const answerOf = useAnswerOf();
     const pathname = usePathname();
 
     const isConnected = connectionInfo?.connected ?? false;
@@ -227,7 +229,9 @@ function GitProviderCard({
     const handleConnect = () => {
         startTransition(() => {
             void (async () => {
-                const result = await connectOAuthProvider(provider.id, getReturnPath());
+                const result = await answerOf(connectOAuthProvider(provider.id, getReturnPath()), {
+                    canRepeat: true,
+                });
 
                 if (result.success && result.url) {
                     window.location.href = result.url;
@@ -241,7 +245,10 @@ function GitProviderCard({
     const handleReconnect = () => {
         startTransition(() => {
             void (async () => {
-                const result = await connectOAuthProvider(provider.id, getReturnPath(), true);
+                const result = await answerOf(
+                    connectOAuthProvider(provider.id, getReturnPath(), true),
+                    { canRepeat: true },
+                );
 
                 if (result.success && result.url) {
                     window.location.href = result.url;
@@ -259,7 +266,7 @@ function GitProviderCard({
 
         startTransition(() => {
             void (async () => {
-                const result = await disconnectOAuthProvider(provider.id);
+                const result = await answerOf(disconnectOAuthProvider(provider.id));
 
                 if (result.success) {
                     toast.success(t('disconnected', { provider: provider.name }));
@@ -334,7 +341,7 @@ function GitProviderCard({
                                     disabled={isPending}
                                     variant="ghost"
                                     size="sm"
-                                    className="gap-2 text-error hover:text-error hover:bg-error/10"
+                                    className="gap-2 text-danger hover:text-danger hover:bg-danger/10"
                                 >
                                     <Unlink className="w-4 h-4" />
                                     {t('disconnect')}
@@ -381,13 +388,19 @@ function GitProviderCard({
                                     rel="noopener noreferrer"
                                     className="group flex items-center gap-1.5"
                                 >
-                                    <span className="font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate">
+                                    <span
+                                        dir="auto"
+                                        className="font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate"
+                                    >
                                         @{username}
                                     </span>
                                     <ExternalLink className="w-3.5 h-3.5 text-text-muted dark:text-text-muted-dark opacity-0 group-hover:opacity-100 transition-opacity" />
                                 </Link>
                                 {connectionInfo?.email && (
-                                    <p className="text-sm text-text-muted dark:text-text-muted-dark truncate">
+                                    <p
+                                        dir="auto"
+                                        className="text-sm text-text-muted dark:text-text-muted-dark truncate"
+                                    >
                                         {connectionInfo.email}
                                     </p>
                                 )}

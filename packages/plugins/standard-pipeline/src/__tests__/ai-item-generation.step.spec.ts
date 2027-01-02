@@ -91,8 +91,6 @@ describe('AiItemGenerationStep', () => {
 			expect(mockExecContext.aiFacade.askJson).toHaveBeenCalled();
 		});
 
-		// Note: ai-item-generation step uses ?? operator which converts null to undefined.
-		// Fields without .default() in the schema need actual values, not null.
 		it('should generate items on successful AI response', async () => {
 			mockExecContext.aiFacade.askJson = vi
 				.fn()
@@ -260,6 +258,79 @@ describe('AiItemGenerationStep', () => {
 			expect(result.initialAiItems).toEqual([]);
 		});
 
+		it('should add a warning when AI generation fails', async () => {
+			mockExecContext.aiFacade.askJson = vi
+				.fn()
+				.mockResolvedValueOnce({
+					result: { can_proceed: true },
+					usage: null,
+					cost: null
+				})
+				.mockRejectedValueOnce(new Error('No ai-provider provider configured or available'));
+
+			const result = await step.run(mockContext, mockExecContext);
+
+			expect(result.warnings).toContain(
+				'AI item generation failed: No ai-provider provider configured or available'
+			);
+		});
+
+		it('should keep internal hosts out of the AI generation warning', async () => {
+			mockExecContext.aiFacade.askJson = vi
+				.fn()
+				.mockResolvedValueOnce({
+					result: { can_proceed: true },
+					usage: null,
+					cost: null
+				})
+				.mockRejectedValueOnce(new Error('Request to http://10.0.0.5:11434/v1 failed with 503: upstream down'));
+
+			const result = await step.run(mockContext, mockExecContext);
+
+			expect(result.warnings).toContain('AI item generation failed: HTTP 503 Service Unavailable');
+			expect(result.warnings.join(' ')).not.toContain('10.0.0.5');
+		});
+
+		it('should keep an item whose source URL, brand and logo are null', async () => {
+			mockExecContext.aiFacade.askJson = vi
+				.fn()
+				.mockResolvedValueOnce({
+					result: { can_proceed: true },
+					usage: null,
+					cost: null
+				})
+				.mockResolvedValueOnce({
+					result: {
+						items: [
+							{
+								name: 'Stoneware Mug',
+								description: 'A wheel-thrown stoneware mug with a speckled glaze.\nPrice: $32',
+								source_url: null,
+								featured: null,
+								brand: null,
+								brand_logo_url: null,
+								images: null
+							}
+						]
+					},
+					usage: null,
+					cost: null
+				});
+
+			const result = await step.run(mockContext, mockExecContext);
+
+			expect(result.initialAiItems).toHaveLength(1);
+			expect(result.initialAiItems[0]).toMatchObject({
+				name: 'Stoneware Mug',
+				slug: 'stoneware-mug',
+				featured: false,
+				images: []
+			});
+			expect(result.initialAiItems[0].source_url).toBeUndefined();
+			expect(result.initialAiItems[0].brand).toBeUndefined();
+			expect(result.initialAiItems[0].brand_logo_url).toBeUndefined();
+		});
+
 		it('should add warning when AI returns 0 items', async () => {
 			mockExecContext.aiFacade.askJson = vi
 				.fn()
@@ -366,6 +437,36 @@ describe('AiItemGenerationStep', () => {
 			const calls = mockExecContext.aiFacade.askJson.mock.calls;
 			const assessmentCall = calls[0];
 			expect(assessmentCall[2].variables.target_keywords_string).toBe('vector, database, embedding');
+		});
+	});
+
+	describe('documents of the Work', () => {
+		const KB_BLOCK = '<kb>\n## Cafés (kb:research/cafes)\nCafé Anna has a {topicName} terrace.\n</kb>';
+
+		it('judges the prompt and generates the items together with the documents', async () => {
+			const askJson = vi
+				.fn()
+				.mockResolvedValueOnce({ result: { can_proceed: true }, usage: null, cost: null })
+				.mockResolvedValueOnce({ result: { items: [] }, usage: null, cost: null });
+			const aiFacade = { ...mockExecContext.aiFacade, askJson };
+			const execContext = { ...mockExecContext, aiFacade, kbPrompt: KB_BLOCK } as StepExecutionContext;
+
+			await step.run(mockContext, execContext);
+
+			expect(askJson).toHaveBeenCalledTimes(2);
+			for (const [prompt, , options] of askJson.mock.calls) {
+				expect(prompt).toContain('Test Work');
+				expect(prompt.endsWith(`\n\n${KB_BLOCK}`)).toBe(true);
+				expect(options.variables).toBeUndefined();
+			}
+		});
+
+		it('stays switched off with documents when AI-first generation is off', async () => {
+			mockContext.request = createMockRequest({ config: { ai_first_generation_enabled: false } });
+
+			await step.run(mockContext, { ...mockExecContext, kbPrompt: KB_BLOCK });
+
+			expect(mockExecContext.aiFacade.askJson).not.toHaveBeenCalled();
 		});
 	});
 });

@@ -10,7 +10,7 @@ Full pipeline plugin that delegates work generation to the [OpenCode CLI](https:
 | Category     | `pipeline`                         |
 | Capabilities | `pipeline`, `form-schema-provider` |
 | Author       | Ever Works Team                    |
-| License      | AGPL-3.0                           |
+| License      | Apache-2.0                         |
 | Built-in     | yes                                |
 | Auto-enable  | no                                 |
 
@@ -37,7 +37,7 @@ Instead, it resolves the active Ever Works `ai-provider` for the current `{ user
 
 - Provider base URL and API key come from `execContext.aiFacade.getProviderConfig(...)`
 - Model selection comes from the AI provider routing config (`complexModel` first, then `defaultModel`)
-- OpenCode runs with a user-scoped, isolated config work rather than machine-global auth state
+- OpenCode runs with a user-scoped, isolated config folder rather than machine-global auth state
 - Web tools are explicitly enabled, including `websearch`
 
 ## Settings
@@ -168,4 +168,4 @@ pnpm test:coverage
 
 ## License
 
-AGPL-3.0
+Apache-2.0

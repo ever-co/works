@@ -24,8 +24,12 @@ import {
     type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
+import { useEarlyText } from '@/lib/hooks/use-early-input';
+import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { AttachmentStrip } from './composer/AttachmentStrip';
 import { AttachmentPreview } from './composer/AttachmentPreview';
 import { VoiceBar } from './composer/VoiceBar';
@@ -148,32 +152,25 @@ function useTypewriterPlaceholder(
 /**
  * Rows in the (+) popover, in order. Data rather than four near-identical
  * JSX blocks — the hints are what make the menu self-explanatory (a bare
- * "Upload a file" doesn't tell you a PDF is welcome). `github` is dropped
+ * "Upload a file" doesn't tell you a PDF is welcome). Each row's label and
+ * hint sit under `common.promptComposer.attachMenu.<id>`. `github` is dropped
  * unless the surface opted into repo imports.
  */
 const ATTACH_MENU_ITEMS = [
     {
         id: 'image',
-        label: 'Add photos',
-        hint: 'Or paste a screenshot',
         icon: ImageIcon,
     },
     {
         id: 'file',
-        label: 'Upload files',
-        hint: 'PDF, docs, data, code',
         icon: FileIcon,
     },
     {
         id: 'folder',
-        label: 'Upload a folder',
-        hint: 'Everything inside it',
         icon: Folder,
     },
     {
         id: 'github',
-        label: 'Import GitHub repo',
-        hint: 'Public repository URL',
         icon: Github,
     },
 ] as const;
@@ -431,8 +428,12 @@ export function PromptComposer({
     attachmentsEnabled = true,
     onAttachmentsChange,
 }: PromptComposerProps) {
+    const tComposer = useTranslations('common.promptComposer');
+    const locale = useLocale();
+    const uploadErrorMessage = useUploadErrorMessage();
     const [focused, setFocused] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+    useEarlyText(textareaRef, value, onChange);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const imageInputRef = useRef<HTMLInputElement | null>(null);
     const folderInputRef = useRef<HTMLInputElement | null>(null);
@@ -571,16 +572,16 @@ export function PromptComposer({
                     });
                 })
                 .catch((err: unknown) => {
-                    const message =
-                        err instanceof UploadError
-                            ? err.message
-                            : err instanceof Error
-                              ? err.message
-                              : 'Upload failed';
+                    let message = tComposer('uploadFailed');
+                    if (err instanceof UploadError) {
+                        message = uploadErrorMessage(err);
+                    } else {
+                        message = readableErrorMessage(err, message);
+                    }
                     patchFile(localId, { uploading: false, progress: 0, error: message });
                 });
         },
-        [patchFile],
+        [patchFile, tComposer, uploadErrorMessage],
     );
 
     const ingestFiles = useCallback(
@@ -614,7 +615,7 @@ export function PromptComposer({
                     uploading: !tooLarge,
                     previewUrl,
                     error: tooLarge
-                        ? `File is larger than ${formatBytes(MAX_UPLOAD_BYTES)}`
+                        ? tComposer('tooLarge', { size: formatBytes(MAX_UPLOAD_BYTES, locale) })
                         : undefined,
                 };
             });
@@ -628,7 +629,7 @@ export function PromptComposer({
                 if (!attachment.error) startUpload(attachment.file, attachment.localId);
             }
         },
-        [startUpload],
+        [startUpload, locale, tComposer],
     );
 
     const ingestPlainFiles = useCallback(
@@ -710,12 +711,11 @@ export function PromptComposer({
         const files = attachments.filter((a) => a.kind !== 'github-repo');
         const uploading = files.filter((a) => a.uploading).length;
         const failed = files.filter((a) => a.error).length;
-        if (uploading > 0) return `Uploading ${uploading} file${uploading === 1 ? '' : 's'}`;
-        if (failed > 0) return `${failed} upload${failed === 1 ? '' : 's'} failed`;
-        if (files.length > 0)
-            return `${files.length} file${files.length === 1 ? '' : 's'} attached`;
+        if (uploading > 0) return tComposer('status.uploading', { count: uploading });
+        if (failed > 0) return tComposer('status.failed', { count: failed });
+        if (files.length > 0) return tComposer('status.attached', { count: files.length });
         return '';
-    }, [attachments]);
+    }, [attachments, tComposer]);
 
     // NOTE (skills / invocation slugs): this composer deliberately has NO
     // `/slug` autocomplete. Its text never becomes an agent chat message —
@@ -954,7 +954,7 @@ export function PromptComposer({
         const url = githubUrl.trim();
         const match = url.match(GITHUB_REPO_RE);
         if (!match) {
-            setGithubError('Enter a URL like https://github.com/owner/repo');
+            setGithubError(tComposer('githubForm.invalidUrl'));
             return;
         }
         const owner = match[1];
@@ -992,7 +992,7 @@ export function PromptComposer({
     // band — and at 13px the labels sit under the prompt text instead of
     // competing with it.
     const menuItemClass = cn(
-        'flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[13px]',
+        'flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-start text-[13px]',
         'text-text transition-colors dark:text-text-dark',
         'hover:bg-foreground/[0.06] focus:bg-foreground/[0.06] focus:outline-none',
         'dark:hover:bg-white/[0.06] dark:focus:bg-white/[0.06]',
@@ -1121,11 +1121,11 @@ export function PromptComposer({
                                             if (attachMenuOpen) closeAttachMenu();
                                             else openAttachMenu();
                                         }}
-                                        aria-label="Add attachment"
+                                        aria-label={tComposer('attachButton')}
                                         title={
                                             showImportGithubRepo
-                                                ? 'Add images, files, folders, or a GitHub repo'
-                                                : 'Add images, files, or folders'
+                                                ? tComposer('attachTitleWithRepo')
+                                                : tComposer('attachTitle')
                                         }
                                         aria-haspopup="menu"
                                         aria-expanded={attachMenuOpen}
@@ -1151,7 +1151,7 @@ export function PromptComposer({
                                               <div
                                                   ref={attachMenuRef}
                                                   role="menu"
-                                                  aria-label="Attachment options"
+                                                  aria-label={tComposer('attachMenuLabel')}
                                                   onKeyDown={onMenuKeyDown}
                                                   data-testid={
                                                       testId ? `${testId}-attach-menu` : undefined
@@ -1189,7 +1189,7 @@ export function PromptComposer({
                                                               }
                                                               className="text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark"
                                                           >
-                                                              GitHub repo URL
+                                                              {tComposer('githubForm.label')}
                                                           </label>
                                                           <input
                                                               ref={githubInputRef}
@@ -1236,7 +1236,7 @@ export function PromptComposer({
                                                                   onClick={onCancelGithub}
                                                                   className="rounded-lg px-2.5 py-1.5 text-xs text-text-muted transition-colors hover:bg-foreground/[0.06] dark:text-text-muted-dark dark:hover:bg-white/[0.06]"
                                                               >
-                                                                  Cancel
+                                                                  {tComposer('githubForm.cancel')}
                                                               </button>
                                                               <button
                                                                   type="button"
@@ -1248,7 +1248,7 @@ export function PromptComposer({
                                                                   }
                                                                   className="rounded-lg bg-button-primary px-2.5 py-1.5 text-xs font-medium text-button-primary-foreground transition-colors hover:bg-button-primary-hover dark:bg-button-primary-dark dark:text-button-primary-foreground-dark dark:hover:bg-button-primary-hover-dark"
                                                               >
-                                                                  Add
+                                                                  {tComposer('githubForm.add')}
                                                               </button>
                                                           </div>
                                                       </div>
@@ -1288,10 +1288,14 @@ export function PromptComposer({
                                                                           </span>
                                                                           <span className="min-w-0 flex-1">
                                                                               <span className="block truncate">
-                                                                                  {item.label}
+                                                                                  {tComposer(
+                                                                                      `attachMenu.${item.id}.label`,
+                                                                                  )}
                                                                               </span>
                                                                               <span className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark">
-                                                                                  {item.hint}
+                                                                                  {tComposer(
+                                                                                      `attachMenu.${item.id}.hint`,
+                                                                                  )}
                                                                               </span>
                                                                           </span>
                                                                       </button>
@@ -1312,8 +1316,8 @@ export function PromptComposer({
                             <button
                                 type="button"
                                 onClick={startDictation}
-                                aria-label="Start dictation"
-                                title="Dictate your prompt"
+                                aria-label={tComposer('dictation.start')}
+                                title={tComposer('dictation.title')}
                                 disabled={inputDisabled}
                                 className={toolbarButtonClass}
                                 data-testid={testId ? `${testId}-mic` : undefined}
@@ -1322,7 +1326,7 @@ export function PromptComposer({
                             </button>
                         ) : null}
 
-                        <div className="ml-auto flex items-center gap-3">
+                        <div className="ms-auto flex items-center gap-3">
                             {/* Counter stays out of the way until it's close to
                                 mattering, or the user is actively typing. */}
                             {showCounter && (focused || trimmed.length > maxLength * 0.6) ? (
@@ -1384,7 +1388,7 @@ export function PromptComposer({
                                 aria-hidden="true"
                             />
                             <p className="text-sm font-medium text-text dark:text-text-dark">
-                                Drop files or a folder to attach
+                                {tComposer('dropHint')}
                             </p>
                         </div>
                     </div>

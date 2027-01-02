@@ -27,6 +27,8 @@ import { ItemImportExecutorService } from './item-import-executor.service';
 import { ItemImportService } from './item-import.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import type { ImportRowValidation } from './item-import-export.types';
+import type { ItemData } from '@ever-works/contracts';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 
 const dataRepoCreateMock = DataRepository.create as jest.Mock;
 
@@ -57,27 +59,52 @@ function makeWork(): WorkLike {
     };
 }
 
+/** A git facade whose branch moves with each commit and goes back with a take back. */
 function makeGitFacade() {
+    let head = 'sha-0';
+    let commits = 0;
     return {
         cloneOrPull: jest.fn().mockResolvedValue('/tmp/work-1/data'),
         getMainBranch: jest.fn().mockResolvedValue('main'),
         switchBranch: jest.fn((_p: string, _d: string, branch: string) => Promise.resolve(branch)),
         add: jest.fn().mockResolvedValue(undefined),
-        commit: jest.fn().mockResolvedValue('sha-1'),
+        addAll: jest.fn().mockResolvedValue(undefined),
+        commit: jest.fn(async () => {
+            commits += 1;
+            head = `sha-${commits}`;
+            return head;
+        }),
         push: jest.fn().mockResolvedValue(undefined),
         createPullRequest: jest.fn().mockResolvedValue({
             number: 42,
             url: 'https://github.com/acme/best-tools-data/pull/42',
         }),
+        resolveRef: jest.fn(async () => head),
+        getCurrentBranch: jest.fn().mockResolvedValue('main'),
+        resetBranchTo: jest.fn(async (_p: string, _d: string, _b: string, sha: string) => {
+            head = sha;
+        }),
+        isInHistoryOf: jest.fn().mockResolvedValue(null),
+        pull: jest.fn().mockResolvedValue(undefined),
+        removeLocalDir: jest.fn().mockResolvedValue(undefined),
     };
 }
+
+/** The push refusal of isomorphic-git when somebody pushed after the pull. */
+const REFUSED =
+    'Push rejected because it was not a simple fast-forward. Use "force: true" to override.';
 
 function makeDataRepo(overrides: Partial<Record<string, jest.Mock>> = {}) {
     return {
         getConfig: jest.fn().mockResolvedValue({ autoapproval: false }),
         getItems: jest.fn().mockResolvedValue([]),
+        getItem: jest.fn().mockResolvedValue(null),
         createItemDir: jest.fn().mockResolvedValue(undefined),
         writeItem: jest.fn().mockResolvedValue(undefined),
+        writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
+        getItemFolder: jest.fn((slug: string) => `data/${slug}`),
+        getConfigFile: jest.fn().mockReturnValue('.works/works.yml'),
+        wroteDefaultConfig: false,
         ...overrides,
     };
 }
@@ -129,7 +156,9 @@ describe('ItemImportExecutorService', () => {
 
         expect(repo.createItemDir).toHaveBeenCalledTimes(2);
         expect(repo.writeItem).toHaveBeenCalledTimes(2);
-        expect(git.add).toHaveBeenCalledTimes(1);
+        expect(git.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+            paths: ['data/a', 'data/b'],
+        });
         expect(git.commit).toHaveBeenCalledTimes(1);
         expect(git.push).toHaveBeenCalledTimes(1);
         expect(git.createPullRequest).toHaveBeenCalledTimes(1);
@@ -165,6 +194,186 @@ describe('ItemImportExecutorService', () => {
         expect(git.createPullRequest).not.toHaveBeenCalled();
         expect(result.direct_commit).toBe(true);
         expect(result.pr_number).toBeUndefined();
+    });
+
+    describe('the price of a product', () => {
+        const MUG = {
+            slug: 'mug',
+            name: 'Mug',
+            description: 'A mug',
+            source_url: 'https://shop.test/mug',
+            category: 'Kitchen',
+            tags: [],
+            price: '$24.00',
+        };
+
+        async function importMug(kind: string, price?: string) {
+            const repo = makeDataRepo({ getItems: jest.fn().mockResolvedValue([MUG]) });
+            dataRepoCreateMock.mockResolvedValue(repo);
+            const service = new ItemImportExecutorService(
+                makeGitFacade() as any,
+                itemImportService,
+            );
+            const { name, source_url } = MUG;
+            await service.executeImport({ ...makeWork(), kind } as any, { id: 'u-1' } as any, {
+                rows: [row(0, { name, source_url, price })],
+                duplicate_strategy: 'update',
+            });
+            return repo.writeItem.mock.calls[0][0];
+        }
+
+        it('is written when the file of a store has another one', async () => {
+            expect(await importMug('store', '$26.00')).toMatchObject({ price: '$26.00' });
+        });
+
+        it('stays when the file of a store has none', async () => {
+            expect(await importMug('store')).toMatchObject({ price: '$24.00' });
+        });
+
+        it('is never taken from the file of any other Work', async () => {
+            expect(await importMug('directory', '$26.00')).toMatchObject({ price: '$24.00' });
+        });
+    });
+
+    it('stages the default settings that reading them wrote with the rows of a pull request', async () => {
+        const git = makeGitFacade();
+        dataRepoCreateMock.mockResolvedValue(makeDataRepo({ wroteDefaultConfig: true } as never));
+        const service = new ItemImportExecutorService(git as any, itemImportService);
+
+        await service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+            rows: [row(0, { name: 'A' })],
+            duplicate_strategy: 'skip',
+        });
+
+        expect(git.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+            paths: ['.works/works.yml', 'data/a'],
+        });
+    });
+
+    describe('an import published straight away', () => {
+        const pushedMeanwhile = {
+            slug: 'b',
+            name: 'B',
+            description: 'Pushed by a teammate',
+            source_url: 'https://teammate-b.test',
+            category: 'Tools',
+            tags: [],
+        };
+
+        function directRepo(overrides: Partial<Record<string, jest.Mock>> = {}) {
+            return makeDataRepo({
+                getConfig: jest.fn().mockResolvedValue({ autoapproval: true }),
+                ...overrides,
+            });
+        }
+
+        async function importAB(git: ReturnType<typeof makeGitFacade>) {
+            const service = new ItemImportExecutorService(git as any, itemImportService);
+            return service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+                rows: [row(0, { name: 'A' }), row(1, { name: 'B' })],
+                duplicate_strategy: 'skip',
+            });
+        }
+
+        it("waits for the Work's turn on the shared copy before it pulls it", async () => {
+            const git = makeGitFacade();
+            dataRepoCreateMock.mockResolvedValue(directRepo());
+            let endItemCall: () => void = () => undefined;
+            const itemCallMayEnd = new Promise<void>((resolve) => {
+                endItemCall = resolve;
+            });
+            const itemCall = inTurnOnSharedCheckout(
+                dataCheckoutOf(makeWork() as never),
+                () => itemCallMayEnd,
+            );
+
+            const imported = importAB(git);
+            for (let tick = 0; tick < 20; tick += 1) {
+                await Promise.resolve();
+            }
+            const pulledDuringItemCall = git.cloneOrPull.mock.calls.length;
+            endItemCall();
+            await itemCall;
+
+            expect(pulledDuringItemCall).toBe(0);
+            expect(await imported).toMatchObject({ created: 2, direct_commit: true });
+        });
+
+        it('stages the folders of its rows only', async () => {
+            const git = makeGitFacade();
+            dataRepoCreateMock.mockResolvedValue(directRepo());
+
+            await importAB(git);
+
+            expect(git.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+                paths: ['data/a', 'data/b'],
+            });
+            expect(git.add).not.toHaveBeenCalled();
+        });
+
+        it('plans the rows again against the items the pull brought when the push is refused', async () => {
+            const git = makeGitFacade();
+            git.push.mockRejectedValueOnce(new Error(REFUSED));
+            const repo = directRepo({
+                getItems: jest.fn().mockResolvedValueOnce([]).mockResolvedValue([pushedMeanwhile]),
+            });
+            dataRepoCreateMock.mockResolvedValue(repo);
+
+            const result = await importAB(git);
+
+            expect(git.resetBranchTo).toHaveBeenCalledWith(
+                'github',
+                '/tmp/work-1/data',
+                'main',
+                'sha-0',
+                ['data/a', 'data/b'],
+            );
+            expect(git.pull).toHaveBeenCalledTimes(1);
+            expect(git.push).toHaveBeenCalledTimes(2);
+            expect(git.commit).toHaveBeenLastCalledWith(
+                'github',
+                '/tmp/work-1/data',
+                'Bulk import: 1 item added',
+                { name: 'Octo', email: 'o@e.com' },
+            );
+            expect(result).toMatchObject({ created: 1, skipped: 1, direct_commit: true });
+        });
+
+        it('commits nothing more when the pull brought every row of the import', async () => {
+            const git = makeGitFacade();
+            git.push.mockRejectedValueOnce(new Error(REFUSED));
+            const pushedA = {
+                ...pushedMeanwhile,
+                slug: 'a',
+                name: 'A',
+                source_url: 'https://teammate-a.test',
+            };
+            const repo = directRepo({
+                getItems: jest
+                    .fn()
+                    .mockResolvedValueOnce([])
+                    .mockResolvedValue([pushedA, pushedMeanwhile]),
+            });
+            dataRepoCreateMock.mockResolvedValue(repo);
+
+            const result = await importAB(git);
+
+            expect(git.commit).toHaveBeenCalledTimes(1);
+            expect(git.push).toHaveBeenCalledTimes(1);
+            expect(result).toMatchObject({ created: 0, skipped: 2 });
+            expect(result.direct_commit).toBeUndefined();
+        });
+
+        it('takes the commit back without trying again when the push fails for another reason', async () => {
+            const git = makeGitFacade();
+            git.push.mockRejectedValue(new Error('HTTP Error: 403 Forbidden'));
+            dataRepoCreateMock.mockResolvedValue(directRepo());
+
+            await expect(importAB(git)).rejects.toThrow('403');
+
+            expect(git.resetBranchTo).toHaveBeenCalledTimes(1);
+            expect(git.pull).not.toHaveBeenCalled();
+        });
     });
 
     it("skips duplicates when strategy is 'skip' (matched by slug)", async () => {
@@ -249,6 +458,102 @@ describe('ItemImportExecutorService', () => {
         expect(written.get('row-3')).not.toHaveProperty('relations');
     });
 
+    it('lays the columns of the file over the stored item, its article stays in its own file', async () => {
+        const stored = {
+            slug: 'row-0',
+            name: 'Row 0',
+            description: 'Old text',
+            source_url: 'https://row-0.test',
+            category: 'Tools',
+            tags: ['maps'],
+            price: '$10',
+            collection: 'europe',
+        };
+        const repo = makeDataRepo({ getItems: jest.fn().mockResolvedValue([stored]) });
+        dataRepoCreateMock.mockResolvedValue(repo);
+        const service = new ItemImportExecutorService(makeGitFacade() as any, itemImportService);
+
+        await service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+            rows: [row(0, { slug: 'row-0', description: 'New text' }, { emptied: ['tags'] })],
+            duplicate_strategy: 'update',
+        });
+
+        const update = {
+            ...stored,
+            description: 'New text',
+            tags: [],
+            edited_fields: ['description', 'tags'],
+        };
+        expect(repo.writeItem.mock.calls).toEqual([[update]]);
+        expect(repo.getItems).toHaveBeenCalledWith({ articles: false });
+    });
+
+    describe('the page of an item it changes', () => {
+        const linkTo = (n: number) => `[https://row-${n}.test](https://row-${n}.test)`;
+
+        async function importNames(pages: Record<string, Partial<ItemData> | Error>) {
+            const slugs = Object.keys(pages);
+            const stored = slugs.map((slug, n) => ({
+                slug,
+                name: `Old ${n}`,
+                description: `Description ${n}`,
+                source_url: `https://row-${n}.test`,
+                category: 'Tools',
+                tags: [],
+            }));
+            const pageOf = (slug: string) => pages[slug];
+            const repo = makeDataRepo({
+                getItems: jest.fn().mockResolvedValue(stored),
+                getItem: jest.fn(async (slug: string) => {
+                    const item = stored.find((one) => one.slug === slug);
+                    return { ...item, ...pageOf(slug) };
+                }),
+                getMarkdown: jest.fn(async (slug: string) => {
+                    const page = pageOf(slug);
+                    if (page instanceof Error) {
+                        throw page;
+                    }
+                    return page.markdown ?? '# Old lines';
+                }),
+                writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
+            });
+            dataRepoCreateMock.mockResolvedValue(repo);
+            const service = new ItemImportExecutorService(
+                makeGitFacade() as any,
+                itemImportService,
+            );
+            const result = await service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+                rows: slugs.map((slug, n) => row(n, { slug, name: `New ${n}` })),
+                duplicate_strategy: 'update',
+            });
+            return { repo, result };
+        }
+
+        it('says the new name, unless somebody wrote the page', async () => {
+            const { repo, result } = await importNames({
+                plain: {},
+                own: { markdown: 'A text of its own' },
+            });
+
+            expect(repo.writeItemMarkdown.mock.calls).toEqual([
+                [
+                    expect.objectContaining({ slug: 'plain', name: 'New 0' }),
+                    `# New 0\n\nDescription 0\n\n${linkTo(0)}`,
+                ],
+            ]);
+            expect(result).toMatchObject({ updated: 2, errors: [] });
+            expect(result).not.toHaveProperty('pages_not_renewed');
+        });
+
+        it('is counted when it cannot be read, and its item is imported all the same', async () => {
+            const { repo, result } = await importNames({ plain: {}, broken: new Error('no file') });
+
+            expect(repo.writeItem).toHaveBeenCalledTimes(2);
+            expect(repo.writeItemMarkdown).toHaveBeenCalledTimes(1);
+            expect(result).toMatchObject({ updated: 2, errors: [], pages_not_renewed: 1 });
+        });
+    });
+
     it("rewrites slug to existing item's when matched only by source_url ('update' strategy)", async () => {
         const work = makeWork();
         const git = makeGitFacade();
@@ -322,7 +627,7 @@ describe('ItemImportExecutorService', () => {
             duplicate_strategy: 'skip',
         });
 
-        expect(git.add).not.toHaveBeenCalled();
+        expect(git.addAll).not.toHaveBeenCalled();
         expect(git.commit).not.toHaveBeenCalled();
         expect(git.push).not.toHaveBeenCalled();
         expect(git.createPullRequest).not.toHaveBeenCalled();
@@ -355,75 +660,78 @@ describe('ItemImportExecutorService', () => {
         expect(result.created).toBe(1);
     });
 
-    it("detects intra-batch slug collisions from name-derived slugs (skip strategy doesn't double-write)", async () => {
-        // Both rows have the same name and no explicit slug — the executor
-        // derives slug='same-name' for both. Without the planning pass, the
-        // second writeItem would silently overwrite the first under
-        // concurrency=5. With the planning pass, the second is classified as
-        // a duplicate and skipped.
-        const work = makeWork();
-        const git = makeGitFacade();
-        const repo = makeDataRepo();
-        dataRepoCreateMock.mockResolvedValue(repo);
-        const service = new ItemImportExecutorService(git as any, itemImportService);
+    describe('rows whose names lead to one slug', () => {
+        const FILE_ROWS = [
+            row(0, { name: 'C', source_url: 'https://c.test' }),
+            row(1, { name: 'C++', source_url: 'https://cpp.test' }),
+            row(2, { name: 'Same Name', source_url: 'https://a.test' }),
+            row(3, { name: 'Same Name', source_url: 'https://b.test' }),
+            row(4, { name: 'Новые заметки', source_url: 'https://new.test' }),
+            row(5, { name: 'Старые заметки', source_url: 'https://old.test' }),
+        ];
 
-        const result = await service.executeImport(work as any, { id: 'u-1' } as any, {
-            rows: [
-                row(0, {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://a.test',
-                    category: 'Tools',
+        async function importInto(
+            items: Array<{ slug: string; name: string; source_url: string }>,
+            duplicate_strategy: 'skip' | 'update',
+            rows = FILE_ROWS,
+        ) {
+            const written: Array<{ slug: string; name: string; source_url: string }> = [];
+            const repo = makeDataRepo({
+                getItems: jest.fn().mockResolvedValue(items),
+                writeItem: jest.fn(async (item) => {
+                    written.push(item);
                 }),
-                row(1, {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://b.test',
-                    category: 'Tools',
-                }),
-            ],
-            duplicate_strategy: 'skip',
+            });
+            dataRepoCreateMock.mockResolvedValue(repo);
+            const service = new ItemImportExecutorService(
+                makeGitFacade() as any,
+                itemImportService,
+            );
+            const result = await service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+                rows,
+                duplicate_strategy,
+            });
+            return { result, written };
+        }
+
+        it.each(['skip', 'update'] as const)('adds every one of them (%s)', async (strategy) => {
+            const { result, written } = await importInto([], strategy);
+
+            expect(result).toMatchObject({ created: 6, updated: 0, skipped: 0, errors: [] });
+            expect(written.slice(0, 4).map((item) => item.slug)).toEqual([
+                'c',
+                'c-2',
+                'same-name',
+                'same-name-2',
+            ]);
+            expect(new Set(written.map((item) => item.slug)).size).toBe(6);
         });
 
-        expect(repo.createItemDir).toHaveBeenCalledTimes(1);
-        expect(repo.writeItem).toHaveBeenCalledTimes(1);
-        expect(result.created).toBe(1);
-        expect(result.skipped).toBe(1);
-        expect(result.errors).toHaveLength(0);
-    });
+        it('writes an item once and reports a further row for it', async () => {
+            const { result, written } = await importInto([], 'update', [
+                row(0, { name: 'Atlas', source_url: 'https://a.test', description: 'first' }),
+                row(1, { name: 'Atlas', source_url: 'https://a.test', description: 'second' }),
+            ]);
 
-    it('on `update` strategy, name-derived collisions write twice (create + update) without two creates', async () => {
-        const work = makeWork();
-        const git = makeGitFacade();
-        const repo = makeDataRepo();
-        dataRepoCreateMock.mockResolvedValue(repo);
-        const service = new ItemImportExecutorService(git as any, itemImportService);
-
-        const result = await service.executeImport(work as any, { id: 'u-1' } as any, {
-            rows: [
-                row(0, {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://a.test',
-                    category: 'Tools',
-                }),
-                row(1, {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://b.test',
-                    category: 'Tools',
-                }),
-            ],
-            duplicate_strategy: 'update',
+            expect(written).toEqual([expect.objectContaining({ description: 'first' })]);
+            expect(result).toMatchObject({ created: 1, updated: 0 });
+            expect(result.errors).toEqual([
+                { rowIndex: 1, message: expect.stringContaining('the same item ("atlas")') },
+            ]);
         });
 
-        // First row creates a fresh item directory; the second is treated as
-        // an update (writeItem only). No second createItemDir = no silent
-        // overwrite of a freshly-created sibling.
-        expect(repo.createItemDir).toHaveBeenCalledTimes(1);
-        expect(repo.writeItem).toHaveBeenCalledTimes(2);
-        expect(result.created).toBe(1);
-        expect(result.updated).toBe(1);
+        it('stays the same items when the file is imported again', async () => {
+            const { written: first } = await importInto([], 'update');
+
+            const again = await importInto(first, 'update');
+            const placeOf = (items: typeof first) =>
+                items.map((item) => `${item.slug} ${item.source_url}`).sort();
+            expect(again.result).toMatchObject({ created: 0, updated: 6, errors: [] });
+            expect(placeOf(again.written)).toEqual(placeOf(first));
+
+            const skipped = await importInto(first, 'skip');
+            expect(skipped.result).toMatchObject({ created: 0, updated: 0, skipped: 6 });
+        });
     });
 
     it('rejects rows that pass `valid: true` but fail server-side revalidation (tamper guard)', async () => {

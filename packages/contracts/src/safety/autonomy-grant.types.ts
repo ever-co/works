@@ -59,7 +59,7 @@ export interface ResolvedLadderEntry {
 	draftable: boolean;
 	/** Where a brand-new workspace starts. */
 	defaultRung: TrustRung;
-	/** The Workspace rung, when an Agent row narrowed below it. `null` otherwise. */
+	/** What the Workspace allows, when the Agent's own row decided. `null` otherwise. */
 	workspaceRung: TrustRung | null;
 	/** The row that decided, when a row did. `null` for the shipped default. */
 	grantId: string | null;

@@ -1,8 +1,9 @@
 'use client';
 
+import { AGENT_STATUS_KEYS } from '@/components/agents/agent-status-keys';
 import { RecordVisibilityPanel } from '@/components/record-visibility';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import {
     AlertTriangle,
     ArrowRight,
@@ -46,6 +47,10 @@ import {
 import { unassignAgentFromIdeaAction } from '@/app/actions/agents';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { Button } from '@/components/ui/button';
 import {
@@ -57,10 +62,12 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { ShowDateTime } from '@/components/ui/show-datetime';
+import { SHORT_DATE, ShowDateTime, useDateTimeText } from '@/components/ui/show-datetime';
 import { BUILT_BADGE_STYLE, STATUS_STYLES, deriveIdeaBadge } from './idea-status';
 import { deriveIdeaBuiltState } from './idea-built';
+import { isAddedByHand } from './idea-origin';
 import { AssignIdeaAgentDialog } from './AssignIdeaAgentDialog';
+import { BuildIdeaDialog } from './BuildIdeaDialog';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 
 /**
@@ -348,8 +355,11 @@ export function IdeaDetailClient({
     const t = useTranslations('dashboard.proposals');
     const tPage = useTranslations('dashboard.ideasPage');
     const tDetail = useTranslations('dashboard.ideasPage.detail');
-    const locale = useLocale();
+    const tAgent = useTranslations('dashboard.agentsPage.card');
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
 
     const [idea, setIdea] = useState<WorkProposal>(initialIdea);
     // Links are NOT client state: the only thing that appends an
@@ -361,6 +371,7 @@ export function IdeaDetailClient({
     const [deleteError, setDeleteError] = useState<string | null>(null);
     const [pendingBuild, startBuild] = useTransition();
     const [pendingDelete, startDelete] = useTransition();
+    const [buildOpen, setBuildOpen] = useState(false);
     const [assignOpen, setAssignOpen] = useState(false);
     // The Agent whose unassign is in flight, so only its own row spins.
     const [unassigningId, setUnassigningId] = useState<string | null>(null);
@@ -382,9 +393,7 @@ export function IdeaDetailClient({
                 toast.success(tDetail('agents.unassignedToast', { name: agent.name }));
                 router.refresh();
             } catch (error) {
-                toast.error(
-                    error instanceof Error ? error.message : tDetail('agents.unassignFailed'),
-                );
+                toast.error(readableErrorMessage(error, tDetail('agents.unassignFailed')));
             } finally {
                 setUnassigningId(null);
             }
@@ -504,19 +513,23 @@ export function IdeaDetailClient({
 
     // ── Actions ───────────────────────────────────────────────────────
 
-    // Build — identical behaviour to the `IdeaCard` CTA on /ideas: open
-    // the manual build flow at `/works/new?proposal=…` rather than
-    // queueing through the build endpoint.
-    //
-    // Why not call the endpoint from here: it (a) rejects any status
-    // other than pending/failed and (b) needs the git/provider config
-    // that only the /works/new form collects — so an in-place queue
-    // attempt errors for un-configured accounts. Routing to the form is
-    // reliable for every status, and it's already what the card does, so
-    // a card and the page it opens no longer build an Idea two different
-    // ways. Retry and Rebuild keep their dedicated endpoints.
-    const handleBuild = () => {
-        router.push(`/works/new?proposal=${idea.id}`);
+    // Build — the same dialog as the `IdeaCard` CTA on /ideas, so a card
+    // and the page it opens build an Idea the same way. Retry and Rebuild
+    // keep their dedicated endpoints and repeat the last choices.
+    const followQueuedBuild = (queued: WorkProposal) => {
+        setIdea(queued);
+        router.refresh();
+    };
+
+    /** Reads the Idea again: a build that started after all shows here then. */
+    const lookForBuild = async () => {
+        const found = await answerOf(getProposalAction(idea.id), { canRepeat: true });
+        if (isLostAnswer(found)) {
+            toast.error(found.error);
+            return;
+        }
+        if (found) setIdea(found);
+        router.refresh();
     };
 
     const runBuildAction = (
@@ -525,12 +538,16 @@ export function IdeaDetailClient({
     ) => {
         startBuild(async () => {
             try {
-                const result = await action();
+                const result = await answerOf(action());
+                if (isLostAnswer(result)) {
+                    tellLostStart(result.error, () => void lookForBuild());
+                    return;
+                }
                 setIdea(result.idea);
                 toast.success(tDetail(`toasts.${successKey}`));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : tDetail('toasts.actionError'));
+                toast.error(readableErrorMessage(err, tDetail('toasts.actionError')));
             }
         });
     };
@@ -556,7 +573,7 @@ export function IdeaDetailClient({
                     tDetail(`deleteDialog.blocked.${result.reason}`, { count: result.count }),
                 );
             } catch (err) {
-                setDeleteError(err instanceof Error ? err.message : tDetail('deleteDialog.error'));
+                setDeleteError(readableErrorMessage(err, tDetail('deleteDialog.error')));
             }
         });
     };
@@ -577,7 +594,7 @@ export function IdeaDetailClient({
                         href={ROUTES.DASHBOARD_IDEAS}
                         className="inline-flex min-w-0 items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
                     >
-                        <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+                        <ChevronLeft className="w-3.5 h-3.5 shrink-0 rtl:rotate-180" />
                         <span className="truncate">{tPage('title')}</span>
                     </Link>
 
@@ -595,7 +612,7 @@ export function IdeaDetailClient({
                             <button
                                 type="button"
                                 data-testid="idea-build-button"
-                                onClick={handleBuild}
+                                onClick={() => setBuildOpen(true)}
                                 className={cn(btnPrimary, 'shrink-0')}
                             >
                                 <Hammer className="w-3.5 h-3.5" />
@@ -811,8 +828,13 @@ export function IdeaDetailClient({
                         )}
 
                         {idea.reasoning && (
-                            <p className="mt-5 border-l-2 border-border/60 dark:border-border-dark/60 pl-3 text-xs italic text-text-secondary dark:text-text-secondary-dark">
+                            <p className="mt-5 border-s-2 border-border/60 dark:border-border-dark/60 ps-3 text-xs italic text-text-secondary dark:text-text-secondary-dark">
                                 &quot;{idea.reasoning}&quot;
+                            </p>
+                        )}
+                        {isAddedByHand(idea) && (
+                            <p className="mt-5 text-xs text-text-secondary dark:text-text-secondary-dark">
+                                {tPage('addedByHand')}
                             </p>
                         )}
                     </section>
@@ -850,7 +872,10 @@ export function IdeaDetailClient({
                                                     className="w-3.5 h-3.5 text-text-secondary dark:text-text-secondary-dark"
                                                 />
                                             </span>
-                                            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors">
+                                            <span
+                                                dir="auto"
+                                                className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors"
+                                            >
                                                 {row.label}
                                             </span>
                                             <span
@@ -863,17 +888,10 @@ export function IdeaDetailClient({
                                             </span>
                                             {row.createdAt && (
                                                 <span className="shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
-                                                    {new Date(row.createdAt).toLocaleDateString(
-                                                        locale,
-                                                        {
-                                                            year: 'numeric',
-                                                            month: 'short',
-                                                            day: 'numeric',
-                                                        },
-                                                    )}
+                                                    {dateTimeText(row.createdAt, SHORT_DATE)}
                                                 </span>
                                             )}
-                                            <ArrowRight className="w-3.5 h-3.5 shrink-0 text-text-muted" />
+                                            <ArrowRight className="w-3.5 h-3.5 shrink-0 text-text-muted rtl:rotate-180" />
                                         </Link>
                                     </li>
                                 ))}
@@ -916,14 +934,17 @@ export function IdeaDetailClient({
                                                 href={ROUTES.DASHBOARD_AGENT(agent.id)}
                                                 className={cn(
                                                     'group flex items-center gap-3 rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface/30 dark:bg-surface-dark/30 px-3 py-2.5 hover:border-border dark:hover:border-border-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark transition-colors',
-                                                    isAssigned && 'pr-11',
+                                                    isAssigned && 'pe-11',
                                                 )}
                                             >
-                                                <span className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors">
+                                                <span
+                                                    dir="auto"
+                                                    className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors"
+                                                >
                                                     {agent.name}
                                                 </span>
                                                 <span className="shrink-0 rounded-full border border-border dark:border-border-dark px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
-                                                    {agent.status}
+                                                    {tAgent(AGENT_STATUS_KEYS[agent.status])}
                                                 </span>
                                             </Link>
                                             {/* Only ASSIGNED Agents can be taken off the
@@ -937,7 +958,7 @@ export function IdeaDetailClient({
                                                     disabled={unassigningId !== null}
                                                     onClick={() => unassignAgent(agent)}
                                                     className={cn(
-                                                        'absolute right-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md border border-transparent text-text-muted dark:text-text-muted-dark transition-all',
+                                                        'absolute end-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md border border-transparent text-text-muted dark:text-text-muted-dark transition-all',
                                                         'opacity-0 group-hover/agent:opacity-100 focus-visible:opacity-100',
                                                         'hover:border-border dark:hover:border-border-dark hover:text-danger hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                                                         'disabled:cursor-not-allowed',
@@ -961,10 +982,13 @@ export function IdeaDetailClient({
                     {/* ── Attachments ──────────────────────────────────── */}
                     <EntityAttachmentsSection
                         initial={attachments}
-                        onAttach={(uploadId) => attachUploadToIdeaAction(idea.id, uploadId)}
+                        onAttach={(uploadId, filename) =>
+                            attachUploadToIdeaAction(idea.id, uploadId, filename)
+                        }
                         onDetach={(attachmentId) =>
                             detachIdeaAttachmentAction(idea.id, attachmentId)
                         }
+                        agentHint="idea"
                         testId="idea-attachments"
                     />
                 </div>
@@ -1065,7 +1089,7 @@ export function IdeaDetailClient({
                                 className="mt-4 inline-flex max-w-full items-center gap-0.5 text-xs font-medium text-success hover:text-success/80 transition-colors"
                             >
                                 <span className="min-w-0 truncate">{t('actions.viewWork')}</span>
-                                <ChevronRight className="w-3 h-3 shrink-0" />
+                                <ChevronRight className="w-3 h-3 shrink-0 rtl:rotate-180" />
                             </Link>
                         )}
                     </section>
@@ -1078,7 +1102,10 @@ export function IdeaDetailClient({
                                 <dt className="text-text-muted dark:text-text-muted-dark">
                                     {tDetail('meta.source')}
                                 </dt>
-                                <dd className="min-w-0 truncate font-medium text-text dark:text-text-dark">
+                                <dd
+                                    dir="auto"
+                                    className="min-w-0 truncate font-medium text-text dark:text-text-dark"
+                                >
                                     {idea.source}
                                 </dd>
                             </div>
@@ -1086,7 +1113,10 @@ export function IdeaDetailClient({
                                 <dt className="text-text-muted dark:text-text-muted-dark">
                                     {tDetail('meta.slug')}
                                 </dt>
-                                <dd className="min-w-0 truncate font-mono text-text dark:text-text-dark">
+                                <dd
+                                    dir="auto"
+                                    className="min-w-0 truncate font-mono text-text dark:text-text-dark"
+                                >
                                     {idea.slugSuggestion}
                                 </dd>
                             </div>
@@ -1095,7 +1125,7 @@ export function IdeaDetailClient({
                                     <dt className="shrink-0 text-text-muted dark:text-text-muted-dark">
                                         {t('plugins.label')}
                                     </dt>
-                                    <dd className="min-w-0 text-right font-medium text-text dark:text-text-dark">
+                                    <dd className="min-w-0 text-end font-medium text-text dark:text-text-dark">
                                         {idea.recommendedPlugins.map((p) => p.pluginId).join(', ')}
                                     </dd>
                                 </div>
@@ -1105,7 +1135,7 @@ export function IdeaDetailClient({
                                     <dt className="shrink-0 text-text-muted dark:text-text-muted-dark">
                                         {tDetail('meta.fields')}
                                     </dt>
-                                    <dd className="min-w-0 text-right font-medium text-text dark:text-text-dark">
+                                    <dd className="min-w-0 text-end font-medium text-text dark:text-text-dark">
                                         {idea.suggestedFields.map((f) => f.name).join(', ')}
                                     </dd>
                                 </div>
@@ -1187,6 +1217,13 @@ export function IdeaDetailClient({
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
+
+            <BuildIdeaDialog
+                idea={idea}
+                open={buildOpen}
+                onOpenChange={setBuildOpen}
+                onQueued={followQueuedBuild}
+            />
 
             <AssignIdeaAgentDialog
                 ideaId={idea.id}

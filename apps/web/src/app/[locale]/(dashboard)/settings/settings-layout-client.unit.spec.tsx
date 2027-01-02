@@ -191,10 +191,21 @@ describe('SettingsLayoutClient — groups (shared Ever shell, A9)', () => {
         expect(screen.getByText('groups.account').className).not.toContain('uppercase');
     });
 
+    it('puts Sharing right after Organization', () => {
+        render(
+            <SettingsLayoutClient settingsMenu={null}>
+                <div />
+            </SettingsLayoutClient>,
+        );
+        const group = screen.getByTestId('settings-group-organization');
+        const hrefs = [...group.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+        expect(hrefs.slice(0, 2)).toEqual(['/settings/organization', '/settings/sharing']);
+    });
+
     it('renders every tab exactly once, with the gates on and off', () => {
         for (const [flags, expected] of [
-            [{ fleetEnabled: true, appLauncherEnabled: true, everPlatformEnabled: true }, 25],
-            [{ fleetEnabled: false, appLauncherEnabled: false, everPlatformEnabled: false }, 22],
+            [{ fleetEnabled: true, appLauncherEnabled: true, everPlatformEnabled: true }, 28],
+            [{ fleetEnabled: false, appLauncherEnabled: false, everPlatformEnabled: false }, 25],
         ] as const) {
             const { unmount } = render(
                 <SettingsLayoutClient settingsMenu={null} {...flags}>
@@ -210,9 +221,31 @@ describe('SettingsLayoutClient — groups (shared Ever shell, A9)', () => {
         }
     });
 
+    it('puts Safety right above the Danger Zone, below every group', () => {
+        render(
+            <SettingsLayoutClient settingsMenu={null}>
+                <div />
+            </SettingsLayoutClient>,
+        );
+        const hrefs = [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
+        expect(hrefs.slice(-2)).toEqual(['/settings/safety', '/settings/danger']);
+    });
+
     it('never drops a tab: one no group names joins the product group', () => {
         const groups = groupSettingsTabs([{ id: 'profile' }, { id: 'something-new' }]);
         expect(groups.map((group) => group.id)).toEqual(['account', 'product']);
         expect(groups[1].tabs.map((tab) => tab.id)).toEqual(['something-new']);
+    });
+});
+
+describe('SettingsLayoutClient: the page beside the menu', () => {
+    it('may shrink, so a wide table scrolls in its own box and cuts no button', () => {
+        render(
+            <SettingsLayoutClient settingsMenu={null}>
+                <div data-testid="page-body" />
+            </SettingsLayoutClient>,
+        );
+        const page = screen.getByTestId('page-body').parentElement?.parentElement;
+        expect(page).toHaveClass('min-w-0', 'flex-1');
     });
 });

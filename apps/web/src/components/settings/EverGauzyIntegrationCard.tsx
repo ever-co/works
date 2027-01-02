@@ -9,7 +9,9 @@ import type { IntegrationKeySummary } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { revokeApiKey } from '@/app/actions/api-keys';
 import type { WebhookSubscription } from '@/lib/api/webhooks';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 const WEBHOOK_STATUS_STYLE: Record<WebhookSubscription['status'], string> = {
     active: 'text-green-600',
@@ -49,6 +51,8 @@ export function EverGauzyIntegrationCard({
     webhooks = [],
 }: EverGauzyIntegrationCardProps) {
     const t = useTranslations('dashboard.settings.everGauzy');
+    const answerOf = useAnswerOf();
+    const dateTimeText = useDateTimeText();
     const [keys, setKeys] = useState(initialKeys);
     const [isPending, startTransition] = useTransition();
     const [revoking, setRevoking] = useState<string | null>(null);
@@ -69,7 +73,7 @@ export function EverGauzyIntegrationCard({
         if (typeof window !== 'undefined' && !window.confirm(question)) return;
         setRevoking(id);
         startTransition(async () => {
-            const result = await revokeApiKey(id);
+            const result = await answerOf(revokeApiKey(id));
             if (result.success) {
                 setKeys((prev) => prev.filter((key) => key.id !== id));
                 toast.success(
@@ -103,7 +107,7 @@ export function EverGauzyIntegrationCard({
                 <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                     {t('howTitle')}
                 </h3>
-                <ol className="list-decimal pl-5 space-y-1 text-sm text-text dark:text-text-dark">
+                <ol className="list-decimal ps-5 space-y-1 text-sm text-text dark:text-text-dark">
                     <li>{t('steps.one')}</li>
                     <li>{t('steps.two')}</li>
                     <li>{t('steps.three')}</li>
@@ -148,7 +152,10 @@ export function EverGauzyIntegrationCard({
                                 className="flex items-start justify-between gap-3 px-4 py-3"
                             >
                                 <div className="min-w-0">
-                                    <div className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                    <div
+                                        dir="auto"
+                                        className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                    >
                                         {key.name}
                                     </div>
                                     <div className="text-xs text-text-muted dark:text-text-muted-dark">
@@ -158,9 +165,7 @@ export function EverGauzyIntegrationCard({
                                         {' · '}
                                         {key.lastUsedAt
                                             ? t('lastUsed', {
-                                                  date: new Date(
-                                                      key.lastUsedAt,
-                                                  ).toLocaleDateString(),
+                                                  date: dateTimeText(key.lastUsedAt, SHORT_DATE),
                                               })
                                             : t('neverUsed')}
                                     </div>
@@ -204,6 +209,7 @@ function KeyWebhooks({
     webhooks: WebhookSubscription[] | null;
     t: ReturnType<typeof useTranslations>;
 }) {
+    const dateTimeText = useDateTimeText();
     if (webhooks === null) {
         return (
             <p className="mt-2 text-xs text-text-muted dark:text-text-muted-dark">
@@ -246,7 +252,7 @@ function KeyWebhooks({
                         <span>
                             {sub.lastDeliveryAt
                                 ? t('webhookLastDelivery', {
-                                      date: new Date(sub.lastDeliveryAt).toLocaleDateString(),
+                                      date: dateTimeText(sub.lastDeliveryAt, SHORT_DATE),
                                   })
                                 : t('webhookNoDelivery')}
                         </span>

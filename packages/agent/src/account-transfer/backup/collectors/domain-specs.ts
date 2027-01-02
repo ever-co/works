@@ -58,6 +58,11 @@ export const BACKUP_DOMAIN_SPECS: readonly BackupDomainSpec[] = Object.freeze([
                 scope: { by: 'user' as const },
             },
             {
+                file: 'terms-notices-seen.jsonl',
+                entity: 'TermsNoticeSeen',
+                scope: { by: 'user' as const },
+            },
+            {
                 file: 'notification-preferences.jsonl',
                 entity: 'UserNotificationPreference',
                 scope: { by: 'user' as const },
@@ -93,6 +98,12 @@ export const BACKUP_DOMAIN_SPECS: readonly BackupDomainSpec[] = Object.freeze([
             {
                 file: 'app-launcher-preferences.jsonl',
                 entity: 'AppLauncherPreference',
+                scope: { by: 'user' as const },
+            },
+            // AW-19 — the blocks this person has hidden on Home.
+            {
+                file: 'home-preferences.jsonl',
+                entity: 'UserHomePreference',
                 scope: { by: 'user' as const },
             },
         ]),
@@ -189,6 +200,11 @@ export const BACKUP_DOMAIN_SPECS: readonly BackupDomainSpec[] = Object.freeze([
             {
                 file: 'attachments.jsonl',
                 entity: 'AgentAttachment',
+                scope: { by: 'parent' as const, column: 'agentId', from: 'agentIds' },
+            },
+            {
+                file: 'instruction-versions.jsonl',
+                entity: 'ContextFileRevision',
                 scope: { by: 'parent' as const, column: 'agentId', from: 'agentIds' },
             },
             { file: 'tool-grants.jsonl', entity: 'ToolGrant', scope: { by: 'workspace' as const } },

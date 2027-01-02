@@ -34,6 +34,7 @@ import {
     UserConfirmedEvent,
     UserForgotPasswordEvent,
     UserMagicLinkRequestedEvent,
+    UserPasswordChangedEvent,
 } from '../../events';
 
 describe('AuthService', () => {
@@ -109,6 +110,33 @@ describe('AuthService', () => {
             userRepo.findByEmail.mockResolvedValue(null);
 
             await expect(service.assertCanRegister('a@b.co')).resolves.toBeUndefined();
+        });
+    });
+
+    describe('rememberLocale', () => {
+        it('stores the language the web app sent', async () => {
+            await service.rememberLocale('u1', 'de');
+
+            expect(userRepo.update).toHaveBeenCalledWith('u1', { locale: 'de' });
+        });
+
+        it('writes nothing when the client sent no language', async () => {
+            await service.rememberLocale('u1', null);
+
+            expect(userRepo.update).not.toHaveBeenCalled();
+        });
+
+        it('never fails the sign-in it belongs to, and logs no address', async () => {
+            userRepo.update.mockRejectedValue(new Error('database unavailable'));
+            const warn = jest
+                .spyOn((service as any).logger, 'warn')
+                .mockImplementation(() => undefined);
+
+            await expect(service.rememberLocale('u1', 'ar')).resolves.toBeUndefined();
+
+            expect(warn).toHaveBeenCalledWith(
+                'Could not store the language of user u1: database unavailable',
+            );
         });
     });
 
@@ -239,6 +267,51 @@ describe('AuthService', () => {
                 expect.any(UserConfirmedEvent),
             );
             expect(result).toBe(created);
+        });
+
+        it('starts a new account in the language of the page, before its welcome e-mail goes out', async () => {
+            userRepo.findByEmailForSocialAuth.mockResolvedValue(null);
+            userRepo.create.mockImplementation(async (data) => ({ id: 'u-new', ...data }) as any);
+            authAccountRepo.upsertProviderAccount.mockResolvedValue({} as any);
+            jest.spyOn(bcrypt, 'hash').mockResolvedValue('hashed' as never);
+
+            await service.validateSocialUser(socialUser() as any, 'ar');
+
+            expect(userRepo.create).toHaveBeenCalledWith(expect.objectContaining({ locale: 'ar' }));
+            const welcome = emitter.emit.mock.calls[0][1] as UserConfirmedEvent;
+            expect(welcome.user.locale).toBe('ar');
+        });
+
+        it('creates a new account without a language when the client sent none', async () => {
+            userRepo.findByEmailForSocialAuth.mockResolvedValue(null);
+            userRepo.create.mockResolvedValue({ id: 'u-new' } as any);
+            authAccountRepo.upsertProviderAccount.mockResolvedValue({} as any);
+            jest.spyOn(bcrypt, 'hash').mockResolvedValue('hashed' as never);
+
+            await service.validateSocialUser(socialUser() as any);
+
+            expect(userRepo.create.mock.calls[0][0]).not.toHaveProperty('locale');
+        });
+
+        it('gives an existing account the language of the page it signs in from', async () => {
+            authAccountRepo.findProviderAccountByAccountId.mockResolvedValue({
+                userId: 'u1',
+            } as any);
+            userRepo.findByIdForSocialAuth.mockResolvedValue({
+                id: 'u1',
+                email: 'sa@b.co',
+                emailVerified: true,
+                isActive: true,
+            } as any);
+            userRepo.updateForSocialAuth.mockResolvedValue({ id: 'u1' } as any);
+            authAccountRepo.upsertProviderAccount.mockResolvedValue({} as any);
+
+            await service.validateSocialUser(socialUser() as any, 'de');
+
+            expect(userRepo.updateForSocialAuth).toHaveBeenCalledWith(
+                'u1',
+                expect.objectContaining({ locale: 'de' }),
+            );
         });
 
         it('does NOT emit UserConfirmedEvent when emailVerified is false', async () => {
@@ -1218,7 +1291,6 @@ describe('AuthService', () => {
             // user-exists branch does a DB write plus an email dispatch — and
             // wall-clock leaks exactly what the identical body hides.
             expect(bcryptSpy).toHaveBeenCalledTimes(1);
-            // eslint-disable-next-line @typescript-eslint/no-require-imports
             const { getBcryptCost } = require('../providers/bcrypt-cost');
             expect(bcryptSpy.mock.calls[0][1]).toBe(getBcryptCost());
             bcryptSpy.mockRestore();
@@ -1277,6 +1349,20 @@ describe('AuthService', () => {
             const rawToken = event.resetToken;
             expect(persistedHash).toBe(createHash('sha256').update(rawToken, 'utf8').digest('hex'));
             expect(event.resetUrl).toBe(`https://x.test/reset?token=${rawToken}`);
+        });
+
+        it('says how long the link lasts in minutes too, and carries the language of the page without storing it', async () => {
+            userRepo.findByEmail.mockResolvedValue({ id: 'u-1' } as any);
+            userRepo.update.mockResolvedValue({} as any);
+
+            await service.forgotPassword({ email: 'a@b.co' } as any, 'fr');
+
+            const event = emitter.emit.mock.calls[0][1] as UserForgotPasswordEvent;
+            expect(event.expiresIn).toBe('1 hour');
+            expect(event.expiresInMinutes).toBe(60);
+            expect(event.requestLocale).toBe('fr');
+            expect(userRepo.update).toHaveBeenCalledTimes(1);
+            expect(userRepo.update.mock.calls[0][1]).not.toHaveProperty('locale');
         });
 
         it('uses default URL when callbackUrl missing', async () => {
@@ -1348,7 +1434,6 @@ describe('AuthService', () => {
             //
             // Import dynamically inside the test to avoid module-load races
             // with the env var.
-            // eslint-disable-next-line @typescript-eslint/no-require-imports
             const { getBcryptCost } = require('../providers/bcrypt-cost');
             const expectedCost = getBcryptCost();
 
@@ -1490,6 +1575,22 @@ describe('AuthService', () => {
             ]);
         });
 
+        it.each([
+            ['no password row', null, false],
+            ['a password row', { providerId: 'credential', password: 'hash' }, true],
+        ])('says whether the person can change a password: %s', async (_name, row, expected) => {
+            // What an account made with a social provider holds: a random one nobody knows.
+            userRepo.findById.mockResolvedValue({ id: 'u', password: 'random-hash' } as any);
+            authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([] as any);
+            authAccountRepo.findProviderAccount.mockResolvedValue(row as any);
+
+            const result = await service.getUserProfile('u');
+
+            expect(authAccountRepo.findProviderAccount).toHaveBeenCalledWith('u', 'credential');
+            expect(result.hasPassword).toBe(expected);
+            expect(JSON.stringify(result)).not.toContain('hash');
+        });
+
         describe('demo block', () => {
             const demoBlock = {
                 expiresAt: '2026-11-21T08:00:00.000Z',
@@ -1555,6 +1656,49 @@ describe('AuthService', () => {
                 const result = await noDemo.getUserProfile('u');
 
                 expect(result.demo).toBeNull();
+            });
+        });
+
+        describe('time zone', () => {
+            beforeEach(() => {
+                userRepo.findById.mockResolvedValue({ id: 'u' } as any);
+                authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([] as any);
+            });
+
+            function withSavedTimezone(findByUser: jest.Mock) {
+                return new AuthService(
+                    userRepo as unknown as UserRepository,
+                    authAccountRepo as unknown as AuthAccountRepository,
+                    emitter as unknown as EventEmitter2,
+                    undefined,
+                    { findByUser } as any,
+                );
+            }
+
+            it('says the zone the person chose in Settings', async () => {
+                const findByUser = jest.fn().mockResolvedValue({ timezone: 'Asia/Tokyo' });
+
+                const result = await withSavedTimezone(findByUser).getUserProfile('u');
+
+                expect(result.timezone).toBe('Asia/Tokyo');
+                expect(findByUser).toHaveBeenCalledWith('u');
+            });
+
+            it('is null when none was chosen', async () => {
+                const findByUser = jest.fn().mockResolvedValue(null);
+
+                const result = await withSavedTimezone(findByUser).getUserProfile('u');
+
+                expect(result.timezone).toBeNull();
+            });
+
+            it('is left out, not null, when it cannot be read', async () => {
+                const findByUser = jest.fn().mockRejectedValue(new Error('no answer'));
+
+                const result = await withSavedTimezone(findByUser).getUserProfile('u');
+
+                expect(result.id).toBe('u');
+                expect(result.timezone).toBeUndefined();
             });
         });
 
@@ -1632,6 +1776,17 @@ describe('AuthService', () => {
             await service.updateUserProfile('u', { username: 'new' } as any);
 
             expect(userRepo.update).toHaveBeenCalledWith('u', { username: 'new' });
+        });
+
+        it('stores the language the person switched to, and nothing else', async () => {
+            userRepo.findById.mockResolvedValueOnce({ id: 'u' } as any);
+            userRepo.findById.mockResolvedValueOnce({ id: 'u' } as any);
+            authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([] as any);
+            userRepo.update.mockResolvedValue({} as any);
+
+            await service.updateUserProfile('u', { locale: 'de' } as any);
+
+            expect(userRepo.update).toHaveBeenCalledWith('u', { locale: 'de' });
         });
 
         it('clears committer fields when explicitly set to empty string', async () => {
@@ -1757,6 +1912,38 @@ describe('AuthService', () => {
         });
     });
 
+    describe('notifyPasswordChanged', () => {
+        it('emits the password-changed event with the time, the address and a reset link', async () => {
+            const user = { id: 'u-1', email: 'ada@test.example' };
+            userRepo.findById.mockResolvedValue(user as any);
+
+            await service.notifyPasswordChanged('u-1', '203.0.113.7');
+
+            expect(emitter.emit).toHaveBeenCalledTimes(1);
+            const [eventName, event] = emitter.emit.mock.calls[0] as [
+                string,
+                UserPasswordChangedEvent,
+            ];
+            expect(eventName).toBe(UserPasswordChangedEvent.EVENT_NAME);
+            expect(event.user).toBe(user);
+            expect(event.changedAt).toBeInstanceOf(Date);
+            expect(event.ipAddress).toBe('203.0.113.7');
+            expect(event.location).toBeUndefined();
+            expect(event.device).toBeUndefined();
+            expect(event.secureAccountUrl).toMatch(/\/forgot-password$/);
+        });
+
+        it('sends nothing when the user is gone, and never throws', async () => {
+            userRepo.findById.mockResolvedValue(null);
+            await expect(service.notifyPasswordChanged('u-1', null)).resolves.toBeUndefined();
+
+            userRepo.findById.mockRejectedValue(new Error('db down'));
+            await expect(service.notifyPasswordChanged('u-1', null)).resolves.toBeUndefined();
+
+            expect(emitter.emit).not.toHaveBeenCalled();
+        });
+    });
+
     describe('requestMagicLink (1f)', () => {
         it('returns generic envelope and skips persistence when email unknown', async () => {
             userRepo.findByEmail.mockResolvedValue(null);
@@ -1773,6 +1960,20 @@ describe('AuthService', () => {
             // Timing-uniformity: the dummy hash MUST be called on the no-user
             // branch too, otherwise the user-exists branch takes ~10x longer.
             expect(bcryptSpy).toHaveBeenCalledTimes(1);
+        });
+
+        it('says how long the sign-in link lasts in minutes too, and carries the language of the page without storing it', async () => {
+            userRepo.findByEmail.mockResolvedValue({ id: 'u-1' } as any);
+            userRepo.update.mockResolvedValue({} as any);
+
+            await service.requestMagicLink({ email: 'a@b.co' } as any, 'ko');
+
+            const event = emitter.emit.mock.calls[0][1] as UserMagicLinkRequestedEvent;
+            expect(event.expiresIn).toBe('15 minutes');
+            expect(event.expiresInMinutes).toBe(15);
+            expect(event.requestLocale).toBe('ko');
+            expect(userRepo.update).toHaveBeenCalledTimes(1);
+            expect(userRepo.update.mock.calls[0][1]).not.toHaveProperty('locale');
         });
 
         it('persists sha256(token) and emits UserMagicLinkRequestedEvent with raw token (15 min TTL)', async () => {

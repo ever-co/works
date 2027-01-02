@@ -8,6 +8,7 @@ import {
     type FleetNodeView,
 } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { relativeTimeParts } from '@/components/dashboard/runner-status.shared';
 import { useNow } from './use-now';
 
@@ -42,6 +43,7 @@ export function HealthCells({
     staleAfterMs = HEALTH_STALE_AFTER_MS,
 }: HealthCellsProps) {
     const t = useTranslations('fleet.health');
+    const dateTimeText = useDateTimeText();
     const ticking = useNow();
     const now = nowProp ?? ticking;
     // A row holding only the platform's disk-low marker is not a reading.
@@ -83,7 +85,7 @@ export function HealthCells({
                 {t('cellMem', { value: percent(health.memPercent) })} ·{' '}
                 {t('cellDisk', { value: percent(health.diskPercent) })}
             </span>{' '}
-            <time dateTime={health.at} title={new Date(health.at).toLocaleString()}>
+            <time dateTime={health.at} title={dateTimeText(health.at)}>
                 {stale ? t('stale', { relative: ago }) : t('checkedAgo', { relative: ago })}
             </time>
         </span>

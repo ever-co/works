@@ -5,6 +5,10 @@ import {
     APP_ENV_VALUE_MAX_BYTES,
     type AppEnvValidationRefusalCode,
 } from '@ever-works/contracts';
+import {
+    appSpecPatternSize,
+    isAppSpecPatternTooLarge,
+} from '../works-config/schema/app-spec.pattern-size';
 
 /**
  * APW-07 (App env & dependencies) — value validation, plan §4.4
@@ -75,6 +79,13 @@ export interface AppEnvValueRules {
 export interface AppEnvValidationOptions {
     /** The App spec hash the pattern belongs to — the cache key of §4.4:408. */
     readonly specHash?: string | null;
+    /** Shared by the values of one request; without it, the value is alone. */
+    readonly patternAllowance?: AppEnvPatternAllowance | null;
+}
+
+/** What patterns of more than {@link PATTERN_SIZE_FOR_ANY_VALUE} may still use: size times length. */
+export interface AppEnvPatternAllowance {
+    left: number;
 }
 
 /**
@@ -148,6 +159,8 @@ export interface AppEnvCompiledPattern {
     readonly specHash: string | null;
     /** The RE2 engine. The same object is returned while the entry is cached. */
     readonly engine: AppEnvPatternEngine;
+    /** How large the pattern is ({@link appSpecPatternSize}). */
+    readonly size: number;
     /** True when the WHOLE value matches — what FR-17 requires. */
     matches(value: string): boolean;
 }
@@ -167,6 +180,25 @@ const UNSUPPORTED_PATTERN_SYNTAX = /\(\?(?:[=!]|<[=!])|\\[1-9]/;
 
 /** `(specHash, pattern)` → the compiled pattern. Engines only; no value ever enters. */
 const PATTERN_CACHE = new Map<string, AppEnvCompiledPattern>();
+
+/** What the cache holds at most: so many patterns, and so many steps of all of them together. */
+export const APP_ENV_PATTERN_CACHE_MAX_ENTRIES = 500;
+export const APP_ENV_PATTERN_CACHE_MAX_SIZE = 100_000;
+
+/** A pattern of up to this size checks any value. The largest one of the App Blueprints has 66. */
+const PATTERN_SIZE_FOR_ANY_VALUE = 200;
+
+/** Larger patterns: size times length, for one value and for all values of one request. */
+const PATTERN_USE_PER_VALUE = 4_000_000;
+const PATTERN_USE_PER_REQUEST = 4 * PATTERN_USE_PER_VALUE;
+
+/** What compiling a pattern counts for, as a length. */
+const PATTERN_COMPILE_LENGTH = 50;
+
+/** A full allowance, for the values of one request. */
+export function createAppEnvPatternAllowance(): AppEnvPatternAllowance {
+    return { left: PATTERN_USE_PER_REQUEST };
+}
 
 /**
  * Compile one App spec pattern, or return the cached compilation
@@ -191,15 +223,16 @@ export function compileAppEnvPattern(
         return cached;
     }
 
+    if (isAppSpecPatternTooLarge(pattern)) {
+        throw unsupportedPattern(null);
+    }
+
     let engine: AppEnvPatternEngine;
     try {
         engine = RE2JS.compile(`^(?:${pattern})$`) as unknown as AppEnvPatternEngine;
     } catch (error) {
         if (UNSUPPORTED_PATTERN_SYNTAX.test(pattern)) {
-            throw new AppEnvPatternError(
-                'patternUnsupported',
-                `${patternSubject(null)} uses a \`validate.pattern\` the resolver cannot run.`,
-            );
+            throw unsupportedPattern(null);
         }
         throw new AppEnvPatternError(
             'patternInvalid',
@@ -211,10 +244,26 @@ export function compileAppEnvPattern(
         pattern,
         specHash: scope,
         engine,
+        size: appSpecPatternSize(pattern),
         matches: (value: string): boolean => engine.matches(value),
     };
     PATTERN_CACHE.set(key, compiled);
+    dropOldestPatterns();
     return compiled;
+}
+
+/** Keep the cache within its two limits, the pattern compiled first out first. */
+function dropOldestPatterns(): void {
+    let total = 0;
+    for (const { size } of PATTERN_CACHE.values()) total += size;
+    for (const [key, { size }] of PATTERN_CACHE) {
+        const isWithinLimits =
+            PATTERN_CACHE.size <= APP_ENV_PATTERN_CACHE_MAX_ENTRIES &&
+            total <= APP_ENV_PATTERN_CACHE_MAX_SIZE;
+        if (isWithinLimits) return;
+        PATTERN_CACHE.delete(key);
+        total -= size;
+    }
 }
 
 /** How many compiled patterns are cached — one per `(specHash, pattern)`. */
@@ -315,6 +364,10 @@ export function validateAppEnvValue(
     // is a pattern that matches only the empty value (`^(?:)$`), not an omitted
     // one; only `undefined`/`null` mean "no pattern".
     if (typeof rules?.pattern === 'string') {
+        const allowance = options?.patternAllowance ?? createAppEnvPatternAllowance();
+        if (!takeFromAllowance(allowance, rules.pattern, value)) {
+            throw unsupportedPattern(name);
+        }
         const compiled = compileNamedPattern(rules.pattern, name, options?.specHash);
         if (!compiled.matches(value)) {
             // S16's sentence, verbatim (`spec.md:157`).
@@ -356,13 +409,32 @@ function compileNamedPattern(
         return compileAppEnvPattern(pattern, specHash);
     } catch (error) {
         if (isAppEnvPatternError(error) && error.code === 'patternUnsupported') {
-            throw new AppEnvPatternError(
-                'patternUnsupported',
-                `${patternSubject(name)} uses a \`validate.pattern\` the resolver cannot run.`,
-            );
+            throw unsupportedPattern(name);
         }
         throw error;
     }
+}
+
+/** Whether the allowance still covers this pattern on this value. Smaller patterns take nothing. */
+function takeFromAllowance(
+    allowance: AppEnvPatternAllowance,
+    pattern: string,
+    value: string,
+): boolean {
+    const size = appSpecPatternSize(pattern);
+    if (size <= PATTERN_SIZE_FOR_ANY_VALUE) return true;
+    const needed = size * (value.length + PATTERN_COMPILE_LENGTH);
+    if (needed > Math.min(PATTERN_USE_PER_VALUE, allowance.left)) return false;
+    allowance.left -= needed;
+    return true;
+}
+
+/** The answer for a pattern RE2 has no syntax for, and for one that is too large. */
+function unsupportedPattern(name: string | null): AppEnvPatternError {
+    return new AppEnvPatternError(
+        'patternUnsupported',
+        `${patternSubject(name)} uses a \`validate.pattern\` the resolver cannot run.`,
+    );
 }
 
 /** The subject of the `patternUnsupported` sentence — APW-03's wording, with the entry's name when there is one. */

@@ -156,7 +156,7 @@ test.describe('Work items CRUD — deep single-item lifecycle (API integration)'
         expect(Array.isArray(ct.collections), 'collections is an array').toBe(true);
     });
 
-    test('submit-item DTO validation: name & source_url are required + typed, and validation precedes the git gate', async ({
+    test('submit-item DTO validation: name is required, source_url is typed, and validation precedes the git gate', async ({
         request,
     }) => {
         const u = await registerUserViaAPI(request);
@@ -172,18 +172,14 @@ test.describe('Work items CRUD — deep single-item lifecycle (API integration)'
         // at once. We assert the load-bearing one(s) per case appear in the array.
         const cases: Array<{ label: string; body: Record<string, unknown>; expect: RegExp[] }> = [
             {
-                label: 'empty object → name + description + source_url all required/typed',
+                label: 'empty object → name + description required',
                 body: {},
-                expect: [
-                    /name should not be empty/i,
-                    /description should not be empty/i,
-                    /source_url must be a URL address/i,
-                ],
+                expect: [/name should not be empty/i, /description should not be empty/i],
             },
             {
-                label: 'name only → description + source_url + category/categories still required',
+                label: 'name only → description + category/categories still required',
                 body: { name: 'No URL item' },
-                expect: [/description should not be empty/i, /source_url must be a URL address/i],
+                expect: [/description should not be empty/i, /category should not be empty/i],
             },
             {
                 label: 'source_url only → name + description required',
@@ -231,7 +227,16 @@ test.describe('Work items CRUD — deep single-item lifecycle (API integration)'
             expect(body.status, `${c.label}: not the git-gate envelope`).not.toBe('error');
         }
 
-        // All rejected at the DTO layer → nothing was written; the work is empty.
+        // A Work that is no blog, website or knowledge base needs the link of an item.
+        const noLink = await postItem(request, token, work.id, {
+            name: 'No URL item',
+            description: 'd',
+            category: 'x',
+        });
+        expect(noLink.status(), 'an item without a link: 400').toBe(400);
+        expect(await noLink.text()).toContain('source_url is required');
+
+        // All rejected before the write → nothing was written; the work is empty.
         const items = await readItemsEnvelope(
             await getJson(request, token, `/api/works/${work.id}/items`),
         );

@@ -253,6 +253,7 @@ export class AccountDeletionService {
                 to: email,
                 deletedAt: completedAt,
                 summary,
+                locale: user.locale,
             });
         }
         this.logger.log(

@@ -12,6 +12,7 @@ import { Global, Logger, Module } from '@nestjs/common';
 import {
     AgentsModule as AgentAgentsModule,
     AgentRepository,
+    AgentScorecardService,
     AGENT_HEARTBEAT_TRIGGER,
     AGENT_RUN_CANCELLER,
     AGENT_RUN_CHAT_BACK_POSTER,
@@ -25,6 +26,10 @@ import {
     AGENT_DOMAIN_TOOL_SOURCES,
     AGENT_MCP_TOOL_SOURCE,
     SKILL_FILE_CONTENT_READER,
+    ATTACHED_FILE_READER,
+    KB_DOCUMENT_READER,
+    RUN_TASK_READER,
+    WORK_ACTIVITY_READER,
     ROSTER_SKILL_BINDER,
     RUN_KILL_SWITCH,
     AgentEscalationService,
@@ -78,13 +83,7 @@ import {
     isRepositoryWorkKind,
     workKindHasRepository,
 } from '@ever-works/contracts';
-import { lstat, realpath } from 'node:fs/promises';
-import {
-    join as joinPath,
-    posix as posixPath,
-    relative as relativePath,
-    sep as pathSep,
-} from 'node:path';
+import { posix as posixPath } from 'node:path';
 import type { RepositoryRole } from '@ever-works/contracts/api';
 import {
     formatInboundEmailChatPost,
@@ -95,6 +94,7 @@ import {
     inboundEmailTaskTitle,
 } from './inbound-email-task-chat';
 import { UploadsModule } from '../uploads/uploads.module';
+import { assertRealWriteTarget } from '../common/repo-write-target';
 import {
     assertNoAlwaysProtectedPaths,
     workflowChangesAllowedForWork,
@@ -190,7 +190,13 @@ import {
     ToolGrantService,
 } from '@ever-works/agent/policy';
 import { SAFETY_GATE, SafetyGateService, SafetyModule } from '@ever-works/agent/safety';
-import { WorkOwnershipService } from '@ever-works/agent/services';
+import {
+    KnowledgeBaseModule,
+    MemoryFactsModule,
+    MemoryFactService,
+    KnowledgeBaseService,
+    WorkOwnershipService,
+} from '@ever-works/agent/services';
 import {
     FacadesModule,
     SearchFacadeService,
@@ -247,6 +253,8 @@ import { AuthModule } from '../auth/auth.module';
 // this module is @Global(), so the agent-side AgentToolService's
 // @Optional() @Inject(SKILL_FILE_CONTENT_READER) resolves in production.
 import { SkillsModule as ApiSkillsModule } from '../skills/skills.module';
+import { AttachedFileReaderService } from './attached-file-reader.service';
+import { WorkActivityReaderService } from './work-activity-reader.service';
 // AW-20 P1 — backs the ROSTER_SKILL_BINDER binding below so a provisioned
 // roster agent arrives with its lane's suggested Skills already attached.
 import { RosterSkillBinderAdapter } from './roster-skill-binder.adapter';
@@ -261,6 +269,7 @@ import { AgentsController } from './agents.controller';
 import { AgentIdentityService } from './agent-identity.service';
 import { AgentCollaboratorsController } from './agent-collaborators.controller';
 import { AgentTemplatesController } from './agent-templates.controller';
+import { AgentPromptPreviewController } from './agent-prompt-preview.controller';
 import { AgentTemplateCatalogService } from './agent-template-catalog.service';
 
 /**
@@ -449,57 +458,6 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
     return normalized;
 }
 
-/**
- * The write-time half of {@link normalizeRepoPath}: where `relPath` ACTUALLY
- * lands under `repoRoot`, checked on disk just before the write.
- *
- * Refuses a path through any symbolic link (or Windows junction) that already
- * exists in the checkout — a repository can commit `docs -> .git` or
- * `docs -> /`, and `writeFile('docs/config')` follows it. Then resolves the
- * deepest part of the path that exists and refuses it if it is outside the
- * checkout or inside `.git`: that catches every alias the text check cannot
- * see, such as a Windows short name (`GIT~1/config` writes `.git/config`).
- * Reproduced on an NTFS volume with short names enabled.
- *
- * Parts of the path that do not exist yet are created as plain directories by
- * the caller's `mkdir`, so they cannot alias anything. The Work's commit slot
- * is held for the whole write, so nothing else changes the checkout between
- * this check and the write.
- */
-async function assertRealWriteTarget(
-    tool: string,
-    repoRoot: string,
-    relPath: string,
-): Promise<void> {
-    const refuse = (why: string): never => {
-        throw new Error(
-            `${tool}: file path ${JSON.stringify(relPath)} ${why} — refusing to write.`,
-        );
-    };
-    let cursor = repoRoot;
-    let deepest = repoRoot;
-    for (const segment of relPath.split('/')) {
-        cursor = joinPath(cursor, segment);
-        let isLink: boolean;
-        try {
-            isLink = (await lstat(cursor)).isSymbolicLink();
-        } catch (err) {
-            const code = (err as NodeJS.ErrnoException).code;
-            if (code === 'ENOENT' || code === 'ENOTDIR') break;
-            throw err;
-        }
-        if (isLink) refuse('goes through a symbolic link in the repository');
-        deepest = cursor;
-    }
-    const inside = relativePath(await realpath(repoRoot), await realpath(deepest));
-    if (inside === '..' || inside.startsWith(`..${pathSep}`) || /^[A-Za-z]:|^[\\/]/.test(inside)) {
-        refuse('resolves outside the repo directory');
-    }
-    if (inside.split(pathSep).some((segment) => segment.toLowerCase() === '.git')) {
-        refuse('resolves inside .git');
-    }
-}
-
 // PASS-4 review fix (CRITICAL): @Global() is required for the same
 // reason as TasksModule — the post-processor + plugin-tools-facade
 // token bindings live HERE in api-side AgentsModule, but the
@@ -553,6 +511,11 @@ async function assertRealWriteTarget(
         // imports nothing api-side beyond UploadsModule/AuthModule, so
         // no cycle is introduced.
         ApiSkillsModule,
+        // Supplies KnowledgeBaseService for the KB_DOCUMENT_READER binding
+        // below. It imports nothing of the Agents, so no cycle is introduced.
+        KnowledgeBaseModule,
+        // AW-07: MemoryFactService behind the `remember_fact` tool.
+        MemoryFactsModule,
         // Named Conversations — supplies ConversationMessageService for the
         // AGENT_RUN_CONVERSATION_REPLY_POSTER binding below.
         ConversationsModule,
@@ -566,11 +529,19 @@ async function assertRealWriteTarget(
         // api-side), so no cycle is introduced.
         AgentApprovalsModule,
     ],
-    controllers: [AgentsController, AgentCollaboratorsController, AgentTemplatesController],
+    controllers: [
+        AgentsController,
+        AgentCollaboratorsController,
+        AgentTemplatesController,
+        AgentPromptPreviewController,
+    ],
     providers: [
         AgentTemplateCatalogService,
         // AW-23 — composes the one payload the identity card paints from.
         AgentIdentityService,
+        // Counts the scorecard metrics nobody types. Provided here because the
+        // person's time zone comes from a DatabaseModule repository.
+        AgentScorecardService,
         // Security: provided LOCALLY (not exported) so the merge-policy
         // chat tool's owner check runs the same `ensureAccess` gate the
         // HTTP surface does. Its deps (WorkRepository / WorkMemberRepository)
@@ -632,7 +603,7 @@ async function assertRealWriteTarget(
             provide: AGENT_RUN_TASK_FINISHER,
             inject: [TasksService],
             useFactory: (tasks: TasksService): AgentRunTaskFinisher => ({
-                async finishTask({ userId, taskId, to, force }) {
+                async finishTask({ userId, taskId, agentId, to, force }) {
                     const row = await tasks.transition(userId, taskId, to as TaskStatus, {
                         force: force ?? false,
                         // Quality gates (Wave 3 M8): the run finalizer flips
@@ -641,6 +612,7 @@ async function assertRealWriteTarget(
                         // under a 'required' checks policy. Human transitions
                         // (API/UI) never pass actorType and are unaffected.
                         actorType: 'agent',
+                        actorAgentId: agentId,
                         // Works-security: the finisher moves the run's OWN Task
                         // (`ownRunTask`), so a `→ done` still releases dependents;
                         // the agent `transitionTask` tool never sets it.
@@ -747,12 +719,15 @@ async function assertRealWriteTarget(
                 agents: AgentRepository,
                 inbox?: InboxProducer | null,
             ): InboundEmailTaskSpawner => {
-                /** Best-effort Inbox notice for an email that did not wake the Agent. */
+                /**
+                 * Best-effort Inbox notice for an email that did not wake the Agent.
+                 * Its answer goes into the spawner's result.
+                 */
                 const noticeUntrusted = async (
                     userId: string,
                     input: { agentId: string; from: string; taskId: string; joined: boolean },
-                ): Promise<void> => {
-                    if (!inbox) return;
+                ): Promise<{ ownerTold?: boolean }> => {
+                    if (!inbox) return {};
                     try {
                         await inbox.notice(userId, {
                             title: input.joined
@@ -769,8 +744,10 @@ async function assertRealWriteTarget(
                             agentId: input.agentId,
                             taskId: input.taskId,
                         });
+                        return { ownerTold: true };
                     } catch {
                         // The Task / chat post already exists; the notice is extra.
+                        return {};
                     }
                 };
                 return {
@@ -781,6 +758,7 @@ async function assertRealWriteTarget(
                         subject,
                         bodyText,
                         from,
+                        replyTo,
                         tenantId,
                         organizationId,
                         attachments,
@@ -796,6 +774,7 @@ async function assertRealWriteTarget(
                         const body = formatInboundEmailTaskDescription({
                             emailMessageId,
                             from,
+                            replyTo,
                             subject: subject ?? '',
                             bodyText: bodyText ?? '',
                             attachments,
@@ -847,15 +826,14 @@ async function assertRealWriteTarget(
                         // untrusted sender the `awaiting-owner` label keeps
                         // agents and the fan-out off it until a person starts it.
                         await tasks.addAssignee(userId, task.id, 'agent', agentId);
-                        if (!trusted) {
-                            await noticeUntrusted(userId, {
-                                agentId,
-                                from,
-                                taskId: task.id,
-                                joined: false,
-                            });
-                        }
-                        return { taskId: task.id };
+                        if (trusted) return { taskId: task.id };
+                        const told = await noticeUntrusted(userId, {
+                            agentId,
+                            from,
+                            taskId: task.id,
+                            joined: false,
+                        });
+                        return { taskId: task.id, ...told };
                     },
                     async appendInboundEmailToTask({
                         taskId,
@@ -865,6 +843,7 @@ async function assertRealWriteTarget(
                         subject,
                         bodyText,
                         from,
+                        replyTo,
                         attachments,
                         senderTrusted,
                     }) {
@@ -892,6 +871,7 @@ async function assertRealWriteTarget(
                                     liveMention,
                                     emailMessageId,
                                     from,
+                                    replyTo,
                                     subject,
                                     bodyText,
                                     attachments,
@@ -901,10 +881,14 @@ async function assertRealWriteTarget(
                                 ? { ownedAgentSlugs: new Map([[agent.slug, agent.id]]) }
                                 : {},
                         );
-                        if (!liveMention) {
-                            await noticeUntrusted(userId, { agentId, from, taskId, joined: true });
-                        }
-                        return { taskId };
+                        if (liveMention) return { taskId };
+                        const told = await noticeUntrusted(userId, {
+                            agentId,
+                            from,
+                            taskId,
+                            joined: true,
+                        });
+                        return { taskId, ...told };
                     },
                 };
             },
@@ -1600,6 +1584,16 @@ async function assertRealWriteTarget(
                     (dir ? ((await readLocalDefaultBranch(providerId, dir)) ?? '') : '');
 
                 return {
+                    async branchHead({ userId, workId, branch }) {
+                        const target = await resolveWorkGitTarget('branchHead', workId);
+                        const { owner, repo, providerId } = target;
+                        const commit = await git.getLatestCommit(owner, repo, branch, {
+                            providerId,
+                            userId,
+                            workId,
+                        });
+                        return commit?.sha ?? null;
+                    },
                     async commitToRepo(input) {
                         const { userId, agentId, workId, message, files } = input;
                         const agent = await agents.findById(agentId);
@@ -2312,7 +2306,7 @@ async function assertRealWriteTarget(
                         userId,
                         {
                             agentId,
-                            to: [...to],
+                            to: to ? [...to] : undefined,
                             cc: cc ? [...cc] : undefined,
                             subject,
                             bodyText,
@@ -2547,6 +2541,8 @@ async function assertRealWriteTarget(
                 // `agent-memory` capability facade (Memanto by default). APPENDED LAST
                 // (positional), optional: unbound, the two tools are not offered.
                 { token: AgentMemoryFacadeService, optional: true },
+                // AW-07: backs `remember_fact`. APPENDED LAST (positional), optional.
+                { token: MemoryFactService, optional: true },
             ],
             useFactory: (
                 tasksService: TasksService,
@@ -2593,6 +2589,7 @@ async function assertRealWriteTarget(
                 fleetRunners?: FleetActionsRunnersService | null,
                 fleetDesktop?: FleetDesktopReaderPort | null,
                 agentMemory?: AgentMemoryFacadeService | null,
+                memoryFacts?: MemoryFactService | null,
             ): AgentDomainToolSources => ({
                 // All three membership repositories are bound: the
                 // commentOnTask gate is fail-closed and DENIES every call
@@ -2614,6 +2611,7 @@ async function assertRealWriteTarget(
                 digest: { digestService: digest },
                 meetings: { repository: meetings },
                 ...(agentMemory ? { memory: { facade: agentMemory } } : {}),
+                ...(memoryFacts ? { memoryFacts: { service: memoryFacts } } : {}),
                 fleet: {
                     service: fleet,
                     ...(checkouts ? { checkouts: { service: checkouts } } : {}),
@@ -2853,6 +2851,14 @@ async function assertRealWriteTarget(
         // AgentToolService (@Optional() @Inject(SKILL_FILE_CONTENT_READER)).
         // Unbound, `getSkillFile` would list files but refuse every read.
         { provide: SKILL_FILE_CONTENT_READER, useExisting: SkillFileContentReaderService },
+        // `getKbDocument` reads through the service of the Knowledge base page,
+        // which checks on every call that the person may view the Work.
+        { provide: KB_DOCUMENT_READER, useExisting: KnowledgeBaseService },
+        { provide: RUN_TASK_READER, useExisting: TaskRepository },
+        WorkActivityReaderService,
+        { provide: WORK_ACTIVITY_READER, useExisting: WorkActivityReaderService },
+        AttachedFileReaderService,
+        { provide: ATTACHED_FILE_READER, useExisting: AttachedFileReaderService },
         // AW-20 P1 — the seam roster provisioning attaches Skills through.
         // `@Optional()` at the consumer, so WITHOUT this binding a roster
         // is still provisioned and wired, just without its suggested
@@ -2863,6 +2869,10 @@ async function assertRealWriteTarget(
     ],
     exports: [
         SKILL_FILE_CONTENT_READER,
+        KB_DOCUMENT_READER,
+        RUN_TASK_READER,
+        WORK_ACTIVITY_READER,
+        ATTACHED_FILE_READER,
         ROSTER_SKILL_BINDER,
         AGENT_HEARTBEAT_TRIGGER,
         // Goals autonomy layer — GoalOrchestratorService cancels the Goal's

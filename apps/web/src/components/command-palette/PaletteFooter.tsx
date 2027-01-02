@@ -22,7 +22,7 @@ interface PaletteFooterProps {
     isMac: boolean;
 }
 
-function Hint({ keys, label }: { keys: string; label: string }) {
+export function PaletteHint({ keys, label }: { keys: string; label: string }) {
     return (
         <span className="inline-flex items-center gap-1">
             <kbd
@@ -72,15 +72,15 @@ export function PaletteFooter({ banner, hasFilter, isMac }: PaletteFooterProps) 
                 </p>
             ) : null}
             <div className="hidden flex-wrap items-center gap-x-4 gap-y-1 md:flex">
-                <Hint keys="↑↓" label={t('footer.navigate')} />
-                <Hint keys="↵" label={t('footer.open')} />
-                <Hint keys={isMac ? '⌘↵' : 'Ctrl ↵'} label={t('footer.newTab')} />
+                <PaletteHint keys="↑↓" label={t('footer.navigate')} />
+                <PaletteHint keys="↵" label={t('footer.open')} />
+                <PaletteHint keys={isMac ? '⌘↵' : 'Ctrl ↵'} label={t('footer.newTab')} />
                 {hasFilter ? (
-                    <Hint keys="⇧⇥" label={t('footer.removeFilter')} />
+                    <PaletteHint keys="⇧⇥" label={t('footer.removeFilter')} />
                 ) : (
-                    <Hint keys="⇥" label={t('footer.filterGroup')} />
+                    <PaletteHint keys="⇥" label={t('footer.filterGroup')} />
                 )}
-                <Hint keys="esc" label={t('footer.close')} />
+                <PaletteHint keys="esc" label={t('footer.close')} />
             </div>
         </div>
     );

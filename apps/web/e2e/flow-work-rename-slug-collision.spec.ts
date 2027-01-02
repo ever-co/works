@@ -60,7 +60,7 @@ import { loadSeededTestUser } from './helpers/seeded-test-user';
  *      renders.
  *
  * UI selectors verified against real source:
- *   /works list search input  -> input[placeholder="Search works..."]  (t('search'))
+ *   /works list search input  -> input[placeholder="Search Works..."]  (t('search'))
  *                                 NOTE: WorksClient only fires a search for the
  *                                 empty string or terms of >= 3 chars (MIN_SEARCH_CHARS).
  *   list card                 -> <a href=".../works/<id>"> (WorkList)
@@ -200,7 +200,7 @@ test.describe('Work rename + slug immutability / collision / edge cases', () => 
 
         // --- Step 4: the rename lands in the UI — list card + detail header. ---
         await page.goto(`${origin}/en/works`, { waitUntil: 'domcontentloaded' });
-        const searchInput = page.locator('input[placeholder="Search works..."]').first();
+        const searchInput = page.locator('input[placeholder="Search Works..."]').first();
         await expect(searchInput, 'works list search input is present').toBeVisible({
             timeout: 30_000,
         });

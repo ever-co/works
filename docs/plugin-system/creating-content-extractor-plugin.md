@@ -30,7 +30,7 @@ Before you start, decide which type you are building:
 
 ## Prerequisites
 
-- Node.js >= 20
+- Node.js >= 26
 - pnpm (never npm or yarn)
 - Familiarity with the [Creating a Plugin](./creating-a-plugin.md) guide
 - The monorepo cloned and dependencies installed (`pnpm install`)
@@ -217,7 +217,7 @@ packages/plugins/my-extractor/
 			"author": {
 				"name": "Your Name"
 			},
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"builtIn": true,
 			"autoEnable": false
 		}
@@ -485,7 +485,7 @@ export class MyExtractorPlugin implements IPlugin, IContentExtractorPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			systemPlugin: true,
 			autoEnable: true,
@@ -738,7 +738,7 @@ export class DevDocsExtractorPlugin implements IPlugin, IContentExtractorPlugin 
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: false,
 			systemPlugin: false,
 			supplementary: true,

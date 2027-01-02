@@ -76,16 +76,9 @@ Each entry in `dimensions` follows this shape:
 
 Comparisons are configured at two levels:
 
-### 1. Work Form Fields
+### 1. The schedule switch
 
-These fields appear on the work generator settings form (provided by the Comparison Generator plugin's form schema):
-
-| Field                 | Type    | Default    | Description                                        |
-| --------------------- | ------- | ---------- | -------------------------------------------------- |
-| `comparison_enabled`  | boolean | `false`    | Master switch for comparisons                      |
-| `comparison_cadence`  | select  | `use_work` | Cadence: Use Work Schedule, Daily, Weekly, Monthly |
-| `comparison_max_mode` | select  | `custom`   | Custom Limit or All Pairs                          |
-| `comparison_max`      | number  | `50`       | Max comparisons (1–500, only shown in Custom mode) |
+**Generate on a schedule**, at the top of the Work's Comparisons tab (`/works/:id/generator/comparisons`), turns scheduled generation on or off for that Work. It is off by default and is stored as the Work's `comparisonsEnabled` field, which editors can also set with `PUT /api/works/:id`. Repository, App and Project Works cannot turn it on. Manual generation (Generate Next, Generate All, Compare Items) works whether it is on or off.
 
 ### 2. Plugin Settings
 
@@ -104,13 +97,15 @@ The **Comparison Generator** plugin (`comparison-generator`) provides additional
 
 ## Scheduling
 
-A cron job runs every 6 hours for all works with comparisons enabled. Each run generates one comparison per work (the next best un-generated pair). Comparisons can also be triggered manually via the API or the dashboard.
+A cron job runs every 6 hours for all works whose **Generate on a schedule** switch is on (paused works are skipped). Each run generates one comparison per work (the next best un-generated pair). Comparisons can also be triggered manually via the API or the dashboard.
 
 ## Generate All
 
 The dashboard provides a **Generate All** button that batch-generates every remaining comparison pair for a work. Under the hood, it calls the single-generation endpoint (`POST /api/works/:id/comparisons/generate`) in a loop, generating one comparison at a time.
 
-The UI shows a real-time progress bar with the number of completed comparisons out of the total remaining. You can stop generation at any time — the process also stops automatically if there are no more pairs or after 3 consecutive errors.
+If the connection is lost on the way, Generate All stops and says that no answer came. The comparison it was on may still be finished by the server, so look at the list before you start again.
+
+The UI shows a real-time progress bar with the number of completed comparisons out of the total remaining. You can stop generation at any time — the process also stops automatically if there are no more pairs or after 3 consecutive errors. When the connection drops it stops too: the comparison in work may still be finished, so look at the list before you start again.
 
 Before starting, a confirmation dialog shows the number of remaining pairs and warns that the process may take several minutes for works with many items.
 
@@ -155,16 +150,17 @@ This is separate from the [Advanced Prompts](./advanced-prompts.md) that customi
 
 ## API
 
-All endpoints require JWT authentication. Base path: `/api/works/:id/comparisons`.
+All endpoints require [authentication](../api/authentication.md). Base path: `/api/works/:id/comparisons`.
 
-| Method   | Endpoint                                     | Description                             |
-| -------- | -------------------------------------------- | --------------------------------------- |
-| `GET`    | `/api/works/:id/comparisons`                 | List all comparisons                    |
-| `GET`    | `/api/works/:id/comparisons/remaining-count` | Count remaining un-generated pairs      |
-| `GET`    | `/api/works/:id/comparisons/:slug`           | Get a comparison with markdown          |
-| `POST`   | `/api/works/:id/comparisons/generate`        | Auto-generate next comparison           |
-| `POST`   | `/api/works/:id/comparisons/generate-manual` | Generate comparison for a specific pair |
-| `DELETE` | `/api/works/:id/comparisons/:slug`           | Delete a comparison                     |
+| Method   | Endpoint                                       | Description                             |
+| -------- | ---------------------------------------------- | --------------------------------------- |
+| `GET`    | `/api/works/:id/comparisons`                   | List all comparisons                    |
+| `GET`    | `/api/works/:id/comparisons/remaining-count`   | Count remaining un-generated pairs      |
+| `GET`    | `/api/works/:id/comparisons/generation-status` | Progress of a comparison run in flight  |
+| `GET`    | `/api/works/:id/comparisons/:slug`             | Get a comparison with markdown          |
+| `POST`   | `/api/works/:id/comparisons/generate`          | Auto-generate next comparison           |
+| `POST`   | `/api/works/:id/comparisons/generate-manual`   | Generate comparison for a specific pair |
+| `DELETE` | `/api/works/:id/comparisons/:slug`             | Delete a comparison                     |
 
 ### List All Comparisons
 
@@ -233,7 +229,7 @@ curl -X POST http://localhost:3100/api/works/:id/comparisons/generate-manual \
   -d '{"itemASlug": "netlify", "itemBSlug": "vercel"}'
 ```
 
-Returns `400` if the slugs are the same, if either slug is missing, or if the comparison already exists.
+Returns `400` if the slugs are the same or if either slug is missing. If the comparison already exists, the call answers `202` with `status: "skipped"`.
 
 ### Delete a Comparison
 
@@ -248,7 +244,7 @@ Deleting a comparison removes its YAML, markdown, and extended markdown files fr
 
 ## Data Storage
 
-Comparisons are stored in the data repository under the `comparisons/` work:
+Comparisons are stored in the data repository under the `comparisons/` folder:
 
 ```
 comparisons/

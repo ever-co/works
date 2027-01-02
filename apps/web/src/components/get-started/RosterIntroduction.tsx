@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { acknowledgeRoster } from '@/app/actions/onboarding/roster';
 import type { RosterAgentSummary } from '@/lib/api/onboarding';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 export interface RosterIntroductionProps {
     readonly open: boolean;
@@ -34,13 +35,14 @@ export function RosterIntroduction({
     onAcknowledged,
 }: RosterIntroductionProps) {
     const t = useTranslations('onboarding.introduction');
+    const answerOf = useAnswerOf();
     const [saving, setSaving] = useState(false);
 
     const coordinator = agents.find((agent) => agent.lane === 'coordination') ?? null;
 
     const confirm = async () => {
         setSaving(true);
-        const result = await acknowledgeRoster();
+        const result = await answerOf(acknowledgeRoster(), { canRepeat: true });
         setSaving(false);
         if (result.success) onAcknowledged?.();
         onClose();
@@ -98,7 +100,7 @@ export function RosterIntroduction({
                                                 <p className="text-sm font-semibold text-text dark:text-text-dark">
                                                     {agent.name}
                                                     {agent.title ? (
-                                                        <span className="ml-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
+                                                        <span className="ms-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
                                                             {agent.title}
                                                         </span>
                                                     ) : null}
@@ -135,7 +137,7 @@ export function RosterIntroduction({
                                         onClick={() => void confirm()}
                                     >
                                         {saving ? (
-                                            <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                                            <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />
                                         ) : null}
                                         {t('gotIt')}
                                     </Button>

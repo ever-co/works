@@ -1470,7 +1470,8 @@ export class FleetCheckoutService {
      * `creating` for ten minutes become `missing` (never a phantom
      * `creating`, spec §6), and connected nodes not heard from for ten
      * minutes are asked for their list (spec FR-11). Idempotent: every write
-     * is a compare-and-set on `updatedAt`.
+     * is a compare-and-set on the row's state, the one field the stale rule
+     * reads that can change.
      */
     async reconcile(): Promise<{ swept: number; asked: number }> {
         const now = this.now();
@@ -1480,7 +1481,7 @@ export class FleetCheckoutService {
         );
         for (const row of stale) {
             if (!isCreatingStale(row, now)) continue;
-            const won = await this.checkouts.updateIfUnchanged(row, {
+            const won = await this.checkouts.updateIfStateUnchanged(row, {
                 state: 'missing',
                 lastCommand: staleCreatingCommand(row, new Date(now)),
             });

@@ -173,6 +173,146 @@ describe('DefaultInboundEmailDispatcher', () => {
         );
     });
 
+    describe('telling the owner', () => {
+        const notifyAgentInboundEmail = jest.fn();
+
+        async function agentOn(dispatchMode: 'task-spawn' | 'conversation') {
+            const svc = await build(true);
+            notifyAgentInboundEmail.mockReset().mockResolvedValue(undefined);
+            Object.assign(svc, {
+                notifications: { notifyAgentInboundEmail },
+                agents: { findById: jest.fn().mockResolvedValue({ id: 'agent-1', name: 'Nova' }) },
+            });
+            addresses.findById.mockResolvedValue(inboundAddress);
+            assignments.findByEmailAddress.mockResolvedValue([
+                { agentId: 'agent-1', dispatchMode },
+            ]);
+            return svc;
+        }
+
+        it.each(['task-spawn', 'conversation'] as const)(
+            'says once which Agent got mail from whom (%s)',
+            async (dispatchMode) => {
+                const svc = await agentOn(dispatchMode);
+
+                await svc.dispatch({ ...basePayload, from: 'Ada <Ada@Example.com>' });
+
+                expect(notifyAgentInboundEmail.mock.calls).toEqual([
+                    [
+                        {
+                            userId: 'u1',
+                            agentId: 'agent-1',
+                            agentName: 'Nova',
+                            emailMessageId: 'msg-1',
+                            from: 'ada@example.com',
+                        },
+                    ],
+                ]);
+            },
+        );
+
+        it('says nothing more when the Inbox already told the owner', async () => {
+            const svc = await agentOn('task-spawn');
+            taskSpawner.spawnTaskForInboundEmail.mockResolvedValue({
+                taskId: 'task-1',
+                ownerTold: true,
+            });
+
+            await svc.dispatch(basePayload);
+
+            expect(notifyAgentInboundEmail).not.toHaveBeenCalled();
+        });
+
+        it('says nothing about a mail the provider delivers a second time', async () => {
+            const svc = await agentOn('task-spawn');
+            messages.findByProviderMessageId.mockResolvedValue({ id: 'msg-1', agentId: 'agent-1' });
+
+            await svc.dispatch(basePayload);
+
+            expect(notifyAgentInboundEmail).not.toHaveBeenCalled();
+        });
+
+        it('delivers the mail when the owner cannot be told', async () => {
+            const svc = await agentOn('task-spawn');
+            notifyAgentInboundEmail.mockRejectedValue(new Error('no database'));
+            jest.spyOn(svc['logger'], 'warn').mockImplementation(() => undefined);
+
+            await expect(svc.dispatch(basePayload)).resolves.toMatchObject({
+                handled: true,
+                taskId: 'task-1',
+            });
+        });
+    });
+
+    describe('texts that carry the NUL character', () => {
+        const withNul = {
+            ...basePayload,
+            subject: 'Need help\u0000 with X',
+            bodyText: 'please\u0000 assist',
+            bodyHtml: '<p>please\u0000 assist</p>',
+        };
+
+        it('task-spawn mode stores the message and spawns the Task without it', async () => {
+            const svc = await build(true);
+            addresses.findById.mockResolvedValue(inboundAddress);
+            assignments.findByEmailAddress.mockResolvedValue([
+                { agentId: 'agent-1', dispatchMode: 'task-spawn' },
+            ]);
+            await svc.dispatch(withNul);
+            expect(messages.save.mock.calls[0][0]).toMatchObject({
+                subject: 'Need help with X',
+                bodyText: 'please assist',
+                bodyHtml: '<p>please assist</p>',
+            });
+            expect(taskSpawner.spawnTaskForInboundEmail).toHaveBeenCalledWith(
+                expect.objectContaining({ subject: 'Need help with X', bodyText: 'please assist' }),
+            );
+        });
+
+        it('conversation mode looks the thread up by the subject without it', async () => {
+            const svc = await build(false);
+            addresses.findById.mockResolvedValue(inboundAddress);
+            assignments.findByEmailAddress.mockResolvedValue([
+                { agentId: 'agent-1', dispatchMode: 'conversation' },
+            ]);
+            conversations.findByThreadKey.mockResolvedValue(null);
+            await svc.dispatch(withNul);
+            expect(conversations.findByThreadKey).toHaveBeenCalledWith(
+                'agent-1',
+                deriveThreadKey('Need help with X'),
+            );
+            expect(messages.save.mock.calls[0][0]).toMatchObject({ subject: 'Need help with X' });
+        });
+
+        it('looks its ids up and stores them with U+FFFD in place of it', async () => {
+            const svc = await build(true);
+            addresses.findById.mockResolvedValue(inboundAddress);
+            assignments.findByEmailAddress.mockResolvedValue([
+                { agentId: 'agent-1', dispatchMode: 'task-spawn' },
+            ]);
+            await svc.dispatch({
+                ...basePayload,
+                providerMessageId: '<pm\u0000@example.com>',
+                messageIdHeader: 'own\u0000@example.com',
+                inReplyTo: 'parent\u0000@example.com',
+                references: ['first\u0000@example.com'],
+            });
+            expect(messages.findByProviderMessageId).toHaveBeenCalledWith(
+                basePayload.pluginId,
+                '<pm\ufffd@example.com>',
+            );
+            expect(messages.findByMessageIdHeaders).toHaveBeenCalledWith('u1', [
+                'own\ufffd@example.com',
+            ]);
+            expect(messages.save.mock.calls[0][0]).toMatchObject({
+                providerMessageId: '<pm\ufffd@example.com>',
+                messageIdHeader: 'own\ufffd@example.com',
+                inReplyTo: 'parent\ufffd@example.com',
+                references: ['first\ufffd@example.com'],
+            });
+        });
+    });
+
     describe('the trusted-sender rule (reviews of #2769)', () => {
         afterEach(() => {
             delete process.env.INBOUND_EMAIL_TRUSTED_SENDERS;
@@ -213,6 +353,14 @@ describe('DefaultInboundEmailDispatcher', () => {
             expect(withPass.senderTrusted).toBe(true);
             // No provider verdict: the From spelling alone is not enough for an owner address.
             expect((await spawnFrom('owner@acme.test', ownerUser)).senderTrusted).toBe(false);
+        });
+
+        it('checks and stores a sender address with U+FFFD in place of the NUL character', async () => {
+            const input = await spawnFrom('ow\u0000ner@acme.test', ownerUser, {
+                metadata: alignedPass,
+            });
+            expect(input.senderTrusted).toBe(false);
+            expect(messages.save.mock.calls.at(-1)[0].from).toBe('ow\ufffdner@acme.test');
         });
 
         it('does not trust an UNVERIFIED account email', async () => {
@@ -870,6 +1018,19 @@ describe('DefaultInboundEmailDispatcher', () => {
             );
         });
 
+        it('keeps the plain addresses the sender wants answers at, and tells the Task', async () => {
+            const svc = await agentOn('task-spawn');
+            const replyTo = ['nina@example.org', 'not an address'];
+            await svc.dispatch({ ...basePayload, replyTo });
+
+            expect(messages.save).toHaveBeenCalledWith(
+                expect.objectContaining({ replyToAddresses: ['nina@example.org'] }),
+            );
+            expect(taskSpawner.spawnTaskForInboundEmail).toHaveBeenCalledWith(
+                expect.objectContaining({ replyTo: ['nina@example.org'] }),
+            );
+        });
+
         it('keeps cc and the provider metadata', async () => {
             const svc = await agentOn('task-spawn');
             await svc.dispatch({
@@ -962,6 +1123,30 @@ describe('DefaultInboundEmailDispatcher', () => {
                     ],
                 }),
             );
+        });
+
+        it('lists a file the webhook could not keep, with its size and the reason', async () => {
+            const svc = await agentOn('task-spawn');
+            await svc.dispatch({
+                ...basePayload,
+                attachments: [
+                    {
+                        filename: 'film.mp4',
+                        mimeType: 'video/mp4',
+                        content: '',
+                        leftOut: { size: 40_000_000, reason: 'over the per-message size limit' },
+                    },
+                ],
+            });
+            expect(attachmentStore.store).not.toHaveBeenCalled();
+            expect(messages.save.mock.calls[0][0].attachments).toEqual([
+                expect.objectContaining({
+                    filename: 'film.mp4',
+                    size: 40_000_000,
+                    stored: false,
+                    reason: 'over the per-message size limit',
+                }),
+            ]);
         });
 
         it('lists attachments as not stored when no store is bound', async () => {

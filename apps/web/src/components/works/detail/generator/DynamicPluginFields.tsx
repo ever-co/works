@@ -13,6 +13,8 @@ import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
 import type { FormFieldDefinition, FormFieldGroup } from '@/lib/api/types-only';
 import { useState, useCallback, useMemo } from 'react';
+import { isFieldShown } from './field-conditions';
+import { GeneratorNumberField } from './GeneratorNumberField';
 
 interface DynamicPluginFieldsProps {
     fields: FormFieldDefinition[];
@@ -55,62 +57,9 @@ export function DynamicPluginFields({
         [values, onChange],
     );
 
-    const evaluateCondition = useCallback(
-        (condition: { field: string; operator: string; value: unknown }): boolean => {
-            const currentValue = values[condition.field];
-            switch (condition.operator) {
-                case 'eq':
-                    return currentValue === condition.value;
-                case 'neq':
-                case 'ne':
-                    return currentValue !== condition.value;
-                case 'gt':
-                    return (
-                        typeof currentValue === 'number' &&
-                        currentValue > (condition.value as number)
-                    );
-                case 'gte':
-                    return (
-                        typeof currentValue === 'number' &&
-                        currentValue >= (condition.value as number)
-                    );
-                case 'lt':
-                    return (
-                        typeof currentValue === 'number' &&
-                        currentValue < (condition.value as number)
-                    );
-                case 'lte':
-                    return (
-                        typeof currentValue === 'number' &&
-                        currentValue <= (condition.value as number)
-                    );
-                case 'contains':
-                    return String(currentValue).includes(String(condition.value));
-                case 'not_contains':
-                    return !String(currentValue).includes(String(condition.value));
-                case 'in':
-                    return Array.isArray(condition.value) && condition.value.includes(currentValue);
-                default:
-                    return true;
-            }
-        },
-        [values],
-    );
-
-    const shouldShowField = useCallback(
-        (field: FormFieldDefinition): boolean => {
-            if (!field.showIf) return true;
-
-            // Handle both single condition and array of conditions (all must be true)
-            const conditions = Array.isArray(field.showIf) ? field.showIf : [field.showIf];
-            return conditions.every(evaluateCondition);
-        },
-        [evaluateCondition],
-    );
-
     const renderField = useCallback(
         (field: FormFieldDefinition) => {
-            if (!shouldShowField(field)) return null;
+            if (!isFieldShown(field, values)) return null;
 
             const value = values[field.name] ?? field.defaultValue;
 
@@ -142,20 +91,11 @@ export function DynamicPluginFields({
 
                 case 'number':
                     return (
-                        <Input
+                        <GeneratorNumberField
                             key={field.name}
-                            label={field.label}
-                            type="number"
-                            value={value !== undefined ? String(value) : ''}
-                            onChange={(e) =>
-                                handleFieldChange(field.name, parseFloat(e.target.value) || 0)
-                            }
-                            placeholder={field.placeholder}
-                            helperText={field.description}
-                            required={field.validation?.required}
-                            variant="form"
-                            min={field.validation?.min?.toString()}
-                            max={field.validation?.max?.toString()}
+                            field={field}
+                            value={values[field.name]}
+                            onChange={(number) => handleFieldChange(field.name, number)}
                         />
                     );
 
@@ -165,7 +105,7 @@ export function DynamicPluginFields({
                             <label className="block text-sm font-medium text-text dark:text-text-dark mb-1">
                                 {field.label}
                                 {field.validation?.required && (
-                                    <span className="text-danger ml-1">*</span>
+                                    <span className="text-danger ms-1">*</span>
                                 )}
                             </label>
                             <textarea
@@ -184,7 +124,10 @@ export function DynamicPluginFields({
                                 maxLength={field.validation?.max}
                             />
                             {field.description && (
-                                <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
+                                <p
+                                    dir="auto"
+                                    className="mt-1 text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {field.description}
                                 </p>
                             )}
@@ -209,7 +152,7 @@ export function DynamicPluginFields({
                                 <label className="block text-sm font-medium text-text dark:text-text-dark mb-2">
                                     {field.label}
                                     {field.validation?.required && (
-                                        <span className="text-danger ml-1">*</span>
+                                        <span className="text-danger ms-1">*</span>
                                     )}
                                 </label>
                             )}
@@ -231,7 +174,10 @@ export function DynamicPluginFields({
                                 ))}
                             </Select>
                             {field.description && (
-                                <p className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark">
+                                <p
+                                    dir="auto"
+                                    className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {field.description}
                                 </p>
                             )}
@@ -262,7 +208,7 @@ export function DynamicPluginFields({
                     return null;
             }
         },
-        [values, handleFieldChange, shouldShowField, t],
+        [values, handleFieldChange, t],
     );
 
     // If no groups defined, render all fields in order
@@ -308,11 +254,14 @@ export function DynamicPluginFields({
                         >
                             <AccordionTrigger className="px-5 py-3.5 hover:no-underline hover:bg-surface/50 dark:hover:bg-surface-dark/50">
                                 <div>
-                                    <h3 className="text-md font-semibold text-text dark:text-text-dark">
+                                    <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                                         {group.title}
                                     </h3>
                                     {group.description && (
-                                        <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 font-normal">
+                                        <p
+                                            dir="auto"
+                                            className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 font-normal"
+                                        >
                                             {group.description}
                                         </p>
                                     )}
@@ -332,11 +281,14 @@ export function DynamicPluginFields({
                             )}
                         >
                             <div className="px-5 py-3.5 border-b border-card-border dark:border-border-secondary-dark">
-                                <h3 className="text-md font-semibold text-text dark:text-text-dark">
+                                <h3 className="text-base font-semibold text-text dark:text-text-dark">
                                     {group.title}
                                 </h3>
                                 {group.description && (
-                                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5">
+                                    <p
+                                        dir="auto"
+                                        className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5"
+                                    >
                                         {group.description}
                                     </p>
                                 )}
@@ -394,7 +346,7 @@ function JsonField({ field, value, onChange }: JsonFieldProps) {
         <div>
             <label className="block text-sm font-medium text-text dark:text-text-dark mb-1">
                 {field.label}
-                {field.validation?.required && <span className="text-danger ml-1">*</span>}
+                {field.validation?.required && <span className="text-danger ms-1">*</span>}
             </label>
             <textarea
                 value={rawText}
@@ -411,7 +363,7 @@ function JsonField({ field, value, onChange }: JsonFieldProps) {
             />
             {error && <p className="mt-1 text-xs text-danger">{error}</p>}
             {!error && field.description && (
-                <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                     {field.description}
                 </p>
             )}
@@ -454,7 +406,7 @@ function TagsField({ field, value, onChange }: TagsFieldProps) {
         <div>
             <label className="block text-sm font-medium text-text dark:text-text-dark mb-1">
                 {field.label}
-                {field.validation?.required && <span className="text-danger ml-1">*</span>}
+                {field.validation?.required && <span className="text-danger ms-1">*</span>}
             </label>
             <div
                 className={cn(
@@ -507,7 +459,7 @@ function TagsField({ field, value, onChange }: TagsFieldProps) {
                 </div>
             </div>
             {field.description && (
-                <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                     {field.description}
                 </p>
             )}

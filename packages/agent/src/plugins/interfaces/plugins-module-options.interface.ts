@@ -58,7 +58,7 @@ export interface PluginsModuleOptions {
     environment?: 'development' | 'production' | 'test';
 
     /**
-     * Temporary work for plugin operations
+     * Temporary folder for plugin operations
      */
     tempDir?: string;
 

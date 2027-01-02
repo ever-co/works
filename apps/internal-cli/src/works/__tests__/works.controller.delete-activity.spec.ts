@@ -37,7 +37,7 @@ describe('internal CLI WorksController.deleteWork — Activity (C-13)', () => {
             expect.objectContaining({
                 userId: 'local-user',
                 action: 'work.deleted',
-                summary: 'Deleted work',
+                summary: 'Deleted Work',
                 details: expect.objectContaining({ workId: 'w1', slug: 'acme' }),
             }),
         );

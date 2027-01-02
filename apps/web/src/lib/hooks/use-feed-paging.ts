@@ -35,17 +35,27 @@ export function appendFeedEntries(current: FeedEntryDto[], older: FeedEntryDto[]
     return additions.length === 0 ? current : [...current, ...additions];
 }
 
-/** Put newer entries on top, skipping ids already on screen, keeping newest first. */
+/** The end line of a run that got another result is written again, with a later time. */
+function isWrittenAgain(onScreen: FeedEntryDto, fetched: FeedEntryDto | undefined): boolean {
+    return fetched !== undefined && fetched.createdAt > onScreen.createdAt;
+}
+
+/**
+ * Put newer entries on top, keeping newest first. An id already on screen is skipped, unless the
+ * entry was written again: then it takes the place of the one on screen.
+ */
 export function prependFeedEntries(current: FeedEntryDto[], newer: FeedEntryDto[]): FeedEntryDto[] {
     if (newer.length === 0) return current;
-    const seen = new Set(current.map((entry) => entry.id));
+    const fetched = new Map(newer.map((entry) => [entry.id, entry]));
+    const kept = current.filter((entry) => !isWrittenAgain(entry, fetched.get(entry.id)));
+    const seen = new Set(kept.map((entry) => entry.id));
     const additions = newer.filter((entry) => {
         if (seen.has(entry.id)) return false;
         seen.add(entry.id);
         return true;
     });
     if (additions.length === 0) return current;
-    return [...additions, ...current].sort(
+    return [...additions, ...kept].sort(
         (a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id),
     );
 }
@@ -62,8 +72,8 @@ export const FEED_HEAD_GAP_MAX_PAGES = 5;
  * already on screen, leaving no record unreachable between them.
  *
  * They join when the fetched run reached the end of history, shares an
- * entry with the screen, or ends strictly older than the newest entry on
- * screen. An equal timestamp with no shared entry is treated as a gap: the
+ * unchanged entry with the screen, or ends strictly older than the newest
+ * entry on screen. An equal timestamp with no shared entry is treated as a gap: the
  * next page will settle it, and assuming a join there could skip a record.
  */
 export function feedHeadJoins(
@@ -73,8 +83,8 @@ export function feedHeadJoins(
 ): boolean {
     if (!fetchedHasMore || fetched.length === 0) return true;
     if (current.length === 0) return false;
-    const onScreen = new Set(current.map((entry) => entry.id));
-    if (fetched.some((entry) => onScreen.has(entry.id))) return true;
+    const onScreen = new Map(current.map((entry) => [entry.id, entry.createdAt]));
+    if (fetched.some((entry) => onScreen.get(entry.id) === entry.createdAt)) return true;
     const oldestFetched = Date.parse(fetched[fetched.length - 1].createdAt);
     const newestOnScreen = Date.parse(current[0].createdAt);
     return (
@@ -97,6 +107,8 @@ interface UseFeedPagingOptions {
 
 export interface FeedPaging {
     entries: FeedEntryDto[];
+    /** The newest answer for the top of the feed, with how far the person has seen it. */
+    head: FeedPageDto | null;
     status: FeedPagingStatus;
     hasMore: boolean;
     loadingOlder: boolean;
@@ -124,6 +136,7 @@ export function useFeedPaging({
     const [pagesLoaded, setPagesLoaded] = useState<number>(initialPage ? 1 : 0);
     const [loadingOlder, setLoadingOlder] = useState(false);
     const [olderFailed, setOlderFailed] = useState(false);
+    const [head, setHead] = useState<FeedPageDto | null>(initialPage ?? null);
 
     const fetchRef = useRef(fetchPage);
     // Declared before the loading effect below, so it always sees the latest fetcher.
@@ -167,6 +180,7 @@ export function useFeedPaging({
             setStatus('error');
             return;
         }
+        setHead(result.data);
         setEntries(appendFeedEntries([], result.data.items));
         setCursor(result.data.nextCursor);
         setHasMore(result.data.hasMore && result.data.nextCursor !== null);
@@ -226,6 +240,7 @@ export function useFeedPaging({
                     .catch(() => ({ success: false, error: 'load-failed' }) as FeedFetchResult);
             const result = await fetchSafely(null);
             if (generation !== generationRef.current || !result.success) return;
+            setHead(result.data);
             if (status === 'error') {
                 // The feed recovered on its own: show the fresh first page.
                 setEntries(appendFeedEntries([], result.data.items));
@@ -310,6 +325,7 @@ export function useFeedPaging({
 
     return {
         entries,
+        head,
         status,
         hasMore: hasMore && !reachedCap,
         loadingOlder,

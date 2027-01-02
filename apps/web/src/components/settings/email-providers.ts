@@ -5,13 +5,16 @@ import type { EmailAddressDirection } from '@/lib/api/email-addresses';
  * module (no React), so it is testable on its own.
  */
 
+/** The wizard's notes under `notifications-v2.emails.wizard.inboundSecret`. */
+export type InboundSecretNote = 'postmark' | 'mailgun' | 'everEmailRouter';
+
 export interface EmailProviderOption {
     id: string;
     name: string;
     inbound: boolean;
     outbound: boolean;
     /** How the provider authenticates its inbound webhook (shown for inbound). */
-    inboundSecret?: string;
+    inboundSecret?: InboundSecretNote;
 }
 
 /**
@@ -24,24 +27,21 @@ export const EMAIL_PROVIDERS: readonly EmailProviderOption[] = [
         name: 'Postmark',
         inbound: true,
         outbound: true,
-        inboundSecret:
-            'Set the Postmark plugin\'s "Inbound webhook secret" (Settings → Plugins) and register the URL with it as Basic auth: https://postmark:<secret>@…',
+        inboundSecret: 'postmark',
     },
     {
         id: 'mailgun',
         name: 'Mailgun',
         inbound: true,
         outbound: true,
-        inboundSecret:
-            'Set the Mailgun plugin\'s "Webhook signing key" (Settings → Plugins) and point a Mailgun route\'s forward() at the URL.',
+        inboundSecret: 'mailgun',
     },
     {
         id: 'ever-email-router',
         name: 'Ever Email Router',
         inbound: true,
         outbound: false,
-        inboundSecret:
-            'Use an address on the router domain: @ever.email unless the operator set EVER_EMAIL_DOMAIN (one owner per mailbox). The shared router already posts to this URL once the operator sets EVER_EMAIL_ROUTER_SECRET; there is nothing to register yourself.',
+        inboundSecret: 'everEmailRouter',
     },
     { id: 'resend', name: 'Resend', inbound: false, outbound: true },
     { id: 'sendgrid', name: 'SendGrid', inbound: false, outbound: true },
@@ -61,4 +61,11 @@ export function providersFor(direction: EmailAddressDirection): EmailProviderOpt
               ? p.inbound
               : p.inbound && p.outbound,
     );
+}
+
+/** The wizard's note for an address that receives mail names exactly the providers it offers. */
+export function receivingProviderNames(direction: EmailAddressDirection, locale: string): string {
+    const names = providersFor(direction).map((p) => p.name);
+    const list = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' });
+    return list.format(names);
 }

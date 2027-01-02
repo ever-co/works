@@ -2,9 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
+    useLocale: () => page.locale,
 }));
 
 // `@/i18n/navigation` pulls the next-intl routing config (and with it the
@@ -199,6 +202,22 @@ describe('CostsSettings', () => {
         expect(rows[1].textContent).toContain('series.unattributed');
     });
 
+    it('lets a wide table scroll inside its panel instead of widening the page', () => {
+        render(<CostsSettings initialWindowDays={30} initialSnapshot={snapshot()} />);
+
+        const scroller = screen.getByTestId('costs-by-agent-table').parentElement;
+        expect(scroller).toHaveClass('overflow-x-auto');
+        expect(scroller?.parentElement).toHaveClass('min-w-0');
+    });
+
+    it('sets the two breakdowns side by side only where the tab itself has the room', () => {
+        render(<CostsSettings initialWindowDays={30} initialSnapshot={snapshot()} />);
+
+        // The chat beside the page takes width from the tab, which the main area does not tell.
+        expect(screen.getByTestId('costs-settings')).toHaveClass('@container');
+        expect(screen.getByTestId('costs-breakdowns')).toHaveClass('@4xl:grid-cols-2');
+    });
+
     it('links each agent and task row to its detail page', () => {
         render(<CostsSettings initialWindowDays={30} initialSnapshot={snapshot()} />);
 
@@ -226,13 +245,35 @@ describe('CostsSettings', () => {
         const rows = screen.getAllByTestId('costs-by-model-row');
         expect(rows[0].textContent).toContain('claude-opus-5');
         expect(rows[0].textContent).toContain('81%');
-        expect(rows[0].textContent).toContain('byModel.units:{"units":900}');
+        expect(rows[0].textContent).toContain('byModel.units:{"units":"900"}');
         // A capability with no model is named, not rendered as `null`.
         expect(rows[1].textContent).toContain('series.noModel');
         // The window total the shares are computed against is stated.
         expect(screen.getByTestId('costs-by-model-total')).toHaveTextContent(
             'byModel.total:{"total":"$123.45"}',
         );
+    });
+
+    it('groups the counts the way the page language does it', () => {
+        page.locale = 'de';
+        const base = snapshot();
+        const { summary, byAgent, byModel } = base;
+        render(
+            <CostsSettings
+                initialWindowDays={30}
+                initialSnapshot={{
+                    ...base,
+                    summary: { ...summary!, runsCount: 12_120 },
+                    byAgent: { ...byAgent!, rows: [{ ...byAgent!.rows[0], runs: 11_300 }] },
+                    byModel: { ...byModel!, rows: [{ ...byModel!.rows[0], units: 900_000 }] },
+                }}
+            />,
+        );
+        page.locale = 'en';
+
+        expect(screen.getByTestId('costs-tile-runs')).toHaveTextContent('12.120');
+        expect(screen.getByTestId('costs-by-agent-row')).toHaveTextContent('11.300');
+        expect(screen.getByTestId('costs-by-model-row')).toHaveTextContent('900.000');
     });
 
     it('renders each run status, colouring only the failed one', () => {

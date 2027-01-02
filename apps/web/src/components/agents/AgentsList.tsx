@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
-import { HelpLink } from '@/components/help/HelpLink';
+import { useMemo, useState, useTransition } from 'react';
 import { Bot, Network, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -14,11 +13,14 @@ import {
     type ComposerAttachment,
 } from '@/components/common/PromptComposer';
 import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
-import { AgentCard } from './AgentCard';
 import { AgentTemplateChips } from './AgentTemplateChips';
+import { AgentsCatalog } from './AgentsCatalog';
+import { ImportAgentButton } from './ImportAgentButton';
 import { PageHeader } from '@/components/common/PageHeader';
 import type { Agent } from '@/lib/api/agents';
 import type { AstTemplateEntry } from '@/lib/api/agent-templates';
+import { NO_AGENTS_LIST_FILTERS, type AgentsListFilters } from '@/lib/agents-list-filters';
+import type { RecordListView } from '@/lib/record-visibility';
 
 /**
  * Agents catalog page client. Brings the Agents page to parity with
@@ -27,7 +29,7 @@ import type { AstTemplateEntry } from '@/lib/api/agent-templates';
  * agent-template quick-pick chips below the input, and an `Or` block
  * with `+ Create Agent Manually` (the relabelled former `+ New Agent`,
  * moved out of the header per the operator request) for the manual
- * wizard. The existing AgentCard grid stays below, unchanged.
+ * wizard. The Agent cards with their filters are the `AgentsCatalog` below.
  *
  * Spec: docs/specs/features/agent-prompt-first-creation/spec.md
  */
@@ -53,12 +55,13 @@ const CHART_LINK_CLASSES =
     'bg-button-primary dark:bg-button-primary-dark hover:bg-button-primary-hover dark:hover:bg-button-primary-hover-dark ' +
     'text-button-primary-foreground dark:text-button-primary-foreground-dark';
 
-const AGENT_PLACEHOLDERS: ReadonlyArray<string> = [
-    'e.g. "Research assistant that fetches AI safety papers and summarizes them weekly"',
-    'e.g. "Content editor that rewrites our directory descriptions in a consistent voice"',
-    'e.g. "Release-notes drafter that watches a repo and proposes draft notes"',
-    'e.g. "PR triage agent that labels new community PRs and suggests reviewers"',
-];
+/** Example prompts the composer types out, under `dashboard.agentsPage.prompt.examples`. */
+const AGENT_EXAMPLE_KEYS = [
+    'researchAssistant',
+    'contentEditor',
+    'releaseNotes',
+    'prTriage',
+] as const;
 
 export interface AgentsListProps {
     agents: Agent[];
@@ -66,10 +69,36 @@ export interface AgentsListProps {
     templates?: ReadonlyArray<AstTemplateEntry>;
     /** The user's own templates ("Your templates" section). */
     userTemplates?: ReadonlyArray<AstTemplateEntry>;
+    /** How many Agents match in all; `agents` is the first part of them. */
+    total?: number;
+    /** The tab the Agents were read for, so that "Load more" reads the same one. */
+    view?: RecordListView;
+    filters?: AgentsListFilters;
+    /** The Agents could not be read. */
+    failed?: boolean;
+    /** `agents` is all this list can show, so there is no "Load more". */
+    hasOnlyFirstPart?: boolean;
+    /** Said when a filtered list is empty: the person may well have other Agents. */
+    emptyFilterText?: string;
 }
 
-export function AgentsList({ agents, templates = [], userTemplates = [] }: AgentsListProps) {
+export function AgentsList({
+    agents,
+    templates = [],
+    userTemplates = [],
+    total = agents.length,
+    view = 'mine',
+    filters = NO_AGENTS_LIST_FILTERS,
+    failed = false,
+    hasOnlyFirstPart = false,
+    emptyFilterText,
+}: AgentsListProps) {
     const t = useTranslations('dashboard.agentsPage');
+    // The composer restarts its typing animation whenever this list changes, so it is kept stable.
+    const placeholderExamples = useMemo(
+        () => AGENT_EXAMPLE_KEYS.map((key) => t(`prompt.examples.${key}`)),
+        [t],
+    );
     const router = useRouter();
     const startFromPrompt = useStartFromPrompt();
     const [prompt, setPrompt] = useState('');
@@ -150,7 +179,7 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
                     onChange={setPrompt}
                     onSubmit={submit}
                     submitting={submitting}
-                    placeholderExamples={AGENT_PLACEHOLDERS}
+                    placeholderExamples={placeholderExamples}
                     ariaLabel={t('prompt.label')}
                     submitTitle={t('prompt.submitTitle')}
                     testId="agents-prompt"
@@ -179,7 +208,7 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
                 </span>
                 <span className="h-px flex-1 bg-border/60 dark:bg-border-dark/60" />
             </div>
-            <div className="mb-8 flex justify-center">
+            <div className="mb-8 flex flex-wrap justify-center gap-2">
                 <Button
                     href={ROUTES.DASHBOARD_AGENT_NEW}
                     variant="secondary"
@@ -189,27 +218,18 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
                     <Plus className="w-3.5 h-3.5" />
                     {t('createManually')}
                 </Button>
+                <ImportAgentButton />
             </div>
 
-            {agents.length === 0 ? (
-                <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-6">
-                    <p className="text-sm text-text dark:text-text-dark">{t('empty.title')}</p>
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 max-w-2xl">
-                        {t('empty.subtitle')}
-                    </p>
-                    <HelpLink
-                        target="agents#creating-an-agent"
-                        variant="emptyState"
-                        className="mt-3"
-                    />
-                </div>
-            ) : (
-                <div className="grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4">
-                    {agents.map((a) => (
-                        <AgentCard key={a.id} agent={a} />
-                    ))}
-                </div>
-            )}
+            <AgentsCatalog
+                agents={agents}
+                total={total}
+                view={view}
+                filters={filters}
+                failed={failed}
+                hasOnlyFirstPart={hasOnlyFirstPart}
+                emptyFilterText={emptyFilterText}
+            />
         </div>
     );
 }

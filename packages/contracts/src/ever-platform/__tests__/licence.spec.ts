@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	EVER_LICENCE_INCLUDED_MEMBERS,
 	EVER_LICENCE_NOTICE_SNOOZE_DAYS,
+	EVER_LICENCE_STATES,
 	everLicenceCoveredMembers,
 	everLicenceNoticeDismissalOf,
 	everLicenceNoticeOf,
@@ -19,12 +20,12 @@ function summary(state: EverLicenceState, used: number, covered: number | null) 
 	return { state, members: { used, covered } };
 }
 
-/** Where an installation stands: the five states of the licence summary. */
+/** Where an installation stands. The number of its members plays no part. */
 describe('everLicenceStateOf', () => {
-	const base = { cloud: false, connected: true, hasLicence: true, used: 10, covered: 25 };
+	const base = { cloud: false, connected: true, hasLicence: true };
 
 	it('an installation operated by Ever is `cloud`, whatever else is true', () => {
-		expect(everLicenceStateOf({ ...base, cloud: true, used: 900 })).toBe('cloud');
+		expect(everLicenceStateOf({ ...base, cloud: true })).toBe('cloud');
 		expect(everLicenceStateOf({ ...base, cloud: true, connected: false, hasLicence: false })).toBe('cloud');
 	});
 
@@ -37,13 +38,12 @@ describe('everLicenceStateOf', () => {
 		expect(everLicenceStateOf({ ...base, hasLicence: false, used: 300 })).toBe('no_licence');
 	});
 
-	it('a licence is `over` only above the number it covers', () => {
-		expect(everLicenceStateOf({ ...base, used: 25, covered: 25 })).toBe('covered');
-		expect(everLicenceStateOf({ ...base, used: 26, covered: 25 })).toBe('over');
-	});
-
-	it('a licence whose number is unknown is never `over`', () => {
-		expect(everLicenceStateOf({ ...base, used: 5000, covered: null })).toBe('covered');
+	it('a licence is `covered` for any number of members, also one it names', () => {
+		expect(everLicenceStateOf(base)).toBe('covered');
+		for (const used of [1, 25, 26, 40, 5000]) {
+			expect(everLicenceStateOf({ ...base, used, covered: 25 })).toBe('covered');
+			expect(everLicenceStateOf({ ...base, used, covered: null })).toBe('covered');
+		}
 	});
 });
 
@@ -60,46 +60,11 @@ describe('everLicenceCoveredMembers', () => {
 	});
 });
 
-/** The members notice: what is said, and when nothing is. */
+/** The members of an installation are unlimited: nothing is said about their number. */
 describe('everLicenceNoticeOf', () => {
-	it('a licence that covers fewer members names the gap and the price', () => {
-		expect(everLicenceNoticeOf(summary('over', 27, 25))).toEqual({
-			kind: 'over_licence',
-			used: 27,
-			covered: 25,
-			gap: 2,
-			pricePerMemberUsd: 5
-		});
-	});
-
-	it('no licence, connected or not, above the included number', () => {
-		const expected: EverLicenceNotice = {
-			kind: 'no_licence',
-			used: 31,
-			included: EVER_LICENCE_INCLUDED_MEMBERS,
-			gap: 6,
-			pricePerMemberUsd: 5
-		};
-		expect(everLicenceNoticeOf(summary('not_connected', 31, null))).toEqual(expected);
-		expect(everLicenceNoticeOf(summary('no_licence', 31, 25))).toEqual(expected);
-	});
-
-	it('at or under the number there is no notice', () => {
-		expect(everLicenceNoticeOf(summary('not_connected', 25, null))).toBeNull();
-		expect(everLicenceNoticeOf(summary('no_licence', 1, null))).toBeNull();
-		expect(everLicenceNoticeOf(summary('covered', 25, 25))).toBeNull();
-	});
-
-	it('a licence whose number is unknown never gets a notice', () => {
-		expect(everLicenceNoticeOf(summary('covered', 5000, null))).toBeNull();
-		// A state that disagrees with its numbers says nothing either.
-		expect(everLicenceNoticeOf(summary('over', 5000, null))).toBeNull();
-		expect(everLicenceNoticeOf(summary('over', 10, 25))).toBeNull();
-	});
-
-	it('an installation operated by Ever never gets a notice', () => {
-		expect(everLicenceNoticeOf(summary('cloud', 5000, 25))).toBeNull();
-		expect(everLicenceNoticeOf(summary('cloud', 5000, null))).toBeNull();
+	it.each(EVER_LICENCE_STATES)('40 members, %s: no notice, whatever number the answer names', (state) => {
+		expect(everLicenceNoticeOf(summary(state, 40, 25))).toBeNull();
+		expect(everLicenceNoticeOf(summary(state, 40, null))).toBeNull();
 	});
 });
 

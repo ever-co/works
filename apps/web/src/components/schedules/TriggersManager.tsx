@@ -23,7 +23,13 @@ import {
     deleteInboundTriggerAction,
 } from '@/app/actions/dashboard/inbound-triggers';
 import type { InboundTriggerView, InboundTriggerWithSecret } from '@/lib/api/inbound-triggers';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
+import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+
+/** What a person writes in the title of the Task. The help text names it, so it stays as it is. */
+const NAME_PLACEHOLDER = '{name}';
 
 /**
  * Inbound Triggers management — the write surface for the signed
@@ -38,8 +44,10 @@ import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
  */
 export function TriggersManager({ createRef }: { createRef?: RefObject<(() => void) | null> }) {
     const t = useTranslations('dashboard.triggers');
+    const answerOf = useAnswerOf();
     const [triggers, setTriggers] = useState<InboundTriggerView[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState<string | null>(null);
     const [createOpen, setCreateOpen] = useState(false);
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
@@ -67,14 +75,15 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
 
     const load = useCallback(async () => {
         setLoading(true);
-        const res = await listInboundTriggersAction();
+        const res = await answerOf(listInboundTriggersAction(), { canRepeat: true });
         if (res.success) {
             setTriggers(res.data);
+            setLoadError(null);
         } else {
-            toast.error(res.error || t('toast.loadFailed'));
+            setLoadError(res.error || '');
         }
         setLoading(false);
-    }, [t]);
+    }, [answerOf]);
 
     useEffect(() => {
         void load();
@@ -89,11 +98,13 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
     const handleCreate = async () => {
         if (isSubmitting || name.trim().length === 0) return;
         setIsSubmitting(true);
-        const res = await createInboundTriggerAction({
-            name: name.trim(),
-            description: description.trim() || undefined,
-            taskTitleTemplate: taskTitleTemplate.trim() || undefined,
-        });
+        const res = await answerOf(
+            createInboundTriggerAction({
+                name: name.trim(),
+                description: description.trim() || undefined,
+                taskTitleTemplate: taskTitleTemplate.trim() || undefined,
+            }),
+        );
         setIsSubmitting(false);
         if (res.success) {
             setTriggers((prev) => [res.data.trigger, ...prev]);
@@ -109,7 +120,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
     const handleRotate = async (id: string) => {
         if (busyId) return;
         setBusyId(id);
-        const res = await rotateInboundTriggerSecretAction(id);
+        const res = await answerOf(rotateInboundTriggerSecretAction(id));
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.map((row) => (row.id === id ? res.data.trigger : row)));
@@ -125,8 +136,8 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
         setBusyId(row.id);
         const res =
             row.status === 'active'
-                ? await pauseInboundTriggerAction(row.id)
-                : await resumeInboundTriggerAction(row.id);
+                ? await answerOf(pauseInboundTriggerAction(row.id), { canRepeat: true })
+                : await answerOf(resumeInboundTriggerAction(row.id), { canRepeat: true });
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.map((r) => (r.id === row.id ? res.data : r)));
@@ -141,7 +152,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
         // gate on an explicit confirm so a mis-tapped trash icon can't delete.
         if (!window.confirm(t('confirmDelete'))) return;
         setBusyId(id);
-        const res = await deleteInboundTriggerAction(id);
+        const res = await answerOf(deleteInboundTriggerAction(id));
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.filter((r) => r.id !== id));
@@ -151,11 +162,13 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
         }
     };
 
+    const isListUnknown = loadError !== null && triggers.length === 0;
+
     return (
         <div className="mt-8">
-            <div className="mb-4 flex items-center justify-between">
-                <div>
-                    <h3 className="flex items-center gap-2 text-sm font-semibold text-text-primary dark:text-text-primary-dark">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0 flex-1 basis-60">
+                    <h3 className="flex items-center gap-2 text-sm font-semibold text-text dark:text-text-dark">
                         <Webhook className="h-4 w-4" />
                         {t('title')}
                     </h3>
@@ -163,18 +176,26 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                         {t('subtitle')}
                     </p>
                 </div>
-                <Button size="sm" onClick={() => setCreateOpen(true)}>
-                    <Plus className="mr-1 h-4 w-4" />
+                <Button size="sm" className="shrink-0" onClick={() => setCreateOpen(true)}>
+                    <Plus className="me-1 h-4 w-4" />
                     {t('new')}
                 </Button>
             </div>
+
+            <AccountRequiredNote action="schedule" className="mb-4" />
 
             {loading ? (
                 <div className="flex items-center justify-center py-8 text-text-muted dark:text-text-muted-dark">
                     <Loader2 className="h-5 w-5 animate-spin" />
                 </div>
+            ) : isListUnknown ? (
+                <LoadFailedNotice
+                    text={t('toast.loadFailed')}
+                    hint={loadError || undefined}
+                    onRetry={() => void load()}
+                />
             ) : triggers.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-border py-8 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
+                <p className="rounded-lg border border-dashed border-border px-4 py-8 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
                     {t('empty')}
                 </p>
             ) : (
@@ -188,7 +209,10 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             >
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <span className="truncate text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                                        <span
+                                            dir="auto"
+                                            className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                        >
                                             {row.name}
                                         </span>
                                         <span
@@ -267,14 +291,14 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
             <Dialog open={createOpen} onOpenChange={setCreateOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <h2 className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
+                        <h2 className="text-lg font-semibold text-text dark:text-text-dark">
                             {t('createTitle')}
                         </h2>
                         <DialogDescription>{t('createDescription')}</DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.name')}
                             </label>
                             <Input
@@ -285,7 +309,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.description')}
                             </label>
                             <Textarea
@@ -297,17 +321,19 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-sm font-medium text-text-primary dark:text-text-primary-dark">
+                            <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                 {t('form.taskTitle')}
                             </label>
                             <Input
                                 value={taskTitleTemplate}
                                 onChange={(e) => setTaskTitleTemplate(e.target.value)}
                                 maxLength={200}
-                                placeholder={t('form.taskTitlePlaceholder')}
+                                placeholder={t('form.taskTitlePlaceholder', {
+                                    name: NAME_PLACEHOLDER,
+                                })}
                             />
                             <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
-                                {t('form.taskTitleHint')}
+                                {t('form.taskTitleHint', { name: NAME_PLACEHOLDER })}
                             </p>
                         </div>
                     </div>
@@ -324,7 +350,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             disabled={isSubmitting || name.trim().length === 0}
                         >
                             {isSubmitting ? (
-                                <Loader2 className="mr-1 h-4 w-4 animate-spin" />
+                                <Loader2 className="me-1 h-4 w-4 animate-spin" />
                             ) : null}
                             {t('actions.create')}
                         </Button>
@@ -377,7 +403,7 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
         <Dialog open={reveal !== null} onOpenChange={(open) => (!open ? onClose() : undefined)}>
             <DialogContent>
                 <DialogHeader>
-                    <h2 className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
+                    <h2 className="text-lg font-semibold text-text dark:text-text-dark">
                         {t('reveal.title')}
                     </h2>
                     <DialogDescription>{t('reveal.warning')}</DialogDescription>
@@ -388,7 +414,10 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
                             {t('reveal.url')}
                         </label>
                         <div className="flex items-center gap-2">
-                            <code className="flex-1 truncate rounded bg-surface-secondary px-2 py-1.5 text-xs dark:bg-surface-secondary-dark">
+                            <code
+                                dir="ltr"
+                                className="flex-1 truncate rounded bg-surface-secondary px-2 py-1.5 text-xs dark:bg-surface-secondary-dark"
+                            >
                                 {url}
                             </code>
                             <Button
@@ -410,7 +439,10 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
                             {t('reveal.secret')}
                         </label>
                         <div className="flex items-center gap-2">
-                            <code className="flex-1 truncate rounded bg-surface-secondary px-2 py-1.5 text-xs dark:bg-surface-secondary-dark">
+                            <code
+                                dir="ltr"
+                                className="flex-1 truncate rounded bg-surface-secondary px-2 py-1.5 text-xs dark:bg-surface-secondary-dark"
+                            >
                                 {reveal.secret}
                             </code>
                             <Button
@@ -431,7 +463,7 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
                         <label className="mb-1 block text-xs font-medium uppercase text-text-muted dark:text-text-muted-dark">
                             {t('reveal.curl')}
                         </label>
-                        <div className="relative">
+                        <div className="relative" dir="ltr">
                             <pre className="overflow-x-auto rounded bg-surface-secondary p-3 text-xs dark:bg-surface-secondary-dark">
                                 {curl}
                             </pre>
@@ -439,7 +471,7 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
                                 size="icon"
                                 variant="ghost"
                                 aria-label={t('reveal.copy')}
-                                className="absolute right-1 top-1"
+                                className="absolute end-1 top-1"
                                 onClick={() => copy(curl, 'curl')}
                             >
                                 {copied === 'curl' ? (

@@ -14,24 +14,38 @@ import {
 } from '@/components/ui/dialog';
 import { createApiKey, revokeApiKey } from '@/app/actions/api-keys';
 import { toast } from 'sonner';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Key, Copy, Trash2, AlertTriangle } from 'lucide-react';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { usePageRows } from '@/lib/hooks/use-page-rows';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import type { ApiKeyListItem } from '@/lib/api/api-keys';
+import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { AssistantConfig, AssistantConnectionCard } from './AssistantConnection';
+import { keyLifetime } from './key-lifetime';
 
 interface ApiKeysSettingsProps {
-    initialKeys: ApiKeyListItem[];
+    /** `null` when the list could not be read. */
+    initialKeys: ApiKeyListItem[] | null;
+    /** Where an assistant can use a key; nothing about assistants is shown without it. */
+    mcpServerUrl?: string | null;
 }
 
-const EXPIRATION_OPTIONS = [
-    { value: '', label: 'Never' },
-    { value: '30', label: '30 days' },
-    { value: '90', label: '90 days' },
-    { value: '365', label: '1 year' },
+const NEVER = '';
+
+/** `days` is what the chosen end is counted from. */
+const LIFETIMES = [
+    { days: '30', length: 30, unit: 'day' },
+    { days: '90', length: 90, unit: 'day' },
+    { days: '365', length: 1, unit: 'year' },
 ] as const;
 
-export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
+export function ApiKeysSettings({ initialKeys, mcpServerUrl = null }: ApiKeysSettingsProps) {
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
-    const [keys, setKeys] = useState<ApiKeyListItem[]>(initialKeys);
+    const { rows: keys, setRows: setKeys, isMissing } = usePageRows(initialKeys);
+    const hasNoKeys = !isMissing && keys.length === 0;
     const [showCreateDialog, setShowCreateDialog] = useState(false);
     const [showRevokeDialog, setShowRevokeDialog] = useState(false);
     const [revokeTarget, setRevokeTarget] = useState<ApiKeyListItem | null>(null);
@@ -40,6 +54,8 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
     const [createdKey, setCreatedKey] = useState<string | null>(null);
     const [copied, setCopied] = useState(false);
     const t = useTranslations('dashboard.settings.apiKeys');
+    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
 
     const handleCreate = () => {
         if (!newKeyName.trim()) {
@@ -54,7 +70,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                   ).toISOString()
                 : undefined;
 
-            const result = await createApiKey({ name: newKeyName.trim(), expiresAt });
+            const result = await answerOf(createApiKey({ name: newKeyName.trim(), expiresAt }));
 
             if (result.success && result.data) {
                 setCreatedKey(result.data.key);
@@ -82,7 +98,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
         const targetId = revokeTarget.id;
 
         startTransition(async () => {
-            const result = await revokeApiKey(targetId);
+            const result = await answerOf(revokeApiKey(targetId));
 
             if (result.success) {
                 setKeys((prev) => prev.filter((k) => k.id !== targetId));
@@ -113,19 +129,10 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
         setCopied(false);
     };
 
-    const formatDate = (dateStr: string | null) => {
-        if (!dateStr) return '-';
-        return new Date(dateStr).toLocaleDateString(undefined, {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-        });
-    };
-
     return (
         <div className="space-y-8">
-            <div className="flex justify-between items-start">
-                <div>
+            <div className="flex flex-wrap justify-between items-start gap-3">
+                <div className="min-w-0 flex-1 basis-60">
                     <h2 className="text-xl font-semibold text-text dark:text-text-dark mb-2">
                         {t('title')}
                     </h2>
@@ -141,33 +148,37 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                 </Button>
             </div>
 
+            <AccountRequiredNote action="apiKey" />
+
             {/* Keys List */}
-            {keys.length === 0 ? (
+            {isMissing && <PageListLoadFailed list="apiKeys" />}
+            {hasNoKeys && (
                 <div className="text-center py-12 text-text-muted dark:text-text-muted-dark">
                     <Key className="w-12 h-12 mx-auto mb-4 opacity-30" />
                     <p>{t('empty')}</p>
                 </div>
-            ) : (
-                <div className="border border-border dark:border-border-dark rounded-lg overflow-hidden">
+            )}
+            {keys.length > 0 && (
+                <div className="border border-border dark:border-border-dark rounded-lg overflow-x-auto">
                     <table className="w-full">
                         <thead>
                             <tr className="bg-surface-secondary dark:bg-surface-secondary-dark border-b border-border dark:border-border-dark">
-                                <th className="text-left px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('columns.name')}
                                 </th>
-                                <th className="text-left px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('columns.key')}
                                 </th>
-                                <th className="text-left px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
+                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
                                     {t('columns.created')}
                                 </th>
-                                <th className="text-left px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
+                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
                                     {t('columns.lastUsed')}
                                 </th>
-                                <th className="text-left px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
+                                <th className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
                                     {t('columns.expires')}
                                 </th>
-                                <th className="text-right px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                                <th className="text-end px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('columns.actions')}
                                 </th>
                             </tr>
@@ -187,17 +198,17 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                                         </code>
                                     </td>
                                     <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
-                                        {formatDate(key.createdAt)}
+                                        {dateTimeText(key.createdAt, SHORT_DATE)}
                                     </td>
                                     <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
-                                        {formatDate(key.lastUsedAt)}
+                                        {dateTimeText(key.lastUsedAt, SHORT_DATE)}
                                     </td>
                                     <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
                                         {key.expiresAt
-                                            ? formatDate(key.expiresAt)
+                                            ? dateTimeText(key.expiresAt, SHORT_DATE)
                                             : t('neverExpires')}
                                     </td>
-                                    <td className="px-4 py-3 text-right">
+                                    <td className="px-4 py-3 text-end">
                                         <Button
                                             variant="ghost"
                                             size="sm"
@@ -216,6 +227,8 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                     </table>
                 </div>
             )}
+
+            {mcpServerUrl && <AssistantConnectionCard serverUrl={mcpServerUrl} />}
 
             {/* Create Dialog */}
             <Dialog open={showCreateDialog} onOpenChange={closeCreateDialog}>
@@ -244,9 +257,17 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                                 onClick={() => handleCopy(createdKey)}
                                 className="w-full"
                             >
-                                <Copy className="w-4 h-4 mr-2" />
+                                <Copy className="w-4 h-4 me-2" />
                                 {copied ? t('dialog.copied') : t('dialog.copy')}
                             </Button>
+                            {mcpServerUrl && (
+                                <div className="space-y-3 border-t border-border dark:border-border-dark pt-4">
+                                    <h3 className="text-sm font-semibold text-text dark:text-text-dark">
+                                        {t('assistant.title')}
+                                    </h3>
+                                    <AssistantConfig serverUrl={mcpServerUrl} apiKey={createdKey} />
+                                </div>
+                            )}
                             <DialogFooter>
                                 <Button onClick={closeCreateDialog}>{t('dialog.done')}</Button>
                             </DialogFooter>
@@ -269,9 +290,10 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                                     value={newKeyExpiration}
                                     onValueChange={setNewKeyExpiration}
                                 >
-                                    {EXPIRATION_OPTIONS.map((opt) => (
-                                        <option key={opt.value} value={opt.value}>
-                                            {opt.label}
+                                    <option value={NEVER}>{t('neverExpires')}</option>
+                                    {LIFETIMES.map(({ days, length, unit }) => (
+                                        <option key={days} value={days}>
+                                            {keyLifetime(length, unit, locale)}
                                         </option>
                                     ))}
                                 </Select>

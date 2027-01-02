@@ -5,6 +5,7 @@
  * here, not duplicated in the services.
  */
 
+import { hasPrices } from './item-price';
 import type { ColumnMapping } from './item-import-export.types';
 
 /**
@@ -47,7 +48,38 @@ export const OPTIONAL_IMPORT_FIELDS = [
  */
 export const ALL_IMPORT_FIELDS = [...REQUIRED_IMPORT_FIELDS, ...OPTIONAL_IMPORT_FIELDS] as const;
 
-export type ImportFieldName = (typeof ALL_IMPORT_FIELDS)[number];
+/** The columns only the products of a store have, behind the ones every kind has. */
+export const STORE_IMPORT_FIELDS = ['price'] as const;
+
+export type ImportFieldName =
+    (typeof ALL_IMPORT_FIELDS)[number] | (typeof STORE_IMPORT_FIELDS)[number];
+
+/** The columns an import, an export and the sample file of this kind of Work have. */
+export function importFieldsOf(kind?: string | null): readonly ImportFieldName[] {
+    if (hasPrices(kind)) {
+        return [...ALL_IMPORT_FIELDS, ...STORE_IMPORT_FIELDS];
+    }
+    return ALL_IMPORT_FIELDS;
+}
+
+/** Fields an empty cell takes away from an item that an import updates. The slug names the item. */
+export const CLEARABLE_IMPORT_FIELDS: ReadonlyArray<ImportFieldName> = [
+    'tags',
+    'featured',
+    'order',
+    'brand',
+    'brand_logo_url',
+    'images',
+];
+
+/**
+ * Fields whose empty cell a row tells about. An empty `categories` cell takes nothing away by
+ * itself: it says that the required `category` is the only one of the item.
+ */
+export const EMPTIED_IMPORT_FIELDS: ReadonlyArray<ImportFieldName> = [
+    ...CLEARABLE_IMPORT_FIELDS,
+    'categories',
+];
 
 /**
  * Fields whose values are arrays serialised as `value1;value2;value3`.
@@ -115,6 +147,8 @@ export const HEADER_ALIASES: Readonly<Record<string, ImportFieldName>> = {
     images: 'images',
     image_url: 'images',
     image_urls: 'images',
+    price: 'price',
+    cost: 'price',
 };
 
 const normalizeHeader = (header: string): string => header.trim().toLowerCase();
@@ -122,13 +156,17 @@ const normalizeHeader = (header: string): string => header.trim().toLowerCase();
 /**
  * Builds a default column mapping from a list of source headers, using
  * `HEADER_ALIASES` for fuzzy matching. Headers without a match are not
- * included; the user can still map them manually in the wizard.
+ * included; the user can still map them manually in the wizard. A header
+ * of a column the kind of the Work does not have counts as one without a match.
  */
-export const inferColumnMapping = (headers: readonly string[]): ColumnMapping => {
+export const inferColumnMapping = (
+    headers: readonly string[],
+    fields: readonly ImportFieldName[] = ALL_IMPORT_FIELDS,
+): ColumnMapping => {
     const mapping: ColumnMapping = {};
     for (const header of headers) {
         const target = HEADER_ALIASES[normalizeHeader(header)];
-        if (target) {
+        if (target && fields.includes(target)) {
             mapping[header] = target;
         }
     }

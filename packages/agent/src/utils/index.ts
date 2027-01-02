@@ -1,6 +1,8 @@
 /**
  * Shared utilities for the agent package.
  */
+export * from './free-slug';
+export * from './same-name';
 export * from './text.utils';
 export * from './metrics.util';
 export * from './error.util';
@@ -17,10 +19,21 @@ export * from './secret-scan';
 // `organization.service.ts` let a lost slug race escape as a raw 500.
 export * from './db-error.utils';
 export * from './optional-provider.util';
+// A working copy of its own for a caller that commits in it, removed afterwards (the api's
+// onboarding state marker commits into the repository a Work was registered from).
+export { withOwnCheckouts } from './own-checkout.utils';
+// For the api's own texts that PostgreSQL stores: it refuses the NUL character.
+export { withoutNulCharacters } from './sanitize.util';
 // The ONE shared untrusted-content fence (nonce'd markers + data preamble)
 // and the canonical chat-template marker pattern. Prefer these over a new
 // local neutralizer.
 export * from './untrusted-content';
+export * from './attached-files';
 // The ONE check that refuses a custom domain under the platform's own root
 // domains (`config.everWorks.platformRootDomains()` supplies the roots).
 export * from './platform-host';
+export { attachmentName } from './attachment-name';
+export type { UploadedFile } from './uploaded-file';
+// Re-exported for the internal CLI, which derives a new Work's slug from its
+// name and depends on this package, not on `@ever-works/contracts`.
+export { truncateWorkSlug } from '@ever-works/contracts';

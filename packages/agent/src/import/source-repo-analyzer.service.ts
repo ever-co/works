@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { workSlugWithSuffix } from '@ever-works/contracts';
 import { GitFacadeService } from '@src/facades/git.facade';
 import { ImportSourceType } from '@src/entities/work.entity';
 import {
@@ -7,6 +8,7 @@ import {
     RelatedRepoStatus,
 } from '@src/dto/import-work.dto';
 import { WorksConfigService } from '@src/works-config/services/works-config.service';
+import { failureCode } from '@src/works/website-repository-ownership';
 
 interface ParsedRepoUrl {
     owner: string;
@@ -35,6 +37,32 @@ const GIT_PROVIDER_PATTERNS: Array<{
     // Bitbucket (can add more patterns as needed)
     { pattern: /^https?:\/\/(?:www\.)?bitbucket\.org\/([^/]+)\/([^/]+)$/, provider: 'bitbucket' },
 ];
+
+const REPOSITORY_CHECK_FAILED = 'repository_check_failed';
+
+/**
+ * GitHub did not answer whether `fullName` exists (a time-out, a rate limit, a refusal): the
+ * name is neither free nor taken, so the import or the link stops before it writes anything.
+ */
+export function repositoryCheckFailedError(
+    fullName: string,
+    error: unknown,
+    stopped: 'imported' | 'linked',
+): ServiceUnavailableException {
+    return new ServiceUnavailableException({
+        status: 'error',
+        code: REPOSITORY_CHECK_FAILED,
+        message: `Whether repository ${fullName} exists could not be checked (${failureCode(error)}), so nothing was ${stopped}. Try it again in a few minutes.`,
+    });
+}
+
+function isRepositoryCheckFailure(error: unknown): error is ServiceUnavailableException {
+    if (!(error instanceof ServiceUnavailableException)) {
+        return false;
+    }
+    const response = error.getResponse() as { code?: unknown };
+    return response.code === REPOSITORY_CHECK_FAILED;
+}
 
 @Injectable()
 export class SourceRepoAnalyzerService {
@@ -163,7 +191,7 @@ export class SourceRepoAnalyzerService {
 
             const isPublic = !repoInfo.isPrivate;
 
-            // Get root work contents
+            // Get root folder contents
             let contents: RepoContent[] | null;
             try {
                 contents = await this.gitFacade.getWorkContents(owner, repo, '', {
@@ -374,7 +402,7 @@ export class SourceRepoAnalyzerService {
                 );
 
                 if (readmeContent && this.isAwesomeListReadme(readmeContent)) {
-                    // Check if this is a multi-file structure (links to subworks)
+                    // Check if this is a multi-file structure (links to subfolders)
                     const workLinks = (
                         readmeContent.match(/\[.+?\]\(\.\/[a-zA-Z0-9-_]+\/?/gm) || []
                     ).length;
@@ -660,6 +688,10 @@ export class SourceRepoAnalyzerService {
         } catch (error: any) {
             // Security: log full error server-side only; never surface raw SDK error messages to callers
             this.logger.error(`Failed to analyze for linking: ${sourceUrl}`, error);
+            let message = 'Failed to analyze repository.';
+            if (isRepositoryCheckFailure(error)) {
+                message = error.message;
+            }
             return {
                 canLink: false,
                 hasWriteAccess: false,
@@ -668,7 +700,7 @@ export class SourceRepoAnalyzerService {
                     markdown: { exists: false, name: null },
                     website: { exists: false, name: null },
                 },
-                error: 'Failed to analyze repository.',
+                error: message,
             };
         }
     }
@@ -706,8 +738,8 @@ export class SourceRepoAnalyzerService {
                     if (exists) {
                         conflictingRepos.push(repoName);
                     }
-                } catch {
-                    // ignore
+                } catch (error) {
+                    throw repositoryCheckFailedError(`${owner}/${repoName}`, error, 'imported');
                 }
             }),
         );
@@ -719,7 +751,7 @@ export class SourceRepoAnalyzerService {
         // Try slug-2 through slug-10
         let suggestedSlug = slug;
         for (let i = 2; i <= 10; i++) {
-            const candidate = `${slug}-${i}`;
+            const candidate = workSlugWithSuffix(slug, i);
             const candidateRepos = Array.from(
                 new Set(
                     options?.includeRepoNames?.length
@@ -745,8 +777,8 @@ export class SourceRepoAnalyzerService {
                         candidateConflicts = true;
                         break;
                     }
-                } catch {
-                    // ignore
+                } catch (error) {
+                    throw repositoryCheckFailedError(`${owner}/${repo}`, error, 'imported');
                 }
             }
 
@@ -757,7 +789,7 @@ export class SourceRepoAnalyzerService {
         }
 
         if (suggestedSlug === slug) {
-            suggestedSlug = `${slug}-${Date.now()}`;
+            suggestedSlug = workSlugWithSuffix(slug, Date.now());
         }
 
         return { hasConflict: true, conflictingRepos, suggestedSlug };
@@ -899,8 +931,8 @@ export class SourceRepoAnalyzerService {
                     });
                     return { exists: true, name, hasWriteAccess };
                 }
-            } catch {
-                continue;
+            } catch (error) {
+                throw repositoryCheckFailedError(`${owner}/${name}`, error, 'linked');
             }
         }
         return { exists: false, name: null };

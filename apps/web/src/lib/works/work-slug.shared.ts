@@ -17,7 +17,13 @@
  *      server agree, and still editable in the form.
  */
 
-import { isAppWorkKind, isRepositoryWorkKind, workKindHasRepository } from '@ever-works/contracts';
+import {
+    isAppWorkKind,
+    isRepositoryWorkKind,
+    isWorkSlugTooLong,
+    WORK_SLUG_MAX_LENGTH,
+    workKindHasRepository,
+} from '@ever-works/contracts';
 
 /** The slug contract of `CreateWorkDto` / `QuickCreateWorkDto`. */
 export const WORK_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -29,12 +35,11 @@ export const WORK_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const GENERATED_WORK_SLUG_MAX_LENGTH = 60;
 
 /**
- * Longest slug a person may TYPE: GitHub's 100-character repository-name limit
- * minus the longest suffix the platform appends, `-website` (8). The API has no
- * length rule of its own; this is the length past which repository creation
- * fails. Derived slugs keep the tighter {@link GENERATED_WORK_SLUG_MAX_LENGTH}.
+ * Longest slug a person may TYPE: the API's own limit for a new Work, so the
+ * form says it before the request does. Derived slugs keep the tighter
+ * {@link GENERATED_WORK_SLUG_MAX_LENGTH}.
  */
-export const TYPED_WORK_SLUG_MAX_LENGTH = 92;
+export const TYPED_WORK_SLUG_MAX_LENGTH = WORK_SLUG_MAX_LENGTH;
 
 // Cyrillic (Russian, Ukrainian, Bulgarian, Serbian…) and Greek, lowercase.
 const TRANSLITERATION: Record<string, string> = {
@@ -149,17 +154,28 @@ export function truncateWorkSlug(slug: string, max = GENERATED_WORK_SLUG_MAX_LEN
 }
 
 /**
+ * The {@link slugifyForWork} form of any name, or `<prefix>-<hash>` when nothing of the name
+ * survives. `''` only for a blank name.
+ *
+ * Two names can still give one slug ("AI 検索" and "AI 翻訳" are both `ai`): whoever saves under it
+ * has to look whether it is taken.
+ */
+export function slugFromName(name: string, prefix: string, maxLength?: number): string {
+    const trimmed = name.trim();
+    if (!trimmed) {
+        return '';
+    }
+    const slug = truncateWorkSlug(slugifyForWork(trimmed), maxLength ?? Infinity);
+    return slug || `${prefix}-${stableHash(trimmed)}`;
+}
+
+/**
  * The slug a Work NAME gets: its {@link slugifyForWork} form, cut to
  * {@link GENERATED_WORK_SLUG_MAX_LENGTH}, or `work-<hash>` when nothing of the
  * name survives. `''` only for a blank name.
  */
 export function workSlugFromName(name: string): string {
-    const trimmed = name.trim();
-    if (!trimmed) {
-        return '';
-    }
-    const slug = truncateWorkSlug(slugifyForWork(trimmed));
-    return slug || `work-${stableHash(trimmed)}`;
+    return slugFromName(name, 'work', GENERATED_WORK_SLUG_MAX_LENGTH);
 }
 
 /**
@@ -182,16 +198,10 @@ export function quickCreateSlugFromPrompt(
 }
 
 /**
- * Is a slug the user TYPED too long to become a repository? The API's slug
- * rule has no length cap, so an over-long slug was accepted and the create
- * failed late, at repository creation (`<slug>-website` past GitHub's
- * 100-character name limit). The real limit is
- * {@link TYPED_WORK_SLUG_MAX_LENGTH} (92); slugs of 61-92 characters work and
- * stay allowed.
+ * Is a slug the user TYPED past {@link TYPED_WORK_SLUG_MAX_LENGTH}? Slugs of
+ * 61-92 characters work and stay allowed.
  */
-export function isWorkSlugTooLong(slug: string): boolean {
-    return slug.length > TYPED_WORK_SLUG_MAX_LENGTH;
-}
+export { isWorkSlugTooLong };
 
 /**
  * Does the platform name NEW repositories after the slug of a Work of this

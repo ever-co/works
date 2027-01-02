@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Brain, Loader2 } from 'lucide-react';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -21,7 +22,7 @@ import { cn } from '@/lib/utils/cn';
  * NOT hide itself when unavailable — unlike the chat mic, where a dead
  * control is worse than none. Here the absence is the answer to a
  * question the user is actually asking ("what do my agents remember?"),
- * so it surfaces the operator-facing hint the API returns instead.
+ * so it says what is missing instead, and an error as an error.
  */
 
 interface AgentMemorySession {
@@ -34,13 +35,32 @@ interface AgentMemorySession {
 interface Availability {
     readonly available: boolean;
     readonly message?: string;
+    /** Null when a provider is loaded and none is set up for this person or Work. */
     readonly activeProvider?: { id?: string; name?: string } | null;
+    /** The API could not read the provider, so its null does not mean "none". */
+    readonly providerUnknown?: boolean;
 }
 
-function formatWhen(iso: string): string {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleString();
+/** Why there is no list of sessions, apart from there being none. */
+type Problem = 'failed' | 'notSetUp' | 'cannotList';
+
+function askApi(path: string, query: URLSearchParams): Promise<Response> {
+    const search = query.toString();
+    let address = `/api/agent-memory/${path}`;
+    if (search) address += `?${search}`;
+    // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
+    return fetch(address, {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+    });
+}
+
+/** A provider without a list of sessions answers 404 and names the operation it lacks. */
+async function problemOf(res: Response): Promise<Problem> {
+    if (res.status !== 404) return 'failed';
+    const body = (await res.json().catch(() => null)) as { operation?: string } | null;
+    if (body?.operation === 'listSessions') return 'cannotList';
+    return 'failed';
 }
 
 export function AgentMemoryPanel({
@@ -61,48 +81,48 @@ export function AgentMemoryPanel({
     readonly compact?: boolean;
 } = {}) {
     const t = useTranslations('dashboard.memoryPage.agentMemory');
+    const tNavigation = useTranslations('dashboard.sidebar.navigation');
+    const tUi = useTranslations('common.ui');
+    const dateTimeText = useDateTimeText();
     const [availability, setAvailability] = useState<Availability | null>(null);
     const [sessions, setSessions] = useState<AgentMemorySession[]>([]);
     const [loading, setLoading] = useState(true);
+    const [problem, setProblem] = useState<Problem | null>(null);
 
     const load = useCallback(async () => {
         setLoading(true);
+        setProblem(null);
+        setSessions([]);
         try {
-            // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
-            const availRes = await fetch('/api/agent-memory/check-availability', {
-                headers: { Accept: 'application/json' },
-                cache: 'no-store',
-            });
-            const avail = availRes.ok
-                ? ((await availRes.json()) as Availability)
-                : { available: false };
+            const scope = new URLSearchParams();
+            if (workId) scope.set('workId', workId);
+            const availRes = await askApi('check-availability', scope);
+            if (!availRes.ok) throw new Error(`HTTP ${availRes.status}`);
+            const avail = (await availRes.json()) as Availability;
             setAvailability(avail);
 
-            // Only ask for sessions when a provider is actually loaded —
+            // Only ask for sessions when a provider can answer —
             // otherwise the upstream call fails in a way that says nothing
             // the availability check has not already said better.
-            if (!avail.available) {
-                setSessions([]);
+            if (!avail.available) return;
+            const notSetUp = avail.activeProvider === null && !avail.providerUnknown;
+            if (notSetUp) {
+                setProblem('notSetUp');
                 return;
             }
 
-            const qs = new URLSearchParams({ limit: '20' });
-            if (workId) qs.set('workId', workId);
-            // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
-            const res = await fetch(`/api/agent-memory/sessions?${qs.toString()}`, {
-                headers: { Accept: 'application/json' },
-                cache: 'no-store',
-            });
+            scope.set('limit', '20');
+            const res = await askApi('sessions', scope);
             if (!res.ok) {
-                setSessions([]);
+                setProblem(await problemOf(res));
                 return;
             }
             const body = (await res.json()) as { sessions?: AgentMemorySession[] };
             setSessions(body.sessions ?? []);
-        } catch {
-            // Best-effort panel: a transient failure leaves the rest of the
-            // Memory page fully usable.
-            setAvailability({ available: false });
+        } catch (err) {
+            // A transient failure leaves the rest of the Memory page fully usable.
+            console.error('Failed to load the agent memory sessions:', err);
+            setProblem('failed');
         } finally {
             setLoading(false);
         }
@@ -141,13 +161,43 @@ export function AgentMemoryPanel({
                     data-testid="agent-memory-unavailable"
                     className="text-xs text-text-muted dark:text-text-muted-dark"
                 >
-                    {/* The API ships an operator-facing hint naming the plugin
-                        to enable; prefer it over our generic copy. */}
-                    {availability.message ?? t('unavailable')}
+                    {t('unavailable')}
+                    {/* An unreadable answer has no message: then nothing says that a plugin is missing. */}
+                    {availability.message && (
+                        <> {t('unavailableHint', { plugins: tNavigation('plugins') })}</>
+                    )}
                 </p>
             )}
 
-            {!loading && availability?.available && sessions.length === 0 && (
+            {!loading && problem === 'notSetUp' && (
+                <p
+                    data-testid="agent-memory-not-set-up"
+                    className="text-xs text-text-muted dark:text-text-muted-dark"
+                >
+                    {t('notSetUp', { plugins: tNavigation('plugins') })}
+                </p>
+            )}
+
+            {!loading && problem === 'cannotList' && (
+                <p
+                    data-testid="agent-memory-no-list"
+                    className="text-xs text-text-muted dark:text-text-muted-dark"
+                >
+                    {t('cannotList', { provider: availability?.activeProvider?.name ?? '' })}
+                </p>
+            )}
+
+            {!loading && problem === 'failed' && (
+                <p
+                    data-testid="agent-memory-error"
+                    role="status"
+                    className="text-xs text-red-600 dark:text-red-400"
+                >
+                    {tUi('listLoadFailed')}
+                </p>
+            )}
+
+            {!loading && !problem && availability?.available && sessions.length === 0 && (
                 <p
                     data-testid="agent-memory-empty"
                     className="text-xs text-text-muted dark:text-text-muted-dark"
@@ -165,7 +215,7 @@ export function AgentMemoryPanel({
                             className="flex items-center justify-between gap-3 py-2"
                         >
                             <span className="truncate text-sm text-text dark:text-text-dark">
-                                {formatWhen(session.startedAt)}
+                                {dateTimeText(session.startedAt)}
                             </span>
                             <span className="text-xs text-text-muted dark:text-text-muted-dark shrink-0">
                                 {session.endedAt ? t('closed') : t('open')}

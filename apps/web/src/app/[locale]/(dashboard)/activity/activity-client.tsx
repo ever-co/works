@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams, usePathname } from 'next/navigation';
 import { getActivityLog, getActivitySummary } from '@/app/actions/activity-log';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
@@ -18,6 +18,11 @@ import {
     scheduleFilterParams,
     type SchedulesFilterState,
 } from '@/components/schedules/schedules-filters.shared';
+import {
+    DEFAULT_SCHEDULES_LAYOUT,
+    scheduleLayoutParams,
+    type SchedulesLayout,
+} from '@/components/schedules/schedules-layout.shared';
 import type { ScheduleHealthSummary, SchedulePage } from '@/lib/api/schedules';
 import { LiveFeed } from '@/components/feed/LiveFeed';
 import { SessionsBoardClient } from '@/components/fleet/sessions/SessionsBoardClient';
@@ -61,6 +66,7 @@ import {
 import { PageHeader } from '@/components/common/PageHeader';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useFeedUnseenCount } from '@/lib/hooks/use-feed-unseen-count';
 import {
     ACTIVITY_VIEW_KEYS,
     ACTIVITY_VIEW_PARAM,
@@ -90,6 +96,8 @@ export interface ActivityRunsPayload {
  */
 export interface ActivitySchedulesPayload {
     filters: SchedulesFilterState;
+    /** List or calendar, as the link named it. */
+    layout?: SchedulesLayout;
     page: SchedulePage | null;
     failed: boolean;
     health: ScheduleHealthSummary | null;
@@ -150,6 +158,7 @@ export function ActivityClient({
     sessions,
 }: ActivityClientProps) {
     const t = useTranslations('dashboard.activity');
+    const locale = useLocale();
     const tRuns = useTranslations('dashboard.runsPage');
     const tFeed = useTranslations('dashboard.feed');
     const searchParams = useSearchParams();
@@ -233,6 +242,10 @@ export function ActivityClient({
     const [scheduleFilters, setScheduleFilters] = useState<SchedulesFilterState>(
         schedules.filters ?? EMPTY_SCHEDULE_FILTERS,
     );
+    // Beside the filters and for the same reasons: list or calendar, and which days.
+    const [schedulesLayout, setSchedulesLayout] = useState<SchedulesLayout>(
+        schedules.layout ?? DEFAULT_SCHEDULES_LAYOUT,
+    );
     // Lets the list's "Create" menu open the inbound-trigger dialog below it.
     const triggerCreateRef = useRef<(() => void) | null>(null);
 
@@ -271,6 +284,7 @@ export function ActivityClient({
     const isSchedulesTab = activeView === 'schedules';
     const isFeedTab = activeView === 'feed';
     const isSessionsTab = activeView === 'sessions' && sessionsEnabled;
+    const [feedUnseen, setFeedUnseen] = useFeedUnseenCount(!isFeedTab);
     const hasActiveFilters = actionType !== '' || status !== '' || debouncedSearch !== '';
 
     // Sync the ACTIVE view's state → URL query params. The parameters are
@@ -310,6 +324,9 @@ export function ActivityClient({
             for (const [key, value] of scheduleFilterParams(scheduleFilters)) {
                 params.set(key, value);
             }
+            for (const [key, value] of scheduleLayoutParams(schedulesLayout)) {
+                params.set(key, value);
+            }
         } else {
             if (actionType) params.set('actionType', actionType);
             if (status) params.set('status', status);
@@ -340,6 +357,7 @@ export function ActivityClient({
         feedQuery,
         sessionsQuery,
         scheduleFilters,
+        schedulesLayout,
         actionType,
         status,
         debouncedSearch,
@@ -675,6 +693,7 @@ export function ActivityClient({
         { keys: ['x'], label: tFeed('filters.onlyFailed') },
         { keys: ['1', '…', '5'], label: tFeed('filters.kindsGroup') },
         { keys: ['Shift', 'L'], label: tFeed('loadOlder') },
+        { keys: ['m'], label: tFeed('seen.markAll') },
     ];
 
     const viewTabs = [
@@ -699,19 +718,25 @@ export function ActivityClient({
                     <>
                         <div
                             data-testid="activity-view-toggle"
-                            className="flex items-center gap-0.5 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-0.5"
+                            className="flex flex-wrap items-center gap-0.5 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-0.5"
                         >
                             {viewTabs.map((tab) => {
                                 const Icon = tab.icon;
                                 const active = activeView === tab.key;
+                                const unseen = tab.key === 'feed' ? feedUnseen : 0;
+                                const badge = unseen > 99 ? '99+' : String(unseen);
+                                const label =
+                                    unseen > 0
+                                        ? tFeed('seen.tabLabel', { view: tab.label, count: badge })
+                                        : tab.label;
                                 return (
                                     <button
                                         key={tab.key}
                                         onClick={() => handleViewChange(tab.key)}
                                         aria-pressed={active}
-                                        aria-label={tab.label}
+                                        aria-label={label}
                                         data-testid={`activity-view-${tab.key}`}
-                                        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
+                                        className={`flex items-center gap-1.5 px-2 @sm/main:px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
                                             active
                                                 ? 'bg-card dark:bg-card-primary-dark text-text dark:text-text-dark shadow-sm'
                                                 : 'text-text-muted dark:text-text-muted-dark hover:text-text-secondary dark:hover:text-text-secondary-dark'
@@ -719,6 +744,14 @@ export function ActivityClient({
                                     >
                                         <Icon className="w-3.5 h-3.5" />
                                         <span className="hidden @xs/main:inline">{tab.label}</span>
+                                        {unseen > 0 && (
+                                            <span
+                                                data-testid="activity-feed-unseen"
+                                                className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-medium leading-none text-white dark:bg-blue-500"
+                                            >
+                                                {badge}
+                                            </span>
+                                        )}
                                     </button>
                                 );
                             })}
@@ -771,6 +804,8 @@ export function ActivityClient({
                         syncUrl={false}
                         filters={scheduleFilters}
                         onFiltersChange={setScheduleFilters}
+                        layout={schedulesLayout}
+                        onLayoutChange={setSchedulesLayout}
                         createTriggerRef={triggerCreateRef}
                     />
                     {/* Inbound triggers have no row of their own in that list —
@@ -798,6 +833,7 @@ export function ActivityClient({
                     initialActors={initialFeedActors}
                     onFiltersChange={setFeedQuery}
                     onOpenActivityLog={() => handleViewChange('log')}
+                    onUnseenCountChange={setFeedUnseen}
                 />
             )}
 
@@ -865,7 +901,7 @@ export function ActivityClient({
                                     }}
                                     disabled={loading}
                                     aria-busy={loading && pendingStatusKey === card.key}
-                                    className={`rounded-lg cursor-pointer border px-4 py-3.5 text-left transition-all duration-150 ${
+                                    className={`rounded-lg cursor-pointer border px-4 py-3.5 text-start transition-all duration-150 ${
                                         isActive
                                             ? `${config.activeBorder} ${config.activeBg}`
                                             : 'border-border dark:border-border-dark bg-card dark:bg-card-primary-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark'
@@ -883,7 +919,7 @@ export function ActivityClient({
                                         )}
                                     </div>
                                     <p className="text-xl font-normal tabular-nums text-text dark:text-text-dark">
-                                        {card.count.toLocaleString()}
+                                        {card.count.toLocaleString(locale)}
                                     </p>
                                 </button>
                             );

@@ -1,15 +1,26 @@
 // The upload client is mocked — this spec covers what the chat composer's
 // attachment strip renders and opens, not the XHR in `lib/api/uploads`.
 
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import {
+    act,
+    cleanup,
+    fireEvent,
+    render,
+    renderHook,
+    screen,
+    waitFor,
+} from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
 }));
 
-vi.mock('@/lib/api/uploads', () => ({
+// The real UploadError, so a refusal carries its reason and code as in the app.
+vi.mock('@/lib/api/uploads', async (importOriginal) => ({
+    UploadError: (await importOriginal<typeof import('@/lib/api/uploads')>()).UploadError,
     uploadFile: vi.fn(() =>
         Promise.resolve({
             id: 'sha256-abc',
@@ -20,9 +31,9 @@ vi.mock('@/lib/api/uploads', () => ({
             hash: 'sha256-abc',
         }),
     ),
-    UploadError: class UploadError extends Error {},
 }));
 
+import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { ChatAttachButton, ChatAttachmentChips, useChatAttachments } from './ChatAttachments';
 
 function imageFile(name = 'shot.png') {
@@ -47,6 +58,7 @@ function Harness() {
         <>
             <ChatAttachButton onFiles={addFiles} />
             <ChatAttachmentChips items={items} onRemove={remove} />
+            <output data-testid="sent-names">{items.map((item) => item.ref?.name)}</output>
         </>
     );
 }
@@ -157,6 +169,18 @@ describe('ChatAttachmentChips', () => {
         expect(screen.queryByTestId('chat-attachment-preview')).toBeNull();
     });
 
+    it("words the API's refusal through the upload error keys", async () => {
+        vi.mocked(uploadFile).mockRejectedValueOnce(
+            new UploadError('File exceeds 26214400 byte cap', 413, 'server', 'FileTooLarge'),
+        );
+        render(<Harness />);
+        pick(imageFile('big.png'));
+
+        await waitFor(() =>
+            expect(screen.getByTestId('chat-attachment-chip')).toHaveAttribute('title', 'tooLarge'),
+        );
+    });
+
     it('revokes the object URL when an attachment is removed', async () => {
         render(<Harness />);
         pick(imageFile('gone.png'));
@@ -166,5 +190,58 @@ describe('ChatAttachmentChips', () => {
 
         await waitFor(() => expect(screen.queryByTestId('chat-attachment-chip')).toBeNull());
         expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:mock-preview');
+    });
+});
+
+describe('the files of a message that could not go out', () => {
+    async function sentImage() {
+        const { result } = renderHook(() => useChatAttachments());
+        act(() => result.current.addFiles([imageFile()]));
+        await waitFor(() => expect(result.current.readyRefs()).toHaveLength(1));
+        const picked = result.current.items[0];
+        const refs = result.current.readyRefs();
+        act(() => result.current.clear());
+        expect(result.current.items).toEqual([]);
+        return { result, picked, refs };
+    }
+
+    it('come back with their preview', async () => {
+        const { result, picked, refs } = await sentImage();
+        act(() => result.current.restore(refs));
+        expect(result.current.items).toEqual([picked]);
+        expect(URL.revokeObjectURL).not.toHaveBeenCalled();
+    });
+
+    it('come back by name when the field was closed in the meantime', async () => {
+        const { refs } = await sentImage();
+        const { result } = renderHook(() => useChatAttachments());
+        act(() => result.current.restore(refs));
+        expect(result.current.items).toMatchObject([
+            { displayName: refs[0].name, uploading: false, ref: refs[0] },
+        ]);
+    });
+
+    it('release the preview of an earlier message with the next one', async () => {
+        const { result } = await sentImage();
+        act(() => result.current.clear());
+        expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:mock-preview');
+    });
+});
+
+describe('the name a file is sent with', () => {
+    it('is the name the person gave it', async () => {
+        render(<Harness />);
+        pick(imageFile('garden-plan.png'));
+        await waitFor(() =>
+            expect(screen.getByTestId('sent-names')).toHaveTextContent(/^garden-plan\.png$/),
+        );
+    });
+
+    it('is the name in the storage when the file has none', async () => {
+        render(<Harness />);
+        pick(imageFile(''));
+        await waitFor(() =>
+            expect(screen.getByTestId('sent-names')).toHaveTextContent(/^sha256-abc\.png$/),
+        );
     });
 });

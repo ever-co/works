@@ -9,8 +9,10 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
+import { ToolAccessCard } from '@/components/policy/ToolAccessCard';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { useOrganizations } from '@/lib/hooks/use-organizations';
+import { OrganizationAgentEmailSection } from './OrganizationAgentEmailSection';
 import { OrganizationMembersSection } from './OrganizationMembersSection';
 import { CompanySiSettings } from './CompanySiSettings';
 
@@ -37,6 +39,7 @@ const MAX_VISION_LENGTH = 5000;
 
 export function OrganizationSettings() {
     const t = useTranslations('organizations.settings');
+    const tTools = useTranslations('dashboard.toolAccessCard');
     const { organizations: orgs, isLoading, mutate } = useOrganizations();
 
     const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
@@ -92,48 +95,42 @@ export function OrganizationSettings() {
         const trimmed = vision.trim().slice(0, MAX_VISION_LENGTH);
         setSaveError(null);
         setJustSaved(false);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const res = await browserApiFetch(
-                        `/api/organizations/${encodeURIComponent(orgId)}`,
-                        {
-                            method: 'PATCH',
-                            credentials: 'include',
-                            cache: 'no-store',
-                            headers: { 'Content-Type': 'application/json' },
-                            // Empty textarea = clear the vision (explicit null —
-                            // the column is nullable and NULL means "never set /
-                            // no vision context for agents").
-                            body: JSON.stringify({ vision: trimmed.length > 0 ? trimmed : null }),
-                        },
-                    );
-                    if (!res.ok) {
-                        setSaveError(t('errors.generic'));
-                        return;
-                    }
-                    const updated = (await res.json()) as OrganizationResponse;
-                    setSavedByOrg((prev) => ({
-                        ...prev,
-                        [orgId]: {
-                            vision: updated.vision ?? '',
-                            visionUpdatedAt: updated.visionUpdatedAt ?? null,
-                        },
-                    }));
-                    setVision(updated.vision ?? '');
-                    setJustSaved(true);
-                    // Best-effort refresh of the shared org store (switcher
-                    // etc.). The PATCH already succeeded — a transient
-                    // failure here must not surface as a save error.
-                    try {
-                        await mutate();
-                    } catch {
-                        // Swallow — see comment above.
-                    }
-                } catch {
+        startTransition(async () => {
+            try {
+                const res = await browserApiFetch(
+                    `/api/organizations/${encodeURIComponent(orgId)}`,
+                    {
+                        method: 'PATCH',
+                        credentials: 'include',
+                        cache: 'no-store',
+                        headers: { 'Content-Type': 'application/json' },
+                        // Empty textarea = clear the vision (explicit null —
+                        // the column is nullable and NULL means "never set /
+                        // no vision context for agents").
+                        body: JSON.stringify({ vision: trimmed.length > 0 ? trimmed : null }),
+                    },
+                );
+                if (!res.ok) {
                     setSaveError(t('errors.generic'));
+                    return;
                 }
-            })();
+                const updated = (await res.json()) as OrganizationResponse;
+                setSavedByOrg((prev) => ({
+                    ...prev,
+                    [orgId]: {
+                        vision: updated.vision ?? '',
+                        visionUpdatedAt: updated.visionUpdatedAt ?? null,
+                    },
+                }));
+                setVision(updated.vision ?? '');
+                setJustSaved(true);
+                // Best-effort refresh of the shared org store (switcher
+                // etc.). The PATCH already succeeded, so nobody waits for
+                // it and a failure must not surface as a save error.
+                void mutate().catch(() => undefined);
+            } catch {
+                setSaveError(t('errors.generic'));
+            }
         });
     }, [selectedOrg, vision, mutate, t]);
 
@@ -210,6 +207,7 @@ export function OrganizationSettings() {
                             <Select
                                 value={selectedOrgId ?? undefined}
                                 onValueChange={(value) => setSelectedOrgId(value)}
+                                disabled={saving}
                                 data-testid="organization-settings-org-select"
                             >
                                 {orgs.map((org) => (
@@ -275,6 +273,29 @@ export function OrganizationSettings() {
                             title={t('mergePolicy.title')}
                             subtitle={t('mergePolicy.subtitle')}
                             testIdPrefix="organization-merge-policy"
+                        />
+                    ) : null}
+
+                    {/* The tools every Agent of this Organization may use.
+                        Keyed, so a search or a half-typed rule never moves
+                        to the next Organization. */}
+                    {selectedOrg ? (
+                        <ToolAccessCard
+                            key={`tools-${selectedOrg.id}`}
+                            scopeType="organization"
+                            scopeId={selectedOrg.id}
+                            title={tTools('title')}
+                            subtitle={tTools('organizationSubtitle')}
+                            testIdPrefix="organization-tool-access"
+                        />
+                    ) : null}
+
+                    {/* Agent e-mail (AW-05): the organization scope of the sending
+                        policy. An Agent's own settings still win over it. */}
+                    {selectedOrg ? (
+                        <OrganizationAgentEmailSection
+                            key={selectedOrg.id}
+                            organizationSlug={selectedOrg.slug}
                         />
                     ) : null}
 

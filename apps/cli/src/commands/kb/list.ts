@@ -3,7 +3,8 @@ import chalk from 'chalk';
 import ora from 'ora';
 import { requireAuth } from '../auth';
 import { getHttpClient } from '../../services/http-client';
-import { handleCliError } from '../../utils/error';
+import { failCommand } from '../../utils/script-command';
+import { resolveWorkId } from '../work/works';
 
 /**
  * Row shape emitted by `GET /api/works/:id/kb/documents`. Mirrors
@@ -45,15 +46,16 @@ function truncate(value: string, max: number): string {
 
 export const listCommand = new Command('list')
     .description('List Knowledge Base documents for a Work')
-    .argument('<workId>', 'Work UUID')
-    .option('--class <class>', 'Filter by KB document class (e.g. note, runbook, brief)')
+    .argument('<work>', 'Short name or id of the Work')
+    .option('--class <class>', 'Filter by KB document class (e.g. brand, research, decision)')
     .option('--tag <tag>', 'Filter by tag slug')
     .option('--q <query>', 'Lexical + semantic blended search query')
     .option('--limit <n>', 'Max rows to return', '20')
     .option('--offset <n>', 'Pagination offset', '0')
-    .action(async (workId: string, options) => {
+    .action(async (reference: string, options) => {
         try {
             await requireAuth();
+            const workId = await resolveWorkId(reference);
 
             const limit = parsePositiveInt('limit', options.limit);
             const offset = parsePositiveInt('offset', options.offset);
@@ -121,7 +123,6 @@ export const listCommand = new Command('list')
                 throw error;
             }
         } catch (error) {
-            handleCliError(error);
-            process.exit(1);
+            failCommand(error);
         }
     });

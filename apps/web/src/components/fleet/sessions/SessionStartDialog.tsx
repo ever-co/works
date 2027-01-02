@@ -28,6 +28,8 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { typedTextDirection } from '../typed-text-direction';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { sessionsClient } from './sessions.client';
 import { SessionWhereStep, type SessionWhereChoice } from './SessionWhereStep';
 
@@ -105,6 +107,7 @@ export function SessionStartDialog({
     // FL-06 (spec FR-2): the Where step's checkout choice; `folder` is FL-04's free folder.
     const [where, setWhere] = useState<SessionWhereChoice>({ mode: 'folder' });
     const [creatingCheckout, setCreatingCheckout] = useState(false);
+    const answerOf = useCheckoutAnswerOf();
 
     useEffect(() => {
         if (!open) return;
@@ -173,7 +176,7 @@ export function SessionStartDialog({
         if (where.mode === 'folder') return null;
         if (where.mode === 'existing') return { id: where.checkoutId, path: where.path };
         setCreatingCheckout(true);
-        const created = await createCheckoutAction({
+        const answer = createCheckoutAction({
             nodeId: node.id,
             source:
                 where.mode === 'worktree'
@@ -181,6 +184,7 @@ export function SessionStartDialog({
                     : { kind: 'clone', repoUrl: where.repoUrl },
             branch: where.branch,
         });
+        const created = await answerOf(answer);
         if (!created.success) {
             setCreatingCheckout(false);
             setError({
@@ -195,7 +199,7 @@ export function SessionStartDialog({
         const deadline = Date.now() + CHECKOUT_WAIT_MS;
         while (view.state === 'creating' && Date.now() < deadline) {
             await sleep(CHECKOUT_POLL_MS);
-            const again = await getHandoffCheckoutAction(view.id);
+            const again = await answerOf(getHandoffCheckoutAction(view.id));
             if (again.success) view = again.data;
         }
         setCreatingCheckout(false);
@@ -244,7 +248,7 @@ export function SessionStartDialog({
 
     const radio = (selected: boolean, disabled: boolean) =>
         cn(
-            'flex items-center gap-2 rounded-md border px-3 py-2 text-sm text-left',
+            'flex items-center gap-2 rounded-md border px-3 py-2 text-sm text-start',
             selected ? 'border-primary bg-primary/5' : 'border-border dark:border-border-dark',
             disabled && 'opacity-50 cursor-not-allowed',
         );
@@ -264,7 +268,10 @@ export function SessionStartDialog({
                             <legend className="text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                 {t('start.who')}
                             </legend>
-                            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup">
+                            <div
+                                className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+                                role="radiogroup"
+                            >
                                 <button
                                     type="button"
                                     role="radio"
@@ -338,7 +345,10 @@ export function SessionStartDialog({
                             <legend className="text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                 {t('start.what')}
                             </legend>
-                            <div className="grid gap-2 sm:grid-cols-3" role="radiogroup">
+                            <div
+                                className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+                                role="radiogroup"
+                            >
                                 {SESSION_DIALOG_PROVIDERS.map((option) => {
                                     const installed = providerInstalled(node, option);
                                     const forAgent =
@@ -408,6 +418,7 @@ export function SessionStartDialog({
                                             ? 'border-danger'
                                             : 'border-border dark:border-border-dark',
                                     )}
+                                    dir={typedTextDirection(cwd)}
                                     data-testid="fleet-session-start-cwd"
                                 />
                             </label>
@@ -421,6 +432,7 @@ export function SessionStartDialog({
                                             key={folder}
                                             type="button"
                                             onClick={() => setCwd(folder)}
+                                            dir="ltr"
                                             className="rounded-full border border-border dark:border-border-dark px-2 py-0.5 font-mono text-xs hover:bg-card-hover dark:hover:bg-card-hover-dark"
                                         >
                                             {folder}

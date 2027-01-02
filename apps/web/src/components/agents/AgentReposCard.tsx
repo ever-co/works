@@ -8,6 +8,7 @@ import { FolderGit2 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { ROUTES } from '@/lib/constants';
 import type { AgentRepoDto } from '@/lib/api/repo-connections';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { removeAgentRepoAttachment, setAgentRepoAttachment } from '@/app/actions/repo-connections';
 
 interface AgentReposCardProps {
@@ -23,6 +24,7 @@ interface AgentReposCardProps {
  */
 export function AgentReposCard({ agentId, repos: initialRepos }: AgentReposCardProps) {
     const t = useTranslations('dashboard.settings.repositories.agentCard');
+    const answerOf = useAnswerOf();
     const [repos, setRepos] = useState(initialRepos);
     const [pendingId, setPendingId] = useState<string | null>(null);
 
@@ -30,8 +32,10 @@ export function AgentReposCard({ agentId, repos: initialRepos }: AgentReposCardP
         setPendingId(repo.id);
         try {
             const result = next
-                ? await setAgentRepoAttachment(agentId, repo.id, true)
-                : await removeAgentRepoAttachment(agentId, repo.id);
+                ? await answerOf(setAgentRepoAttachment(agentId, repo.id, true), {
+                      canRepeat: true,
+                  })
+                : await answerOf(removeAgentRepoAttachment(agentId, repo.id), { canRepeat: true });
             if (!result.success) {
                 toast.error(result.error || t('toggleError'));
                 return;
@@ -88,10 +92,16 @@ export function AgentReposCard({ agentId, repos: initialRepos }: AgentReposCardP
                             className="flex items-center justify-between gap-3 rounded-lg border border-border/50 px-3 py-2.5 dark:border-border-dark/50"
                         >
                             <div className="min-w-0">
-                                <p className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                <p
+                                    dir="auto"
+                                    className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                >
                                     {repo.name}
                                 </p>
-                                <p className="truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                <p
+                                    dir="auto"
+                                    className="truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {repo.url}
                                 </p>
                             </div>

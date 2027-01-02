@@ -3,6 +3,8 @@ import type { FleetNodeView, NeedsALookItem } from '@ever-works/contracts';
 import type { NeedsALookContext, NeedsALookProducer } from '../needs-a-look.producer';
 import { computerRoute, firstInstant, reportingNodes } from './health-producer.shared';
 
+const HELPER_STATUS_COMMAND = 'ever-works-node helper status';
+
 /**
  * `helper-untrusted` (FR-16) — one `warn` item for a computer whose native
  * screen helper is admitted with REDUCED trust (`helperTrust: 'hash-pinned'`,
@@ -32,7 +34,11 @@ export function helperUntrustedItems(
                 severity: 'warn',
                 kind: 'helper-untrusted',
                 title: `${node.name}'s screen helper has changed since it was approved`,
-                detail: 'Nothing starts until it is approved again. On the computer: ever-works-node helper status',
+                detail: `Nothing starts until it is approved again. On the computer: ${HELPER_STATUS_COMMAND}`,
+                message: {
+                    code: 'helper-changed',
+                    facts: { name: node.name, command: HELPER_STATUS_COMMAND },
+                },
                 action: { label: 'Open', route: computerRoute(node.id) },
                 since: firstInstant(context.now, node.desktop.reportedAt, node.lastHeartbeatAt),
             });
@@ -47,6 +53,7 @@ export function helperUntrustedItems(
             kind: 'helper-untrusted',
             title: `${node.name}'s screen helper runs with reduced trust`,
             detail: 'It is admitted by its hash, not by a signature.',
+            message: { code: 'helper-reduced-trust', facts: { name: node.name } },
             action: { label: 'Open', route: computerRoute(node.id) },
             since: firstInstant(context.now, node.createdAt, node.lastHeartbeatAt),
         });

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { unstable_rethrow } from 'next/navigation';
-import { getAuthFromCookieOrThrow, type AuthUser } from '@/lib/auth';
+import { getAuthFromCookie } from '@/lib/auth';
 import { pluginsAPI } from '@/lib/api/plugins';
 import { onboardingAPI } from '@/lib/api/onboarding';
 import { everConnectAPI } from '@/lib/api/ever-connect';
@@ -14,10 +13,9 @@ import type { UserPlugin } from '@/lib/api/plugins';
 import { OnboardingPageClient } from './onboarding-page-client';
 import { getDemoConfig } from '@/lib/feature-flags/demo';
 import { redirect } from '@/i18n/navigation';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { ROUTES } from '@/lib/constants';
 import { AnonymousOnboardingBootstrap } from './anonymous-bootstrap';
-import { OnboardingNoAnswer } from './onboarding-no-answer';
 import { getSaveAccountStripForRequest } from '@/lib/anonymous/save-account-strip';
 
 // EW-617 zero-friction landing target. PUBLIC route: fresh marketing-site
@@ -28,10 +26,13 @@ import { getSaveAccountStripForRequest } from '@/lib/anonymous/save-account-stri
 // page. Never statically rendered: depends on the auth cookie.
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-    title: 'Get started',
-    robots: { index: false, follow: false }, // never index the funnel URL
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('metadata.pages');
+    return {
+        title: t('onboarding'),
+        robots: { index: false, follow: false }, // never index the funnel URL
+    };
+}
 
 const FALLBACK_CATALOG: OnboardingCatalogResponse = {
     ai: [],
@@ -48,14 +49,7 @@ const FALLBACK_STATE: OnboardingStateResponse = {
 };
 
 export default async function OnboardingPage() {
-    let user: AuthUser | null;
-    try {
-        user = await getAuthFromCookieOrThrow();
-    } catch (error) {
-        unstable_rethrow(error);
-        console.error('Could not check the session for the onboarding page:', error);
-        return <OnboardingNoAnswer />;
-    }
+    const user = await getAuthFromCookie();
 
     // No valid session → anonymous bootstrap (client-side mint → refresh).
     if (!user) {
@@ -111,6 +105,7 @@ export default async function OnboardingPage() {
             initialDeviceAuthStatuses={initialDeviceAuthStatuses}
             saveAccountStrip={saveAccountStrip}
             connectSuggestion={connectSuggestionOf(licenceSummary, user.id)}
+            accountId={user.id}
         />
     );
 }

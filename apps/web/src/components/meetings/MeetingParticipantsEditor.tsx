@@ -88,7 +88,7 @@ export function participantsFromRows(rows: ParticipantRow[]): {
 }
 
 const rowInput = cn(
-    'w-full rounded-lg py-1.5 pl-7 pr-2 text-xs transition-colors outline-none',
+    'w-full rounded-lg py-1.5 ps-7 pe-2 text-xs transition-colors outline-none',
     'bg-card dark:bg-card-primary-dark',
     'border border-card-border dark:border-white/9',
     'text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark',
@@ -96,7 +96,7 @@ const rowInput = cn(
 );
 
 const rowIcon =
-    'pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark';
+    'pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark';
 
 export function MeetingParticipantsEditor({
     label,

@@ -157,7 +157,7 @@ export function AppChecksAdmissionCard({ workId, policy }: AppChecksAdmissionCar
                                     </span>
                                     <span
                                         className={cn(
-                                            'ml-auto inline-flex items-center gap-1 text-[11px]',
+                                            'ms-auto inline-flex items-center gap-1 text-[11px]',
                                             admitted
                                                 ? 'text-emerald-600 dark:text-emerald-400'
                                                 : 'text-amber-600 dark:text-amber-400',

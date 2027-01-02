@@ -126,7 +126,7 @@ test.describe('Command palette', () => {
         expect(new URL(page.url()).pathname).toBe(before);
     });
 
-    test('"Search works" still reaches the Works list with its filter focused', async ({
+    test('"Search Works" still reaches the Works list with its filter focused', async ({
         page,
     }) => {
         await page.goto('/en/tasks', { waitUntil: 'domcontentloaded' });

@@ -5,19 +5,23 @@ import {
     Get,
     HttpCode,
     HttpStatus,
+    Optional,
     Param,
     ParseUUIDPipe,
     Patch,
     Post,
+    Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { TaskTemplatesService } from '@ever-works/agent/tasks-domain';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
+import { ScopeContextService } from '../scope';
 import {
     CreateTaskTemplateDto,
     InstantiateTaskTemplateDto,
+    TaskTemplateStepAgentsQueryDto,
     UpdateTaskTemplateDto,
 } from './task-templates.dto';
 
@@ -25,6 +29,7 @@ import {
  * Tasks upgrades — workflow Task Templates.
  *
  *   GET    /api/task-templates                  list mine (seeds defaults on first list)
+ *   GET    /api/task-templates/step-agents      who does which step of each of them
  *   POST   /api/task-templates                  create
  *   GET    /api/task-templates/:id              get one (with steps)
  *   PATCH  /api/task-templates/:id              update (steps replaced wholesale)
@@ -36,13 +41,32 @@ import {
 @ApiTags('task-templates')
 @Controller('api/task-templates')
 export class TaskTemplatesController {
-    constructor(private readonly service: TaskTemplatesService) {}
+    constructor(
+        private readonly service: TaskTemplatesService,
+        @Optional() private readonly scopeContext?: ScopeContextService,
+    ) {}
 
     @Get()
     @ApiOperation({ summary: 'List my task templates (steps embedded).' })
     @HttpCode(HttpStatus.OK)
     async list(@CurrentUser() auth: AuthenticatedUser) {
         return { data: await this.service.list(auth.userId) };
+    }
+
+    /** Above `:id`, which would refuse the word as an id. */
+    @Get('step-agents')
+    @ApiOperation({
+        summary:
+            'Who does which step when one of my templates starts now: the Agent a step names, else my own Agent made from its ready-made one, in the given Work, Mission or Idea first.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async stepAgents(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query() place: TaskTemplateStepAgentsQueryDto,
+    ) {
+        const scope = this.scopeContext?.getScope();
+        const data = await this.service.listStepAgents(auth.userId, place, scope);
+        return { data };
     }
 
     @Post()
@@ -98,7 +122,7 @@ export class TaskTemplatesController {
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body: InstantiateTaskTemplateDto,
     ) {
-        return this.service.instantiateTemplate(auth.userId, id, {
+        const input = {
             title: body.title,
             description: body.description ?? null,
             workId: body.workId ?? null,
@@ -106,6 +130,9 @@ export class TaskTemplatesController {
             ideaId: body.ideaId ?? null,
             branchName: body.branchName ?? null,
             priority: body.priority,
-        });
+            agents: body.agents,
+        };
+        const scope = this.scopeContext?.getScope();
+        return this.service.instantiateTemplate(auth.userId, id, input, scope);
     }
 }

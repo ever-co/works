@@ -100,15 +100,17 @@ export function ProfileSettings({ user, timezone = null }: ProfileSettingsProps)
             </div>
 
             {!user.emailVerified && (
-                <div className="flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/5 p-4">
-                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
-                    <div className="flex-1">
-                        <p className="text-sm font-medium text-text dark:text-text-dark">
-                            {t('emailVerification.title')}
-                        </p>
-                        <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
-                            {t('emailVerification.description')}
-                        </p>
+                <div className="flex flex-wrap items-start gap-3 rounded-lg border border-warning/30 bg-warning/5 p-4">
+                    <div className="flex min-w-0 flex-1 basis-60 items-start gap-3">
+                        <Mail className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
+                        <div className="min-w-0">
+                            <p className="text-sm font-medium text-text dark:text-text-dark">
+                                {t('emailVerification.title')}
+                            </p>
+                            <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
+                                {t('emailVerification.description')}
+                            </p>
+                        </div>
                     </div>
                     <Button
                         variant="secondary"

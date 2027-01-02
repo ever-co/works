@@ -103,13 +103,15 @@ Default OAuth scopes requested: `user:email`, `read:user`, `repo`, `delete_repo`
 
 ### GitHub Actions
 
-| Method                      | Signature                                           |
-| --------------------------- | --------------------------------------------------- |
-| `getRepositoryPublicKey`    | `(owner, repo, token) => Promise<GitHubPublicKey>`  |
-| `setActionSecret`           | `(data, publicKey, token) => Promise<void>`         |
-| `setActionVariable`         | `(data, token) => Promise<void>`                    |
-| `enableDeploymentWorkflows` | `(owner, repo, token, withDelay?) => Promise<void>` |
-| `dispatchWorkflow`          | `(data, token) => Promise<void>`                    |
+| Method                      | Signature                                                      |
+| --------------------------- | -------------------------------------------------------------- |
+| `getRepositoryPublicKey`    | `(owner, repo, token) => Promise<GitHubPublicKey>`             |
+| `listActionSecrets`         | `(repository, token) => Promise<GitHubActionSecretTime[]>`     |
+| `listActionVariables`       | `(repository, token) => Promise<GitHubActionVariable[]>`       |
+| `setActionSecret`           | `(data, publicKey, token) => Promise<GitHubActionSecretWrite>` |
+| `setActionVariable`         | `(data, token) => Promise<void>`                               |
+| `enableDeploymentWorkflows` | `(owner, repo, token, withDelay?) => Promise<void>`            |
+| `dispatchWorkflow`          | `(data, token) => Promise<void>`                               |
 
 ### Local Git Operations
 
@@ -141,7 +143,7 @@ Every API call creates a fresh `Octokit` instance with the provided token and op
 
 ### Description Sanitization
 
-Repository descriptions are sanitized by stripping newlines and truncating to 500 characters to comply with GitHub API constraints.
+Repository descriptions reach the plugin as plain text: `GitFacadeService` removes Markdown marks and control characters, puts the text on one line and cuts it to GitHub's limit of 350 characters after a whole word. The Work's own description keeps its Markdown.
 
 ## Usage Examples
 

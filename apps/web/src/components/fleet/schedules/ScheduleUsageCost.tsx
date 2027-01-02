@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetUsageTaskCost } from '@ever-works/contracts';
 import { usageMoney } from '../usage/usage.shared';
 
@@ -12,9 +12,10 @@ import { usageMoney } from '../usage/usage.shared';
  */
 export function ScheduleUsageCost({ cost }: { cost: FleetUsageTaskCost | null | undefined }) {
     const t = useTranslations('fleet.usage');
+    const locale = useLocale();
     if (!cost?.lastRun) return null;
-    const last = usageMoney(cost.lastRun.costCents);
-    const month = usageMoney(cost.last30DaysCents);
+    const last = usageMoney(cost.lastRun.costCents, locale);
+    const month = usageMoney(cost.last30DaysCents, locale);
     if (!last && !month) return null;
     return (
         <span

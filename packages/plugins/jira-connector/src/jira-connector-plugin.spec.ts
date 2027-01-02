@@ -217,6 +217,21 @@ describe('JiraConnectorPlugin', () => {
 			expect(second).toBe(first);
 		});
 
+		it("throws Jira's reason for a refused field when its list of messages is empty", async () => {
+			const tooLong = 'The entered text is too long. It exceeds the allowed limit of 32,767 characters.';
+			addCommentMock.mockRejectedValueOnce(
+				Object.assign(new Error('Request failed with status code 400'), {
+					response: { status: 400, data: { errorMessages: [], errors: { comment: tooLong } } }
+				})
+			);
+			await expect(
+				plugin.send(
+					{ text: 'x', messageRef: 'r-long', attribution: { userId: 'u1' }, target: { issueKey: 'ENG-42' } },
+					options
+				)
+			).rejects.toThrow(`JIRA addComment failed: ${tooLong}`);
+		});
+
 		it('throws a clear error when no issue key can be resolved', async () => {
 			await expect(
 				plugin.send({ text: 'x', messageRef: 'r', attribution: { userId: 'u1' } }, options)
@@ -437,19 +452,20 @@ describe('JiraConnectorPlugin', () => {
 			expect(result.nextCursor).toBeUndefined();
 		});
 
-		it('marks the sweep as a backfill so the page bound engages, and resumes from its cursor', async () => {
+		it('pages on past the bound of the first pull, and resumes from its cursor', async () => {
 			searchIssuesMock.mockResolvedValue({ issues: [], nextPageToken: 'more' });
 
 			const first = await plugin.backfill({ since: '2026-05-01T00:00:00.000Z', settings: SETTINGS });
-			expect(JSON.parse(first.nextCursor as string).f).toBe(1);
 			expect(first.complete).toBeUndefined();
 
-			await plugin.backfill({
+			const position = JSON.parse(first.nextCursor as string);
+			const later = await plugin.backfill({
 				since: '2026-05-01T00:00:00.000Z',
-				cursor: first.nextCursor,
+				cursor: JSON.stringify({ ...position, b: JIRA_BACKFILL_MAX_PAGES }),
 				settings: SETTINGS
 			});
 			expect(searchIssuesMock.mock.calls[1][0].nextPageToken).toBe('more');
+			expect(later.nextCursor).toBeDefined();
 		});
 
 		it('rejects a malformed window loudly instead of sweeping something arbitrary', async () => {

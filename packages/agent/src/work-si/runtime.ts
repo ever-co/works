@@ -1,13 +1,17 @@
-import { ConflictException, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { ConflictException, ServiceUnavailableException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { withSummaries } from './knowledge';
+import { publicationSecond, wrongDateUnit } from './publication-dates';
 import { prepareDraft, draftRequest, reviewedDraft } from './draft';
 import { WORK_SI_MODEL, type WorkSiActivation, type WorkSiStatus } from '@ever-works/contracts';
 import { type Binding, digest, SiteRegistry, type WorkScope } from './bindings';
 import {
+    abstention,
     bad,
     candidate,
     groundedAnswer,
+    consultationAnswer,
+    missing,
     question,
     record,
     retrieve,
@@ -23,22 +27,7 @@ import { type Head, type ReleaseStore, stale } from './store';
 
 export type Directory = WorkScope & { pausedAt?: unknown; configCache?: unknown };
 export type DirectoryLoader = (workId: string) => Promise<Directory | null>;
-const missing = () => new NotFoundException('Work SI is unavailable for this site.');
-
-function verifiedConsultation(value: unknown, releaseId: string) {
-    const response = value as {
-        release: string;
-        evidence: { id: string; text: string; url: string }[];
-    };
-    if (
-        response?.release !== releaseId ||
-        !Array.isArray(response.evidence) ||
-        response.evidence.length > 6
-    )
-        throw missing();
-
-    return response;
-}
+type RecheckAccess = () => Promise<void>;
 
 function validSelection(value: unknown): value is string[] {
     return (
@@ -86,25 +75,43 @@ export class WorkSiRuntime {
         private readonly store: Pick<ReleaseStore, 'read' | 'publish' | 'reserve' | 'knowledge'>,
         private readonly gateway: ModelGateway,
         private readonly load: DirectoryLoader,
+        private readonly loadManager: (workId: string, actor: string) => Promise<Directory>,
         private readonly routing: WorkSiRouter = { planWorkSi },
     ) {}
 
-    requireCapability(binding: Binding, profileId: string, schema: WorkSchema) {
+    private supportedProfile(binding: Binding, profileId: string, schema: WorkSchema) {
         const profile = binding.profiles.find((item) => item.id === profileId);
         if (
-            !profile ||
-            !this.routing.planWorkSi({ payer: binding.payer, policy: profile.workPolicy, schema })
+            profile &&
+            this.routing.planWorkSi({ payer: binding.payer, policy: profile.workPolicy, schema })
         ) {
+            return profile;
+        }
+    }
+
+    requireCapability(binding: Binding, profileId: string, schema: WorkSchema) {
+        if (!this.supportedProfile(binding, profileId, schema)) {
             throw new ServiceUnavailableException(
                 'The assigned model and payer do not support this operation.',
             );
         }
     }
 
+    canConsult(binding: Binding, profileId: string) {
+        const profile = this.supportedProfile(binding, profileId, 'public-evidence-v1');
+        return Boolean(profile && this.registry.dispatchGrant(binding, profile, true));
+    }
+
     binding(work: Directory) {
         const binding = this.registry.resolve(work);
         if (!binding || work.pausedAt) throw missing();
         return binding;
+    }
+
+    // A membership can change during a knowledge read without changing the Work's owner or epoch.
+    async checkManager(binding: Binding, actor: string) {
+        const work = await this.loadManager(binding.workId, actor);
+        if (this.binding(work).scope !== binding.scope) throw missing();
     }
 
     private head(binding: Binding) {
@@ -169,10 +176,11 @@ export class WorkSiRuntime {
         request: WorkSiActivation,
         loadItems: () => Promise<unknown[]>,
         selected: Set<string>,
+        actor: string,
     ) {
         const fresh = await this.preview(binding, await loadItems());
         if (fresh.digest !== request.digest) throw stale();
-        await this.current(binding);
+        await this.checkManager(binding, actor);
         const active = fresh.knowledge.filter((row) => selected.has(row.slug));
         return active.length ? { knowledgeDigest: digest(active) } : {};
     }
@@ -197,18 +205,37 @@ export class WorkSiRuntime {
             [...request.slugs].sort(),
         ]);
         const current = await this.head(binding);
-        if (current.release?.operation === operation)
+        if (current.release?.operation === operation) {
+            await this.checkManager(binding, actor);
             return { status: 'ready' as const, id: current.release.id };
+        }
         if (request.revision !== current.revision) throw stale();
+        if (
+            binding.knowledge?.some(
+                (grant) =>
+                    !publicationSecond(grant.expiresAt) ||
+                    (grant.correctedAt !== undefined && !publicationSecond(grant.correctedAt)),
+            )
+        )
+            throw wrongDateUnit();
         const preview = await this.preview(binding, await loadItems());
         if (preview.digest !== request.digest) throw stale();
         const selected = new Set(request.slugs);
         const sources = preview.sources.filter((source) => selected.has(source.slug));
         if (sources.length !== selected.size) throw bad();
-        await this.current(binding);
+        await this.checkManager(binding, actor);
         const deployment = await this.readyDeployment(binding, profile, operation);
-        if (!deployment) return { status: 'pending' as const };
-        const knowledge = await this.revalidatePublication(binding, request, loadItems, selected);
+        if (!deployment) {
+            await this.checkManager(binding, actor);
+            return { status: 'pending' as const };
+        }
+        const knowledge = await this.revalidatePublication(
+            binding,
+            request,
+            loadItems,
+            selected,
+            actor,
+        );
         const id = randomUUID();
         await this.store.publish(binding, this.registry.signingKey!, current.revision, {
             id,
@@ -224,12 +251,15 @@ export class WorkSiRuntime {
         return { status: 'ready' as const, id };
     }
 
-    async revoke(work: Directory, input: unknown) {
+    async revoke(work: Directory, actor: string, input: unknown) {
         const { revision } = record(input, ['revision']);
         const binding = this.registry.resolve(work);
         if (!binding) throw missing();
         const head = await this.head(binding);
         if (head.revision !== revision || !head.release) throw stale();
+        // A manager can still withdraw a paused Work's release.
+        const current = await this.loadManager(binding.workId, actor);
+        if (this.registry.resolve(current)?.scope !== binding.scope) throw missing();
         await this.store.publish(binding, this.registry.signingKey!, head.revision);
         return { status: 'revoked' as const };
     }
@@ -241,10 +271,67 @@ export class WorkSiRuntime {
         return work;
     }
 
+    private dispatchGuard(binding: Binding, head: Head, schema: WorkSchema) {
+        const profile = binding.profiles.find((row) => row.id === head.release?.profile);
+        if (!profile) throw missing();
+        const delegated = schema === 'public-evidence-v1';
+        const grant = this.registry.dispatchGrant(binding, profile, delegated);
+        if (!grant) throw missing();
+        return () => {
+            this.requireCapability(binding, profile.id, schema);
+            if (this.registry.dispatchGrant(binding, profile, delegated) !== grant) throw missing();
+        };
+    }
+
+    private async noEvidence(
+        binding: Binding,
+        head: Head,
+        schema: WorkSchema,
+        visitor: boolean,
+        recheckAccess?: RecheckAccess,
+    ) {
+        if (!head.release) throw missing();
+        const recheck = this.dispatchGuard(binding, head, schema);
+        await this.checkRelease(binding, head, visitor);
+        if (recheckAccess) await recheckAccess();
+        recheck();
+        return abstention(head.release.id);
+    }
+
+    private async dispatch<T>(
+        binding: Binding,
+        head: Head,
+        schema: WorkSchema,
+        visitor: boolean,
+        recheckAccess: RecheckAccess | undefined,
+        send: () => Promise<T>,
+    ) {
+        const recheck = this.dispatchGuard(binding, head, schema);
+        await this.current(binding, visitor);
+        if (recheckAccess) await recheckAccess();
+        recheck();
+        await this.store.reserve(binding, head.revision);
+        // A withdrawal during admission blocks dispatch but keeps the already reserved slot.
+        await this.verifyDelivery(binding, head, visitor);
+        if (recheckAccess) await recheckAccess();
+        recheck();
+        const reply = await send();
+        await this.checkRelease(binding, head, visitor);
+        if (recheckAccess) await recheckAccess();
+        recheck();
+        return reply;
+    }
+
     private async checkRelease(binding: Binding, head: Head, visitor: boolean) {
         await this.current(binding, visitor);
+        await this.verifyDelivery(binding, head, visitor);
+    }
+
+    private async verifyDelivery(binding: Binding, head: Head, visitor: boolean) {
         const current = await this.head(binding);
         if (!current.release || current.revision !== head.revision) throw missing();
+        // A signed snapshot survives a transfer or pause. Recheck the live Work after that read.
+        await this.current(binding, visitor);
     }
 
     async catalogItem(work: Directory, slug: string) {
@@ -259,7 +346,7 @@ export class WorkSiRuntime {
     async publicEvidence(authorization: string, input: unknown) {
         const id = this.registry.workForEvidence(authorization);
         const work = id && (await this.load(id));
-        if (!work) throw missing();
+        if (!work || !this.registry.allowsEvidence(work, authorization)) throw missing();
         const binding = this.binding(work);
         const fields = record(input, ['release', 'question']);
         const query = question({ question: fields.question });
@@ -285,10 +372,17 @@ export class WorkSiRuntime {
             url: '/item/' + slug,
         }));
         await this.checkRelease(binding, head, true);
+        const current = await this.current(binding, true);
+        if (!this.registry.allowsEvidence(current, authorization)) throw missing();
         return { release: head.release.id, audience: 'public', evidence };
     }
 
-    async consult(binding: Binding, input: unknown, expectedRelease?: string) {
+    async consult(
+        binding: Binding,
+        input: unknown,
+        expectedRelease?: string,
+        recheckAccess?: RecheckAccess,
+    ) {
         const query = question(record(input, ['question']));
         const head = await this.head(binding);
         const release = head.release;
@@ -303,11 +397,6 @@ export class WorkSiRuntime {
         )
             throw missing();
         this.requireCapability(binding, profile.id, 'public-evidence-v1');
-        await this.current(binding, true);
-        await this.store.reserve(binding, head.revision);
-        const raw = await this.gateway.consult(profile, binding.globalTokenEnv, query.question);
-        await this.checkRelease(binding, head, true);
-        const response = verifiedConsultation(raw, release.id);
         const approved = retrieve(
             this.registry.signingKey!,
             release.id,
@@ -315,39 +404,30 @@ export class WorkSiRuntime {
             query,
             binding.retrieval,
         );
-        const citations = response.evidence.map((row) => {
-            const item = approved.find((candidate) => candidate.slug === row?.id);
-            if (
-                !item ||
-                row.url !== binding.origin + '/item/' + item.slug ||
-                row.text !== item.title + ' — ' + item.description
-            )
-                throw missing();
-            return {
-                source: item.slug,
-                path: '/item/' + item.slug,
-                digest: digest(item),
-                span: { field: 'description' as const, start: 0, end: item.description.length },
-                text: row.text,
-            };
-        });
-        return {
-            answer: citations.map((row) => row.text).join('\n'),
-            claims: citations.map(({ source, path, digest, span }) => ({
-                source,
-                path,
-                digest,
-                span,
-            })),
-            work_si_release: release.id,
-        };
+        if (!approved.length)
+            return this.noEvidence(binding, head, 'public-evidence-v1', true, recheckAccess);
+        const globalGrant = binding.globalTokenEnv;
+        const raw = await this.dispatch(
+            binding,
+            head,
+            'public-evidence-v1',
+            true,
+            recheckAccess,
+            () => this.gateway.consult(profile, globalGrant, query.question),
+        );
+        return consultationAnswer(raw, release.id, approved, binding.origin);
     }
 
     async draft(
         binding: Binding,
         input: unknown,
         items: unknown[],
-        options?: { release: string; operation: string; repair: boolean },
+        options?: {
+            release: string;
+            operation: string;
+            repair: boolean;
+            recheckAccess?: RecheckAccess;
+        },
     ) {
         const head = await this.head(binding);
         const release = head.release;
@@ -365,22 +445,30 @@ export class WorkSiRuntime {
             },
             binding.retrieval,
         );
-        await this.current(binding);
-        await this.store.reserve(binding, head.revision);
         const completion = draftRequest(request, examples);
         if (options?.repair)
             completion.system +=
                 ' The previous selection was invalid. Return exactly two fields with contiguous, case-sensitive quotations and no extra formatting.';
-        const result = await this.gateway.complete(
-            profile,
-            release.deployment,
-            options
-                ? digest(['draft-v1', release.id, options.operation, options.repair]).slice(0, 32)
-                : randomUUID().replaceAll('-', ''),
-            completion,
+        const result = await this.dispatch(
+            binding,
+            head,
             'directory-draft-v1',
+            false,
+            options?.recheckAccess,
+            () =>
+                this.gateway.complete(
+                    profile,
+                    release.deployment,
+                    options
+                        ? digest(['draft-v1', release.id, options.operation, options.repair]).slice(
+                              0,
+                              32,
+                          )
+                        : randomUUID().replaceAll('-', ''),
+                    completion,
+                    'directory-draft-v1',
+                ),
         );
-        await this.checkRelease(binding, head, false);
         return reviewedDraft(release.id, request, result);
     }
 
@@ -413,7 +501,13 @@ export class WorkSiRuntime {
         return this.ask(await this.visitorBinding(origin), input, true);
     }
 
-    async ask(binding: Binding, input: unknown, visitor = false, expectedRelease?: string) {
+    async ask(
+        binding: Binding,
+        input: unknown,
+        visitor = false,
+        expectedRelease?: string,
+        recheckAccess?: RecheckAccess,
+    ) {
         const query = question(input);
         const head = await this.head(binding);
         const { release } = head;
@@ -424,16 +518,23 @@ export class WorkSiRuntime {
         const key = this.registry.signingKey!;
         this.requireCapability(binding, profile.id, 'directory-answer-v1');
         const evidence = retrieve(key, release.id, release.sources, query, binding.retrieval);
-        await this.current(binding, visitor);
-        await this.store.reserve(binding, head.revision);
-        const result = await this.gateway.complete(
-            profile,
-            release.deployment,
-            randomUUID().replaceAll('-', ''),
-            visitorRequest(query, evidence),
+        if (!evidence.length)
+            return this.noEvidence(binding, head, 'directory-answer-v1', visitor, recheckAccess);
+        const result = await this.dispatch(
+            binding,
+            head,
             'directory-answer-v1',
+            visitor,
+            recheckAccess,
+            () =>
+                this.gateway.complete(
+                    profile,
+                    release.deployment,
+                    randomUUID().replaceAll('-', ''),
+                    visitorRequest(query, evidence),
+                    'directory-answer-v1',
+                ),
         );
-        await this.checkRelease(binding, head, visitor);
         return groundedAnswer(key, release.id, evidence, result);
     }
 }

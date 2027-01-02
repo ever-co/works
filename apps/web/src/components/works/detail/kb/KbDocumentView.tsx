@@ -28,6 +28,9 @@ interface KbDocumentViewProps {
      * docs, etc.) unchanged.
      */
     workId?: string | null;
+    /** Only for people who may edit the Work: without it the banner offers no override. */
+    canOverride?: boolean;
+    className?: string;
 }
 
 /**
@@ -60,8 +63,13 @@ export async function KbDocumentView({
     doc,
     isInherited = false,
     workId = null,
+    canOverride = true,
+    className,
 }: KbDocumentViewProps) {
     const t = await getTranslations('dashboard.workDetail.kb');
+    const bannerDescription = canOverride
+        ? t('inherited.bannerDescription')
+        : t('inherited.viewerDescription');
 
     return (
         <section
@@ -72,6 +80,7 @@ export async function KbDocumentView({
                 'rounded-lg border border-border dark:border-border-dark',
                 'bg-card/50 dark:bg-card-primary-dark/30',
                 'p-4 flex flex-col gap-3 min-h-[24rem]',
+                className,
             )}
         >
             {isInherited ? (
@@ -101,42 +110,17 @@ export async function KbDocumentView({
                             data-testid="kb-inherited-banner-description"
                             className="text-xs text-amber-900/80 dark:text-amber-100/80"
                         >
-                            {t('inherited.bannerDescription')}
+                            {bannerDescription}
                         </span>
                     </div>
-                    {/*
-                     * EW-641 Phase 2/e row 38d — "Override locally" CTA.
-                     * Renders the live client-side button when we have
-                     * the workId + orgId needed to submit the server
-                     * action; falls back to a disabled placeholder when
-                     * a caller renders `isInherited` without those
-                     * (legacy / tests). The placeholder keeps the
-                     * `data-testid` stable for any selector that
-                     * pre-dates this wiring.
-                     */}
-                    {workId && doc.organizationId ? (
-                        <KbInheritedOverrideButton
+                    {canOverride ? (
+                        <OverrideAction
                             workId={workId}
-                            orgId={doc.organizationId}
-                            idOrPath={doc.id}
+                            doc={doc}
+                            label={t('inherited.overrideCta')}
+                            pendingHint={t('inherited.overrideCtaPendingTooltip')}
                         />
-                    ) : (
-                        <button
-                            type="button"
-                            disabled
-                            data-testid="kb-inherited-override-cta"
-                            className={cn(
-                                'ml-auto rounded-md px-3 py-1 text-xs font-medium',
-                                'bg-amber-500/20 dark:bg-amber-400/20',
-                                'text-amber-900 dark:text-amber-100',
-                                'cursor-not-allowed opacity-60',
-                                'border border-amber-500/40 dark:border-amber-400/40',
-                            )}
-                            title={t('inherited.overrideCtaPendingTooltip')}
-                        >
-                            {t('inherited.overrideCta')}
-                        </button>
-                    )}
+                    ) : null}
                 </aside>
             ) : null}
             <header className="flex flex-col gap-2">
@@ -181,12 +165,15 @@ export async function KbDocumentView({
                             🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                         </span>
                     ) : null}
-                    <span className="ml-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                    <span className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
                         {doc.path}
                     </span>
                 </div>
                 {doc.description ? (
-                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark/80">
+                    <p
+                        dir="auto"
+                        className="text-sm text-text-secondary dark:text-text-secondary-dark/80"
+                    >
                         {doc.description}
                     </p>
                 ) : null}
@@ -210,5 +197,49 @@ export async function KbDocumentView({
                 )}
             </div>
         </section>
+    );
+}
+
+interface OverrideActionProps {
+    workId: string | null;
+    doc: KbDocumentBodyDto;
+    label: string;
+    pendingHint: string;
+}
+
+/**
+ * EW-641 Phase 2/e row 38d — "Override locally" CTA.
+ * Renders the live client-side button when we have the workId + orgId
+ * needed to submit the server action; falls back to a disabled placeholder
+ * when a caller renders `isInherited` without those (legacy / tests). The
+ * placeholder keeps the `data-testid` stable for any selector that
+ * pre-dates this wiring.
+ */
+function OverrideAction({ workId, doc, label, pendingHint }: OverrideActionProps) {
+    if (workId && doc.organizationId) {
+        return (
+            <KbInheritedOverrideButton
+                workId={workId}
+                orgId={doc.organizationId}
+                idOrPath={doc.id}
+            />
+        );
+    }
+    return (
+        <button
+            type="button"
+            disabled
+            data-testid="kb-inherited-override-cta"
+            className={cn(
+                'ms-auto rounded-md px-3 py-1 text-xs font-medium',
+                'bg-amber-500/20 dark:bg-amber-400/20',
+                'text-amber-900 dark:text-amber-100',
+                'cursor-not-allowed opacity-60',
+                'border border-amber-500/40 dark:border-amber-400/40',
+            )}
+            title={pendingHint}
+        >
+            {label}
+        </button>
     );
 }

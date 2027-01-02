@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import pMap from 'p-map';
 import { DataSource } from 'typeorm';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { WorkMemberRepository } from '../database/repositories/work-member.repository';
@@ -13,7 +14,16 @@ import {
 import { UserRepository } from '../database/repositories/user.repository';
 import { WorkAdvancedPromptsRepository } from '../database/repositories/work-advanced-prompts.repository';
 import { WorkScheduleRepository } from '../database/repositories/work-schedule.repository';
-import { GitFacadeService } from '../facades/git.facade';
+import type { GitCommitter, GitRepository } from '@ever-works/plugin';
+import { GitFacadeService, NoGitCredentialsError } from '../facades/git.facade';
+import {
+    assertCreatedRepositoryTarget,
+    isRepositoryNotFoundError,
+} from '../utils/git-repository.utils';
+import { cloneFreshRepository } from '../utils/fresh-repository-clone.utils';
+import { commitAndPushChange, hasUnsentCommit } from '../utils/git-push.utils';
+import { inTurnOnSharedCheckout, type SharedCheckout } from '../utils/shared-checkout.utils';
+import { recordCreatedContentRepository } from '../works/content-repository-ownership';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { UserPluginEntity } from '../plugins/entities/user-plugin.entity';
 import type {
@@ -22,11 +32,29 @@ import type {
     ImportConflict,
     ConflictResolution,
     ImportResult,
+    ImportRepositoryToCreate,
     ExportedWork,
     ExportedWorkPlugin,
 } from './types';
 import { containsMaskedSecrets, MASKED_SECRET_PREFIX } from './types';
+import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
+import { AccountImportSkipCounter } from './account-import-skips';
+import { isImportableWorkSlug, unusableWorkSlugWarning } from './importable-work-slug';
+import {
+    awaitsImportedContent,
+    fileOwnerOf,
+    hasMarkdownTemplate,
+    hasRepositoryContent,
+    hasSiteConfig,
+} from './imported-work';
+import type { AccountExportV2Tail } from './agents-skills-tasks-types';
+import {
+    DEFAULT_TAIL_IMPORT_OPTIONS,
+    readImportTail,
+    recordTailSummary,
+} from './account-import-tail';
 import { sanitizePrompt } from '../utils/sanitize.util';
+import { getErrorMessage } from '../utils/error.util';
 import {
     matchPlatformRootDomain,
     platformDomainRefusalMessage,
@@ -44,6 +72,7 @@ import {
     WORK_EXTERNAL_REF_KINDS,
     WORK_EXTERNAL_REFS_MAX_PER_KIND,
     WORK_KINDS,
+    type ItemData,
     type WorkChecksPolicy,
     type WorkExternalRefs,
 } from '@ever-works/contracts';
@@ -68,6 +97,17 @@ import {
  * filesystem while leaving every legitimate export unchanged.
  */
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** The storage whose one repository the platform makes itself; an import never creates it. */
+const EVER_WORKS_GIT_STORAGE = 'ever-works-git';
+
+/** The Git connection settings, as the person finds them in the app. */
+const GIT_PROVIDERS_SETTINGS = 'Settings > Git Providers';
+
+const CONNECT_GIT_PROVIDER = `no Git account is connected. Connect one in ${GIT_PROVIDERS_SETTINGS}, then import the file again.`;
+
+/** How many repositories the import check asks about at once, so a large file stays quick. */
+const FORECAST_CONCURRENCY = 6;
 
 /**
  * Import-specific kind normalization. `normalizeCreateWorkKind` maps
@@ -254,6 +294,17 @@ export class AccountImportService {
          * turn that check off.
          */
         private readonly pluginRegistry: PluginRegistryService,
+        /**
+         * Replays a version 2 file's Agents, Skills and Tasks once its Works are in. Trailing
+         * and `@Optional()` so every positional construction keeps compiling; unbound, the
+         * import reports those rows as not imported instead of dropping them unseen.
+         */
+        @Optional() private readonly agentsSkillsTasksImport?: AgentsSkillsTasksImportService,
+        /**
+         * Counts what the replay above will skip, for the preview. Trailing and `@Optional()` for
+         * the same reason; unbound, the preview reads as it did before it could count them.
+         */
+        @Optional() private readonly importSkipCounter?: AccountImportSkipCounter,
     ) {}
 
     async previewImport(userId: string, payload: AccountExportPayload): Promise<ImportPreview> {
@@ -275,11 +326,13 @@ export class AccountImportService {
             };
         }
 
-        if (payload.version !== 1) {
+        // Version 2 is what the export writes when it carries agents, skills or
+        // tasks; apply accepts both, so the preview must too.
+        if (payload.version !== 1 && payload.version !== 2) {
             return {
                 valid: false,
                 errors: [
-                    `Unsupported export version: ${payload.version}. Only version 1 is supported.`,
+                    `Unsupported export version: ${payload.version}. Only versions 1 and 2 are supported.`,
                 ],
                 version: payload.version || 0,
                 includesSecrets: false,
@@ -385,16 +438,16 @@ export class AccountImportService {
         // Detect slug conflicts
         const conflicts: ImportConflict[] = [];
         const existingWorks = await this.workRepository.findByUser(userId);
-        const existingSlugs = new Map(existingWorks.map((d) => [d.slug, d.name]));
-
-        for (const dir of payload.data.works) {
-            if (existingSlugs.has(dir.slug)) {
-                conflicts.push({
-                    slug: dir.slug,
-                    existingName: existingSlugs.get(dir.slug)!,
-                    incomingName: dir.name,
-                });
-            }
+        const slugsInUse = countSlugs(existingWorks);
+        const sameNamed = payload.data.works.filter((dir) => slugsInUse.has(dir.slug));
+        if (sameNamed.length > 0) {
+            const user = await this.userRepository.findById(userId);
+            const found = await pMap(
+                sameNamed,
+                (dir) => this.conflictOf(userId, user?.username ?? '', dir),
+                { concurrency: FORECAST_CONCURRENCY },
+            );
+            conflicts.push(...found.filter((conflict) => conflict !== null));
         }
 
         // Check for missing plugins
@@ -442,7 +495,13 @@ export class AccountImportService {
             }
         }
 
-        return {
+        const repositories = await this.forecastRepositories(
+            userId,
+            payload.data.works,
+            existingWorks,
+        );
+
+        const preview: ImportPreview = {
             valid: true,
             errors: [],
             version: payload.version,
@@ -455,6 +514,41 @@ export class AccountImportService {
             conflicts,
             missingPlugins,
         };
+        if (repositories.toCreate.length > 0) {
+            preview.repositoriesToCreate = repositories.toCreate;
+        }
+        if (repositories.withoutGitAccount.length > 0) {
+            preview.worksWithoutGitAccount = repositories.withoutGitAccount;
+        }
+        const tail = readImportTail(payload);
+        if (tail) {
+            preview.agentCount = tail.agents.length;
+            preview.skillCount = tail.skills.length;
+            preview.taskCount = tail.tasks.length;
+            await this.recordSkippedOnImport(userId, tail, preview);
+        }
+        return preview;
+    }
+
+    /**
+     * Adds how many of the file's Agents and Skills the import will skip. A count that fails
+     * leaves the preview as it was without it: the result still reports what was skipped.
+     */
+    private async recordSkippedOnImport(
+        userId: string,
+        tail: Required<AccountExportV2Tail>,
+        preview: ImportPreview,
+    ): Promise<void> {
+        if (!this.importSkipCounter) {
+            return;
+        }
+        try {
+            const skipped = await this.importSkipCounter.countSkippedOnImport(userId, tail);
+            preview.agentsSkipped = skipped.agents;
+            preview.skillsSkipped = skipped.skills;
+        } catch (error) {
+            this.logger.warn(`Counting the rows an import skips failed: ${getErrorMessage(error)}`);
+        }
     }
 
     async applyImport(
@@ -477,9 +571,9 @@ export class AccountImportService {
         // dereferenced payload.data.works/.userPlugins unguarded — a malformed
         // or unsupported-version body crashed with an unhandled 500. Mirror the
         // preview guard here so only well-formed v1/v2 envelopes proceed; reject
-        // everything else with a clean failed result. v2 is accepted (its tail
-        // arrays are ignored, matching existing behavior); only unknown versions
-        // and missing works/userPlugins arrays are rejected.
+        // everything else with a clean failed result. v2 is accepted (its Agents,
+        // Skills and Tasks are replayed once the Works are committed); only unknown
+        // versions and missing works/userPlugins arrays are rejected.
         if (!payload || typeof payload !== 'object') {
             result.success = false;
             result.errors.push('Invalid payload: expected a JSON object');
@@ -529,6 +623,7 @@ export class AccountImportService {
         const queryRunner = this.dataSource.createQueryRunner();
         await queryRunner.connect();
         await queryRunner.startTransaction();
+        let worksCommitted = false;
 
         try {
             // Import the account-level profile (onboarding answers +
@@ -619,6 +714,7 @@ export class AccountImportService {
             }
 
             await queryRunner.commitTransaction();
+            worksCommitted = true;
         } catch (error) {
             await queryRunner.rollbackTransaction();
             result.success = false;
@@ -629,7 +725,49 @@ export class AccountImportService {
             await queryRunner.release();
         }
 
+        if (worksCommitted) {
+            await this.importAgentsSkillsTasks(userId, payload, result);
+        }
+
         return result;
+    }
+
+    /**
+     * Replays a version 2 file's Agents, Skills and Tasks through the importer that owns
+     * their validation. Runs after the Works transaction and never changes `success`: a
+     * failure here leaves the Works part applied and reported as it was.
+     */
+    private async importAgentsSkillsTasks(
+        userId: string,
+        payload: AccountExportPayload,
+        result: ImportResult,
+    ): Promise<void> {
+        const tail = readImportTail(payload);
+        if (!tail) {
+            return;
+        }
+        if (!this.agentsSkillsTasksImport) {
+            result.warnings.push(
+                'The Agents, Skills and Tasks in this file were not imported: this server cannot import them.',
+            );
+            return;
+        }
+        try {
+            const summary = await this.agentsSkillsTasksImport.importTail(
+                userId,
+                tail,
+                DEFAULT_TAIL_IMPORT_OPTIONS,
+            );
+            recordTailSummary(result, summary);
+        } catch (error) {
+            const message = getErrorMessage(error);
+            this.logger.warn(
+                `Agents, Skills and Tasks import failed for user ${userId}: ${message}`,
+            );
+            result.warnings.push(
+                `Importing the Agents, Skills and Tasks of this file stopped: ${message}`,
+            );
+        }
     }
 
     /**
@@ -738,11 +876,9 @@ export class AccountImportService {
         result: ImportResult,
     ): Promise<void> {
         let slug = dir.slug;
-        const existing = await this.workRepository.findByOwnerAndSlug({
-            userId,
-            owner: dir.owner || user.username,
-            slug,
-        });
+        const fileOwner = fileOwnerOf(dir, user.username);
+        const earlier = await this.findEarlierWork(userId, user.username, dir);
+        const existing = earlier.work;
 
         // APW-01 T41 (FR-54, lane aw-safety 2026-10-26) — an import never creates an App Work and
         // never converts one: an entry that claims `kind: 'app'` creates nothing, and an existing
@@ -766,28 +902,17 @@ export class AccountImportService {
             }
 
             if (resolution.strategy === 'rename') {
-                slug = resolution.newSlug || `${dir.slug}-imported`;
-                // Security: `newSlug` comes straight from the request body and
-                // flows into the created work's `slug`, which is later used to
-                // build the `${slug}-data` git clone directory name in
-                // importWorkRepoData. Reject anything outside the canonical slug
-                // charset so a value like `../../../injected` can't escape the
-                // repo namespace (path traversal). Legitimate renames always use
-                // a canonical slug, so this is a no-op for valid input.
-                if (!SLUG_PATTERN.test(slug)) {
-                    result.errors.push(`Cannot rename "${dir.slug}" to "${slug}" - invalid slug`);
-                    result.worksSkipped++;
+                const newSlug = await this.renamedSlug(userId, dir.slug, resolution, result);
+                if (newSlug === null) {
                     return;
                 }
-                // Check the new slug doesn't conflict either
-                const newExisting = await this.workRepository.existsByUserAndSlug(userId, slug);
-                if (newExisting) {
-                    result.errors.push(
-                        `Cannot rename "${dir.slug}" to "${slug}" - slug already exists`,
-                    );
-                    result.worksSkipped++;
-                    return;
-                }
+                slug = newSlug;
+            }
+
+            if (resolution.strategy === 'overwrite' && earlier.others.length > 0) {
+                result.worksSkipped++;
+                result.warnings.push(ambiguousEarlierWorkWarning(dir.slug, earlier));
+                return;
             }
 
             if (resolution.strategy === 'overwrite') {
@@ -885,10 +1010,44 @@ export class AccountImportService {
                 await this.workRepository.update(existing.id, updateData);
 
                 await this.importWorkRelations(existing.id, userId, dir, includesSecrets, result);
-                await this.importWorkRepoData(existing, dir, user, result);
+                const importedFromOwner = await this.workRepository.findImportedFromOwner(
+                    existing.id,
+                );
+                await this.importWorkRepoData(existing, dir, user, result, {
+                    mayCreateRepository: awaitsImportedContent(existing, importedFromOwner),
+                    importedFromOwner,
+                });
                 result.worksUpdated++;
                 return;
             }
+        }
+
+        // The person's Work of this short name has another owner than the one in the file. It is
+        // left alone, and what the person chose for the short name counts all the same.
+        let choice: ConflictResolution | undefined;
+        const isOnlySameNamed = !existing && earlier.sameNamed !== null;
+        if (isOnlySameNamed) {
+            choice = resolutionMap.get(dir.slug);
+        }
+        if (choice?.strategy === 'skip') {
+            result.worksSkipped++;
+            return;
+        }
+        if (choice?.strategy === 'rename') {
+            const newSlug = await this.renamedSlug(userId, dir.slug, choice, result);
+            if (newSlug === null) {
+                return;
+            }
+            slug = newSlug;
+        }
+
+        // A renamed Work was checked above; a new one keeps the file's slug, which names its
+        // repositories.
+        const keepsFileSlug = !existing && slug === dir.slug;
+        if (keepsFileSlug && !isImportableWorkSlug(slug)) {
+            result.worksSkipped++;
+            result.warnings.push(unusableWorkSlugWarning(dir.name, slug));
+            return;
         }
 
         // Create new work
@@ -896,7 +1055,7 @@ export class AccountImportService {
             name: dir.name,
             slug,
             description: dir.description,
-            owner: dir.owner || user.username,
+            owner: fileOwner,
             userId,
             gitProvider: dir.gitProvider,
             deployProvider: dir.deployProvider,
@@ -963,11 +1122,120 @@ export class AccountImportService {
         if (importedMaxGateAttempts !== undefined) {
             createData.maxGateAttempts = importedMaxGateAttempts;
         }
+        let importedFromOwner: string | null = null;
+        if (hasRepositoryContent(dir)) {
+            importedFromOwner = fileOwner;
+            createData.importedFromOwner = importedFromOwner;
+        }
         const newDir = await this.workRepository.create(createData, user);
 
         await this.importWorkRelations(newDir.id, userId, dir, includesSecrets, result);
-        await this.importWorkRepoData(newDir, dir, user, result);
+        await this.importWorkRepoData(newDir, dir, user, result, {
+            mayCreateRepository: true,
+            importedFromOwner,
+        });
         result.worksCreated++;
+    }
+
+    /**
+     * The new short name "Import with new slug" gives the Work of the file, or `null` when it
+     * cannot have it: the Work is then left out, with the reason in `result.errors`.
+     */
+    private async renamedSlug(
+        userId: string,
+        fileSlug: string,
+        resolution: ConflictResolution,
+        result: ImportResult,
+    ): Promise<string | null> {
+        const slug = resolution.newSlug || `${fileSlug}-imported`;
+        // Security: `newSlug` comes straight from the request body and
+        // flows into the created work's `slug`, which is later used to
+        // build the `${slug}-data` git clone directory name in
+        // importWorkRepoData. Reject anything outside the canonical slug
+        // charset so a value like `../../../injected` can't escape the
+        // repo namespace (path traversal). Legitimate renames always use
+        // a canonical slug, so this is a no-op for valid input.
+        if (!SLUG_PATTERN.test(slug)) {
+            result.errors.push(`Cannot rename "${fileSlug}" to "${slug}" - invalid slug`);
+            result.worksSkipped++;
+            return null;
+        }
+        // Check the new slug doesn't conflict either
+        const isTaken = await this.workRepository.existsByUserAndSlug(userId, slug);
+        if (isTaken) {
+            result.errors.push(`Cannot rename "${fileSlug}" to "${slug}" - slug already exists`);
+            result.worksSkipped++;
+            return null;
+        }
+        return slug;
+    }
+
+    /**
+     * What the preview says about an entry whose short name the person already uses. It asks the
+     * question the import asks, so the choice made here is the one that is carried out.
+     */
+    private async conflictOf(
+        userId: string,
+        username: string,
+        dir: ExportedWork,
+    ): Promise<ImportConflict | null> {
+        const earlier = await this.findEarlierWork(userId, username, dir);
+        const shown = earlier.work ?? earlier.sameNamed;
+        if (shown === null) {
+            return null;
+        }
+        const conflict: ImportConflict = {
+            slug: dir.slug,
+            existingName: shown.name,
+            incomingName: dir.name,
+        };
+        if (earlier.work === null) {
+            conflict.notOverwritable = 'other-owner';
+        } else if (earlier.others.length > 0) {
+            conflict.notOverwritable = 'several-works';
+        }
+        return conflict;
+    }
+
+    /**
+     * The person's Work this entry of the file stands for, asked by the preview and by the import
+     * alike. First the Work of the file's owner and short name, else the one an earlier import
+     * made from that owner and moved to the Git login it created the data repository under, else
+     * a Work that stores no owner, such as one built from an Idea: its owner is the person.
+     * `others` holds any further Work such an import made, which leaves the choice open.
+     * `sameNamed` is a Work that only shares the short name: never overwritten, never merged.
+     */
+    private async findEarlierWork(
+        userId: string,
+        username: string,
+        dir: ExportedWork,
+    ): Promise<EarlierWork> {
+        const { slug } = dir;
+        const fileOwner = fileOwnerOf(dir, username);
+        const byOwner = await this.workRepository.findByOwnerAndSlug({
+            userId,
+            owner: fileOwner,
+            slug,
+        });
+        if (byOwner) {
+            return { work: byOwner, others: [], sameNamed: null };
+        }
+        const [moved = null, ...others] = await this.workRepository.findMovedByImport({
+            userId,
+            importedFromOwner: fileOwner,
+            slug,
+        });
+        if (moved) {
+            return { work: moved, others, sameNamed: null };
+        }
+        const sameNamed = await this.workRepository.findAllByUserAndSlug(userId, slug);
+        const [firstSameNamed = null] = sameNamed;
+        const isOwnEntry = fileOwner === username;
+        if (!isOwnEntry) {
+            return { work: null, others: [], sameNamed: firstSameNamed };
+        }
+        const [withoutOwner = null, ...further] = sameNamed.filter((work) => !work.owner);
+        return { work: withoutOwner, others: further, sameNamed: firstSameNamed };
     }
 
     private async importWorkRelations(
@@ -1236,126 +1504,404 @@ export class AccountImportService {
         return requested.filter((capability) => declared.has(capability));
     }
 
+    /**
+     * The clone the import writes a Work's content into, or why there is none: that content stays
+     * out, with the reason in `result.warnings`, or its data repository does not exist, the normal
+     * case of a move to a new account, and is to be created.
+     * Only a Work this import made, or one whose imported content never arrived, gets one: a Work
+     * in use whose repository answers "not found", for example a private one the connected login
+     * may not see, keeps its owner and its record.
+     * Any other clone failure throws, as before.
+     */
+    private async openDataRepository(
+        content: ContentImport,
+        owner: string,
+        repo: string,
+        mayCreateRepository: boolean,
+    ): Promise<OpenedRepository> {
+        const { work, dir, user, committer, gitOptions, result } = content;
+        try {
+            const clone = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+            return { state: 'open', clone };
+        } catch (error) {
+            if (error instanceof NoGitCredentialsError) {
+                leaveContentOut(result, work.slug || dir.slug, CONNECT_GIT_PROVIDER);
+                return { state: 'left out' };
+            }
+            if (!mayCreateRepository) {
+                throw error;
+            }
+            const isAbsent = await this.isAbsentDataRepository(
+                error,
+                work,
+                owner,
+                repo,
+                gitOptions,
+            );
+            if (!isAbsent) {
+                throw error;
+            }
+        }
+        const slug = work.slug || dir.slug;
+        const isNameShared = await this.hasOtherWorkOfName(work.userId || user.id, slug);
+        if (isNameShared) {
+            leaveContentOut(result, slug, sharedNameReason(slug));
+            return { state: 'left out' };
+        }
+        return { state: 'absent' };
+    }
+
+    /**
+     * Two Works of one person with one short name would both resolve to the repository it
+     * creates, and moving the second to the new login would give it the owner and short name of
+     * the first.
+     */
+    private async hasOtherWorkOfName(userId: string, slug: string): Promise<boolean> {
+        const count = await this.workRepository.countByUserAndSlug(userId, slug);
+        return count > 1;
+    }
+
+    /**
+     * Only a clone answered "not found", which the provider confirms, counts: an error that
+     * says anything else, or a check that fails, keeps the import's earlier path. A Work on
+     * Ever Works Git storage never gets a repository from here.
+     */
+    private async isAbsentDataRepository(
+        error: unknown,
+        work: any,
+        owner: string,
+        repo: string,
+        gitOptions: { userId: string; providerId: string },
+    ): Promise<boolean> {
+        if (work.storageProvider === EVER_WORKS_GIT_STORAGE) {
+            return false;
+        }
+        if (!isRepositoryNotFoundError(error)) {
+            return false;
+        }
+        const presence = await this.dataRepositoryPresence(owner, repo, gitOptions);
+        return presence === 'absent';
+    }
+
+    /**
+     * Whether `owner/repo` exists, as the import asks before it creates a data repository and as
+     * its check asks to say so beforehand: one call, so the two can differ only when the
+     * repository changes in between.
+     */
+    private async dataRepositoryPresence(
+        owner: string,
+        repo: string,
+        gitOptions: { userId: string; providerId: string },
+    ): Promise<DataRepositoryPresence> {
+        try {
+            const exists = await this.gitFacade.repositoryExists(owner, repo, gitOptions);
+            if (exists) {
+                return 'present';
+            }
+            return 'absent';
+        } catch (error) {
+            if (error instanceof NoGitCredentialsError) {
+                return 'no-git-account';
+            }
+            this.logger.warn(
+                `Could not confirm whether ${owner}/${repo} exists: ${getErrorMessage(error)}`,
+            );
+            return 'unknown';
+        }
+    }
+
+    /**
+     * The data repositories applying `works` will create, and the Works whose content stays out
+     * for lack of a Git account. It follows the import Work by Work: the Work it makes under a
+     * short name no other Work has, the Work "Overwrite" finds when an earlier import left its
+     * content out, and the Work "Import with new slug" makes. A check that fails leaves its Work
+     * out of the count and never stops the preview.
+     */
+    private async forecastRepositories(
+        userId: string,
+        works: ExportedWork[],
+        existingWorks: Work[],
+    ): Promise<RepositoryForecast> {
+        const forecast: RepositoryForecast = { toCreate: [], withoutGitAccount: [] };
+        try {
+            const user = await this.userRepository.findById(userId);
+            const slugsInUse = countSlugs(existingWorks);
+            // The import leaves a new Work with such a slug out.
+            const isLeftOut = (dir: ExportedWork) =>
+                !slugsInUse.has(dir.slug) && !isImportableWorkSlug(dir.slug);
+            const withContent = works.filter((dir) => hasRepositoryContent(dir) && !isLeftOut(dir));
+            const logins = await this.gitLogins(userId, withContent);
+            for (const dir of withContent) {
+                if (logins.withoutAccount.has(String(dir.gitProvider))) {
+                    forecast.withoutGitAccount.push(dir.slug);
+                }
+            }
+            const candidates = await this.repositoryCandidates(
+                userId,
+                user?.username ?? '',
+                withContent.filter((dir) => logins.byProvider.has(String(dir.gitProvider))),
+                existingWorks,
+            );
+            const answers = await pMap(
+                candidates,
+                (candidate) => this.forecastRepository(userId, candidate, logins),
+                { concurrency: FORECAST_CONCURRENCY },
+            );
+            forecast.toCreate = answers.filter((answer) => answer !== null);
+        } catch (error) {
+            this.logger.warn(
+                `Could not tell which repositories the import creates: ${getErrorMessage(error)}`,
+            );
+        }
+        return forecast;
+    }
+
+    /** The connected Git login for each provider of `works`, read once per provider. */
+    private async gitLogins(userId: string, works: ExportedWork[]): Promise<GitLogins> {
+        const logins: GitLogins = { byProvider: new Map(), withoutAccount: new Set() };
+        const providers = new Set(works.map((dir) => dir.gitProvider));
+        for (const providerId of providers) {
+            const key = String(providerId);
+            try {
+                const gitUser = await this.gitFacade.getUser({ userId, providerId });
+                logins.byProvider.set(key, gitUser.login);
+            } catch (error) {
+                if (error instanceof NoGitCredentialsError) {
+                    logins.withoutAccount.add(key);
+                    continue;
+                }
+                this.logger.warn(
+                    `Could not read the Git login for ${key}: ${getErrorMessage(error)}`,
+                );
+            }
+        }
+        return logins;
+    }
+
+    /** In file order, every Work for which the import could create a data repository. */
+    private async repositoryCandidates(
+        userId: string,
+        username: string,
+        works: ExportedWork[],
+        existingWorks: Work[],
+    ): Promise<RepositoryCandidate[]> {
+        const slugCounts = countSlugs(existingWorks);
+        const madeInFile = new Set<string>();
+        const candidates: RepositoryCandidate[] = [];
+        for (const dir of works) {
+            const fileOwner = fileOwnerOf(dir, username);
+            const isInUse = slugCounts.has(dir.slug);
+            if (!isInUse) {
+                const isMadeEarlierInFile = madeInFile.has(dir.slug);
+                madeInFile.add(dir.slug);
+                if (!isMadeEarlierInFile) {
+                    candidates.push({ dir, workSlug: dir.slug, owner: fileOwner });
+                }
+                continue;
+            }
+            const overwritten = await this.overwriteCandidate(userId, username, dir, slugCounts);
+            if (overwritten) {
+                candidates.push(overwritten);
+            }
+            const renamedSlug = `${dir.slug}-imported`;
+            const canRename = SLUG_PATTERN.test(renamedSlug) && !slugCounts.has(renamedSlug);
+            if (canRename) {
+                candidates.push({
+                    dir,
+                    workSlug: renamedSlug,
+                    owner: fileOwner,
+                    onStrategy: 'rename',
+                });
+            }
+        }
+        return candidates;
+    }
+
+    /** The Work "Overwrite" lands in, when the import would create its data repository. */
+    private async overwriteCandidate(
+        userId: string,
+        username: string,
+        dir: ExportedWork,
+        slugCounts: Map<string, number>,
+    ): Promise<RepositoryCandidate | null> {
+        const earlier = await this.findEarlierWork(userId, username, dir);
+        const work = earlier.work;
+        const hasOthers = earlier.others.length > 0;
+        if (work === null || hasOthers) {
+            return null;
+        }
+        const isOnPlatformStorage = work.storageProvider === EVER_WORKS_GIT_STORAGE;
+        const isNameShared = (slugCounts.get(dir.slug) ?? 0) > 1;
+        if (isOnPlatformStorage || isNameShared) {
+            return null;
+        }
+        const importedFromOwner = await this.workRepository.findImportedFromOwner(work.id);
+        if (!awaitsImportedContent(work, importedFromOwner)) {
+            return null;
+        }
+        return {
+            dir,
+            workSlug: work.slug,
+            owner: work.getRepoOwner?.() || work.owner,
+            onStrategy: 'overwrite',
+            isOrganization: work.organization,
+        };
+    }
+
+    /**
+     * The repository the import would create for `candidate`, under the account it would use. The
+     * import leaves a name already taken in that account as it is, so the count leaves it out too.
+     */
+    private async forecastRepository(
+        userId: string,
+        candidate: RepositoryCandidate,
+        logins: GitLogins,
+    ): Promise<ImportRepositoryToCreate | null> {
+        const providerId = candidate.dir.gitProvider;
+        const login = logins.byProvider.get(String(providerId));
+        const repo = `${candidate.workSlug}-data`;
+        const gitOptions = { userId, providerId };
+        const presence = await this.dataRepositoryPresence(candidate.owner, repo, gitOptions);
+        const isAbsent = presence === 'absent';
+        if (!isAbsent || !login) {
+            return null;
+        }
+        let account = login;
+        if (candidate.isOrganization) {
+            account = candidate.owner;
+        }
+        const isAnotherAccount = account !== candidate.owner;
+        if (isAnotherAccount) {
+            const presenceInAccount = await this.dataRepositoryPresence(account, repo, gitOptions);
+            if (presenceInAccount !== 'absent') {
+                return null;
+            }
+        }
+        const toCreate: ImportRepositoryToCreate = {
+            slug: candidate.dir.slug,
+            repository: `${account}/${repo}`,
+        };
+        if (candidate.onStrategy) {
+            toCreate.onStrategy = candidate.onStrategy;
+        }
+        return toCreate;
+    }
+
+    /**
+     * Creates the Work's data repository the way the first generation does, under the person's Git
+     * account, and points the Work at it. Answers `null` when there is none to write into, with
+     * the reason in `result.warnings`: a repository of that name that already exists there is
+     * never written into.
+     */
+    private async createDataRepository(
+        content: ContentImport,
+        owner: string,
+        repo: string,
+    ): Promise<{ owner: string; name: string } | null> {
+        const { work, dir, result } = content;
+        const slug = work.slug || dir.slug;
+        const gitOptions = { ...content.gitOptions, workId: work.id };
+        let answered: GitRepository;
+        try {
+            answered = await this.gitFacade.createRepository(
+                {
+                    name: repo,
+                    description: `machine-readable data for ${slug}`,
+                    organization: work.organization ? owner : undefined,
+                    isPrivate: true,
+                },
+                gitOptions,
+            );
+        } catch (error) {
+            if (error instanceof NoGitCredentialsError) {
+                leaveContentOut(result, slug, CONNECT_GIT_PROVIDER);
+                return null;
+            }
+            leaveContentOut(
+                result,
+                slug,
+                `the repository "${repo}" could not be created (${getErrorMessage(error)}). Check in ${GIT_PROVIDERS_SETTINGS} that your connection may create repositories, then import the file again.`,
+            );
+            return null;
+        }
+        await recordCreatedContentRepository({
+            work,
+            role: 'data',
+            repository: answered,
+            store: async (record) => {
+                await this.workRepository.update(work.id, record);
+            },
+            warn: (message) => this.logger.warn(message),
+        });
+        const isCreatedNow = wasCreatedNow(answered);
+        if (!isCreatedNow) {
+            leaveContentOut(
+                result,
+                slug,
+                `a repository named "${answered.fullName}" already exists in your Git account and was left as it is. Rename it on GitHub, then import the file again.`,
+            );
+            return null;
+        }
+        let expectedOwner = answered.owner;
+        if (work.organization) {
+            expectedOwner = owner;
+        }
+        const created = assertCreatedRepositoryTarget(
+            answered,
+            expectedOwner,
+            repo,
+            'Data repository',
+        );
+        this.logger.log(`Created data repository ${created.fullName} for imported work "${slug}"`);
+        (result.createdRepositories ??= []).push(created.fullName);
+        await this.pointWorkAtOwner(work, created.owner);
+        return created;
+    }
+
+    /**
+     * The content arrived under the owner in the file, so the Work is one in use from now on. A
+     * Work the import moved keeps the owner it came from: the next import finds it by that.
+     */
+    private async forgetArrivedImport(work: any, importedFromOwner: string | null): Promise<void> {
+        const isUnmoved = Boolean(importedFromOwner) && importedFromOwner === work.owner;
+        if (!isUnmoved) {
+            return;
+        }
+        await this.workRepository.update(work.id, { importedFromOwner: null });
+    }
+
+    /** The Work's repositories now live under `owner`, the account its new repository was made in. */
+    private async pointWorkAtOwner(work: any, owner: string): Promise<void> {
+        const current = work.getRepoOwner?.() || work.owner;
+        if (current === owner) {
+            return;
+        }
+        await this.workRepository.update(work.id, { owner });
+        work.owner = owner;
+    }
+
     private async importWorkRepoData(
         work: any,
         dir: ExportedWork,
         user: any,
         result: ImportResult,
+        target: ContentTarget,
     ): Promise<void> {
-        const hasItems = dir.items && dir.items.length > 0;
-        const hasComparisons = dir.comparisons && dir.comparisons.length > 0;
-        const hasSiteConfig = dir.siteConfig && Object.keys(dir.siteConfig).length > 0;
-        const hasMarkdownTemplate =
-            dir.markdownTemplate && (dir.markdownTemplate.header || dir.markdownTemplate.footer);
-
-        if (!hasItems && !hasComparisons && !hasSiteConfig && !hasMarkdownTemplate) {
+        if (!hasRepositoryContent(dir)) {
             return;
         }
 
         try {
-            const repoOwner = work.getRepoOwner?.() || dir.owner || user.username;
-            const dataRepo = `${work.slug || dir.slug}-data`;
             const committer = user.asCommitter?.() || { name: user.username, email: user.email };
-
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner: repoOwner, repo: dataRepo, committer },
-                { userId: user.id || work.userId, providerId: dir.gitProvider },
+            const gitOptions = { userId: user.id || work.userId, providerId: dir.gitProvider };
+            const isWritten = await this.writeIntoDataRepository(
+                { work, dir, user, committer, gitOptions, result },
+                target.mayCreateRepository,
             );
-
-            const data = await DataRepository.create(dest);
-            await data.ensureWorksExist();
-
-            // Write site config
-            if (hasSiteConfig) {
-                await data.writeConfig(dir.siteConfig as any);
+            if (!isWritten) {
+                return;
             }
-
-            // Write markdown template
-            if (hasMarkdownTemplate) {
-                await data.writeMarkdownTemplate(
-                    dir.markdownTemplate!.header || '',
-                    dir.markdownTemplate!.footer || '',
-                );
-            }
-
-            // Write categories, tags, collections
-            if (dir.categories && dir.categories.length > 0) {
-                await data.writeCategories(dir.categories as any);
-            }
-            if (dir.tags && dir.tags.length > 0) {
-                await data.writeTags(dir.tags as any);
-            }
-            if (dir.collections && dir.collections.length > 0) {
-                await data.writeCollections(dir.collections as any);
-            }
-
-            // Write items
-            if (hasItems) {
-                for (const item of dir.items!) {
-                    // Security: the item slug becomes a directory/file name on
-                    // disk via path.join with no confinement, so reject any
-                    // slug with traversal/illegal chars to prevent writing
-                    // outside the cloned data repo (path traversal). Legitimate
-                    // exports always carry a canonical slug, so this is a no-op
-                    // for valid input.
-                    if (item.slug && !SLUG_PATTERN.test(item.slug)) {
-                        result.warnings.push(
-                            `Skipped item with invalid slug "${item.slug}" in work "${dir.slug}"`,
-                        );
-                        continue;
-                    }
-                    const { markdown, ...itemData } = item;
-                    await data.writeItem(itemData as any);
-                    if (markdown) {
-                        await data.writeItemMarkdown(item as any, markdown);
-                    }
-                }
-            }
-
-            // Write comparisons
-            if (hasComparisons) {
-                for (const comp of dir.comparisons!) {
-                    // Security: the comparison slug becomes a directory/file
-                    // name on disk via path.join with no confinement, so reject
-                    // any slug with traversal/illegal chars to prevent writing
-                    // outside the cloned data repo (path traversal). Legitimate
-                    // exports always carry a canonical slug, so this is a no-op
-                    // for valid input.
-                    if (!SLUG_PATTERN.test(comp.slug)) {
-                        result.warnings.push(
-                            `Skipped comparison with invalid slug "${comp.slug}" in work "${dir.slug}"`,
-                        );
-                        continue;
-                    }
-                    const { markdown, ...compData } = comp;
-                    await data.writeComparison(compData as any);
-                    if (markdown) {
-                        await data.writeComparisonMarkdown(comp.slug, markdown);
-                    }
-                }
-            }
-
-            // Stage, commit, push
-            await this.gitFacade.addAll(dir.gitProvider, dest);
-            const status = await this.gitFacade.getStatus(dir.gitProvider, dest);
-            if (status.length > 0) {
-                const parts: string[] = [];
-                if (hasItems) parts.push(`${dir.items!.length} items`);
-                if (hasComparisons) parts.push(`${dir.comparisons!.length} comparisons`);
-                if (hasSiteConfig) parts.push('site config');
-                if (hasMarkdownTemplate) parts.push('markdown template');
-
-                await this.gitFacade.commit(
-                    dir.gitProvider,
-                    dest,
-                    `import: restore ${parts.join(', ')} from account export`,
-                    committer,
-                );
-                await this.gitFacade.push(
-                    { dir: dest },
-                    { userId: user.id || work.userId, providerId: dir.gitProvider },
-                );
-            }
+            await this.forgetArrivedImport(work, target.importedFromOwner);
         } catch (error) {
             this.logger.warn(
                 `Failed to import repo data for work "${dir.slug}": ${error instanceof Error ? error.message : String(error)}`,
@@ -1363,6 +1909,335 @@ export class AccountImportService {
             result.warnings.push(
                 `Repo data for work "${dir.slug}" could not be imported: ${error instanceof Error ? error.message : String(error)}`,
             );
+            (result.worksWithoutContent ??= []).push(dir.slug);
         }
     }
+
+    /**
+     * Writes the content into the Work's data repository, which is created first when it is
+     * missing and may be. Answers `false` when the content stays out. The copy of the repository
+     * is shared with every other save of the Work, so it is pulled, written, committed and pushed
+     * in one turn on it. The repository that is created has a copy of its own, under the login it
+     * was created in, and gets a turn on that one once the first is given back: a turn asked for
+     * inside another one on the same copy would never come.
+     */
+    private async writeIntoDataRepository(
+        content: ContentImport,
+        mayCreateRepository: boolean,
+    ): Promise<boolean> {
+        const { work, dir, user, committer, gitOptions } = content;
+        const providerId = dir.gitProvider;
+        const owner = work.getRepoOwner?.() || dir.owner || user.username;
+        const repo = `${work.slug || dir.slug}-data`;
+
+        const copy = { providerId, owner, repo };
+        const { state } = await inTurnOnSharedCheckout(copy, async () => {
+            const opened = await this.openDataRepository(content, owner, repo, mayCreateRepository);
+            if (opened.state === 'open') {
+                await this.writeRepositoryContent(content, copy, opened.clone);
+            }
+            return opened;
+        });
+        if (state !== 'absent') {
+            return state === 'open';
+        }
+
+        const created = await this.createDataRepository(content, owner, repo);
+        if (!created) {
+            return false;
+        }
+        const createdCopy = { providerId, owner: created.owner, repo: created.name };
+        await inTurnOnSharedCheckout(createdCopy, async () => {
+            const clone = await cloneFreshRepository(
+                this.gitFacade,
+                {
+                    owner: created.owner,
+                    repo: created.name,
+                    committer,
+                    ...gitOptions,
+                    workId: work.id,
+                },
+                this.logger,
+            );
+            await this.writeRepositoryContent(content, createdCopy, clone);
+        });
+        return true;
+    }
+
+    /**
+     * Writes the content into the clone `dest`, then commits and pushes it. A push refused because
+     * somebody pushed after the pull, such as another process from a copy of its own, is tried once
+     * more with the content written again on top of theirs. Content that can't be pushed is taken
+     * back: the next save would otherwise publish what the person was told is missing.
+     */
+    private async writeRepositoryContent(
+        content: ContentImport,
+        { providerId, owner, repo }: SharedCheckout,
+        dest: string,
+    ): Promise<void> {
+        const { committer, gitOptions } = content;
+        const dir = this.withUsableSlugs(content.dir, content.result);
+        try {
+            await commitAndPushChange(this.gitFacade, {
+                provider: providerId,
+                owner,
+                repo,
+                dir: dest,
+                committer,
+                gitOptions,
+                writeAndStage: (touched) => this.writeAndStageContent(dir, dest, touched),
+                commitMessage: () => importCommitMessage(content.dir),
+            });
+        } catch (error) {
+            if (!(error instanceof NothingToImportError)) {
+                throw error;
+            }
+            // The files match a commit that never left the copy, as an import cut off before its
+            // push leaves one: it still has to reach the repository.
+            const hasUnsent = await hasUnsentCommit(this.gitFacade, providerId, dest);
+            if (hasUnsent) {
+                await this.gitFacade.push({ dir: dest }, gitOptions);
+            }
+        }
+    }
+
+    /**
+     * `dir` without the items and comparisons whose slug can't name a folder, each with a warning.
+     *
+     * Security: the slug becomes a directory/file name on disk via path.join with no confinement,
+     * so reject any slug with traversal/illegal chars to prevent writing outside the cloned data
+     * repo (path traversal). Legitimate exports always carry a canonical slug, so this is a no-op
+     * for valid input.
+     */
+    private withUsableSlugs(dir: ExportedWork, result: ImportResult): ExportedWork {
+        const items = dir.items?.filter((item) => {
+            const isUsable = !item.slug || SLUG_PATTERN.test(item.slug);
+            if (!isUsable) {
+                result.warnings.push(
+                    `Skipped item with invalid slug "${item.slug}" in work "${dir.slug}"`,
+                );
+            }
+            return isUsable;
+        });
+        const comparisons = dir.comparisons?.filter((comparison) => {
+            const isUsable = SLUG_PATTERN.test(comparison.slug);
+            if (!isUsable) {
+                result.warnings.push(
+                    `Skipped comparison with invalid slug "${comparison.slug}" in work "${dir.slug}"`,
+                );
+            }
+            return isUsable;
+        });
+        return { ...dir, items, comparisons };
+    }
+
+    /** Writes the content into the clone `dest` and stages it, each file it writes in `touched`. */
+    private async writeAndStageContent(
+        dir: ExportedWork,
+        dest: string,
+        touched: string[],
+    ): Promise<void> {
+        const data = await DataRepository.create(dest);
+        await data.ensureWorksExist();
+
+        await writeSettings(data, dir, touched);
+        await writeLists(data, dir, touched);
+        await writeItems(data, dir, touched);
+        await writeComparisons(data, dir, touched);
+
+        const changes = await this.gitFacade.getStatus(dir.gitProvider, dest);
+        const hasChanged = changes.some((change) => isUnderAny(change.path, touched));
+        if (!hasChanged) {
+            throw new NothingToImportError();
+        }
+        await this.gitFacade.addAll(dir.gitProvider, dest, { paths: touched });
+    }
+}
+
+/** The repository holds the content already: there is nothing to commit. */
+class NothingToImportError extends Error {}
+
+/** Whether `file` is one of `places` or lies in one of them, all named as git names its paths. */
+function isUnderAny(file: string, places: readonly string[]): boolean {
+    return places.some((place) => file === place || file.startsWith(`${place}/`));
+}
+
+async function writeSettings(
+    data: DataRepository,
+    dir: ExportedWork,
+    touched: string[],
+): Promise<void> {
+    if (hasSiteConfig(dir)) {
+        touched.push(data.getConfigFile());
+        await data.writeConfig(dir.siteConfig as any);
+    }
+    if (hasMarkdownTemplate(dir)) {
+        touched.push(...data.getMarkdownTemplateFiles());
+        await data.writeMarkdownTemplate(
+            dir.markdownTemplate?.header || '',
+            dir.markdownTemplate?.footer || '',
+        );
+    }
+}
+
+async function writeLists(
+    data: DataRepository,
+    dir: ExportedWork,
+    touched: string[],
+): Promise<void> {
+    if (dir.categories && dir.categories.length > 0) {
+        touched.push(data.getListFile('categories'));
+        await data.writeCategories(dir.categories as any);
+    }
+    if (dir.tags && dir.tags.length > 0) {
+        touched.push(data.getListFile('tags'));
+        await data.writeTags(dir.tags as any);
+    }
+    if (dir.collections && dir.collections.length > 0) {
+        touched.push(data.getListFile('collections'));
+        await data.writeCollections(dir.collections as any);
+    }
+}
+
+async function writeItems(
+    data: DataRepository,
+    dir: ExportedWork,
+    touched: string[],
+): Promise<void> {
+    for (const exported of dir.items ?? []) {
+        const item = exported as ItemData;
+        touched.push(data.getItemFolder(item.slug));
+        // The article goes to the yml and to <slug>.md, as the generator and
+        // a submitted item write it.
+        await data.createItemDir(item);
+        await data.writeItem(item);
+        if (item.markdown) {
+            await data.writeItemMarkdown(item, item.markdown);
+        }
+    }
+}
+
+async function writeComparisons(
+    data: DataRepository,
+    dir: ExportedWork,
+    touched: string[],
+): Promise<void> {
+    for (const comparison of dir.comparisons ?? []) {
+        touched.push(data.getComparisonFolder(comparison.slug));
+        const { markdown, ...comparisonData } = comparison;
+        await data.writeComparison(comparisonData as any);
+        if (markdown) {
+            await data.writeComparisonMarkdown(comparison.slug, markdown);
+        }
+    }
+}
+
+function importCommitMessage(dir: ExportedWork): string {
+    const parts: string[] = [];
+    if (dir.items && dir.items.length > 0) {
+        parts.push(`${dir.items.length} items`);
+    }
+    if (dir.comparisons && dir.comparisons.length > 0) {
+        parts.push(`${dir.comparisons.length} comparisons`);
+    }
+    if (hasSiteConfig(dir)) {
+        parts.push('site config');
+    }
+    if (hasMarkdownTemplate(dir)) {
+        parts.push('markdown template');
+    }
+    return `import: restore ${parts.join(', ')} from account export`;
+}
+
+type DataRepositoryPresence = 'absent' | 'present' | 'unknown' | 'no-git-account';
+
+/** What the import check tells about repositories before anything is applied. */
+interface RepositoryForecast {
+    toCreate: ImportRepositoryToCreate[];
+    withoutGitAccount: string[];
+}
+
+/** The connected Git login of each provider; a provider without a connected account apart. */
+interface GitLogins {
+    byProvider: Map<string, string>;
+    withoutAccount: Set<string>;
+}
+
+/** A Work of the file for which the import could create a data repository. */
+interface RepositoryCandidate {
+    dir: ExportedWork;
+    /** The short name of the Work the import writes into. */
+    workSlug: string;
+    /** The owner the import looks the repository up under. */
+    owner: string;
+    onStrategy?: 'overwrite' | 'rename';
+    isOrganization?: boolean;
+}
+
+function countSlugs(works: Work[]): Map<string, number> {
+    const counts = new Map<string, number>();
+    for (const work of works) {
+        counts.set(work.slug, (counts.get(work.slug) ?? 0) + 1);
+    }
+    return counts;
+}
+
+/** One Work's content on its way into its data repository. */
+interface ContentImport {
+    work: Work;
+    dir: ExportedWork;
+    user: User;
+    committer: GitCommitter;
+    gitOptions: { userId: string; providerId: string };
+    result: ImportResult;
+}
+
+/** What the import finds when it opens the data repository it writes a Work's content into. */
+type OpenedRepository =
+    { state: 'open'; clone: string } | { state: 'absent' } | { state: 'left out' };
+
+/** What the import knows about the Work whose content it writes. */
+interface ContentTarget {
+    /** Its data repository may be created: the import made it now, or its content never arrived. */
+    mayCreateRepository: boolean;
+    /** `Work.importedFromOwner` as stored, which no default read loads. */
+    importedFromOwner: string | null;
+}
+
+/** What `findEarlierWork` found for one entry of the file. */
+interface EarlierWork {
+    work: Work | null;
+    others: Work[];
+    sameNamed: Work | null;
+}
+
+/** `owner/slug`, or the slug alone for a Work that stores no owner. */
+function nameWithOwner(work: Work): string {
+    if (!work.owner) {
+        return work.slug;
+    }
+    return `${work.owner}/${work.slug}`;
+}
+
+function ambiguousEarlierWorkWarning(slug: string, earlier: EarlierWork): string {
+    const candidates = [earlier.work, ...earlier.others].filter((work) => work !== null);
+    const names = candidates.map(nameWithOwner).join(', ');
+    return `"${slug}" was not overwritten: an earlier import made more than one of your Works from it (${names}). Choose "Import with new slug" to import it as another Work.`;
+}
+
+/** A create call answers an id only for a repository it made; one it found has none. */
+function wasCreatedNow(repository: GitRepository): boolean {
+    return typeof repository.id === 'string' && repository.id.trim().length > 0;
+}
+
+function sharedNameReason(slug: string): string {
+    return `another of your Works has the short name "${slug}", so no data repository was created for this one. Import the file again and choose "Import with new slug" for it.`;
+}
+
+/** The Work's repository content did not arrive; `reason` says why and what to do next. */
+function leaveContentOut(result: ImportResult, slug: string, reason: string): void {
+    result.warnings.push(
+        `The content of work "${slug}" is in your file but not in a repository yet: ${reason}`,
+    );
+    (result.worksWithoutContent ??= []).push(slug);
 }

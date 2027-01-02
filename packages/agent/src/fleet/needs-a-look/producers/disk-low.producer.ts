@@ -4,6 +4,7 @@ import {
     fleetNodeDiskLowInput,
     type FleetNodeView,
     type NeedsALookItem,
+    type NeedsALookMessage,
 } from '@ever-works/contracts';
 import type { NeedsALookContext, NeedsALookProducer } from '../needs-a-look.producer';
 import {
@@ -13,6 +14,17 @@ import {
     isOfflineNow,
     reportingNodes,
 } from './health-producer.shared';
+
+function diskLowMessage(
+    severity: 'critical' | 'warn',
+    freeBytes: number,
+    floorBytes: number | null | undefined,
+    percent: number | undefined,
+): NeedsALookMessage | undefined {
+    if (severity !== 'critical') return { code: 'disk-low', facts: { freeBytes, percent } };
+    if (typeof floorBytes !== 'number') return undefined;
+    return { code: 'disk-critical', facts: { freeBytes, floorBytes, percent } };
+}
 
 /**
  * `disk-low` (FR-12, spec S5) — free disk at or below the node's own floor
@@ -60,6 +72,12 @@ export function diskLowItems(
                 severity === 'critical'
                     ? 'Below its floor the node refuses new work. Free up space on the workspace volume.'
                     : 'Less than a tenth of the workspace volume is free.',
+            message: diskLowMessage(
+                severity,
+                input.freeBytes,
+                input.floorBytes,
+                percent ?? undefined,
+            ),
             action: { label: 'Open', route: computerRoute(node.id) },
             since: firstInstant(
                 context.now,

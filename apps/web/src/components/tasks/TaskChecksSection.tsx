@@ -7,6 +7,7 @@ import type { TaskAcceptanceCheck, TaskCheckResult } from '@ever-works/contracts
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import type { Task } from '@/lib/api/tasks';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
 import { updateTaskAction } from '@/app/actions/tasks';
@@ -15,7 +16,10 @@ import { ChecksEditor } from './ChecksEditor';
 import {
     acceptanceChecksForSave,
     acceptanceChecksSaveProblem,
+    readableChecks,
+    type EditedAcceptanceCheck,
 } from '@/lib/tasks/acceptance-checks-for-save.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Quality gates (Wave 3 M6) — the Task-detail "Checks" section.
@@ -58,24 +62,28 @@ export function countFailedRequired(
     ).length;
 }
 
-function formatDuration(ms: number): string {
+function formatDuration(ms: number, unitText: DurationUnitText): string {
     if (!Number.isFinite(ms) || ms < 0) return '—';
-    if (ms < 1000) return `${Math.round(ms)}ms`;
+    if (ms < 1000) return unitText(ms, 'millisecond');
     const seconds = ms / 1000;
-    if (seconds < 60) return `${seconds.toFixed(1)}s`;
+    if (seconds < 60) return unitText(seconds, 'second', { fraction: 1 });
     const minutes = Math.floor(seconds / 60);
-    return `${minutes}m ${Math.round(seconds % 60)}s`;
+    return `${unitText(minutes, 'minute')} ${unitText(seconds % 60, 'second')}`;
 }
 
 function CheckRow({
     check,
     result,
+    resultKnown,
 }: {
     check: TaskAcceptanceCheck;
     result: TaskCheckResult | null;
+    /** The runs are the owner's: without them, a check without a result may still have run. */
+    resultKnown: boolean;
 }) {
     const t = useTranslations('dashboard.tasksPage.checks');
     const tEditor = useTranslations('dashboard.tasksPage.checksEditor');
+    const unitText = useDurationUnitText();
     const [logOpen, setLogOpen] = useState(false);
     const hasLog = Boolean(result?.logTail);
 
@@ -96,13 +104,16 @@ function CheckRow({
                         {logOpen ? (
                             <ChevronDown className="w-3.5 h-3.5" />
                         ) : (
-                            <ChevronRight className="w-3.5 h-3.5" />
+                            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                         )}
                     </button>
                 ) : (
                     <span className="w-3.5 shrink-0" aria-hidden="true" />
                 )}
-                <span className="text-xs font-medium text-text dark:text-text-dark truncate">
+                <span
+                    dir="auto"
+                    className="text-xs font-medium text-text dark:text-text-dark truncate"
+                >
                     {check.name || check.id}
                 </span>
                 <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted shrink-0">
@@ -121,7 +132,7 @@ function CheckRow({
                                 // narrow Task view, so the exit code and duration stay visible
                                 // (CodeRabbit on #3045). Every other label keeps its single word.
                                 result.status === 'error' && result.reason === 'missingTool'
-                                    ? 'min-w-0 break-words text-right normal-case tracking-normal'
+                                    ? 'min-w-0 break-words text-end normal-case tracking-normal'
                                     : 'shrink-0',
                                 RESULT_TONES[result.status] ?? 'text-text-muted',
                             )}
@@ -135,11 +146,13 @@ function CheckRow({
                             {t('exit', { code: result.exitCode ?? '—' })}
                         </span>
                         <span className="text-[10px] font-mono text-text-muted shrink-0">
-                            {formatDuration(result.durationMs)}
+                            {formatDuration(result.durationMs, unitText)}
                         </span>
                     </>
                 ) : (
-                    <span className="text-[10px] text-text-muted shrink-0">{t('notRun')}</span>
+                    resultKnown && (
+                        <span className="text-[10px] text-text-muted shrink-0">{t('notRun')}</span>
+                    )
                 )}
             </div>
             {hasLog && logOpen && (
@@ -157,19 +170,23 @@ function CheckRow({
 export function TaskChecksSection({
     task,
     initialGateRun,
+    isOwner = true,
 }: {
     task: Task;
     /** Latest AgentRun for this Task (gate columns included) — server-fetched. */
     initialGateRun: AgentRunSession | null;
+    /** The API takes a change of the checks from the Task's owner only. */
+    isOwner?: boolean;
 }) {
     const t = useTranslations('dashboard.tasksPage.checks');
     const tEditor = useTranslations('dashboard.tasksPage.checksEditor');
+    const tNumbers = useTranslations('dashboard.plugins');
     const [editing, setEditing] = useState(false);
     const [declaredChecks, setDeclaredChecks] = useState<TaskAcceptanceCheck[] | null>(
         task.acceptanceChecks ?? null,
     );
     const [maxAttempts, setMaxAttempts] = useState<number | null>(task.maxGateAttempts ?? null);
-    const [draftChecks, setDraftChecks] = useState<TaskAcceptanceCheck[]>([]);
+    const [draftChecks, setDraftChecks] = useState<EditedAcceptanceCheck[]>([]);
     const [draftMaxAttempts, setDraftMaxAttempts] = useState<string>('inherit');
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
@@ -194,7 +211,12 @@ export function TaskChecksSection({
         // Rows the API would refuse (no command, blank name, a too-long id,
         // timeout 0) are fixed or dropped here; too many checks or a too-long
         // command are the user's to fix, so say which instead of a generic 400.
-        const rows = acceptanceChecksForSave(draftChecks);
+        const checks = readableChecks(draftChecks);
+        if (!checks) {
+            setError(tNumbers('wholeNumbersNeeded', { fields: tEditor('timeout') }));
+            return;
+        }
+        const rows = acceptanceChecksForSave(checks);
         const problem = acceptanceChecksSaveProblem(rows);
         if (problem) {
             setError(tEditor(problem.reason, { ...problem }));
@@ -213,7 +235,7 @@ export function TaskChecksSection({
                     setMaxAttempts(updated.maxGateAttempts ?? null);
                     setEditing(false);
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('saveError'));
+                    setError(readableErrorMessage(err, t('saveError')));
                 }
             })();
         });
@@ -247,7 +269,7 @@ export function TaskChecksSection({
                         </span>
                     )}
                 </div>
-                {!editing && (
+                {isOwner && !editing && (
                     <Button
                         type="button"
                         variant="ghost"
@@ -270,7 +292,7 @@ export function TaskChecksSection({
                         disabled={pending}
                         testIdPrefix="task-checks-editor"
                     />
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                         <label className="flex items-center gap-2 text-xs text-text-secondary dark:text-text-secondary-dark">
                             {t('maxAttempts')}
                             <Select
@@ -324,6 +346,7 @@ export function TaskChecksSection({
                             key={check.id}
                             check={check}
                             result={resultsById.get(check.id) ?? null}
+                            resultKnown={isOwner || run !== null}
                         />
                     ))}
                 </ul>

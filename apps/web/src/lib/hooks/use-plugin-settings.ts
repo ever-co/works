@@ -15,6 +15,10 @@ import {
     validateRequiredSettings,
     sanitizeSettingsForSave,
 } from '@ever-works/plugin/api';
+import { isPluginLoadFailure, PluginSaveError } from '@/lib/plugin-save-error';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { holdsUnreadableNumber } from '@/lib/utils/unreadable-number';
+import { choiceLabel } from '@/components/plugins/form/utils';
 
 interface UsePluginSettingsOptions {
     schema: PluginSettingsSchema | undefined;
@@ -34,6 +38,10 @@ interface UsePluginSettingsOptions {
     /** Identifies validation context: 'user' scope requires all required fields,
      *  'work' scope allows inheritance from fallbackSettings */
     scope: 'user' | 'work';
+}
+
+function joinMessages(errors: readonly { message: string }[]): string {
+    return errors.map((error) => error.message).join('. ');
 }
 
 /** Stable empty object to avoid re-renders when initialSettings is undefined */
@@ -152,9 +160,19 @@ export function usePluginSettings({
         setSaveMessage(null);
     }, []);
 
-    const validateConstraints = useCallback((): string[] => {
+    const validateConstraints = useCallback(() => {
         const allValues = { ...settings, ...secretSettings };
-        return validateSettingsConstraints(allValues, visibleProperties).map((e) => e.message);
+        return validateSettingsConstraints(allValues, visibleProperties, {
+            nameChoice: choiceLabel,
+        });
+    }, [settings, secretSettings, visibleProperties]);
+
+    /** The fields that hold a number nobody can read yet, such as an unanswered `1.234`. */
+    const unreadableNumbers = useCallback((): string[] => {
+        const allValues = { ...settings, ...secretSettings };
+        return Object.entries(visibleProperties)
+            .filter(([key]) => holdsUnreadableNumber(allValues[key]))
+            .map(([key, property]) => property.title || key);
     }, [settings, secretSettings, visibleProperties]);
 
     const handleSave = useCallback(async () => {
@@ -164,9 +182,17 @@ export function usePluginSettings({
             return;
         }
 
+        const unreadableFields = unreadableNumbers();
+        if (unreadableFields.length > 0) {
+            setValidationError(t('invalidNumbers', { fields: unreadableFields.join(', ') }));
+            return;
+        }
+
         const constraintErrors = validateConstraints();
-        if (constraintErrors.length > 0) {
-            setValidationError(constraintErrors.join('. '));
+        // The API keeps a stored value that the schema refuses by now, so only a changed one stops the save.
+        const changedErrors = constraintErrors.filter((e) => modifiedFields.has(e.field));
+        if (changedErrors.length > 0) {
+            setValidationError(joinMessages(changedErrors));
             return;
         }
 
@@ -255,12 +281,23 @@ export function usePluginSettings({
             // Security: log full error server-side only; never expose raw exception messages
             // (which may contain internal hostnames, DB URLs, stack traces) to the client.
             console.error('Failed to save settings:', error);
-            setValidationError(t('saveError'));
+            if (isPluginLoadFailure(error)) {
+                setValidationError(t('notSavedCouldNotLoad'));
+                return;
+            }
+            if (error instanceof PluginSaveError && error.isLostAnswer) {
+                setValidationError(readableErrorMessage(error, t('saveError')));
+                return;
+            }
+            // Some plugins check their stored values too, so an unchanged one can be the reason.
+            const storedErrors = joinMessages(constraintErrors);
+            setValidationError(`${t('saveError')} ${storedErrors}`.trim());
         } finally {
             setIsSaving(false);
         }
     }, [
         validateRequiredFields,
+        unreadableNumbers,
         validateConstraints,
         settings,
         secretSettings,

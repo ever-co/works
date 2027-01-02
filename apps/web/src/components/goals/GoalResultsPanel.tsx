@@ -1,10 +1,10 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { GoalSession } from '@/lib/api/goals';
-import { formatDateTime } from './goal-ui';
 import { formatCents } from './goal-loop-ui';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 
 /**
  * Autonomy layer — the Results tab: the latest session's summary.
@@ -17,6 +17,8 @@ import { formatCents } from './goal-loop-ui';
  */
 export function GoalResultsPanel({ sessions }: { sessions: GoalSession[] }) {
     const t = useTranslations('dashboard.goalDetail.results');
+    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
 
     // Sessions arrive oldest-first (creation order); the newest one that
     // actually produced a summary is what "latest result" means. A newer
@@ -44,19 +46,22 @@ export function GoalResultsPanel({ sessions }: { sessions: GoalSession[] }) {
                 </h2>
                 <div className="flex flex-wrap items-center gap-3 text-[11px] text-text-muted dark:text-text-muted-dark">
                     {latest.finishedAt ? (
-                        <time dateTime={latest.finishedAt} suppressHydrationWarning>
-                            {formatDateTime(latest.finishedAt)}
+                        <time dateTime={latest.finishedAt}>
+                            {dateTimeText(latest.finishedAt, DAY_AND_TIME)}
                         </time>
                     ) : null}
                     <span>
-                        {t('cost')}: {formatCents(latest.costCents)}
+                        {t('cost')}: {formatCents(latest.costCents, locale)}
                     </span>
                     <Link href={`/tasks/${latest.taskId}`} className="text-info hover:underline">
                         {latest.taskSlug}
                     </Link>
                 </div>
             </div>
-            <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark">
+            <pre
+                dir="auto"
+                className="mt-3 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark"
+            >
                 {latest.summary}
             </pre>
         </section>

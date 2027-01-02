@@ -23,6 +23,8 @@
  */
 
 import { useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
+import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 
 interface AllowlistEntry {
     id: string;
@@ -38,100 +40,80 @@ interface Props {
     readonly initial: ReadonlyArray<AllowlistEntry>;
 }
 
-async function postJson<T>(
-    method: 'POST' | 'PATCH' | 'DELETE',
-    url: string,
-    body?: unknown,
-): Promise<T> {
-    const res = await fetch(url, {
+function send(method: 'POST' | 'PATCH' | 'DELETE', url: string, body?: unknown): Promise<Response> {
+    return fetch(url, {
         method,
         headers: body ? { 'content-type': 'application/json' } : undefined,
         body: body ? JSON.stringify(body) : undefined,
         credentials: 'include',
     });
-    if (!res.ok) {
-        let message = `${method} ${url} failed with ${res.status}`;
-        try {
-            const j = (await res.json()) as { message?: string };
-            if (j?.message) message = j.message;
-        } catch {
-            /* body not JSON */
-        }
-        throw new Error(message);
-    }
-    if (res.status === 204) return undefined as never;
-    return (await res.json()) as T;
 }
 
 export function AllowlistManager({ initial }: Props) {
+    const t = useTranslations('dashboard.adminPluginAllowlist');
     const [entries, setEntries] = useState<AllowlistEntry[]>([...initial]);
     const [packageName, setPackageName] = useState('');
     const [versionRange, setVersionRange] = useState('');
     const [source, setSource] = useState<'npm' | 'github-packages'>('npm');
     const [error, setError] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
+    const failedAnswerText = useFailedAnswerText();
+
+    /** Sends one change, then shows it in the list, or says why it was refused. */
+    function change(request: () => Promise<Response>, show: (answer: Response) => Promise<void>) {
+        const texts = { fallback: t('changeFailed') };
+        setError(null);
+        startTransition(async () => {
+            try {
+                const answer = await request();
+                if (answer.ok) {
+                    await show(answer);
+                    return;
+                }
+                const body: unknown = await answer.json().catch(() => null);
+                setError(failedAnswerText({ status: answer.status, body }, texts));
+            } catch (err) {
+                setError(failedAnswerText(answerOfThrownError(err), texts));
+            }
+        });
+    }
 
     function addEntry(e: React.FormEvent) {
         e.preventDefault();
         setError(null);
         if (!packageName || !versionRange) {
-            setError('packageName and versionRange are required.');
+            setError(t('required'));
             return;
         }
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const created = await postJson<AllowlistEntry>(
-                        'POST',
-                        '/api/admin/plugins/allowlist',
-                        {
-                            packageName,
-                            versionRange,
-                            source,
-                            enabled: true,
-                        },
-                    );
-                    setEntries((rows) => [created, ...rows]);
-                    setPackageName('');
-                    setVersionRange('');
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : String(err));
-                }
-            })();
-        });
+        const entry = { packageName, versionRange, source, enabled: true };
+        change(
+            () => send('POST', '/api/admin/plugins/allowlist', entry),
+            async (answer) => {
+                const created = (await answer.json()) as AllowlistEntry;
+                setEntries((rows) => [created, ...rows]);
+                setPackageName('');
+                setVersionRange('');
+            },
+        );
     }
 
     function toggleEnabled(row: AllowlistEntry) {
-        setError(null);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const next = await postJson<AllowlistEntry>(
-                        'PATCH',
-                        `/api/admin/plugins/allowlist/${row.id}`,
-                        { enabled: !row.enabled },
-                    );
-                    setEntries((rows) => rows.map((r) => (r.id === row.id ? next : r)));
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : String(err));
-                }
-            })();
-        });
+        change(
+            () =>
+                send('PATCH', `/api/admin/plugins/allowlist/${row.id}`, { enabled: !row.enabled }),
+            async (answer) => {
+                const next = (await answer.json()) as AllowlistEntry;
+                setEntries((rows) => rows.map((r) => (r.id === row.id ? next : r)));
+            },
+        );
     }
 
     function remove(row: AllowlistEntry) {
-        if (!confirm(`Remove "${row.packageName}" from the allowlist?`)) return;
-        setError(null);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    await postJson<void>('DELETE', `/api/admin/plugins/allowlist/${row.id}`);
-                    setEntries((rows) => rows.filter((r) => r.id !== row.id));
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : String(err));
-                }
-            })();
-        });
+        if (!confirm(t('confirmRemove', { name: row.packageName }))) return;
+        change(
+            () => send('DELETE', `/api/admin/plugins/allowlist/${row.id}`),
+            async () => setEntries((rows) => rows.filter((r) => r.id !== row.id)),
+        );
     }
 
     return (
@@ -140,28 +122,30 @@ export function AllowlistManager({ initial }: Props) {
                 onSubmit={addEntry}
                 className="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900"
             >
-                <h2 className="mb-3 text-base font-medium">Add package</h2>
+                <h2 className="mb-3 text-base font-medium">{t('addTitle')}</h2>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <label className="text-sm">
-                        Package name
+                        {t('packageName')}
                         <input
                             value={packageName}
                             onChange={(e) => setPackageName(e.target.value)}
+                            dir="ltr"
                             placeholder="@some-vendor/cool-plugin"
                             className="mt-1 w-full rounded border border-gray-300 px-2 py-1 dark:border-gray-600 dark:bg-gray-800"
                         />
                     </label>
                     <label className="text-sm">
-                        Version range
+                        {t('versionRange')}
                         <input
                             value={versionRange}
                             onChange={(e) => setVersionRange(e.target.value)}
+                            dir="ltr"
                             placeholder="^2.0.0"
                             className="mt-1 w-full rounded border border-gray-300 px-2 py-1 dark:border-gray-600 dark:bg-gray-800"
                         />
                     </label>
                     <label className="text-sm">
-                        Source
+                        {t('source')}
                         <select
                             value={source}
                             onChange={(e) => setSource(e.target.value as 'npm' | 'github-packages')}
@@ -178,69 +162,78 @@ export function AllowlistManager({ initial }: Props) {
                         disabled={pending}
                         className="rounded bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-black disabled:opacity-50 dark:bg-white dark:text-gray-900"
                     >
-                        {pending ? 'Saving…' : 'Add to allowlist'}
+                        {pending ? t('saving') : t('submit')}
                     </button>
                 </div>
             </form>
 
             {error ? (
-                <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-700 dark:bg-red-900/30 dark:text-red-200">
+                <div
+                    role="alert"
+                    className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-700 dark:bg-red-900/30 dark:text-red-200"
+                >
                     {error}
                 </div>
             ) : null}
 
-            <table className="w-full divide-y divide-gray-200 text-left text-sm dark:divide-gray-700">
-                <thead className="text-xs uppercase text-gray-500 dark:text-gray-400">
-                    <tr>
-                        <th className="py-2">Package</th>
-                        <th className="py-2">Version range</th>
-                        <th className="py-2">Source</th>
-                        <th className="py-2">Enabled</th>
-                        <th className="py-2 text-right">Actions</th>
-                    </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                    {entries.length === 0 ? (
+            <div className="overflow-x-auto">
+                <table className="w-full divide-y divide-gray-200 text-start text-sm dark:divide-gray-700">
+                    <thead className="text-xs uppercase text-gray-500 dark:text-gray-400">
                         <tr>
-                            <td colSpan={5} className="py-8 text-center text-gray-500">
-                                No allowlist entries yet. Add a package above.
-                            </td>
+                            <th className="py-2 pe-4">{t('package')}</th>
+                            <th className="py-2 pe-4">{t('versionRange')}</th>
+                            <th className="py-2 pe-4">{t('source')}</th>
+                            <th className="py-2 pe-4">{t('enabled')}</th>
+                            <th className="py-2 text-end">{t('actions')}</th>
                         </tr>
-                    ) : (
-                        entries.map((row) => (
-                            <tr key={row.id}>
-                                <td className="py-2 font-mono text-xs">{row.packageName}</td>
-                                <td className="py-2 font-mono text-xs">{row.versionRange}</td>
-                                <td className="py-2">{row.source}</td>
-                                <td className="py-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => toggleEnabled(row)}
-                                        disabled={pending}
-                                        className={`rounded px-2 py-0.5 text-xs ${
-                                            row.enabled
-                                                ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200'
-                                                : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
-                                        }`}
-                                    >
-                                        {row.enabled ? 'Enabled' : 'Disabled'}
-                                    </button>
-                                </td>
-                                <td className="py-2 text-right">
-                                    <button
-                                        type="button"
-                                        onClick={() => remove(row)}
-                                        disabled={pending}
-                                        className="text-xs text-red-700 hover:underline dark:text-red-300"
-                                    >
-                                        Remove
-                                    </button>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                        {entries.length === 0 ? (
+                            <tr>
+                                <td colSpan={5} className="py-8 text-center text-gray-500">
+                                    {t('empty')}
                                 </td>
                             </tr>
-                        ))
-                    )}
-                </tbody>
-            </table>
+                        ) : (
+                            entries.map((row) => (
+                                <tr key={row.id}>
+                                    <td className="py-2 pe-4 font-mono text-xs">
+                                        <bdi dir="ltr">{row.packageName}</bdi>
+                                    </td>
+                                    <td className="py-2 pe-4 font-mono text-xs">
+                                        <bdi dir="ltr">{row.versionRange}</bdi>
+                                    </td>
+                                    <td className="py-2 pe-4">{row.source}</td>
+                                    <td className="py-2 pe-4">
+                                        <button
+                                            type="button"
+                                            onClick={() => toggleEnabled(row)}
+                                            disabled={pending}
+                                            className={`rounded px-2 py-0.5 text-xs ${
+                                                row.enabled
+                                                    ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200'
+                                                    : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
+                                            }`}
+                                        >
+                                            {row.enabled ? t('enabled') : t('disabled')}
+                                        </button>
+                                    </td>
+                                    <td className="py-2 text-end">
+                                        <button
+                                            type="button"
+                                            onClick={() => remove(row)}
+                                            disabled={pending}
+                                            className="text-xs text-red-700 hover:underline dark:text-red-300"
+                                        >
+                                            {t('remove')}
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))
+                        )}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }

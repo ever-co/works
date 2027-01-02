@@ -10,10 +10,16 @@ import type { Goal } from '@/lib/api/goals';
  * section would stay live; these assertions are what notices.
  */
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
-        vars ? `${key}:${JSON.stringify(vars)}` : key,
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en' });
+    return {
+        useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
+            vars ? `${key}:${JSON.stringify(vars)}` : key,
+        useLocale: () => 'en',
+        useFormatter: () => format,
+    };
+});
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
@@ -58,6 +64,8 @@ vi.mock('@/components/work-agent', () => ({
     StatusPill: ({ status }: { status: string }) => <span>{status}</span>,
 }));
 
+import { toast } from 'sonner';
+import { evaluateGoalNowAction } from './actions';
 import { GoalDetailClient } from './GoalDetailClient';
 
 function goal(overrides: Partial<Goal> = {}): Goal {
@@ -115,6 +123,14 @@ describe('GoalDetailClient — a Goal shared with the viewer is read-only', () =
         expect(screen.queryByText('actions.edit')).toBeNull();
     });
 
+    it('lets the owner buttons take a second line instead of widening a narrow page', () => {
+        renderPage();
+        const buttons = screen.getByTestId('goal-edit-button').parentElement;
+        expect(buttons).toHaveClass('flex-wrap');
+        expect(buttons).not.toHaveClass('shrink-0');
+        expect(buttons?.closest('.wrap-break-word')).not.toBeNull();
+    });
+
     it('disables the Definition of Done controls', () => {
         renderPage(false);
         expect(screen.getByTestId('goal-dod-edit').matches(':disabled')).toBe(true);
@@ -140,5 +156,95 @@ describe('GoalDetailClient — a Goal shared with the viewer is read-only', () =
         await openProgressTab();
         expect(screen.getByTestId('goal-detail-work-select').matches(':disabled')).toBe(false);
         expect(screen.getByTestId('goal-detail-outcome-select').matches(':disabled')).toBe(false);
+    });
+});
+
+describe('GoalDetailClient — a Goal that measures its Work', () => {
+    const campaignGoal = goal({
+        goalKind: 'metric',
+        metricSource: {
+            pluginId: 'work-metrics',
+            metricId: 'conversions',
+            params: { workId: 'w1' },
+        },
+        comparator: 'gte',
+        targetValue: 25,
+        unit: 'demos',
+        currentValue: null,
+        baselineValue: null,
+    });
+    const source = {
+        state: 'ready' as const,
+        workId: 'w1',
+        providerName: 'Site analytics',
+        supportedWindows: ['day', 'week', 'month'],
+    };
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        getWorks.mockResolvedValue({ success: true, works: [], total: 0 });
+    });
+
+    function renderCampaignGoal() {
+        render(
+            <GoalDetailClient
+                goal={campaignGoal}
+                samples={[]}
+                events={[]}
+                sessions={[]}
+                metricSource={source}
+            />,
+        );
+    }
+
+    it('names the number and the plugin that counts it instead of internal ids', async () => {
+        renderCampaignGoal();
+        await openProgressTab();
+
+        expect(screen.getByText('workMetrics.source')).toBeTruthy();
+        expect(screen.getByText('Site analytics')).toBeTruthy();
+        expect(screen.getByText('conversions')).toBeTruthy();
+        expect(screen.queryByText('work-metrics')).toBeNull();
+    });
+
+    it('says what is missing when Evaluate now can read no number', async () => {
+        vi.mocked(evaluateGoalNowAction).mockResolvedValue({ problem: 'analyticsNotConnected' });
+        renderCampaignGoal();
+
+        fireEvent.click(screen.getByText('actions.evaluateNow'));
+
+        await waitFor(() =>
+            expect(toast.error).toHaveBeenCalledWith('workMetrics.analyticsNotConnected.title'),
+        );
+        expect(toast.success).not.toHaveBeenCalled();
+    });
+});
+
+describe('GoalDetailClient — a check that failed', () => {
+    const measured = goal({
+        goalKind: 'metric',
+        metricSource: { pluginId: 'shop-metrics', metricId: 'orders' },
+        lastCheckError: null,
+    } as Partial<Goal>);
+    const pageOf = (shown: Goal) => (
+        <GoalDetailClient goal={shown} samples={[]} events={[]} sessions={[]} />
+    );
+
+    it('is shown as soon as the page is loaded again, and gone after a good one', async () => {
+        const failed = { ...measured, lastCheckError: 'keyRefused' as const, failedChecks: 1 };
+        const page = render(pageOf(measured));
+        expect(screen.queryByTestId('goal-check-notice')).toBeNull();
+
+        page.rerender(pageOf(failed));
+        expect(screen.getByTestId('goal-check-notice').textContent).toContain(
+            'check.reasons.keyRefused',
+        );
+
+        vi.mocked(evaluateGoalNowAction).mockResolvedValue({
+            entry: { goalId: measured.id, outcome: 'evaluated', value: 42 },
+            goal: measured,
+        });
+        fireEvent.click(screen.getByText('actions.evaluateNow'));
+        await waitFor(() => expect(screen.queryByTestId('goal-check-notice')).toBeNull());
     });
 });

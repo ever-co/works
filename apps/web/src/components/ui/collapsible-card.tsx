@@ -44,12 +44,12 @@ export function CollapsibleCard({
                 <button
                     type="button"
                     onClick={() => setIsExpanded(!isExpanded)}
-                    className="flex-1 flex items-center gap-3 text-left min-w-0 py-4 pl-5 pr-2"
+                    className="flex-1 flex items-center gap-3 text-start min-w-0 py-4 ps-5 pe-2"
                 >
                     <ChevronDown
                         className={cn(
                             'w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 transition-transform duration-200',
-                            !isExpanded && '-rotate-90',
+                            !isExpanded && '-rotate-90 rtl:rotate-90',
                         )}
                     />
                     <div className="flex-1 min-w-0">{header}</div>
@@ -57,7 +57,7 @@ export function CollapsibleCard({
 
                 {actions && (
                     <div
-                        className="shrink-0 pr-5 flex items-center gap-2"
+                        className="shrink-0 pe-5 flex items-center gap-2"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {actions}

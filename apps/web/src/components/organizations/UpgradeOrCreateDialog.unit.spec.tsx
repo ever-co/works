@@ -145,7 +145,9 @@ describe('UpgradeOrCreateDialog — EW-661 Phase 9', () => {
         fireEvent.click(screen.getByText('organizations.upgrade.confirm'));
 
         await waitFor(() => {
-            expect(screen.getByRole('alert')).toHaveTextContent('Active scope was not persisted');
+            expect(screen.getByRole('alert')).toHaveTextContent(
+                'organizations.upgrade.errors.notOpened',
+            );
         });
         expect(onClose).toHaveBeenCalledWith(true);
         expect(screen.getByText('organizations.upgrade.title')).toBeInTheDocument();

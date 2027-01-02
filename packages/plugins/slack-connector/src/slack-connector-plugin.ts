@@ -1,6 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { WebClient } from '@slack/web-api';
-import type { ChatPostMessageArguments, ChatPostMessageResponse } from '@slack/web-api';
+import { ErrorCode, WebClient, WebClientEvent } from '@slack/web-api';
+import type {
+	ChatPostMessageArguments,
+	ChatPostMessageResponse,
+	ConversationsHistoryResponse,
+	WebClientOptions
+} from '@slack/web-api';
 import type {
 	IConnectorPlugin,
 	IEventSourcePlugin,
@@ -11,17 +16,19 @@ import type {
 	ConnectorChallengeResponse,
 	ConnectorInboundEvent,
 	ConnectorReply,
+	ConnectionValidationResult,
 	ChannelSendInput,
 	ChannelSendResult,
 	ChannelTargetConfig,
 	ChannelVerification,
+	EventSourceFailedPart,
 	EventSourcePullInput,
 	EventSourcePullResult,
 	PluginCategory,
 	PluginSettings,
 	JsonSchema
 } from '@ever-works/plugin';
-import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError } from '@ever-works/plugin';
+import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError, eventSourcePartStart } from '@ever-works/plugin';
 import type { IngestedEventEnvelope } from '@ever-works/contracts';
 import { verifySlackSignature } from './slack-signature.js';
 
@@ -132,6 +139,45 @@ interface SlackHistoryMessage {
 }
 
 /**
+ * The SDK repeats a call ten times over half an hour. That is right for a message that has to arrive,
+ * but the people after this one wait for a pull, and the next tick asks again anyway.
+ */
+const PULL_CLIENT_OPTIONS: WebClientOptions = {
+	retryConfig: { retries: 2, minTimeout: 1_000 },
+	timeout: 20_000
+};
+
+/** Slack answers these with "no" as well, but they say nothing about the token. */
+const TROUBLES_OF_SLACK: ReadonlySet<string> = new Set([
+	'fatal_error',
+	'internal_error',
+	'ratelimited',
+	'request_timeout',
+	'service_unavailable'
+]);
+
+/** A person waits for this answer. */
+const CHECK_CLIENT_OPTIONS: WebClientOptions = {
+	retryConfig: { retries: 0 },
+	rejectRateLimitedCalls: true,
+	timeout: 10_000
+};
+
+/**
+ * Slack itself said no. After anything else (an outage, a limit, no connection) the page has to be
+ * read again: an event is stored once, so a missing link or a missed mention would stay for good.
+ */
+function isRefusalBySlack(err: unknown): boolean {
+	return (err as { code?: string } | null)?.code === ErrorCode.PlatformError;
+}
+
+/** After its last try at a limit the client throws an error without a code. This one can be told apart. */
+function rateLimitError(cause: unknown): Error {
+	const error = new Error('Slack limits how often this app may ask');
+	return Object.assign(error, { code: ErrorCode.RateLimitedError, cause });
+}
+
+/**
  * Slack connector — a first-party BIDIRECTIONAL connector.
  *
  * Outbound: posts messages to a Slack channel with a bot token via
@@ -236,6 +282,40 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 			};
 		} catch (err) {
 			return { valid: false, message: `Slack auth.test failed: ${slackErrorMessage(err)}` };
+		}
+	}
+
+	/**
+	 * Asks Slack whether the token works. `details.code` tells a missing token, a refused one and a
+	 * Slack that does not answer apart, for a screen in the language of the person.
+	 */
+	async validateConnection(settings: PluginSettings): Promise<ConnectionValidationResult> {
+		const token = settings.botToken;
+		if (typeof token !== 'string' || token.length === 0) {
+			return {
+				success: false,
+				message: 'Add the bot token to connect Slack.',
+				details: { code: 'token_missing' }
+			};
+		}
+		try {
+			const { team, team_id: teamId } = await new WebClient(token, CHECK_CLIENT_OPTIONS).auth.test();
+			return { success: true, message: `Connected to ${team ?? 'Slack'}.`, details: { team, teamId } };
+		} catch (err) {
+			const answer = slackErrorMessage(err);
+			const isAboutTheToken = isRefusalBySlack(err) && !TROUBLES_OF_SLACK.has(answer);
+			if (isAboutTheToken) {
+				return {
+					success: false,
+					message: `Slack refused the token: ${answer}`,
+					details: { code: 'token_refused' }
+				};
+			}
+			return {
+				success: false,
+				message: 'Slack could not be reached to check the token. Try again later.',
+				details: { code: 'not_checked' }
+			};
 		}
 	}
 
@@ -388,6 +468,8 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 	 * in the configured channel list, normalized to envelopes. The
 	 * returned cursor resumes the same channel (Slack page cursor) or
 	 * advances to the next channel; no cursor means the sweep is done.
+	 * A channel Slack refuses is named in `failedParts`, and the next one
+	 * is read; a source with one channel throws, as the contract asks.
 	 * Re-delivery across overlapping windows is fine — the ingest
 	 * pipeline dedupes on `(source, sourceEventId)`.
 	 */
@@ -406,14 +488,35 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 		let channelIndex = cursor ? channels.indexOf(cursor.c) : 0;
 		if (channelIndex === -1) channelIndex = 0;
 		const channel = channels[channelIndex];
+		const nextChannel = channels[channelIndex + 1];
+		const start = eventSourcePartStart(input, channel, { since: input.since, backfill: false });
 
-		const client = new WebClient(token);
-		const history = await client.conversations.history({
-			channel,
-			oldest: isoToSlackTs(input.since),
-			limit: 100,
-			...(cursor?.n ? { cursor: cursor.n } : {})
+		const client = new WebClient(token, PULL_CLIENT_OPTIONS);
+		let isLimited = false;
+		client.on(WebClientEvent.RATE_LIMITED, () => {
+			isLimited = true;
 		});
+		let history: ConversationsHistoryResponse;
+		try {
+			history = await client.conversations.history({
+				channel,
+				oldest: isoToSlackTs(start.since),
+				limit: 100,
+				...(cursor?.n ? { cursor: cursor.n } : {})
+			});
+		} catch (error) {
+			const isRefused = isRefusalBySlack(error);
+			if (isLimited && !isRefused) throw rateLimitError(error);
+			const isOnlyChannel = channels.length === 1;
+			if (isOnlyChannel || !isRefused) throw error;
+
+			const failedPart: EventSourceFailedPart = { part: channel, start, error };
+			const name = await this.tryGetChannelName(client, channel);
+			if (name) failedPart.name = `#${name}`;
+			const failed: EventSourcePullResult = { events: [], failedParts: [failedPart] };
+			if (nextChannel) failed.nextCursor = JSON.stringify({ c: nextChannel } satisfies SlackPullCursor);
+			return failed;
+		}
 
 		const botUserId = await this.getBotUserId(client, token);
 		const messages = (history.messages ?? []) as SlackHistoryMessage[];
@@ -429,8 +532,8 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 		let nextCursor: string | undefined;
 		if (typeof nextSlackCursor === 'string' && nextSlackCursor.length > 0) {
 			nextCursor = JSON.stringify({ c: channel, n: nextSlackCursor } satisfies SlackPullCursor);
-		} else if (channelIndex + 1 < channels.length) {
-			nextCursor = JSON.stringify({ c: channels[channelIndex + 1] } satisfies SlackPullCursor);
+		} else if (nextChannel) {
+			nextCursor = JSON.stringify({ c: nextChannel } satisfies SlackPullCursor);
 		}
 
 		return nextCursor ? { events, nextCursor } : { events };
@@ -482,12 +585,23 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 		};
 	}
 
-	/** Permalink lookup is best-effort — a failure just drops `sourceUrl`. */
+	/** The settings hold the id. Slack tells the name of a public channel to an app that may list channels. */
+	private async tryGetChannelName(client: WebClient, channel: string): Promise<string | undefined> {
+		try {
+			const res = await client.conversations.info({ channel });
+			return res.channel?.name;
+		} catch {
+			return undefined;
+		}
+	}
+
+	/** A message Slack gives no link for is kept without `sourceUrl`. */
 	private async tryGetPermalink(client: WebClient, channel: string, ts: string): Promise<string | undefined> {
 		try {
 			const res = await client.chat.getPermalink({ channel, message_ts: ts });
 			return typeof res.permalink === 'string' ? res.permalink : undefined;
-		} catch {
+		} catch (err) {
+			if (!isRefusalBySlack(err)) throw err;
 			return undefined;
 		}
 	}
@@ -501,7 +615,8 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 				this.botUserIdCache.set(token, res.user_id);
 				return res.user_id;
 			}
-		} catch {
+		} catch (err) {
+			if (!isRefusalBySlack(err)) throw err;
 			// Mention detection degrades gracefully — events land as slack.message.
 		}
 		return undefined;

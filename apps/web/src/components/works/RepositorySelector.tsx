@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Select } from '@/components/ui/select';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
@@ -100,14 +101,14 @@ function SearchBar({
     return (
         <div className="flex items-center gap-1.5 px-3 py-3 border-b border-border dark:border-border-dark">
             <div className="relative flex-1">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-muted dark:text-text-muted-dark pointer-events-none" />
+                <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-text-muted dark:text-text-muted-dark pointer-events-none" />
                 <input
                     type="text"
                     value={search}
                     onChange={(e) => onSearch(e.target.value)}
                     placeholder={t('searchPlaceholder')}
                     className={cn(
-                        'w-full pl-7 pr-3 py-2.5 rounded-lg text-xs',
+                        'w-full ps-7 pe-3 py-2.5 rounded-lg text-xs',
                         'bg-surface/50 dark:bg-white/3',
                         'border border-border dark:border-border-dark',
                         'text-text dark:text-text-dark',
@@ -142,6 +143,7 @@ function RepoItem({
     onSelect: () => void;
     formatDate: (dateStr: string) => string;
 }) {
+    const t = useTranslations('dashboard.workCreation.import.repositorySelector');
     const slash = repo.full_name.indexOf('/');
     const ownerDisplay = slash >= 0 ? repo.full_name.slice(0, slash + 1) : '';
     const nameDisplay = slash >= 0 ? repo.full_name.slice(slash + 1) : repo.full_name;
@@ -151,12 +153,12 @@ function RepoItem({
             type="button"
             onClick={onSelect}
             className={cn(
-                'w-full cursor-pointer text-left transition-colors duration-100',
-                'px-3 py-3 border-l-2',
+                'w-full cursor-pointer text-start transition-colors duration-100',
+                'px-3 py-3 border-s-2',
                 'border-b border-border dark:border-border-dark last:border-b-0',
                 isSelected
-                    ? 'border-l-primary bg-primary/6 dark:bg-white/6'
-                    : 'border-l-transparent hover:bg-primary/4 dark:hover:bg-white/4',
+                    ? 'border-s-primary bg-primary/6 dark:bg-white/6'
+                    : 'border-s-transparent hover:bg-primary/4 dark:hover:bg-white/4',
             )}
         >
             <div className="flex items-start justify-between gap-3">
@@ -175,6 +177,7 @@ function RepoItem({
                         </span>
                     </div>
                     <p
+                        dir="auto"
                         className={cn(
                             'mt-1 text-[11px] leading-relaxed truncate',
                             repo.description
@@ -182,7 +185,7 @@ function RepoItem({
                                 : 'italic text-text-muted/50 dark:text-text-muted-dark/40',
                         )}
                     >
-                        {repo.description ?? 'No description'}
+                        {repo.description ?? t('noDescription')}
                     </p>
                 </div>
                 <time className="text-[11px] text-text-muted dark:text-text-muted-dark shrink-0 tabular-nums mt-0.5">
@@ -295,6 +298,7 @@ export function RepositorySelector({ providerId, onSelect, selectedUrl }: Reposi
     const [orgsLoading, setOrgsLoading] = useState(true);
     const requestIdRef = useRef(0);
     const t = useTranslations('dashboard.workCreation.import.repositorySelector');
+    const dateTimeText = useDateTimeText();
 
     const perPage = 30;
 
@@ -399,7 +403,7 @@ export function RepositorySelector({ providerId, onSelect, selectedUrl }: Reposi
         if (diffDays === 1) return t('yesterday');
         if (diffDays < 7) return t('daysAgo', { days: diffDays });
         if (diffDays < 30) return t('weeksAgo', { weeks: Math.floor(diffDays / 7) });
-        return date.toLocaleDateString();
+        return dateTimeText(date, SHORT_DATE);
     };
 
     const selectedRepo = repositories.find((r) => r.html_url === selectedUrl);
@@ -428,7 +432,10 @@ export function RepositorySelector({ providerId, onSelect, selectedUrl }: Reposi
                                     {t('title')}
                                 </span>
                                 {selectedRepo && (
-                                    <span className="inline-block px-1.5 py-0.5 rounded text-[12px] font-mono bg-surface dark:bg-white/5 border border-border dark:border-border-dark text-text-secondary dark:text-text-secondary-dark max-w-[320px] truncate">
+                                    <span
+                                        dir="auto"
+                                        className="inline-block px-1.5 py-0.5 rounded text-[12px] font-mono bg-surface dark:bg-white/5 border border-border dark:border-border-dark text-text-secondary dark:text-text-secondary-dark max-w-[320px] truncate"
+                                    >
                                         {selectedRepo.full_name}
                                     </span>
                                 )}

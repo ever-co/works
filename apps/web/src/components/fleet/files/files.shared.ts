@@ -13,6 +13,7 @@ import {
     type FleetNodeView,
 } from '@ever-works/contracts';
 import type { SessionErrorRead } from '../sessions/sessions.shared';
+import { sizeText, type SizeUnit } from '@/lib/utils/size-text';
 
 /**
  * Files on computers (FL-11, T-11) — the pure half of the Files tab: the
@@ -118,16 +119,19 @@ export function sortFileEntries<
 }
 
 /** `312 B`, `4.1 KB`, `18 MB`, `1.2 GB` (powers of 1024, one decimal under 10). */
-export function formatFileBytes(bytes: number): string {
-    if (!Number.isFinite(bytes) || bytes < 1024) return `${Math.max(0, Math.round(bytes || 0))} B`;
-    const units = ['KB', 'MB', 'GB', 'TB'];
+export function formatFileBytes(bytes: number, locale: string): string {
+    if (!Number.isFinite(bytes) || bytes < 1024) {
+        return sizeText(Math.max(0, Math.round(bytes || 0)), 'B', locale);
+    }
+    const units: SizeUnit[] = ['KB', 'MB', 'GB', 'TB'];
     let value = bytes / 1024;
     let unit = 0;
     while (value >= 1024 && unit < units.length - 1) {
         value /= 1024;
         unit += 1;
     }
-    return `${value < 10 ? value.toFixed(1) : Math.round(value)} ${units[unit]}`;
+    const decimals = value < 10 ? 1 : 0;
+    return sizeText(value, units[unit], locale, decimals);
 }
 
 /** The breadcrumb under a root: `src/server` → `[src, src/server]`. */

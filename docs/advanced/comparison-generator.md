@@ -29,7 +29,7 @@ The comparison system spans two packages:
 
 ### Supporting Modules
 
-The `comparison/` subwork contains pure functions and focused modules:
+The `comparison/` subfolder contains pure functions and focused modules:
 
 | Module                     | Purpose                                            |
 | -------------------------- | -------------------------------------------------- |

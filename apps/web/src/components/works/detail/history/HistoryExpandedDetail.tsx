@@ -160,12 +160,12 @@ function ChangeSection({
                                 {change.name}
                             </span>
                             {change.slug && (
-                                <span className="ml-1 text-text-muted dark:text-text-muted-dark">
+                                <span className="ms-1 text-text-muted dark:text-text-muted-dark">
                                     /{change.slug}
                                 </span>
                             )}
                             {change.fieldsChanged?.length ? (
-                                <span className="ml-1 text-text-secondary dark:text-text-secondary-dark">
+                                <span className="ms-1 text-text-secondary dark:text-text-secondary-dark">
                                     — {change.fieldsChanged.join(', ')}
                                 </span>
                             ) : null}

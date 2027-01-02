@@ -1,12 +1,12 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertCircle, Download } from 'lucide-react';
-import { cn } from '@/lib/utils/cn';
-import { Button } from '@/components/ui/button';
 import { UsageByDayChart } from '@/components/settings/usage/UsageByDayChart';
 import { UsageBreakdownChart } from '@/components/settings/usage/UsageBreakdownChart';
+import { PriceListLink } from '@/components/settings/billing/PriceListLink';
+import { WindowButton } from '@/components/settings/usage/WindowButton';
 import {
     type CreditsPricing,
     buildUsageExportQuery,
@@ -25,6 +25,8 @@ import {
 } from '@/lib/api/credits.shared';
 import type { AccountWideUsage } from '@/lib/api/usage';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
+import { formatMoney, WHOLE_AMOUNT } from '@/lib/utils/money';
 
 /** Everything the page renders for ONE period. */
 interface UsageSnapshot {
@@ -108,6 +110,8 @@ export function UsageCreditsSettings({
     pricing = null,
 }: UsageCreditsSettingsProps) {
     const t = useTranslations('dashboard.settings.usage');
+    const locale = useLocale();
+    const oneDollar = formatMoney(1, 'USD', locale, WHOLE_AMOUNT);
     // The export is a navigation, so the tab's workspace rides on the href.
     const scope = useWorkspaceScope();
 
@@ -185,7 +189,7 @@ export function UsageCreditsSettings({
 
     const selectedMonth = isUsageMonthPeriod(period) ? period : '';
     const exportHref = `/api/credits/usage/export${buildUsageExportQuery({ period, scope })}`;
-    const periodLabel = isUsageMonthPeriod(period) ? formatUsageMonthLabel(period) : period;
+    const periodLabel = isUsageMonthPeriod(period) ? formatUsageMonthLabel(period, locale) : period;
 
     // `accountWide` is the CURRENT month's account-wide spend; it must not
     // stand in for the tile once the user selects another period.
@@ -215,15 +219,14 @@ export function UsageCreditsSettings({
                     data-testid="usage-period-bar"
                 >
                     {USAGE_ROLLING_PERIODS.map((range) => (
-                        <Button
+                        <WindowButton
                             key={range}
-                            variant={period === range ? 'primary' : 'secondary'}
-                            className={cn('text-xs px-3 py-1')}
-                            data-testid={`usage-range-${range}`}
+                            isChosen={period === range}
+                            testId={`usage-range-${range}`}
                             onClick={() => handlePeriodChange(range)}
                         >
                             {t(`charts.range${range}`)}
-                        </Button>
+                        </WindowButton>
                     ))}
                     <select
                         aria-label={t('period.monthLabel')}
@@ -235,12 +238,12 @@ export function UsageCreditsSettings({
                                 void handlePeriodChange(next);
                             }
                         }}
-                        className="rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1 text-xs text-text dark:text-text-dark"
+                        className="h-9 rounded-md border border-border dark:border-border-dark bg-transparent px-2 text-xs text-text dark:text-text-dark"
                     >
                         <option value="">{t('period.monthPlaceholder')}</option>
                         {monthOptions.map((month) => (
                             <option key={month} value={month}>
-                                {formatUsageMonthLabel(month)}
+                                {formatUsageMonthLabel(month, locale)}
                             </option>
                         ))}
                     </select>
@@ -249,7 +252,7 @@ export function UsageCreditsSettings({
                         download
                         data-testid="usage-export-csv"
                         title={t('export.csvHint', { period: periodLabel })}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-border dark:border-border-dark px-3 py-1.5 text-xs font-medium text-text dark:text-text-dark hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border dark:border-border-dark px-3 text-xs font-medium text-text dark:text-text-dark hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                     >
                         <Download className="w-3.5 h-3.5" aria-hidden="true" />
                         {t('export.csv')}
@@ -275,23 +278,27 @@ export function UsageCreditsSettings({
                 >
                     <StatTile
                         label={t('tiles.balance')}
-                        value={formatCreditsAsDollars(totals.balanceCredits)}
+                        value={formatCreditsAsDollars(totals.balanceCredits, 'usd', locale)}
                         testId="usage-tile-balance"
                     />
                     <StatTile
                         label={t('tiles.consumed')}
-                        value={formatCreditsAsDollars(totals.creditsConsumed)}
+                        value={formatCreditsAsDollars(totals.creditsConsumed, 'usd', locale)}
                         testId="usage-tile-consumed"
                     />
                     <StatTile
                         label={t('tiles.added')}
-                        value={formatCreditsAsDollars(totals.creditsAdded)}
+                        value={formatCreditsAsDollars(totals.creditsAdded, 'usd', locale)}
                         testId="usage-tile-added"
                     />
                     {(totals.creditsExpired ?? 0) > 0 ? (
                         <StatTile
                             label={t('tiles.expired')}
-                            value={formatCreditsAsDollars(totals.creditsExpired ?? 0)}
+                            value={formatCreditsAsDollars(
+                                totals.creditsExpired ?? 0,
+                                'usd',
+                                locale,
+                            )}
                             testId="usage-tile-expired"
                         />
                     ) : null}
@@ -301,6 +308,8 @@ export function UsageCreditsSettings({
                             showsCurrentMonth
                                 ? (accountWide?.currentSpendCents ?? totals.spendCents)
                                 : totals.spendCents,
+                            'usd',
+                            locale,
                         )}
                         testId="usage-tile-spend"
                     />
@@ -323,7 +332,7 @@ export function UsageCreditsSettings({
             ) : null}
             {totals ? (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark -mt-4">
-                    {t('tiles.periodNote', { period: totals.period })}
+                    {t('tiles.periodNote', { period: isolateLeftToRight(totals.period) })}
                 </p>
             ) : null}
             {pricing ? (
@@ -334,11 +343,18 @@ export function UsageCreditsSettings({
                     {pricing.marginPercent > 0
                         ? t('tiles.pricingNoteWithMargin', {
                               perDollar: pricing.creditsPerDollar,
+                              amount: oneDollar,
                               margin: pricing.marginPercent,
                           })
-                        : t('tiles.pricingNote', { perDollar: pricing.creditsPerDollar })}
+                        : t('tiles.pricingNote', {
+                              perDollar: pricing.creditsPerDollar,
+                              amount: oneDollar,
+                          })}
                 </p>
             ) : null}
+            <div className="-mt-4">
+                <PriceListLink testId="usage-price-list-link" />
+            </div>
 
             {/* ── §4.3 — usage per day ─────────────────────────────── */}
             <ChartCard title={t('charts.byDay')}>

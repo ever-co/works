@@ -167,6 +167,19 @@ describe('EmailDraftService', () => {
             });
         });
 
+        it('names the held message in the approvals queue without the NUL character', async () => {
+            const { service, approvals } = makeHarness();
+
+            await service.submit({ ...INPUT, subject: 'Quarterly\u0000 numbers' });
+
+            expect(approvals.createProposal).toHaveBeenCalledWith(
+                'user-1',
+                expect.objectContaining({
+                    title: 'Send email to ada@example.com: Quarterly numbers',
+                }),
+            );
+        });
+
         it("keeps the record but sends nothing when the Agent's guardrails forbid email", async () => {
             const { service, rows, approvals, facade } = makeHarness();
             approvals.createProposal.mockResolvedValue({ id: 'prop-1', status: 'rejected' });

@@ -76,7 +76,7 @@ export function ComputerIdentityStrip({
                 data-testid="computer-live-badge"
                 title={t('liveBadgeTitle', { node: nodeName })}
                 className={cn(
-                    'ml-auto inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+                    'ms-auto inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
                     live === 'live' && 'bg-danger/10 text-danger',
                     live === 'connecting' && 'bg-text-muted/10 text-text-muted',
                     live === 'ended' && 'bg-text-muted/10 text-text-muted',

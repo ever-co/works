@@ -1,4 +1,5 @@
 import type { TaskAcceptanceCheck } from '@ever-works/contracts';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 /**
  * Acceptance checks as the Task forms SAVE them (New Task, the Task-detail
@@ -19,6 +20,23 @@ import type { TaskAcceptanceCheck } from '@ever-works/contracts';
  * user asked for (cut a command, drop a check): `acceptanceChecksSaveProblem`
  * names them so the form can say why it will not save.
  */
+
+/** A check in the editor. The text in its timeout field can be no number yet. */
+export type EditedAcceptanceCheck = Omit<TaskAcceptanceCheck, 'timeoutSec'> & {
+    timeoutSec?: number | UnreadableNumber;
+};
+
+function isReadable(check: EditedAcceptanceCheck): check is TaskAcceptanceCheck {
+    return !(check.timeoutSec instanceof UnreadableNumber);
+}
+
+/** The checks of the editor, or null while the timeout of one of them is no number. */
+export function readableChecks(
+    checks: readonly EditedAcceptanceCheck[],
+): readonly TaskAcceptanceCheck[] | null {
+    if (checks.every(isReadable)) return checks;
+    return null;
+}
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9-_]{0,40}$/;
 const ID_MAX = 41;

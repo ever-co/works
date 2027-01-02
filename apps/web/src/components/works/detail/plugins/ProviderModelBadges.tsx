@@ -14,6 +14,7 @@ export function ProviderModelBadges({ models, maxVisible = 4 }: ProviderModelBad
         <span className="flex max-w-72 flex-wrap gap-1">
             {models.slice(0, maxVisible).map((model) => (
                 <span
+                    dir="auto"
                     key={`${model.key}-${model.value}`}
                     className="max-w-36 truncate rounded bg-surface-secondary px-1.5 py-0.5 text-[10px] font-normal leading-tight text-text-muted dark:bg-surface-secondary-dark dark:text-text-muted-dark"
                     title={`${model.label}: ${model.value}`}

@@ -26,8 +26,11 @@ jest.mock('@ever-works/agent/activity-log', () => ({ ActivityLogService: class {
 jest.mock('@ever-works/agent/agents', () => ({ AgentEscalationService: class {} }));
 
 import { ForbiddenException } from '@nestjs/common';
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
 import { IntegrationHttpException } from '../auth/integration/integration-http.exception';
 import { TasksController } from './tasks.controller';
+import { AnswerTaskReviewDto } from './tasks.dto';
 
 /**
  * Works-security lane 3a (2026-10-18) — what a NON-SESSION principal may not
@@ -88,6 +91,10 @@ function build(opts: { permissions?: Record<string, Record<string, boolean>> } =
         addAssignee: jest.fn().mockResolvedValue({ id: 'a1' }),
         addReviewer: jest.fn().mockResolvedValue({ id: 'r1' }),
         addApprover: jest.fn().mockResolvedValue({ id: 'p1' }),
+        removeApprover: jest.fn().mockResolvedValue({ deleted: true }),
+        decideApproval: jest.fn().mockResolvedValue({ id: 'p1', state: 'approved' }),
+        answerReview: jest.fn().mockResolvedValue({ id: 'p1', state: 'approved' }),
+        retryAgentReview: jest.fn().mockResolvedValue({ id: 'p1', state: 'pending' }),
         getOne: jest.fn().mockResolvedValue({ id: TASK_ID, userId: USER_ID }),
         getReadable: jest.fn().mockResolvedValue({ id: TASK_ID, visibility: 'team' }),
     };
@@ -270,7 +277,12 @@ describe('a fleet run never starts autonomous work', () => {
             USER_ID,
             TASK_ID,
             'in_progress',
-            { force: false, suppressAgentFanOut: true, actorType: 'agent' },
+            {
+                force: false,
+                suppressAgentFanOut: true,
+                actorType: 'agent',
+                actorAgentId: OWN_AGENT,
+            },
             scope,
         );
         // A sync walk would suppress ALL dispatch per hop (the reviewer too).
@@ -345,7 +357,7 @@ describe('a fleet run never starts autonomous work', () => {
         expect(chat.post).toHaveBeenCalledWith(
             USER_ID,
             expect.objectContaining({ authorType: 'user', authorId: USER_ID }),
-            { ownedAgentSlugs: new Map([['other', OTHER_AGENT]]) },
+            { ownedAgentSlugs: new Map([['other', OTHER_AGENT]]), mentionPeople: true },
             scope,
         );
         await controller.transition(session, TASK_ID, { to: 'in_progress' } as never, {});
@@ -449,6 +461,112 @@ describe('a fleet run never hands a Task to a wider Agent', () => {
         await controller.create(session, { title: 'x', agentId: OTHER_AGENT } as never, {});
         expect(agents.findByIdAndUser).not.toHaveBeenCalled();
         expect(service.create).toHaveBeenCalled();
+    });
+});
+
+describe('a review is answered by the person asked, in the app', () => {
+    const body = { state: 'requested-changes' as const, feedback: 'The prices are without tax.' };
+
+    it('refuses a personal key, an integration, a fleet run and a call an AI relays', async () => {
+        const { controller, service } = build();
+        const relayed = { headers: { 'x-ever-works-relay': 'mcp' } } as never;
+
+        for (const auth of [personalKey, integration, { userId: USER_ID } as never]) {
+            await expect(controller.answerReview(auth, TASK_ID, body)).rejects.toThrow();
+        }
+        for (const request of [runToken, relayed]) {
+            await expect(
+                controller.answerReview(session, TASK_ID, body, request),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+        }
+        expect(service.answerReview).not.toHaveBeenCalled();
+    });
+
+    it("passes a person's own answer on under their own id", async () => {
+        const { controller, service } = build();
+
+        await controller.answerReview(session, TASK_ID, body, {});
+
+        expect(service.answerReview).toHaveBeenCalledWith(USER_ID, TASK_ID, body, scope);
+    });
+
+    it('asks for words with a request for changes only', async () => {
+        const problems = (answer: object) => validate(plainToInstance(AnswerTaskReviewDto, answer));
+
+        expect(await problems({ state: 'approved' })).toEqual([]);
+        expect(await problems(body)).toEqual([]);
+        expect(await problems({ state: 'requested-changes' })).toHaveLength(1);
+        expect(await problems({ state: 'requested-changes', feedback: '  ' })).toHaveLength(1);
+        expect(await problems({ state: 'pending' })).toHaveLength(1);
+    });
+});
+
+describe('an Agent is asked to review again by a person, in the app', () => {
+    const reviewId = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+
+    it('refuses a personal key, an integration, a fleet run and a call an AI relays', async () => {
+        const { controller, service } = build();
+        const relayed = { headers: { 'x-ever-works-relay': 'mcp' } } as never;
+
+        for (const auth of [personalKey, integration, { userId: USER_ID } as never]) {
+            await expect(controller.retryAgentReview(auth, TASK_ID, reviewId)).rejects.toThrow();
+        }
+        for (const request of [runToken, relayed]) {
+            await expect(
+                controller.retryAgentReview(session, TASK_ID, reviewId, request),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+        }
+        expect(service.retryAgentReview).not.toHaveBeenCalled();
+    });
+
+    it('passes the question on under the id of the person', async () => {
+        const { controller, service } = build();
+
+        await controller.retryAgentReview(session, TASK_ID, reviewId, {});
+
+        expect(service.retryAgentReview).toHaveBeenCalledWith(USER_ID, TASK_ID, reviewId, scope);
+    });
+});
+
+describe('an approval is given by the person asked, in the app', () => {
+    const body = { decision: 'approved' as const };
+
+    it('refuses a personal key, an integration, a fleet run and a call an AI relays', async () => {
+        const { controller, service } = build();
+        const relayed = { headers: { 'x-ever-works-relay': 'mcp' } } as never;
+        const assistant = { headers: { 'x-ever-works-relay': 'assistant' } } as never;
+
+        for (const auth of [personalKey, integration, { userId: USER_ID } as never]) {
+            await expect(controller.decideApproval(auth, TASK_ID, body)).rejects.toThrow();
+        }
+        for (const request of [runToken, relayed, assistant]) {
+            await expect(
+                controller.decideApproval(session, TASK_ID, body, request),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+        }
+        expect(service.decideApproval).not.toHaveBeenCalled();
+    });
+
+    it("passes a person's own answer on under their own id", async () => {
+        const { controller, service } = build();
+
+        await controller.decideApproval(session, TASK_ID, { decision: 'rejected' }, {});
+
+        expect(service.decideApproval).toHaveBeenCalledWith(USER_ID, TASK_ID, 'rejected', scope);
+    });
+
+    it('keeps a fleet run and an integration from taking an approver off, not a person', async () => {
+        const { controller, service } = build();
+        const approverId = 'ffffffff-ffff-4fff-8fff-ffffffffffff';
+
+        await expect(
+            controller.removeApprover(session, TASK_ID, approverId, runToken),
+        ).rejects.toBeInstanceOf(ForbiddenException);
+        await expect(controller.removeApprover(integration, TASK_ID, approverId)).rejects.toThrow();
+        expect(service.removeApprover).not.toHaveBeenCalled();
+
+        await controller.removeApprover(session, TASK_ID, approverId, {});
+        expect(service.removeApprover).toHaveBeenCalledWith(USER_ID, TASK_ID, approverId, scope);
     });
 });
 

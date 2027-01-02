@@ -7,6 +7,7 @@ import {
     type FleetRunRequest,
     type FleetRunRestartPolicy,
 } from '@ever-works/contracts';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 /**
  * Docker tab (FL-09 P2, spec §5.5) — the pure part: port text, row glyphs,
@@ -15,16 +16,28 @@ import {
  * preview line with every environment value masked (FR-29).
  */
 
-/** `:3000→3000`, `(internal)` for an exposed-only port, joined. */
-export function portsText(ports: readonly FleetContainerPort[]): string {
+/** The words for a port that only the container's own network reaches. */
+export type InternalPortText = (port: number) => string;
+
+/** One text per port: `:3000→3000` when the computer publishes it, else `internal`. */
+export function portTexts(
+    ports: readonly FleetContainerPort[],
+    internal: InternalPortText,
+): string[] {
+    return ports.map((port) => {
+        if (port.hostPort === null) return internal(port.containerPort);
+        const protocol = port.proto === 'tcp' ? '' : `/${port.proto}`;
+        return `:${port.hostPort}→${port.containerPort}${protocol}`;
+    });
+}
+
+/** The ports on one line. The host port of each pair stays first on a right-to-left page too. */
+export function portsText(
+    ports: readonly FleetContainerPort[],
+    internal: InternalPortText,
+): string {
     if (ports.length === 0) return '—';
-    return ports
-        .map((port) =>
-            port.hostPort === null
-                ? `(internal ${port.containerPort})`
-                : `:${port.hostPort}→${port.containerPort}${port.proto === 'tcp' ? '' : `/${port.proto}`}`,
-        )
-        .join(' ');
+    return portTexts(ports, internal).map(isolateLeftToRight).join(' ');
 }
 
 export function containerGlyph(container: Pick<FleetContainerView, 'state'>): '●' | '○' {

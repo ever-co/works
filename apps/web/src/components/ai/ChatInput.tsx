@@ -1,7 +1,7 @@
 'use client';
 
 import { DragEvent, FormEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { AlertTriangle, Info, Mic, Paperclip, SendHorizonal, Square } from 'lucide-react';
 import { MAX_MENTIONS_PER_MESSAGE, conversationBodyBytes } from '@ever-works/contracts';
@@ -25,11 +25,15 @@ import {
     type ComposerHighlightHandle,
 } from './conversations/ComposerHighlightLayer';
 import { formatKilobytes } from './conversations/MessageRetryBar';
+import type { UnsentMessage } from './use-waiting-messages';
 
 interface ChatInputProps {
     isStreaming: boolean;
     onSubmit: (text: string, attachments: ReadonlyArray<ChatAttachmentRef>) => void;
     onStop: () => void;
+    /** A message that could not go out: its text and files come back into the field. */
+    unsent?: UnsentMessage | null;
+    onUnsentTaken?: () => void;
     // ── Named Conversations with an Agent. Every prop below is optional and
     // off by default, so the assistant's composer renders exactly as before.
     /** Replaces the assistant's placeholder (e.g. "Message Nova…"). */
@@ -46,12 +50,15 @@ export function ChatInput({
     isStreaming,
     onSubmit,
     onStop,
+    unsent = null,
+    onUnsentTaken,
     placeholder,
     mentions = false,
     maxBodyBytes,
     showModelSelector = true,
 }: ChatInputProps) {
     const t = useTranslations('dashboard.aiChat');
+    const locale = useLocale();
     // Read straight from context rather than threading four more props through
     // ChatInterface: the model picker lives here because choosing a model is
     // part of writing the message, not part of the panel's chrome.
@@ -59,7 +66,7 @@ export function ChatInput({
     const activeProvider = providers.find((p) => p.id === selectedProvider);
     const textareaRef = useRef<HTMLTextAreaElement | null>(null);
     const inputRef = useRef('');
-    const { items, addFiles, remove, clear, readyRefs, uploading } = useChatAttachments();
+    const { items, addFiles, remove, clear, restore, readyRefs, uploading } = useChatAttachments();
     const [dragging, setDragging] = useState(false);
     // Mirrors `inputRef` into state ONLY so the send button can re-evaluate
     // its enabled state. The textarea stays uncontrolled — making it
@@ -126,6 +133,18 @@ export function ChatInput({
         el.style.height = 'auto';
         el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
     };
+
+    useEffect(() => {
+        if (!unsent) return;
+        const text = [unsent.text, inputRef.current].filter(Boolean).join('\n\n');
+        inputRef.current = text;
+        if (textareaRef.current) textareaRef.current.value = text;
+        autoResize();
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot: the message is handed over once.
+        setHasText(text.length > 0);
+        restore(unsent.attachments);
+        onUnsentTaken?.();
+    }, [unsent, onUnsentTaken, restore]);
 
     // An attachment with no text is a legitimate message ("here, look at
     // this"), so send unlocks on EITHER. What it must never do is fire
@@ -441,12 +460,13 @@ export function ChatInput({
                                     />
                                 )}
                                 {/* The panel is user-resizable, so this hint is the
-                                one thing here that must give way: truncating it
-                                keeps the controls and the send button in place
-                                at any width instead of crowding them out. */}
+                                one thing here that must give way: it only takes
+                                the room the controls leave, and truncating it
+                                keeps them and the send button in place at any
+                                width instead of crowding them out. */}
                                 <span
                                     title={t('sendHint')}
-                                    className="min-w-0 truncate text-[10px] text-text-muted dark:text-white/20 select-none"
+                                    className="min-w-0 flex-1 truncate text-[10px] text-text-muted dark:text-white/20 select-none"
                                 >
                                     {t('sendHint')}
                                 </span>
@@ -471,7 +491,7 @@ export function ChatInput({
                                         'disabled:cursor-not-allowed disabled:opacity-40',
                                     )}
                                 >
-                                    <SendHorizonal className="w-3.5 h-3.5" />
+                                    <SendHorizonal className="w-3.5 h-3.5 rtl:rotate-180" />
                                 </button>
                             )}
                         </div>
@@ -496,8 +516,8 @@ export function ChatInput({
                         <span className="flex items-center gap-1.5">
                             <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
                             {t('sendFailure.tooLong', {
-                                size: formatKilobytes(oversize),
-                                max: formatKilobytes(maxBodyBytes),
+                                size: formatKilobytes(oversize, locale),
+                                max: formatKilobytes(maxBodyBytes, locale),
                             })}
                         </span>
                         <button

@@ -10,8 +10,8 @@ follow its changes. Plan items **EW-P1-4** (sync primitives and P1 resources), *
 - [contract/](./contract/README.md) — **machine-readable contract**: JSON Schemas, event catalog, examples, webhook
   signature test vectors
 
-**Contract version** is `v1-draft.18` (2026-12-20). CR-16 documents the restricted Ever SI key and the three errors
-it can encounter. See [the change history](./spec.md) and the plan's STATUS board. The Ever Works integration team owns the contract.
+**Contract version** is `v1-draft.19` (2026-12-29). CR-17 adds the optional answer address of an email (`replyTo`) to
+`POST /email/inbound`. See [the change history](./spec.md) and the plan's STATUS board. The Ever Works integration team owns the contract.
 
 Related specs: [`domain-events`](../domain-events/README.md) (the outbox that feeds `/events` and webhooks v2),
 [`integration-keys`](../integration-keys/README.md) (the `ew_int_` principal every route here requires),

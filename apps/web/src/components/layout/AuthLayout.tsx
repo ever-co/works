@@ -83,7 +83,7 @@ function BenefitCarousel({ items }: { items: BenefitItem[] }) {
                 }}
             >
                 <div
-                    className={`w-10 h-10 absolute rounded-xl top-1.5 right-1.5 flex items-center justify-center border mb-4 ${c.icon}`}
+                    className={`w-10 h-10 absolute rounded-xl top-1.5 end-1.5 flex items-center justify-center border mb-4 ${c.icon}`}
                 >
                     {React.createElement(item.icon, { size: 20, strokeWidth: 1.5 })}
                 </div>
@@ -150,29 +150,29 @@ const HOW_IT_WORKS = [
     {
         num: '01',
         key: 'feature.howItWorks.step1',
-        pos: { top: '2%', right: 'calc(80%)' },
-        align: 'right',
+        pos: { top: '2%', insetInlineEnd: 'calc(80%)' },
+        align: 'end',
         delay: '0s',
     },
     {
         num: '02',
         key: 'feature.howItWorks.step2',
-        pos: { top: '2%', left: 'calc(80%)' },
-        align: 'left',
+        pos: { top: '2%', insetInlineStart: 'calc(80%)' },
+        align: 'start',
         delay: '0.25s',
     },
     {
         num: '03',
         key: 'feature.howItWorks.step3',
-        pos: { bottom: '2%', right: 'calc(80%)' },
-        align: 'right',
+        pos: { bottom: '2%', insetInlineEnd: 'calc(80%)' },
+        align: 'end',
         delay: '0.5s',
     },
     {
         num: '04',
         key: 'feature.howItWorks.step4',
-        pos: { bottom: '2%', left: 'calc(80%)' },
-        align: 'left',
+        pos: { bottom: '2%', insetInlineStart: 'calc(80%)' },
+        align: 'start',
         delay: '0.75s',
     },
 ] as const;
@@ -211,7 +211,7 @@ function HowItWorks() {
                             <div
                                 className="flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg w-44"
                                 style={{
-                                    flexDirection: step.align === 'right' ? 'row-reverse' : 'row',
+                                    flexDirection: step.align === 'end' ? 'row-reverse' : 'row',
                                 }}
                             >
                                 <span className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-violet-500/30 text-violet-300 text-[10px] font-bold">
@@ -236,7 +236,7 @@ export function AuthLayout({
     subtitle,
     formWidth = 'lg:w-1/2',
     innerMaxWidth = 'max-w-md',
-    mLeft = 'lg:ml-10',
+    mLeft = 'lg:ms-10',
 }: AuthLayoutProps) {
     const t = useTranslations('layout.auth');
 
@@ -245,9 +245,9 @@ export function AuthLayout({
             <div className="flex">
                 {/* ── Left side – form ── */}
                 <div
-                    className={`w-full ${formWidth} min-h-screen flex items-center justify-center px-8 py-12 ${mLeft}`}
+                    className={`w-full ${formWidth} min-h-screen flex items-center justify-center px-6 py-12 sm:px-8 ${mLeft}`}
                 >
-                    <div className={`w-full ${innerMaxWidth} px-12`}>
+                    <div className={`w-full ${innerMaxWidth} sm:px-12`}>
                         <div className="mb-8 mt-5">
                             <h1 className="text-3xl font-bold text-text dark:text-text-dark mb-2">
                                 {title}
@@ -263,7 +263,7 @@ export function AuthLayout({
 
                 {/* ── Right side – animated work showcase ── */}
                 <div
-                    className={`hidden lg:flex lg:fixed lg:top-0 lg:right-0 lg:h-screen lg:w-1/2 overflow-hidden items-center justify-center px-10`}
+                    className={`hidden lg:flex lg:fixed lg:top-0 lg:end-0 lg:h-screen lg:w-1/2 overflow-hidden items-center justify-center px-10`}
                 >
                     {/* solid background */}
                     <div className="absolute inset-0 bg-auth-bg dark:bg-auth-bg/90" />

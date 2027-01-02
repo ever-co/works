@@ -40,7 +40,7 @@ export const workGenerationTask = task<'work-generation', WorkGenerationPayload>
 
         try {
             await withWorkerContext('WorkGeneration:Failure', async (appContext) => {
-                const { orchestrator, work } = await createTaskContext(
+                const { orchestrator, work, user } = await createTaskContext(
                     appContext,
                     payload,
                     TriggerGenerationOrchestrator,
@@ -54,6 +54,7 @@ export const workGenerationTask = task<'work-generation', WorkGenerationPayload>
                     historyId: payload.historyId,
                     historyStartedAt: payload.historyStartedAt,
                     errorMessage,
+                    user,
                 });
 
                 if (payload.triggerSource === 'schedule' && payload.scheduleId) {

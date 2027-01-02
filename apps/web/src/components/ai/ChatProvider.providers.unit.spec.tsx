@@ -5,6 +5,7 @@ import { act, render } from '@testing-library/react';
 // to `useTranslations` (the messages arrive again with the new server tree).
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
 }));
 vi.mock('next/navigation', () => ({
     usePathname: () => '/settings/notifications',

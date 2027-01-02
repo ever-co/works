@@ -18,6 +18,8 @@ export interface DeletionLinkRecipient {
     id: string;
     email: string;
     username: string | null;
+    /** The language the link is written in; none means English. */
+    locale?: string | null;
 }
 
 /** Looks an address up among accounts that can receive a link. */
@@ -33,6 +35,7 @@ export abstract class DeletionLinkSender {
         deleteUrl: string;
         keepAccountUrl: string;
         expiresInMinutes: number;
+        locale?: string | null;
     }): Promise<void>;
 }
 
@@ -169,6 +172,7 @@ export class AccountDeletionTokenService {
                 deleteUrl: buildDeletionLink(this.resolveConfirmUrl(input.callbackUrl), token),
                 keepAccountUrl: this.urls.keepAccountUrl,
                 expiresInMinutes: this.ttlMinutes,
+                locale: recipient.locale,
             });
         } catch {
             // The token reached nobody — retire it so it cannot linger.

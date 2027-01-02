@@ -5,7 +5,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { CalendarClock } from 'lucide-react';
 import type { RunLedgerRow } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
-import { RunOutcomeBadge, useRunTriggerLabel } from './RunOutcomeBadge';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
+import { RunFailureLabel, RunOutcomeBadge, useRunTriggerLabel } from './RunOutcomeBadge';
 import { formatCents, formatRunDuration, runElapsedMs } from './runs.shared';
 
 /**
@@ -33,6 +34,7 @@ export function RunsTable({
     const t = useTranslations('dashboard.runsPage');
     const locale = useLocale();
     const triggerLabel = useRunTriggerLabel();
+    const unitText = useDurationUnitText();
     const now = useLiveNow(rows.some((row) => row.status === 'running'));
 
     return (
@@ -41,22 +43,22 @@ export function RunsTable({
                 <caption className="sr-only">{caption}</caption>
                 <thead className="bg-surface-secondary/60 dark:bg-surface-secondary-dark/40 text-[11px] uppercase tracking-wide text-text-muted">
                     <tr>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium">
                             {t('columns.time')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium">
                             {t('columns.agent')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium">
                             {t('columns.trigger')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-right font-medium">
+                        <th scope="col" className="px-3 py-2 text-end font-medium">
                             {t('columns.duration')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-right font-medium">
+                        <th scope="col" className="px-3 py-2 text-end font-medium">
                             {t('columns.cost')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium">
                             {t('columns.outcome')}
                         </th>
                     </tr>
@@ -66,6 +68,7 @@ export function RunsTable({
                         const started = row.startedAt ?? row.createdAt;
                         const duration = formatRunDuration(
                             runElapsedMs(row, row.status === 'running' ? now : undefined),
+                            unitText,
                         );
                         const cost = formatCents(row.costCents, locale);
                         const focused = index === focusedIndex;
@@ -107,12 +110,13 @@ export function RunsTable({
                                         {row.agentName ?? t('table.unknownAgent')}
                                     </span>
                                     {row.agentArchived && (
-                                        <span className="ml-1 text-[10px] text-text-muted">
+                                        <span className="ms-1 text-[10px] text-text-muted">
                                             ({t('table.archived')})
                                         </span>
                                     )}
                                     {row.status === 'running' && row.currentActivity && (
                                         <p
+                                            dir="auto"
                                             className="mt-0.5 max-w-md truncate text-[11px] text-text-muted"
                                             title={row.currentActivity}
                                         >
@@ -124,12 +128,12 @@ export function RunsTable({
                                     {triggerLabel(row.triggerKind)}
                                     {row.scheduleKey && (
                                         <CalendarClock
-                                            className="inline ml-1 w-3 h-3 text-text-muted"
+                                            className="inline ms-1 w-3 h-3 text-text-muted"
                                             aria-label={t('table.scheduled')}
                                         />
                                     )}
                                 </td>
-                                <td className="px-3 py-2 align-top text-right tabular-nums whitespace-nowrap">
+                                <td className="px-3 py-2 align-top text-end tabular-nums whitespace-nowrap">
                                     {duration ?? (
                                         <span
                                             title={t('table.notStarted')}
@@ -139,7 +143,7 @@ export function RunsTable({
                                         </span>
                                     )}
                                 </td>
-                                <td className="px-3 py-2 align-top text-right tabular-nums whitespace-nowrap">
+                                <td className="px-3 py-2 align-top text-end tabular-nums whitespace-nowrap">
                                     {cost ?? (
                                         <span
                                             title={
@@ -155,6 +159,7 @@ export function RunsTable({
                                 </td>
                                 <td className="px-3 py-2 align-top">
                                     <RunOutcomeBadge status={row.status} />
+                                    <RunFailureLabel code={row.failureCode} />
                                 </td>
                             </tr>
                         );

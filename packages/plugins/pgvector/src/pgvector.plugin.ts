@@ -686,7 +686,7 @@ export class PgVectorPlugin extends BaseVectorStore {
 			capabilities: [...this.capabilities],
 			defaultForCapabilities: ['vector-store'],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: true,
 			visibility: 'public',

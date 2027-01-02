@@ -64,7 +64,7 @@ The `DataGeneratorService` is the primary entry point for work content generatio
 | `initialize()`       | Full work generation: clone repo, run pipeline, write data, push |
 | `addItems()`         | Add or update individual items                                   |
 | `removeItem()`       | Remove an item from the data repository                          |
-| `removeRepository()` | Delete the data Git repository                                   |
+| `removeRepository()` | Delete the data Git repository the Work created                  |
 
 ### Generation Flow
 

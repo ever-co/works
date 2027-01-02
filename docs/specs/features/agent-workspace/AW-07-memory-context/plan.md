@@ -323,20 +323,26 @@ alongside `WORKSPACE_CONTEXT_FILE_SLUGS`, the default load modes, and
 `context_file_revisions`. Covers **both** families so agent files finally get a
 rollback path.
 
-| Column                           | Type         | Notes                                                    |
-| -------------------------------- | ------------ | -------------------------------------------------------- |
-| `id`                             | uuid PK      |                                                          |
-| `userId` / `organizationId`      | uuid (+null) | scope                                                    |
-| `targetType`                     | varchar(16)  | `'workspace' \| 'agent'`                                 |
-| `targetId`                       | uuid         | workspace-file id, or agent id                           |
-| `fileKey`                        | varchar(32)  | context-file slug, or an `AgentFileName`                 |
-| `body`                           | text         | the body **before** the write that created this revision |
-| `contentHash`                    | varchar(64)  |                                                          |
-| `authorKind`                     | varchar(8)   | `'user' \| 'agent' \| 'system'`                          |
-| `authorUserId` / `authorAgentId` | uuid null    |                                                          |
-| `createdAt`                      | timestamptz  |                                                          |
+| Column                                   | Type         | Notes                                                                                                  |
+| ---------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------ |
+| `id`                                     | uuid PK      |                                                                                                        |
+| `userId` / `tenantId` / `organizationId` | uuid (+null) | scope                                                                                                  |
+| `agentId`                                | uuid null    | set for agent files, FK `ON DELETE CASCADE`                                                            |
+| `targetType`                             | varchar(16)  | `'workspace' \| 'agent'`                                                                               |
+| `targetId`                               | uuid         | workspace-file id, or agent id                                                                         |
+| `fileKey`                                | varchar(32)  | context-file slug, or an `AgentFileName`                                                               |
+| `body`                                   | text         | the text that was **saved**, so the newest row is the current text and carries its own author and time |
+| `characters`                             | int          | length of `body`, so a list needs no body                                                              |
+| `contentHash`                            | varchar(64)  |                                                                                                        |
+| `authorKind`                             | varchar(8)   | `'user' \| 'agent' \| 'system'`                                                                        |
+| `authorUserId` / `authorAgentId`         | uuid null    |                                                                                                        |
+| `startedAt` / `savedAt`                  | bigint (ms)  | first and last save that went into this row                                                            |
 
-Index `idx_context_file_revisions_target` on `(targetType, targetId, fileKey, createdAt DESC)`.
+Index `idx_context_file_revisions_target` on `(targetType, targetId, fileKey, savedAt)`.
+The editor saves 800 ms after a pause, so saves of one person within ten minutes
+of the first one go into one row, unless a save replaces more than 200
+characters. Saves of an agent and restores always get their own row. A text from
+before this table, or from an import, gets a `system` row at the next save.
 Retention (service-enforced on write, swept nightly): keep the newest 20 per
 `(targetType, targetId, fileKey)` **plus** everything newer than 30 days.
 
@@ -380,7 +386,7 @@ in apply order; the implementing PR re-stamps them before merge if `develop` has
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `1791070000000-CreateMemoryFacts.ts`           | `memory_facts` table, all indexes, both CHECKs. `vector(1536)` when `connection.options.type === 'postgres'`, else `TEXT`; `ivfflat` index Postgres-only. Copy the branching from `1779975000000-CreateWorkKnowledgeChunks.ts`. `down()` drops indexes then the table. |
 | `1791070100000-CreateWorkspaceContextFiles.ts` | `workspace_context_files` + unique index.                                                                                                                                                                                                                              |
-| `1791070200000-CreateContextFileRevisions.ts`  | `context_file_revisions` + target index.                                                                                                                                                                                                                               |
+| `1798940000000-CreateContextFileRevisions.ts`  | `context_file_revisions` + target index.                                                                                                                                                                                                                               |
 | `1791070300000-AddAgentNotesMd.ts`             | `ALTER TABLE "agents" ADD COLUMN "notes_md" text NULL`.                                                                                                                                                                                                                |
 | `1791070400000-AddAgentRunContextLoad.ts` (P2) | `ALTER TABLE "agent_runs" ADD COLUMN "context_load" text NULL`.                                                                                                                                                                                                        |
 
@@ -503,13 +509,15 @@ Writes throttled 60/min. Every write calls `assertNoSecrets` from
 
 ### 4.3 Extensions to `apps/api/src/agents/agents.controller.ts`
 
-| Method      | Path                                                        | Change                                                                                                             |
-| ----------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `GET`/`PUT` | `/api/agents/:id/files/:name`                               | `:name` now also accepts `NOTES.md`. Validation stays the `AGENT_FILE_NAMES` allow-list, so nothing else opens up. |
-| `GET`       | `/api/agents/:id/files/:name/revisions`                     | **New** — `ContextFileRevisionDto[]`, newest first                                                                 |
-| `POST`      | `/api/agents/:id/files/:name/revisions/:revisionId/restore` | **New**                                                                                                            |
-| `GET`       | `/api/agents/:id/context-load`                              | **New** — the whole-agent `ContextLoadReport` (spec §6.7). Reads saved bodies; runs nothing.                       |
-| `GET`       | `/api/agents/:id/files/:name/load-report`                   | **New** — the single-file slice, so the editor can poll cheaply while typing (debounced client-side; see §5.4)     |
+| Method      | Path                                                        | Change                                                                                                                  |
+| ----------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `GET`/`PUT` | `/api/agents/:id/files/:name`                               | `:name` now also accepts `NOTES.md`. Validation stays the `AGENT_FILE_NAMES` allow-list, so nothing else opens up.      |
+| `GET`       | `/api/agents/:id/files/:name/revisions`                     | **New** — a page of versions without their text, newest first (`limit?`, `offset?`)                                     |
+| `GET`       | `/api/agents/:id/files/:name/revisions/:revisionId`         | **New** — the text of one version                                                                                       |
+| `POST`      | `/api/agents/:id/files/:name/revisions`                     | **New** — keep a text as a version and leave the file alone; the conflict banner uses it before it loads the other text |
+| `POST`      | `/api/agents/:id/files/:name/revisions/:revisionId/restore` | **New**                                                                                                                 |
+| `GET`       | `/api/agents/:id/context-load`                              | **New** — the whole-agent `ContextLoadReport` (spec §6.7). Reads saved bodies; runs nothing.                            |
+| `GET`       | `/api/agents/:id/files/:name/load-report`                   | **New** — the single-file slice, so the editor can poll cheaply while typing (debounced client-side; see §5.4)          |
 
 ### 4.4 Web BFF routes (`apps/web/src/app/api/`)
 

@@ -5,10 +5,16 @@ import userEvent from '@testing-library/user-event';
 import { SessionDetailClient } from './SessionDetailClient';
 import type { AgentRunSessionDetail, AgentRunTimelineEntry } from '@/lib/api/agents.shared';
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
-        vars ? `${key}:${JSON.stringify(vars)}` : key,
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en' });
+    return {
+        useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
+            vars ? `${key}:${JSON.stringify(vars)}` : key,
+        useFormatter: () => format,
+        useLocale: () => 'en',
+    };
+});
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
         <a href={href}>{children}</a>
@@ -24,6 +30,12 @@ vi.mock('@/app/actions/agents', () => ({
     steerAgentRunAction: (...args: unknown[]) => steerAgentRunAction(...args),
     interruptAgentRunAction: (...args: unknown[]) => interruptAgentRunAction(...args),
     cancelAgentRunAction: (...args: unknown[]) => cancelAgentRunAction(...args),
+}));
+
+vi.mock('@/app/actions/skills', () => ({
+    captureSkillFromRunAction: vi.fn(),
+    skillCaptureStatusAction: vi.fn(),
+    loadBindingTargetOptionsAction: vi.fn(async () => []),
 }));
 
 /**
@@ -108,6 +120,28 @@ afterEach(() => {
 });
 
 describe('SessionDetailClient', () => {
+    it('says why a run waits, and that its Agent is paused only while it is', () => {
+        const run = {
+            status: 'queued',
+            queuedReason: 'agent-paused',
+        } as AgentRunSessionDetail['run'];
+        const page = (isAgentPaused: boolean) => (
+            <SessionDetailClient
+                initialDetail={detail({ run })}
+                agentName="Builder"
+                taskTitle={null}
+                isAgentPaused={isAgentPaused}
+            />
+        );
+        const { unmount } = render(page(true));
+        const reason = screen.getByTestId('session-detail-queued-reason');
+        expect(reason).toHaveTextContent('agentPaused links.openTheAgent');
+        unmount();
+
+        render(page(false));
+        expect(screen.getByTestId('session-detail-queued-reason')).toHaveTextContent(/^other$/);
+    });
+
     it('renders the counts chips, the touched-file list and the captured timeline', () => {
         render(
             <SessionDetailClient
@@ -390,6 +424,23 @@ describe('SessionDetailClient', () => {
         expect(await screen.findByTestId('session-detail-control-error')).toHaveTextContent(
             'run already finished',
         );
+    });
+
+    it('says what to do when a production build hid why a control action failed', async () => {
+        const user = userEvent.setup();
+        cancelAgentRunAction.mockRejectedValue(
+            new Error('An error occurred in the Server Components render. The message is hidden.'),
+        );
+
+        render(
+            <SessionDetailClient initialDetail={detail()} agentName="Builder" taskTitle={null} />,
+        );
+
+        await user.click(screen.getByTestId('session-detail-cancel'));
+
+        const shown = await screen.findByTestId('session-detail-control-error');
+        expect(shown).toHaveTextContent('controlFailed');
+        expect(shown).not.toHaveTextContent('Server Components');
     });
 
     it('falls back to the changed-file COUNT when no explicit paths were captured', () => {

@@ -35,6 +35,13 @@ export class TaskAttachment {
     uploadId: string;
 
     /**
+     * The name the file was attached under. The upload keeps the name its content first came
+     * with. Null on rows from before this column.
+     */
+    @Column({ type: 'varchar', length: 512, nullable: true })
+    filename?: string | null;
+
+    /**
      * What the attachment IS to the Task: `initial` = input material the
      * requester attached; `result` = output an agent (or a human) attached
      * after working the Task. Default keeps every pre-existing row and

@@ -55,7 +55,7 @@ describe('AboutView', () => {
         const product = screen.getByTestId('about-product');
         expect(within(product).getByText(/The Workshop for AI/)).toBeInTheDocument();
         const license = screen.getByTestId('about-link-license');
-        expect(license).toHaveTextContent('AGPL-3.0');
+        expect(license).toHaveTextContent('Apache-2.0');
         expect(license).toHaveAttribute(
             'href',
             'https://github.com/ever-co/works/blob/develop/LICENSE',
@@ -163,8 +163,8 @@ describe('AboutView', () => {
         renderView();
         const link = screen.getByTestId('about-link-license');
         // jsdom's name computation trims each child's text; browsers keep the space.
-        expect(link).toHaveTextContent('AGPL-3.0 (opens in a new tab)');
-        expect(link).toHaveAccessibleName(/^AGPL-3\.0\s*\(opens in a new tab\)$/);
+        expect(link).toHaveTextContent('Apache-2.0 (opens in a new tab)');
+        expect(link).toHaveAccessibleName(/^Apache-2\.0\s*\(opens in a new tab\)$/);
     });
 
     it('links to the website, docs, company and every GitHub page in a new tab', () => {

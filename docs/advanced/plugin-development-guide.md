@@ -52,13 +52,13 @@ flowchart TD
 | `packages/agent/src/plugins/entities/plugin.entity.ts`                     | Database entity for installed plugins                     |
 | `packages/agent/src/plugins/entities/user-plugin.entity.ts`                | Per-user plugin settings entity                           |
 | `packages/agent/src/plugins/entities/work-plugin.entity.ts`                | Per-work plugin settings entity                           |
-| `packages/plugins/*/`                                                      | 21 built-in plugin implementations                        |
+| `packages/plugins/*/`                                                      | 117 built-in plugin implementations                       |
 
 ## Step-by-Step: Creating a New AI Provider Plugin
 
 ### Step 1: Scaffold the Package
 
-Create a new work in `packages/plugins/`:
+Create a new folder in `packages/plugins/`:
 
 ```
 packages/plugins/my-provider/

@@ -130,6 +130,35 @@ describe('EnvironmentsService — create', () => {
         await expect(svc.create(USER, { name: '---' })).rejects.toBeInstanceOf(BadRequestException);
     });
 
+    it('gives a name in another alphabet a slug of its own', async () => {
+        const repo = makeRepo();
+        const svc = makeService(repo);
+
+        await svc.create(USER, { name: 'データ' });
+        await svc.create(USER, { name: '新しい データ' });
+
+        const slugs = repo.create.mock.calls.map(([row]) => row.slug);
+        expect(slugs[0]).toMatch(/^environment-[0-9a-f]{10}$/);
+        expect(slugs[1]).toMatch(/^environment-[0-9a-f]{10}$/);
+        expect(slugs[0]).not.toBe(slugs[1]);
+    });
+
+    it('takes another name that gives the same slug', async () => {
+        const repo = makeRepo();
+        const holder = makeRow({ id: 'env-2', name: 'Данные 3', slug: '-3' });
+        repo.findByUserIdAndSlug.mockImplementation(async (_user: string, slug: string) =>
+            slug === '-3' ? holder : null,
+        );
+        const svc = makeService(repo);
+
+        await svc.create(USER, { name: 'Отчёты 3' });
+
+        expect(repo.create.mock.calls[0][0].slug).toMatch(/^environment-[0-9a-f]{10}$/);
+        await expect(svc.create(USER, { name: 'Данные 3' })).rejects.toBeInstanceOf(
+            ConflictException,
+        );
+    });
+
     it('409s on a duplicate slug for the same user', async () => {
         const repo = makeRepo();
         repo.findByUserIdAndSlug.mockResolvedValue(makeRow());

@@ -70,8 +70,19 @@ function routeFor(identity: CompanyIdentity, env: NodeJS.ProcessEnv) {
     return route;
 }
 
+// Platform catalog identifiers can include dots. Route and run IDs retain
+// their existing, narrower rules.
+function catalogId(value: unknown): value is string {
+    return (
+        typeof value === 'string' &&
+        value !== '.' &&
+        value !== '..' &&
+        /^[a-zA-Z0-9._-]{1,160}$/.test(value)
+    );
+}
+
 function allowed(p: Profile, scope: string) {
-    return p && p.scope === scope && id(p.profile);
+    return p.scope === scope && catalogId(p.profile);
 }
 
 function matchesLink(route: CompanyRoute, identity: CompanyIdentity) {
@@ -118,15 +129,82 @@ function groundedResult(run: Run) {
     return { answer, evidence };
 }
 
-function assertPolicy(policy: Policy, link: string) {
+const profileKey = (p: Profile) => p.scope + '/' + p.profile;
+
+function validateSelection(value: Selection, scope: string) {
     if (
-        !Array.isArray(policy?.available?.profiles) ||
-        !Array.isArray(policy.available.links) ||
-        !Array.isArray(policy.selected?.links) ||
-        !Array.isArray(policy.selected.profiles) ||
-        !policy.available.links.includes(link)
+        !Array.isArray(value?.links) ||
+        !Array.isArray(value.profiles) ||
+        !value.links.every(catalogId) ||
+        !value.profiles.every((p) => validProfile(p, scope))
     )
         throw absent();
+    if (
+        new Set(value.links).size !== value.links.length ||
+        new Set(value.profiles.map(profileKey)).size !== value.profiles.length
+    )
+        throw absent();
+}
+
+function validProfile(p: Profile, scope: string) {
+    return (
+        p &&
+        Object.keys(p).length === 2 &&
+        catalogId(p.profile) &&
+        typeof p.scope === 'string' &&
+        (p.scope === scope ||
+            (p.scope.startsWith('work:') && catalogId(p.scope.slice('work:'.length))))
+    );
+}
+
+function containsSelection(available: Selection, selected: Selection) {
+    const links = new Set(available.links);
+    const profiles = new Set(available.profiles.map(profileKey));
+    return (
+        selected.links.every((link) => links.has(link)) &&
+        selected.profiles.every((p) => profiles.has(profileKey(p)))
+    );
+}
+
+function assertPolicy(policy: Policy, link: string, scope: string) {
+    if (
+        !Number.isSafeInteger(policy?.revision) ||
+        policy.revision < 0 ||
+        typeof policy.policy !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(policy.policy)
+    )
+        throw absent();
+    validateSelection(policy.available, scope);
+    validateSelection(policy.selected, scope);
+    if (
+        !policy.available.links.includes(link) ||
+        !containsSelection(policy.available, policy.selected)
+    )
+        throw absent();
+}
+
+// Platform sorts both sets before comparing and retains the revision on a no-op.
+function sameSelection(a: Selection, b: Selection) {
+    return (
+        a.links.length === b.links.length &&
+        a.profiles.length === b.profiles.length &&
+        containsSelection(a, b)
+    );
+}
+
+function expectedRevision(before: Policy, selected: Selection) {
+    const revision = before.revision + (sameSelection(before.selected, selected) ? 0 : 1);
+    if (!Number.isSafeInteger(revision)) throw new ConflictException('Reload the model profiles.');
+    return revision;
+}
+
+function confirmReplacement(expected: Approval, after: Policy) {
+    if (
+        after.policy !== expected.policy ||
+        after.revision !== expected.revision ||
+        !sameSelection(after.selected, expected.selected)
+    )
+        throw new ConflictException('Reload the model profiles.');
 }
 
 function changeRequest(
@@ -148,7 +226,7 @@ function approvedChange(change: unknown, policy: Policy, scope: string) {
         throw new ConflictException('Reload the model profiles.');
     if (change.profile === null) return null;
     const profile = change.profile;
-    if (!id(profile)) throw invalid();
+    if (!catalogId(profile)) throw invalid();
     const available = policy.available.profiles.filter((p) => allowed(p, scope));
     if (!available.some((p) => p.profile === profile)) throw invalid();
     return profile;
@@ -161,15 +239,14 @@ function selectionFor(
     profile: string | null,
 ): Selection {
     const links = policy.selected.links.filter((value) => value !== link);
-    // Disconnecting one app must leave its siblings' organization-wide model intact.
-    if (profile === null && links.length) {
+    // An app link does not own any profile. Even the final disconnect must
+    // leave the organization's independent model choices intact.
+    if (profile === null) {
         return { links, profiles: [...policy.selected.profiles] };
     }
     const profiles = policy.selected.profiles.filter((p) => p.scope !== scope);
-    if (profile !== null) {
-        links.push(link);
-        profiles.push({ scope, profile });
-    }
+    links.push(link);
+    profiles.push({ scope, profile });
     return { links, profiles };
 }
 
@@ -453,22 +530,26 @@ export class CompanySiClient {
         const url = platform + '/v1/inference/organizations/' + everOrgId;
         const key = this.key(adminTokenEnv, true);
         const signal = AbortSignal.timeout(10000);
+        await recheck();
         let policy = await this.call<Policy>(url, key, signal);
-        assertPolicy(policy, link);
+        await recheck();
+        assertPolicy(policy, link, scope);
         if (change !== undefined) {
             const profile = approvedChange(change, policy, scope);
             const selected = selectionFor(policy, link, scope, profile);
-            await recheck();
-            policy = await this.call<Policy>(
+            const revision = expectedRevision(policy, selected);
+            const updated = await this.call<Policy>(
                 url,
                 key,
                 signal,
                 { revision: policy.revision, policy: policy.policy, selected },
                 'PUT',
             );
+            await recheck();
+            assertPolicy(updated, link, scope);
+            confirmReplacement({ revision, policy: policy.policy, selected }, updated);
+            policy = updated;
         }
-        await recheck();
-        assertPolicy(policy, link);
         return {
             ...(this.route.feed ? { catalog: true } : {}),
             revision: policy.revision,

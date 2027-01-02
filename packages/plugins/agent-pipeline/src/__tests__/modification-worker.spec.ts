@@ -117,6 +117,16 @@ describe('processModification', () => {
 		expect(result.error).toBeUndefined();
 	});
 
+	it('rewrites texts by the Skills of the run', async () => {
+		mockStreamText.mockReturnValue(createMockStreamResult());
+		const skillsPrompt = '<skill slug="house-style">Short sentences, no {placeholders}.</skill>';
+
+		await processModification('Rewrite the descriptions', createMockContext({ skillsPrompt }));
+
+		const { system } = mockStreamText.mock.calls[0][0] as { system: string };
+		expect(system.endsWith(`\n\n${skillsPrompt}`)).toBe(true);
+	});
+
 	it('returns empty result when no files modified', async () => {
 		mockStreamText.mockReturnValue(
 			createMockStreamResult({

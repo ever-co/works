@@ -105,7 +105,7 @@ describe('github-actions-build — the plan §4.3 manifest and the discovery sha
 			description:
 				"Builds the App Work's container image on GitHub-hosted runners, through the workflow Ever Works writes into the repository's tracked branch",
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			autoEnable: true,
 			builtIn: true,
 			visibility: 'user-only'

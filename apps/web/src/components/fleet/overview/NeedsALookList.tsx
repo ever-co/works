@@ -2,9 +2,11 @@
 
 import { useMemo, useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-react';
 import { sortNeedsALook, type FleetNodeView, type NeedsALookItem } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import { useMounted } from '@/lib/hooks/use-mounted';
 import type { FleetNeedsALookResult } from '@/lib/api/fleet';
@@ -12,6 +14,8 @@ import { fetchFleetNeedsALookAction, type FleetActionResult } from '@/app/action
 import { absoluteTime, relativeTime } from '../fleet-hub.shared';
 import { captureFleetEvent } from '../fleet-telemetry';
 import { getNeedsALookCommand } from './needs-a-look-commands';
+import { needsALookActionKey } from './needs-a-look-labels';
+import { useNeedsALookText } from './use-needs-a-look-text';
 
 const SEVERITY_DOT: Readonly<Record<NeedsALookItem['severity'], string>> = {
     critical: 'bg-danger',
@@ -55,7 +59,9 @@ export function NeedsALookList({
     reload: reloadAction = fetchFleetNeedsALookAction,
 }: NeedsALookListProps) {
     const t = useTranslations('fleet.overview.needsALook');
+    const textOf = useNeedsALookText();
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const [result, setResult] = useState<FleetNeedsALookResult | null>(initial);
     const [error, setError] = useState<string | null>(initial ? null : initialError);
     const [running, setRunning] = useState<string | null>(null);
@@ -87,6 +93,11 @@ export function NeedsALookList({
         });
     };
 
+    const actionLabel = (label: string) => {
+        const key = needsALookActionKey(label);
+        return key ? t(`actions.${key}`) : label;
+    };
+
     const runCommand = (item: NeedsALookItem) => {
         const handler = getNeedsALookCommand(item.action?.command);
         if (!handler) return;
@@ -115,6 +126,7 @@ export function NeedsALookList({
 
     const headingId = `fleet-needs-a-look-${scope}`;
     const failed = error !== null && result === null;
+    const reason = error === t('failed') ? null : error;
 
     return (
         <section
@@ -130,7 +142,7 @@ export function NeedsALookList({
                     className="text-xs font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark"
                 >
                     {t('heading')}
-                    {!failed && items.length > 0 && <span className="ml-1">({items.length})</span>}
+                    {!failed && items.length > 0 && <span className="ms-1">({items.length})</span>}
                     {/* Never "nothing" for a read that failed or was cut short. */}
                     {!failed && (
                         <span className="sr-only">{`. ${t(
@@ -147,13 +159,20 @@ export function NeedsALookList({
                     className="flex items-center justify-between gap-3 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2"
                     data-testid="fleet-needs-a-look-failed"
                 >
-                    <span className="flex items-center gap-2 text-sm text-text dark:text-text-dark">
+                    <div className="flex min-w-0 items-start gap-2 text-sm text-text dark:text-text-dark">
                         <AlertTriangle
-                            className="w-4 h-4 text-warning shrink-0"
+                            className="w-4 h-4 text-warning shrink-0 mt-0.5"
                             aria-hidden="true"
                         />
-                        {t('failed')}
-                    </span>
+                        <div className="min-w-0">
+                            <p>{t('failed')}</p>
+                            {reason && (
+                                <p className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark">
+                                    {reason}
+                                </p>
+                            )}
+                        </div>
+                    </div>
                     <button
                         type="button"
                         className={ACTION}
@@ -198,6 +217,8 @@ export function NeedsALookList({
                         const command = item.action?.command
                             ? getNeedsALookCommand(item.action.command)
                             : null;
+                        const text = textOf(item);
+                        const name = names.get(item.nodeId) ?? text.name ?? t('unknownComputer');
                         return (
                             <li
                                 key={`${item.nodeId}:${item.id}`}
@@ -215,23 +236,26 @@ export function NeedsALookList({
                                 <div className="min-w-0 flex-1">
                                     <p className="text-sm text-text dark:text-text-dark">
                                         <span className="sr-only">{`${t(`severities.${item.severity}`)}: `}</span>
-                                        <span className="font-medium">
-                                            {names.get(item.nodeId) ?? t('unknownComputer')}
-                                        </span>
+                                        <span className="font-medium">{name}</span>
                                         <span className="mx-1.5 text-text-muted dark:text-text-muted-dark">
                                             ·
                                         </span>
-                                        {item.title}
+                                        <span dir={directionOfText(text.title)}>{text.title}</span>
                                     </p>
-                                    {(item.detail || item.since) && (
+                                    {(text.detail || item.since) && (
                                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                            {item.detail}
-                                            {item.detail && ' · '}
+                                            <span dir={directionOfText(text.detail)}>
+                                                {text.detail}
+                                            </span>
+                                            {text.detail && ' · '}
                                             <span
                                                 title={
                                                     mounted
-                                                        ? (absoluteTime(item.since, locale) ??
-                                                          undefined)
+                                                        ? (absoluteTime(
+                                                              item.since,
+                                                              locale,
+                                                              timeZone,
+                                                          ) ?? undefined)
                                                         : undefined
                                                 }
                                                 suppressHydrationWarning
@@ -256,7 +280,7 @@ export function NeedsALookList({
                                         }
                                         data-testid="fleet-needs-a-look-action"
                                     >
-                                        {item.action.label}
+                                        {actionLabel(item.action.label)}
                                     </Link>
                                 ) : command ? (
                                     <button
@@ -266,7 +290,7 @@ export function NeedsALookList({
                                         disabled={isPending || running === item.id}
                                         data-testid="fleet-needs-a-look-action"
                                     >
-                                        {item.action?.label}
+                                        {item.action && actionLabel(item.action.label)}
                                     </button>
                                 ) : null}
                             </li>

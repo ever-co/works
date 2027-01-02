@@ -10,13 +10,20 @@ import { AiFacadeService } from '../facades/ai.facade';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { UserRepository } from '../database/repositories/user.repository';
+import { WorkMemberRepository } from '../database/repositories/work-member.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
+import { WorkMemberRole } from '../entities/types';
 import { PluginRegistryService } from '../plugins/services/plugin-registry.service';
-import { WorkProposalRepository, type CreateExternalIdeaInput } from './work-proposal.repository';
+import {
+    WorkProposalRepository,
+    type CreateExternalIdeaInput,
+    type IdeaBuildChoiceColumns,
+} from './work-proposal.repository';
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import { RecordVisibilityService } from '../record-visibility/record-visibility.service';
 import { IdeaWorkRepository } from '../database/repositories/idea-work.repository';
 import type { IdeaWorkKind } from '../entities/idea-work.entity';
+import type { InferredUserProfile } from '../entities/user.entity';
 import { WorkProposalAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { WorkProposalAttachment } from '../entities/work-proposal-attachment.entity';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -25,6 +32,7 @@ import { UserUpload } from '../entities/user-upload.entity';
 import { Agent, AgentStatus } from '../entities/agent.entity';
 import { Mission } from '../entities/mission.entity';
 import { VisionContextService } from '../services/vision-context.service';
+import { attachmentName } from '../utils/attachment-name';
 
 // Upload IDs are SHA-256 hex strings (the `id` field returned by
 // POST /api/uploads/file). 64 lowercase hex chars — NOT UUID-shaped
@@ -224,6 +232,9 @@ export class WorkProposalService {
         // `@Optional()` like the params above; without them `createExternal` refuses.
         @Optional() private readonly domainEvents?: DomainEventPublisher,
         @Optional() private readonly recordVisibility?: RecordVisibilityService,
+        // Who may edit the Work an Idea is aimed at (`canEditTarget`). TRAILING +
+        // `@Optional()`: without it only the owner of a Work can accept an Idea into it.
+        @Optional() private readonly workMembers?: WorkMemberRepository,
     ) {}
 
     /**
@@ -276,6 +287,7 @@ export class WorkProposalService {
         userId: string,
         proposalId: string,
         uploadId: string,
+        sentName?: string | null,
     ): Promise<WorkProposalAttachment> {
         const proposal = await this.repo.findByIdForUser(proposalId, userId);
         if (!proposal) {
@@ -287,11 +299,13 @@ export class WorkProposalService {
         // Security: the uploadId must reference a real upload owned by the
         // caller (404 — don't leak existence). Closes the dangling/foreign
         // attachment edge the hunt found.
+        let uploadName: string | null | undefined;
         if (this.uploadsRepo) {
             const owned = await this.uploadsRepo.findOne({
                 where: { sha256: uploadId.toLowerCase(), userId },
             });
             if (!owned) throw new NotFoundException(`Upload ${uploadId} not found.`);
+            uploadName = owned.originalFilename;
         }
         if (!this.proposalAttachments) {
             throw new BadRequestException(
@@ -299,7 +313,11 @@ export class WorkProposalService {
             );
         }
         try {
-            return await this.proposalAttachments.add(proposalId, uploadId);
+            return await this.proposalAttachments.add(
+                proposalId,
+                uploadId,
+                attachmentName(sentName, uploadName),
+            );
         } catch (err) {
             if (err instanceof Error && /duplicate key|unique constraint/i.test(err.message)) {
                 const existing = (
@@ -344,15 +362,23 @@ export class WorkProposalService {
             return { status: 'error', proposals: [], tokensUsed: 0, error: 'user-not-found' };
         }
 
-        const profile = user.inferredInterests;
-        if (!profile) {
-            return { status: 'skipped-no-profile', proposals: [], tokensUsed: 0 };
-        }
+        // Turning research off stops the suggestions made from it, never a Mission: its own
+        // text is enough to write Ideas from. What was found earlier stays unused meanwhile.
+        const isMission = opts.missionContext !== undefined;
+        const goesWithoutProfile = isMission && user.userResearchOptOut === true;
 
-        const suppress = opts.suppressLowConfidence ?? true;
-        if (suppress && profile.confidence === 'low') {
-            this.logger.log(`Skipping proposal generation for ${userId}: confidence=low`);
-            return { status: 'skipped-low-confidence', proposals: [], tokensUsed: 0 };
+        let profile: InferredUserProfile | null = null;
+        if (!goesWithoutProfile) {
+            profile = user.inferredInterests ?? null;
+            if (!profile) {
+                return { status: 'skipped-no-profile', proposals: [], tokensUsed: 0 };
+            }
+
+            const suppress = opts.suppressLowConfidence ?? true;
+            if (suppress && profile.confidence === 'low') {
+                this.logger.log(`Skipping proposal generation for ${userId}: confidence=low`);
+                return { status: 'skipped-low-confidence', proposals: [], tokensUsed: 0 };
+            }
         }
 
         const maxPendingProposals = resolveMaxPendingProposals(opts.maxPendingProposals);
@@ -506,6 +532,7 @@ export class WorkProposalService {
             ).filter((rp) => pluginSet.has(rp.pluginId)),
             generatedPrompt: p.generatedPrompt,
             reasoning: p.reasoning,
+            suggestedKind: p.suggestedKind,
             source: opts.source,
             generationRunId: opts.generationRunId,
             // Phase 1 PR C — Mission tick worker passes missionId so
@@ -680,8 +707,12 @@ export class WorkProposalService {
         // Return false (→ controller 404, existence-leak-safe) on mismatch.
         // The internal Goal-completion caller always passes the freshly-built
         // Work owned by this user, so the legitimate path is unaffected.
+        // One exception: the Work this Idea was aimed at. The person may be an
+        // editor of it without owning it, and improving it is what they asked for.
         const work = await this.works.findById(workId);
-        if (!work || work.userId !== userId) return false;
+        if (!work) return false;
+        const isOwner = work.userId === userId;
+        if (!isOwner && !(await this.canEditTarget(proposal, workId, userId))) return false;
         // The status transition stays governed by `fromStatuses` exactly as
         // before — a BUILDING Idea must not be yanked to ACCEPTED behind the
         // build that is still running.
@@ -717,6 +748,16 @@ export class WorkProposalService {
             workId,
         });
         return true;
+    }
+
+    private async canEditTarget(
+        proposal: WorkProposal,
+        workId: string,
+        userId: string,
+    ): Promise<boolean> {
+        if (proposal.targetWorkId !== workId) return false;
+        if (!this.workMembers) return false;
+        return this.workMembers.hasRole(workId, userId, WorkMemberRole.EDITOR);
     }
 
     /**
@@ -777,14 +818,33 @@ export class WorkProposalService {
      * Transition an Idea to QUEUED for build (Phase 1 PR B
      * `POST /me/work-proposals/:id/build`). Returns the freshly-
      * read Idea on success, `null` if the Idea doesn't exist for
-     * the user or its status doesn't allow queuing.
+     * the user or its status doesn't allow queuing. `choices` must come
+     * from `IdeaBuildChoicesService`: they are recorded as given.
      */
-    async queueForBuild(userId: string, proposalId: string): Promise<WorkProposal | null> {
-        const ok = await this.repo.markQueuedForBuild(proposalId, userId);
+    async queueForBuild(
+        userId: string,
+        proposalId: string,
+        choices: IdeaBuildChoiceColumns = {},
+    ): Promise<WorkProposal | null> {
+        const ok = await this.repo.markQueuedForBuild(proposalId, userId, choices);
         if (!ok) return null;
         await this.recordIdeaActivity(userId, ActivityActionType.IDEA_QUEUED, 'queue', {
             proposalId,
         });
+        return this.repo.findByIdForUser(proposalId, userId);
+    }
+
+    /**
+     * Record the choices of the next build without starting one. `null` when the
+     * Idea is not the caller's, or is being built right now.
+     */
+    async recordBuildChoices(
+        userId: string,
+        proposalId: string,
+        choices: IdeaBuildChoiceColumns,
+    ): Promise<WorkProposal | null> {
+        const ok = await this.repo.recordBuildChoices(proposalId, userId, choices);
+        if (!ok) return null;
         return this.repo.findByIdForUser(proposalId, userId);
     }
 
@@ -840,8 +900,12 @@ export class WorkProposalService {
      * also creating the new `WorkBuildRequest`. This service method
      * only owns the Idea-side state transition.
      */
-    async retryFailed(userId: string, proposalId: string): Promise<WorkProposal | null> {
-        const ok = await this.repo.markQueuedForBuild(proposalId, userId);
+    async retryFailed(
+        userId: string,
+        proposalId: string,
+        choices: IdeaBuildChoiceColumns = {},
+    ): Promise<WorkProposal | null> {
+        const ok = await this.repo.markQueuedForBuild(proposalId, userId, choices);
         if (!ok) return null;
         return this.repo.findByIdForUser(proposalId, userId);
     }
@@ -853,8 +917,12 @@ export class WorkProposalService {
      * NEW Work. The ORIGINAL Work is preserved (not deleted) —
      * the user can keep, repurpose, or manually delete it.
      */
-    async beginRebuild(userId: string, proposalId: string): Promise<WorkProposal | null> {
-        const ok = await this.repo.markRebuildingFromAccepted(proposalId, userId);
+    async beginRebuild(
+        userId: string,
+        proposalId: string,
+        choices: IdeaBuildChoiceColumns = {},
+    ): Promise<WorkProposal | null> {
+        const ok = await this.repo.markRebuildingFromAccepted(proposalId, userId, choices);
         if (!ok) return null;
         await this.recordIdeaActivity(userId, ActivityActionType.IDEA_REBUILD_STARTED, 'rebuild', {
             proposalId,

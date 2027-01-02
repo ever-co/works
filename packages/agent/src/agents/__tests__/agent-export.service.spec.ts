@@ -1,5 +1,14 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
-import { AgentExportService, type AgentExportEnvelope } from '../agent-export.service';
+import {
+    AgentExportService,
+    COPY_MEMBERSHIPS_NOT_SAVED_WARNING,
+    MEMBERSHIPS_NOT_SAVED_WARNING,
+    SCHEDULE_KEPT_WARNING,
+    SCHEDULE_NOT_IMPORTED_WARNING,
+    SCHEDULE_TOO_LONG_KEPT_WARNING,
+    SCHEDULE_TOO_LONG_NOT_IMPORTED_WARNING,
+    type AgentExportEnvelope,
+} from '../agent-export.service';
 import {
     AGENT_PERMISSIONS_DEFAULT,
     AgentAvatarMode,
@@ -7,8 +16,9 @@ import {
     AgentScope,
     AgentStatus,
 } from '../../entities/agent.entity';
-import type { Agent } from '../../entities/agent.entity';
+import type { Agent, AgentTarget } from '../../entities/agent.entity';
 import { ActivityActionType } from '../../entities/activity-log.types';
+import { computeNextHeartbeat } from '../heartbeat-cron';
 
 function makeAgent(over: Partial<Agent> = {}): Agent {
     return {
@@ -70,9 +80,14 @@ describe('AgentExportService', () => {
 
     beforeEach(() => {
         agents = {
-            findById: jest.fn(),
+            // The Agent that the last look for a slug found.
+            findById: jest.fn(async () => {
+                const lastLook = agents.findByUserIdAndSlug.mock.results.at(-1);
+                return (await lastLook?.value) ?? null;
+            }),
             findByIdAndUser: jest.fn(),
             findByUserIdAndSlug: jest.fn(),
+            findNamesInScope: jest.fn(async () => []),
             create: jest.fn(),
             updateById: jest.fn(),
         };
@@ -125,6 +140,36 @@ describe('AgentExportService', () => {
             agents.findByIdAndUser.mockResolvedValueOnce(makeAgent());
             const env = await svc.exportOne('u1', 'src-a');
             expect('memoryRecallEnabled' in env.model).toBe(false);
+        });
+
+        it('leaves every id of the workspace out of a portable file', async () => {
+            agents.findByIdAndUser.mockResolvedValueOnce(
+                makeAgent({
+                    targets: [{ type: 'work', id: 'work-1' }],
+                    avatarMode: AgentAvatarMode.IMAGE,
+                    avatarImageUploadId: 'upload-1',
+                }),
+            );
+
+            const env = await svc.exportOne('u1', 'src-a', undefined, { portable: true });
+
+            const text = JSON.stringify(env);
+            for (const id of ['src-a', 'u1', 'work-1', 'upload-1']) {
+                expect(text).not.toContain(`"${id}"`);
+            }
+            expect('targets' in env.runtime).toBe(false);
+            expect(env.avatar.mode).toBe(AgentAvatarMode.INITIALS);
+            expect(env.files.soulMd).toBe('# Who I am\nThe boss.');
+        });
+
+        it('refuses a portable file with a key in the capabilities text', async () => {
+            const withKey = makeAgent({ capabilities: `Use sk-ant-${'a1B2'.repeat(12)}` });
+            agents.findByIdAndUser.mockResolvedValue(withKey);
+
+            await expect(
+                svc.exportOne('u1', 'src-a', undefined, { portable: true }),
+            ).rejects.toThrow(BadRequestException);
+            await expect(svc.exportOne('u1', 'src-a')).resolves.toBeDefined();
         });
     });
 
@@ -291,6 +336,281 @@ describe('AgentExportService', () => {
                 expect.objectContaining({ soulMd: '# Hi' }),
             );
         });
+
+        it('keeps the assignments of an overwritten Agent when the file carries none', async () => {
+            const existing = makeAgent({
+                id: 'existing-ceo',
+                targets: [{ type: 'work', id: 'work-1' }],
+            });
+            agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+            agents.findByIdAndUser.mockResolvedValueOnce(existing);
+            const env = baseEnvelope();
+            delete env.runtime.targets;
+
+            await svc.importOne('u1', env, { onConflict: 'overwrite' });
+
+            const [, patch] = agents.updateById.mock.calls[0];
+            expect('targets' in patch).toBe(false);
+        });
+
+        describe('the teams an overwritten Agent belongs to', () => {
+            const SPRING = { type: 'mission', id: 'mission-spring' } as const;
+
+            function overwriteWith(targets: AgentExportEnvelope['runtime']['targets']) {
+                const existing = makeAgent({ id: 'existing-ceo' });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                env.runtime.targets = targets;
+                return svc.importOne('u1', env, { onConflict: 'overwrite' });
+            }
+
+            it('follow the file', async () => {
+                const res = await overwriteWith([SPRING, { type: 'wildcard' }] as AgentTarget[]);
+
+                expect(memberships.replaceForAgent).toHaveBeenCalledWith('existing-ceo', [
+                    { targetType: 'mission', targetId: 'mission-spring' },
+                ]);
+                expect(res).toMatchObject({ warnings: [], leftOut: [] });
+            });
+
+            it('are left with an empty list, and stay when the file names none', async () => {
+                await overwriteWith([]);
+                expect(memberships.replaceForAgent).toHaveBeenCalledWith('existing-ceo', []);
+
+                memberships.replaceForAgent.mockClear();
+                await overwriteWith(undefined);
+                expect(memberships.replaceForAgent).not.toHaveBeenCalled();
+            });
+
+            it('are named in the result when they could not be saved', async () => {
+                memberships.replaceForAgent.mockRejectedValueOnce(new Error('timeout'));
+
+                const res = await overwriteWith([SPRING]);
+
+                expect(res.conflictResolution).toBe('overwritten');
+                expect(res.warnings).toEqual([MEMBERSHIPS_NOT_SAVED_WARNING]);
+                expect(res.leftOut).toEqual(['memberships']);
+            });
+        });
+
+        it('does not tell to replace the Agent a renamed copy was kept apart from', async () => {
+            agents.findByUserIdAndSlug
+                .mockResolvedValueOnce(makeAgent({ id: 'existing-ceo' }))
+                .mockResolvedValueOnce(null);
+            agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a', slug: 'ceo-2' }));
+            memberships.replaceForAgent.mockRejectedValueOnce(new Error('timeout'));
+            const env = baseEnvelope();
+            env.runtime.targets = [{ type: 'mission', id: 'mission-spring' }];
+
+            const res = await svc.importOne('u1', env, { onConflict: 'rename' });
+
+            expect(res.conflictResolution).toBe('renamed');
+            expect(res.warnings).toEqual([COPY_MEMBERSHIPS_NOT_SAVED_WARNING]);
+            expect(res.leftOut).toEqual(['memberships']);
+        });
+
+        it('creates an Agent without assignments from a file that carries none', async () => {
+            agents.findByUserIdAndSlug.mockResolvedValue(null);
+            agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+            const env = baseEnvelope();
+            delete env.runtime.targets;
+
+            await svc.importOne('u1', env);
+
+            expect(agents.create).toHaveBeenCalledWith(expect.objectContaining({ targets: null }));
+        });
+
+        describe('a schedule with no upcoming time', () => {
+            const NEVER = '0 0 31 2 *';
+
+            it('creates the Agent without it and says so', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(null);
+                agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+                const env = baseEnvelope();
+                env.runtime.heartbeatCadence = NEVER;
+
+                const res = await svc.importOne('u1', env);
+
+                expect(agents.create).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        heartbeatCadence: null,
+                        soulMd: '# Hi',
+                        slug: 'ceo',
+                    }),
+                );
+                expect(res.conflictResolution).toBe('none');
+                expect(res.warnings).toEqual([SCHEDULE_NOT_IMPORTED_WARNING]);
+            });
+
+            it('overwrites the rest of the Agent and keeps the schedule it had', async () => {
+                const existing = makeAgent({
+                    id: 'existing-ceo',
+                    status: AgentStatus.ACTIVE,
+                    heartbeatCadence: '0 * * * *',
+                });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                env.runtime.heartbeatCadence = NEVER;
+
+                const res = await svc.importOne('u1', env, { onConflict: 'overwrite' });
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(agents.updateById).toHaveBeenCalledWith(
+                    'existing-ceo',
+                    expect.objectContaining({ soulMd: '# Hi', name: 'CEO' }),
+                );
+                expect('heartbeatCadence' in patch).toBe(false);
+                expect(res.conflictResolution).toBe('overwritten');
+                expect(res.warnings).toEqual([SCHEDULE_KEPT_WARNING]);
+            });
+
+            it('leaves out a schedule longer than an Agent stores, on create and on overwrite', async () => {
+                const minutes = Array.from({ length: 30 }, (_, minute) => minute).join(',');
+                const long = `${minutes} * * * *`;
+                expect(long.length).toBeGreaterThan(64);
+                expect(computeNextHeartbeat(long, new Date())).not.toBeNull();
+
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(null);
+                agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+                const created = baseEnvelope();
+                created.runtime.heartbeatCadence = long;
+                const createdResult = await svc.importOne('u1', created);
+                expect(agents.create).toHaveBeenCalledWith(
+                    expect.objectContaining({ heartbeatCadence: null }),
+                );
+                expect(createdResult.warnings).toEqual([SCHEDULE_TOO_LONG_NOT_IMPORTED_WARNING]);
+
+                const existing = makeAgent({ id: 'existing-ceo' });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const overwritten = baseEnvelope();
+                overwritten.runtime.heartbeatCadence = long;
+                const overwrittenResult = await svc.importOne('u1', overwritten, {
+                    onConflict: 'overwrite',
+                });
+                const patch = agents.updateById.mock.calls[0][1];
+                expect('heartbeatCadence' in patch).toBe(false);
+                expect(overwrittenResult.warnings).toEqual([SCHEDULE_TOO_LONG_KEPT_WARNING]);
+            });
+
+            it('leaves out a schedule that is not a cron expression', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(null);
+                agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+                const env = baseEnvelope();
+                env.runtime.heartbeatCadence = 'every day at nine';
+
+                const res = await svc.importOne('u1', env);
+
+                expect(agents.create).toHaveBeenCalledWith(
+                    expect.objectContaining({ heartbeatCadence: null }),
+                );
+                expect(res.warnings).toEqual([SCHEDULE_NOT_IMPORTED_WARNING]);
+            });
+        });
+
+        describe('an overwrite that changes the schedule of an active Agent', () => {
+            function overwriteWith(cadence: string | null, over: Partial<Agent> = {}) {
+                const existing = makeAgent({
+                    id: 'existing-ceo',
+                    heartbeatCadence: '0 * * * *',
+                    nextHeartbeatAt: new Date(Date.now() + 30 * 60_000),
+                    ...over,
+                });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                env.runtime.heartbeatCadence = cadence;
+                return svc.importOne('u1', env, { onConflict: 'overwrite' });
+            }
+
+            it('gives it the next time of its new schedule in the same write', async () => {
+                const before = Date.now();
+
+                await overwriteWith('*/15 * * * *');
+
+                expect(agents.updateById).toHaveBeenCalledTimes(1);
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(patch.heartbeatCadence).toBe('*/15 * * * *');
+                const next = patch.nextHeartbeatAt as Date;
+                expect(next.getTime()).toBeGreaterThan(before);
+                expect(next.getTime()).toBeLessThanOrEqual(Date.now() + 15 * 60_000);
+                expect(next.getUTCMinutes() % 15).toBe(0);
+            });
+
+            it('leaves the schedule alone when the file carries none', async () => {
+                const existing = makeAgent({
+                    id: 'existing-ceo',
+                    heartbeatCadence: '0 * * * *',
+                    nextHeartbeatAt: new Date(Date.now() + 30 * 60_000),
+                });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                const runtime: Partial<typeof env.runtime> = env.runtime;
+                delete runtime.heartbeatCadence;
+
+                const res = await svc.importOne('u1', env, { onConflict: 'overwrite' });
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(patch.heartbeatCadence).toBeUndefined();
+                expect('nextHeartbeatAt' in patch).toBe(false);
+                expect(res.warnings).toEqual([]);
+            });
+
+            it('clears the next time when the new schedule is manual', async () => {
+                await overwriteWith('manual');
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(patch.heartbeatCadence).toBe('manual');
+                expect(patch.nextHeartbeatAt).toBeNull();
+            });
+
+            it('keeps the next time when the schedule stays the same', async () => {
+                await overwriteWith('0 * * * *');
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect('nextHeartbeatAt' in patch).toBe(false);
+            });
+
+            it('leaves the next time to the resume of a paused Agent', async () => {
+                await overwriteWith('*/15 * * * *', { status: AgentStatus.PAUSED });
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(patch.heartbeatCadence).toBe('*/15 * * * *');
+                expect('nextHeartbeatAt' in patch).toBe(false);
+            });
+        });
+
+        it.each([null, 'manual', '*/15 * * * *'])(
+            'keeps the schedule %p as it is, on create and on overwrite',
+            async (cadence) => {
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(null);
+                agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+                const created = baseEnvelope();
+                created.runtime.heartbeatCadence = cadence;
+                const createdResult = await svc.importOne('u1', created);
+                expect(agents.create).toHaveBeenCalledWith(
+                    expect.objectContaining({ heartbeatCadence: cadence }),
+                );
+                expect(createdResult.warnings).toEqual([]);
+
+                const existing = makeAgent({ id: 'existing-ceo' });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const overwritten = baseEnvelope();
+                overwritten.runtime.heartbeatCadence = cadence;
+                const overwrittenResult = await svc.importOne('u1', overwritten, {
+                    onConflict: 'overwrite',
+                });
+                expect(agents.updateById).toHaveBeenCalledWith(
+                    'existing-ceo',
+                    expect.objectContaining({ heartbeatCadence: cadence }),
+                );
+                expect(overwrittenResult.warnings).toEqual([]);
+            },
+        );
 
         it('returns a generic conflict instead of overwriting the same database slug in another Organization', async () => {
             const everScope = {
@@ -524,6 +844,203 @@ describe('AgentExportService', () => {
                         }),
                     ],
                 });
+            });
+        });
+
+        describe('Agents whose names give one slug', () => {
+            const PLAN = { name: 'План 2026', slug: 'agent-0123456789' };
+            const REPORT = { name: 'Отчёт 2026', slug: '-2026' };
+            let rows: Agent[];
+
+            beforeEach(() => {
+                rows = [];
+                agents.findNamesInScope.mockImplementation(async () => rows);
+                agents.findById.mockImplementation(async (id: string) =>
+                    rows.find((row) => row.id === id),
+                );
+                agents.findByUserIdAndSlug.mockImplementation(
+                    async (_user: string, _scope: string, slug: string) =>
+                        rows.find((row) => row.slug === slug) ?? null,
+                );
+                agents.create.mockImplementation(async (data: Partial<Agent>) => {
+                    const row = makeAgent({ ...data, id: `new-${rows.length}` });
+                    rows.push(row);
+                    return row;
+                });
+            });
+
+            function importSkipping(identity: { name: string; slug: string }) {
+                const envelope = baseEnvelope();
+                Object.assign(envelope.identity, identity);
+                return svc.importOne('u1', envelope, { onConflict: 'skip' });
+            }
+
+            it.each([
+                ['the first one first', [REPORT, PLAN]],
+                ['the second one first', [PLAN, REPORT]],
+            ])('come in once each, %s', async (_order, file) => {
+                for (const identity of file) {
+                    await importSkipping(identity);
+                }
+                for (const identity of file) {
+                    await expect(importSkipping(identity)).rejects.toThrow(ConflictException);
+                }
+
+                expect(rows.map(({ name, slug }) => ({ name, slug }))).toEqual(file);
+            });
+
+            it('are known by their names when the account made them in the other order', async () => {
+                rows.push(
+                    makeAgent({ id: 'a1', name: PLAN.name, slug: '-2026' }),
+                    makeAgent({ id: 'a2', name: REPORT.name, slug: 'agent-9876543210' }),
+                );
+
+                await expect(importSkipping(PLAN)).rejects.toThrow(ConflictException);
+                await expect(importSkipping(REPORT)).rejects.toThrow(ConflictException);
+            });
+
+            it('are known by their names when an older version gave them another slug', async () => {
+                const name = 'Отчёт 2026 (imported)';
+                rows.push(makeAgent({ id: 'a1', name, slug: '-2026-imported' }));
+
+                await expect(importSkipping({ name, slug: '-2026-2' })).rejects.toThrow(
+                    ConflictException,
+                );
+            });
+
+            it('overwrites the one with the same name, not the one with the same slug', async () => {
+                rows.push(
+                    makeAgent({ id: 'a1', name: PLAN.name, slug: '-2026' }),
+                    makeAgent({ id: 'a2', name: REPORT.name, slug: 'agent-9876543210' }),
+                );
+                agents.findByIdAndUser.mockImplementation(async (id: string) =>
+                    rows.find((row) => row.id === id),
+                );
+                const envelope = baseEnvelope();
+                Object.assign(envelope.identity, REPORT);
+
+                await svc.importOne('u1', envelope, { onConflict: 'overwrite' });
+
+                expect(agents.updateById).toHaveBeenCalledTimes(1);
+                expect(agents.updateById).toHaveBeenCalledWith('a2', expect.anything());
+            });
+
+            it('keep their names, also in Latin letters', async () => {
+                rows.push(makeAgent({ id: 'a1', name: 'C++ Reviewer', slug: 'c-reviewer' }));
+
+                await importSkipping({ name: 'C# Reviewer', slug: 'agent-0123456789' });
+
+                expect(rows[1].name).toBe('C# Reviewer');
+                expect(rows[1].slug).toMatch(/^agent-[0-9a-f]{10}$/);
+            });
+        });
+
+        describe('isImportSlugTaken', () => {
+            it('is true when the account has an Agent with the slug the name gives', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(
+                    makeAgent({ name: 'Harbor Writer', slug: 'harbor-writer' }),
+                );
+                const envelope = baseEnvelope();
+                envelope.identity.name = 'Harbor Writer';
+                envelope.identity.slug = 'writer';
+
+                await expect(svc.isImportSlugTaken('u1', envelope)).resolves.toBe(true);
+                expect(agents.findByUserIdAndSlug).toHaveBeenCalledWith(
+                    'u1',
+                    AgentScope.TENANT,
+                    'harbor-writer',
+                    {},
+                    undefined,
+                );
+            });
+
+            it('is false when no Agent of the account has that slug', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(null);
+                await expect(svc.isImportSlugTaken('u1', baseEnvelope())).resolves.toBe(false);
+            });
+
+            it('is false for an envelope the import refuses, without a lookup', async () => {
+                const envelope = {
+                    ...baseEnvelope(),
+                    version: 2,
+                } as unknown as AgentExportEnvelope;
+                await expect(svc.isImportSlugTaken('u1', envelope)).resolves.toBe(false);
+                expect(agents.findByUserIdAndSlug).not.toHaveBeenCalled();
+            });
+
+            it('agrees with importOne in skip mode', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(makeAgent());
+                await expect(svc.isImportSlugTaken('u1', baseEnvelope())).resolves.toBe(true);
+                await expect(
+                    svc.importOne('u1', baseEnvelope(), { onConflict: 'skip' }),
+                ).rejects.toThrow(ConflictException);
+            });
+
+            it('is false for a Work Agent, which an account import refuses, without a lookup', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(makeAgent());
+                const envelope = baseEnvelope();
+                envelope.identity.scope = AgentScope.WORK;
+
+                await expect(svc.isImportSlugTaken('u1', envelope)).resolves.toBe(false);
+                expect(agents.findByUserIdAndSlug).not.toHaveBeenCalled();
+                await expect(svc.importOne('u1', envelope, { onConflict: 'skip' })).rejects.toThrow(
+                    BadRequestException,
+                );
+            });
+        });
+
+        describe('accountImportSlugOf', () => {
+            it('gives the slug the name gives', () => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = 'Harbor Writer (imported)';
+                envelope.identity.slug = 'harbor-writer-2';
+
+                expect(svc.accountImportSlugOf(envelope)).toBe('harbor-writer-imported');
+            });
+
+            it.each(['メモ', 'Новый помощник'])('keeps the exported slug of "%s"', (name) => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = name;
+                envelope.identity.slug = 'agent-0123456789';
+
+                expect(svc.accountImportSlugOf(envelope)).toBe('agent-0123456789');
+            });
+
+            it('keeps two Agents apart whose names give one slug', () => {
+                const slugs = ['-2026', 'agent-0123456789'].map((slug, index) => {
+                    const envelope = baseEnvelope();
+                    envelope.identity.name = ['Отчёт 2026', 'План 2026'][index];
+                    envelope.identity.slug = slug;
+                    return svc.accountImportSlugOf(envelope);
+                });
+
+                expect(slugs).toEqual(['-2026', 'agent-0123456789']);
+            });
+
+            it.each(['', '-'])('gives a name of its own when the file says "%s"', (slug) => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = 'メモ';
+                envelope.identity.slug = slug;
+
+                expect(svc.accountImportSlugOf(envelope)).toMatch(/^agent-[0-9a-f]{10}$/);
+            });
+
+            it('gives none for an envelope that is not valid', () => {
+                const envelope = {
+                    ...baseEnvelope(),
+                    version: 2,
+                } as unknown as AgentExportEnvelope;
+
+                expect(svc.accountImportSlugOf(envelope)).toBeNull();
+            });
+
+            it('gives none for an Agent that belonged to a Mission, an Idea or a Work', () => {
+                for (const scope of [AgentScope.MISSION, AgentScope.IDEA, AgentScope.WORK]) {
+                    const envelope = baseEnvelope();
+                    envelope.identity.scope = scope;
+
+                    expect(svc.accountImportSlugOf(envelope)).toBeNull();
+                }
             });
         });
     });

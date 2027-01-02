@@ -1,19 +1,15 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { adminUsageAPI, type AdminUsageResponse } from '@/lib/api/budgets';
+import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { authAPI } from '@/lib/api';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
+import { formatMoneyCents } from '@/lib/utils/money';
 
-export const metadata: Metadata = {
-    title: 'Platform usage',
-};
-
-function formatCents(cents: number, currency = 'usd'): string {
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: currency.toUpperCase(),
-        maximumFractionDigits: 2,
-    }).format(cents / 100);
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.adminUsage');
+    return { title: t('title') };
 }
 
 /**
@@ -21,12 +17,14 @@ function formatCents(cents: number, currency = 'usd'): string {
  * spend for the current billing period. Lives at /admin/usage.
  *
  * The backend's IsPlatformAdminGuard returns 403 to non-admin users.
- * Here we treat any fetch failure as "not allowed" and 404 the page,
- * which keeps the route invisible to regular users without leaking
- * its existence via a distinctive error message.
+ * Here a refusal becomes the ordinary 404 page, which keeps the route
+ * invisible to regular users without leaking its existence via a
+ * distinctive error message. An API that does not answer looks the same
+ * to everyone: the error page, with a way to try again.
  */
 export default async function AdminUsagePage() {
     const t = await getTranslations('dashboard.adminUsage');
+    const locale = await getLocale();
 
     // Security: defense-in-depth — when the profile DTO carries
     // `isPlatformAdmin`, short-circuit to notFound() for non-admins so
@@ -51,8 +49,8 @@ export default async function AdminUsagePage() {
     let data: AdminUsageResponse;
     try {
         data = await adminUsageAPI.list();
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     return (
@@ -70,10 +68,14 @@ export default async function AdminUsagePage() {
                 <div className="rounded-sm p-5 bg-card dark:bg-surface-secondary-dark border border-card-border dark:border-border-dark">
                     <div className="flex items-baseline justify-between mb-4">
                         <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                            {t('periodLabel', { period: data.periodLabel })}
+                            {t('periodLabel', {
+                                period: formatPeriodMonth(data.periodStart, locale),
+                            })}
                         </p>
                         <p className="text-sm font-medium text-text dark:text-text-dark">
-                            {t('totalSpend', { amount: formatCents(data.totalSpendCents) })}
+                            {t('totalSpend', {
+                                amount: formatMoneyCents(data.totalSpendCents, 'usd', locale),
+                            })}
                         </p>
                     </div>
 
@@ -85,12 +87,12 @@ export default async function AdminUsagePage() {
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="text-left text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
+                                    <tr className="text-start text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                                         <th className="pb-2">{t('columnUser')}</th>
                                         <th className="pb-2">{t('columnEmail')}</th>
                                         <th className="pb-2">{t('columnWork')}</th>
-                                        <th className="pb-2 text-right">{t('columnUnits')}</th>
-                                        <th className="pb-2 text-right">{t('columnCost')}</th>
+                                        <th className="pb-2 text-end">{t('columnUnits')}</th>
+                                        <th className="pb-2 text-end">{t('columnCost')}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-card-border dark:divide-border-dark">
@@ -105,11 +107,11 @@ export default async function AdminUsagePage() {
                                             <td className="py-2 text-text dark:text-text-dark">
                                                 {row.workName}
                                             </td>
-                                            <td className="py-2 text-right text-text dark:text-text-dark">
-                                                {row.units.toLocaleString()}
+                                            <td className="py-2 text-end text-text dark:text-text-dark">
+                                                {row.units.toLocaleString(locale)}
                                             </td>
-                                            <td className="py-2 text-right text-text dark:text-text-dark">
-                                                {formatCents(row.costCents)}
+                                            <td className="py-2 text-end text-text dark:text-text-dark">
+                                                {formatMoneyCents(row.costCents, 'usd', locale)}
                                             </td>
                                         </tr>
                                     ))}

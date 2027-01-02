@@ -2,9 +2,10 @@
 
 import { unstable_rethrow } from 'next/navigation';
 import { authAPI } from '@/lib/api';
-import { getAuthFromCookieOrThrow, isNetworkError } from '@/lib/auth';
+import { getAuthFromCookie } from '@/lib/auth';
 import { setAuthAccessCookie } from '@/lib/auth/cookies';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { NoAnswerError } from '@/lib/no-answer-error';
 
 // The API's CreateAnonymousDto.correlationId is @IsUUID('4'); with
 // forbidNonWhitelisted a non-UUID value 400s the whole mint. Only forward valid.
@@ -34,7 +35,7 @@ const AWAY_STATUSES = [502, 503, 504];
 
 function isServerAway(error: unknown): boolean {
     if (error instanceof ApiResponseError) return AWAY_STATUSES.includes(error.statusCode);
-    return isNetworkError(error);
+    return error instanceof NoAnswerError;
 }
 
 export async function startAnonymousOnboarding(input: {
@@ -44,7 +45,7 @@ export async function startAnonymousOnboarding(input: {
     // Another tab may have started a guest or signed somebody in since the page was drawn. Their
     // session stays: a guest over it would put their Works out of reach.
     try {
-        const current = await getAuthFromCookieOrThrow();
+        const current = await getAuthFromCookie();
         if (current) return { success: true, userId: current.id };
     } catch (error) {
         unstable_rethrow(error);

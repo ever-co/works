@@ -7,6 +7,8 @@ import {
     UpdateDateColumn,
 } from 'typeorm';
 import type {
+    InboxAnswerEffect,
+    InboxArchivedReason,
     InboxItemEmailMeta,
     InboxItemKind,
     InboxItemOption,
@@ -14,6 +16,7 @@ import type {
     InboxItemSourceMeta,
     InboxItemSourceType,
     InboxItemStatus,
+    InboxWithdrawnAnswer,
 } from '@ever-works/contracts';
 import { PortableDateColumn } from './_types';
 
@@ -164,6 +167,18 @@ export class InboxItem {
     answerOptionId?: string | null;
 
     /**
+     * What the recorded answer did: the run it started or reached, and whether
+     * anything can still be called back. Decides if the answer may be undone.
+     * Never holds the answer. NULL = not recorded, and then it is not undone.
+     */
+    @Column({ type: 'simple-json', nullable: true })
+    answerEffect?: InboxAnswerEffect | null;
+
+    /** The answers the owner took back, oldest first, each with who and when. NULL = none. */
+    @Column({ type: 'simple-json', nullable: true })
+    withdrawnAnswers?: InboxWithdrawnAnswer[] | null;
+
+    /**
      * My Decisions — when a human first opened this item: stamped once, by
      * the first read flip or the answer, whichever came first, and never
      * moved again. With `createdAt` and `answeredAt` it makes
@@ -172,6 +187,15 @@ export class InboxItem {
      */
     @PortableDateColumn({ nullable: true })
     firstViewedAt?: Date | null;
+
+    /**
+     * How the item was last put aside: `user`, `bulk` or `source-gone` (the
+     * clean-up found its run cancelled and its Task deleted). It STAYS after a
+     * restore: the clean-up only takes rows where it is NULL, so a decision a
+     * person brought back is never put aside again behind their back.
+     */
+    @Column({ type: 'varchar', length: 32, nullable: true })
+    archivedReason?: InboxArchivedReason | null;
 
     // ── Integration inbox push (`POST /api/integrations/v1/inbox/items`) ──
 

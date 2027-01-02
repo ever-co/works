@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { createReportTexts } from './report-texts';
 import {
     toArray,
     labelize,
@@ -53,9 +55,18 @@ describe('money', () => {
     });
 });
 
+const english = createReportTexts('en', localeMessages('en'));
+const german = createReportTexts('de', localeMessages('de'));
+
 describe('groupCountChart', () => {
     it('counts rows by field', () => {
-        const a = groupCountChart('T', [{ s: 'a' }, { s: 'a' }, { s: 'b' }], 's', 'bar');
+        const a = groupCountChart(
+            english,
+            'tasks',
+            [{ s: 'a' }, { s: 'a' }, { s: 'b' }],
+            's',
+            'bar',
+        );
         expect(a.kind).toBe('chart');
         if (a.kind === 'chart') {
             expect(a.chartType).toBe('bar');
@@ -65,12 +76,26 @@ describe('groupCountChart', () => {
             });
         }
     });
+    it('names the chart, its bars and its values in the language of the page', () => {
+        const rows = [{ status: 'in_progress' }, { status: 'in_progress' }, { status: 'done' }];
+        const a = groupCountChart(german, 'tasks', rows, 'status', 'bar');
+        expect(a.title).toBe('Aufgaben nach Status');
+        expect(a.description).toBe('3 Einträge nach Status');
+        if (a.kind === 'chart') {
+            expect(a.series).toEqual([{ key: 'count', label: 'Anzahl' }]);
+            expect(a.data).toEqual([
+                { label: 'In Bearbeitung', count: 2 },
+                { label: 'Erledigt', count: 1 },
+            ]);
+        }
+    });
 });
 
 describe('boardArtifact', () => {
     it('orders known statuses and lists cards', () => {
         const a = boardArtifact(
-            'Board',
+            english,
+            'tasks',
             [
                 { status: 'completed', title: 'X' },
                 { status: 'draft', name: 'Y' },
@@ -84,20 +109,39 @@ describe('boardArtifact', () => {
         }
     });
     it('appends unknown statuses after the known ones', () => {
-        const a = boardArtifact('B', [{ status: 'weird' }, { status: 'draft' }], 'status');
+        const a = boardArtifact(
+            english,
+            'tasks',
+            [{ status: 'weird' }, { status: 'draft' }],
+            'status',
+        );
         if (a.kind === 'kanban') {
             expect(a.columns.map((c) => c.key)).toEqual(['draft', 'weird']);
+        }
+    });
+    it('names its columns and cards in the language of the page and keeps the stored keys', () => {
+        const rows = [{ status: 'in_progress', priority: 'p1' }];
+        const a = boardArtifact(german, 'tasks', rows, 'status');
+        expect(a.title).toBe('Aufgaben als Board');
+        if (a.kind === 'kanban') {
+            expect(a.columns).toEqual([
+                {
+                    key: 'in_progress',
+                    label: 'In Bearbeitung',
+                    cards: [{ title: 'Ohne Titel', subtitle: 'Priorität: P1' }],
+                },
+            ]);
         }
     });
 });
 
 describe('countStat', () => {
     it('counts the rows', () => {
-        const a = countStat('S', [{}, {}, {}], 'Things');
+        const a = countStat(english, 'tasks', [{}, {}, {}]);
         expect(a.kind).toBe('stat');
         if (a.kind === 'stat') {
             expect(a.stats[0].value).toBe(3);
-            expect(a.stats[0].label).toBe('Things');
+            expect(a.stats[0].label).toBe('Tasks');
         }
     });
 });

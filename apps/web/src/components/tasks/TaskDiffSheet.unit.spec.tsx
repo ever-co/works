@@ -1,6 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render as renderBare, screen, waitFor } from '@testing-library/react';
+import type { ReactElement, ReactNode } from 'react';
+import { NextIntlClientProvider } from 'next-intl';
 import { TaskDiffSheet } from './TaskDiffSheet';
+import messages from '../../../messages/en.json';
+
+function English({ children }: { children: ReactNode }) {
+    return (
+        <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+            {children}
+        </NextIntlClientProvider>
+    );
+}
+
+function render(ui: ReactElement) {
+    return renderBare(ui, { wrapper: English });
+}
 
 /**
  * PR insights (kanban run cockpit M6) — the diff preview sheet.

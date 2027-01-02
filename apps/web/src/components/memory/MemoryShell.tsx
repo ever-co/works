@@ -16,10 +16,13 @@ import {
     Library,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { NewCompanyDocumentButton } from './company-documents/NewCompanyDocumentButton';
 import { MemoryUploadsPanel } from './MemoryUploadsPanel';
+import { MemoryDocumentTitle } from './MemoryDocumentTitle';
 import { MemoryFilesPanel } from './MemoryFilesPanel';
 import { AgentMemoryPanel } from './AgentMemoryPanel';
 import { MemoryReviewPanel } from './MemoryReviewPanel';
@@ -27,15 +30,19 @@ import { MemoryConsolidationSettings } from './MemoryConsolidationSettings';
 import { MemoryMeetingsPanel, type MemoryMeetingsData } from './MemoryMeetingsPanel';
 import { FactsPanel } from './FactsPanel';
 import type { MemoryFactListDto } from '@/lib/api/memory-facts-types';
+import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { LibraryPanel } from '@/components/knowledge/LibraryPanel';
+import { UnreadDot } from '@/components/knowledge/ReadStateBadge';
+import { useLibraryUnread } from '@/components/knowledge/use-library-unread';
 import type { KnowledgeLibraryInitialData } from '@/lib/api/knowledge-library-types';
 import {
     buildMemoryQuery,
     type MemoryConsolidationReport,
     type MemoryFacet,
-    type MemoryFilters,
     type MemoryResponse,
 } from '@/lib/api/memory-types';
+import { directionOfText } from '@/lib/utils/bidi';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 interface MemoryShellProps {
     initial: MemoryResponse;
@@ -56,6 +63,8 @@ interface MemoryShellProps {
      * then shows its load error with Retry instead of an empty workspace.
      */
     factsLoadFailed?: boolean;
+    /** The fact a `?fact=` link names; the page lists it first in `facts`. */
+    linkedFactId?: string;
     /**
      * The view the page was requested with (`?view=library`). Omitted = the
      * overview, which is the page exactly as it has always rendered.
@@ -76,44 +85,46 @@ export type MemoryView = 'overview' | 'library';
 const VIEW_STORAGE_KEY = 'memory-tab';
 
 /** Facet kinds that map to a filter chip group. */
-type FacetKind = 'type' | 'work' | 'status' | 'source';
+type FacetKind = 'type' | 'work' | 'mission' | 'team' | 'status' | 'source';
+
+type FacetSelection = Record<FacetKind, string[]>;
+
+const NOTHING_SELECTED: FacetSelection = {
+    type: [],
+    work: [],
+    mission: [],
+    team: [],
+    status: [],
+    source: [],
+};
 
 const DEFAULT_LIMIT = 200;
-
-function titleCase(value: string): string {
-    if (!value) return value;
-    return value.charAt(0).toUpperCase() + value.slice(1);
-}
-
-function formatDate(iso: string): string {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '';
-    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-}
 
 /**
  * Org-wide Memory (Cortex P1) — the interactive client shell.
  *
  * Renders the search box, header counters, filter chips (Type / Work /
- * Source / Status), and the ranked document list over the active
+ * Mission / Team / Source / Status), and the ranked document list over the active
  * Organization's aggregated Knowledge Base. Re-queries the same-origin
  * BFF proxy (`/api/memory`) on search/filter changes; the Organization
  * itself is resolved server-side from the session scope, so the shell
  * never passes an org id.
  *
- * Mission / Team filters and the Graph view are deliberately deferred
- * (they depend on cross-feature prerequisites — see the Memory spec
- * §2.4 / §4.3).
+ * A Mission or a Team stands for the documents of its Works; its chips are
+ * drawn only when it has some. The Graph view is deliberately deferred (see
+ * the Memory spec §4.3).
  */
 export function MemoryShell({
     initial,
     meetings,
     facts,
     factsLoadFailed,
+    linkedFactId,
     initialView,
     library,
 }: MemoryShellProps) {
     const t = useTranslations('dashboard.memoryPage');
+    const valueLabel = useKbValueLabel();
 
     // Overview | Library. The server passes the URL's `?view=` so the first
     // render already shows the right view (no hydration mismatch, no flash).
@@ -134,6 +145,17 @@ export function MemoryShell({
         }
     }, [initialView]);
 
+    // Global search can open a fact while the Library is showing. `facts` is new with every
+    // answer of the server, so picking the same fact a second time opens it again.
+    useEffect(() => {
+        if (linkedFactId) setView('overview');
+    }, [linkedFactId, facts]);
+
+    const [libraryHasUnread, setLibraryHasUnread] = useLibraryUnread(
+        library?.tree.hasUnread ?? false,
+        view === 'library',
+    );
+
     const changeView = useCallback((next: MemoryView) => {
         setView(next);
         try {
@@ -142,21 +164,21 @@ export function MemoryShell({
             // Storage blocked — the choice lasts this visit.
         }
         // Mirror the view to the URL so a Library link can be shared. Every
-        // other query key (the Meetings filters and page) is kept as-is.
+        // other query key (the Meetings filters and page) is kept as-is, except
+        // the linked fact: it opens the overview, so a reload would leave the Library.
         const url = new URL(window.location.href);
-        if (next === 'library') url.searchParams.set('view', 'library');
-        else url.searchParams.delete('view');
+        if (next === 'library') {
+            url.searchParams.set('view', 'library');
+            url.searchParams.delete('fact');
+        } else {
+            url.searchParams.delete('view');
+        }
         window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
     }, []);
 
     const [data, setData] = useState<MemoryResponse>(initial);
     const [query, setQuery] = useState('');
-    const [filters, setFilters] = useState<Required<Pick<MemoryFilters, FacetKind>>>({
-        type: [],
-        work: [],
-        status: [],
-        source: [],
-    });
+    const [filters, setFilters] = useState<FacetSelection>(NOTHING_SELECTED);
     const [isLoading, setIsLoading] = useState(false);
 
     // Memory Consolidation — the dry-run report shown in the confirm
@@ -186,6 +208,8 @@ export function MemoryShell({
             q: nextQuery || undefined,
             type: nextFilters.type,
             work: nextFilters.work,
+            mission: nextFilters.mission,
+            team: nextFilters.team,
             status: nextFilters.status,
             source: nextFilters.source,
             limit: DEFAULT_LIMIT,
@@ -252,7 +276,7 @@ export function MemoryShell({
 
     const clearAll = useCallback(() => {
         setQuery('');
-        setFilters({ type: [], work: [], status: [], source: [] });
+        setFilters(NOTHING_SELECTED);
     }, []);
 
     /**
@@ -298,11 +322,11 @@ export function MemoryShell({
         [filters, query, runFetch],
     );
 
-    const activeCount =
-        filters.type.length + filters.work.length + filters.status.length + filters.source.length;
-    const hasActiveFilters = activeCount > 0 || query.length > 0;
+    const hasSelectedFacet = Object.values(filters).some((values) => values.length > 0);
+    const hasActiveFilters = hasSelectedFacet || query.length > 0;
 
     const { documents, counts, facets } = data;
+    const organization = data.organization ?? initial.organization;
 
     return (
         <div
@@ -324,13 +348,6 @@ export function MemoryShell({
                         </p>
                     </div>
                 </div>
-                {/*
-                 * TODO(Cortex P1): restore a "New document" action once a
-                 * dedicated org-memory doc-create flow exists. It previously
-                 * linked to ROUTES.DASHBOARD_WORKS (the Works list), which is
-                 * unrelated to creating a KB document — hidden for now rather
-                 * than mis-navigating the user.
-                 */}
                 <div className="flex items-center gap-2 flex-wrap">
                     <div
                         data-testid="memory-view-toggle"
@@ -351,7 +368,7 @@ export function MemoryShell({
                                 aria-pressed={view === key}
                                 onClick={() => changeView(key)}
                                 className={cn(
-                                    'flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150',
+                                    'relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150',
                                     view === key
                                         ? 'bg-card dark:bg-card-primary-dark text-text dark:text-text-dark shadow-sm'
                                         : 'text-text-muted dark:text-text-muted-dark hover:text-text-secondary dark:hover:text-text-secondary-dark',
@@ -359,6 +376,12 @@ export function MemoryShell({
                             >
                                 <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
                                 {label}
+                                {key === 'library' && (
+                                    <UnreadDot
+                                        visible={libraryHasUnread}
+                                        className="absolute end-1 top-1"
+                                    />
+                                )}
                             </button>
                         ))}
                     </div>
@@ -383,6 +406,9 @@ export function MemoryShell({
                             {t('consolidation.action')}
                         </button>
                     )}
+                    {organization?.canEdit ? (
+                        <NewCompanyDocumentButton organizationId={organization.id} />
+                    ) : null}
                 </div>
             </div>
 
@@ -390,6 +416,7 @@ export function MemoryShell({
                 <LibraryPanel
                     initial={library}
                     works={facets.works.map((work) => ({ value: work.value, label: work.label }))}
+                    onUnreadChange={setLibraryHasUnread}
                 />
             ) : (
                 <>
@@ -401,8 +428,10 @@ export function MemoryShell({
                         consolidation pass. */}
                     {facts && (
                         <FactsPanel
+                            key={linkedFactId ?? 'facts'}
                             initial={facts}
                             initialLoadFailed={factsLoadFailed}
+                            linkedFactId={linkedFactId}
                             onTidyUp={() => void runConsolidation(false)}
                         />
                     )}
@@ -468,7 +497,7 @@ export function MemoryShell({
                     {/* Search */}
                     <div className="relative">
                         <Search
-                            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark pointer-events-none"
+                            className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark pointer-events-none"
                             strokeWidth={1.5}
                         />
                         <input
@@ -478,7 +507,7 @@ export function MemoryShell({
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={t('searchPlaceholder')}
                             className={cn(
-                                'w-full text-sm rounded-lg transition-colors outline-none pl-9 pr-9 py-2.5',
+                                'w-full text-sm rounded-lg transition-colors outline-none ps-9 pe-9 py-2.5',
                                 'bg-card dark:bg-card-primary-dark',
                                 'border border-card-border dark:border-white/9',
                                 'text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark',
@@ -487,7 +516,7 @@ export function MemoryShell({
                         />
                         {isLoading && (
                             <Loader2
-                                className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark animate-spin"
+                                className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark animate-spin"
                                 strokeWidth={1.5}
                             />
                         )}
@@ -514,7 +543,7 @@ export function MemoryShell({
                             facets={facets.types}
                             selected={filters.type}
                             onToggle={toggleFacet}
-                            renderLabel={titleCase}
+                            renderLabel={(value) => valueLabel('type', value)}
                         />
                         <FacetRow
                             kind="work"
@@ -524,12 +553,26 @@ export function MemoryShell({
                             onToggle={toggleFacet}
                         />
                         <FacetRow
+                            kind="mission"
+                            label={t('filters.mission')}
+                            facets={facets.missions ?? []}
+                            selected={filters.mission}
+                            onToggle={toggleFacet}
+                        />
+                        <FacetRow
+                            kind="team"
+                            label={t('filters.team')}
+                            facets={facets.teams ?? []}
+                            selected={filters.team}
+                            onToggle={toggleFacet}
+                        />
+                        <FacetRow
                             kind="source"
                             label={t('filters.source')}
                             facets={facets.sources}
                             selected={filters.source}
                             onToggle={toggleFacet}
-                            renderLabel={titleCase}
+                            renderLabel={(value) => valueLabel('source', value)}
                         />
                         <FacetRow
                             kind="status"
@@ -537,7 +580,7 @@ export function MemoryShell({
                             facets={facets.statuses}
                             selected={filters.status}
                             onToggle={toggleFacet}
-                            renderLabel={titleCase}
+                            renderLabel={(value) => valueLabel('status', value)}
                         />
                         {hasActiveFilters && (
                             <button
@@ -624,7 +667,8 @@ function ConsolidatePanel({
         .slice(0, MAX_LISTED)
         .map(([loserId, survivorId]) => ({
             key: loserId,
-            label: `${titleFor(loserId)} → ${titleFor(survivorId)}`,
+            loser: titleFor(loserId),
+            survivor: titleFor(survivorId),
         }));
     const supersededMore = report.details.supersededPairs.length - supersededEntries.length;
 
@@ -666,7 +710,7 @@ function ConsolidatePanel({
                     </span>
                     <ul className="mt-1 flex flex-col gap-0.5">
                         {promotedEntries.map((entry) => (
-                            <li key={entry.id} className="truncate">
+                            <li dir="auto" key={entry.id} className="truncate">
                                 {entry.title}
                             </li>
                         ))}
@@ -684,7 +728,7 @@ function ConsolidatePanel({
                     <ul className="mt-1 flex flex-col gap-0.5">
                         {supersededEntries.map((entry) => (
                             <li key={entry.key} className="truncate">
-                                {entry.label}
+                                <bdi>{entry.loser}</bdi> <TextArrow /> <bdi>{entry.survivor}</bdi>
                             </li>
                         ))}
                         {supersededMore > 0 && (
@@ -758,6 +802,7 @@ function FacetRow({
             <div className="flex items-center gap-1.5 flex-wrap">
                 {facets.map((facet) => {
                     const isActive = selected.includes(facet.value);
+                    const facetLabel = renderLabel?.(facet.label) ?? facet.label;
                     return (
                         <button
                             key={facet.value}
@@ -772,8 +817,11 @@ function FacetRow({
                                     : 'bg-card dark:bg-card-primary-dark border-card-border dark:border-white/9 text-text dark:text-text-secondary-dark/80 hover:border-border-secondary dark:hover:border-white/20',
                             )}
                         >
-                            <span className="truncate max-w-[12rem]">
-                                {renderLabel ? renderLabel(facet.label) : facet.label}
+                            <span
+                                dir={directionOfText(facetLabel)}
+                                className="truncate max-w-[12rem]"
+                            >
+                                {facetLabel}
                             </span>
                             <span
                                 className={cn(
@@ -801,9 +849,12 @@ function MemoryRow({
     orgLabel: string;
 }) {
     const t = useTranslations('dashboard.memoryPage');
+    const valueLabel = useKbValueLabel();
+    const dateTimeText = useDateTimeText();
     const consolidation = doc.consolidation ?? null;
     const isSuperseded = consolidation?.state === 'superseded';
     const isPromoted = consolidation?.state === 'promoted';
+    const isCompanyDocument = doc.workId === null;
 
     return (
         <div
@@ -824,11 +875,13 @@ function MemoryRow({
             </span>
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-medium text-text dark:text-text-dark truncate">
-                        {doc.title}
-                    </span>
+                    <MemoryDocumentTitle
+                        document={doc}
+                        isOpenable={isCompanyDocument || doc.canOpen === true}
+                        className="truncate text-sm font-medium text-text dark:text-text-dark"
+                    />
                     <span className="inline-flex items-center rounded border border-card-border dark:border-white/9 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
-                        {doc.class}
+                        {valueLabel('type', doc.class)}
                     </span>
                     {isPromoted && (
                         <span
@@ -851,7 +904,10 @@ function MemoryRow({
                     )}
                 </div>
                 {doc.description && (
-                    <p className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                    <p
+                        dir="auto"
+                        className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                    >
                         {doc.description}
                     </p>
                 )}
@@ -862,7 +918,7 @@ function MemoryRow({
                             className="inline-flex items-center gap-1 hover:text-text dark:hover:text-text-dark transition-colors"
                         >
                             <FolderClosed className="w-3 h-3" strokeWidth={1.5} />
-                            <span className="truncate max-w-[14rem]">
+                            <span dir="auto" className="truncate max-w-[14rem]">
                                 {doc.workName ?? doc.workId}
                             </span>
                         </Link>
@@ -873,7 +929,7 @@ function MemoryRow({
                         </span>
                     )}
                     <span aria-hidden>·</span>
-                    <span>{formatDate(doc.updatedAt)}</span>
+                    <span>{dateTimeText(doc.updatedAt, SHORT_DATE)}</span>
                 </div>
             </div>
         </div>

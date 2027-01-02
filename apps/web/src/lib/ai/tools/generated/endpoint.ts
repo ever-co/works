@@ -1,10 +1,15 @@
+import { encodeAddressPart } from '@/lib/utils/address-part';
+
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+type QueryValue = string | number | boolean | undefined | null;
 
 export interface EndpointInput {
     /** Full OpenAPI path as declared by the controller, e.g. "/api/agents/{id}". */
     path: string;
     pathParams?: Record<string, string | number>;
-    query?: Record<string, string | number | boolean | undefined | null>;
+    /** A list sends its key once per value. */
+    query?: Record<string, QueryValue | readonly string[]>;
 }
 
 /**
@@ -21,15 +26,17 @@ export function buildEndpoint(input: EndpointInput): string {
 
     if (input.pathParams) {
         for (const [key, value] of Object.entries(input.pathParams)) {
-            endpoint = endpoint.replace(`{${key}}`, encodeURIComponent(String(value)));
+            endpoint = endpoint.replace(`{${key}}`, encodeAddressPart(value));
         }
     }
 
     if (input.query) {
         const qs = new URLSearchParams();
-        for (const [key, value] of Object.entries(input.query)) {
-            if (value !== undefined && value !== null && value !== '') {
-                qs.append(key, String(value));
+        for (const [key, sent] of Object.entries(input.query)) {
+            for (const value of Array.isArray(sent) ? sent : [sent]) {
+                if (value !== undefined && value !== null && value !== '') {
+                    qs.append(key, String(value));
+                }
             }
         }
         const search = qs.toString();

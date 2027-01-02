@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { Plus, Workflow } from 'lucide-react';
 import {
     FLEET_ACTIONS_RUNNERS_OPEN_REFRESH_MS,
@@ -50,6 +51,7 @@ const NOT_FOUND: FleetActionsRunnersResult<FleetActionsRunnersListView> = {
  */
 export default function RunnersBlock({ nodes }: FleetOverviewBlockProps) {
     const t = useTranslations('fleet.runners');
+    const timeZone = usePageTimeZone();
     const node = nodes.length === 1 ? nodes[0] : null;
     const nodeId = node?.id ?? null;
     // The page's mirror of the server's family check — the server still decides.
@@ -90,8 +92,10 @@ export default function RunnersBlock({ nodes }: FleetOverviewBlockProps) {
 
     const runners = data?.runners ?? [];
     const killSwitch = data?.killSwitch === true;
-    const checked = formatClock(data?.checkedAt);
-    const rateLimitedUntil = data?.rateLimitedUntil ? formatClock(data.rateLimitedUntil) : null;
+    const checked = formatClock(data?.checkedAt, timeZone);
+    const rateLimitedUntil = data?.rateLimitedUntil
+        ? formatClock(data.rateLimitedUntil, timeZone)
+        : null;
     const cannotHost = options !== null && !options.canHost;
     const installReason = killSwitch
         ? t('block.killSwitch')
@@ -133,7 +137,7 @@ export default function RunnersBlock({ nodes }: FleetOverviewBlockProps) {
                         type="button"
                         size="sm"
                         variant="secondary"
-                        className="ml-auto"
+                        className="ms-auto"
                         onClick={() => setInstallOpen(true)}
                         disabled={Boolean(installReason)}
                         title={installReason}

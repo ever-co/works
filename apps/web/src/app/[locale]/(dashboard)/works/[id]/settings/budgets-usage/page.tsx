@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { canAccessSettings } from '@/lib/permissions';
 import { budgetsAPI } from '@/lib/api/budgets';
 import { pluginsAPI } from '@/lib/api/plugins';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { BudgetsUsageClient, type BudgetEligiblePlugin } from './budgets-usage-client';
 
-export const metadata: Metadata = {
-    title: 'Budgets & Usage',
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.workDetail.settings.budgets');
+    return { title: t('title') };
+}
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -35,8 +38,8 @@ export default async function BudgetsUsagePage({ params }: Params) {
     try {
         const res = await workAPI.get(id);
         work = res.work;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     if (!canAccessSettings(work.userRole)) {

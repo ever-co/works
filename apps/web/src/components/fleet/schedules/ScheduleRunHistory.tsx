@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetCommandRunView, FleetScheduleView } from '@ever-works/contracts';
 import { commandsClient } from '../commands/commands.client';
 import { schedulesClient } from './schedules.client';
@@ -23,6 +23,7 @@ export function ScheduleRunHistory({
     viewerZone: string;
 }) {
     const t = useTranslations('fleet.schedules.history');
+    const locale = useLocale();
     const [runs, setRuns] = useState<FleetCommandRunView[] | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [open, setOpen] = useState<string | null>(null);
@@ -75,6 +76,7 @@ export function ScheduleRunHistory({
                         run.scheduledFor ?? run.startedAt,
                         schedule.nodeTimeZone,
                         viewerZone,
+                        locale,
                     );
                     const skip = runSkipText(run, computer);
                     const hasOutput = run.outputHead.length > 0 || run.outputTail.length > 0;
@@ -95,7 +97,7 @@ export function ScheduleRunHistory({
                             ) : (
                                 <>
                                     {' · '}
-                                    {formatRunDuration(run.durationMs)}
+                                    {formatRunDuration(run.durationMs, locale)}
                                     {' · '}
                                     {run.status === 'running'
                                         ? t('running')
@@ -107,7 +109,7 @@ export function ScheduleRunHistory({
                                     {hasOutput ? (
                                         <button
                                             type="button"
-                                            className="ml-2 underline"
+                                            className="ms-2 underline"
                                             onClick={() => setOpen(open === run.id ? null : run.id)}
                                         >
                                             {t('output')}
@@ -116,7 +118,7 @@ export function ScheduleRunHistory({
                                     {run.hasFullOutput && schedule.linkUp ? (
                                         <button
                                             type="button"
-                                            className="ml-2 underline"
+                                            className="ms-2 underline"
                                             onClick={() => void download(run)}
                                         >
                                             {t('fullOutput')}
@@ -125,7 +127,10 @@ export function ScheduleRunHistory({
                                 </>
                             )}
                             {open === run.id ? (
-                                <pre className="mt-1 max-h-64 overflow-auto whitespace-pre-wrap rounded bg-surface-secondary p-2 font-mono text-[11px] dark:bg-surface-secondary-dark">
+                                <pre
+                                    dir="ltr"
+                                    className="mt-1 max-h-64 overflow-auto whitespace-pre-wrap rounded bg-surface-secondary p-2 font-mono text-[11px] dark:bg-surface-secondary-dark"
+                                >
                                     {run.outputHead}
                                     {run.truncated ? `\n… ${t('truncated')} …\n` : ''}
                                     {run.outputTail}

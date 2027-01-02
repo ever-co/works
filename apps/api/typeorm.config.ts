@@ -1,8 +1,9 @@
 import 'reflect-metadata';
-import { DataSource, DataSourceOptions } from 'typeorm';
+import { DataSourceOptions } from 'typeorm';
 import * as dotenv from 'dotenv';
 // Use relative path for ts-node compatibility (workspace package resolution doesn't work with ts-node)
 import { databaseConfig } from '../../packages/agent/src/database/database.config';
+import { MigrationDataSource } from './src/common/migration-data-source';
 
 // Load environment variables
 dotenv.config();
@@ -14,11 +15,12 @@ dotenv.config();
  *   pnpm migration:revert
  */
 
-export default new DataSource({
+export default new MigrationDataSource({
     ...(databaseConfig() as unknown as DataSourceOptions),
 
     migrationsRun: false,
     migrationsTableName: 'migrations',
     migrationsTransactionMode: 'all',
-    migrations: [__dirname + '/src/migrations/**/*{.js,.ts}'],
+    // Top-level files only, as the API loads them at start: `__tests__` beside them holds their specs.
+    migrations: [__dirname + '/src/migrations/*{.js,.ts}'],
 });

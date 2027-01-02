@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations, useFormatter } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import type { WorkSiTrainingView } from '@ever-works/contracts';
 import { reviewWorkSiTraining, decideWorkSiTraining } from '@/app/actions/dashboard/work-si';
 import { Button } from '@/components/ui/button';
+import { formatMoney } from '@/lib/utils/money';
 
 type Task = 'review' | 'approve' | 'withdraw';
 
@@ -176,6 +177,7 @@ function TrainingProgress({
     onRefresh: () => void;
 }) {
     const t = useTranslations('dashboard.workDetail.settings.workSi.training');
+    const locale = useLocale();
     const format = useFormatter();
     return (
         <div className="space-y-2 border-y border-card-border py-3 dark:border-border-secondary-dark">
@@ -193,12 +195,15 @@ function TrainingProgress({
                             {progress.usage
                                 ? t('measured', {
                                       units: format.number(progress.usage.units),
-                                      cost: format.number(progress.usage.microUsd / 1e6, {
-                                          style: 'currency',
-                                          currency: 'USD',
-                                          minimumFractionDigits: 2,
-                                          maximumFractionDigits: 6,
-                                      }),
+                                      cost: formatMoney(
+                                          progress.usage.microUsd / 1e6,
+                                          'usd',
+                                          locale,
+                                          {
+                                              minimumFractionDigits: 2,
+                                              maximumFractionDigits: 6,
+                                          },
+                                      ),
                                   })
                                 : t('reserved', {
                                       units: format.number(progress.reservedUnits),

@@ -1,9 +1,9 @@
 import {
-    BadRequestException,
     Body,
     Controller,
     HttpCode,
     HttpStatus,
+    Inject,
     Logger,
     Param,
     Post,
@@ -25,8 +25,10 @@ import { AuthSessionGuard } from '../auth/guards/auth-session.guard';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ActivityLogService } from '@ever-works/agent/activity-log';
+import { CACHE_MANAGER, Cache } from '@ever-works/agent/cache';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
 import { WorkGenerationService, WorkOwnershipService } from '@ever-works/agent/services';
+import { askForFreshReads } from './work-read-cache';
 
 /** Per-batch cap. Larger batches should use the import-items endpoint. */
 const MAX_BATCH_SIZE = 100;
@@ -116,6 +118,7 @@ export class BulkItemsController {
         private readonly workGenerationService: WorkGenerationService,
         private readonly workOwnershipService: WorkOwnershipService,
         private readonly activityLogService: ActivityLogService,
+        @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
     ) {}
 
     @Post(':id/items/bulk-delete')
@@ -161,6 +164,7 @@ export class BulkItemsController {
                 });
             }
         }
+        await this.refreshLists(workId);
 
         this.activityLogService
             .log({
@@ -241,6 +245,7 @@ export class BulkItemsController {
                 });
             }
         }
+        await this.refreshLists(workId);
 
         this.activityLogService
             .log({
@@ -300,6 +305,7 @@ export class BulkItemsController {
                 });
             }
         }
+        await this.refreshLists(workId);
 
         this.activityLogService
             .log({
@@ -313,6 +319,15 @@ export class BulkItemsController {
             .catch(() => {});
 
         return summary;
+    }
+
+    /** The items are saved by now, so a cache that is away must not turn the answer into an error. */
+    private async refreshLists(workId: string): Promise<void> {
+        try {
+            await askForFreshReads(this.cacheManager, workId);
+        } catch (error) {
+            this.logger.warn(`Lists of a Work not refreshed after a bulk change: ${error}`);
+        }
     }
 
     private dedupe(values: string[] | undefined): string[] {

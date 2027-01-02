@@ -200,4 +200,22 @@ describe('GithubRepoWidget (EW-644)', () => {
             expect(onChange).toHaveBeenCalledWith('');
         });
     });
+
+    it("shows the page's own text when the repositories fail to load without a reason", async () => {
+        siblings.get.mockReturnValue('acme');
+        getUserRepositories.mockResolvedValueOnce({ success: false });
+        const { findByText } = render(
+            <GithubRepoWidget value="" onChange={onChange} siblings={siblings} />,
+        );
+        expect(await findByText('listLoadFailed')).toBeInTheDocument();
+    });
+
+    it('keeps the reason when the server gives one', async () => {
+        siblings.get.mockReturnValue('acme');
+        getUserRepositories.mockResolvedValueOnce({ success: false, error: 'rate limited' });
+        const { findByText } = render(
+            <GithubRepoWidget value="" onChange={onChange} siblings={siblings} />,
+        );
+        expect(await findByText('rate limited')).toBeInTheDocument();
+    });
 });

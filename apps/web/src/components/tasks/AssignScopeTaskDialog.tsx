@@ -17,6 +17,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 const SEARCH_DEBOUNCE_MS = 250;
 
@@ -110,7 +111,7 @@ export function AssignScopeTaskDialog({
                 if (!signal.cancelled) setCandidates(rows);
             } catch (error) {
                 if (!signal.cancelled) {
-                    setLoadError(error instanceof Error ? error.message : t('assignLoadFailed'));
+                    setLoadError(readableErrorMessage(error, t('assignLoadFailed')));
                 }
             } finally {
                 if (!signal.cancelled) setLoading(false);
@@ -170,7 +171,7 @@ export function AssignScopeTaskDialog({
                 onAssigned?.();
                 router.refresh();
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('assignFailed'));
+                toast.error(readableErrorMessage(error, t('assignFailed')));
             } finally {
                 setAssigningId(null);
             }
@@ -189,14 +190,14 @@ export function AssignScopeTaskDialog({
                 </DialogHeader>
 
                 <div className="relative">
-                    <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark" />
+                    <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark" />
                     <input
                         type="search"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
                         placeholder={t('assignSearchPlaceholder')}
                         aria-label={t('assignSearchLabel')}
-                        className="h-8 w-full rounded-lg border border-border dark:border-border-dark bg-transparent pl-8 pr-2 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none focus-visible:border-border-hover dark:focus-visible:border-border-hover-dark"
+                        className="h-8 w-full rounded-lg border border-border dark:border-border-dark bg-transparent ps-8 pe-2 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none focus-visible:border-border-hover dark:focus-visible:border-border-hover-dark"
                     />
                 </div>
 
@@ -227,7 +228,7 @@ export function AssignScopeTaskDialog({
                                             disabled={assigningId !== null}
                                             onClick={() => assign(task)}
                                             className={cn(
-                                                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border dark:border-border-dark px-2 py-2 text-left transition-colors',
+                                                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border dark:border-border-dark px-2 py-2 text-start transition-colors',
                                                 'hover:border-border-hover dark:hover:border-border-hover-dark hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                                                 'focus-visible:border-border-hover dark:focus-visible:border-border-hover-dark focus-visible:bg-surface-hover dark:focus-visible:bg-surface-hover-dark outline-none',
                                                 assigningId !== null &&
@@ -240,7 +241,10 @@ export function AssignScopeTaskDialog({
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="flex items-center gap-2">
-                                                    <span className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                                    <span
+                                                        dir="auto"
+                                                        className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                                    >
                                                         {task.title}
                                                     </span>
                                                     <span
@@ -257,7 +261,7 @@ export function AssignScopeTaskDialog({
                                                     </span>
                                                 </span>
                                                 <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                                    <span className="truncate font-mono">
+                                                    <span dir="auto" className="truncate font-mono">
                                                         {task.slug}
                                                     </span>
                                                     <span className="uppercase">

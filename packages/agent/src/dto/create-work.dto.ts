@@ -13,10 +13,16 @@ import {
     MaxLength,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { APP_REPOSITORY_MODES, type AppRepositoryMode } from '@ever-works/contracts';
+import {
+    APP_REPOSITORY_MODES,
+    WORK_SLUG_MAX_LENGTH,
+    type AppRepositoryMode,
+} from '@ever-works/contracts';
 import {
     MarkdownReadmeConfig,
     normalizeCreateWorkKind,
+    normalizeRequestedWorkKind,
+    requestedWorkKindRefusal,
     USER_SELECTABLE_WORK_KINDS,
 } from '../entities/work.entity';
 import { sanitizeName, sanitizeDescription, sanitizeText } from '../utils/sanitize.util';
@@ -61,7 +67,10 @@ export class MarkdownReadmeConfigDto implements MarkdownReadmeConfig {
 
 export class CreateWorkDto {
     @ApiProperty({
-        description: 'URL-friendly identifier (lowercase letters, numbers, hyphens only)',
+        description:
+            'URL-friendly identifier (lowercase letters, numbers, hyphens only). ' +
+            `At most ${WORK_SLUG_MAX_LENGTH} characters, except for a Work that links an existing ` +
+            'repository (kind `repo` or `app`)',
         example: 'my-awesome-work',
     })
     @IsString()
@@ -150,6 +159,7 @@ export class CreateWorkDto {
         description:
             'Work kind the user picked at creation (website, landing-page, blog, directory, awesome-repo, repo, ' +
             'app, knowledge-base, store). Drives the kind-aware default website template. Unknown values are coerced to "default"; ' +
+            '`campaign` and `project` are refused with a 400 that names the route creating them; ' +
             'omitted keeps the column default. `repo` registers an existing code repository (see `repositoryUrl`) ' +
             'and never provisions a website template, a provider repository or a deployment. `app` turns any ' +
             'GitHub repository into a runnable App Work: it needs `repositoryUrl` and `repositoryMode`, and ' +
@@ -161,8 +171,10 @@ export class CreateWorkDto {
     // Whitelist at the boundary: the transform coerces any unknown/alias
     // input to a canonical member, so arbitrary strings can never reach
     // the `work.kind` column. `@IsIn` documents + guards the closed set.
-    @IsIn([...USER_SELECTABLE_WORK_KINDS, 'default'])
-    @Transform(({ value }) => normalizeCreateWorkKind(value))
+    @IsIn([...USER_SELECTABLE_WORK_KINDS, 'default'], {
+        message: ({ value }) => requestedWorkKindRefusal(value),
+    })
+    @Transform(({ value }) => normalizeRequestedWorkKind(value))
     kind?: string;
 
     @ApiPropertyOptional({

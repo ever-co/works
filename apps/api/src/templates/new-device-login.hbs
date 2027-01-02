@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}"{{#if rtl}} dir="rtl"{{/if}}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New login to your {{appName}} account</title>
+    <title>{{{text.title}}}</title>
     <style>
         body {
             margin: 0;
@@ -110,11 +110,11 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container"{{#if rtl}} dir="rtl"{{/if}}>
         <!-- Logo Section -->
         <div class="logo-section">
             <h1 class="logo-title">{{appName}}</h1>
-            <p class="logo-subtitle">by {{companyOwner}}</p>
+            <p class="logo-subtitle">{{{text.byline}}}</p>
         </div>
 
         <!-- Main Card -->
@@ -123,38 +123,37 @@
             <div class="icon">🔔</div>
 
             <!-- Title -->
-            <h2 class="title">New Device Login</h2>
+            <h2 class="title">{{{text.heading}}}</h2>
 
             <p class="subtitle">
-                {{#if firstName}}{{firstName}}, we{{else}}We{{/if}}
-                noticed a login to your account from a new device.
+                {{{text.intro}}}
             </p>
 
             <!-- Login Details -->
             <div class="details-box">
                 <p class="details-text">
-                    <strong>Time:</strong>
+                    <strong>{{{text.timeLabel}}}</strong>
                     {{loginTime}}<br>
-                    <strong>Device:</strong>
+                    <strong>{{{text.deviceLabel}}}</strong>
                     {{device}}<br>
-                    <strong>Browser:</strong>
+                    <strong>{{{text.browserLabel}}}</strong>
                     {{browser}}<br>
-                    <strong>Location:</strong>
+                    <strong>{{{text.locationLabel}}}</strong>
                     {{location}}<br>
-                    <strong>IP Address:</strong>
-                    {{ipAddress}}
+                    <strong>{{{text.ipAddressLabel}}}</strong>
+                    {{#if rtl}}<bdi>{{ipAddress}}</bdi>{{else}}{{ipAddress}}{{/if}}
                 </p>
             </div>
 
             <!-- Actions -->
-            <p class="question">Was this you?</p>
+            <p class="question">{{{text.question}}}</p>
 
             <div class="button-container">
                 <a href="{{verifyUrl}}" class="button button-primary">
-                    Yes, this was me
+                    {{{text.confirmButton}}}
                 </a>
                 <a href="{{secureAccountUrl}}" class="button button-danger">
-                    No, secure my account
+                    {{{text.secureButton}}}
                 </a>
             </div>
         </div>
@@ -162,7 +161,7 @@
         <!-- Footer -->
         <div class="footer">
             <p class="footer-text">
-                © {{currentYear}} {{companyOwner}} All rights reserved.
+                {{{text.copyright}}}
             </p>
         </div>
     </div>

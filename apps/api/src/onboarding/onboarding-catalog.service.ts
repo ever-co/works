@@ -13,16 +13,20 @@ import type {
 } from '@ever-works/contracts/api';
 
 /**
- * Audit item (b) — connector plugins the dedicated "Communication"
- * wizard step owns. The step now connects them IN PLACE (settings form
- * + enable) instead of linking out to Settings → Plugins, so they are
+ * Audit item (b) — the plugins the dedicated "Communication" wizard step
+ * owns: chat connectors and the Discord notification channel. The step now
+ * connects them IN PLACE instead of linking out to Settings → Plugins, so they are
  * reserved out of the generic "Plugins & Integrations" list below; a
  * user should never be offered the same connector twice in one wizard.
  *
  * Exported so the reservation is assertable from a spec rather than
  * being an invisible literal inside `getCatalog`.
  */
-export const COMMUNICATION_PLUGIN_IDS: readonly string[] = ['slack-connector', 'discord-connector'];
+export const COMMUNICATION_PLUGIN_IDS: readonly string[] = [
+    'slack-connector',
+    'discord-connector',
+    'discord-channel',
+];
 
 /**
  * Builds the catalog payload the web wizard renders:
@@ -109,8 +113,8 @@ export class OnboardingCatalogService {
                 choice: 'ever-works-git',
                 title: 'Ever Works Git',
                 description: everWorksGitEnabled
-                    ? 'Push your work repos to a managed Ever Works GitHub org.'
-                    : 'Coming soon — a managed Ever Works GitHub org for your work repos.',
+                    ? 'Push your Work repos to a managed Ever Works GitHub org.'
+                    : 'Coming soon — a managed Ever Works GitHub org for your Work repos.',
                 default: true,
                 available: everWorksGitEnabled,
                 badges: everWorksGitEnabled ? ['default'] : ['default', 'planned'],
@@ -118,7 +122,7 @@ export class OnboardingCatalogService {
             {
                 choice: 'user-github',
                 title: 'Your GitHub',
-                description: 'Push work repos to your own GitHub account or org.',
+                description: 'Push Work repos to your own GitHub account or org.',
                 default: false,
                 available: true,
                 badges: [],
@@ -162,7 +166,7 @@ export class OnboardingCatalogService {
                 choice: 'custom',
                 title: 'Custom DB',
                 description:
-                    'Bring your own database — enter the connection string during setup (used for all your Works; a database is created per Work).',
+                    'Bring your own database. You enter its connection details on the Deploy page of each Work.',
                 default: false,
                 available: true,
                 badges: ['byok'],
@@ -175,7 +179,7 @@ export class OnboardingCatalogService {
                 choice: 'ever-works',
                 title: 'Ever Works',
                 description: everWorksDeployEnabled
-                    ? `Deploy to the Ever Works tenant cluster (up to ${config.everWorks.deploy.getMaxWorksPerUser()} active works per account).`
+                    ? `Deploy to the Ever Works tenant cluster (up to ${config.everWorks.deploy.getMaxWorksPerUser()} active Works per account).`
                     : 'Coming soon — managed deploys on the Ever Works tenant cluster.',
                 default: true,
                 available: everWorksDeployEnabled,

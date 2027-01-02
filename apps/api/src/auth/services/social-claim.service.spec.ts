@@ -222,6 +222,31 @@ describe('SocialClaimService (EW-617: save an anonymous account with GitHub / Go
             expect(ctx.authService.sendVerificationEmail).not.toHaveBeenCalled();
         });
 
+        it('keeps the language of the page in the same update, so the welcome is written in it', async () => {
+            const ctx = build();
+
+            await ctx.service.claim('anon-1', githubUser(), { locale: 'de' });
+
+            expect(ctx.userRepository.update).toHaveBeenLastCalledWith(
+                'anon-1',
+                expect.objectContaining({ isAnonymous: false, locale: 'de' }),
+            );
+            const [, event] = ctx.eventEmitter.emit.mock.calls[0] as [string, UserConfirmedEvent];
+            expect(event.user.locale).toBe('de');
+        });
+
+        it('leaves a stored language as it is when the page names none', async () => {
+            const ctx = build(anonUser({ locale: 'fr' }));
+
+            await ctx.service.claim('anon-1', githubUser());
+
+            for (const [, data] of ctx.userRepository.update.mock.calls) {
+                expect(data).not.toHaveProperty('locale');
+            }
+            const [, event] = ctx.eventEmitter.emit.mock.calls[0] as [string, UserConfirmedEvent];
+            expect(event.user.locale).toBe('fr');
+        });
+
         it('leaves an address the provider does not vouch for unverified and mails a check', async () => {
             const ctx = build();
 

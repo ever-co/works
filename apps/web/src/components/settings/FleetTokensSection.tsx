@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { AlertTriangle, KeyRound, RefreshCw, Ban } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { FleetEnrollmentTokenView } from '@/lib/api/fleet';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 
 interface FleetTokensSectionProps {
     tokens: FleetEnrollmentTokenView[];
@@ -12,20 +13,6 @@ interface FleetTokensSectionProps {
     isPending: boolean;
     onRefresh: () => void;
     onRevoke: (token: FleetEnrollmentTokenView) => void;
-}
-
-function formatMoment(value: string | null): string {
-    if (!value) return '-';
-    try {
-        return new Date(value).toLocaleString(undefined, {
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    } catch {
-        return value;
-    }
 }
 
 /**
@@ -52,6 +39,7 @@ export function FleetTokensSection({
     onRevoke,
 }: FleetTokensSectionProps) {
     const t = useTranslations('dashboard.settings.fleet');
+    const dateTimeText = useDateTimeText();
 
     return (
         <div className="space-y-3" data-testid="fleet-tokens-section">
@@ -89,10 +77,10 @@ export function FleetTokensSection({
                     {loading ? t('tokens.loading') : t('tokens.empty')}
                 </p>
             ) : (
-                <div className="overflow-x-auto rounded-lg border border-border dark:border-border-dark">
-                    <table className="w-full text-sm" data-testid="fleet-tokens-table">
+                <div className="relative overflow-x-auto rounded-lg border border-border dark:border-border-dark">
+                    <table className="w-full text-sm break-keep" data-testid="fleet-tokens-table">
                         <thead>
-                            <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-left">
+                            <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-start">
                                 <th className="px-4 py-2.5 font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('table.name')}
                                 </th>
@@ -118,7 +106,7 @@ export function FleetTokensSection({
                                     <td className="px-4 py-3 font-medium text-text dark:text-text-dark">
                                         {token.name}
                                         {token.rotated ? (
-                                            <span className="ml-2 px-1.5 py-0.5 rounded text-xs bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted dark:text-text-muted-dark">
+                                            <span className="ms-2 px-1.5 py-0.5 rounded text-xs bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted dark:text-text-muted-dark">
                                                 {t('tokens.rotated')}
                                             </span>
                                         ) : null}
@@ -127,7 +115,7 @@ export function FleetTokensSection({
                                         {t(`kinds.${token.kind}` as never)}
                                     </td>
                                     <td className="px-4 py-3 text-text-muted dark:text-text-muted-dark whitespace-nowrap">
-                                        {formatMoment(token.issuedAt)}
+                                        {dateTimeText(token.issuedAt, DAY_AND_TIME)}
                                     </td>
                                     <td className="px-4 py-3 whitespace-nowrap">
                                         <span
@@ -140,7 +128,7 @@ export function FleetTokensSection({
                                         >
                                             {token.expired
                                                 ? t('tokens.expired')
-                                                : formatMoment(token.expiresAt)}
+                                                : dateTimeText(token.expiresAt, DAY_AND_TIME)}
                                         </span>
                                     </td>
                                     <td className="px-4 py-3">

@@ -41,7 +41,10 @@ const RETRY_SAFE_REMOTE_METHODS: ReadonlySet<string> = new Set<string>([
     'AgentRunRepository.findById',
     'AgentRunRepository.findInFlightForAgent',
     'AgentRunRepository.findInFlightForTaskAgent',
+    'AgentRunRepository.hasLaterClaim',
+    'AgentRunRepository.hasLaterClaimInFlight',
     'AgentRunService.checkBudget',
+    'AgentRunService.isRunBudgetReached',
     'TasksService.getOne',
     'WorkRepository.findById',
     // APW-06 §5.1 / T71 — the isolated App runtime worker's spec and Build
@@ -63,6 +66,7 @@ const RETRY_SAFE_REMOTE_METHODS: ReadonlySet<string> = new Set<string>([
     'AgentRunRepository.updateGateResults',
     'AgentRunRepository.updateTelemetry',
     'AgentRepository.releaseAfterRun',
+    'AgentRepository.releaseAfterUncountedRun',
     // Pointer-CAS of the same (latestRunId, latestRunStatus) pair.
     'TaskRunDenormService.recordQueued',
     'TaskRunDenormService.recordStarted',

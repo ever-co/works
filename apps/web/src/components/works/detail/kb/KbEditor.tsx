@@ -7,6 +7,7 @@ import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import { Markdown } from 'tiptap-markdown';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { updateKbDocumentAction } from '@/app/actions/works/kb-document';
 import {
@@ -76,6 +77,7 @@ export function KbEditor({
     autosaveDebounceMs = DEFAULT_AUTOSAVE_DEBOUNCE_MS,
 }: KbEditorProps) {
     const t = useTranslations('dashboard.workDetail.kb');
+    const answerOf = useAnswerOf();
     const [status, setStatus] = useState<SaveStatus>('idle');
     const [error, setError] = useState<string | null>(null);
     const [, startTransition] = useTransition();
@@ -175,7 +177,8 @@ export function KbEditor({
         const body = readMarkdown(editor);
         if (typeof body !== 'string') {
             setStatus('error');
-            setError('Could not serialize editor content as Markdown.');
+            console.error('Could not serialize the editor content as Markdown.');
+            setError(t('workbench.contextMenu.updateFailed'));
             return;
         }
         if (body === lastSavedBodyRef.current) {
@@ -190,21 +193,24 @@ export function KbEditor({
         setStatus('saving');
 
         startTransition(async () => {
-            const result = await updateKbDocumentAction({
-                workId,
-                docId: doc.id,
-                body: { body },
-            });
+            const result = await answerOf(
+                updateKbDocumentAction({
+                    workId,
+                    docId: doc.id,
+                    body: { body },
+                }),
+                { canRepeat: true },
+            );
             savingRef.current = false;
             if (result.success) {
                 lastSavedBodyRef.current = result.data?.body ?? body;
                 setStatus('saved');
             } else {
                 setStatus('error');
-                setError(result.error ?? 'Failed to save');
+                setError(result.error ?? t('workbench.contextMenu.updateFailed'));
             }
         });
-    }, [editor, doc.id, workId]);
+    }, [answerOf, editor, doc.id, workId, t]);
 
     // Subscribe to editor updates → arm the autosave debounce.
     useEffect(() => {
@@ -268,7 +274,7 @@ export function KbEditor({
             >
                 <h2
                     data-testid="kb-document-title"
-                    className="mr-2 text-lg font-semibold text-text dark:text-text-dark"
+                    className="me-2 text-lg font-semibold text-text dark:text-text-dark"
                 >
                     {doc.title || doc.path}
                 </h2>
@@ -303,7 +309,7 @@ export function KbEditor({
                         🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                     </span>
                 ) : null}
-                <span className="ml-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                <span className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
                     {doc.path}
                 </span>
             </header>

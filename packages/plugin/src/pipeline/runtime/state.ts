@@ -6,6 +6,9 @@ import type {
 	PluginContext,
 	PluginSettings,
 	PipelineStepDefinition,
+	ResolvedSetting,
+	ResolvedSettings,
+	SettingSource,
 	StepState,
 	StepStatus
 } from '../../index.js';
@@ -35,6 +38,7 @@ export interface PipelineRuntimeHelpers<TStepId extends string> {
 		stepName?: string
 	) => void;
 	readonly resolveSettings: typeof resolveScopedSettings;
+	readonly resolveSettingSources: typeof resolveScopedSettingSources;
 	readonly buildMetrics: (startTime: number, duration: number, itemCount: number, custom?: object) => PipelineMetrics;
 	readonly finalizeCompletedState: (state: PipelineState<TStepId>) => PipelineState<TStepId>;
 	readonly buildErrorResult: (
@@ -148,6 +152,58 @@ export function reportPipelineItemProgress(
 	});
 }
 
+/**
+ * Only a value the Work itself set replaces the member's. The Work's read also
+ * answers the installation's levels (admin, env, Ever Platform) and the
+ * default, which rank below the member's own value.
+ */
+function isWorkScopedOverride(setting: ResolvedSetting | null | undefined): boolean {
+	if (setting === null || setting === undefined) {
+		return false;
+	}
+	const hasValue = setting.value !== undefined && setting.value !== null;
+	return setting.source === 'work' && hasValue;
+}
+
+function overlayWorkSetSettings(
+	memberSettings: PluginSettings,
+	workResolved: ResolvedSettings | undefined
+): PluginSettings {
+	const merged: PluginSettings = { ...memberSettings };
+	for (const [key, setting] of Object.entries(workResolved ?? {})) {
+		if (isWorkScopedOverride(setting)) {
+			merged[key] = setting.value;
+		}
+	}
+	return merged;
+}
+
+/** A host that cannot say where a value came from has no Work-set value to lay over the member's. */
+function readWorkResolvedSettings(context: PluginContext, workId: string): Promise<ResolvedSettings | undefined> {
+	if (typeof context.getResolvedSettings !== 'function') {
+		return Promise.resolve(undefined);
+	}
+	return context.getResolvedSettings('work', workId);
+}
+
+/**
+ * The settings a generation uses for its member and its Work, each key in the
+ * documented order: Work, member, admin, env, Ever Platform, default. The
+ * member's read already follows that order below its own level, so only what
+ * the Work itself set is laid over it. A failed read rejects.
+ */
+export async function readScopedSettings(
+	context: PluginContext,
+	userId: string,
+	workId: string
+): Promise<PluginSettings> {
+	const [userSettings, workResolved] = await Promise.all([
+		context.getSettings('user', userId),
+		readWorkResolvedSettings(context, workId)
+	]);
+	return overlayWorkSetSettings(userSettings, workResolved);
+}
+
 export async function resolveScopedSettings(
 	context: PluginContext | null,
 	userId: string,
@@ -156,19 +212,7 @@ export async function resolveScopedSettings(
 	if (!context) return {};
 
 	try {
-		const [userSettings, workSettings] = await Promise.all([
-			context.getSettings('user', userId),
-			context.getSettings('work', workId)
-		]);
-
-		const merged: PluginSettings = { ...userSettings };
-		for (const key in workSettings) {
-			if (workSettings[key] !== undefined && workSettings[key] !== null) {
-				merged[key] = workSettings[key];
-			}
-		}
-
-		return merged;
+		return await readScopedSettings(context, userId, workId);
 	} catch (err) {
 		// Security: re-throw authorization/authentication errors so cross-tenant
 		// access violations are not silently swallowed and masked as empty settings.
@@ -189,6 +233,46 @@ export async function resolveScopedSettings(
 			`resolveScopedSettings: failed to load settings for user=${userId} work=${workId}: ${err instanceof Error ? err.message : String(err)}`
 		);
 
+		return {};
+	}
+}
+
+/**
+ * Where each value {@link resolveScopedSettings} answers came from (`work`,
+ * `user`, `admin`, `env`, `platform` or `default`), by the same merge. Only
+ * sources come back, never a value. Best effort: a host without source
+ * information, or a failed read, answers an empty map.
+ */
+export async function resolveScopedSettingSources(
+	context: PluginContext | null,
+	userId: string,
+	workId: string
+): Promise<Readonly<Record<string, SettingSource>>> {
+	if (typeof context?.getResolvedSettings !== 'function') {
+		return {};
+	}
+
+	try {
+		const [userResolved, workResolved] = await Promise.all([
+			context.getResolvedSettings('user', userId),
+			context.getResolvedSettings('work', workId)
+		]);
+
+		const sources: Record<string, SettingSource> = Object.create(null);
+		for (const [key, setting] of Object.entries(userResolved)) {
+			sources[key] = setting.source;
+		}
+		for (const [key, setting] of Object.entries(workResolved)) {
+			if (isWorkScopedOverride(setting)) {
+				sources[key] = setting.source;
+			}
+		}
+		return sources;
+	} catch (err) {
+		// A partial map could name the wrong source, so a failed read answers none.
+		context.logger?.warn(
+			`resolveScopedSettingSources: failed to load setting sources for user=${userId} work=${workId}: ${err instanceof Error ? err.message : String(err)}`
+		);
 		return {};
 	}
 }
@@ -343,6 +427,7 @@ export function createPipelineRuntimeHelpers<TStepId extends string>(
 		reportProgress,
 		reportItemProgress,
 		resolveSettings: resolveScopedSettings,
+		resolveSettingSources: resolveScopedSettingSources,
 		buildMetrics,
 		finalizeCompletedState,
 		buildErrorResult,

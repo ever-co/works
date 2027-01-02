@@ -3,10 +3,13 @@
 // by the api layer, and the `ask_human` chat-tool factory.
 export * from './inbox.module';
 export * from './inbox.service';
+export * from './inbox-answer-undo.service';
 export * from './inbox.types';
 export * from './inbox-producer.port';
 // FL-05 — the router a `fleet-session` Decision's reply goes through.
 export * from './fleet-session-answer-router.port';
+// My Decisions — a withdrawn answer is told to the Task's thread.
+export * from './inbox-task-thread.port';
 export * from './inbox-budget-alert.listener';
 export * from './agent-inbox-tools';
 export * from './inbox-decision-cursor';
@@ -14,6 +17,7 @@ export { InboxItemRepository } from '../database/repositories/inbox-item.reposit
 export type {
     CreateInboxItemInput,
     InboxDecisionCountsRow,
+    InboxDecisionFilterOptions,
     InboxDecisionPageAfter,
     InboxDecisionRow,
     InboxOrganizationPin,

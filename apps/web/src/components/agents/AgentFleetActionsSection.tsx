@@ -14,6 +14,16 @@ import {
     saveAgentActionTemplatesAction,
 } from '@/app/actions/fleet-session-git';
 import { Button } from '@/components/ui/button';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
+
+/** The words a person writes in a template. The help text names them, so they stay as they are. */
+const PLACEHOLDERS = {
+    branch: '{branch}',
+    base: '{base}',
+    pull: '{pull}',
+    task: '{task}',
+};
 
 /**
  * Session git & actions (FL-06 P3, spec FR-27, S12, §5.7) — the Agent
@@ -39,6 +49,7 @@ export function AgentFleetActionsSection({
 }) {
     const t = useTranslations('fleet.sessionGit.instructions');
     const tLabels = useTranslations('fleet.sessionGit.actions.labels');
+    const answerOf = useAnswerOf();
     const [data, setData] = useState<FleetAgentActionTemplates | null>(null);
     const [values, setValues] = useState<Record<FleetSessionActionId, string>>(
         {} as Record<FleetSessionActionId, string>,
@@ -70,12 +81,18 @@ export function AgentFleetActionsSection({
         const actions: Partial<Record<FleetSessionActionId, string | null>> = {};
         for (const id of FLEET_SESSION_ACTION_IDS)
             actions[id] = values[id]?.trim() ? values[id] : null;
-        const result = await saveAgentActionTemplatesAction(agentId, {
-            branchPrefix: prefix.trim() || null,
-            actions,
-            ...(expectedHash !== undefined ? { expectedHash } : {}),
-        });
+        const result = await answerOf(
+            saveAgentActionTemplatesAction(agentId, {
+                branchPrefix: prefix.trim() || null,
+                actions,
+                ...(expectedHash !== undefined ? { expectedHash } : {}),
+            }),
+        );
         setBusy(false);
+        if (isLostAnswer(result)) {
+            setMessage({ tone: 'error', text: result.error });
+            return;
+        }
         if (!result.success) {
             setMessage({ tone: 'error', text: result.hint ?? t('failed') });
             return;
@@ -148,7 +165,10 @@ export function AgentFleetActionsSection({
                         </label>
                         <div className="space-y-1 text-xs text-text-muted dark:text-text-muted-dark">
                             <span className="block">{t('default')}</span>
-                            <p className="whitespace-pre-wrap rounded-md bg-surface-secondary/60 dark:bg-surface-secondary-dark/40 px-3 py-2">
+                            <p
+                                dir="auto"
+                                className="whitespace-pre-wrap rounded-md bg-surface-secondary/60 dark:bg-surface-secondary-dark/40 px-3 py-2"
+                            >
                                 {data.actions[id].default}
                             </p>
                         </div>
@@ -165,7 +185,7 @@ export function AgentFleetActionsSection({
                     {busy ? t('saving') : t('save')}
                 </Button>
                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                    {t('placeholders')}
+                    {t('placeholders', PLACEHOLDERS)}
                 </span>
                 {message ? (
                     <span

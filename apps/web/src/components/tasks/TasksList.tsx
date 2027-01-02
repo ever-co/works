@@ -6,8 +6,10 @@ import { useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { TASK_BOARD_TERMINAL_WINDOW_ALL, type TaskBoardSort } from '@ever-works/contracts';
 import { Link, useRouter } from '@/i18n/navigation';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import type {
     Task,
     TaskBoardQuery,
@@ -15,6 +17,7 @@ import type {
     TaskStatus,
     TaskPriority,
 } from '@/lib/api/tasks';
+import type { TasksWithStatus } from '@/lib/api/scoped-tasks';
 import type { TaskScopeRef } from '@/lib/api/tasks.shared';
 import { getTaskBoardColumnAction } from '@/app/actions/tasks';
 import {
@@ -23,6 +26,10 @@ import {
     parseTasksBoardDoneWindow,
     resolveTasksBoardDoneWindow,
     resolveTasksBoardSort,
+    setTasksBoardSwitch,
+    TASKS_BOARD_SUBTASKS_PARAM,
+    TASKS_BOARD_TEMPLATES_PARAM,
+    TASKS_BOARD_WAITING_PARAM,
     TASKS_BOARD_DONE_PARAM,
     TASKS_BOARD_DONE_WINDOWS,
     TASKS_BOARD_SORT_PARAM,
@@ -30,19 +37,25 @@ import {
     type TasksBoardDoneWindow,
     type TasksView,
 } from '@/lib/tasks-view';
+import { SCOPED_TASKS_STEP } from '@/lib/shown-rows';
+import { NOT_KNOWN, PageListLoadFailed } from '@/components/common/ListLoadFailed';
+import { ShowMoreRows } from '@/components/common/ShowMoreRows';
+import { useTaskStatusFilter } from './use-task-status-filter';
 import {
     TasksKanbanEmptyNotice,
     TasksKanbanErrorPanel,
     TasksKanbanSkeleton,
     TasksKanbanView,
 } from './TasksKanbanView';
+import { RecurringStrip, RecurringStripError } from './RecurringStrip';
+import { TaskBoardWaitingCounter } from './TaskBoardWaitingCounter';
 import { TaskScopeRowMenu } from './TaskScopeRowMenu';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
-import { LayoutGrid, Table2, Kanban, type LucideIcon } from 'lucide-react';
+import { LayoutGrid, ListTree, Table2, Kanban, type LucideIcon } from 'lucide-react';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 
 const STATUS_TONES: Record<TaskStatus, string> = {
-    backlog: 'bg-surface-secondary text-text-secondary',
+    backlog: 'bg-surface-secondary text-text-secondary dark:bg-white/6',
     todo: 'bg-info/10 text-info',
     in_progress: 'bg-warning/10 text-warning',
     in_review: 'bg-warning/10 text-warning',
@@ -55,7 +68,7 @@ const PRIORITY_TONES: Record<TaskPriority, string> = {
     p0: 'bg-danger/20 text-danger',
     p1: 'bg-danger/10 text-danger',
     p2: 'bg-warning/10 text-warning',
-    p3: 'bg-surface-secondary text-text-secondary',
+    p3: 'bg-surface-secondary text-text-secondary dark:bg-white/6',
     p4: 'bg-text-muted/10 text-text-muted',
 };
 
@@ -114,15 +127,38 @@ export interface TasksListBoardData {
     tableHref: string;
 }
 
+/** Everything somebody can choose about the `/tasks` board; all of it is in the address. */
+interface BoardOptions {
+    sort: TaskBoardSort;
+    done: TasksBoardDoneWindow;
+    /** Only the Tasks that wait for the person looking. */
+    waiting: boolean;
+    /** Every sub-task has a card of its own. */
+    subtasks: boolean;
+    /** The recurring Tasks stand in the columns too. */
+    templates: boolean;
+}
+
+function boardOptionsKey(options: BoardOptions): string {
+    const { sort, done, waiting, subtasks, templates } = options;
+    return [sort, done, waiting, subtasks, templates].join('|');
+}
+
 export function TasksList({
     tasks,
+    total = tasks.length,
     enableStatusFilter = true,
+    withStatus = null,
     scope,
     view: serverView,
     board,
 }: {
     tasks: Task[];
+    /** Every Task of the list, when `tasks` holds only the first of them. */
+    total?: number;
     enableStatusFilter?: boolean;
+    /** The server's answer to the status in the address, when `tasks` cannot answer it alone. */
+    withStatus?: TasksWithStatus | null;
     /**
      * Set only when this list IS a scope's tab. Turns on the per-row
      * "remove from this scope" action; omitted on the global /tasks page,
@@ -151,8 +187,6 @@ export function TasksList({
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
-    const [statusFilter, setStatusFilter] = useState<TaskStatus | 'all'>('all');
-
     // Board options — card order and how far back Done / Cancelled reach.
     // URL-driven (`/tasks`): read from `?sort=` / `?done=` (the board read
     // carries the values it was made with), written back to the URL so a
@@ -166,16 +200,26 @@ export function TasksList({
             ? (parseTasksBoardDoneWindow(board.query.terminalWindowDays) ??
               DEFAULT_TASKS_BOARD_DONE_WINDOW)
             : resolveTasksBoardDoneWindow(searchParams?.get(TASKS_BOARD_DONE_PARAM));
-    const optionsKey = `${urlSort}|${urlDone}`;
+    const urlOptions: BoardOptions = {
+        sort: urlSort,
+        done: urlDone,
+        waiting: board?.query.waitingOnYou === true,
+        subtasks: board?.query.includeSubtasks === true,
+        templates: board?.query.includeTemplates === true,
+    };
+    const optionsKey = boardOptionsKey(urlOptions);
     const [pendingOptions, setPendingOptions] = useState<{
         from: string;
-        sort: TaskBoardSort;
-        done: TasksBoardDoneWindow;
+        options: BoardOptions;
     } | null>(null);
     const livePendingOptions =
-        urlDriven && pendingOptions && pendingOptions.from === optionsKey ? pendingOptions : null;
-    const sort: TaskBoardSort = urlDriven ? (livePendingOptions?.sort ?? urlSort) : localSort;
-    const doneWindow: TasksBoardDoneWindow = livePendingOptions?.done ?? urlDone;
+        urlDriven && pendingOptions && pendingOptions.from === optionsKey
+            ? pendingOptions.options
+            : null;
+    const boardOptions = livePendingOptions ?? urlOptions;
+    const sort: TaskBoardSort = urlDriven ? boardOptions.sort : localSort;
+    const doneWindow = boardOptions.done;
+    const waitingOnly = boardOptions.waiting;
 
     const pendingView = pending && pending.from === serverView ? pending.to : null;
     const view: ViewKey = urlDriven ? (pendingView ?? serverView) : localView;
@@ -186,36 +230,35 @@ export function TasksList({
         ((pendingView !== null && pendingView !== serverView) ||
             (view === 'board' && livePendingOptions !== null));
 
-    const selectBoardOptions = useCallback(
-        (next: { sort?: TaskBoardSort; done?: TasksBoardDoneWindow }) => {
-            if (!urlDriven) {
-                if (next.sort) setLocalSort(next.sort);
-                return;
-            }
-            const nextSort = next.sort ?? sort;
-            const nextDone = next.done ?? doneWindow;
-            if (nextSort === sort && nextDone === doneWindow) return;
-            setPendingOptions(
-                nextSort === urlSort && nextDone === urlDone
-                    ? null
-                    : { from: optionsKey, sort: nextSort, done: nextDone },
-            );
-            const params = new URLSearchParams(searchParams?.toString() ?? '');
-            // The options belong to the board, so the link names the board too.
-            params.set('view', 'board');
-            // Write the option just chosen, and any earlier choice whose
-            // navigation has not landed yet, so a quick second click never
-            // drops the first from the URL.
-            if (next.sort || nextSort !== urlSort) params.set(TASKS_BOARD_SORT_PARAM, nextSort);
-            if (next.done !== undefined || nextDone !== urlDone) {
-                params.set(TASKS_BOARD_DONE_PARAM, String(nextDone));
-            }
-            startViewTransition(() => {
-                router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-            });
-        },
-        [urlDriven, sort, doneWindow, urlSort, urlDone, optionsKey, searchParams, pathname, router],
-    );
+    const selectBoardOptions = (next: Partial<BoardOptions>) => {
+        if (!urlDriven) {
+            if (next.sort) setLocalSort(next.sort);
+            return;
+        }
+        const chosen = { ...boardOptions, ...next };
+        const chosenKey = boardOptionsKey(chosen);
+        if (chosenKey === boardOptionsKey(boardOptions)) return;
+        const isBackToUrl = chosenKey === optionsKey;
+        setPendingOptions(isBackToUrl ? null : { from: optionsKey, options: chosen });
+        const params = new URLSearchParams(searchParams?.toString() ?? '');
+        // The options belong to the board, so the link names the board too.
+        params.set('view', 'board');
+        // Write the option just chosen, and any earlier choice whose
+        // navigation has not landed yet, so a quick second click never
+        // drops the first from the URL.
+        if (next.sort || chosen.sort !== urlSort) {
+            params.set(TASKS_BOARD_SORT_PARAM, chosen.sort);
+        }
+        if (next.done !== undefined || chosen.done !== urlDone) {
+            params.set(TASKS_BOARD_DONE_PARAM, String(chosen.done));
+        }
+        setTasksBoardSwitch(params, TASKS_BOARD_WAITING_PARAM, chosen.waiting);
+        setTasksBoardSwitch(params, TASKS_BOARD_SUBTASKS_PARAM, chosen.subtasks);
+        setTasksBoardSwitch(params, TASKS_BOARD_TEMPLATES_PARAM, chosen.templates);
+        startViewTransition(() => {
+            router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+        });
+    };
 
     const selectView = useCallback(
         (next: ViewKey) => {
@@ -239,6 +282,8 @@ export function TasksList({
             params.set('view', next);
             // Offset paging belongs to the list views; the board pages per column.
             params.delete('offset');
+            // Cards and Table cannot apply it, so the link must not claim it.
+            if (next !== 'board') params.delete(TASKS_BOARD_WAITING_PARAM);
             startViewTransition(() => {
                 router.replace(`${pathname}?${params.toString()}`, { scroll: false });
             });
@@ -270,9 +315,28 @@ export function TasksList({
                 : [],
         [boardResult],
     );
+    const waitingAtLoad = boardResult?.counters?.waitingOnYou ?? null;
+    const [waitingMoved, setWaitingMoved] = useState({ on: boardResult, by: 0 });
+    const waitingMovedBy = waitingMoved.on === boardResult ? waitingMoved.by : 0;
+    const waitingCount =
+        waitingAtLoad === null ? null : Math.max(0, waitingAtLoad + waitingMovedBy);
+    const onWaitingMoved = useCallback(
+        (by: number) =>
+            setWaitingMoved((known) => {
+                const before = known.on === boardResult ? known.by : 0;
+                return { on: boardResult, by: before + by };
+            }),
+        [boardResult],
+    );
     const boardGrandTotal = boardResult
         ? boardResult.columns.reduce((sum, column) => sum + column.total, 0)
         : 0;
+    // A column that failed to load counts as 0: only a complete read can say that nothing waits.
+    const boardIsComplete = boardFailedStatuses.length === 0;
+    const nothingWaits = waitingOnly && boardIsComplete && boardGrandTotal === 0;
+    const recurring = boardResult?.recurring;
+    // Recurring Tasks are Tasks too, and `null` means that nobody knows whether there are any.
+    const mayHaveRecurring = recurring === null || (recurring?.total ?? 0) > 0;
     const boardQuery = board?.query;
     const loadBoardColumn = useCallback(
         async (status: TaskStatus, offset: number) => {
@@ -283,13 +347,50 @@ export function TasksList({
         [boardQuery],
     );
 
-    const filtered = useMemo(
-        () =>
-            !enableStatusFilter || statusFilter === 'all'
-                ? tasks
-                : tasks.filter((t) => t.status === statusFilter),
-        [enableStatusFilter, tasks, statusFilter],
-    );
+    const {
+        statusFilter,
+        selectStatus,
+        rows: rowsWithStatus,
+        answer: statusAnswer,
+        isLoading: isLoadingStatus,
+    } = useTaskStatusFilter({ tasks, total, withStatus, isInAddress: scope !== undefined });
+    const filtered = enableStatusFilter ? rowsWithStatus : tasks;
+
+    const hasStatusFilter = view !== 'board' && enableStatusFilter;
+    const isFiltered = hasStatusFilter && statusFilter !== 'all';
+    let countText = String(tasks.length);
+    if (hasStatusFilter) {
+        countText = isolateLeftToRight(`${filtered.length} / ${tasks.length}`);
+    }
+    const hasMoreTasks = total > tasks.length;
+    if (hasMoreTasks && !isFiltered) {
+        countText = isolateLeftToRight(`${tasks.length} / ${total}`);
+    }
+    const statusFailed = isFiltered && statusAnswer?.tasks === null;
+    if (isFiltered && statusAnswer) {
+        const withThisStatus = statusFailed ? NOT_KNOWN : statusAnswer.total;
+        countText = isolateLeftToRight(`${withThisStatus} / ${total}`);
+    }
+
+    let emptyText = t('empty.title');
+    if (statusFilter !== 'all') {
+        const status = t(`status.${statusFilter}`);
+        emptyText = `${t('empty.title')} (${status})`;
+        // The Tasks that are not loaded can have this status.
+        if (hasMoreTasks) {
+            emptyText = t('empty.noneLoaded', { status, count: tasks.length });
+        }
+        if (statusAnswer) {
+            emptyText = t('empty.noneWithStatus', { status });
+        }
+    }
+
+    // The end of a tab's list: of the Tasks with the chosen status, or of all of them.
+    const listEnd =
+        isFiltered && statusAnswer
+            ? { loaded: filtered.length, total: statusAnswer.total }
+            : { loaded: tasks.length, total };
+    const hasListEnd = scope !== undefined && listEnd.loaded < listEnd.total && !statusFailed;
 
     return (
         <div className="space-y-4">
@@ -324,11 +425,7 @@ export function TasksList({
                     totals when the server read it), so only the list-level
                     filter ratio is meaningful in cards/table. */}
                 <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border border-border dark:border-border-dark text-text-muted dark:text-text-muted-dark bg-card dark:bg-card-primary-dark self-start @sm/main:self-auto">
-                    {view === 'board' && serverBoard
-                        ? boardGrandTotal
-                        : view === 'board' || !enableStatusFilter
-                          ? tasks.length
-                          : `${filtered.length} / ${tasks.length}`}
+                    {view === 'board' && serverBoard ? boardGrandTotal : countText}
                 </span>
             </div>
 
@@ -344,7 +441,8 @@ export function TasksList({
                             <button
                                 key={key}
                                 type="button"
-                                onClick={() => setStatusFilter(key)}
+                                onClick={() => selectStatus(key)}
+                                aria-pressed={isActive}
                                 className={cn(
                                     'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border whitespace-nowrap transition-colors shrink-0',
                                     isActive
@@ -402,8 +500,31 @@ export function TasksList({
                             }))}
                         />
                     )}
+                    {boardResult?.counters && (
+                        <TaskBoardWaitingCounter
+                            count={waitingCount}
+                            active={waitingOnly}
+                            onToggle={() => selectBoardOptions({ waiting: !waitingOnly })}
+                        />
+                    )}
+                    {urlDriven && (
+                        <BoardSubtasksSwitch
+                            isOn={boardOptions.subtasks}
+                            onToggle={() =>
+                                selectBoardOptions({ subtasks: !boardOptions.subtasks })
+                            }
+                        />
+                    )}
                 </div>
             )}
+            {view === 'board' && recurring && (
+                <RecurringStrip
+                    recurring={recurring}
+                    asCards={boardOptions.templates}
+                    onAsCardsChange={(templates) => selectBoardOptions({ templates })}
+                />
+            )}
+            {view === 'board' && recurring === null && <RecurringStripError />}
 
             {/* ── Content ─────────────────────────────────────────────────── */}
             {awaitingData ? (
@@ -418,8 +539,16 @@ export function TasksList({
             ) : view === 'board' && serverBoard ? (
                 boardResult ? (
                     <div className="space-y-4">
-                        {boardGrandTotal === 0 && !board.filtersActive && (
+                        {boardGrandTotal === 0 && !board.filtersActive && !mayHaveRecurring && (
                             <TasksKanbanEmptyNotice />
+                        )}
+                        {nothingWaits && (
+                            <p
+                                role="status"
+                                className="text-xs text-text-muted dark:text-text-muted-dark"
+                            >
+                                {t('board.waitingNone')}
+                            </p>
                         )}
                         <TasksKanbanView
                             tasks={boardTasks}
@@ -430,6 +559,7 @@ export function TasksList({
                             pageSize={boardResult.columnLimit}
                             loadColumn={loadBoardColumn}
                             view={board.query.view}
+                            onWaitingMoved={onWaitingMoved}
                         />
                     </div>
                 ) : (
@@ -440,13 +570,14 @@ export function TasksList({
                 // status filter. The list-level `statusFilter` only governs
                 // cards/table.
                 <TasksKanbanView tasks={tasks} sort={sort} />
+            ) : statusFailed ? (
+                <PageListLoadFailed list="tasks" />
             ) : filtered.length === 0 ? (
-                <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-8 text-center">
-                    <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                        {statusFilter === 'all'
-                            ? t('empty.title')
-                            : `${t('empty.title')} (${statusFilter.replace('_', ' ')})`}
-                    </p>
+                <div
+                    aria-busy={isLoadingStatus}
+                    className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-8 text-center"
+                >
+                    <p className="text-sm text-text-muted dark:text-text-muted-dark">{emptyText}</p>
                     <HelpLink
                         target="tasks#creating-a-task"
                         variant="emptyState"
@@ -454,15 +585,54 @@ export function TasksList({
                     />
                 </div>
             ) : view === 'cards' ? (
-                <div className="grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4">
+                <div
+                    aria-busy={isLoadingStatus}
+                    className={cn(
+                        'grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4',
+                        isLoadingStatus && 'opacity-60',
+                    )}
+                >
                     {filtered.map((t) => (
                         <TaskCard key={t.id} task={t} scope={scope} />
                     ))}
                 </div>
             ) : (
-                <TaskTable tasks={filtered} scope={scope} />
+                <div aria-busy={isLoadingStatus} className={cn(isLoadingStatus && 'opacity-60')}>
+                    <TaskTable tasks={filtered} scope={scope} />
+                </div>
+            )}
+            {hasListEnd && (
+                <ShowMoreRows
+                    of="tasks"
+                    loaded={listEnd.loaded}
+                    total={listEnd.total}
+                    step={SCOPED_TASKS_STEP}
+                />
             )}
         </div>
+    );
+}
+
+/** "Show sub-tasks": pressed, every sub-task has a card; otherwise its parent's card counts it. */
+function BoardSubtasksSwitch({ isOn, onToggle }: { isOn: boolean; onToggle: () => void }) {
+    const t = useTranslations('dashboard.tasksPage.boardSubtasks');
+    return (
+        <button
+            type="button"
+            onClick={onToggle}
+            aria-pressed={isOn}
+            title={t('showTitle')}
+            data-testid="task-board-subtasks"
+            className={cn(
+                'inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium transition-colors dark:border-border-dark',
+                isOn
+                    ? 'bg-card text-text shadow-sm dark:bg-card-primary-dark dark:text-text-dark'
+                    : 'bg-surface text-text-muted hover:text-text-secondary dark:bg-surface-dark dark:text-text-muted-dark dark:hover:text-text-secondary-dark',
+            )}
+        >
+            <ListTree className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {t('show')}
+        </button>
     );
 }
 
@@ -490,7 +660,7 @@ function BoardOptionGroup<T extends string | number>({
             role="group"
             aria-labelledby={labelId}
             data-testid={testId}
-            className="flex items-center gap-2"
+            className="flex flex-wrap items-center gap-x-2 gap-y-1"
         >
             <span id={labelId} className="text-xs text-text-muted dark:text-text-muted-dark">
                 {label}
@@ -534,11 +704,17 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                     {task.priority}
                 </span>
             </div>
-            <h3 className="text-sm font-semibold text-text dark:text-text-dark mt-2 truncate">
+            <h3
+                dir="auto"
+                className="text-sm font-semibold text-text dark:text-text-dark mt-2 truncate"
+            >
                 {task.title}
             </h3>
             {task.description ? (
-                <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2">
+                <p
+                    dir="auto"
+                    className="text-xs text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2"
+                >
                     {markdownExcerpt(task.description)}
                 </p>
             ) : (
@@ -550,14 +726,14 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                 <span
                     className={`text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded ${STATUS_TONES[task.status]}`}
                 >
-                    {task.status.replace('_', ' ')}
+                    {t(`status.${task.status}`)}
                 </span>
                 {/* APW-08 T27 — the delivery chip (the card is one link, so no nested link). */}
                 {task.delivery && <TaskDeliveryChips delivery={task.delivery} linkLive={false} />}
                 {(task.labels ?? []).slice(0, 3).map((label) => (
                     <span
                         key={label}
-                        className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
+                        className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                     >
                         {label}
                     </span>
@@ -580,7 +756,7 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                 taskTitle={task.title}
                 scopeKey={scope.key}
                 scopeId={scope.id}
-                className="absolute bottom-3 right-3"
+                className="absolute bottom-3 end-3"
             />
         </div>
     );
@@ -588,16 +764,24 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
 
 function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
     const t = useTranslations('dashboard.tasksPage.scopedSection');
+    const tStatus = useTranslations('dashboard.tasksPage.status');
+    const dateTimeText = useDateTimeText();
     return (
         <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark overflow-hidden">
             <table className="w-full text-sm">
-                <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary">
+                <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary dark:text-text-secondary-dark">
                     <tr>
-                        <th className="text-left px-4 py-2.5 font-medium">Slug</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Title</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Status</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Priority</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Updated</th>
+                        <th className="text-start px-4 py-2.5 font-medium">{t('columns.slug')}</th>
+                        <th className="text-start px-4 py-2.5 font-medium">{t('columns.title')}</th>
+                        <th className="text-start px-4 py-2.5 font-medium">
+                            {t('columns.status')}
+                        </th>
+                        <th className="text-start px-4 py-2.5 font-medium">
+                            {t('columns.priority')}
+                        </th>
+                        <th className="text-start px-4 py-2.5 font-medium">
+                            {t('columns.updated')}
+                        </th>
                         {scope && (
                             <th className="px-4 py-2.5 font-medium w-10">
                                 <span className="sr-only">{t('rowMenuColumn')}</span>
@@ -635,10 +819,10 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
                                             STATUS_DOT[t.status],
                                         )}
                                     />
-                                    {t.status.replace('_', ' ')}
+                                    {tStatus(t.status)}
                                 </span>
                                 {t.delivery && (
-                                    <TaskDeliveryChips delivery={t.delivery} className="ml-1.5" />
+                                    <TaskDeliveryChips delivery={t.delivery} className="ms-1.5" />
                                 )}
                             </td>
                             <td className="px-4 py-2.5">
@@ -649,7 +833,7 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
                                 </span>
                             </td>
                             <td className="px-4 py-2.5 text-xs text-text-muted">
-                                {new Date(t.updatedAt).toLocaleDateString()}
+                                {dateTimeText(t.updatedAt, SHORT_DATE)}
                             </td>
                             {scope && (
                                 <td className="px-4 py-2.5">

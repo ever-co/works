@@ -13,6 +13,7 @@ import {
     removeDomain as removeDomainAction,
     verifyDomain as verifyDomainAction,
 } from '@/app/actions/dashboard/deploy';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     Globe,
     Plus,
@@ -27,6 +28,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
 interface DomainManagementProps {
     work: Work;
@@ -40,6 +42,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
     const t = useTranslations('dashboard.workDetail.deploy.domains');
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
+    const answerOf = useAnswerOf();
     const [domains, setDomains] = useState<DeploymentDomain[] | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [newDomain, setNewDomain] = useState('');
@@ -48,14 +51,16 @@ function DomainManagementContent({ work }: DomainManagementProps) {
     useEffect(() => {
         let cancelled = false;
 
-        getDomains(work.id).then((result) => {
+        const load = answerOf(getDomains(work.id), { canRepeat: true });
+        void load.then((result) => {
             if (cancelled) return;
 
             if (result.success) {
                 setDomains(result.domains);
                 setLoadError(null);
             } else {
-                setDomains([]);
+                // A list that was read before stays: only this new reading failed.
+                setDomains((prev) => prev ?? []);
                 setLoadError(result.error ?? t('loadFailed'));
             }
         });
@@ -63,17 +68,19 @@ function DomainManagementContent({ work }: DomainManagementProps) {
         return () => {
             cancelled = true;
         };
-    }, [work.id, t]);
+    }, [work.id, t, answerOf]);
 
     const isLoading = domains === null;
     const visibleDomains = domains ?? [];
+    const hasDomains = visibleDomains.length > 0;
+    const isListEmpty = !isLoading && !loadError && !hasDomains;
 
     const handleAddDomain = () => {
         const domain = newDomain.trim();
         if (!domain) return;
 
         startTransition(async () => {
-            const result = await addDomainAction(work.id, domain);
+            const result = await answerOf(addDomainAction(work.id, domain));
             if (result.success && result.domain) {
                 setDomains((prev) => [...(prev ?? []), result.domain!]);
                 setNewDomain('');
@@ -92,7 +99,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
 
     const handleRemoveDomain = (domain: string) => {
         startTransition(async () => {
-            const result = await removeDomainAction(work.id, domain);
+            const result = await answerOf(removeDomainAction(work.id, domain));
             if (result.success) {
                 setDomains((prev) => (prev ?? []).filter((d) => d.name !== domain));
                 toast.success(t('removed'));
@@ -105,7 +112,9 @@ function DomainManagementContent({ work }: DomainManagementProps) {
 
     const handleVerifyDomain = (domain: string) => {
         startTransition(async () => {
-            const result = await verifyDomainAction(work.id, domain);
+            const result = await answerOf(verifyDomainAction(work.id, domain), {
+                canRepeat: true,
+            });
             if (result.success && result.domain) {
                 setDomains((prev) =>
                     (prev ?? []).map((d) => (d.name === domain ? result.domain! : d)),
@@ -158,6 +167,8 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                         {t('description')}
                     </p>
 
+                    <AccountRequiredNote action="domain" className="mb-4" />
+
                     {/* Add domain form */}
                     <div className="flex gap-2 mb-4">
                         <div className="flex-1">
@@ -185,23 +196,24 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                             ) : (
                                 <Plus className="w-4 h-4" />
                             )}
-                            <span className="ml-1">{t('addButton')}</span>
+                            <span className="ms-1">{t('addButton')}</span>
                         </Button>
                     </div>
 
                     {/* Domain list */}
-                    {isLoading ? (
+                    {isLoading && (
                         <div className="flex items-center gap-2 text-text-secondary dark:text-text-secondary-dark text-sm py-4">
                             <Loader2 className="w-4 h-4 animate-spin" />
                             {t('loading')}
                         </div>
-                    ) : loadError ? (
-                        <p className="text-sm text-error dark:text-error-dark py-2">{loadError}</p>
-                    ) : visibleDomains.length === 0 ? (
+                    )}
+                    {loadError && <p className="text-sm text-danger py-2">{loadError}</p>}
+                    {isListEmpty && (
                         <p className="text-sm text-text-secondary dark:text-text-secondary-dark py-2">
                             {t('noDomains')}
                         </p>
-                    ) : (
+                    )}
+                    {hasDomains && (
                         <div className="space-y-2">
                             {visibleDomains.map((domain) => (
                                 <div
@@ -210,7 +222,10 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                 >
                                     <div className="flex items-center justify-between p-3">
                                         <div className="flex items-center gap-2 min-w-0">
-                                            <span className="text-sm text-text dark:text-text-dark font-medium truncate">
+                                            <span
+                                                dir="auto"
+                                                className="text-sm text-text dark:text-text-dark font-medium truncate"
+                                            >
                                                 {domain.name}
                                             </span>
                                             {isVercelAutoAssigned(domain.name) ? (
@@ -218,18 +233,18 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                     {t('autoAssigned')}
                                                 </span>
                                             ) : domain.verified ? (
-                                                <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-success/10 dark:bg-success-dark/10 text-success dark:text-success-dark">
+                                                <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-success/10 text-success">
                                                     <CheckCircle2 className="w-3 h-3" />
                                                     {t('verifiedBadge')}
                                                 </span>
                                             ) : (
-                                                <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-warning/10 dark:bg-warning-dark/10 text-warning dark:text-warning-dark">
+                                                <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-warning/10 text-warning">
                                                     <Clock className="w-3 h-3" />
                                                     {t('pendingBadge')}
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="flex items-center gap-1 shrink-0 ml-2">
+                                        <div className="flex items-center gap-1 shrink-0 ms-2">
                                             {!domain.verified &&
                                                 !isVercelAutoAssigned(domain.name) && (
                                                     <>
@@ -271,7 +286,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                 <button
                                                     onClick={() => handleRemoveDomain(domain.name)}
                                                     disabled={isPending}
-                                                    className="p-1.5 rounded-md text-text-secondary dark:text-text-secondary-dark hover:text-error dark:hover:text-error-dark hover:bg-error/10 dark:hover:bg-error-dark/10 transition-colors"
+                                                    className="p-1.5 rounded-md text-text-secondary dark:text-text-secondary-dark hover:text-danger hover:bg-danger/10 transition-colors"
                                                     title={t('removeButton')}
                                                 >
                                                     <Trash2 className="w-4 h-4" />
@@ -298,13 +313,16 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                                 <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark">
                                                                     {v.type}
                                                                 </span>
-                                                                <span>{v.reason}</span>
+                                                                <span dir="auto">{v.reason}</span>
                                                             </div>
                                                             <div className="grid grid-cols-[auto_1fr_auto] gap-2 items-center font-mono text-xs bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded p-2">
                                                                 <span className="text-text-muted dark:text-text-muted-dark">
                                                                     {t('dnsName')}
                                                                 </span>
-                                                                <span className="truncate">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="truncate"
+                                                                >
                                                                     {v.domain}
                                                                 </span>
                                                                 <button
@@ -319,7 +337,10 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                                 <span className="text-text-muted dark:text-text-muted-dark">
                                                                     {t('dnsValue')}
                                                                 </span>
-                                                                <span className="truncate">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="truncate"
+                                                                >
                                                                     {v.value}
                                                                 </span>
                                                                 <button

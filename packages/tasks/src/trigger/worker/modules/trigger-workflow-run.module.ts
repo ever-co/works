@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '@ever-works/agent/database';
 import {
+    AgentRunRepository,
     WorkKnowledgeCitationRepository,
     WorkKnowledgeDocumentRepository,
     WorkKnowledgeTagRepository,
@@ -8,6 +9,8 @@ import {
 } from '@ever-works/agent/database';
 import { FacadesModule } from '@ever-works/agent/facades';
 import {
+    SUB_AGENT_DELEGATION_RUNNER,
+    SubAgentDelegationService,
     WorkflowGraphExecutorService,
     WorkflowAiDecisionAdapter,
     WorkflowNodeRunnerService,
@@ -20,6 +23,8 @@ import {
     WorkflowRunExecutorService,
     WorkflowsModule,
 } from '@ever-works/agent/services';
+import { WorkflowStepDelegationRunner } from '../services/workflow-step-delegation.runner';
+import { TriggerInternalModule } from './trigger-internal.module';
 import { TriggerPluginsModule } from './trigger-plugins.module';
 import { TriggerRemoteCacheModule } from './trigger-remote-cache.module';
 
@@ -56,22 +61,14 @@ import { TriggerRemoteCacheModule } from './trigger-remote-cache.module';
  * model call throws `NoProviderError` — the same shape as the documented
  * empty-registry production incident.
  *
- * # `agent.delegate` is deliberately NOT bound
+ * # `agent.delegate` starts over there and waits here
  *
- * `SUB_AGENT_DELEGATION_RUNNER` is bound api-side by `TasksModule`,
- * because the real runner creates a child Task and dispatches it through
- * `TaskTransitionService` — it depends on `tasks-domain`, which
- * `packages/agent/src/agents/` may not import (that is what
- * `AGENT_DOMAIN_TOOL_SOURCES` exists to prevent). Binding it here would
- * mean either importing the whole tasks/agents graph into a worker that
- * should boot fast, or proxying a call that WAITS UP TO TEN MINUTES over
- * the very RPC client described above.
- *
- * So a delegate node in a worker-executed graph fails with
- * `delegation-unavailable` — a typed failure code an `on_failure` edge
- * can route on, not a silent no-op. Making delegation work from the
- * worker means moving the runner into `tasks-domain`, which is its own
- * change.
+ * The child run of a step is a Task, and making one needs `tasks-domain` and the
+ * job-runtime dispatcher, which this worker does not load. So
+ * {@link WorkflowStepDelegationRunner} asks the API to start the run, one short call,
+ * and reads the row of the run from the shared database until it ends. The wait never
+ * crosses the RPC client described above, and the call that starts the run is not on
+ * its list of calls that may be repeated, so a lost answer cannot make a second Task.
  *
  * # Knowledge Base: six providers, not `KnowledgeBaseModule`
  *
@@ -104,8 +101,11 @@ import { TriggerRemoteCacheModule } from './trigger-remote-cache.module';
         TriggerRemoteCacheModule.forRoot(),
         // AiFacadeService (+ its optional usage/budget attribution).
         FacadesModule,
-        // WorkflowRepository + WorkflowRunRepository.
+        // WorkflowRepository + WorkflowRunRepository, and the lookup of the Agent a step
+        // names (`WorkflowStepAgentService`).
         WorkflowsModule,
+        // The API client that starts the child run of an Agent step.
+        TriggerInternalModule,
     ],
     providers: [
         // The walk itself. Provided locally rather than by importing
@@ -114,6 +114,11 @@ import { TriggerRemoteCacheModule } from './trigger-remote-cache.module';
         WorkflowGraphExecutorService,
         WorkflowNodeRunnerService,
         { provide: WORKFLOW_NODE_RUNNER, useExisting: WorkflowNodeRunnerService },
+        // `agent.delegate`: the rules of a delegation run here, its first half in the API.
+        SubAgentDelegationService,
+        AgentRunRepository,
+        WorkflowStepDelegationRunner,
+        { provide: SUB_AGENT_DELEGATION_RUNNER, useExisting: WorkflowStepDelegationRunner },
         // The `llm_decide` decider. Bound to the facade adapter — never a
         // raw provider SDK — so a decision still goes through the plugin
         // seam, budgets and provider selection.

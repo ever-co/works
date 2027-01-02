@@ -39,7 +39,7 @@ export function SlugConflictWarning({
                         {conflictingRepos.map((repo) => (
                             <span
                                 key={repo}
-                                className="inline-block mr-2 mb-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/30"
+                                className="inline-block me-2 mb-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/30"
                             >
                                 {repo}
                             </span>

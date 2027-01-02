@@ -168,7 +168,7 @@ export function HelpArticleReader({
                     data-testid="help-article-back"
                     className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-text-secondary hover:text-text md:min-h-0 dark:text-text-secondary-dark dark:hover:text-text-dark"
                 >
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    <ChevronLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                     {t('back')}
                 </button>
             )}
@@ -272,7 +272,9 @@ export function HelpArticleReader({
                 />
             ) : (
                 <div className="space-y-3 text-sm text-text-secondary dark:text-text-secondary-dark">
-                    <p lang="en">{article.summary}</p>
+                    <p dir="auto" lang="en">
+                        {article.summary}
+                    </p>
                     {body.status === 'loading' ? (
                         <p
                             role="status"

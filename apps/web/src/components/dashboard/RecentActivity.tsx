@@ -87,7 +87,10 @@ export function RecentActivity() {
                                     <p className="text-sm font-medium text-text dark:text-text-dark">
                                         {activity.title}
                                     </p>
-                                    <p className="text-sm text-text-muted dark:text-text-muted-dark">
+                                    <p
+                                        dir="auto"
+                                        className="text-sm text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {activity.description}
                                     </p>
                                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">

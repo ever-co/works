@@ -2,11 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { ExternalLink, Loader2 } from 'lucide-react';
 import { listWorkIngestedEventsAction } from '@/app/actions/works/pull-requests';
 import type { IngestedEventView } from '@/lib/api/ingested-events';
 import { safeWebUrl } from '@/lib/utils/safe-link';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * Wave 8 feature j — per-Work **external activity**: the commits, PRs,
@@ -43,17 +46,14 @@ function humanizeKind(kind: string): string {
     return withoutSource.replace(/[._-]/g, ' ');
 }
 
-function formatWhen(value: string): string {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
-}
-
 export function IngestedEventsPanel({
     workId,
     initialEvents,
     limit = DEFAULT_LIMIT,
 }: IngestedEventsPanelProps) {
     const t = useTranslations('dashboard.workDetail.externalEvents');
+    const answerOf = useAnswerOf();
+    const dateTimeText = useDateTimeText();
     const [events, setEvents] = useState<IngestedEventView[]>(initialEvents ?? []);
     const [loading, setLoading] = useState(initialEvents === undefined);
     const [error, setError] = useState<string | null>(null);
@@ -68,10 +68,13 @@ export function IngestedEventsPanel({
     const load = useCallback(
         async (nextSource: string | null) => {
             setLoading(true);
-            const result = await listWorkIngestedEventsAction(workId, {
-                limit,
-                ...(nextSource ? { source: nextSource } : {}),
-            });
+            const result = await answerOf(
+                listWorkIngestedEventsAction(workId, {
+                    limit,
+                    ...(nextSource ? { source: nextSource } : {}),
+                }),
+                { canRepeat: true },
+            );
             if (result.success && result.data) {
                 const rows = result.data.data ?? [];
                 setEvents(rows);
@@ -84,7 +87,7 @@ export function IngestedEventsPanel({
             }
             setLoading(false);
         },
-        [workId, limit, t],
+        [answerOf, workId, limit, t],
     );
 
     useEffect(() => {
@@ -152,11 +155,8 @@ export function IngestedEventsPanel({
                     {t('loading')}
                 </div>
             ) : error ? (
-                <div
-                    className="rounded-lg border border-danger/40 bg-danger/5 p-3 text-sm text-danger"
-                    data-testid="ingested-events-error"
-                >
-                    {error}
+                <div data-testid="ingested-events-error">
+                    <LoadFailedNotice text={error} onRetry={() => void load(source)} />
                 </div>
             ) : events.length === 0 ? (
                 <p
@@ -182,7 +182,10 @@ export function IngestedEventsPanel({
                             <span className="text-xs text-text-muted dark:text-text-muted-dark/70">
                                 {humanizeKind(event.kind)}
                             </span>
-                            <span className="min-w-0 flex-1 truncate text-sm text-text dark:text-text-dark">
+                            <span
+                                dir="auto"
+                                className="min-w-0 flex-1 truncate text-sm text-text dark:text-text-dark"
+                            >
                                 {event.title ?? t('untitled')}
                                 {event.actorName ? (
                                     <span className="text-text-secondary dark:text-text-secondary-dark">
@@ -195,7 +198,7 @@ export function IngestedEventsPanel({
                                 dateTime={event.occurredAt}
                                 className="text-xs text-text-muted dark:text-text-muted-dark/70"
                             >
-                                {formatWhen(event.occurredAt)}
+                                {dateTimeText(event.occurredAt)}
                             </time>
                             {/*
                              * `sourceUrl` is external content the connector

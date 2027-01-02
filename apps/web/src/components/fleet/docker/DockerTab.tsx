@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import type {
     FleetContainerAction,
@@ -63,6 +63,8 @@ interface RunningOperation {
 export default function DockerTab({ node }: FleetComputerTabProps) {
     const t = useTranslations('fleet.docker');
     const tActions = useTranslations('fleet.actions');
+    const locale = useLocale();
+    const internalPort = (port: number) => t('internalPort', { port });
     const [view, setView] = useState<View>('containers');
     const [runOpen, setRunOpen] = useState<{ image?: string } | null>(null);
     const [pullRef, setPullRef] = useState('');
@@ -175,7 +177,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
             dialog: {
                 class: 'confirm',
                 title: t('dialog.pruneTitle', { machine: node.name }),
-                body: t('dialog.pruneBody', { count, size: formatBytes(bytes) }),
+                body: t('dialog.pruneBody', { count, size: formatBytes(bytes, locale) }),
             },
             actionLabel: t('removeUnused'),
             run: (fields) => pruneFleetImagesAction(node.id, { fields }),
@@ -287,7 +289,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                         </Button>
                     ))}
                 </div>
-                <span className="ml-auto flex gap-2">
+                <span className="ms-auto flex gap-2">
                     <Button
                         type="button"
                         size="sm"
@@ -326,16 +328,19 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                         {t('noContainers', { name: node.name })}
                     </p>
                 ) : (
-                    <div className="overflow-x-auto rounded-xl border border-border dark:border-border-dark">
-                        <table className="w-full text-sm" data-testid="fleet-docker-containers">
-                            <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                    <div className="@container relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
+                        <table
+                            className="w-full text-sm break-keep"
+                            data-testid="fleet-docker-containers"
+                        >
+                            <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
                                 <tr>
                                     <th className="px-3 py-2">{t('columns.name')}</th>
                                     <th className="px-3 py-2">{t('columns.image')}</th>
                                     <th className="px-3 py-2">{t('columns.state')}</th>
                                     <th className="px-3 py-2">{t('columns.ports')}</th>
-                                    <th className="px-3 py-2 text-right">{t('columns.cpu')}</th>
-                                    <th className="px-3 py-2 text-right">{t('columns.memory')}</th>
+                                    <th className="px-3 py-2 text-end">{t('columns.cpu')}</th>
+                                    <th className="px-3 py-2 text-end">{t('columns.memory')}</th>
                                     <th className="px-3 py-2">{t('columns.project')}</th>
                                     <th className="px-3 py-2">
                                         <span className="sr-only">{t('columns.actions')}</span>
@@ -368,28 +373,30 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                     {container.name}
                                                 </span>
                                             </td>
-                                            <td className="px-3 py-1.5 font-mono text-xs">
-                                                {container.image}
+                                            <td className="min-w-[9rem] max-w-[12rem] px-3 py-1.5 font-mono text-xs [overflow-wrap:anywhere]">
+                                                <bdi dir="ltr">{container.image}</bdi>
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                {busy
-                                                    ? t('working')
-                                                    : container.status || container.state}
+                                                <bdi>
+                                                    {busy
+                                                        ? t('working')
+                                                        : container.status || container.state}
+                                                </bdi>
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
-                                                {portsText(container.ports)}
+                                                {portsText(container.ports, internalPort)}
                                             </td>
-                                            <td className="px-3 py-1.5 text-right tabular-nums">
-                                                {formatPercent(container.cpuPercent)}
+                                            <td className="px-3 py-1.5 text-end tabular-nums">
+                                                {formatPercent(container.cpuPercent, locale)}
                                             </td>
-                                            <td className="px-3 py-1.5 text-right tabular-nums">
-                                                {formatBytes(container.memBytes)}
+                                            <td className="px-3 py-1.5 text-end tabular-nums">
+                                                {formatBytes(container.memBytes, locale)}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
                                                 {container.composeProject ?? '—'}
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                <div className="flex justify-end gap-1">
+                                                <div className="flex min-w-[14rem] flex-wrap justify-end gap-1 @min-[72rem]:min-w-max">
                                                     {container.actions.map((action) => (
                                                         <Button
                                                             key={action}
@@ -410,11 +417,13 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                         </Button>
                                                     ))}
                                                     {container.state === 'running' ? (
-                                                        <ShellInsideButton
-                                                            nodeId={node.id}
-                                                            container={container.id}
-                                                            disabled={!allowed}
-                                                        />
+                                                        <div className="shrink-0">
+                                                            <ShellInsideButton
+                                                                nodeId={node.id}
+                                                                container={container.id}
+                                                                disabled={!allowed}
+                                                            />
+                                                        </div>
                                                     ) : null}
                                                     <Button
                                                         type="button"
@@ -465,7 +474,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                 type="button"
                                 size="sm"
                                 variant="ghost"
-                                className="ml-auto"
+                                className="ms-auto"
                                 disabled={!allowed}
                                 onClick={() =>
                                     prune(images.data!.unusedCount, images.data!.unusedBytes)
@@ -474,7 +483,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                             >
                                 {t('removeUnusedCount', {
                                     count: images.data.unusedCount,
-                                    size: formatBytes(images.data.unusedBytes),
+                                    size: formatBytes(images.data.unusedBytes, locale),
                                 })}
                             </Button>
                         ) : null}
@@ -487,13 +496,16 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                             {t('images.empty', { name: node.name })}
                         </p>
                     ) : (
-                        <div className="overflow-x-auto rounded-xl border border-border dark:border-border-dark">
-                            <table className="w-full text-sm" data-testid="fleet-docker-images">
-                                <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                        <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
+                            <table
+                                className="w-full text-sm break-keep"
+                                data-testid="fleet-docker-images"
+                            >
+                                <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
                                     <tr>
                                         <th className="px-3 py-2">{t('images.columns.tag')}</th>
                                         <th className="px-3 py-2">{t('images.columns.id')}</th>
-                                        <th className="px-3 py-2 text-right">
+                                        <th className="px-3 py-2 text-end">
                                             {t('images.columns.size')}
                                         </th>
                                         <th className="px-3 py-2">{t('images.columns.age')}</th>
@@ -511,16 +523,16 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                             data-testid="fleet-docker-image"
                                         >
                                             <td className="px-3 py-1.5 font-mono text-xs">
-                                                {imageName(image)}
+                                                <bdi dir="ltr">{imageName(image)}</bdi>
                                             </td>
                                             <td className="px-3 py-1.5 font-mono text-xs">
                                                 {image.id}
                                             </td>
-                                            <td className="px-3 py-1.5 text-right tabular-nums">
-                                                {formatBytes(image.sizeBytes)}
+                                            <td className="px-3 py-1.5 text-end tabular-nums">
+                                                {formatBytes(image.sizeBytes, locale)}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
-                                                {formatSince(image.createdAt) ?? '—'}
+                                                {formatSince(image.createdAt, locale) ?? '—'}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
                                                 {image.inUseBy > 0
@@ -528,7 +540,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                     : t('images.unused')}
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                <div className="flex justify-end gap-1">
+                                                <div className="flex min-w-[16rem] flex-wrap justify-end gap-1 md:min-w-0">
                                                     <Button
                                                         type="button"
                                                         size="sm"

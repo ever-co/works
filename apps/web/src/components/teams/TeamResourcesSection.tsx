@@ -223,6 +223,7 @@ export function TeamResourcesSection({
                                                 </div>
                                                 <div className="min-w-0 flex-1">
                                                     <Link
+                                                        dir="auto"
                                                         href={resourceHref(
                                                             item.resourceType,
                                                             item.resourceId,

@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import type { FleetNodeView } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
 import { useMounted } from '@/lib/hooks/use-mounted';
@@ -38,6 +39,7 @@ export function LinkLine({ node }: { node: FleetNodeView }) {
     const t = useTranslations('fleet.link');
     const tc = useTranslations('fleet.consents');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const mounted = useMounted();
     const state = linkStateOf(node);
     if (!state || !node.link) return null;
@@ -48,7 +50,7 @@ export function LinkLine({ node }: { node: FleetNodeView }) {
     const messageKey = linkStateMessageKey(state, consents);
     const since = node.link.since ?? null;
     const ago = state === 'reconnecting' ? relativeTime(since, new Date(), locale) : null;
-    const bytes = linkBytesLabel(node.link);
+    const bytes = linkBytesLabel(node.link, locale);
     const nameMissing = shouldNameMissingConsent(state, consents);
     const command = nameMissing ? consentStartCommand(consents, missing) : null;
 
@@ -80,7 +82,7 @@ export function LinkLine({ node }: { node: FleetNodeView }) {
                 data-testid="fleet-computer-link-state"
                 title={
                     state === 'connected' && mounted && since
-                        ? t('since', { time: absoluteTime(since, locale) ?? since })
+                        ? t('since', { time: absoluteTime(since, locale, timeZone) ?? since })
                         : undefined
                 }
                 suppressHydrationWarning

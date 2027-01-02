@@ -90,6 +90,7 @@ export function PlaybookCard({ playbook }: { playbook: PlaybookSummary }) {
                 </div>
             </div>
             <p
+                dir="auto"
                 lang="en"
                 className="text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-3"
             >

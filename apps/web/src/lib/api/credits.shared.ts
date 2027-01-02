@@ -1,4 +1,5 @@
 import type { CreditPriceListView, CreditSettlementMode } from '@ever-works/contracts';
+import { formatMoney, formatMoneyCents } from '@/lib/utils/money';
 import {
     serializeWorkspaceScope,
     WORKSPACE_SCOPE_QUERY_PARAM,
@@ -98,6 +99,20 @@ export function estimatePaygCents(credits: number, tiers: readonly PaygTier[]): 
         if (tier.upTo !== null) previousUpTo = tier.upTo;
     }
     return Math.round(total);
+}
+
+/**
+ * Whole credits taken for what a provider charged, margin included (same
+ * arithmetic as the API's `creditsForProviderCostCents`).
+ */
+export function creditsForProviderCents(
+    costCents: number,
+    pricing: Pick<CreditsPricing, 'creditsPerDollar' | 'marginPercent'>,
+): number {
+    if (!Number.isFinite(costCents) || costCents <= 0) return 0;
+    const creditsPerCent = pricing.creditsPerDollar / 100;
+    const margin = 1 + pricing.marginPercent / 100;
+    return Math.ceil(costCents * creditsPerCent * margin);
 }
 
 export interface CreditLedgerRow {
@@ -233,30 +248,26 @@ export interface SubscriptionPlanList {
  * Credits are USD-denominated: 1 credit = 1 cent of platform-billed
  * usage at the default conversion (PRD §3.2), so credits render as $.
  */
-export function formatCreditsAsDollars(credits: number, currency = 'usd'): string {
-    try {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: currency.toUpperCase(),
-            maximumFractionDigits: 2,
-        }).format(credits / 100);
-    } catch {
-        return `$${(credits / 100).toFixed(2)}`;
-    }
+export function formatCreditsAsDollars(credits: number, currency: string, locale: string): string {
+    return formatMoneyCents(credits, currency, locale);
 }
 
 /** costCents → display dollars (same formatting as the budgets pages). */
-export function formatCents(cents: number, currency = 'usd'): string {
-    return formatCreditsAsDollars(cents, currency);
+export function formatCents(cents: number, currency: string, locale: string): string {
+    return formatMoneyCents(cents, currency, locale);
 }
 
 /**
  * Signed ledger movement → display string with an explicit sign so
  * credits (+) and debits (−) scan at a glance in the ledger table.
  */
-export function formatSignedCredits(amountCredits: number, currency = 'usd'): string {
+export function formatSignedCredits(
+    amountCredits: number,
+    currency: string,
+    locale: string,
+): string {
     const sign = amountCredits >= 0 ? '+' : '−';
-    return `${sign}${formatCreditsAsDollars(Math.abs(amountCredits), currency)}`;
+    return `${sign}${formatCreditsAsDollars(Math.abs(amountCredits), currency, locale)}`;
 }
 
 /** Ledger kind → badge tone bucket (colors mapped in the component). */
@@ -393,6 +404,11 @@ export function formatUsageMonthLabel(month: string, locale = 'en-US'): string {
     }
 }
 
+/** `2026-07-01T00:00:00.000Z` → `July 2026`. A period starts on the first of a month in UTC. */
+export function formatPeriodMonth(periodStart: string, locale: string): string {
+    return formatUsageMonthLabel(periodStart.slice(0, 7), locale);
+}
+
 /**
  * Build the `/credits/usage/export` query string (B29 CSV download).
  *
@@ -415,21 +431,14 @@ export function buildUsageExportQuery(
     return qs ? `?${qs}` : '';
 }
 
-/** `'29'` / `'29.00'` → `$29/mo`; `'0'` → localized "free" handled by caller. */
-export function formatMonthlyPrice(monthlyPrice: string, currency = 'usd'): string {
+/** `'29'` / `'29.00'` → `$29`; `'0'` → localized "free" handled by caller. */
+export function formatMonthlyPrice(monthlyPrice: string, currency: string, locale: string): string {
     const price = Number(monthlyPrice);
     if (!Number.isFinite(price)) {
         return monthlyPrice;
     }
-    try {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: currency.toUpperCase(),
-            maximumFractionDigits: price % 1 === 0 ? 0 : 2,
-        }).format(price);
-    } catch {
-        return `$${price}`;
-    }
+    const wholePrice = price % 1 === 0;
+    return formatMoney(price, currency, locale, { maximumFractionDigits: wholePrice ? 0 : 2 });
 }
 
 /** A plan is free (self-serviceable) only when its price parses to ≤ 0. */

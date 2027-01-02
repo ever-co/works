@@ -301,8 +301,9 @@ describe('stall, clock and connecting thresholds', () => {
     });
 
     it('formats bandwidth, zero included', () => {
-        expect(formatBandwidth(undefined)).toBe('0 B');
-        expect(formatBandwidth(12_400_000)).toBe('12 MB');
+        expect(formatBandwidth(undefined, 'en')).toBe('0 B');
+        expect(formatBandwidth(12_400_000, 'en')).toBe('12 MB');
+        expect(formatBandwidth(undefined, 'ru')).toBe('0 Б');
     });
 });
 

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import type { KbDocumentBodyDto, KbDocumentClass } from '@ever-works/contracts';
 
 /**
@@ -35,7 +37,7 @@ import type { KbDocumentBodyDto, KbDocumentClass } from '@ever-works/contracts';
  *
  * Snippet length is capped at 240 chars + ellipsis so the popover
  * stays small. The full body lives one click away via the
- * `kb-citation-popover-link` to `/works/:id/kb/:cls/:slug`.
+ * `kb-citation-popover-link` to `/works/:id/kb/` and the path of the document.
  */
 
 /** Maximum snippet chars in the popover before truncating with `…`. */
@@ -122,7 +124,8 @@ export function KbCitationHover({
                     { signal: controller.signal, cache: 'no-store' },
                 );
                 if (!response.ok) {
-                    setState({ status: 'error', error: `HTTP ${response.status}` });
+                    setState({ status: 'error', error: '' });
+                    fetchedRef.current = false;
                     return;
                 }
                 const json = (await response.json()) as CitationResolveResponse;
@@ -135,7 +138,7 @@ export function KbCitationHover({
                 if ((error as Error).name === 'AbortError') return;
                 setState({
                     status: 'error',
-                    error: error instanceof Error ? error.message : 'fetch-failed',
+                    error: readableErrorMessage(error, ''),
                 });
                 // Allow a retry on the next hover so a transient blip
                 // doesn't permanently mark this citation un-resolvable.
@@ -201,8 +204,11 @@ export function KbCitationHover({
 
     const resolvedDoc = state.status === 'resolved' ? state.document : null;
     const docHref = resolvedDoc
-        ? `${routePrefix}/${encodeURIComponent(workId)}/kb/${encodeURIComponent(cls)}/${encodeURIComponent(slug)}`
+        ? `${routePrefix}/${encodeURIComponent(workId)}/kb/${encodeAddressPath(resolvedDoc.path)}`
         : null;
+
+    let errorText = t('errorWithoutReason');
+    if (state.status === 'error' && state.error) errorText = t('error', { error: state.error });
 
     return (
         <span
@@ -221,7 +227,7 @@ export function KbCitationHover({
             <span
                 className={cn(
                     'cursor-help underline decoration-dotted underline-offset-2',
-                    'text-text-primary dark:text-text-primary-dark',
+                    'text-text dark:text-text-dark',
                     'hover:bg-card-hover/40 dark:hover:bg-card-primary-dark/30 rounded-sm px-0.5',
                 )}
             >
@@ -234,9 +240,9 @@ export function KbCitationHover({
                     data-testid="kb-citation-popover"
                     data-status={state.status === 'idle' ? 'loading' : state.status}
                     className={cn(
-                        'absolute left-0 top-full z-50 mt-1 w-72 rounded-md border p-3 text-xs shadow-md',
+                        'absolute start-0 top-full z-50 mt-1 w-72 rounded-md border p-3 text-xs shadow-md',
                         'border-border bg-card dark:border-border-dark dark:bg-card-primary-dark',
-                        'text-text-primary dark:text-text-primary-dark',
+                        'text-text dark:text-text-dark',
                     )}
                     onPointerEnter={armOpen}
                     onPointerLeave={disarmOpen}
@@ -250,14 +256,12 @@ export function KbCitationHover({
                         </div>
                     )}
                     {state.status === 'error' && (
-                        <div data-testid="kb-citation-popover-error">
-                            {t('error', { error: state.error })}
-                        </div>
+                        <div data-testid="kb-citation-popover-error">{errorText}</div>
                     )}
                     {state.status === 'resolved' && resolvedDoc && (
                         <>
                             <div
-                                className="text-text-primary dark:text-text-primary-dark text-sm font-semibold"
+                                className="text-text dark:text-text-dark text-sm font-semibold"
                                 data-testid="kb-citation-popover-title"
                             >
                                 {resolvedDoc.title}
@@ -273,6 +277,7 @@ export function KbCitationHover({
                                     {resolvedDoc.class}
                                 </span>
                                 <span
+                                    dir="auto"
                                     data-testid="kb-citation-popover-path"
                                     className="truncate font-mono"
                                 >
@@ -280,6 +285,7 @@ export function KbCitationHover({
                                 </span>
                             </div>
                             <div
+                                dir="auto"
                                 data-testid="kb-citation-popover-snippet"
                                 className="text-text-secondary dark:text-text-secondary-dark/80 mt-2 line-clamp-4 whitespace-pre-wrap"
                             >
@@ -289,7 +295,7 @@ export function KbCitationHover({
                                 <a
                                     href={docHref}
                                     data-testid="kb-citation-popover-link"
-                                    className="text-link dark:text-link-dark mt-2 inline-block text-[11px] hover:underline"
+                                    className="text-primary dark:text-primary-dark mt-2 inline-block text-[11px] hover:underline"
                                 >
                                     {t('open')}
                                 </a>

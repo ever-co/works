@@ -25,9 +25,9 @@ For detailed, category-specific instructions, see these dedicated guides:
 
 The rest of this page covers the **common patterns** shared by all plugin categories.
 
-## Work Structure
+## Folder Structure
 
-Create a new work under `packages/plugins/`:
+Create a new folder under `packages/plugins/`:
 
 ```
 packages/plugins/my-search/
@@ -88,7 +88,7 @@ The `everworks.plugin` field is how the platform discovers your plugin at startu
 			"author": {
 				"name": "Your Name"
 			},
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"builtIn": true,
 			"autoEnable": false,
 			"envVars": [
@@ -273,7 +273,7 @@ export class MySearchPlugin implements IPlugin, ISearchPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: false,
 			icon: {

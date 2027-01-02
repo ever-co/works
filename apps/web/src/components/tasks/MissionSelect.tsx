@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { CheckCircle2, CircleDashed, Pause, Target, TriangleAlert } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Select } from '@/components/ui/select';
 import { listMissionsAction } from '@/app/actions/dashboard/missions';
 import { cn } from '@/lib/utils/cn';
 import type { MissionStatus } from '@/lib/api/missions';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * How a Mission's status is PRESENTED in the picker — icon + badge tone,
@@ -101,6 +103,8 @@ export function MissionSelect({
 }: MissionSelectProps) {
     const [missions, setMissions] = useState<MissionOption[]>([]);
     const [loading, setLoading] = useState(true);
+    const tUi = useTranslations('common.ui');
+    /** Empty when the failure came without a text of its own. */
     const [loadError, setLoadError] = useState<string | null>(null);
 
     useEffect(() => {
@@ -118,7 +122,7 @@ export function MissionSelect({
                 );
             } catch (err) {
                 if (!cancelled) {
-                    setLoadError(err instanceof Error ? err.message : 'Failed to load Missions.');
+                    setLoadError(readableErrorMessage(err, ''));
                 }
             } finally {
                 if (!cancelled) setLoading(false);
@@ -155,9 +159,9 @@ export function MissionSelect({
                     </option>
                 ))}
             </Select>
-            {loadError && (
+            {loadError !== null && (
                 <p className="text-[11px] text-danger" role="alert">
-                    {loadError}
+                    {loadError || tUi('listLoadFailed')}
                 </p>
             )}
         </div>

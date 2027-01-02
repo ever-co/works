@@ -17,13 +17,14 @@ import {
 import { WorkSiController, WorkSiVisitorController } from './work-si.controller';
 import { AuthService, AuthSessionGuard } from '../auth';
 import { applicationCors } from './work-si-cors';
+import { EditorialFixture } from '../../test/work-si-editorial';
 import { checkMember } from '../../test/work-si-member';
 import { CreateWorkSiReleases1798360000000 } from '../migrations/1798360000000-CreateWorkSiReleases';
 import { CreateWorkSiProposals1798360001000 } from '../migrations/1798360001000-CreateWorkSiProposals';
 import { CreateWorkSiTraining1798360002000 } from '../migrations/1798360002000-CreateWorkSiTraining';
 import { CreateWorkSiFeedback1798360003000 } from '../migrations/1798360003000-CreateWorkSiFeedback';
 
-// Load only the serving modules. Git, AI plugins and platform auth are outside this HTTP fixture.
+// Load the serving modules and reviewed pipeline plugins. Git and platform auth stay outside this fixture.
 jest.mock('@ever-works/agent/services', () => ({
     WorkSiService: jest.requireActual('@src/work-si/work-si.service').WorkSiService,
     WorkSiSiteRegistry: jest.requireActual('@src/work-si/bindings').SiteRegistry,
@@ -50,7 +51,10 @@ jest.mock('../auth', () => ({
     AuthSessionGuard: class AuthSessionGuard {},
 }));
 
-async function startGateway(grant: string) {
+async function startGateway(grant: string, editorial: EditorialFixture) {
+    const origin = process.env.WORK_SI_TEST_ORIGIN;
+    if (origin && !/^http:\/\/127\.0\.0\.1:\d+$/.test(origin))
+        throw new Error('Tests require loopback');
     const gateway = createServer(async (request, response) => {
         let body = '';
         for await (const chunk of request) body += chunk;
@@ -69,7 +73,7 @@ async function startGateway(grant: string) {
                               {
                                   message: {
                                       content: isDraft
-                                          ? '{"name":"Timer","description":"Timer helps people record working hours."}'
+                                          ? await editorial.selection(body)
                                           : '{"answer":"It tracks time.","sources":["clock"]}',
                                   },
                               },
@@ -80,14 +84,16 @@ async function startGateway(grant: string) {
         );
     });
     await new Promise<void>((resolve) => gateway.listen(0, '127.0.0.1', resolve));
-    const url =
-        process.env.WORK_SI_TEST_ORIGIN ??
-        'http://127.0.0.1:' + (gateway.address() as AddressInfo).port;
-    if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(url)) throw new Error('Tests require loopback');
+    const url = origin || 'http://127.0.0.1:' + (gateway.address() as AddressInfo).port;
     return { gateway, url };
 }
 
-async function checkDraft(admin: string, member: Record<string, string>) {
+async function checkDraft(
+    admin: string,
+    member: Record<string, string>,
+    editorial: EditorialFixture,
+    db: DataSource,
+) {
     if (
         !process.env.WORK_SI_TEST_ORIGIN ||
         process.env.WORK_SI_TEST_ACTUAL === 'true' ||
@@ -97,10 +103,10 @@ async function checkDraft(admin: string, member: Record<string, string>) {
             url: 'https://timer.example.com',
             excerpt: 'Timer helps people record working hours. It works offline.',
         };
-        const post = (path: string, data: object) =>
+        const post = (path: string, data: object, authorization = member.authorization) =>
             fetch(admin + path, {
                 method: 'POST',
-                headers: member,
+                headers: { ...member, authorization },
                 body: JSON.stringify(data),
             });
         const view = await fetch(admin + '/consultation', { headers: member });
@@ -108,6 +114,21 @@ async function checkDraft(admin: string, member: Record<string, string>) {
         const { releaseId } = await view.json();
         expect(releaseId).toBeTruthy();
         expect((await post('/draft', { ...source, releaseId: 'stale' })).status).toBe(404);
+        if (!process.env.WORK_SI_TEST_ORIGIN) {
+            const calls = async () =>
+                (await db.getRepository(WorkSiRelease).findOneByOrFail({ workId: 'demo' })).calls;
+            const before = await calls();
+            const denied = await post('/draft', { ...source, releaseId }, 'Bearer integration');
+            expect(denied.status).toBe(403);
+            expect(await db.getRepository(WorkSiProposal).count()).toBe(0);
+            await editorial.check(
+                post,
+                { ...source, releaseId },
+                db.getRepository(WorkSiProposal),
+                async () => (await calls()) - before,
+            );
+            return;
+        }
         const response = await post('/draft', { ...source, releaseId });
         expect(response.status).toBe(200);
         const draft = await response.json();
@@ -137,7 +158,8 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
         configCache: { aiChat: { enabled: true, connection: 'work-si', endpoint } },
     };
     const grant = process.env.WORK_SI_TEST_GRANT || randomBytes(32).toString('hex');
-    const { gateway, url } = await startGateway(grant);
+    const editorial = new EditorialFixture();
+    const { gateway, url } = await startGateway(grant, editorial);
     const trainingToken = randomBytes(32).toString('hex');
     const sourceRef = createHash('sha256')
         .update(JSON.stringify({ slug: 'clock', title: 'Clock', description: 'Tracks time' }))
@@ -191,7 +213,6 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
         ]),
     };
     const previous = process.env;
-    process.env = { ...previous, ...env };
     const db = new DataSource({
         type: 'better-sqlite3',
         database: ':memory:',
@@ -205,6 +226,7 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
     });
     let app: ReturnType<TestingModule['createNestApplication']> | undefined;
     try {
+        process.env = { ...previous, ...env };
         await db.initialize();
         await db.runMigrations();
         const { ReleaseStore } = jest.requireActual('@src/work-si/store');
@@ -218,12 +240,7 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
                 ensureIsOwner: access,
             } as never,
             {
-                generateReviewedItem: async (
-                    _id: string,
-                    _user: string,
-                    _pipeline: string,
-                    tool: (repair: boolean) => Promise<boolean>,
-                ) => tool(false),
+                generateReviewedItem: editorial.generateReviewedItem,
                 getItems: async () => [
                     {
                         slug: 'clock',
@@ -248,6 +265,11 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
             .useValue({
                 canActivate(ctx: ExecutionContext) {
                     const req = ctx.switchToHttp().getRequest();
+                    // This credential is authenticated. The actual session guard must refuse it.
+                    if (req.headers.authorization === 'Bearer integration') {
+                        req.user = { userId: 'owner', authMethod: 'integration', integration: {} };
+                        return true;
+                    }
                     const viewer = req.headers.authorization === 'Bearer viewer';
                     req.user = { userId: viewer ? 'viewer' : 'owner', authMethod: 'session' };
                     return viewer || req.headers.authorization === 'Bearer member';
@@ -362,7 +384,7 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
         expect(
             (await fetch(manifestUrl, { headers: { origin: 'https://other.example.com' } })).status,
         ).toBe(404);
-        await checkDraft(admin, member);
+        await checkDraft(admin, member, editorial, db);
         const result = await ask();
         expect(result.headers.get('access-control-allow-origin')).toBe(origin);
         expect(result.headers.has('access-control-allow-credentials')).toBe(false);
@@ -400,8 +422,8 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
         expect((await fetch(admin + '/feedback', { headers: member })).status).toBe(404);
     } finally {
         process.env = previous;
+        gateway.close();
         if (app) await app.close();
         if (db.isInitialized) await db.destroy();
-        gateway.close();
     }
 }, 230000);

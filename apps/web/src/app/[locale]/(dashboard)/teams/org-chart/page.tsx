@@ -3,8 +3,10 @@ import { getTranslations } from 'next-intl/server';
 import { Building2 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import { teamsAPI, type TeamsOrganization } from '@/lib/api/teams';
+import { teamsAPI } from '@/lib/api/teams';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import { OrgChartClient } from '@/components/teams/OrgChartClient';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.orgChartPage');
@@ -17,16 +19,15 @@ export async function generateMetadata(): Promise<Metadata> {
  *
  * Server page. Active-org resolution v1: `orgs[0]` from the user's
  * Tenant; zero orgs renders the no-org state (the CTA links to the
- * dashboard where the org switcher lives). Fetches are defensive —
- * `listOrganizations`/`orgChart` already swallow API errors into
- * `[]`/`null` — so a flaky API degrades to the empty states instead
- * of a 500.
+ * dashboard where the org switcher lives). `findOrganizations` and
+ * `orgChart` answer `null` when the read failed: the page then says so and
+ * offers to try again, never that there is nothing to chart.
  */
 export default async function OrgChartPage() {
     const t = await getTranslations('dashboard.orgChartPage');
-    const orgs: TeamsOrganization[] = await teamsAPI.listOrganizations().catch(() => []);
+    const orgs = await teamsAPI.findOrganizations();
 
-    if (orgs.length === 0) {
+    if (orgs?.length === 0) {
         const tTeams = await getTranslations('dashboard.teamsPage');
         return (
             <div
@@ -49,24 +50,26 @@ export default async function OrgChartPage() {
         );
     }
 
-    const org = orgs[0];
-    const payload = await teamsAPI.orgChart(org.id);
-    const isEmpty = !payload || (payload.teams.length === 0 && payload.agents.length === 0);
+    const org = orgs?.[0];
+    const payload = org ? await teamsAPI.orgChart(org.id) : null;
+    const isEmpty = payload?.teams.length === 0 && payload.agents.length === 0;
 
     return (
         <div className="w-full space-y-5">
             <Link href={ROUTES.DASHBOARD_TEAMS} className="text-xs text-text-muted hover:text-text">
-                ← {t('backToTeams')}
+                <TextArrow to="back" /> {t('backToTeams')}
             </Link>
             <div>
                 <h1 className="text-2xl font-semibold text-text dark:text-text-dark">
                     {t('title')}
                 </h1>
                 <p className="mt-1 text-sm text-text-secondary dark:text-text-secondary-dark">
-                    {org.displayName} — {t('subtitle')}
+                    {org && `${org.displayName} — `}
+                    {t('subtitle')}
                 </p>
             </div>
-            {isEmpty ? (
+            {!payload && <PageListLoadFailed list="orgChart" />}
+            {isEmpty && (
                 <div
                     data-testid="org-chart-empty"
                     className="rounded-xl border border-dashed border-border/60 dark:border-border-dark/60 px-6 py-16 text-center"
@@ -75,9 +78,8 @@ export default async function OrgChartPage() {
                         {t('empty')}
                     </p>
                 </div>
-            ) : (
-                <OrgChartClient payload={payload} />
             )}
+            {payload && !isEmpty && <OrgChartClient payload={payload} />}
         </div>
     );
 }

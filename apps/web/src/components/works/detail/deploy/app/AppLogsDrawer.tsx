@@ -289,7 +289,7 @@ export function AppLogsDrawer({
                                 disabled={state.phase === 'loading' || !target}
                                 data-testid="app-logs-refresh"
                             >
-                                <RefreshCw className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                                <RefreshCw className="me-1 h-3.5 w-3.5" aria-hidden="true" />
                                 {t('refresh')}
                             </Button>
                         </div>
@@ -331,7 +331,9 @@ function TailView({ tail }: { tail: AppLogTailView }) {
                     aria-label={`${container.pod} / ${container.container}`}
                 >
                     <p className="mb-1 text-xs font-medium text-text-secondary">
-                        {container.pod} / {container.container}
+                        <bdi dir="ltr">
+                            {container.pod} / {container.container}
+                        </bdi>
                         {container.truncated ? ` · ${t('truncated')}` : ''}
                     </p>
                     {container.lines.length === 0 ? (

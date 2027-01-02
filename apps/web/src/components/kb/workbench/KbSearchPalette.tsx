@@ -17,6 +17,7 @@ import {
     type KbSearchHit,
     type KbSearchResult,
 } from '@ever-works/contracts';
+import { useKbValueLabel } from '../use-kb-value-label';
 
 /**
  * EW-641 slice E — KB workbench command palette (Cmd+K / Ctrl+K).
@@ -98,6 +99,8 @@ export function KbSearchPalette({
     defaultOpen = false,
 }: KbSearchPaletteProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench');
+    const tUi = useTranslations('common.ui');
+    const valueLabel = useKbValueLabel();
     const router = useRouter();
 
     const [open, setOpen] = useState(defaultOpen);
@@ -305,7 +308,7 @@ export function KbSearchPalette({
                             <button
                                 type="button"
                                 data-testid="kb-workbench-search-palette-close"
-                                aria-label="Close"
+                                aria-label={tUi('close')}
                                 onClick={() => setOpen(false)}
                                 className="rounded p-1 text-text-muted hover:text-text"
                             >
@@ -321,7 +324,7 @@ export function KbSearchPalette({
                                 statusFilter: t('search.filter.status'),
                                 lockedFilter: t('search.filter.locked'),
                                 languageFilter: t('search.filter.language'),
-                                classLabel: (cls) => cls,
+                                classLabel: (cls) => valueLabel('type', cls),
                                 statusLabel: (status) =>
                                     status === 'active'
                                         ? t('metadata.statusActive')
@@ -526,6 +529,8 @@ interface ResultRowProps {
 }
 
 function ResultRow({ hit, onSelect }: ResultRowProps) {
+    const valueLabel = useKbValueLabel();
+
     return (
         <Command.Item
             data-testid="kb-workbench-search-palette-result"
@@ -540,16 +545,19 @@ function ResultRow({ hit, onSelect }: ResultRowProps) {
             )}
         >
             <div className="flex items-center justify-between gap-2">
-                <span className="truncate font-medium">{hit.title || hit.path}</span>
+                <span dir="auto" className="truncate font-medium">
+                    {hit.title || hit.path}
+                </span>
                 <span
                     data-testid="kb-workbench-search-palette-result-class"
                     className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-primary"
                 >
-                    {hit.class}
+                    {valueLabel('type', hit.class)}
                 </span>
             </div>
             {hit.snippet ? (
                 <p
+                    dir="auto"
                     data-testid="kb-workbench-search-palette-result-snippet"
                     className="line-clamp-2 text-xs text-text-muted"
                 >

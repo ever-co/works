@@ -28,10 +28,11 @@ The taxonomy service is located at `packages/agent/src/services/work-taxonomy.se
 - **`DataGeneratorService`** -- reads and writes taxonomy data to the Git data repository.
 - **`WorkOwnershipService`** -- enforces access control (viewer for reads, editor for writes).
 - **`UserRepository`** -- resolves user entities for Git commit authorship.
+- **`WorkGenerationHistoryRepository`** -- records each taxonomy change in the work's history.
 
 ## Categories
 
-Categories are the primary organizational axis. Each item belongs to exactly one category.
+Categories are the primary organizational axis. An item's `category` holds one category ID or a list of them; the first one is its primary category.
 
 ### Data Model
 
@@ -41,6 +42,7 @@ interface Category {
 	name: string; // Display name (e.g., "Frontend Frameworks")
 	description?: string; // Optional description
 	icon_url?: string; // Optional category icon URL
+	icon_svg?: string; // Optional inline SVG icon, sanitized on save
 	priority?: number; // Optional sort priority
 }
 ```
@@ -71,15 +73,15 @@ Requires editor access.
 #### Update Category
 
 ```typescript
-async updateCategory(workId: string, categoryId: string, dto: UpdateCategoryDto, userId: string)
+async updateCategory(workId: string, categoryId: string, dto: UpdateCategoryDto, userId: string, currentName?: string)
 ```
 
-Updates name, description, icon URL, or priority. Validates uniqueness if the name is being changed. Requires editor access.
+Updates name, description, icon URL, inline SVG icon, or priority. A field that is left out keeps its value, and a `priority` of `null` removes the priority. Validates uniqueness if the name is being changed. Requires editor access.
 
 #### Delete Category
 
 ```typescript
-async deleteCategory(workId: string, categoryId: string, userId: string)
+async deleteCategory(workId: string, categoryId: string, userId: string, currentName?: string)
 ```
 
 Removes the category from the list. Note: items referencing this category are not automatically reassigned. Requires editor access.
@@ -116,13 +118,13 @@ Validates name uniqueness (case-insensitive) and auto-generates the slug ID.
 #### Update Tag
 
 ```typescript
-async updateTag(workId: string, tagId: string, dto: UpdateTagDto, userId: string)
+async updateTag(workId: string, tagId: string, dto: UpdateTagDto, userId: string, currentName?: string)
 ```
 
 #### Delete Tag
 
 ```typescript
-async deleteTag(workId: string, tagId: string, userId: string)
+async deleteTag(workId: string, tagId: string, userId: string, currentName?: string)
 ```
 
 ## Collections
@@ -137,6 +139,7 @@ interface Collection {
 	name: string; // Display name
 	description?: string; // Optional description
 	icon_url?: string; // Optional collection icon
+	icon_svg?: string; // Optional inline SVG icon, sanitized on save
 	priority?: number; // Sort priority
 }
 ```
@@ -148,8 +151,8 @@ Collections follow the same CRUD pattern as categories:
 ```typescript
 async getCollections(workId: string, userId: string): Promise<Collection[]>
 async createCollection(workId: string, dto: CreateCollectionDto, userId: string)
-async updateCollection(workId: string, collectionId: string, dto: UpdateCollectionDto, userId: string)
-async deleteCollection(workId: string, collectionId: string, userId: string)
+async updateCollection(workId: string, collectionId: string, dto: UpdateCollectionDto, userId: string, currentName?: string)
+async deleteCollection(workId: string, collectionId: string, userId: string, currentName?: string)
 ```
 
 All operations include duplicate name validation and auto-generated slug IDs.
@@ -166,8 +169,10 @@ Taxonomy data is stored in the data repository as YAML files:
   .works/works.yml            # Work configuration
   data/
     item-slug/
-      item.yml          # References category and tags by ID
+      item-slug.yml     # References category and tags by ID
 ```
+
+When the data repository has a folder named `categories`, `tags` or `collections` at its root, that list lives inside the folder instead: `categories/categories.yml`, `tags/tags.yml` or `collections/collections.yml`. The platform reads and writes the file there, and the root file is not used for that list.
 
 ### categories.yml Example
 
@@ -188,7 +193,7 @@ Taxonomy data is stored in the data repository as YAML files:
 Items reference categories and tags by their slug IDs:
 
 ```yaml
-# data/react/item.yml
+# data/react/react.yml
 name: React
 slug: react
 category: frontend-frameworks
@@ -211,6 +216,8 @@ const newCategory: Category = {
 
 This ensures IDs are URL-friendly and consistent with item references.
 
+A name without Latin letters leaves little or nothing of an ID: "メモ" gets `""` and "Новые заметки" gets `-`, so several entries can share one. Updating or deleting such an entry takes its current name as `currentName` as well. When the ID alone could mean several entries, the call is refused with a `ConflictException` and nothing changes.
+
 ## Access Control
 
 | Operation                            | Required Role |
@@ -229,9 +236,9 @@ Access is checked via `WorkOwnershipService`:
 
 During AI-powered generation, the pipeline:
 
-1. Loads existing categories via the taxonomy service.
+1. Loads existing categories from the data repository.
 2. Passes category names to the AI as context for item categorization.
 3. Uses the advanced prompts `categorization` field (if set) to guide category assignment.
-4. New categories may be suggested by the AI and created through the taxonomy service.
+4. New categories may be suggested by the AI; generation merges them with the existing ones and writes them to the data repository.
 
 Tags are typically extracted by the AI from item descriptions and source content. The deduplication phase normalizes and merges tag values across items.

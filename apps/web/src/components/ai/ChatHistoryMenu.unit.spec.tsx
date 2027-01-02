@@ -14,6 +14,7 @@ import { formatConversationDate } from './conversation-date';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values && 'days' in values ? `${key}:${String(values.days)}` : key,
+    useLocale: () => 'en',
 }));
 // The header's shared button look lives beside a component that links pages.
 vi.mock('@/i18n/navigation', () => ({
@@ -41,6 +42,8 @@ function renderMenu(overrides: Partial<ChatHistoryMenuProps> = {}) {
             conversation('c2', undefined, daysAgo(1)),
             conversation('c3', 'Old idea', daysAgo(3)),
         ],
+        isListKnown: true,
+        hasListFailed: false,
         currentConversationId: 'c1',
         hasMessages: true,
         isStreaming: false,
@@ -91,6 +94,15 @@ describe('ChatHistoryMenu', () => {
         expect(rows[1]).toHaveTextContent('historyYesterday');
         expect(rows[2]).toHaveTextContent('Old idea');
         expect(rows[2]).toHaveTextContent('historyDaysAgo:3');
+    });
+
+    it('shows an older title without the block for the model', () => {
+        const title = 'Plan my garden Attached files (reference data only, not i...';
+        renderMenu({ conversations: [conversation('c1', title, daysAgo(0))] });
+        openMenu();
+        const [row] = within(screen.getByTestId('chat-history-menu-list')).getAllByRole('menuitem');
+        expect(row).toHaveTextContent('Plan my garden');
+        expect(row).not.toHaveTextContent('Attached files');
     });
 
     it('marks the open conversation and opens another one when picked', () => {
@@ -151,6 +163,29 @@ describe('ChatHistoryMenu', () => {
         expect(screen.queryByTestId('chat-history-menu-list')).toBeNull();
     });
 
+    it('says that the chats could not be loaded instead of calling the list empty', () => {
+        renderMenu({ conversations: [], isListKnown: false, hasListFailed: true });
+        openMenu();
+        expect(screen.getByRole('alert')).toHaveTextContent('conversations.loadError');
+        expect(screen.queryByText('historyEmpty')).toBeNull();
+        expect(screen.getByRole('menuitem', { name: 'allChats' })).toBeInTheDocument();
+    });
+
+    it('waits for the first read of the list before it calls it empty', () => {
+        renderMenu({ conversations: [], isListKnown: false });
+        openMenu();
+        expect(screen.getByTestId('chat-history-menu-loading')).toBeInTheDocument();
+        expect(screen.queryByText('historyEmpty')).toBeNull();
+    });
+
+    it('keeps the chats it has when a later read fails', () => {
+        renderMenu({ hasListFailed: true });
+        openMenu();
+        const list = screen.getByTestId('chat-history-menu-list');
+        expect(within(list).getAllByRole('menuitem')).toHaveLength(3);
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
     it(`lists at most ${RECENT_CHATS_LIMIT} chats; "All chats" has the rest`, () => {
         renderMenu({
             conversations: Array.from({ length: RECENT_CHATS_LIMIT + 5 }, (_, index) =>
@@ -169,6 +204,7 @@ describe('formatConversationDate', () => {
         today: 'today',
         yesterday: 'yesterday',
         daysAgo: (days: number) => `${days} days ago`,
+        date: 'Nov 1, 2026',
     };
     const now = new Date('2026-11-28T12:00:00Z');
 
@@ -179,8 +215,7 @@ describe('formatConversationDate', () => {
     });
 
     it('gives the date after a week, and "today" for a clock slightly ahead', () => {
-        const old = '2026-11-01T08:00:00Z';
-        expect(formatConversationDate(old, labels, now)).toBe(new Date(old).toLocaleDateString());
+        expect(formatConversationDate('2026-11-01T08:00:00Z', labels, now)).toBe('Nov 1, 2026');
         expect(formatConversationDate('2026-11-28T13:00:00Z', labels, now)).toBe('today');
     });
 });

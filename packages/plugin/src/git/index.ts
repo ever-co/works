@@ -5,6 +5,7 @@ export {
 	CHECKOUT_DIR_PREFIX,
 	CHECKOUT_DIR_SLUG_MAX_LENGTH,
 	CHECKOUT_DIR_NAME_MAX_LENGTH,
+	http as gitHttpClient,
 	type GitOperationsConfig
 } from './git-operations.js';
 
@@ -18,6 +19,7 @@ export type {
 	GitCommit,
 	GitFileStatus,
 	GitFileChange,
+	GitFileBytes,
 	GitCloneOptions,
 	GitCloneBranchOptions,
 	GitPushOptions,

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Cpu, Laptop, RefreshCw, Server } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
@@ -75,6 +75,7 @@ export function RunnerStatusPill({
     onInteraction,
 }: RunnerStatusPillProps) {
     const t = useTranslations('dashboard.runner');
+    const locale = useLocale();
     const { status, error, refresh } = useRunnerStatusPolling(initialStatus);
     // Fleet hub (FL-01, FR-12): Manage opens the hub when it is on, Settings → Fleet otherwise.
     const fleetHubEnabled = useFleetHubEnabled();
@@ -138,13 +139,13 @@ export function RunnerStatusPill({
                     />
                     <span
                         className={cn(
-                            'absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full',
+                            'absolute -top-0.5 -end-0.5 w-1.5 h-1.5 rounded-full',
                             summaryDotClass,
                         )}
                     />
                 </span>
                 {!isCollapsed && (
-                    <span className="flex-1 min-w-0 text-left">
+                    <span className="flex-1 min-w-0 text-start">
                         <span className="block text-xs font-medium text-text dark:text-text-dark truncate">
                             {t('label')}
                             <span className="text-text-muted dark:text-text-muted-dark">
@@ -171,7 +172,7 @@ export function RunnerStatusPill({
                         'absolute bottom-full mb-2 z-50 w-72 max-h-96 overflow-y-auto',
                         'rounded-lg border border-border dark:border-border-dark',
                         'bg-surface dark:bg-surface-dark shadow-lg p-3 space-y-3',
-                        isCollapsed ? 'left-0' : 'left-0 right-0',
+                        isCollapsed ? 'start-0' : 'inset-x-0',
                     )}
                 >
                     <div className="flex items-center justify-between gap-2">
@@ -212,7 +213,7 @@ export function RunnerStatusPill({
                         {status.nodes.map((node) => {
                             const state = runnerRowState(node);
                             const seen = relativeTimeParts(node.lastHeartbeatAt);
-                            const disk = formatBytes(node.diskFreeBytes);
+                            const disk = formatBytes(node.diskFreeBytes, locale);
                             return (
                                 <li
                                     key={node.id}
@@ -225,7 +226,10 @@ export function RunnerStatusPill({
                                         ) : (
                                             <Server className="w-3.5 h-3.5 text-text-muted dark:text-text-muted-dark shrink-0" />
                                         )}
-                                        <span className="flex-1 min-w-0 text-xs font-medium text-text dark:text-text-dark truncate">
+                                        <span
+                                            dir="auto"
+                                            className="flex-1 min-w-0 text-xs font-medium text-text dark:text-text-dark truncate"
+                                        >
                                             {node.name}
                                         </span>
                                         <span className="inline-flex items-center gap-1 text-[11px] text-text-muted dark:text-text-muted-dark shrink-0">
@@ -238,23 +242,23 @@ export function RunnerStatusPill({
                                             {t(`nodeState.${state}` as never)}
                                         </span>
                                     </div>
-                                    <dl className="pl-5 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] text-text-muted dark:text-text-muted-dark">
+                                    <dl className="ps-5 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] text-text-muted dark:text-text-muted-dark">
                                         <dt className="truncate">{t('fields.lastSeen')}</dt>
-                                        <dd className="text-right truncate">
+                                        <dd className="text-end truncate">
                                             {seen
                                                 ? t(RELATIVE_KEYS[seen.unit], { value: seen.value })
                                                 : '-'}
                                         </dd>
                                         <dt className="truncate">{t('fields.daemonVersion')}</dt>
-                                        <dd className="text-right truncate">
+                                        <dd className="text-end truncate">
                                             {node.daemonVersion ?? '-'}
                                         </dd>
                                         <dt className="truncate">{t('fields.cliVersion')}</dt>
-                                        <dd className="text-right truncate">
+                                        <dd className="text-end truncate">
                                             {node.cliVersion ?? t('fields.notInstalled')}
                                         </dd>
                                         <dt className="truncate">{t('fields.diskFree')}</dt>
-                                        <dd className="text-right truncate">{disk ?? '-'}</dd>
+                                        <dd className="text-end truncate">{disk ?? '-'}</dd>
                                     </dl>
                                     {/* Fleet agent readiness: "Online" and an
                                         installed CLI never said whether any
@@ -262,7 +266,7 @@ export function RunnerStatusPill({
                                         status, usage when known, the last
                                         successful run — and one clear line when
                                         the machine is online and none can. */}
-                                    <AgentReadinessList node={node} compact className="pl-5" />
+                                    <AgentReadinessList node={node} compact className="ps-5" />
                                 </li>
                             );
                         })}

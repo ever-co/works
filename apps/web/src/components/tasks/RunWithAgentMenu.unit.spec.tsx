@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render as renderPlain, screen, waitFor } from '@testing-library/react';
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused, runRefusalText } from './run-refusal';
 
@@ -32,6 +34,12 @@ vi.mock('@/app/actions/tasks', () => ({
     listTaskRunCandidatesAction: (...args: unknown[]) => listTaskRunCandidatesAction(...args),
 }));
 
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ href, children }: { href: string; children: ReactNode }) => (
+        <a href={href}>{children}</a>
+    ),
+}));
+
 describe('RunWithAgentMenu', () => {
     beforeEach(() => {
         runTaskAction.mockReset();
@@ -49,6 +57,45 @@ describe('RunWithAgentMenu', () => {
         await waitFor(() => expect(runTaskAction).toHaveBeenCalledWith('t1', null));
         expect(await screen.findByText('Run started.')).toBeTruthy();
         expect(screen.queryByTestId('task-run-agent-picker')).toBeNull();
+    });
+
+    it('says the run may have started when no answer came, and offers to look', async () => {
+        runTaskAction.mockRejectedValue(lostConnection());
+        const onLookForRun = vi.fn();
+        render(<RunWithAgentMenu taskId="t1" onLookForRun={onLookForRun} />);
+        fireEvent.click(screen.getByTestId('task-run-button'));
+
+        const line = await screen.findByRole('alert');
+        expect(line).toHaveTextContent(`${noAnswerToChange} It may have started all the same.`);
+        fireEvent.click(screen.getByRole('button', { name: 'Check now' }));
+        expect(onLookForRun).toHaveBeenCalledTimes(1);
+        expect(runTaskAction).toHaveBeenCalledTimes(1);
+    });
+
+    it('writes a long refusal below the buttons, where it cannot widen their row', async () => {
+        runTaskAction.mockResolvedValue({
+            ok: false,
+            code: 'RUN_FAILED',
+            message: `Cannot read /srv/works/${'folder'.repeat(40)}/package.json`,
+        });
+        render(
+            <div data-testid="row">
+                <RunWithAgentMenu taskId="t1" />
+                <button type="button">Fix with an agent</button>
+            </div>,
+        );
+        fireEvent.click(screen.getByTestId('task-run-button'));
+        const refusal = await screen.findByRole('alert');
+        expect(refusal.parentElement).toBe(screen.getByTestId('row'));
+        expect(refusal).toHaveClass('order-last', 'w-0', 'min-w-full', 'wrap-break-word');
+    });
+
+    it('places the picker along the row of buttons, so it stays on the page wherever Run stands', () => {
+        render(<RunWithAgentMenu taskId="t1" open onOpenChange={() => undefined} />);
+        const picker = screen.getByTestId('task-run-agent-picker');
+        expect(picker).toHaveClass('absolute', 'start-[min(0px,100%-17.5rem)]', 'w-70');
+        // The row is the positioned element, not the menu.
+        expect(picker.closest('.relative')).toBeNull();
     });
 
     it('opens the picker with the server-supplied candidates on RUN_AGENT_AMBIGUOUS', async () => {
@@ -116,7 +163,24 @@ describe('RunWithAgentMenu', () => {
         expect(screen.queryByTestId('task-run-agent-picker')).toBeNull();
     });
 
-    it('reports a parked run as queued-for-capacity, not as a failure', async () => {
+    it('says in words that a Work at its cap holds the run, and leads to the cap', async () => {
+        const run = { taskId: 't1', agentId: 'a1', runId: 'r1', dispatched: false, parked: true };
+        runTaskAction.mockResolvedValue({
+            ok: true,
+            run: { ...run, queuedReason: 'work-budget' },
+            work: { id: 'w1', role: 'owner' },
+        });
+        render(<RunWithAgentMenu taskId="t1" />);
+        fireEvent.click(screen.getByTestId('task-run-button'));
+
+        const message = await screen.findByTestId('task-run-message');
+        expect(message).toHaveTextContent('Waits: this Work has reached its spending cap.');
+        expect(message).not.toHaveTextContent('work-budget');
+        const link = screen.getByRole('link', { name: 'Change the cap' });
+        expect(link.getAttribute('href')).toContain('/works/w1/settings/budgets-usage');
+    });
+
+    it('reports a parked run as waiting for a place, not as a failure', async () => {
         runTaskAction.mockResolvedValue({
             ok: true,
             run: {
@@ -130,7 +194,8 @@ describe('RunWithAgentMenu', () => {
         });
         render(<RunWithAgentMenu taskId="t1" />);
         fireEvent.click(screen.getByTestId('task-run-button'));
-        expect(await screen.findByText(/waiting for capacity/i)).toBeTruthy();
+        expect(await screen.findByText(/^Waits for a free place/)).toBeTruthy();
+        expect(screen.getByTestId('task-run-message')).toHaveAttribute('data-tone', 'ok');
     });
 
     it('loads candidates lazily when the board opens the picker itself (the drag fallback)', async () => {
@@ -217,7 +282,7 @@ describe('RunWithAgentMenu — every user-facing string comes from the catalogue
         expect(await screen.findByText(copy.noAgentAvailable)).toBeTruthy();
     });
 
-    it('translates the queued message and keeps the server reason verbatim', async () => {
+    it('never shows a code it has no sentence for', async () => {
         runTaskAction.mockResolvedValue({
             ok: true,
             run: {
@@ -226,14 +291,12 @@ describe('RunWithAgentMenu — every user-facing string comes from the catalogue
                 runId: 'r1',
                 dispatched: false,
                 parked: true,
-                queuedReason: 'concurrency-limit',
+                queuedReason: 'some-new-reason',
             },
         });
         render(<RunWithAgentMenu taskId="t1" />);
         fireEvent.click(screen.getByTestId('task-run-button'));
-        expect(
-            await screen.findByText(copy.queued.replace('{reason}', 'concurrency-limit')),
-        ).toBeTruthy();
+        expect(await screen.findByText(messages.dashboard.queuedReason.other)).toBeTruthy();
     });
 
     it('uses the translated fallbacks for a refusal with no sentence and for a failure with no message', async () => {
@@ -248,6 +311,56 @@ describe('RunWithAgentMenu — every user-facing string comes from the catalogue
         runTaskAction.mockResolvedValueOnce({ ok: false, code: 'RUN_FAILED', message: '' });
         fireEvent.click(screen.getByTestId('task-run-button'));
         expect(await screen.findByText(copy.runFailed)).toBeTruthy();
+    });
+
+    const refused = (error: string) => ({
+        ok: true,
+        run: {
+            taskId: 't1',
+            agentId: 'a1',
+            runId: null,
+            dispatched: false,
+            parked: false,
+            error,
+        },
+    });
+
+    const german = localeMessages('de');
+
+    it.each([
+        [
+            'job-runtime-not-configured: Background job runtime is not configured',
+            'jobRuntimeNotConfigured',
+        ],
+        ['no-dispatcher', 'jobRuntimeNotConfigured'],
+        ['agent-not-found', 'agentNotFound'],
+        ['switch_off: APP_WORK_CHANGES is off', 'appChangesPaused'],
+        ['no_commit_permission: This agent cannot commit', 'noCommitPermission'],
+        ['noEligibleNode: None of your machines', 'noEligibleMachine'],
+        ['dispatch-failed: containmentDowngrade: This machine', 'containmentDowngrade'],
+        ['mission_repo_isolation_off: A Mission Task', 'missionTaskIsolationOff'],
+    ] as const)(
+        'a start refused with "%s" is explained in the page language',
+        async (error, key) => {
+            const sentence = german.dashboard.tasksPage.runMenu.refusals[key];
+            expect(sentence).not.toBe(copy.refusals[key]);
+            runTaskAction.mockResolvedValue(refused(error));
+            render(<RunWithAgentMenu taskId="t1" />, german);
+            fireEvent.click(screen.getByTestId('task-run-button'));
+            await waitFor(() =>
+                expect(screen.getByTestId('task-run-message').textContent).toBe(sentence),
+            );
+        },
+    );
+
+    it('a refusal the page does not know keeps the words of the API', async () => {
+        const sentence = "Ever Works can't push to acme/shop from your machines.";
+        runTaskAction.mockResolvedValue(refused(`noPushCredential: ${sentence}`));
+        render(<RunWithAgentMenu taskId="t1" />, german);
+        fireEvent.click(screen.getByTestId('task-run-button'));
+        await waitFor(() =>
+            expect(screen.getByTestId('task-run-message').textContent).toBe(sentence),
+        );
     });
 
     it('renders a translated catalogue, not the English literals', async () => {
@@ -281,13 +394,9 @@ describe('RunWithAgentMenu — every user-facing string comes from the catalogue
     const marked = {
         dashboard: {
             tasksPage: {
-                runMenu: Object.fromEntries(
-                    Object.keys(copy).map((key) => [
-                        key,
-                        key === 'queued' ? '«queued {reason}»' : `«${key}»`,
-                    ]),
-                ),
+                runMenu: Object.fromEntries(Object.keys(copy).map((key) => [key, `«${key}»`])),
             },
+            queuedReason: { concurrency: '«concurrency»', other: '«other»' },
         },
     };
 
@@ -340,12 +449,12 @@ describe('RunWithAgentMenu — every user-facing string comes from the catalogue
                 ok: true,
                 run: { ...run, dispatched: false, parked: true, queuedReason: 'concurrency-limit' },
             },
-            '«queued concurrency-limit»',
+            '«concurrency»',
         ],
         [
             'a parked run with no reason',
             { ok: true, run: { ...run, dispatched: false, parked: true } },
-            '«queued «queuedDefaultReason»»',
+            '«other»',
         ],
         [
             'a refusal with no sentence',

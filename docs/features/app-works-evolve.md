@@ -61,7 +61,7 @@ When a build or deployment fails, the platform opens a **follow-up Task** on the
 
 ## Cost and budget
 
-Each Task's **Cost** section shows what its runs cost (an unpriced run reads _unknown_, never $0). The App Work's Overview shows this month's spend against the Work's own budget, with its costliest Tasks. Runs on an App Work are booked against that budget: when it is spent, a new run **waits** — it uses no gate attempt and opens no follow-up — and starts once the budget allows (a new period, a raised cap, or the budget removed).
+Each Task's **Cost** section shows what its runs cost (an unpriced run reads _unknown_, never $0), to the owner of the Task and to the members of its Work. The App Work's Overview shows this month's spend against the Work's own budget, with its costliest Tasks. Runs on an App Work are booked against that budget: when it is spent, a new run **waits** — it uses no gate attempt and opens no follow-up — and starts once the budget allows (a new period, a raised cap, or the budget removed).
 
 ## When the operator pauses changes
 
@@ -75,7 +75,7 @@ An operator can stop new changes to every App Work (`EVER_WORKS_APP_CHANGES_ENAB
 
 ## Not yet
 
-- **Safety-rail holds** that block a Task with the rail's reason when a guardrail refuses an action mid-run.
+- Nothing is listed here today. **Safety-rail holds** have shipped: when a safety rail refuses an action mid-run, the Task is **blocked** and your Inbox gets one escalation naming the rail. A run a person stopped or paused only waits.
 
 ## Related
 

@@ -2,7 +2,7 @@
 
 import { WorkMemberRole } from '@/lib/api/enums';
 import { Work, WorkConfig } from '@/lib/api/types-only';
-import { useMounted } from '@/lib/hooks/use-mounted';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
 import { useWorkDetail } from '../WorkDetailContext';
@@ -26,6 +26,9 @@ import { WorkKindBadge } from '../../shared/WorkKindBadge';
 import { InfoPopover } from '@/components/ui/InfoPopover';
 import { formatGitProviderName } from '@/lib/utils/git-provider';
 import { safeWebUrl } from '@/lib/utils/safe-link';
+import { workAccount } from '@/lib/works/work-account.shared';
+import { workSiteAddress } from '@/lib/works/work-site';
+import { workKindHasRepository } from '@ever-works/contracts';
 
 interface WorkInfoProps {
     work: Work;
@@ -96,7 +99,7 @@ function RepositoryRow({
                     {label}
                 </Link>
             ) : (
-                <span className="text-foreground-muted">{label}</span>
+                <span className="text-text-muted dark:text-text-muted-dark">{label}</span>
             )}
             <InfoPopover title={helpTitle} body={helpBody} ariaLabel={helpAriaLabel} />
         </li>
@@ -105,12 +108,20 @@ function RepositoryRow({
 
 export function WorkInfo({ work, config }: WorkInfoProps) {
     const t = useTranslations('dashboard.workDetail.info');
+    const dateTimeText = useDateTimeText();
     const tKind = useTranslations('dashboard.workKind');
     const { repoLinks, oauthConnection } = useWorkDetail();
     const providerName = formatGitProviderName(work.gitProvider);
+    const siteUrl = safeWebUrl(workSiteAddress(work));
+    // A Project has no repository, so nothing of it is stored at a provider or deployed.
+    const hasRepository = workKindHasRepository(work.kind);
 
     const userRole = work.userRole;
     const isShared = userRole && userRole !== WorkMemberRole.OWNER;
+    let organization = t('no');
+    if (work.organization) {
+        organization = workAccount(work) || t('yes');
+    }
 
     const infoItems = [
         {
@@ -144,6 +155,7 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
         },
         {
             label: t('gitProvider'),
+            active: hasRepository,
             value: (
                 <div className="flex items-center gap-2">
                     <span className="capitalize">{oauthConnection?.name || work.gitProvider}</span>
@@ -160,12 +172,13 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
         },
         {
             label: t('deployProvider'),
+            active: hasRepository,
             value: work.deployProvider ? (
                 <div className="flex items-center gap-2">
                     <span className="capitalize">{work.deployProvider}</span>
-                    {safeWebUrl(work.website) && (
+                    {siteUrl && (
                         <a
-                            href={safeWebUrl(work.website) ?? undefined}
+                            href={siteUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs text-primary hover:text-primary-hover flex items-center gap-1"
@@ -184,12 +197,12 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
         },
         {
             label: t('organization'),
-            value: work.organization ? work.owner || t('yes') : t('no'),
+            value: organization,
             icon: <Building2 className="w-3.5 h-3.5" />,
         },
         {
             label: t('repositories'),
-            active: Boolean(repoLinks),
+            active: hasRepository && Boolean(repoLinks),
             value: (
                 <ul className="flex gap-2 flex-col list-inside">
                     <RepositoryRow
@@ -284,13 +297,17 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
                     .filter((item) => item.active !== false)
                     .map((item) => (
                         <div key={item.label} className="flex items-start gap-3 px-5 py-3">
-                            <div className="flex items-center gap-1.5 w-32 shrink-0 pt-0.5 text-text-muted dark:text-text-muted-dark">
+                            <div className="flex items-center gap-1.5 w-32 shrink-0 [&>svg]:shrink-0 pt-0.5 text-text-muted dark:text-text-muted-dark">
                                 {item.icon}
-                                <span className="text-xs">{item.label}</span>
+                                <span className="min-w-0 text-xs break-words hyphens-auto">
+                                    {item.label}
+                                </span>
                             </div>
                             <div className="flex-1 text-xs text-text dark:text-text-dark">
                                 {item.value instanceof Date ? (
-                                    <DisplayDate date={item.value.toISOString()} />
+                                    <time dateTime={item.value.toISOString()}>
+                                        {dateTimeText(item.value)}
+                                    </time>
                                 ) : (
                                     item.value
                                 )}
@@ -300,12 +317,4 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
             </div>
         </div>
     );
-}
-
-function DisplayDate({ date }: { date: string }) {
-    const isMounted = useMounted();
-
-    if (!isMounted) return null;
-
-    return <time dateTime={date}>{new Date(date).toLocaleString()}</time>;
 }

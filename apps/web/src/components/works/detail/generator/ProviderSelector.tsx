@@ -130,7 +130,7 @@ export function PipelineModeSelector({
                             onClick={() => onChange(provider.id)}
                             disabled={!provider.configured}
                             className={cn(
-                                'w-full flex items-start gap-3 px-5 py-3 text-left transition-colors cursor-pointer',
+                                'w-full flex items-start gap-3 px-5 py-3 text-start transition-colors cursor-pointer',
                                 isActive
                                     ? 'bg-primary/5 dark:bg-surface-secondary/6'
                                     : 'hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50',
@@ -158,13 +158,16 @@ export function PipelineModeSelector({
                                 >
                                     {provider.name}
                                     {!provider.configured && (
-                                        <span className="ml-2 text-xs font-normal text-warning">
+                                        <span className="ms-2 text-xs font-normal text-warning">
                                             ({t('notConfigured')})
                                         </span>
                                     )}
                                 </span>
                                 {provider.description && (
-                                    <p className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark">
+                                    <p
+                                        dir="auto"
+                                        className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {provider.description}
                                     </p>
                                 )}

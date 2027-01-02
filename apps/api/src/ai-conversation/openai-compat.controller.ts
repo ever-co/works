@@ -1,4 +1,8 @@
-import { OrdinaryChatGuard } from './ordinary-chat.guard';
+import {
+    DisplayOnlyContextException,
+    ordinaryChatError,
+    OrdinaryChatGuard,
+} from './ordinary-chat.guard';
 import {
     Controller,
     UseGuards,
@@ -7,6 +11,7 @@ import {
     Res,
     Headers,
     HttpCode,
+    HttpStatus,
     UsePipes,
     ValidationPipe,
 } from '@nestjs/common';
@@ -15,6 +20,7 @@ import { CurrentUser } from '../auth/decorators/user.decorator';
 import { AuthenticatedUser } from '../auth/types/auth.types';
 import { OpenAiChatCompletionRequestDto } from './dto/openai-compat.dto';
 import { OpenAiCompatService, isDemoRefusal } from './openai-compat.service';
+import { budgetRefusal } from './budget-refusal';
 
 type OpenAiHttpResponse = {
     setHeader(name: string, value: string): void;
@@ -38,9 +44,11 @@ export class OpenAiCompatController {
     /**
      * OpenAI-compatible chat completions endpoint.
      *
-     * Uses a permissive validation pipe (whitelist without forbidNonWhitelisted)
-     * because AI SDK clients send many optional/extra fields (stream_options,
-     * logprobs, etc.) that we don't need but shouldn't reject.
+     * Unknown fields are stripped, not refused: AI SDK clients send many
+     * optional/extra fields (logprobs, seed, parallel_tool_calls, etc.) that we don't need
+     * but shouldn't reject. The request class carries `@AcceptsUnknownFields()`
+     * for that; this route's own pipe alone could not do it, because the global
+     * pipe runs first.
      */
     @Post('chat/completions')
     @HttpCode(200)
@@ -78,9 +86,11 @@ export class OpenAiCompatController {
                 res.setHeader('Content-Type', 'application/json');
                 res.json(result);
             }
-        } catch (error) {
+        } catch (cause) {
+            const error = ordinaryChatError(cause);
             if (res.headersSent || res.writableEnded) {
-                res.destroy(error instanceof Error ? error : new Error('streaming aborted'));
+                if (error instanceof DisplayOnlyContextException) res.destroy();
+                else res.destroy(error instanceof Error ? error : new Error('streaming aborted'));
                 return;
             }
             // Platform demo mode (R39): a refusal of the demo's AI policy goes to the global
@@ -90,6 +100,15 @@ export class OpenAiCompatController {
             if (isDemoRefusal(error)) {
                 res.setHeader('Content-Type', 'application/json');
                 throw error;
+            }
+            const refusal = await budgetRefusal(error, (id) =>
+                this.service.workBudgetReader(id, auth.userId),
+            );
+            if (refusal) {
+                res.setHeader('Content-Type', 'application/json');
+                res.status(HttpStatus.PAYMENT_REQUIRED);
+                res.json({ error: refusal });
+                return;
             }
             const message =
                 error instanceof Error ? error.message : 'AI provider currently unavailable';

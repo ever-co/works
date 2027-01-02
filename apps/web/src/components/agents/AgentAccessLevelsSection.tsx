@@ -5,13 +5,11 @@ import { useTranslations } from 'next-intl';
 import { KeyRound } from 'lucide-react';
 import { toast } from 'sonner';
 import type { AgentCapabilitiesPayload, ConnectionScopePresetId } from '@ever-works/contracts';
-import { Link } from '@/i18n/navigation';
-import { ROUTES } from '@/lib/constants';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { setAgentAccessLevelAction } from '@/app/actions/agent-capabilities';
+import { AccessLevelRows } from './AccessLevelRows';
 import {
-    blockingRules,
     composeAgentAccessLevels,
-    describeAccessLevel,
     selectedAccessLevel,
     type AgentAccessLevelRow,
 } from './agent-access-levels.shared';
@@ -48,6 +46,7 @@ export function AgentAccessLevelsSection({
     className,
 }: Props) {
     const t = useTranslations('dashboard.agentsPage.capabilities.accessLevels');
+    const tSettings = useTranslations('dashboard.agentsPage.settings.toast');
     const [items, setItems] = useState(() => composeAgentAccessLevels(rows));
     // `rows` is re-read by the page whenever something else rewrote the same
     // grant row (a per-tool switch, "Reset to inherited"): adopt the fresh
@@ -87,7 +86,7 @@ export function AgentAccessLevelsSection({
                         toast.error(result.error);
                     }
                 } catch (error) {
-                    toast.error(error instanceof Error ? error.message : String(error));
+                    toast.error(readableErrorMessage(error, tSettings('saveFailed')));
                 } finally {
                     setBusyProvider(null);
                 }
@@ -106,93 +105,13 @@ export function AgentAccessLevelsSection({
                     {t('description')}
                 </p>
             </div>
-            <div className="divide-y divide-border/40 dark:divide-border-dark/40">
-                {items.map((row) => {
-                    const selected = selectedAccessLevel(row);
-                    const hint = describeAccessLevel(row);
-                    const busy = busyProvider === row.providerId;
-                    const blocked = blockingRules(row);
-                    return (
-                        <article
-                            key={row.providerId}
-                            className="p-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"
-                            data-testid={`capabilities-access-level-${row.providerId}`}
-                        >
-                            <div className="min-w-0">
-                                <div className="text-sm text-text dark:text-text-dark">
-                                    {row.providerName}
-                                </div>
-                                <p
-                                    className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark"
-                                    data-testid={`capabilities-access-level-hint-${row.providerId}`}
-                                >
-                                    {hint.kind === 'unavailable'
-                                        ? t('unavailable')
-                                        : hint.kind === 'narrowed'
-                                          ? t('narrowed', {
-                                                level: hint.effective
-                                                    ? t(`levels.${hint.effective}`)
-                                                    : t('none'),
-                                                scope: t(`scopes.${hint.scope}`),
-                                            })
-                                          : t(`levelHints.${hint.level}`)}
-                                </p>
-                                {blocked.length > 0 && (
-                                    <p
-                                        className="mt-1 text-xs text-warning"
-                                        role="status"
-                                        data-testid={`capabilities-access-level-blocked-${row.providerId}`}
-                                    >
-                                        {t('blockedByExistingRule', { rules: blocked.join(', ') })}
-                                    </p>
-                                )}
-                                {reapprovalProvider === row.providerId && (
-                                    <p
-                                        className="mt-1 text-xs text-warning"
-                                        role="status"
-                                        data-testid={`capabilities-access-level-reapproval-${row.providerId}`}
-                                    >
-                                        {t('reapproval', { provider: row.providerName })}{' '}
-                                        <Link
-                                            href={ROUTES.DASHBOARD_PLUGINS}
-                                            className="text-primary hover:underline"
-                                        >
-                                            {t('reapprovalLink')}
-                                        </Link>
-                                    </p>
-                                )}
-                            </div>
-                            <div
-                                role="radiogroup"
-                                aria-label={t('pickerLabel', { provider: row.providerName })}
-                                className="inline-flex shrink-0 rounded-lg border border-border/60 dark:border-border-dark/60 p-0.5"
-                            >
-                                {row.presets.map((preset) => {
-                                    const checked = selected === preset;
-                                    return (
-                                        <button
-                                            key={preset}
-                                            type="button"
-                                            role="radio"
-                                            aria-checked={checked}
-                                            disabled={busyProvider !== null || row.state === null}
-                                            onClick={() => choose(row, preset)}
-                                            className={
-                                                checked
-                                                    ? 'px-3 py-1 text-xs rounded-md bg-primary text-white dark:bg-white dark:text-gray-900'
-                                                    : 'px-3 py-1 text-xs rounded-md text-text dark:text-text-dark hover:bg-muted/40 disabled:opacity-50'
-                                            }
-                                            data-testid={`capabilities-access-level-${row.providerId}-${preset}`}
-                                        >
-                                            {busy && !checked ? '…' : t(`levels.${preset}`)}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </article>
-                    );
-                })}
-            </div>
+            <AccessLevelRows
+                rows={items}
+                busyProvider={busyProvider}
+                reapprovalProvider={reapprovalProvider}
+                onChoose={choose}
+                blockedText={(rules) => t('blockedByExistingRule', { rules })}
+            />
             <p className="px-4 pb-4 pt-2 text-[11px] text-text-muted dark:text-text-muted-dark">
                 {t('appliesNext')}
             </p>

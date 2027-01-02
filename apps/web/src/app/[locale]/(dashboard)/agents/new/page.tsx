@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { NewAgentDialog } from '@/components/agents';
+import { PageListLoadFailed, type NamedList } from '@/components/common/ListLoadFailed';
 import { createAgentAction } from '@/app/actions/agents';
+import { getFreeSeats } from '@/lib/api/free-seats';
 import { missionsAPI } from '@/lib/api/missions';
 import { teamsAPI } from '@/lib/api/teams';
 import { workAPI } from '@/lib/api/work';
@@ -9,7 +11,6 @@ import { workProposalsAPI } from '@/lib/api/work-proposals';
 import type { AstTemplateEntry } from '@/lib/api/agent-templates';
 import { fetchAgentTemplateCatalog } from '@/lib/api/agent-templates.server';
 import type { Mission } from '@/lib/api/missions';
-import type { Team, TeamsOrganization } from '@/lib/api/teams';
 import type { Work } from '@/lib/api/work';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
@@ -28,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * tenant-scope only.
  */
 export default async function NewAgentPage() {
-    const [missions, worksResp, ideas, templates, orgs] = await Promise.all([
+    const [missions, worksResp, ideas, templates, orgs, freeSeats] = await Promise.all([
         missionsAPI.list().catch(() => [] as Mission[]),
         workAPI.getAll({ limit: 100 }).catch(
             () =>
@@ -44,9 +45,10 @@ export default async function NewAgentPage() {
         // catalog never 500s the create page.
         fetchAgentTemplateCatalog('agent').catch(() => [] as AstTemplateEntry[]),
         // Teams & Companies spec §4.2/§4.3 — active-org resolution v1:
-        // orgs[0] is the active Organization. Defensive: no orgs (or a
-        // flaky API) simply hides the Team / Reports-to selects.
-        teamsAPI.listOrganizations().catch(() => [] as TeamsOrganization[]),
+        // orgs[0] is the active Organization. No orgs hides the Team /
+        // Reports-to selects; `null` (they could not be read) says so.
+        teamsAPI.findOrganizations(),
+        getFreeSeats(),
     ]);
 
     const missionOptions = missions.map((m) => ({ id: m.id, label: m.title }));
@@ -63,7 +65,9 @@ export default async function NewAgentPage() {
     // org-gated: without an active Organization the dialog renders
     // exactly as before (both selects hidden). Reports-to candidates
     // are the user's existing non-archived Agents.
-    const activeOrg = orgs[0];
+    const activeOrg = orgs?.[0];
+    let couldNotLoad: NamedList | null = null;
+    if (!orgs) couldNotLoad = 'organizations';
     let teamOptions: Array<{ id: string; label: string }> = [];
     let agentOptions: Array<{ id: string; label: string }> = [];
     if (activeOrg) {
@@ -72,25 +76,35 @@ export default async function NewAgentPage() {
         // multi-org user never wires a reporting line across organizations
         // (PR #1647 review).
         const [teams, chart] = await Promise.all([
-            teamsAPI.list(activeOrg.id).catch(() => [] as Team[]),
+            teamsAPI.list(activeOrg.id).catch(() => null),
             teamsAPI.orgChart(activeOrg.id).catch(() => null),
         ]);
-        teamOptions = teams.map((team) => ({ id: team.id, label: team.name }));
+        if (!chart) couldNotLoad = 'orgChart';
+        if (!teams) couldNotLoad = 'teams';
+        teamOptions = (teams ?? []).map((team) => ({ id: team.id, label: team.name }));
         agentOptions = (chart?.agents ?? [])
             .filter((a) => a.status !== 'archived')
             .map((a) => ({ id: a.id, label: a.name }));
     }
 
     return (
-        <NewAgentDialog
-            createAgent={createAgentAction}
-            missions={missionOptions}
-            works={workOptions}
-            ideas={ideaOptions}
-            templates={templates}
-            activeOrgId={activeOrg?.id}
-            teams={teamOptions}
-            agentOptions={agentOptions}
-        />
+        <>
+            {couldNotLoad && (
+                <div className="max-w-xl mx-auto px-6 pt-6">
+                    <PageListLoadFailed list={couldNotLoad} />
+                </div>
+            )}
+            <NewAgentDialog
+                createAgent={createAgentAction}
+                missions={missionOptions}
+                works={workOptions}
+                ideas={ideaOptions}
+                templates={templates}
+                activeOrgId={activeOrg?.id}
+                teams={teamOptions}
+                agentOptions={agentOptions}
+                freeSeats={freeSeats}
+            />
+        </>
     );
 }

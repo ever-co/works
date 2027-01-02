@@ -1,12 +1,16 @@
+import { KB_LOCK_MODES } from '@ever-works/contracts';
 import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import { requireAuth } from '../auth';
 import { getHttpClient } from '../../services/http-client';
-import { handleCliError } from '../../utils/error';
+import { failCommand } from '../../utils/script-command';
+import { resolveWorkId } from '../work/works';
+import { documentAddress } from './documents';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const VALID_LOCK_MODES = new Set(['full', 'content']);
+const VALID_LOCK_MODES = new Set<string>(KB_LOCK_MODES);
+const LOCK_MODE_CHOICES = KB_LOCK_MODES.map((mode) => `"${mode}"`).join(' or ');
 
 /**
  * Resolve a `<idOrPath>` argument to a KB document UUID. The lock /
@@ -22,28 +26,23 @@ async function resolveDocId(
 ): Promise<string> {
     if (UUID_RE.test(idOrPath)) return idOrPath;
 
-    const safe = idOrPath
-        .split('/')
-        .map((segment) => encodeURIComponent(segment))
-        .join('/');
-    const { data } = await http.get<{ id: string }>(
-        `/works/${encodeURIComponent(workId)}/kb/documents/${safe}`,
-    );
+    const { data } = await http.get<{ id: string }>(documentAddress(workId, idOrPath));
     return data.id;
 }
 
 export const lockCommand = new Command('lock')
-    .description('Lock a Knowledge Base document (full or content-only)')
-    .argument('<workId>', 'Work UUID')
+    .description(`Lock a Knowledge Base document (${KB_LOCK_MODES.join(' or ')})`)
+    .argument('<work>', 'Short name or id of the Work')
     .argument('<idOrPath>', 'KB document UUID or path')
-    .requiredOption('--mode <mode>', 'Lock mode: "full" or "content"')
-    .action(async (workId: string, idOrPath: string, options) => {
+    .requiredOption('--mode <mode>', `Lock mode: ${LOCK_MODE_CHOICES}`)
+    .action(async (reference: string, idOrPath: string, options) => {
         try {
             await requireAuth();
+            const workId = await resolveWorkId(reference);
 
             const mode = String(options.mode).toLowerCase();
             if (!VALID_LOCK_MODES.has(mode)) {
-                console.error(chalk.red('Error: --mode must be either "full" or "content"'));
+                console.error(chalk.red(`Error: --mode must be either ${LOCK_MODE_CHOICES}`));
                 process.exit(1);
             }
 
@@ -65,18 +64,18 @@ export const lockCommand = new Command('lock')
                 throw error;
             }
         } catch (error) {
-            handleCliError(error);
-            process.exit(1);
+            failCommand(error);
         }
     });
 
 export const unlockCommand = new Command('unlock')
     .description('Unlock a Knowledge Base document')
-    .argument('<workId>', 'Work UUID')
+    .argument('<work>', 'Short name or id of the Work')
     .argument('<idOrPath>', 'KB document UUID or path')
-    .action(async (workId: string, idOrPath: string) => {
+    .action(async (reference: string, idOrPath: string) => {
         try {
             await requireAuth();
+            const workId = await resolveWorkId(reference);
             const http = getHttpClient();
             const spinner = ora('Unlocking KB document...').start();
 
@@ -93,7 +92,6 @@ export const unlockCommand = new Command('unlock')
                 throw error;
             }
         } catch (error) {
-            handleCliError(error);
-            process.exit(1);
+            failCommand(error);
         }
     });

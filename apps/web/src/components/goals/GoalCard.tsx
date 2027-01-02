@@ -1,18 +1,14 @@
 'use client';
 
-import { ChevronRight, Gauge, Clock } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { AlertTriangle, ChevronRight, Gauge, Clock } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
-import { StatusPill } from '@/components/work-agent';
+import { GoalStatusPill } from './GoalStatusPill';
+import { isStillMeasured } from './GoalMetricSourceNotice';
 import type { Goal } from '@/lib/api/goals';
-import {
-    COMPARATOR_GLYPH,
-    GoalKindBadge,
-    OutcomeBadge,
-    formatMetricValue,
-    formatDateTime,
-} from './goal-ui';
+import { COMPARATOR_GLYPH, GoalKindBadge, OutcomeBadge, formatMetricValue } from './goal-ui';
 import { DodProgressBar, DodRollup } from './goal-loop-ui';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 
@@ -29,8 +25,11 @@ import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
  */
 export function GoalCard({ goal }: { goal: Goal }) {
     const t = useTranslations('dashboard.goalsPage.card');
+    const dateTimeText = useDateTimeText();
+    const locale = useLocale();
     const isDelivery = goal.goalKind === 'delivery';
     const unit = goal.unit ?? undefined;
+    const isCheckFailed = Boolean(goal.lastCheckError) && isStillMeasured(goal);
 
     return (
         <Link
@@ -44,21 +43,27 @@ export function GoalCard({ goal }: { goal: Goal }) {
                 'no-underline',
             )}
         >
-            <div className="flex items-start gap-3 mb-3 pr-6 min-w-0">
+            <div className="flex items-start gap-3 mb-3 pe-6 min-w-0">
                 <div className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-info/10 border border-info/20">
                     <Gauge strokeWidth={1.4} className="w-4 h-4 text-info" />
                 </div>
                 <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
+                    <h3
+                        dir="auto"
+                        className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+                    >
                         {goal.title}
                     </h3>
                     {goal.description ? (
-                        <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                        <p
+                            dir="auto"
+                            className="mt-1 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                        >
                             {markdownExcerpt(goal.description)}
                         </p>
                     ) : null}
                 </div>
-                <ChevronRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ChevronRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
             </div>
 
             {isDelivery ? (
@@ -71,7 +76,7 @@ export function GoalCard({ goal }: { goal: Goal }) {
                 /* Metric: current vs target with comparator glyph. */
                 <div className="mb-3 flex items-center gap-2 rounded-lg border border-border/50 dark:border-border-dark/50 bg-surface/40 dark:bg-surface-dark/30 px-3 py-2">
                     <span className="text-sm font-semibold text-text dark:text-text-dark tabular-nums truncate">
-                        {formatMetricValue(goal.currentValue, unit)}
+                        {formatMetricValue(goal.currentValue, locale, unit)}
                     </span>
                     <span
                         className="text-sm font-semibold text-info shrink-0"
@@ -83,15 +88,21 @@ export function GoalCard({ goal }: { goal: Goal }) {
                         {goal.comparator ? COMPARATOR_GLYPH[goal.comparator] : '—'}
                     </span>
                     <span className="text-sm font-medium text-text-secondary dark:text-text-secondary-dark tabular-nums truncate">
-                        {formatMetricValue(goal.targetValue, unit)}
+                        {formatMetricValue(goal.targetValue, locale, unit)}
                     </span>
                 </div>
             )}
 
             <div className="mb-3 flex flex-wrap items-center gap-2">
-                <StatusPill status={goal.status} />
+                <GoalStatusPill status={goal.status} />
                 <GoalKindBadge kind={goal.goalKind} />
                 {goal.outcome ? <OutcomeBadge outcome={goal.outcome} /> : null}
+                {isCheckFailed ? (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-warning/30 bg-warning/10 px-2 py-0.5 text-[11px] font-medium text-warning">
+                        <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        {t('lastCheckFailed')}
+                    </span>
+                ) : null}
             </div>
 
             <div className="mt-auto text-xs text-text-muted dark:text-text-muted-dark space-y-0.5">
@@ -101,8 +112,8 @@ export function GoalCard({ goal }: { goal: Goal }) {
                         <span className="font-medium text-text-secondary dark:text-text-secondary-dark">
                             {t('nextCheckPrefix')}
                         </span>{' '}
-                        <time dateTime={goal.nextCheckAt} suppressHydrationWarning>
-                            {formatDateTime(goal.nextCheckAt)}
+                        <time dateTime={goal.nextCheckAt}>
+                            {dateTimeText(goal.nextCheckAt, DAY_AND_TIME)}
                         </time>
                     </div>
                 ) : !isDelivery ? (

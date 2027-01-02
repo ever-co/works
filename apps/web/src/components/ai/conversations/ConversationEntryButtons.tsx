@@ -43,8 +43,10 @@ export function MessageAgentButton({
             }}
             className={cn(entryButtonClass, className)}
         >
-            <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-            {t('messageAgent', { agent: agent.name })}
+            <MessageSquare className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="line-clamp-2 text-start">
+                {t('messageAgent', { agent: agent.name })}
+            </span>
         </button>
     );
 }
@@ -83,7 +85,7 @@ export function ChatAboutButton({
             }}
             className={cn(entryButtonClass, className)}
         >
-            <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+            <MessageSquare className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {t('chat')}
         </button>
     );

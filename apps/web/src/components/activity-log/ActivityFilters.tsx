@@ -26,6 +26,9 @@ const ACTION_TYPES = [
     { value: 'identity_unlinked', label: 'identityUnlinked' },
     { value: 'delegated_access', label: 'delegatedAccess' },
     { value: 'identity_provider_config_changed', label: 'identityProviderConfigChanged' },
+    { value: 'safety_rung_changed', label: 'safetyRungChanged' },
+    { value: 'safety_held_action_executed', label: 'safetyHeldActionExecuted' },
+    { value: 'safety_held_action_failed', label: 'safetyHeldActionFailed' },
 ];
 
 const STATUS_OPTIONS = [
@@ -73,8 +76,9 @@ export function ActivityFilters({
 
     return (
         <div className="flex flex-wrap gap-3 items-center">
-            <div className="relative flex-1 min-w-[450px] w-3/4">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark" />
+            {/* Never wider than the row: a phone has less than 450px beside the padding. */}
+            <div className="relative flex-1 min-w-[min(450px,100%)] w-3/4">
+                <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark" />
                 <input
                     ref={searchInputRef}
                     type="text"
@@ -83,7 +87,7 @@ export function ActivityFilters({
                     placeholder={t('filters.search')}
                     aria-label={t('filters.search')}
                     disabled={loading}
-                    className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-border dark:border-border-dark bg-card dark:bg-card-primary-dark text-text dark:text-text-dark placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full ps-9 pe-3 py-2 text-sm rounded-lg border border-border dark:border-border-dark bg-card dark:bg-card-primary-dark text-text dark:text-text-dark placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
             </div>
 

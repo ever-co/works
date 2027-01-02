@@ -1,6 +1,7 @@
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { inCurrentWorkspace } from '@/lib/current-workspace';
 
 /**
  * `/agents/sessions` — RETIRED as a tab. It was the hub's "Sessions" tab, and
@@ -15,5 +16,5 @@ import { ROUTES } from '@/lib/constants';
  */
 export default async function AgentSessionsRedirect() {
     const locale = await getLocale();
-    redirect({ href: ROUTES.DASHBOARD_AGENTS_ACTIVITY, locale });
+    redirect({ href: await inCurrentWorkspace(ROUTES.DASHBOARD_AGENTS_ACTIVITY), locale });
 }

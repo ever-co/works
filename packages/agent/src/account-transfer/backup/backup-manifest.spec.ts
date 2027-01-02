@@ -124,7 +124,7 @@ describe('buildManifest', () => {
         ]);
     });
 
-    it('states all nine exclusion categories rather than omitting them silently', () => {
+    it('states every exclusion category rather than omitting it silently', () => {
         expect(manifestWith().exclusions).toEqual(BACKUP_EXCLUSIONS);
     });
 
@@ -218,8 +218,26 @@ describe('buildReadme', () => {
             formatReferenceUrl: 'https://docs.ever.works/features/workspace-backup',
         });
 
+    const readmeWithOmittedFile = () =>
+        buildReadme({
+            manifest: manifestWith({
+                omissions: [{ id: 'up-1', name: 'huge.mov', sizeBytes: 1, reason: 'size_limit' }],
+            }),
+            retentionDays: 14,
+            formatReferenceUrl: 'https://docs.ever.works/features/workspace-backup',
+        });
+
     it('stays under the four-hundred-word ceiling', () => {
         expect(countReadmeWords(readme())).toBeLessThan(400);
+    });
+
+    it('stays under the ceiling when files were left out for size', () => {
+        expect(countReadmeWords(readmeWithOmittedFile())).toBeLessThan(400);
+    });
+
+    it('does not call an archive complete while its own list says what is missing', () => {
+        expect(readme()).toContain('a backup copy of the workspace');
+        expect(readme()).not.toMatch(/complete copy/i);
     });
 
     it('says when it was taken and whose workspace it is', () => {
@@ -260,14 +278,36 @@ describe('buildReadme', () => {
     });
 
     it('tells the reader when files were left out for size', () => {
+        expect(readmeWithOmittedFile()).toContain('size_limit');
+    });
+
+    it('gives each kind of missing file its own reason, and says where the names are', () => {
+        const omissions = (['file_missing', 'unreadable', 'unreadable', 'size_limit'] as const).map(
+            (reason, i) => ({ id: `up-${i}`, name: `${i}.pdf`, sizeBytes: 1, reason }),
+        );
+        const text = buildReadme({
+            manifest: manifestWith({ omissions }),
+            retentionDays: 14,
+            formatReferenceUrl: 'https://docs.ever.works/features/workspace-backup',
+        });
+
+        expect(text).toContain(
+            'Missing files: 1 too large (`size_limit`), 1 gone (`file_missing`), ' +
+                '2 not fully read (`unreadable`). See `files.omitted` in `manifest.json`.',
+        );
+        expect(countReadmeWords(text)).toBeLessThan(400);
+    });
+
+    it('does not call a damaged file too large', () => {
         const text = buildReadme({
             manifest: manifestWith({
-                omissions: [{ id: 'up-1', name: 'huge.mov', sizeBytes: 1, reason: 'size_limit' }],
+                omissions: [{ id: 'up-1', name: 'a.pdf', sizeBytes: 1, reason: 'unreadable' }],
             }),
             retentionDays: 14,
             formatReferenceUrl: 'https://docs.ever.works/features/workspace-backup',
         });
-        expect(text).toContain('size_limit');
+
+        expect(text).not.toContain('too large');
     });
 
     it('reads the retention that was in force, not a hard-coded fourteen', () => {

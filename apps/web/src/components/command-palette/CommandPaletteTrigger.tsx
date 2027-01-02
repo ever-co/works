@@ -65,7 +65,7 @@ export function CommandPaletteTrigger({
             <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
             {!iconOnly && (
                 <>
-                    <span className="min-w-0 flex-1 truncate text-left">{label}</span>
+                    <span className="min-w-0 flex-1 truncate text-start">{label}</span>
                     <kbd
                         aria-hidden="true"
                         className={cn(

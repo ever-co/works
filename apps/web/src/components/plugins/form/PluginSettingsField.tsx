@@ -15,7 +15,8 @@ import { PluginSettingsArrayField } from './PluginSettingsArrayField';
 import { GithubPackagesOAuthButton } from './GithubPackagesOAuthButton';
 import { GithubOwnerWidget, GithubRepoWidget } from './GithubRepoWidgets';
 import { K8sClusterSourceSelect } from './K8sClusterSourceSelect';
-import { isType, getPrimaryType } from './utils';
+import { PluginNumberField } from './PluginNumberField';
+import { isType, getPrimaryType, choiceLabel } from './utils';
 
 interface PluginSettingsFieldProps {
     name: string;
@@ -89,7 +90,7 @@ export function PluginSettingsField({
             <div className="space-y-1.5">
                 <label className="block text-sm font-medium text-text dark:text-text-dark">
                     {label}
-                    {required && <span className="text-danger ml-1">*</span>}
+                    {required && <span className="text-danger ms-1">*</span>}
                 </label>
                 <div className="px-3 py-2 rounded-lg border border-border dark:border-border-dark bg-surface-tertiary/50 dark:bg-surface-tertiary-dark/50 text-text-muted dark:text-text-muted-dark text-sm">
                     {t('nullValue')}
@@ -233,42 +234,20 @@ export function PluginSettingsField({
                     <option value="__none__">{t('selectPlaceholder')}</option>
                     {schema.enum.map((opt) => (
                         <option key={String(opt)} value={String(opt)}>
-                            {String(opt)}
+                            {choiceLabel(schema, opt)}
                         </option>
                     ))}
                 </Select>
             );
         }
 
-        // Number/Integer input — use shared Input component
         if (isType(schema.type, 'number') || isType(schema.type, 'integer')) {
             return (
-                <Input
-                    type="number"
-                    step={isType(schema.type, 'integer') ? '1' : 'any'}
-                    value={
-                        value === null
-                            ? ''
-                            : value !== undefined
-                              ? String(Number(value))
-                              : schema.default !== undefined
-                                ? String(Number(schema.default))
-                                : ''
-                    }
-                    onChange={(e) =>
-                        onChange(
-                            e.currentTarget.value === ''
-                                ? null
-                                : isType(schema.type, 'integer')
-                                  ? parseInt(e.currentTarget.value, 10)
-                                  : parseFloat(e.currentTarget.value),
-                        )
-                    }
-                    min={schema.minimum?.toString()}
-                    max={schema.maximum?.toString()}
+                <PluginNumberField
+                    schema={schema}
+                    value={value}
                     required={required}
-                    variant="form"
-                    placeholder={schema.default !== undefined ? String(schema.default) : undefined}
+                    onChange={onChange}
                 />
             );
         }
@@ -374,13 +353,13 @@ export function PluginSettingsField({
                         autoFocus={isEffectivelyEditing}
                         placeholder={isEffectivelyEditing ? t('enterNewValue') : undefined}
                         variant="form"
-                        className={cn(isSecret && 'pr-10')}
+                        className={cn(isSecret && 'pe-10')}
                     />
                     {isSecret && (
                         <button
                             type="button"
                             onClick={() => setShowSecret(!showSecret)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
+                            className="absolute end-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                         >
                             {showSecret ? (
                                 <EyeOff className="w-4 h-4" />
@@ -418,7 +397,7 @@ export function PluginSettingsField({
         <div className="space-y-1.5">
             <label className="block text-sm font-medium text-text dark:text-text-dark">
                 {label}
-                {required && <span className="text-danger ml-1">*</span>}
+                {required && <span className="text-danger ms-1">*</span>}
             </label>
 
             {schema.widget === 'github-packages-oauth' && pluginId && (

@@ -4,15 +4,21 @@ import { Work } from '@/lib/api/types-only';
 import { cn } from '@/lib/utils/cn';
 import { getGenerationStatusConfig } from '@/lib/utils/generation-status';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
+import { getPermissions } from '@/lib/permissions';
 import { useWorkDetail } from '../WorkDetailContext';
 import {
     getWorkCapabilities,
     WORK_METRIC_DEFINITIONS,
     type WorkMetricId,
     type WorkMetricState,
+    type WorkMetricUnavailableReason,
+    type WorkMetricValue,
+    type WorkMetricsResponse,
 } from '@ever-works/contracts';
 import { WORK_METRIC_PRESENTATION } from './work-metric-presentation';
 import { resolveWorkMetrics } from './resolve-work-metrics';
+import { workMetricHref } from './work-metric-links';
 
 interface WorkStatsProps {
     work: Work;
@@ -20,6 +26,25 @@ interface WorkStatsProps {
     categoriesCount: number;
     tagsCount: number;
     comparisonsCount: number;
+    /** The numbers the server counts; `null` when they could not be read. */
+    serverMetrics?: WorkMetricsResponse | null;
+}
+
+const NUMBER_SIZE = 'text-xl sm:text-2xl';
+
+/**
+ * A status is a word, and a tile can be as narrow as 170px. A word that is too long for its tile gets
+ * smaller, so that the German "Abgebrochen" stays in one piece. A bold letter is about 0.64em wide,
+ * and the padding and borders beside the text take 42px.
+ */
+const LONG_STATUS_SIZE =
+    '[--largest-size:1.25rem] text-[length:clamp(1rem,calc((100cqi-42px)/(var(--letters)*0.64)),var(--largest-size))] leading-[calc(4/3)]';
+const STATUS_SIZE = `${LONG_STATUS_SIZE} sm:[--largest-size:1.5rem]`;
+
+/** Marks above or below a letter take no room of their own. */
+function countLettersOfLongestWord(text: string): number {
+    const words = text.replace(/\p{M}/gu, '').split(/\s+/);
+    return Math.max(...words.map((word) => word.length));
 }
 
 interface StatCardProps {
@@ -28,17 +53,55 @@ interface StatCardProps {
     icon: React.ReactNode;
     iconColor: string;
     className?: string;
+    valueSize?: string;
+    valueStyle?: React.CSSProperties;
     /** Stable id for e2e selectors; also keys the React list. */
     metricId?: WorkMetricId;
     /** Shown under the value when the metric could not be resolved. */
     hint?: string;
+    /** The list behind the number or, when there is a hint, the place to act on it. */
+    href?: string | null;
 }
 
-function StatCard({ title, value, icon, iconColor, className, metricId, hint }: StatCardProps) {
+/** Stretched over the tile, so the whole tile opens the list. */
+const TILE_LINK =
+    "after:absolute after:inset-0 after:rounded-sm after:content-[''] hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary";
+const HINT_LINK = 'text-primary hover:underline dark:text-primary-dark';
+
+function StatTitle({ title, hint, href }: Pick<StatCardProps, 'title' | 'hint' | 'href'>) {
+    if (hint || !href) return title;
+    return (
+        <Link href={href} className={TILE_LINK}>
+            {title}
+        </Link>
+    );
+}
+
+function StatHint({ hint, href }: Pick<StatCardProps, 'hint' | 'href'>) {
+    if (!href) return hint;
+    return (
+        <Link href={href} className={HINT_LINK}>
+            {hint}
+        </Link>
+    );
+}
+
+function StatCard({
+    title,
+    value,
+    icon,
+    iconColor,
+    className,
+    valueSize = NUMBER_SIZE,
+    valueStyle,
+    metricId,
+    hint,
+    href,
+}: StatCardProps) {
     return (
         <div
             className={cn(
-                'rounded-lg p-1',
+                '@container rounded-lg p-1',
                 'bg-card/10 dark:bg-card-primary-dark/30',
                 'border border-card-border dark:border-border-secondary-dark',
                 'w-full',
@@ -55,25 +118,27 @@ function StatCard({ title, value, icon, iconColor, className, metricId, hint }: 
                     'px-3 py-2 sm:px-5 sm:py-2',
                 )}
             >
-                <p className="text-xs sm:text-sm text-text-muted dark:text-text-muted-dark">
-                    {title}
+                <p className="pe-5 text-xs sm:text-sm text-text-muted dark:text-text-muted-dark break-words hyphens-auto">
+                    <StatTitle title={title} hint={hint} href={href} />
                 </p>
                 <p
                     className={cn(
-                        'text-xl sm:text-2xl font-bold text-text dark:text-text-dark mt-2 break-words whitespace-normal',
+                        'font-bold text-text dark:text-text-dark mt-2 break-words hyphens-auto whitespace-normal',
+                        valueSize,
                         className,
                     )}
+                    style={valueStyle}
                     data-testid={metricId ? `work-stat-value-${metricId}` : undefined}
                 >
                     {value}
                 </p>
                 {hint && (
                     <p className="mt-0.5 text-[11px] leading-tight text-text-muted dark:text-text-muted-dark">
-                        {hint}
+                        <StatHint hint={hint} href={href} />
                     </p>
                 )}
 
-                <div className="absolute top-2 sm:top-3 right-2 sm:right-3">
+                <div className="absolute top-2 sm:top-3 end-2 sm:end-3">
                     <span className={cn(iconColor, 'block')}>{icon}</span>
                 </div>
             </div>
@@ -89,13 +154,15 @@ function getGenerationStatusStat(
     const hasWarnings = !!work.generateStatus?.warnings?.length;
     const config = getGenerationStatusConfig(work.generateStatus?.status, { hasWarnings });
     const Icon = config.icon;
+    const label = tStatus(config.labelKey);
 
     return {
         title: t('generationStatus'),
-        value: tStatus(config.labelKey),
+        value: label,
         icon: <Icon className={cn('w-3 h-3 sm:w-4 sm:h-4', config.animate && 'animate-spin')} />,
         iconColor: config.stat.iconColor,
-        className: config.labelKey === 'generatedWithWarnings' ? 'sm:text-xl' : undefined,
+        valueSize: config.labelKey === 'generatedWithWarnings' ? LONG_STATUS_SIZE : STATUS_SIZE,
+        valueStyle: { '--letters': countLettersOfLongestWord(label) } as React.CSSProperties,
     };
 }
 
@@ -117,6 +184,7 @@ export function WorkStats({
     tagsCount,
     comparisonsCount,
     work,
+    serverMetrics = null,
 }: WorkStatsProps) {
     const t = useTranslations('dashboard.workDetail.stats');
     const tStatus = useTranslations('dashboard.workDetail.status');
@@ -135,7 +203,14 @@ export function WorkStats({
         hasDeployment: Boolean(work.website),
         generationStatusLabel: String(generationStat.value),
         deployStatusLabel: t('states.live'),
+        serverMetrics: serverMetrics?.metrics ?? null,
     });
+    const linkContext = {
+        workId: work.id,
+        organizationId: serverMetrics?.organizationId ?? null,
+        isInOrganization: Boolean(work.organizationId),
+        permissions: getPermissions(work.userRole),
+    };
 
     return (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4 w-full h-auto">
@@ -154,7 +229,8 @@ export function WorkStats({
                             value={generationStat.value}
                             icon={generationStat.icon}
                             iconColor={generationStat.iconColor}
-                            className={generationStat.className}
+                            valueSize={generationStat.valueSize}
+                            valueStyle={generationStat.valueStyle}
                         />
                     );
                 }
@@ -171,7 +247,8 @@ export function WorkStats({
                         // fabricated 0 — "no data yet" and "zero" are
                         // different claims.
                         value={unavailable ? '—' : (metric.value ?? '—')}
-                        hint={unavailable ? t(STATE_HINT_KEY[metric.state]) : undefined}
+                        hint={unavailable ? t(hintKeyOf(metric)) : undefined}
+                        href={workMetricHref(metric, linkContext)}
                         icon={<Icon className="w-3 h-3 sm:w-4 sm:h-4" />}
                         iconColor={unavailable ? 'text-text-muted' : presentation.iconColor}
                         className={
@@ -184,6 +261,8 @@ export function WorkStats({
     );
 }
 
+type UnavailableState = Exclude<WorkMetricState, 'ok'>;
+
 /**
  * Maps an unresolved metric state to its `stats.states.*` message key.
  *
@@ -191,7 +270,7 @@ export function WorkStats({
  * verify the composed key against the message catalogue.
  */
 const STATE_HINT_KEY: Record<
-    Exclude<WorkMetricState, 'ok'>,
+    UnavailableState,
     'states.notConfigured' | 'states.notDeployed' | 'states.notGenerated' | 'states.unavailable'
 > = {
     not_configured: 'states.notConfigured',
@@ -199,3 +278,18 @@ const STATE_HINT_KEY: Record<
     not_generated: 'states.notGenerated',
     error: 'states.unavailable',
 };
+
+/** What the server knows about a missing number says more than its state. */
+const REASON_HINT_KEY: Record<
+    WorkMetricUnavailableReason,
+    'states.readFailed' | 'states.organizationMissing' | 'states.keptBySite'
+> = {
+    readFailed: 'states.readFailed',
+    organizationMissing: 'states.organizationMissing',
+    keptBySite: 'states.keptBySite',
+};
+
+function hintKeyOf(metric: WorkMetricValue) {
+    const reasonKey = metric.reason && REASON_HINT_KEY[metric.reason];
+    return reasonKey ?? STATE_HINT_KEY[metric.state as UnavailableState];
+}

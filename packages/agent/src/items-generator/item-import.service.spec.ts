@@ -256,60 +256,18 @@ describe('ItemImportService.validateRows', () => {
         });
     });
 
-    it('flags two rows with the same name and no explicit slug as intra-batch duplicates', () => {
-        // Both rows would have the executor compute slug='same-name', so the
-        // second one would silently overwrite the first if validate didn't
-        // catch the collision here.
-        const parsed = {
-            headers: baseHeaders,
-            rows: [
-                {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://a.test',
-                    category: 'Tools',
-                },
-                {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://b.test',
-                    category: 'Tools',
-                },
-            ],
-        };
-        const result = service.validateRows(parsed, baseMapping, []);
-        expect(result.validationResults[0].duplicate).toBeUndefined();
-        expect(result.validationResults[1].duplicate?.slug).toBe('same-name');
-        expect(result.summary.duplicates).toBe(1);
-    });
-
-    it('flags an explicit slug + a name that slugifies to the same string as a duplicate', () => {
-        // Row 0 explicitly sets slug "my-tool"; row 1 has no slug but the
-        // executor would derive slug="my-tool" from its name. Validate must
-        // catch this canonical collision.
+    it('flags no duplicate when two rows only share the slug their names lead to', () => {
         const parsed = {
             headers: [...baseHeaders, 'slug'],
             rows: [
-                {
-                    name: 'Whatever',
-                    description: 'd',
-                    source_url: 'https://a.test',
-                    category: 'Tools',
-                    slug: 'my-tool',
-                },
-                {
-                    name: 'My Tool',
-                    description: 'd',
-                    source_url: 'https://b.test',
-                    category: 'Tools',
-                    slug: '',
-                },
-            ],
+                { name: 'Same Name', source_url: 'https://a.test' },
+                { name: 'Same Name', source_url: 'https://b.test' },
+                { name: 'My Tool', source_url: 'https://c.test' },
+                { name: 'Whatever', source_url: 'https://d.test', slug: 'my-tool' },
+            ].map((row) => ({ slug: '', ...row, description: 'd', category: 'Tools' })),
         };
-        const mapping = { ...baseMapping, slug: 'slug' };
-        const result = service.validateRows(parsed, mapping, []);
-        expect(result.validationResults[1].duplicate?.slug).toBe('my-tool');
-        expect(result.summary.duplicates).toBe(1);
+        const result = service.validateRows(parsed, { ...baseMapping, slug: 'slug' }, []);
+        expect(result.summary).toMatchObject({ valid: 4, duplicates: 0 });
     });
 
     it('flags a row whose slugified name matches an existing item slug', () => {
@@ -352,6 +310,56 @@ describe('ItemImportService.validateRows', () => {
         const parsed = { headers: ALL_IMPORT_FIELDS.slice(), rows: [] };
         const result = service.validateRows(parsed, {}, []);
         expect(result.headers).toEqual(ALL_IMPORT_FIELDS);
+    });
+});
+
+describe('ItemImportService, the price of a product', () => {
+    function validate(price: unknown, kind: string, header = 'price') {
+        const mug = {
+            name: 'Mug',
+            description: 'A mug',
+            source_url: 'https://shop.test/mug',
+            category: 'Kitchen',
+            [header]: price,
+        };
+        const parsed = { headers: Object.keys(mug), rows: [mug] };
+        return service.validateRows(parsed, {}, [], kind);
+    }
+
+    it.each(['price', 'Cost'])('is read from the column "%s" of a store', (header) => {
+        const result = validate(' $24.00 ', 'store', header);
+
+        expect(result.suggestedMapping[header]).toBe('price');
+        expect(result.validationResults[0].data?.price).toBe('$24.00');
+    });
+
+    it('is an error on its row when it is no price', () => {
+        const [row] = validate('cheap', 'store').validationResults;
+
+        expect(row.valid).toBe(false);
+        expect(row.errors[0]).toMatch(/^Field 'price' needs a number .+\(got 'cheap'\)$/);
+    });
+
+    it('comes with a warning when it is a number without a currency', () => {
+        const [row] = validate(24, 'store').validationResults;
+
+        expect(row.data?.price).toBe('24');
+        expect(row.warnings).toEqual(["Field 'price' has no currency; the store shows '24'"]);
+    });
+
+    it('can be left empty', () => {
+        const [row] = validate('', 'store').validationResults;
+
+        expect(row).toMatchObject({ valid: true, errors: [], warnings: [] });
+        expect(row.data?.price).toBeUndefined();
+    });
+
+    it('is a column nobody asks about in any other Work', () => {
+        const result = validate('cheap', 'directory');
+
+        expect(result.suggestedMapping.price).toBeUndefined();
+        expect(result.validationResults[0].valid).toBe(true);
+        expect(result.validationResults[0].data).not.toHaveProperty('price');
     });
 });
 

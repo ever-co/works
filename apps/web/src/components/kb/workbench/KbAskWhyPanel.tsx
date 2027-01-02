@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ChevronDown, ChevronRight, HelpCircle } from 'lucide-react';
 import type { KbRetrievalTrail } from '@ever-works/contracts';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -40,6 +41,7 @@ export function KbAskWhyPanel({
     className,
 }: KbAskWhyPanelProps) {
     const t = useTranslations('dashboard.workDetail.kb.askWhy');
+    const dateTimeText = useDateTimeText();
     const [open, setOpen] = useState(defaultOpen ?? false);
     const [trail, setTrail] = useState<KbRetrievalTrail | null>(initialTrail ?? null);
     const [loading, setLoading] = useState(false);
@@ -83,12 +85,12 @@ export function KbAskWhyPanel({
                 aria-expanded={open}
                 data-testid="kb-ask-why-toggle"
                 className={cn(
-                    'flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-left text-xs font-medium',
+                    'flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-start text-xs font-medium',
                     'text-text-secondary transition-colors hover:bg-card-hover',
                     'dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                 )}
             >
-                <Chevron className="h-3.5 w-3.5" aria-hidden="true" />
+                <Chevron className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
                 <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{t('trigger')}</span>
             </button>
@@ -132,13 +134,13 @@ export function KbAskWhyPanel({
                                         <li
                                             key={`${entry.at}-${index}`}
                                             data-testid="kb-ask-why-entry"
-                                            className="flex flex-col gap-0.5 border-l-2 border-border pl-2 dark:border-border-dark"
+                                            className="flex flex-col gap-0.5 border-s-2 border-border ps-2 dark:border-border-dark"
                                         >
                                             <span className="text-xs text-text dark:text-text-dark">
                                                 {entry.query ?? t('alwaysInjected')}
                                             </span>
                                             <span className="text-[11px] text-text-muted dark:text-text-muted-dark/60">
-                                                {new Date(entry.at).toLocaleString()} ·{' '}
+                                                {dateTimeText(entry.at)} ·{' '}
                                                 {t('resultCount', { count: entry.resultCount })}
                                                 {entry.consumerKind
                                                     ? ` · ${entry.consumerKind}`

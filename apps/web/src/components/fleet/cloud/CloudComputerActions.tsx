@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import type { FleetLinkError, FleetNodeCloudView, FleetNodeView } from '@ever-works/contracts';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useLatestRef } from '@/lib/hooks/use-latest-ref';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { Button } from '@/components/ui/button';
 import { destroyFleetCloudAction, fleetCloudPowerAction } from '@/app/actions/fleet/cloud';
 import { ConfirmActionDialog } from '../machine/ConfirmActionDialog';
@@ -20,12 +22,14 @@ import {
     hourly,
     money,
 } from './cloud.shared';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 type Translate = ReturnType<typeof useTranslations<'fleet.cloud'>>;
 type CloudDialog = { act: 'off' | 'on' | 'destroy'; model: ConfirmDialogModel };
 
 function powerDialog(
     t: Translate,
+    locale: string,
     node: FleetNodeView,
     cloud: FleetNodeCloudView,
     act: 'off' | 'on',
@@ -44,24 +48,30 @@ function powerDialog(
                         ? t('power.offBody', { provider: cloud.providerName })
                         : t('power.offBodyFree')
                     : t('power.onBody', {
-                          rate: hourly(cloud.hourlyRateCents, cloud.currency),
+                          rate: hourly(cloud.hourlyRateCents, cloud.currency, locale),
                       }),
         },
     };
 }
 
-function destroyDialog(t: Translate, node: FleetNodeView, cloud: FleetNodeCloudView): CloudDialog {
+function destroyDialog(
+    t: Translate,
+    locale: string,
+    node: FleetNodeView,
+    cloud: FleetNodeCloudView,
+): CloudDialog {
     // The block's figure is the server's at page load; the 409 carries the
     // server's again, and the destroy answers with the final figure.
     const costSoFar = cloud.cost.sinceCreatedCents;
+    const createdDay = (cloud.machineCreatedAt ?? cloud.createdAt).slice(0, 10);
     return {
         act: 'destroy',
         model: {
             class: 'confirm-destructive',
             title: t('destroy.title', { name: node.name }),
             body: t('destroy.body', {
-                cost: money(costSoFar, cloud.currency),
-                date: (cloud.machineCreatedAt ?? cloud.createdAt).slice(0, 10),
+                cost: money(costSoFar, cloud.currency, locale),
+                date: isolateLeftToRight(createdDay),
                 provider: cloud.providerName,
             }),
             typeName: node.name,
@@ -81,17 +91,19 @@ function destroyDialog(t: Translate, node: FleetNodeView, cloud: FleetNodeCloudV
  */
 export default function CloudComputerActions({ node, allowed = true }: FleetComputerActionProps) {
     const t = useTranslations('fleet.cloud');
+    const locale = useLocale();
     const router = useRouter();
     const [dialog, setDialog] = useState<CloudDialog | null>(null);
     const [pending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     const params = useSearchParams();
     const opened = useRef(false);
     const cloud = node.cloud;
     const openPower = (act: 'off' | 'on') => {
-        if (cloud) setDialog(powerDialog(t, node, cloud, act));
+        if (cloud) setDialog(powerDialog(t, locale, node, cloud, act));
     };
     const openDestroy = () => {
-        if (cloud) setDialog(destroyDialog(t, node, cloud));
+        if (cloud) setDialog(destroyDialog(t, locale, node, cloud));
     };
     // The deep-link effect below opens a dialog through these, so the act it
     // takes once is the one this render offers.
@@ -124,20 +136,28 @@ export default function CloudComputerActions({ node, allowed = true }: FleetComp
         if (!current) return;
         startTransition(async () => {
             if (current.act === 'destroy') {
-                const result = await destroyFleetCloudAction(node.id, typed);
+                const result = await answerOf(destroyFleetCloudAction(node.id, typed));
+                if (isLostAnswer(result)) {
+                    toast.error(result.error);
+                    return;
+                }
                 setDialog(null);
                 if (result.ok) {
                     toast.success(
                         t('destroy.done', {
                             name: node.name,
-                            cost: money(result.data.costSoFarCents ?? 0, cloud.currency),
+                            cost: money(result.data.costSoFarCents ?? 0, cloud.currency, locale),
                         }),
                     );
                     router.push(ROUTES.DASHBOARD_FLEET_COMPUTERS);
                 } else fail(result.error, t('destroy.failed'));
                 return;
             }
-            const result = await fleetCloudPowerAction(node.id, current.act, true);
+            const result = await answerOf(fleetCloudPowerAction(node.id, current.act, true));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             setDialog(null);
             if (result.ok) {
                 toast.success(

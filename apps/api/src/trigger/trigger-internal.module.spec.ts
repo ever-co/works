@@ -4,6 +4,7 @@ jest.mock('@ever-works/agent/work-operations', () => ({
 jest.mock('@ever-works/agent/services', () => ({
     WorkModule: class WorkModule {},
     KnowledgeBaseModule: class KnowledgeBaseModule {},
+    GenerationAdvancedPromptsModule: class GenerationAdvancedPromptsModule {},
 }));
 jest.mock('@ever-works/agent/notifications', () => ({
     NotificationsModule: class NotificationsModule {},
@@ -126,10 +127,16 @@ jest.mock('./trigger-internal.controller', () => ({
 
 import { FacadesModule } from '@ever-works/agent/facades';
 import { NotificationsModule } from '@ever-works/agent/notifications';
-import { KnowledgeBaseModule, WorkModule } from '@ever-works/agent/services';
+import {
+    GenerationAdvancedPromptsModule,
+    KnowledgeBaseModule,
+    WorkModule,
+} from '@ever-works/agent/services';
 import { WorkOperationsModule } from '@ever-works/agent/work-operations';
 import { MissionsModule } from '@ever-works/agent/missions';
 import { AppDeployRequestModule } from '@ever-works/agent/app-runtime';
+import { UpstreamPullRequestsModule } from '@ever-works/agent/upstream-pull-requests';
+import { SkillCaptureModule } from '@ever-works/agent/skills';
 import { WorkProposalsModule } from '../work-proposals/work-proposals.module';
 import { TriggerInternalController } from './trigger-internal.controller';
 import { TriggerInternalModule } from './trigger-internal.module';
@@ -157,6 +164,24 @@ describe('TriggerInternalModule', () => {
         // the `@Optional()` parameter resolves `undefined`, and the worker's every Build read
         // answers `Unknown remote target: AppDeployBuildSourceAdapter`.
         expect(meta('imports')).toContain(AppDeployRequestModule);
+    });
+
+    it('imports GenerationAdvancedPromptsModule, whose reader a worker-run generation proxies', () => {
+        // Without it the controller's `@Optional()` reader resolves `undefined` and a worker-run
+        // generation answers `Unknown remote target: GenerationAdvancedPromptsService`.
+        expect(meta('imports')).toContain(GenerationAdvancedPromptsModule);
+    });
+
+    it('imports UpstreamPullRequestsModule, whose status pass the scheduled task calls', () => {
+        // APW-09 T18 — without it the controller's `@Optional()` service resolves `undefined` and
+        // every tick answers `Unknown remote target: UpstreamStatusService`.
+        expect(meta('imports')).toContain(UpstreamPullRequestsModule);
+    });
+
+    it('imports SkillCaptureModule, whose service the drafting job calls', () => {
+        // Without it the controller's `@Optional()` service resolves `undefined` and every draft
+        // of a worker answers `Unknown remote target: SkillCaptureService`.
+        expect(meta('imports')).toContain(SkillCaptureModule);
     });
 
     it('declares the internal trigger controller', () => {

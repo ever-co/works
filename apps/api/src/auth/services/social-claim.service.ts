@@ -10,8 +10,10 @@ import {
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { DataSource } from 'typeorm';
 import { AuthAccountRepository, UserRepository } from '@ever-works/agent/database';
+import type { User } from '@ever-works/agent/entities';
 import { isUniqueConstraintError } from '@ever-works/agent/utils';
 import { config } from '../../config/constants';
+import type { EmailLocale } from '../../mail/email-locale';
 import { UserConfirmedEvent } from '../../events';
 import { UsernameAllocatorService } from '../../users/services/username-allocator.service';
 import type { SocialAuthUser } from '../types/social-auth.types';
@@ -89,7 +91,7 @@ export class SocialClaimService {
     async claim(
         userId: string,
         socialUser: SocialAuthUser,
-        options: { emailVerificationCallbackUrl?: string } = {},
+        options: { emailVerificationCallbackUrl?: string; locale?: EmailLocale | null } = {},
     ): Promise<SocialClaimResult> {
         const user = await this.userRepository.findById(userId);
         if (!user) {
@@ -182,17 +184,22 @@ export class SocialClaimService {
 
                 // One update, so code racing on `isAnonymous` sees a consistent shape. A save
                 // racing this one for the same email loses on the unique index: the same 409.
+                const changes: Partial<User> = {
+                    email,
+                    avatar: socialUser.avatar || user.avatar,
+                    isAnonymous: false,
+                    anonymousExpiresAt: null,
+                    registrationProvider: socialUser.provider,
+                    emailVerified,
+                    lastLoginAt: new Date(),
+                };
+                // The welcome below is written in the language of the page the save came from.
+                if (options.locale) {
+                    changes.locale = options.locale;
+                }
                 let row: Awaited<ReturnType<UserRepository['update']>> | null;
                 try {
-                    row = await users.update(user.id, {
-                        email,
-                        avatar: socialUser.avatar || user.avatar,
-                        isAnonymous: false,
-                        anonymousExpiresAt: null,
-                        registrationProvider: socialUser.provider,
-                        emailVerified,
-                        lastLoginAt: new Date(),
-                    });
+                    row = await users.update(user.id, changes);
                 } catch (error) {
                     if (!isUniqueConstraintError(error)) throw error;
                     throw this.emailTaken();

@@ -102,6 +102,8 @@ interface AgentOptions {
     workId?: string;
     conversationId?: string;
     currentPageUrl?: string;
+    /** The language of the page, for the words on the report cards. Unset keeps them English. */
+    locale?: string;
     onFinish?: StreamTextOnFinishCallback<ChatTools>;
 }
 
@@ -122,6 +124,7 @@ export async function runAgent({
     workId,
     conversationId,
     currentPageUrl,
+    locale,
     onFinish,
 }: AgentOptions) {
     // Platform demo mode: started now, read before the tools are built (they take the demo's
@@ -161,6 +164,7 @@ export async function runAgent({
         // Platform demo mode: the suggestWorks sub-agent makes one attempt per model call too
         // (each one spends demo AI quota). With demo off it keeps its own 1 retry.
         suggestMaxRetries: demo.enabled ? 0 : 1,
+        locale,
     });
 
     // Per-turn tool gating: the full set is large (hand-written + ~280

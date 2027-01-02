@@ -1,10 +1,11 @@
 'use client';
 
 import { DragEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertCircle, CheckCircle2, FileText, Loader2, Upload } from 'lucide-react';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { cn } from '@/lib/utils/cn';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * "Originals" for global Memory — upload + extraction status.
@@ -49,16 +50,17 @@ interface PendingUpload {
 let seq = 0;
 const nextLocalId = () => `mem-up-${(seq += 1)}`;
 
-function formatSize(bytes: number | string): string {
+function formatSize(bytes: number | string, locale: string): string {
     const n = typeof bytes === 'string' ? Number(bytes) : bytes;
     if (!Number.isFinite(n) || n <= 0) return '';
-    if (n < 1024) return `${n} B`;
-    if (n < 1024 * 1024) return `${Math.round(n / 1024)} KB`;
-    return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    if (n < 1024) return sizeText(n, 'B', locale);
+    if (n < 1024 * 1024) return sizeText(Math.round(n / 1024), 'KB', locale);
+    return sizeText(n / (1024 * 1024), 'MB', locale, 1);
 }
 
 export function MemoryUploadsPanel() {
     const t = useTranslations('dashboard.memoryPage.uploads');
+    const locale = useLocale();
     const [items, setItems] = useState<MemoryUpload[]>([]);
     const [pending, setPending] = useState<PendingUpload[]>([]);
     const [dragging, setDragging] = useState(false);
@@ -217,7 +219,9 @@ export function MemoryUploadsPanel() {
                             ) : (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                             )}
-                            <span className="truncate">{p.name}</span>
+                            <span dir="auto" className="truncate">
+                                {p.name}
+                            </span>
                             <span className={cn(p.error && 'text-danger')}>
                                 {p.error ?? t('uploading')}
                             </span>
@@ -249,11 +253,14 @@ export function MemoryUploadsPanel() {
                                 ) : (
                                     <FileText className="w-3.5 h-3.5 text-text-muted shrink-0" />
                                 )}
-                                <span className="truncate text-sm text-text dark:text-text-dark">
+                                <span
+                                    dir="auto"
+                                    className="truncate text-sm text-text dark:text-text-dark"
+                                >
                                     {item.originalFilename}
                                 </span>
                                 <span className="text-xs text-text-muted dark:text-text-muted-dark shrink-0">
-                                    {formatSize(item.fileSize)}
+                                    {formatSize(item.fileSize, locale)}
                                 </span>
                             </div>
                             <span

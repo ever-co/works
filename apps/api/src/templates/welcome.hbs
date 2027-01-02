@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}"{{#if rtl}} dir="rtl"{{/if}}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to {{appName}}!</title>
+    <title>{{{text.title}}}</title>
     <style>
         body {
             margin: 0;
@@ -109,11 +109,11 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container"{{#if rtl}} dir="rtl"{{/if}}>
         <!-- Logo Section -->
         <div class="logo-section">
             <h1 class="logo-title">{{appName}}</h1>
-            <p class="logo-subtitle">by {{companyOwner}}</p>
+            <p class="logo-subtitle">{{{text.byline}}}</p>
         </div>
 
         <!-- Main Card -->
@@ -123,43 +123,43 @@
 
             <!-- Title -->
             <h2 class="title">
-                You're all set{{#if firstName}}, {{firstName}}{{/if}}!
+                {{{text.heading}}}
             </h2>
 
             <p class="subtitle">
-                Your account is ready. Start building with AI in minutes.
+                {{{text.intro}}}
             </p>
 
             <!-- Getting Started Steps -->
             <h3 class="steps-title">
-                Get started in 3 easy steps:
+                {{{text.stepsTitle}}}
             </h3>
 
             <div class="step-box">
-                <p class="step-title">1. Create your first Work</p>
+                <p class="step-title">{{{text.step1Title}}}</p>
                 <p class="step-description">
-                    Describe what you want to build: a website, an app, a directory and more
+                    {{{text.step1Text}}}
                 </p>
             </div>
 
             <div class="step-box">
-                <p class="step-title">2. Generate with AI</p>
+                <p class="step-title">{{{text.step2Title}}}</p>
                 <p class="step-description">
-                    Use the AI generator to automatically create and organize content
+                    {{{text.step2Text}}}
                 </p>
             </div>
 
             <div class="step-box last">
-                <p class="step-title">3. Deploy your Work</p>
+                <p class="step-title">{{{text.step3Title}}}</p>
                 <p class="step-description">
-                    Publish it live, and let AI keep it up to date
+                    {{{text.step3Text}}}
                 </p>
             </div>
 
             <!-- CTA Button -->
             <div class="button-container">
                 <a href="{{dashboardUrl}}" class="button">
-                    Create Your First Work
+                    {{{text.button}}}
                 </a>
             </div>
         </div>
@@ -167,8 +167,8 @@
         <!-- Footer -->
         <div class="footer">
             <p class="footer-text">
-                Need help? Reply to this email or visit our help center.<br><br>
-                © {{currentYear}} {{companyOwner}} All rights reserved.
+                {{{text.help}}}<br><br>
+                {{{text.copyright}}}
             </p>
         </div>
     </div>

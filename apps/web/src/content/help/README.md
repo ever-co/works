@@ -35,7 +35,7 @@ Add one entry to `manual.json`:
 | `order`      | Integer position inside the section.                                                                                                                                 |
 | `summary`    | One plain-language line, at most 200 characters.                                                                                                                     |
 | `keywords`   | At most 12, each at most 32 characters. Words people type, not words the page already leads with.                                                                    |
-| `documents`  | **Keys of `ROUTES`** in `src/lib/constants.ts` for the screens the article explains — never literal paths. At most 8. `DASHBOARD_NOTIFICATIONS` is dead and refused. |
+| `documents`  | **Keys of `ROUTES`** in `src/lib/constants.ts` for the screens the article explains — never literal paths. At most 8. `DASHBOARD_NOTIFICATIONS` lists notifications. |
 | `related`    | At most 5 other article ids from this manual.                                                                                                                        |
 | `reviewedAt` | `YYYY-MM-DD` — the day someone last checked the page against the product.                                                                                            |
 
@@ -52,6 +52,9 @@ link targets), ordered and unordered lists, callouts (`:::note`, `:::tip`, `:::i
 Anything else — raw HTML, JSX, images — is shown in a reduced form and reported as a warning, and
 the catalog spec fails until the page is changed, so the manual never silently shows less than the
 documentation site.
+
+A page holds at most 60,000 characters, or the web build stops. From 95 percent of that on, the
+generator prints a warning, so a section can move to its own page in time.
 
 Links inside a page:
 

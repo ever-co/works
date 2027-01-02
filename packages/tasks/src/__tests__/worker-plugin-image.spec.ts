@@ -143,7 +143,7 @@ describe('prepare-plugins — the plugins the worker image carries (T27)', () =>
  * options: what `pacote` gets.
  */
 describe('trigger.config — the installer’s registry client in the worker image (T27)', () => {
-    it('keeps pacote out of the bundle and installs it at the agent’s range', async () => {
+    it('keeps pacote and tar out of the bundle and installs them at the agent’s range', async () => {
         vi.resetModules();
         vi.doMock('@trigger.dev/sdk', () => ({ defineConfig: (config: unknown) => config }));
         vi.doMock('@trigger.dev/build/extensions/typescript', () => ({
@@ -167,15 +167,16 @@ describe('trigger.config — the installer’s registry client in the worker ima
             };
         };
 
-        expect(config.build.external).toContain('pacote');
+        expect(config.build.external).toEqual(expect.arrayContaining(['pacote', 'tar']));
         const packages = config.build.extensions.find((e) => e.name === 'additionalPackages')!
             .options!.packages!;
-        const agentRange = (
+        const agentRanges = (
             JSON.parse(
                 fs.readFileSync(path.resolve(TASKS_ROOT, '../agent/package.json'), 'utf-8'),
             ) as { dependencies: Record<string, string> }
-        ).dependencies.pacote;
-        expect(packages).toContain(`pacote@${agentRange}`);
+        ).dependencies;
+        expect(packages).toContain(`pacote@${agentRanges.pacote}`);
+        expect(packages).toContain(`tar@${agentRanges.tar}`);
         // The plugins' own dependencies are still collected.
         expect(packages).toContain('@tavily/core@^0.5.0');
 

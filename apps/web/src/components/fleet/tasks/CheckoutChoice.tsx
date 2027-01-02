@@ -50,12 +50,14 @@ export function CheckoutChoice({
             aria-checked={selected}
             onClick={() => onChange(choice)}
             className={cn(
-                'w-full rounded-md border px-3 py-1.5 text-left text-sm',
+                'w-full rounded-md border px-3 py-1.5 text-start text-sm',
                 selected ? 'border-primary bg-primary/5' : 'border-border dark:border-border-dark',
             )}
             data-testid={testId}
         >
-            <span className="font-mono text-xs break-all">{label}</span>
+            <span className="font-mono text-xs break-all">
+                <bdi>{label}</bdi>
+            </span>
         </button>
     );
 

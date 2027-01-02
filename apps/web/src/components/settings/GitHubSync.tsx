@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useTransition } from 'react';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
@@ -14,11 +15,17 @@ import {
     removeSyncConfig,
 } from '@/app/actions/account-transfer';
 import type { SyncStatus, ImportPreview } from '@/lib/api/account-transfer.types';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { ImportFlow } from './ImportFlow';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 export function GitHubSync() {
     const t = useTranslations('dashboard.settings.data.sync');
+    const answerOf = useAnswerOf();
+    const dateTimeText = useDateTimeText();
+    const tSections = useTranslations('dashboard.settings.data.sections');
     const [status, setStatus] = useState<SyncStatus | null>(null);
+    const [loadError, setLoadError] = useState<string | null>(null);
     const [isPending, startTransition] = useTransition();
     const [repoName, setRepoName] = useState('');
     const [showConfigure, setShowConfigure] = useState(false);
@@ -35,13 +42,14 @@ export function GitHubSync() {
     const [includeTaskChat, setIncludeTaskChat] = useState(false);
 
     const loadStatus = () => {
-        startTransition(() => {
-            void (async () => {
-                const result = await getSyncStatus();
-                if (result.success && result.data) {
-                    setStatus(result.data);
-                }
-            })();
+        startTransition(async () => {
+            const result = await answerOf(getSyncStatus(), { canRepeat: true });
+            if (result.success && result.data) {
+                setStatus(result.data);
+                setLoadError(null);
+                return;
+            }
+            setLoadError(result.error);
         });
     };
 
@@ -52,7 +60,7 @@ export function GitHubSync() {
     const handleCreateNew = () => {
         startTransition(() => {
             void (async () => {
-                const result = await configureSyncRepo({ createNew: true });
+                const result = await answerOf(configureSyncRepo({ createNew: true }));
                 if (result.success && result.data) {
                     setStatus(result.data);
                     setShowConfigure(false);
@@ -72,7 +80,7 @@ export function GitHubSync() {
 
         startTransition(() => {
             void (async () => {
-                const result = await configureSyncRepo({ repoFullName: repoName.trim() });
+                const result = await answerOf(configureSyncRepo({ repoFullName: repoName.trim() }));
                 if (result.success && result.data) {
                     setStatus(result.data);
                     setShowConfigure(false);
@@ -88,15 +96,18 @@ export function GitHubSync() {
     const handlePush = () => {
         startTransition(() => {
             void (async () => {
-                const result = await pushToGitHub({
-                    includeSecrets,
-                    includeAgents,
-                    includeSkills,
-                    includeTasks,
-                    // Chat threads bloat the payload — gate on includeTasks too
-                    // so toggling Tasks off doesn't leak the chat-only setting.
-                    includeTaskChat: includeTasks && includeTaskChat,
-                });
+                const result = await answerOf(
+                    pushToGitHub({
+                        includeSecrets,
+                        includeAgents,
+                        includeSkills,
+                        includeTasks,
+                        // Chat threads bloat the payload — gate on includeTasks too
+                        // so toggling Tasks off doesn't leak the chat-only setting.
+                        includeTaskChat: includeTasks && includeTaskChat,
+                    }),
+                    { canRepeat: true },
+                );
                 if (result.success) {
                     toast.success(t('pushSuccess'));
                     loadStatus();
@@ -110,7 +121,7 @@ export function GitHubSync() {
     const handlePull = () => {
         startTransition(() => {
             void (async () => {
-                const result = await pullFromGitHub();
+                const result = await answerOf(pullFromGitHub(), { canRepeat: true });
                 if (result.success && result.data) {
                     setPullPreview(result.data);
                     setShowPullImport(true);
@@ -124,7 +135,7 @@ export function GitHubSync() {
     const handleDisconnect = () => {
         startTransition(() => {
             void (async () => {
-                const result = await removeSyncConfig();
+                const result = await answerOf(removeSyncConfig());
                 if (result.success) {
                     setStatus({ configured: false, hasOAuth: status?.hasOAuth || false });
                     toast.success(t('disconnectSuccess'));
@@ -134,6 +145,10 @@ export function GitHubSync() {
             })();
         });
     };
+
+    if (!status && loadError) {
+        return <LoadFailedNotice text={loadError} onRetry={loadStatus} isRetrying={isPending} />;
+    }
 
     if (!status) {
         return (
@@ -159,7 +174,7 @@ export function GitHubSync() {
                         {t('connectGitHub')}
                     </span>
                 </div>
-                <p className="text-sm text-text-muted dark:text-text-muted-dark leading-relaxed pl-11">
+                <p className="text-sm text-text-muted dark:text-text-muted-dark leading-relaxed ps-11">
                     {t('connectGitHubDescription')}
                 </p>
             </div>
@@ -275,7 +290,7 @@ export function GitHubSync() {
                                 {t('lastPush')}
                             </span>
                             <span className="text-text dark:text-text-dark font-medium tabular-nums">
-                                {new Date(status.lastPushAt).toLocaleString()}
+                                {dateTimeText(status.lastPushAt)}
                             </span>
                         </div>
                     )}
@@ -285,7 +300,7 @@ export function GitHubSync() {
                                 {t('lastPull')}
                             </span>
                             <span className="text-text dark:text-text-dark font-medium tabular-nums">
-                                {new Date(status.lastPullAt).toLocaleString()}
+                                {dateTimeText(status.lastPullAt)}
                             </span>
                         </div>
                     )}
@@ -315,7 +330,7 @@ export function GitHubSync() {
                 </label>
 
                 {includeSecrets && (
-                    <div className="mt-3 p-3.5 rounded-xl bg-warning/10 border border-warning/20 text-sm text-warning-foreground leading-relaxed flex items-start gap-2.5">
+                    <div className="mt-3 p-3.5 rounded-xl bg-warning/10 border border-warning/20 text-sm text-warning leading-relaxed flex items-start gap-2.5">
                         <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-warning" />
                         <span>{t('secretsWarning')}</span>
                     </div>
@@ -327,66 +342,70 @@ export function GitHubSync() {
                     sync. */}
                 <fieldset className="mt-4 pt-3 border-t border-border/40 dark:border-border-dark/40 space-y-1.5">
                     <legend className="text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark mb-1">
-                        Additional sections (v2 payload)
+                        {tSections('alsoSync')}
                     </legend>
-                    <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
-                        <input
-                            type="checkbox"
-                            checked={includeAgents}
-                            onChange={(e) => setIncludeAgents(e.target.checked)}
-                            className="rounded border-border dark:border-border-dark"
-                        />
-                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                            Include Agents
-                        </span>
-                    </label>
-                    <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group ml-3">
-                        <input
-                            type="checkbox"
-                            checked={includeSkills}
-                            onChange={(e) => setIncludeSkills(e.target.checked)}
-                            className="rounded border-border dark:border-border-dark"
-                        />
-                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                            Include Skills (+ bindings)
-                        </span>
-                    </label>
-                    <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group ml-3">
-                        <input
-                            type="checkbox"
-                            checked={includeTasks}
-                            onChange={(e) => {
-                                setIncludeTasks(e.target.checked);
-                                if (!e.target.checked) setIncludeTaskChat(false);
-                            }}
-                            className="rounded border-border dark:border-border-dark"
-                        />
-                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                            Include Tasks
-                        </span>
-                    </label>
-                    <label
-                        className={`inline-flex items-center gap-2.5 select-none group ml-8 ${
-                            includeTasks ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
-                        }`}
-                    >
-                        <input
-                            type="checkbox"
-                            checked={includeTasks && includeTaskChat}
-                            disabled={!includeTasks}
-                            onChange={(e) => setIncludeTaskChat(e.target.checked)}
-                            className="rounded border-border dark:border-border-dark"
-                        />
-                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                            Include Task chat threads
-                        </span>
-                    </label>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                        <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                            <input
+                                type="checkbox"
+                                checked={includeAgents}
+                                onChange={(e) => setIncludeAgents(e.target.checked)}
+                                className="rounded border-border dark:border-border-dark"
+                            />
+                            <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                {tSections('agents')}
+                            </span>
+                        </label>
+                        <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                            <input
+                                type="checkbox"
+                                checked={includeSkills}
+                                onChange={(e) => setIncludeSkills(e.target.checked)}
+                                className="rounded border-border dark:border-border-dark"
+                            />
+                            <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                {tSections('skills')}
+                            </span>
+                        </label>
+                        <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                            <input
+                                type="checkbox"
+                                checked={includeTasks}
+                                onChange={(e) => {
+                                    setIncludeTasks(e.target.checked);
+                                    if (!e.target.checked) setIncludeTaskChat(false);
+                                }}
+                                className="rounded border-border dark:border-border-dark"
+                            />
+                            <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                {tSections('tasks')}
+                            </span>
+                        </label>
+                        <label
+                            className={`inline-flex items-center gap-2.5 select-none group ms-5 ${
+                                includeTasks ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
+                            }`}
+                        >
+                            <input
+                                type="checkbox"
+                                checked={includeTasks && includeTaskChat}
+                                disabled={!includeTasks}
+                                onChange={(e) => setIncludeTaskChat(e.target.checked)}
+                                className="rounded border-border dark:border-border-dark"
+                            />
+                            <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                {tSections('taskChat')}
+                            </span>
+                        </label>
+                    </div>
                     {includeTaskChat && includeTasks && (
-                        <p className="text-[11px] text-text-muted dark:text-text-muted-dark pl-8 leading-relaxed">
-                            Chat threads bloat the payload — only enable when you actually need
-                            them.
+                        <p className="text-[11px] text-text-muted dark:text-text-muted-dark ps-5 leading-relaxed">
+                            {tSections('taskChatNote')}
                         </p>
                     )}
+                    <p className="text-[11px] text-text-muted dark:text-text-muted-dark leading-relaxed">
+                        {tSections('knowledgeBaseSyncNote')}
+                    </p>
                 </fieldset>
             </div>
 
@@ -416,7 +435,7 @@ export function GitHubSync() {
                     disabled={isPending}
                     variant="ghost"
                     size="sm"
-                    className="h-8 px-3 text-destructive hover:text-destructive hover:bg-destructive/10 gap-1.5 active:scale-[0.97] transition-all duration-150 ml-auto"
+                    className="h-8 px-3 text-destructive hover:text-destructive hover:bg-destructive/10 gap-1.5 active:scale-[0.97] transition-all duration-150 ms-auto"
                 >
                     <Trash2 className="w-3.5 h-3.5" />
                     {t('disconnect')}

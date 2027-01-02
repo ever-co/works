@@ -195,6 +195,25 @@ describe('agentConversationReplyTask', () => {
         });
     });
 
+    it('tells the run which files came with the message and with the earlier ones', async () => {
+        const context = await messages.loadReplyContext();
+        const attachments = [
+            { uploadId: 'upload-1', filename: 'notes.txt', mimeType: 'text/plain', sizeBytes: 12 },
+        ];
+        messages.loadReplyContext.mockResolvedValue({
+            ...context,
+            triggering: { ...context.triggering, attachments },
+            recent: [{ ...context.recent[0], attachments }],
+        });
+
+        await config.run(payload);
+
+        const [brief] = runner.execute.mock.calls[0];
+        expect(brief.attachedFiles).toEqual(attachments);
+        expect(brief.conversationContext[0].files).toEqual(attachments);
+        expect(brief.immediateInput).toBe('draft the plan');
+    });
+
     it('records nothing when the run produced no reply', async () => {
         runner.execute.mockResolvedValue({ status: 'dispatched', outcome: { replyBody: '   ' } });
         await config.run(payload);
@@ -219,6 +238,42 @@ describe('agentConversationReplyTask', () => {
         });
         expect(messages.appendAgentMessage).not.toHaveBeenCalled();
         expect(result).toMatchObject({ status: 'budget-blocked', runId: RUN_ID });
+    });
+
+    it('names the account-wide cap, not the Agent, when that is what refused the reply', async () => {
+        runner.execute.mockResolvedValue({
+            status: 'budget-blocked',
+            budgetCheck: { allowed: false, reason: 'over-cap', scope: 'account' },
+        });
+
+        await config.run(payload);
+
+        expect(messages.markReplyRefused).toHaveBeenCalledWith({
+            conversationId: CONVERSATION_ID,
+            messageId: MESSAGE_ID,
+            failureCode: 'account_budget_exceeded',
+        });
+    });
+
+    it.each([
+        ['global', 'work_budget_exceeded'],
+        ['plugin', 'work_budget_exceeded'],
+        ['account', 'account_budget_exceeded'],
+    ])('names the cap when one of scope %s refused the model call', async (scope, failureCode) => {
+        runner.execute.mockResolvedValue({
+            status: 'dispatch-failed',
+            finalizeResult: { status: 'failed' },
+            budgetCheck: { allowed: true },
+            budgetStop: { scope, workId: 'work-1' },
+        });
+
+        await config.run(payload);
+
+        expect(messages.markReplyRefused).toHaveBeenCalledWith({
+            conversationId: CONVERSATION_ID,
+            messageId: MESSAGE_ID,
+            failureCode,
+        });
     });
 
     it('surfaces a reply whose model call failed on the person’s message so it can be retried', async () => {

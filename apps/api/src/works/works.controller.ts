@@ -10,6 +10,7 @@ import {
     Inject,
     NotFoundException,
     Param,
+    ParseUUIDPipe,
     Patch,
     Post,
     Put,
@@ -62,6 +63,8 @@ import {
     UpdateItemDto,
     CheckItemHealthDto,
     CheckItemHealthResponseDto,
+    FillItemRelationsDto,
+    toRelationsFillSelection,
     ItemExportService,
     ItemImportService,
     ItemImportExecutorService,
@@ -76,13 +79,19 @@ import {
     type ImportResult,
     type ExecuteImportResult,
 } from '@ever-works/agent/items-generator';
-import { BulkCaptureImagesDto, BulkCaptureImagesResponseDto } from '@ever-works/agent/services';
+import {
+    BulkCaptureImagesDto,
+    BulkCaptureImagesResponseDto,
+    describeCapturedPictures,
+    type ItemPicturesCaptureStarted,
+} from '@ever-works/agent/services';
 import {
     WorkDetailService,
     WorkGenerationService,
     WorkLifecycleService,
     WorkQueryService,
     WorkScheduleService,
+    type ScheduledRunSkip,
     WorkImportService,
     RepositoryManagementService,
     RepositoryStatus,
@@ -93,6 +102,8 @@ import {
     GeneratorFormSchemaService,
     ItemHealthService,
     ItemSourceValidationSchedulerService,
+    ItemRelationsFillService,
+    ItemPicturesCaptureService,
     type SourceValidationSettingsDto,
     PlatformSyncSecretService,
     WorkSourceRepositoryRefreshService,
@@ -139,7 +150,7 @@ import { fleetRunOrganizationPin } from '../auth/fleet-run-scope';
 import { ZeroFrictionFunnelService } from '@ever-works/agent/services';
 import { ZERO_FRICTION_FUNNEL_EVENTS } from '@ever-works/contracts/telemetry';
 import { buildSelectedProviders } from '@ever-works/plugin';
-import { GenerateStatusType } from '@ever-works/contracts/api';
+import { GenerateStatusType, type FillItemRelationsResponseDto } from '@ever-works/contracts/api';
 
 /**
  * The wording of the Generate form's provider refusal
@@ -148,15 +159,46 @@ import { GenerateStatusType } from '@ever-works/contracts/api';
  */
 const QUICK_CREATE_PROVIDER_GATE_MESSAGE = 'One or more selected providers are not available.';
 
+/** A second request of a quick create whose Work is still being made. */
+const QUICK_CREATE_RUNNING_CODE = 'quick_create_running';
+
+/** The lock is renewed while the start runs. A server that stopped holds it no longer than this. */
+const QUICK_CREATE_LOCK_MS = 90_000;
+
+/** A Git provider can make a request wait for up to an hour. The person may try again before that. */
+const QUICK_CREATE_LONGEST_MS = 10 * 60_000;
+
+interface QuickCreateAnswer {
+    status: 'pending';
+    work: { id: string; slug: string; name: string };
+    generation: { historyId: string; message: string };
+    files?: StartFilesAnswer;
+}
+
 /**
  * Whether a quick-create retry of the same funnel may reuse an earlier Work
- * with this generation status: one whose generation never started (no status)
- * or ended without content being generated (error, cancelled).
+ * with this generation status: one whose generation never started (no status),
+ * still prepares its start, or ended without content being generated (error,
+ * cancelled).
  */
-function isQuickCreateRetryTarget(status: string | null | undefined): boolean {
-    return (
-        !status || status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED
-    );
+function isQuickCreateRetryTarget(generateStatus: GenerateStatus | null | undefined): boolean {
+    const status = generateStatus?.status;
+    const hasEndedWithoutContent =
+        status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED;
+    return !status || hasEndedWithoutContent || Boolean(generateStatus?.preparing);
+}
+
+/**
+ * Whether a quick-create asks again for the start that is running now: the browser never got the
+ * answer (a lost connection, a reload) and sends the same request once more.
+ */
+function isRunningQuickCreate(
+    earlier: { name: string; generateStatus?: GenerateStatus | null },
+    requestedName: string,
+): boolean {
+    const { status, preparing } = earlier.generateStatus ?? {};
+    const isGenerating = status === GenerateStatusType.GENERATING && !preparing;
+    return isGenerating && earlier.name === requestedName;
 }
 // EW-P2-4 — validates the works-list `kind` filter.
 import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
@@ -164,22 +206,33 @@ import { trustedClientIp } from '../config/trust-proxy';
 import { ThrottleRefusal } from '../config/throttle-refusal';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { GenerateWorkDetailDto } from './dto/generate-detail.dto';
+import { nonSessionKbReviewState } from './kb-write-review';
 import { MarketplaceInstallClaimService } from './marketplace-install-claim.service';
+import {
+    StartFilesService,
+    type StartFilesAnswer,
+    type StartFilesOutcome,
+} from './start-files.service';
 import { GenerateManualComparisonDto } from './dto/generate-manual-comparison.dto';
-import { CACHE_MANAGER, Cache, CacheEntryRepository } from '@ever-works/agent/cache';
+import {
+    CACHE_MANAGER,
+    Cache,
+    CacheEntryRepository,
+    DistributedTaskLockService,
+} from '@ever-works/agent/cache';
 import { UpdateWorkScheduleDto, UpdateSourceValidationDto } from '@ever-works/agent/dto';
 import { WorkScheduleStatus } from '@ever-works/agent/entities';
 import { SubscriptionService } from '@ever-works/agent/subscriptions';
 import { ActivityLogService, workDeletedActivity } from '@ever-works/agent/activity-log';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
-import type { User } from '@ever-works/agent/entities';
+import type { GenerateStatus, User } from '@ever-works/agent/entities';
 import {
-    WORK_CACHE_TTL_MS,
     getWorkCategoriesTagsCacheKey,
     getWorkConfigCacheKey,
     getWorkCountCacheKey,
     getWorkItemsCacheKey,
 } from './work-cache.constants';
+import { askForFreshReads, readWorkThroughCache } from './work-read-cache';
 
 /**
  * Body shape for `POST /api/works/:id/import-items` (Phase 3 execute).
@@ -240,6 +293,17 @@ type DownloadResponse = {
     send(body: string | Buffer): void;
 };
 
+/** The one call a route makes when its answer decides the status. */
+type StatusResponse = { status(code: number): unknown };
+
+/** On the routes that change or delete a category, tag or collection by its id. */
+const CURRENT_NAME_QUERY = {
+    name: 'currentName',
+    required: false,
+    description:
+        'The name it has now. Needed when several share the id, which happens to names without Latin letters. Use `-` in the path for an empty id.',
+};
+
 /**
  * Kinds whose website is generated from a website template (a data repository
  * plus a website repository): the kinds the Create-Work template picker
@@ -291,10 +355,66 @@ export class WorksController {
         @Optional() private readonly installClaims?: MarketplaceInstallClaimService,
         // Appended LAST and optional for the same reason: absent, the refresh route answers 503.
         @Optional() private readonly sourceRefresh?: WorkSourceRepositoryRefreshService,
+        // Appended LAST and optional for the same reason: absent, the relations fill route answers 503.
+        @Optional() private readonly relationsFill?: ItemRelationsFillService,
+        // Appended LAST and optional for the same reason: absent, a start leaves its files.
+        @Optional() private readonly startFiles?: StartFilesService,
+        // Appended LAST and optional for the same reason: absent, a start does not wait for another.
+        @Optional() private readonly startLocks?: DistributedTaskLockService,
+        // Appended LAST and optional for the same reason: absent, only the capture the caller
+        // waits for is there, and one asked for in the background answers 503.
+        @Optional() private readonly picturesCapture?: ItemPicturesCaptureService,
     ) {}
 
     private async invalidateWorkCaches(workId: string): Promise<void> {
         await this.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike(workId);
+    }
+
+    /**
+     * Runs a save. Afterwards the cached reads of the Work are cleared, or read again when the save
+     * failed: the data repository can hold the change by then, while a later step was refused.
+     */
+    private async saveAndInvalidate<T>(
+        workId: string,
+        userId: string,
+        save: () => Promise<T>,
+    ): Promise<T> {
+        let result: T;
+        try {
+            result = await save();
+        } catch (error) {
+            await this.readAgainAfterFailedSave(workId, userId);
+            throw error;
+        }
+        await this.invalidateWorkCaches(workId);
+        return result;
+    }
+
+    /**
+     * The save may have failed before it checked who asks, so only a Work this person can edit is
+     * read again. The caller hears about the failed save only.
+     */
+    private async readAgainAfterFailedSave(workId: string, userId: string): Promise<void> {
+        try {
+            await this.workOwnershipService.ensureCanEdit(workId, userId);
+            await askForFreshReads(this.cacheManager, workId);
+        } catch (error) {
+            this.logger.debug(`Cached reads of a Work kept after a failed save: ${error}`);
+        }
+    }
+
+    private async readWork<T extends object>(
+        workId: string,
+        userId: string,
+        cacheKey: string,
+        read: (user: User) => Promise<T>,
+    ): Promise<T> {
+        return readWorkThroughCache<T>(this.cacheManager, {
+            workId,
+            cacheKey,
+            read: async () => read(await this.authService.getUser(userId)),
+            ensureCanView: () => this.workOwnershipService.ensureCanView(workId, userId),
+        });
     }
 
     @Get('works')
@@ -312,7 +432,17 @@ export class WorksController {
         description:
             'Only Works of this kind (exact persisted kind, e.g. `project`). An unknown kind answers 400.',
     })
-    @ApiResponse({ status: 200, description: 'List of works' })
+    @ApiQuery({
+        name: 'organizationId',
+        required: false,
+        description:
+            'Only the Works of this Organization, among the ones you may open. Anything but an id answers 400.',
+    })
+    @ApiResponse({
+        status: 200,
+        description:
+            'List of works, each with the full names of its repositories (`repositoryNames`)',
+    })
     async getWorks(
         @CurrentUser() auth: AuthenticatedUser,
         @Query('limit') limit?: string,
@@ -322,6 +452,7 @@ export class WorksController {
         @Query('kind') kind?: string,
         // Appended LAST so positional callers (specs) keep their meaning.
         @Req() req?: MachinePrincipalRequest,
+        @Query('organizationId', new ParseUUIDPipe({ optional: true })) organizationId?: string,
     ) {
         const kindFilter = kind?.trim().toLowerCase() || undefined;
         if (kindFilter && !(WORK_KINDS as readonly string[]).includes(kindFilter)) {
@@ -345,6 +476,8 @@ export class WorksController {
                 offset: parsedOffset && !isNaN(parsedOffset) ? parsedOffset : undefined,
                 search: search || undefined,
                 kind: kindFilter,
+                ...(organizationId && { organizationId }),
+                // The pin of a run token wins over what its request asks for.
                 ...(pin ? { organizationId: pin.organizationId } : {}),
             },
             user,
@@ -505,7 +638,11 @@ export class WorksController {
         description:
             'Invalid input data, or a refused captcha with `code` as on `POST /api/auth/anonymous`',
     })
-    @ApiResponse({ status: 409, description: 'Slug already taken' })
+    @ApiResponse({
+        status: 409,
+        description:
+            'Slug already taken, or `code: "quick_create_running"`: a start with this `correlationId` is creating its Work right now',
+    })
     @ApiResponse({
         status: 429,
         description:
@@ -515,11 +652,7 @@ export class WorksController {
         @CurrentUser() auth: AuthenticatedUser,
         @Body() dto: QuickCreateWorkDto,
         @Req() req?: { ip?: string; headers?: Record<string, string | string[] | undefined> },
-    ): Promise<{
-        status: 'pending';
-        work: { id: string; slug: string; name: string };
-        generation: { historyId: string; message: string };
-    }> {
+    ): Promise<QuickCreateAnswer> {
         // EW-617 G7: captcha gate. No-ops in dev when CAPTCHA_PROVIDER is unset.
         if (this.captchaVerifier.isEnabled()) {
             const ipAddress = trustedClientIp(req ?? {});
@@ -550,20 +683,65 @@ export class WorksController {
             await this.assertQuickCreateRequiredProviders(gateSelection.providers, user.id);
         }
 
+        return this.quickCreateInItsTurn(dto, user, auth);
+    }
+
+    /**
+     * Creating a Work takes up to a minute, and only then can a repeated start find it. A second
+     * request of the same start (a reload, another tab) is therefore refused until the first is
+     * through, instead of creating a second Work and a second repository.
+     */
+    private async quickCreateInItsTurn(
+        dto: QuickCreateWorkDto,
+        user: User,
+        auth: AuthenticatedUser,
+    ): Promise<QuickCreateAnswer> {
+        const start = () => this.startQuickCreate(dto, user, auth);
+        if (!dto.correlationId || !this.startLocks) return start();
+
+        const { result } = await this.startLocks.runExclusive(
+            `quick-create:${user.id}:${dto.correlationId}`,
+            start,
+            { ttlMs: QUICK_CREATE_LOCK_MS, maxLifetimeMs: QUICK_CREATE_LONGEST_MS },
+        );
+        if (!result) {
+            throw new ConflictException({
+                status: 'error',
+                code: QUICK_CREATE_RUNNING_CODE,
+                message: 'This Work is being created right now.',
+            });
+        }
+        return result;
+    }
+
+    private async startQuickCreate(
+        dto: QuickCreateWorkDto,
+        user: User,
+        auth: AuthenticatedUser,
+    ): Promise<QuickCreateAnswer> {
         // 0b. A retry of the same funnel — another "Generate now" click after a
         //    start was refused or a run failed — reuses the Work that funnel
         //    already created. Every click sends a fresh slug, so creating again
         //    left one more Work AND one more managed repository behind per
         //    click, and after three the visitor hit the Ever Works Deploy quota
         //    (3 active Works) and could not go on. Reused: a Work whose
-        //    generation never started (a refused start sets no status) or
-        //    ended in error / was cancelled. Not reused: one generating now or
-        //    already generated — a new Work is a new request.
+        //    generation never started (a refused start sets no status), still
+        //    prepares its start (the answer is then a 409, or the next start
+        //    when that server stopped), or ended in error / was cancelled.
+        //    Not reused: one already generated, or generating under another
+        //    name — a new Work is a new request.
         const earlier = dto.correlationId
             ? await this.workRepository.findLatestByUserAndCorrelationId(user.id, dto.correlationId)
             : null;
+        if (earlier && isRunningQuickCreate(earlier, dto.name)) {
+            return {
+                status: 'pending',
+                work: { id: earlier.id, slug: earlier.slug, name: earlier.name },
+                generation: { historyId: '', message: 'Generation is already running' },
+            };
+        }
         let work: { id: string; slug: string; name: string };
-        if (earlier && isQuickCreateRetryTarget(earlier.generateStatus?.status)) {
+        if (earlier && isQuickCreateRetryTarget(earlier.generateStatus)) {
             work = earlier;
         } else {
             work = await this.createQuickCreateWork(dto, user);
@@ -591,6 +769,10 @@ export class WorksController {
             generatorDto.providers = selection.providers;
             generatorDto.pluginConfig = selection.pluginConfig;
         }
+        const files = await this.addStartFiles(work.id, auth, dto.filesNote);
+        if (files) {
+            generatorDto._knowledgeDocumentIds = files.documentIds;
+        }
         const generation = await this.workGenerationService.generateItems(
             work.id,
             generatorDto,
@@ -605,7 +787,18 @@ export class WorksController {
                 historyId: generation.historyId ?? '',
                 message: generation.message ?? 'Generation started',
             },
+            ...(files ? { files: files.answer } : {}),
         };
+    }
+
+    private async addStartFiles(
+        workId: string,
+        auth: AuthenticatedUser,
+        filesNote: string | undefined,
+    ): Promise<StartFilesOutcome | undefined> {
+        if (!this.startFiles || !filesNote) return undefined;
+        const target = { workId, userId: auth.userId, ...nonSessionKbReviewState(auth) };
+        return this.startFiles.addTo(target, filesNote);
     }
 
     /**
@@ -759,7 +952,10 @@ export class WorksController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({ summary: 'Get work', description: 'Get a specific work by ID' })
     @ApiParam({ name: 'id', description: 'Work ID' })
-    @ApiResponse({ status: 200, description: 'Work details' })
+    @ApiResponse({
+        status: 200,
+        description: 'Work details, with the full names of its repositories (`repositoryNames`)',
+    })
     @ApiResponse({ status: 404, description: 'Work not found' })
     async getWork(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const user = await this.authService.getUser(auth.userId);
@@ -952,13 +1148,8 @@ export class WorksController {
     async getWorkItems(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkItemsCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workItems(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workItems(id, user),
         );
     }
 
@@ -1013,7 +1204,12 @@ export class WorksController {
         }
         const itemsResult = await this.workQueryService.workItems(id, user);
         const items = itemsResult.items ?? [];
-        const payload = await this.itemExportService.exportItems(items, format as ExportFormat);
+        const { work } = await this.workOwnershipService.ensureCanView(id, user.id);
+        const payload = await this.itemExportService.exportItems(
+            items,
+            format as ExportFormat,
+            work.kind,
+        );
         res.setHeader('Content-Type', payload.contentType);
         res.setHeader('Content-Disposition', `attachment; filename="${payload.filename}"`);
         res.send(payload.data);
@@ -1082,7 +1278,11 @@ export class WorksController {
                 message: 'Item import is not enabled for this directory',
             });
         }
-        const payload = await this.itemExportService.generateSample(format as ExportFormat);
+        const { work } = await this.workOwnershipService.ensureCanView(id, user.id);
+        const payload = await this.itemExportService.generateSample(
+            format as ExportFormat,
+            work.kind,
+        );
         res.setHeader('Content-Type', payload.contentType);
         res.setHeader('Content-Disposition', `attachment; filename="${payload.filename}"`);
         res.send(payload.data);
@@ -1168,10 +1368,12 @@ export class WorksController {
         const itemsResult = await this.workQueryService.workItems(id, user);
         const existingItems = (itemsResult.items ?? []).map((item) => ({
             slug: item.slug,
+            name: item.name,
             source_url: item.source_url,
         }));
 
-        return this.itemImportService.validateRows(parsed, mapping, existingItems);
+        const { work } = await this.workOwnershipService.ensureCanView(id, user.id);
+        return this.itemImportService.validateRows(parsed, mapping, existingItems, work.kind);
     }
 
     @Post('works/:id/import-items')
@@ -1227,13 +1429,13 @@ export class WorksController {
         }
         const { work } = await this.workOwnershipService.ensureCanEdit(id, user.id);
 
-        const result = await this.itemImportExecutor.executeImport(work, user, {
-            rows: body.rows,
-            duplicate_strategy: duplicateStrategy,
-            default_status: defaultStatus,
-        });
-
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.itemImportExecutor.executeImport(work, user, {
+                rows: body.rows,
+                duplicate_strategy: duplicateStrategy,
+                default_status: defaultStatus,
+            }),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1258,13 +1460,8 @@ export class WorksController {
     async getWorkConfig(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkConfigCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workConfig(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workConfig(id, user),
         );
     }
 
@@ -1283,8 +1480,9 @@ export class WorksController {
         @Body() dto: UpdateWebsiteSettingsDto,
     ) {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.workQueryService.updateWebsiteSettings(id, user, dto);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workQueryService.updateWebsiteSettings(id, user, dto),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1303,13 +1501,8 @@ export class WorksController {
     async getWorkStatus(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkCountCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workCount(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workCount(id, user),
         );
     }
 
@@ -1324,13 +1517,8 @@ export class WorksController {
     async getWorkCategoriesTags(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkCategoriesTagsCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workCategoriesTags(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workCategoriesTags(id, user),
         );
     }
 
@@ -1492,6 +1680,14 @@ export class WorksController {
     ): Promise<ItemsGeneratorResponseDto> {
         const user = await this.authService.getUser(auth.userId);
 
+        // After the start, as in `generateItems`: a refused start records no run.
+        const started = await this.workGenerationService.updateItemsGenerator({
+            workId: id,
+            updateDto: updateItemsGeneratorDto,
+            user,
+            awaitCompletion: false,
+        });
+
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1503,12 +1699,7 @@ export class WorksController {
             })
             .catch(() => {});
 
-        return this.workGenerationService.updateItemsGenerator({
-            workId: id,
-            updateDto: updateItemsGeneratorDto,
-            user,
-            awaitCompletion: false,
-        });
+        return started;
     }
 
     @Post('works/:id/cancel-generation')
@@ -1562,14 +1753,20 @@ export class WorksController {
         const user = await this.authService.getUser(auth.userId);
         const schedule = await this.workScheduleService.updateSchedule(id, updateScheduleDto, user);
 
+        let skippedRun: ScheduledRunSkip | null = null;
         if (updateScheduleDto.runImmediately && schedule.status === WorkScheduleStatus.ACTIVE) {
             const scheduleEntity = await this.workScheduleService.getScheduleEntity(id, user);
-            void this.workGenerationService.runScheduledUpdate(scheduleEntity).catch((error) => {
-                this.logger.error(
-                    `Failed to start immediate scheduled update for work ${id}`,
-                    error instanceof Error ? error.stack : String(error),
-                );
-            });
+            skippedRun = await this.workGenerationService.skipOfManualRun(scheduleEntity);
+            if (!skippedRun) {
+                void this.workGenerationService
+                    .runScheduledUpdate(scheduleEntity)
+                    .catch((error) => {
+                        this.logger.error(
+                            `Failed to start immediate scheduled update for work ${id}`,
+                            error instanceof Error ? error.stack : String(error),
+                        );
+                    });
+            }
         }
 
         this.activityLogService
@@ -1582,6 +1779,23 @@ export class WorksController {
                 summary: `Updated schedule`,
             })
             .catch(() => {});
+
+        if (skippedRun) {
+            // The plan paused it after it was saved, so what was saved is no longer true.
+            const isPausedNow = skippedRun.reason === 'plan';
+            const current = isPausedNow
+                ? await this.workScheduleService.getSchedule(id, user)
+                : { schedule };
+            return {
+                status: 'success',
+                schedule: current.schedule,
+                run: {
+                    status: 'skipped',
+                    reason: skippedRun.reason,
+                    message: skippedRun.message,
+                },
+            };
+        }
 
         return {
             status: 'success',
@@ -1622,10 +1836,11 @@ export class WorksController {
     @HttpCode(HttpStatus.ACCEPTED)
     @ApiOperation({
         summary: 'Run scheduled update',
-        description: 'Manually trigger a scheduled update now',
+        description:
+            'Manually trigger a scheduled update now. `status` is `pending` when the update starts. It is `skipped` when nothing starts, with a `reason`: `work_paused`, `plan` (the plan no longer covers the schedule, which is paused now) or `account_cap`.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
-    @ApiResponse({ status: 202, description: 'Scheduled update triggered' })
+    @ApiResponse({ status: 202, description: 'Scheduled update triggered, or skipped' })
     @ApiResponse({ status: 400, description: 'Schedule must be active to run' })
     async runScheduledUpdate(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const user = await this.authService.getUser(auth.userId);
@@ -1636,6 +1851,29 @@ export class WorksController {
                 status: 'error',
                 message: 'Schedule must be active to run',
             });
+        }
+
+        const slug = schedule.work?.slug ?? id;
+        const skippedRun = await this.workGenerationService.skipOfManualRun(schedule);
+        if (skippedRun) {
+            this.activityLogService
+                .log({
+                    userId: auth.userId,
+                    workId: id,
+                    actionType: ActivityActionType.SCHEDULE_EXECUTED,
+                    action: 'schedule.not_started',
+                    status: ActivityStatus.CANCELLED,
+                    summary: `Scheduled update: ${skippedRun.message}`,
+                    details: { reason: skippedRun.reason },
+                })
+                .catch(() => {});
+
+            return {
+                status: 'skipped',
+                reason: skippedRun.reason,
+                slug,
+                message: skippedRun.message,
+            };
         }
 
         this.activityLogService
@@ -1658,14 +1896,18 @@ export class WorksController {
 
         return {
             status: 'pending',
-            slug: schedule.work?.slug ?? id,
+            slug,
             message: 'Scheduled update started',
         };
     }
 
     @Post('works/:id/submit-item')
     @HttpCode(HttpStatus.OK)
-    @ApiOperation({ summary: 'Submit item', description: 'Add a single item to a work' })
+    @ApiOperation({
+        summary: 'Submit item',
+        description:
+            'Add a single item to a work. A post of a blog, a page of a website and an article of a knowledge base can leave out `source_url`: it then links to its own page on the site, for example `/blog/weekly-notes`. Every other Work needs the `source_url`. A product of a store can have a `price`, for example `$24.00`. A new item never replaces another one: when its slug is taken it gets the next free one, for example `atlas-2`. The same name with the same `source_url` is the same item and is written again. To change the name or the `source_url` of an item, send it again with its `slug` and `replace_existing: true`. What you leave out (tags, price, brand, images, order, featured, the article) stays as it is, and so do the fields this route does not take, such as the collection. An empty list (`tags: []`) removes the tags or the images, and `null` removes the value of a field you can leave out.',
+    })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item submitted successfully' })
     async submitItem(
@@ -1674,8 +1916,9 @@ export class WorksController {
         @Body() submitItemDto: SubmitItemDto,
     ): Promise<SubmitItemResponseDto> {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.workGenerationService.submitItem(id, submitItemDto, user);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workGenerationService.submitItem(id, submitItemDto, user),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1700,8 +1943,9 @@ export class WorksController {
         @Body() removeItemDto: RemoveItemDto,
     ): Promise<RemoveItemResponseDto> {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.workGenerationService.removeItem(id, removeItemDto, user);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workGenerationService.removeItem(id, removeItemDto, user),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1719,7 +1963,8 @@ export class WorksController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
         summary: 'Update item',
-        description: 'Update item metadata (featured status, display order)',
+        description:
+            'Change an item that exists: its name, description, categories, link, brand, images, tags, page text, featured status or display order. What is left out stays as it is.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item updated successfully' })
@@ -1729,8 +1974,9 @@ export class WorksController {
         @Body() updateItemDto: UpdateItemDto,
     ) {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.workGenerationService.updateItemMetadata(id, updateItemDto, user);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workGenerationService.updateItemMetadata(id, updateItemDto, user),
+        );
 
         this.activityLogService
             .log({
@@ -1744,6 +1990,9 @@ export class WorksController {
                     itemSlug: updateItemDto.item_slug,
                     featured: updateItemDto.featured,
                     order: updateItemDto.order,
+                    tags: updateItemDto.tags,
+                    name: updateItemDto.name,
+                    categories: updateItemDto.categories,
                 },
             })
             .catch(() => {});
@@ -1765,12 +2014,9 @@ export class WorksController {
         @Body() checkItemHealthDto: CheckItemHealthDto,
     ): Promise<CheckItemHealthResponseDto> {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.itemHealthService.checkItem(
-            id,
-            checkItemHealthDto.item_slug,
-            user,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.itemHealthService.checkItem(id, checkItemHealthDto.item_slug, user),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -1790,6 +2036,36 @@ export class WorksController {
             .catch(() => {});
 
         return result;
+    }
+
+    @Post('works/:id/fill-relations')
+    @HttpCode(HttpStatus.ACCEPTED)
+    @ApiOperation({
+        summary: 'Fill item relations',
+        description:
+            "Reads each selected item's own page and adds the links to other products that page states (alternative to, integrates with, built on, ...) to the item's YAML, without regenerating the item. Relations an item has stay as written; at most 20 per item. Runs in the background: the Work's activity log records the result. Owner / editor only.",
+    })
+    @ApiParam({ name: 'id', description: 'Work ID' })
+    @ApiResponse({ status: 202, description: '`{ status: "started", message }`' })
+    @ApiResponse({
+        status: 400,
+        description: 'A Repository or App Work, or no AI provider is available',
+    })
+    @ApiResponse({
+        status: 409,
+        description: 'The Work is generating, or its relations are already being filled',
+    })
+    @ApiResponse({ status: 503, description: 'The relations fill is not available on this server' })
+    async fillItemRelations(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id') id: string,
+        @Body() dto: FillItemRelationsDto,
+    ): Promise<FillItemRelationsResponseDto> {
+        if (!this.relationsFill) {
+            throw new ServiceUnavailableException('Filling item relations is not available.');
+        }
+        const user = await this.authService.getUser(auth.userId);
+        return this.relationsFill.start(id, user, toRelationsFillSelection(dto));
     }
 
     @Get('works/:id/source-validation')
@@ -1858,14 +2134,46 @@ export class WorksController {
 
     @Post('works/:id/bulk-capture-images')
     @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Capture item images',
+        description:
+            "Takes a screenshot of the source page of each selected item and saves it on the item. `mode` is `missing` (only items without an image) or `all` (the new image goes in front of the ones an item has); `itemSlugs` narrows it. With `background: true` the answer comes at once with 202 and the Work's activity log records the result. Owner / editor only.",
+    })
+    @ApiParam({ name: 'id', description: 'Work ID' })
+    @ApiResponse({ status: 200, description: 'The result per item, with `savedCount`' })
+    @ApiResponse({
+        status: 202,
+        description: 'With `background: true`: `{ status: "started", message }`',
+    })
+    @ApiResponse({
+        status: 400,
+        description:
+            'A Repository or App Work, or, with `background: true`, no screenshot plugin is on',
+    })
+    @ApiResponse({
+        status: 409,
+        description:
+            'With `background: true`: the Work is generating, or its images are already being captured',
+    })
     async bulkCaptureImages(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Body() dto: BulkCaptureImagesDto,
-    ): Promise<BulkCaptureImagesResponseDto> {
+        @Res({ passthrough: true }) res?: StatusResponse,
+    ): Promise<BulkCaptureImagesResponseDto | ItemPicturesCaptureStarted> {
         const user = await this.authService.getUser(auth.userId);
+        if (dto?.background === true) {
+            const started = await this.startPicturesCapture(id, dto, user);
+            res?.status(HttpStatus.ACCEPTED);
+            return started;
+        }
 
         const result = await this.workGenerationService.bulkCaptureImages(id, dto, user);
+        // Nothing to clear and nothing to tell when no image was saved.
+        if (!result.savedCount) {
+            return result;
+        }
+        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -1874,11 +2182,24 @@ export class WorksController {
                 actionType: ActivityActionType.ITEM_UPDATED,
                 action: 'items.images_captured',
                 status: ActivityStatus.COMPLETED,
-                summary: `Captured item images`,
+                summary: describeCapturedPictures(result),
             })
             .catch(() => {});
 
         return result;
+    }
+
+    private startPicturesCapture(
+        workId: string,
+        dto: BulkCaptureImagesDto,
+        user: User,
+    ): Promise<ItemPicturesCaptureStarted> {
+        if (!this.picturesCapture) {
+            throw new ServiceUnavailableException(
+                'Capturing item images in the background is not available.',
+            );
+        }
+        return this.picturesCapture.start(workId, user, dto);
     }
 
     @Put('works/:id/domain-type')
@@ -2274,8 +2595,9 @@ export class WorksController {
         @Param('id') id: string,
         @Body() dto: CreateCategoryDto,
     ) {
-        const result = await this.workTaxonomyService.createCategory(id, dto, auth.userId);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.createCategory(id, dto, auth.userId),
+        );
 
         this.activityLogService
             .log({
@@ -2293,19 +2615,17 @@ export class WorksController {
 
     @Put('works/:id/categories/:categoryId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async updateCategory(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('categoryId') categoryId: string,
         @Body() dto: UpdateCategoryDto,
+        @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.updateCategory(
-            id,
-            categoryId,
-            dto,
-            auth.userId,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.updateCategory(id, categoryId, dto, auth.userId, currentName),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2324,13 +2644,16 @@ export class WorksController {
 
     @Delete('works/:id/categories/:categoryId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async deleteCategory(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('categoryId') categoryId: string,
+        @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.deleteCategory(id, categoryId, auth.userId);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.deleteCategory(id, categoryId, auth.userId, currentName),
+        );
 
         this.activityLogService
             .log({
@@ -2355,8 +2678,9 @@ export class WorksController {
         @Param('id') id: string,
         @Body() dto: CreateTagDto,
     ) {
-        const result = await this.workTaxonomyService.createTag(id, dto, auth.userId);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.createTag(id, dto, auth.userId),
+        );
 
         this.activityLogService
             .log({
@@ -2374,14 +2698,17 @@ export class WorksController {
 
     @Put('works/:id/tags/:tagId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async updateTag(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('tagId') tagId: string,
         @Body() dto: UpdateTagDto,
+        @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.updateTag(id, tagId, dto, auth.userId);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.updateTag(id, tagId, dto, auth.userId, currentName),
+        );
 
         this.activityLogService
             .log({
@@ -2400,13 +2727,16 @@ export class WorksController {
 
     @Delete('works/:id/tags/:tagId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async deleteTag(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('tagId') tagId: string,
+        @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.deleteTag(id, tagId, auth.userId);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.deleteTag(id, tagId, auth.userId, currentName),
+        );
 
         this.activityLogService
             .log({
@@ -2430,8 +2760,9 @@ export class WorksController {
         @Param('id') id: string,
         @Body() dto: CreateCollectionDto,
     ) {
-        const result = await this.workTaxonomyService.createCollection(id, dto, auth.userId);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.createCollection(id, dto, auth.userId),
+        );
 
         this.activityLogService
             .log({
@@ -2449,19 +2780,23 @@ export class WorksController {
 
     @Put('works/:id/collections/:collectionId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async updateCollection(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('collectionId') collectionId: string,
         @Body() dto: UpdateCollectionDto,
+        @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.updateCollection(
-            id,
-            collectionId,
-            dto,
-            auth.userId,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.updateCollection(
+                id,
+                collectionId,
+                dto,
+                auth.userId,
+                currentName,
+            ),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2480,17 +2815,16 @@ export class WorksController {
 
     @Delete('works/:id/collections/:collectionId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async deleteCollection(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('collectionId') collectionId: string,
+        @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.deleteCollection(
-            id,
-            collectionId,
-            auth.userId,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.deleteCollection(id, collectionId, auth.userId, currentName),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2505,6 +2839,25 @@ export class WorksController {
             .catch(() => {});
 
         return result;
+    }
+
+    @Get('works/:id/community-prs/status')
+    @ApiOperation({
+        summary: 'Read the state of community PR processing',
+        description:
+            'When the open pull requests of a work were last looked at, how many items were added so far, what stopped the last check, and whether this installation adds items automatically.',
+    })
+    @ApiParam({ name: 'id', description: 'Work ID' })
+    @ApiResponse({ status: 200, description: 'State of community PR processing' })
+    async getCommunityPrStatus(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
+        const user = await this.authService.getUser(auth.userId);
+        await this.workQueryService.getWork(id, user);
+
+        const work = await this.workRepository.findById(id);
+        if (!work) {
+            throw new NotFoundException('Work not found');
+        }
+        return this.communityPrProcessorService.statusOf(work);
     }
 
     @Post('works/:id/process-community-prs')
@@ -2530,8 +2883,9 @@ export class WorksController {
             throw new BadRequestException('Community PR processing is not enabled for this work.');
         }
 
-        const itemsAdded = await this.communityPrProcessorService.processWork(work);
-        await this.invalidateWorkCaches(id);
+        const itemsAdded = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.communityPrProcessorService.processWork(work),
+        );
 
         this.activityLogService
             .log({
@@ -2634,8 +2988,9 @@ export class WorksController {
         const user = await this.authService.getUser(auth.userId);
         await this.workOwnershipService.ensureCanEdit(id, user.id);
 
-        const result = await this.comparisonGenerationService.generateNextComparison(id, user.id);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.comparisonGenerationService.generateNextComparison(id, user.id),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -2674,13 +3029,14 @@ export class WorksController {
             throw new BadRequestException('Cannot compare an item with itself');
         }
 
-        const result = await this.comparisonGenerationService.generateManualComparison(
-            id,
-            user.id,
-            body.itemASlug,
-            body.itemBSlug,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.comparisonGenerationService.generateManualComparison(
+                id,
+                user.id,
+                body.itemASlug,
+                body.itemBSlug,
+            ),
         );
-        await this.invalidateWorkCaches(id);
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -2714,8 +3070,9 @@ export class WorksController {
         const user = await this.authService.getUser(auth.userId);
         await this.workOwnershipService.ensureCanEdit(id, user.id);
 
-        const result = await this.comparisonGenerationService.deleteComparison(id, user.id, slug);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.comparisonGenerationService.deleteComparison(id, user.id, slug),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,

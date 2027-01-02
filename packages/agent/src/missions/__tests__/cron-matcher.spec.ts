@@ -1,4 +1,4 @@
-import { matchesCron, parseCron } from '../cron-matcher';
+import { matchesCron, matchesParsedCron, matchesParsedCronDay, parseCron } from '../cron-matcher';
 
 /**
  * UTC date constructor shorthand. Cron matching is UTC-only by
@@ -154,6 +154,40 @@ describe('cron-matcher', () => {
             expect(matchesCron('0 9 * * FRI', utc('2026-05-08T09:00:00'))).toBe(true);
             // Saturday — does not fire.
             expect(matchesCron('0 9 * * FRI', utc('2026-05-02T09:00:00'))).toBe(false);
+        });
+    });
+
+    describe('an expression parsed once', () => {
+        const EXPRESSIONS = [
+            '0 9 1 * MON',
+            '0 9 * * FRI',
+            '*/15 9-17 * * 1-5',
+            '0 0 29 2 *',
+            '30 23 31 * *',
+        ];
+        const MOMENTS = [
+            '2026-05-01T09:00:00',
+            '2026-05-04T09:00:00',
+            '2026-05-08T09:45:00',
+            '2026-05-31T23:30:00',
+            '2028-02-29T00:00:00',
+            '2026-03-29T01:00:00',
+        ];
+
+        it.each(EXPRESSIONS)('matches the same moments as matchesCron for %s', (expression) => {
+            const parsed = parseCron(expression);
+            for (const moment of MOMENTS) {
+                const date = utc(moment);
+                expect(matchesParsedCron(parsed, date)).toBe(matchesCron(expression, date));
+            }
+        });
+
+        it('tells a day whose date fields fail, whatever the time', () => {
+            const parsed = parseCron('0 9 1 * MON');
+            // 2026-05-02 is neither the 1st nor a Monday.
+            expect(matchesParsedCronDay(parsed, utc('2026-05-02T09:00:00'))).toBe(false);
+            // 2026-05-04 is a Monday; the day can match even at a time that does not.
+            expect(matchesParsedCronDay(parsed, utc('2026-05-04T13:17:00'))).toBe(true);
         });
     });
 });

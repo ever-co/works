@@ -4,8 +4,9 @@ import {
     type AppSourceRelationSummary,
 } from '@/lib/works/app-source-relation';
 import { Work, workAPI, gitProvidersAPI, GitProviderConnectionInfo } from '@/lib/api';
-import { agentsAPI, type Agent } from '@/lib/api/agents';
-import { notFound } from 'next/navigation';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
+import type { Agent } from '@/lib/api/agents';
+import { listAgentsOfWork } from '@/lib/api/work-agents';
 import { WorkLayoutClient } from '@/components/works/detail/WorkLayoutClient';
 import type { AppRepositoryMode } from '@ever-works/contracts';
 import { getTranslations } from 'next-intl/server';
@@ -59,31 +60,18 @@ export default async function WorkLayout({ params, children }: LayoutParams) {
 
         if (work) {
             // Fetch connection info, provider list, and the Agents on this
-            // Work (header dropdown) in parallel. "On this Work" is two
-            // populations: Agents PINNED here by scope, and tenant-scoped
-            // Agents ASSIGNED here through their `targets`. The dropdown
-            // shows one merged list and tells them apart via
-            // `assignedAgentIds` (assignment is detachable, pinning is not).
-            const [connectionRes, providersRes, agentsRes, assignedRes] = await Promise.all([
+            // Work (header dropdown) in parallel. The dropdown shows one merged
+            // list and tells its two populations apart via `assignedAgentIds`
+            // (assignment is detachable, pinning is not).
+            const [connectionRes, providersRes, workAgents] = await Promise.all([
                 gitProvidersAPI.checkConnection(work.gitProvider).catch(() => null),
                 gitProvidersAPI.list().catch(() => null),
-                agentsAPI.list({ scope: 'work', workId: id, limit: 50 }).catch(() => null),
-                agentsAPI.list({ assignedWorkId: id, limit: 50 }).catch(() => null),
+                listAgentsOfWork(id),
             ]);
 
-            const pinned = agentsRes?.data ?? [];
-            const assigned = assignedRes?.data ?? [];
-            const pinnedIds = new Set(pinned.map((agent) => agent.id));
-            const assignedOnly = assigned.filter((agent) => !pinnedIds.has(agent.id));
-
-            agents = [...pinned, ...assignedOnly];
-            assignedAgentIds = assignedOnly.map((agent) => agent.id);
-            agentsTotal =
-                (agentsRes?.meta?.total ?? pinned.length) +
-                // Only the rows we actually merged in can be counted from the
-                // assigned page; a capped assigned fetch is reflected by the
-                // "+N more" row rather than a total the list can't back up.
-                assignedOnly.length;
+            agents = workAgents.agents;
+            agentsTotal = workAgents.total;
+            assignedAgentIds = workAgents.assignedAgentIds;
 
             oauthConnection = connectionRes;
 
@@ -113,7 +101,7 @@ export default async function WorkLayout({ params, children }: LayoutParams) {
         }
     } catch (error) {
         console.error('Failed to fetch Work:', error);
-        notFound();
+        notFoundOrThrow(error);
     }
 
     return (

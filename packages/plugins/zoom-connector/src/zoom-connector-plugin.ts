@@ -81,6 +81,22 @@ function truncateTranscript(text: string): string {
 	return text.length > ZOOM_TRANSCRIPT_MAX_CHARS ? text.slice(0, ZOOM_TRANSCRIPT_MAX_CHARS) : text;
 }
 
+/**
+ * Why Zoom refused a call. A refused sign-in carries the reason only in the body of its answer
+ * (`{ reason, error }`), which the client's own error message leaves out.
+ */
+function zoomErrorMessage(err: unknown): string {
+	const reason = (err as { response?: { data?: { reason?: unknown } } } | undefined)?.response?.data?.reason;
+	const hasReason = typeof reason === 'string' && reason.length > 0;
+	if (hasReason) {
+		return reason;
+	}
+	if (err instanceof Error) {
+		return err.message;
+	}
+	return String(err);
+}
+
 /** Date-only string (`yyyy-mm-dd`) the recordings list API expects. */
 function toDateOnly(iso: string): string {
 	return iso.slice(0, 10);
@@ -362,10 +378,7 @@ export class ZoomConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 			await this.createClient(credentials).listAllRecordings({ page_size: 1 });
 			return { valid: true, details: { accountId: credentials.accountId } };
 		} catch (err) {
-			return {
-				valid: false,
-				message: `Zoom recordings lookup failed: ${err instanceof Error ? err.message : String(err)}`
-			};
+			return { valid: false, message: `Zoom recordings lookup failed: ${zoomErrorMessage(err)}` };
 		}
 	}
 
@@ -436,12 +449,17 @@ export class ZoomConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 		}
 
 		const client = this.createClient(credentials);
-		const page = await client.listAllRecordings({
-			from: toDateOnly(from),
-			to: toDateOnly(to),
-			page_size: ZOOM_PULL_PAGE_SIZE,
-			...(pageToken ? { next_page_token: pageToken } : {})
-		});
+		let page: ZoomRecordingsPage;
+		try {
+			page = await client.listAllRecordings({
+				from: toDateOnly(from),
+				to: toDateOnly(to),
+				page_size: ZOOM_PULL_PAGE_SIZE,
+				...(pageToken ? { next_page_token: pageToken } : {})
+			});
+		} catch (err) {
+			throw new Error(`Zoom recordings lookup failed: ${zoomErrorMessage(err)}`);
+		}
 
 		const events: IngestedEventEnvelope[] = [];
 		for (const meeting of page.meetings ?? []) {
@@ -484,10 +502,10 @@ export class ZoomConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 	 * as wanted — re-delivery is free because the ingest pipeline dedupes
 	 * on `(source, sourceEventId)`.
 	 *
-	 * The per-chunk page bound (`ZOOM_BACKFILL_MAX_PAGES`) applies here
-	 * too: one call fetches ONE page and hands back a cursor, so a
-	 * recording-heavy account can never turn a backfill into an
-	 * unbounded crawl.
+	 * One call fetches ONE page and hands back a cursor. The caller decides how
+	 * many pages it asks for, so the page bound of the first pull
+	 * (`ZOOM_BACKFILL_MAX_PAGES`) does not apply: it would end the sweep early
+	 * and call it complete.
 	 */
 	async backfill(input: EventSourceBackfillInput): Promise<EventSourceBackfillResult> {
 		const sinceMs = Date.parse(input.since);
@@ -509,15 +527,13 @@ export class ZoomConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 		}
 
 		// Resume the caller's cursor, or open the sweep on the first
-		// ≤30-day chunk of the requested window. `f: 1` marks it as a
-		// backfill sweep so the per-chunk page bound engages.
+		// ≤30-day chunk of the requested window.
 		const cursor =
 			input.cursor ??
 			JSON.stringify({
 				from: new Date(sinceMs).toISOString(),
 				to: new Date(Math.min(sinceMs + ZOOM_WINDOW_MAX_DAYS * DAY_MS, untilMs)).toISOString(),
 				w: new Date(untilMs).toISOString(),
-				f: 1 as const,
 				b: 0
 			} satisfies ZoomPullCursor);
 

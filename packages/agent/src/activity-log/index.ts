@@ -1,5 +1,6 @@
 export { ActivityLogModule } from './activity-log.module';
 export { ActivityLogService } from './activity-log.service';
+export { runActivityKey, type RunActivityMoment } from './run-activity-key';
 export * from './activity-log-analytics-dispatcher';
 export {
     ActivityActionType,
@@ -14,8 +15,12 @@ export {
     FeedTooManyAgentsError,
     encodeFeedCursor,
     decodeFeedCursor,
+    encodeFeedWindow,
+    decodeFeedWindow,
     type FeedPageQuery,
 } from './feed.service';
+export { FeedReadStateService, type FeedSeenRequest } from './feed-read-state.service';
+export { FeedAwaySummaryService } from './feed-away-summary.service';
 export {
     resolveFeedKind,
     buildFeedKindSets,
@@ -28,6 +33,7 @@ export {
     sanitizeNarrationParam,
     humanizeActionType,
     FEED_NARRATORS,
+    FEED_ACTION_NARRATORS,
     FEED_NARRATION_FALLBACK_KEY,
 } from './feed-narration';
 export { resolveFeedActor, withDerivedActor, referencedAgentId } from './feed-actor';

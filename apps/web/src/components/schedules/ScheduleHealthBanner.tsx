@@ -120,10 +120,10 @@ export function ScheduleHealthBanner({
                                     </span>
                                     <Link
                                         href={flag.ownerLink}
-                                        className="ml-auto inline-flex items-center gap-1 text-primary hover:underline"
+                                        className="ms-auto inline-flex items-center gap-1 text-primary hover:underline"
                                     >
                                         {t('open')}
-                                        <ArrowUpRight className="h-3 w-3" />
+                                        <ArrowUpRight className="h-3 w-3 rtl:-scale-x-100" />
                                     </Link>
                                 </div>
                                 {flag.repair === 'automatic' ? (

@@ -6,6 +6,7 @@ import {
     type FleetCommandRunStatus,
     type FleetNodeView,
     type NeedsALookItem,
+    type NeedsALookMessage,
 } from '@ever-works/contracts';
 import type { FleetCommand } from '../../entities/fleet-command.entity';
 import type { FleetCommandRun } from '../../entities/fleet-command-run.entity';
@@ -50,6 +51,15 @@ export function scheduleFailedItems(
             const name = schedule.name ?? 'A schedule';
             const since = toIso(latest.endedAt ?? latest.startedAt) ?? context.now.toISOString();
             const paused = schedule.pausedReason === 'failures';
+            const facts = {
+                name: node.name,
+                schedule: schedule.name ?? undefined,
+                paused,
+                pauseAfter: FLEET_SCHEDULE_FAILURE_PAUSE,
+            };
+            const message: NeedsALookMessage = asleep
+                ? { code: 'schedule-missed', facts }
+                : { code: 'schedule-failed', facts: { ...facts, count: streak } };
             items.push({
                 id: `schedule-failed:${schedule.id}`,
                 nodeId: node.id,
@@ -65,6 +75,7 @@ export function scheduleFailedItems(
                     : asleep
                       ? 'Install the node as a service so a closed lid still runs it.'
                       : `It pauses itself after ${FLEET_SCHEDULE_FAILURE_PAUSE} failures in a row.`,
+                message,
                 action: { label: 'Open', route: `/fleet/computers/${node.id}?tab=schedules` },
                 since,
             });

@@ -121,10 +121,10 @@ export function AgentFleetToolsSection({ agentName, data, className }: Props) {
                 <div className="p-4 overflow-x-auto">
                     <table className="w-full text-sm" data-testid="capabilities-fleet-tools-table">
                         <thead>
-                            <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark">
-                                <th className="py-1 pr-4 font-medium">{t('columns.family')}</th>
-                                <th className="py-1 pr-4 font-medium">{t('columns.read')}</th>
-                                <th className="py-1 pr-4 font-medium">{t('columns.act')}</th>
+                            <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark">
+                                <th className="py-1 pe-4 font-medium">{t('columns.family')}</th>
+                                <th className="py-1 pe-4 font-medium">{t('columns.read')}</th>
+                                <th className="py-1 pe-4 font-medium">{t('columns.act')}</th>
                                 <th className="py-1 font-medium">{t('columns.whyNot')}</th>
                             </tr>
                         </thead>
@@ -151,10 +151,10 @@ function FleetToolsRow({ row }: { row: AgentFleetToolsRow }) {
             className="border-t border-border/30 dark:border-border-dark/30 align-top"
             data-testid={`capabilities-fleet-tools-row-${row.family}`}
         >
-            <td className="py-2 pr-4 text-text dark:text-text-dark">
+            <td className="py-2 pe-4 text-text dark:text-text-dark">
                 {t(`families.${row.family}` as never)}
             </td>
-            <td className="py-2 pr-4">
+            <td className="py-2 pe-4">
                 {row.comingSoon ? (
                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                         {t('comingSoon')}
@@ -165,7 +165,7 @@ function FleetToolsRow({ row }: { row: AgentFleetToolsRow }) {
                     <X className="w-4 h-4 text-danger" aria-label={t('no')} />
                 )}
             </td>
-            <td className="py-2 pr-4 text-xs">
+            <td className="py-2 pe-4 text-xs">
                 {row.act.kind === 'none' ? (
                     <span className="text-text-muted dark:text-text-muted-dark">—</span>
                 ) : row.act.kind === 'rung' ? (

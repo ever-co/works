@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
@@ -27,6 +27,13 @@ vi.mock('@/app/actions/dashboard/work-proposals', () => ({
     dismissProposalAction: (...args: unknown[]) => dismissProposalMock(...args),
 }));
 
+// Its own spec covers what the dialog offers; here only that the card opens it.
+vi.mock('./BuildIdeaDialog', () => ({
+    BuildIdeaDialog: ({ idea, open }: { idea: { id: string }; open: boolean }) =>
+        open ? <div data-testid="build-idea-dialog">{idea.id}</div> : null,
+}));
+
+import { toast } from 'sonner';
 import { IdeaCard } from './IdeaCard';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 
@@ -95,12 +102,26 @@ describe('IdeaCard (Phase 5 PR M)', () => {
         expect(container.textContent).not.toContain('plugins.label');
     });
 
+    it('keeps the bar of the reasoning on the side of the page, whatever its language', () => {
+        render(<IdeaCard proposal={minimalProposal} />);
+
+        const reasoning = screen.getByText(/Picks adjacent/);
+        expect(reasoning.tagName).toBe('BDI');
+        expect(reasoning.closest('p')).not.toHaveAttribute('dir');
+    });
+
     it('hides the reasoning paragraph when reasoning is empty', () => {
         const { container } = render(<IdeaCard proposal={{ ...minimalProposal, reasoning: '' }} />);
         expect(container.textContent).not.toMatch(/Picks adjacent/);
         // Only the title/description italicized text might remain — the
         // reasoning <p> uses italic. Nothing else does.
         expect(container.querySelector('p.italic')).toBeNull();
+    });
+
+    it('says that a person added the Idea when there is no reasoning to quote', () => {
+        const typed: WorkProposal = { ...minimalProposal, source: 'user-manual', reasoning: '' };
+        render(<IdeaCard proposal={typed} />);
+        expect(screen.getByText('addedByHand')).toBeInTheDocument();
     });
 
     it('clips suggestedCategories to 4 and recommendedPlugins to 3', () => {
@@ -133,19 +154,32 @@ describe('IdeaCard (Phase 5 PR M)', () => {
         expect(container.textContent).not.toContain('p4');
     });
 
-    it('navigates to /works/new?proposal=<id> on Build click', () => {
+    it('opens the Build dialog on Build click, and stays on the page', () => {
         routerPushMock.mockClear();
         render(<IdeaCard proposal={minimalProposal} />);
+        expect(screen.queryByTestId('build-idea-dialog')).toBeNull();
         fireEvent.click(screen.getByText('actions.accept'));
-        expect(routerPushMock).toHaveBeenCalledWith('/works/new?proposal=prop-1');
+        expect(screen.getByTestId('build-idea-dialog').textContent).toBe('prop-1');
+        expect(routerPushMock).not.toHaveBeenCalled();
     });
 
-    describe('CTA always opens the /works/new build flow', () => {
-        // The card never calls the build endpoint directly: it rejects
-        // any status other than pending/failed AND needs git/provider
-        // config that only /works/new collects. So every non-Done status
-        // routes to /works/new — reliable, never a server-side error.
-        it.each(['pending', 'failed', 'queued', 'building'] as const)(
+    describe('CTA always leads to a build', () => {
+        it.each(['pending', 'failed', 'queued', 'dismissed'] as const)(
+            'opens the Build dialog for a %s Idea and stays clickable',
+            (status) => {
+                render(<IdeaCard proposal={{ ...minimalProposal, status }} />);
+                // Queued has its own label: find the CTA as "not the dismiss X".
+                const cta = screen
+                    .getAllByRole('button')
+                    .find((b) => b.getAttribute('aria-label') !== 'actions.dismissAria');
+                expect((cta as HTMLButtonElement).disabled).toBe(false);
+                fireEvent.click(cta as HTMLButtonElement);
+                expect(screen.getByTestId('build-idea-dialog')).toBeTruthy();
+            },
+        );
+
+        // A running build already read its choices, so the dialog has nothing to offer.
+        it.each(['building'] as const)(
             'opens /works/new for a %s Idea and stays clickable',
             (status) => {
                 routerPushMock.mockClear();
@@ -333,6 +367,23 @@ describe('IdeaCard (Phase 5 PR M)', () => {
         expect(onDismissed).not.toHaveBeenCalled();
     });
 
+    it('says a failed dismiss through its message, in the page language', async () => {
+        vi.mocked(toast.error).mockClear();
+        dismissProposalMock.mockClear();
+        dismissProposalMock.mockRejectedValueOnce(new Error('boom'));
+        render(<IdeaCard proposal={minimalProposal} />);
+        fireEvent.click(screen.getByLabelText('actions.dismissAria'));
+        await waitFor(() => {
+            expect(toast.error).toHaveBeenCalledWith('toasts.ideaDismissError');
+        });
+    });
+
+    it('names the new agent button through its message', () => {
+        render(<IdeaCard proposal={minimalProposal} />);
+        const link = screen.getByRole('link', { name: 'actions.createAgent' });
+        expect(link).toHaveAttribute('href', '/ideas/prop-1/agents/new');
+    });
+
     describe('Done CTA (Phase 5 PR P)', () => {
         it('shows "View Work" CTA when ACCEPTED + acceptedWorkId is set', () => {
             const accepted = {
@@ -370,13 +421,12 @@ describe('IdeaCard (Phase 5 PR M)', () => {
             expect(screen.getByText('actions.accept')).toBeTruthy();
         });
 
-        it('Build CTA + /works/new flow used when there is no linked Work', () => {
-            routerPushMock.mockClear();
+        it('Build CTA + Build dialog used when there is no linked Work', () => {
             // Status PENDING with no acceptedWorkId → no Work exists yet,
             // so this row uses the Build flow.
             render(<IdeaCard proposal={minimalProposal} />);
             fireEvent.click(screen.getByText('actions.accept'));
-            expect(routerPushMock).toHaveBeenCalledWith('/works/new?proposal=prop-1');
+            expect(screen.getByTestId('build-idea-dialog')).toBeTruthy();
         });
 
         it.each(['queued', 'building', 'failed'] as const)(
@@ -416,7 +466,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
           >
             <button
               aria-label="actions.dismissAria"
-              class="absolute top-3.5 right-3.5 z-10 p-1 rounded-md text-text-muted hover:text-text dark:hover:text-text-dark hover:bg-surface dark:hover:bg-surface-dark transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 disabled:opacity-40"
+              class="absolute top-3.5 end-3.5 z-10 p-1 rounded-md text-text-muted hover:text-text dark:hover:text-text-dark hover:bg-surface dark:hover:bg-surface-dark transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 disabled:opacity-40"
               type="button"
             >
               <svg
@@ -446,7 +496,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
               href="/ideas/prop-1"
             />
             <div
-              class="mb-3 pr-7 flex flex-wrap items-center gap-1.5"
+              class="mb-3 pe-7 flex flex-wrap items-center gap-1.5"
             >
               <span
                 class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset capitalize bg-slate-500/10 text-slate-600 dark:text-slate-300 ring-slate-500/20"
@@ -460,12 +510,18 @@ describe('IdeaCard (Phase 5 PR M)', () => {
               </span>
             </div>
             <h3
-              class="mb-2 pr-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+              class="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug"
             >
-              Top AI coding assistants
+              <span
+                class="line-clamp-2"
+                dir="auto"
+              >
+                Top AI coding assistants
+              </span>
             </h3>
             <p
               class="text-xs leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-3 min-h-[3lh] mb-3"
+              dir="auto"
             >
               A curated list of the leading AI-powered coding tools used by professional developers in 2026.
             </p>
@@ -492,11 +548,13 @@ describe('IdeaCard (Phase 5 PR M)', () => {
               </span>
             </div>
             <p
-              class="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-l-2 border-border/60 dark:border-white/10 pl-2.5"
+              class="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-s-2 border-border/60 dark:border-white/10 ps-2.5"
             >
-              "
-              Picks adjacent to the user accepting Claude Code
-              "
+              <bdi>
+                "
+                Picks adjacent to the user accepting Claude Code
+                "
+              </bdi>
             </p>
             <div
               class="relative z-10 mt-auto flex items-center gap-2"
@@ -508,7 +566,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
                 actions.accept
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-chevron-right w-4 h-4"
+                  class="lucide lucide-chevron-right w-4 h-4 rtl:rotate-180"
                   fill="none"
                   height="24"
                   stroke="currentColor"
@@ -527,7 +585,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
               <a
                 class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md border border-border dark:border-border-dark px-2.5 py-2 text-xs font-medium text-text-secondary dark:text-text-secondary-dark hover:border-primary/40 hover:text-primary dark:hover:text-primary transition-colors"
                 href="/ideas/prop-1/agents/new"
-                title="Create a new Idea-scoped Agent"
+                title="actions.createAgent"
               >
                 <svg
                   aria-hidden="true"

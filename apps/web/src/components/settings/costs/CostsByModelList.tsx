@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { formatCents } from '@/lib/api/credits.shared';
 import { formatSharePercent, shareBarWidth, type CostsByModelRow } from '@/lib/api/costs.shared';
 
@@ -32,6 +33,7 @@ export function CostsByModelList({
     formatUnits,
     formatTotal,
 }: CostsByModelListProps) {
+    const locale = useLocale();
     if (rows.length === 0) {
         return (
             <p
@@ -54,15 +56,16 @@ export function CostsByModelList({
                     >
                         <div className="flex items-baseline justify-between gap-3">
                             <span
+                                dir="auto"
                                 className="truncate text-sm text-text dark:text-text-dark"
                                 title={row.modelId ?? noModelLabel}
                             >
                                 {row.modelId ?? noModelLabel}
                             </span>
                             <span className="shrink-0 text-sm font-medium text-text dark:text-text-dark tabular-nums">
-                                {formatCents(row.costCents)}
-                                <span className="ml-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
-                                    {formatSharePercent(row.sharePercent)}
+                                {formatCents(row.costCents, 'usd', locale)}
+                                <span className="ms-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
+                                    {formatSharePercent(row.sharePercent, locale)}
                                 </span>
                             </span>
                         </div>
@@ -86,7 +89,7 @@ export function CostsByModelList({
                 className="text-xs text-text-muted dark:text-text-muted-dark"
                 data-testid="costs-by-model-total"
             >
-                {formatTotal(formatCents(totalCostCents))}
+                {formatTotal(formatCents(totalCostCents, 'usd', locale))}
             </p>
         </div>
     );

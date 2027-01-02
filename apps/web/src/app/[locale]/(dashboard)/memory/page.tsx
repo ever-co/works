@@ -4,6 +4,7 @@ import { memoryAPI, EMPTY_MEMORY_RESPONSE, type MemoryResponse } from '@/lib/api
 import {
     memoryFactsAPI,
     settleInitialMemoryFacts,
+    withFactOnTop,
     type InitialMemoryFacts,
 } from '@/lib/api/memory-facts';
 import {
@@ -19,6 +20,7 @@ import {
     parseMeetingsSearchParams,
 } from '@/lib/api/meetings-page-params';
 import { workAPI } from '@/lib/api/work';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { ROUTES } from '@/lib/constants';
 import { MemoryShell, type MemoryMeetingsData } from '@/components/memory';
 import type { MeetingWorkOption } from '@/components/meetings';
@@ -29,6 +31,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const WORK_OPTIONS_LIMIT = 100;
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** The fact a `?fact=` link names, or undefined for anything that is no fact id. */
+function linkedFactId(value: string | string[] | undefined): string | undefined {
+    const isFactId = typeof value === 'string' && UUID_RE.test(value);
+    return isFactId ? value : undefined;
+}
 
 /**
  * Org-wide Memory (Cortex P1) — `/memory` catalog page.
@@ -54,6 +64,10 @@ const WORK_OPTIONS_LIMIT = 100;
  * for the Facts block at the top of the shell; its search, views and writes
  * re-query the `/api/memory/facts` BFF from the client.
  *
+ * `?fact=<id>` opens the page on one saved fact, listed first and marked.
+ * That is where global search sends the reader. A fact that is gone, or
+ * belongs to another workspace, leaves the page as it always was.
+ *
  * All interactivity (search, filter chips, view toggle) lives in the
  * client `MemoryShell`, which re-queries the same-origin BFF proxy
  * (`/api/memory`).
@@ -75,6 +89,7 @@ export default async function MemoryPage({
     const query = parseMeetingsSearchParams(rawSearchParams);
     const { source, workId, offset } = query;
     const initialView = rawSearchParams.view === 'library' ? 'library' : undefined;
+    const factId = linkedFactId(rawSearchParams.fact);
 
     const initialPromise: Promise<MemoryResponse> = memoryAPI
         .get({ limit: 200 })
@@ -92,9 +107,9 @@ export default async function MemoryPage({
     const meetingsPromise = meetingsAPI
         .list({ source, workId, offset, limit: MEETINGS_PAGE_SIZE + 1 })
         .then((rows) => ({ rows, error: null as string | null }))
-        .catch((err: unknown) => ({
+        .catch(async (err: unknown) => ({
             rows: [] as Meeting[],
-            error: err instanceof Error ? err.message : 'Failed to load meetings.',
+            error: await loadErrorText(err),
         }));
 
     // Memory facts (AW-07) — first page of the "All" view. Defensive like the
@@ -104,6 +119,9 @@ export default async function MemoryPage({
     const factsPromise: Promise<InitialMemoryFacts> = settleInitialMemoryFacts(
         memoryFactsAPI.list({ view: 'all' }),
     );
+    const linkedFactPromise = factId
+        ? memoryFactsAPI.get(factId).catch(() => null)
+        : Promise.resolve(null);
 
     const libraryPromise: Promise<KnowledgeLibraryInitialData | undefined> =
         initialView === 'library'
@@ -123,13 +141,15 @@ export default async function MemoryPage({
               }))
             : Promise.resolve(undefined);
 
-    const [initial, works, meetingsResult, facts, library] = await Promise.all([
+    const [initial, works, meetingsResult, firstFacts, linkedFact, library] = await Promise.all([
         initialPromise,
         worksPromise,
         meetingsPromise,
         factsPromise,
+        linkedFactPromise,
         libraryPromise,
     ]);
+    const facts = withFactOnTop(firstFacts, linkedFact);
 
     const hasNext = meetingsResult.rows.length > MEETINGS_PAGE_SIZE;
     const pageMeetings = hasNext
@@ -164,6 +184,7 @@ export default async function MemoryPage({
             meetings={meetings}
             facts={facts.facts}
             factsLoadFailed={facts.loadFailed}
+            linkedFactId={linkedFact?.id}
             initialView={initialView}
             library={library}
         />

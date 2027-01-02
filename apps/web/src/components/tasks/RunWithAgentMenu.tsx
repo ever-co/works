@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Loader2, Play } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
@@ -15,7 +16,10 @@ import {
     RUN_NO_AGENT,
     type RunCandidateAgent,
 } from '@/lib/api/tasks.shared';
-import { isRunRefused, runRefusalText } from './run-refusal';
+import { QueuedReason } from '@/components/runs/QueuedReason';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
+import { isRunRefused, runRefusalKey, runRefusalText } from './run-refusal';
 
 /**
  * Board dispatch (kanban M3) — the "Run" affordance and its agent picker.
@@ -50,6 +54,10 @@ export interface RunWithAgentMenuProps {
     /** Fired after a run is accepted (dispatched or parked) — never for a refused one. */
     onRunStarted?: (result: Extract<RunTaskActionResult, { ok: true }>) => void;
     className?: string;
+    /** Reads the Task again after a start without an answer, to see whether a run is there. */
+    onLookForRun?: () => void;
+    /** Where the answer of a start is written; without it, on its own line in the row of buttons. */
+    messageSlot?: HTMLElement | null;
 }
 
 export function RunWithAgentMenu({
@@ -58,17 +66,22 @@ export function RunWithAgentMenu({
     open,
     onOpenChange,
     onRunStarted,
+    onLookForRun,
     className,
+    messageSlot,
 }: RunWithAgentMenuProps) {
     const t = useTranslations('dashboard.tasksPage.runMenu');
+    const tLost = useTranslations('common.lostStart');
+    const answerOf = useAnswerOf();
     const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
     const isControlled = open !== undefined;
     const pickerOpen = isControlled ? open : uncontrolledOpen;
 
     const [candidates, setCandidates] = useState<RunCandidateAgent[] | null>(null);
     const [busy, setBusy] = useState(false);
-    const [message, setMessage] = useState<string | null>(null);
+    const [message, setMessage] = useState<ReactNode>(null);
     const [tone, setTone] = useState<'ok' | 'error'>('ok');
+    const [isStartUnknown, setIsStartUnknown] = useState(false);
     const containerRef = useRef<HTMLDivElement | null>(null);
 
     const setOpen = useCallback(
@@ -120,13 +133,26 @@ export function RunWithAgentMenu({
         async (agentId?: string | null) => {
             setBusy(true);
             setMessage(null);
+            setIsStartUnknown(false);
             try {
-                const result = await runTaskAction(taskId, agentId ?? null);
+                const result = await answerOf(runTaskAction(taskId, agentId ?? null));
+                if (isLostAnswer(result)) {
+                    setOpen(false);
+                    setTone('error');
+                    setIsStartUnknown(true);
+                    setMessage(`${result.error} ${tLost('mayHaveStarted')}`);
+                    return;
+                }
                 if (result.ok && isRunRefused(result.run)) {
                     // APW-08 T12 — refused before any run row (no isolated runtime, no commit
                     // permission, App changes paused): say why, never "Run started".
                     setOpen(false);
                     setTone('error');
+                    const refusalKey = runRefusalKey(result.run.error);
+                    if (refusalKey) {
+                        setMessage(t(`refusals.${refusalKey}`));
+                        return;
+                    }
                     setMessage(runRefusalText(result.run.error, t('refusedFallback')));
                     return;
                 }
@@ -134,11 +160,16 @@ export function RunWithAgentMenu({
                     setOpen(false);
                     setTone('ok');
                     setMessage(
-                        result.run.parked
-                            ? t('queued', {
-                                  reason: result.run.queuedReason ?? t('queuedDefaultReason'),
-                              })
-                            : t('runStarted'),
+                        result.run.parked ? (
+                            <QueuedReason
+                                code={result.run.queuedReason}
+                                agentId={result.run.agentId}
+                                workId={result.work?.id}
+                                workRole={result.work?.role}
+                            />
+                        ) : (
+                            t('runStarted')
+                        ),
                     );
                     onRunStarted?.(result);
                     return;
@@ -163,85 +194,112 @@ export function RunWithAgentMenu({
                 setBusy(false);
             }
         },
-        [taskId, setOpen, onRunStarted, t],
+        [answerOf, taskId, setOpen, onRunStarted, t, tLost],
     );
 
+    // A line of its own below the buttons of the row this menu stands in. `w-0 min-w-full` gives it
+    // the width of that row: a long message must never widen the row.
+    const messageLine = message && (
+        <p
+            className={cn(
+                'order-last w-0 min-w-full wrap-break-word text-[10px]',
+                tone === 'error' ? 'text-danger' : 'text-text-muted',
+            )}
+            role={tone === 'error' ? 'alert' : 'status'}
+            data-testid="task-run-message"
+            data-tone={tone}
+        >
+            {message}
+            {isStartUnknown && onLookForRun && (
+                <button type="button" onClick={onLookForRun} className="ms-1 underline">
+                    {tLost('look')}
+                </button>
+            )}
+        </p>
+    );
+    let messagePlace: ReactNode = messageLine;
+    if (messageSlot) messagePlace = createPortal(messageLine, messageSlot);
+
     return (
-        <div ref={containerRef} className={cn('relative inline-flex flex-col', className)}>
-            <button
-                type="button"
-                disabled={busy}
-                onClick={() => void dispatch(null)}
-                aria-label={t('runLabel')}
-                title={t('runTitle')}
-                data-testid="task-run-button"
-                className={cn(
-                    'inline-flex items-center gap-1 rounded font-medium transition-colors disabled:opacity-50',
-                    compact
-                        ? 'text-[10px] px-1.5 py-0.5 text-text-muted hover:text-primary'
-                        : 'text-xs px-2.5 py-1.5 border border-border dark:border-border-dark hover:border-primary hover:text-primary',
-                )}
-            >
-                {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <Play className="w-3 h-3" />}
-                {t('run')}
-            </button>
-
-            {pickerOpen && (
-                <div
-                    role="dialog"
-                    aria-label={t('pickerLabel')}
-                    data-testid="task-run-agent-picker"
+        <>
+            <div ref={containerRef} className={cn('inline-flex flex-col', className)}>
+                <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void dispatch(null)}
+                    aria-label={t('runLabel')}
+                    title={t('runTitle')}
+                    data-testid="task-run-button"
                     className={cn(
-                        'absolute top-full right-0 mt-1 z-20 min-w-[200px] max-w-[280px]',
-                        'rounded-md border border-border/60 dark:border-border-dark/60',
-                        'bg-card dark:bg-card-primary-dark p-1.5 shadow-md',
+                        'inline-flex items-center gap-1 rounded font-medium transition-colors disabled:opacity-50',
+                        compact
+                            ? 'text-[10px] px-1.5 py-0.5 text-text-muted hover:text-primary'
+                            : 'text-xs px-2.5 py-1.5 border border-border dark:border-border-dark hover:border-primary hover:text-primary',
                     )}
                 >
-                    <p className="px-1.5 pb-1 text-[10px] uppercase tracking-wide text-text-muted">
-                        {t('runWith')}
-                    </p>
-                    {candidates === null ? (
-                        <p className="px-1.5 py-1 text-[11px] text-text-muted">{t('loading')}</p>
-                    ) : candidates.length === 0 ? (
-                        <p className="px-1.5 py-1 text-[11px] text-text-muted">
-                            {t('noAgentAvailable')}
-                        </p>
+                    {busy ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
                     ) : (
-                        <ul className="flex flex-col gap-0.5">
-                            {candidates.map((agent) => (
-                                <li key={agent.id}>
-                                    <button
-                                        type="button"
-                                        disabled={busy}
-                                        onClick={() => void dispatch(agent.id)}
-                                        data-testid="task-run-agent-option"
-                                        className="w-full flex items-center justify-between gap-2 text-left text-[11px] px-2 py-1 rounded hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark hover:text-primary disabled:opacity-50"
-                                    >
-                                        <span className="truncate">{agent.name}</span>
-                                        <span className="text-[9px] text-text-muted shrink-0">
-                                            {t(SOURCE_LABEL_KEYS[agent.source])}
-                                        </span>
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
+                        <Play className="w-3 h-3" />
                     )}
-                </div>
-            )}
+                    {t('run')}
+                </button>
 
-            {message && (
-                <p
-                    className={cn(
-                        'mt-1 text-[10px]',
-                        tone === 'error' ? 'text-danger' : 'text-text-muted',
-                    )}
-                    role={tone === 'error' ? 'alert' : 'status'}
-                    data-testid="task-run-message"
-                    data-tone={tone}
-                >
-                    {message}
-                </p>
-            )}
-        </div>
+                {/* Below the button, but placed along the row, which is the positioned element: it opens
+                    at the start of the row, or ends with it when the row is narrower. On a card it
+                    is as wide as the row, since the column cuts off everything outside the card. */}
+                {pickerOpen && (
+                    <div>
+                        <div
+                            role="dialog"
+                            aria-label={t('pickerLabel')}
+                            data-testid="task-run-agent-picker"
+                            className={cn(
+                                'absolute mt-1 z-20',
+                                compact ? 'start-0 end-0' : 'start-[min(0px,100%-17.5rem)] w-70',
+                                'rounded-md border border-border/60 dark:border-border-dark/60',
+                                'bg-card dark:bg-card-primary-dark p-1.5 shadow-md',
+                            )}
+                        >
+                            <p className="px-1.5 pb-1 text-[10px] uppercase tracking-wide text-text-muted">
+                                {t('runWith')}
+                            </p>
+                            {candidates === null ? (
+                                <p className="px-1.5 py-1 text-[11px] text-text-muted">
+                                    {t('loading')}
+                                </p>
+                            ) : candidates.length === 0 ? (
+                                <p className="px-1.5 py-1 text-[11px] text-text-muted">
+                                    {t('noAgentAvailable')}
+                                </p>
+                            ) : (
+                                <ul className="flex flex-col gap-0.5">
+                                    {candidates.map((agent) => (
+                                        <li key={agent.id}>
+                                            <button
+                                                type="button"
+                                                disabled={busy}
+                                                onClick={() => void dispatch(agent.id)}
+                                                data-testid="task-run-agent-option"
+                                                className="w-full flex items-center justify-between gap-2 text-start text-[11px] px-2 py-1 rounded hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark hover:text-primary disabled:opacity-50"
+                                            >
+                                                <span dir="auto" className="truncate">
+                                                    {agent.name}
+                                                </span>
+                                                <span className="text-[9px] text-text-muted shrink-0">
+                                                    {t(SOURCE_LABEL_KEYS[agent.source])}
+                                                </span>
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    </div>
+                )}
+            </div>
+
+            {messagePlace}
+        </>
     );
 }

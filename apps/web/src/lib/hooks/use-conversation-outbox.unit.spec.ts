@@ -114,7 +114,7 @@ describe('useConversationOutbox', () => {
         );
     });
 
-    it('sends only upload ids, and keeps a refused message’s files by name across a reload', async () => {
+    it('sends the id and the name of a file, and keeps a refused message’s files across a reload', async () => {
         actions.sendConversationMessage.mockResolvedValue({
             ok: false,
             status: 503,
@@ -132,13 +132,24 @@ describe('useConversationOutbox', () => {
         await act(() => first.result.current.send('pricing.pdf', [file]));
 
         const [, sent] = actions.sendConversationMessage.mock.calls[0];
-        expect(sent.attachments).toEqual([{ uploadId: file.uploadId }]);
+        expect(sent.attachments).toEqual([{ uploadId: file.uploadId, filename: 'pricing.pdf' }]);
         first.unmount();
 
         const reloaded = renderOutbox();
         await waitFor(() => expect(localRow(reloaded.result.current.rows)).toBeDefined());
         const restored = localRow(reloaded.result.current.rows);
         expect(restored?.source === 'local' && restored.entry.attachments).toEqual([file]);
+    });
+
+    it('sends the id alone when the file has only the name of the storage', async () => {
+        const uploadId = 'a'.repeat(64);
+        const file = { uploadId, filename: `${uploadId}.pdf` };
+        const { result } = renderOutbox();
+        await waitFor(() => expect(result.current.loadState).toBe('ready'));
+        await act(() => result.current.send('the prices', [file]));
+
+        const [, sent] = actions.sendConversationMessage.mock.calls[0];
+        expect(sent.attachments).toEqual([{ uploadId }]);
     });
 
     it('never retries on its own', async () => {

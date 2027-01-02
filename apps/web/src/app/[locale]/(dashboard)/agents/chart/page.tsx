@@ -3,8 +3,10 @@ import { getTranslations } from 'next-intl/server';
 import { Building2 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import { teamsAPI, type TeamsOrganization } from '@/lib/api/teams';
+import { teamsAPI } from '@/lib/api/teams';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import { OrgChartClient } from '@/components/teams/OrgChartClient';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.agentsChartPage');
@@ -22,16 +24,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * `buildOrgTree`, which is untouched; the only difference is `members: []` in
  * the payload handed to the shared renderer.
  *
- * Same active-org resolution and same defensive posture as
- * `/teams/org-chart`: `orgs[0]` from the user's Tenant, `listOrganizations` /
- * `orgChart` already swallow API errors into `[]` / `null`, so a flaky API
- * degrades to the no-org / empty state instead of a 500.
+ * Same active-org resolution as `/teams/org-chart`, `orgs[0]` from the user's
+ * Tenant, and the same rule for a failed read: the page says so and offers to
+ * try again, never that there is nothing to chart.
  */
 export default async function AgentsChartPage() {
     const t = await getTranslations('dashboard.agentsChartPage');
-    const orgs: TeamsOrganization[] = await teamsAPI.listOrganizations().catch(() => []);
+    const orgs = await teamsAPI.findOrganizations();
 
-    if (orgs.length === 0) {
+    if (orgs?.length === 0) {
         const tTeams = await getTranslations('dashboard.teamsPage');
         return (
             <div
@@ -54,13 +55,13 @@ export default async function AgentsChartPage() {
         );
     }
 
-    const org = orgs[0];
-    const payload = await teamsAPI.orgChart(org.id);
+    const org = orgs?.[0];
+    const payload = org ? await teamsAPI.orgChart(org.id) : null;
     // Human members dropped before the tree is built, so they cannot surface
     // as cards or widen a team's row. Teams with only humans still render —
     // they are part of how the Agents are organised.
     const agentsOnly = payload ? { ...payload, members: [] } : null;
-    const isEmpty = !agentsOnly || agentsOnly.agents.length === 0;
+    const isEmpty = agentsOnly?.agents.length === 0;
 
     return (
         <div className="w-full space-y-5">
@@ -68,17 +69,19 @@ export default async function AgentsChartPage() {
                 href={ROUTES.DASHBOARD_AGENTS}
                 className="text-xs text-text-muted hover:text-text"
             >
-                ← {t('backToAgents')}
+                <TextArrow to="back" /> {t('backToAgents')}
             </Link>
             <div>
                 <h1 className="text-2xl font-semibold text-text dark:text-text-dark">
                     {t('title')}
                 </h1>
                 <p className="mt-1 text-sm text-text-secondary dark:text-text-secondary-dark">
-                    {org.displayName} — {t('subtitle')}
+                    {org && `${org.displayName} — `}
+                    {t('subtitle')}
                 </p>
             </div>
-            {isEmpty ? (
+            {!agentsOnly && <PageListLoadFailed list="orgChart" />}
+            {isEmpty && (
                 <div
                     data-testid="agents-chart-empty"
                     className="rounded-xl border border-dashed border-border/60 dark:border-border-dark/60 px-6 py-16 text-center"
@@ -87,9 +90,8 @@ export default async function AgentsChartPage() {
                         {t('empty')}
                     </p>
                 </div>
-            ) : (
-                <OrgChartClient payload={agentsOnly} />
             )}
+            {agentsOnly && !isEmpty && <OrgChartClient payload={agentsOnly} />}
         </div>
     );
 }

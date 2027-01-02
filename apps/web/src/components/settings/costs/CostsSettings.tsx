@@ -1,11 +1,12 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertCircle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
-import { Button } from '@/components/ui/button';
+import { WindowButton } from '@/components/settings/usage/WindowButton';
 import { ROUTES } from '@/lib/constants';
 import { formatCents } from '@/lib/api/credits.shared';
 import {
@@ -51,7 +52,7 @@ function StatTile({ label, value, testId }: { label: string; value: string; test
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
     return (
-        <div className="rounded-lg border border-border dark:border-border-dark p-5 space-y-3">
+        <div className="min-w-0 rounded-lg border border-border dark:border-border-dark p-5 space-y-3">
             <h3 className="text-sm font-semibold text-text dark:text-text-dark">{title}</h3>
             {children}
         </div>
@@ -71,6 +72,9 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
  */
 export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSettingsProps) {
     const t = useTranslations('dashboard.settings.costs');
+    const locale = useLocale();
+    const countFormat = new Intl.NumberFormat(locale);
+    const dateTimeText = useDateTimeText();
 
     /**
      * Run statuses that have localized copy. An unrecognized status (a
@@ -155,7 +159,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
     const dataUnavailable = !summary && !daily && !byAgent && !byModel && !topRuns;
 
     return (
-        <div className="space-y-8" data-testid="costs-settings">
+        <div className="@container space-y-8" data-testid="costs-settings">
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                     <h2 className="text-xl font-semibold text-text dark:text-text-dark mb-2">
@@ -173,16 +177,14 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                     data-testid="costs-window-bar"
                 >
                     {COSTS_WINDOW_DAYS.map((days) => (
-                        <Button
+                        <WindowButton
                             key={days}
-                            variant={windowDays === days ? 'primary' : 'secondary'}
-                            className={cn('text-xs px-3 py-1')}
-                            data-testid={`costs-window-${days}`}
-                            aria-pressed={windowDays === days}
+                            isChosen={windowDays === days}
+                            testId={`costs-window-${days}`}
                             onClick={() => handleWindowChange(days)}
                         >
                             {t('window.days', { days })}
-                        </Button>
+                        </WindowButton>
                     ))}
                 </div>
             </div>
@@ -202,17 +204,17 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3" data-testid="costs-tiles">
                     <StatTile
                         label={t('tiles.total')}
-                        value={formatCents(summary.totalCostCents)}
+                        value={formatCents(summary.totalCostCents, 'usd', locale)}
                         testId="costs-tile-total"
                     />
                     <StatTile
                         label={t('tiles.runs')}
-                        value={String(summary.runsCount)}
+                        value={countFormat.format(summary.runsCount)}
                         testId="costs-tile-runs"
                     />
                     <StatTile
                         label={t('tiles.avgPerRun')}
-                        value={formatCents(summary.avgPerRunCents)}
+                        value={formatCents(summary.avgPerRunCents, 'usd', locale)}
                         testId="costs-tile-avg"
                     />
                 </div>
@@ -240,23 +242,23 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
             </Panel>
 
             {/* ── By agent / by model ─────────────────────────────── */}
-            <div className="grid gap-4 @3xl/main:grid-cols-2">
+            <div className="grid gap-4 @4xl:grid-cols-2" data-testid="costs-breakdowns">
                 <Panel title={t('panels.byAgent')}>
                     {byAgent && byAgent.rows.length > 0 ? (
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm" data-testid="costs-by-agent-table">
                                 <thead>
-                                    <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
-                                        <th className="py-2 pr-4 font-medium">
+                                    <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
+                                        <th className="py-2 pe-4 font-medium">
                                             {t('byAgent.colAgent')}
                                         </th>
-                                        <th className="py-2 pr-4 font-medium text-right">
+                                        <th className="py-2 pe-4 font-medium text-end">
                                             {t('byAgent.colCost')}
                                         </th>
-                                        <th className="py-2 pr-4 font-medium text-right">
+                                        <th className="py-2 pe-4 font-medium text-end">
                                             {t('byAgent.colRuns')}
                                         </th>
-                                        <th className="py-2 font-medium text-right">
+                                        <th className="py-2 font-medium text-end">
                                             {t('byAgent.colAvg')}
                                         </th>
                                     </tr>
@@ -268,7 +270,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                             data-testid="costs-by-agent-row"
                                             className="border-b border-border/60 dark:border-border-dark/60 last:border-0"
                                         >
-                                            <td className="py-2 pr-4">
+                                            <td className="py-2 pe-4">
                                                 {row.agentId ? (
                                                     <Link
                                                         href={ROUTES.DASHBOARD_AGENT(row.agentId)}
@@ -282,14 +284,14 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="py-2 pr-4 text-right tabular-nums">
-                                                {formatCents(row.costCents)}
+                                            <td className="py-2 pe-4 text-end tabular-nums">
+                                                {formatCents(row.costCents, 'usd', locale)}
                                             </td>
-                                            <td className="py-2 pr-4 text-right tabular-nums text-text-muted dark:text-text-muted-dark">
-                                                {row.runs}
+                                            <td className="py-2 pe-4 text-end tabular-nums text-text-muted dark:text-text-muted-dark">
+                                                {countFormat.format(row.runs)}
                                             </td>
-                                            <td className="py-2 text-right tabular-nums text-text-muted dark:text-text-muted-dark">
-                                                {formatCents(row.avgPerRunCents)}
+                                            <td className="py-2 text-end tabular-nums text-text-muted dark:text-text-muted-dark">
+                                                {formatCents(row.avgPerRunCents, 'usd', locale)}
                                             </td>
                                         </tr>
                                     ))}
@@ -312,7 +314,9 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                         totalCostCents={byModel?.totalCostCents ?? 0}
                         emptyLabel={t('empty')}
                         noModelLabel={t('series.noModel')}
-                        formatUnits={(units) => t('byModel.units', { units })}
+                        formatUnits={(units) =>
+                            t('byModel.units', { units: countFormat.format(units) })
+                        }
                         formatTotal={(total) => t('byModel.total', { total })}
                     />
                 </Panel>
@@ -324,20 +328,20 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm" data-testid="costs-top-runs-table">
                             <thead>
-                                <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
-                                    <th className="py-2 pr-4 font-medium">
+                                <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colCost')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colAgent')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colTask')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colModel')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colStarted')}
                                     </th>
                                     <th className="py-2 font-medium">{t('topRuns.colStatus')}</th>
@@ -350,7 +354,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                         data-testid="costs-top-runs-row"
                                         className="border-b border-border/60 dark:border-border-dark/60 last:border-0"
                                     >
-                                        <td className="py-2 pr-4 font-medium tabular-nums">
+                                        <td className="py-2 pe-4 font-medium tabular-nums">
                                             {/* Runs ledger (AW-09) — the cost opens the run's
                                                 receipt, which itemises this same figure. */}
                                             <Link
@@ -359,10 +363,10 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 title={t('topRuns.openReceipt')}
                                                 data-testid="costs-top-runs-receipt-link"
                                             >
-                                                {formatCents(row.costCents)}
+                                                {formatCents(row.costCents, 'usd', locale)}
                                             </Link>
                                         </td>
-                                        <td className="py-2 pr-4">
+                                        <td className="py-2 pe-4">
                                             <Link
                                                 href={ROUTES.DASHBOARD_AGENT_ACTIVITY(row.agentId)}
                                                 className="text-primary hover:underline"
@@ -371,38 +375,30 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 {row.agentName ?? t('series.unknownAgent')}
                                             </Link>
                                         </td>
-                                        <td className="py-2 pr-4 max-w-[16rem] truncate">
-                                            {row.taskId ? (
-                                                <Link
-                                                    href={ROUTES.DASHBOARD_TASK(row.taskId)}
-                                                    className="text-primary hover:underline"
-                                                    title={row.taskTitle ?? row.taskId}
-                                                >
-                                                    {row.taskTitle ?? row.taskId}
-                                                </Link>
-                                            ) : (
-                                                <span className="text-text-muted dark:text-text-muted-dark">
-                                                    {t('topRuns.noTask', {
-                                                        trigger: row.triggerKind,
-                                                    })}
-                                                </span>
-                                            )}
+                                        <td className="py-2 pe-4 max-w-[16rem]">
+                                            <div dir="auto" className="truncate">
+                                                {row.taskId ? (
+                                                    <Link
+                                                        href={ROUTES.DASHBOARD_TASK(row.taskId)}
+                                                        className="text-primary hover:underline"
+                                                        title={row.taskTitle ?? row.taskId}
+                                                    >
+                                                        {row.taskTitle ?? row.taskId}
+                                                    </Link>
+                                                ) : (
+                                                    <span className="text-text-muted dark:text-text-muted-dark">
+                                                        {t('topRuns.noTask', {
+                                                            trigger: row.triggerKind,
+                                                        })}
+                                                    </span>
+                                                )}
+                                            </div>
                                         </td>
-                                        <td className="py-2 pr-4 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-4 text-text-muted dark:text-text-muted-dark">
                                             {row.modelId ?? t('series.noModel')}
                                         </td>
-                                        <td className="py-2 pr-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
-                                            {row.startedAt
-                                                ? new Date(row.startedAt).toLocaleString(
-                                                      undefined,
-                                                      {
-                                                          month: 'short',
-                                                          day: 'numeric',
-                                                          hour: '2-digit',
-                                                          minute: '2-digit',
-                                                      },
-                                                  )
-                                                : '—'}
+                                        <td className="py-2 pe-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
+                                            {dateTimeText(row.startedAt, DAY_AND_TIME)}
                                         </td>
                                         <td
                                             className={cn(

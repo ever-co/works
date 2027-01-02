@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowLeft, Bot, Folder, Keyboard, TerminalSquare } from 'lucide-react';
 import { isFleetSessionLive, type FleetSessionView } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
@@ -62,9 +62,10 @@ export function SessionHeader({
     actionsSlot?: ReactNode;
 }) {
     const t = useTranslations('fleet.sessions');
+    const locale = useLocale();
     const glyph = sessionStateGlyph(session.state);
     const live = isFleetSessionLive(session.state);
-    const elapsed = sessionElapsed(session, now);
+    const elapsed = sessionElapsed(session, now, locale);
     const who = session.startedBy.startsWith('agent:')
         ? t('detail.startedByAgent')
         : session.userId === viewerUserId
@@ -90,15 +91,22 @@ export function SessionHeader({
                 className="inline-flex items-center gap-1 text-sm text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 data-testid="fleet-session-back"
             >
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                 {nodeName} · {t('detail.back')}
             </Link>
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 space-y-1">
-                    <h1 className="flex items-center gap-2 text-xl font-semibold text-text dark:text-text-dark">
-                        <KindIcon className="w-5 h-5 shrink-0" aria-hidden="true" />
-                        <span className="truncate" data-testid="fleet-session-title">
-                            {session.title}
+                    <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xl font-semibold text-text dark:text-text-dark">
+                        <span className="flex min-w-0 max-w-full items-center gap-2">
+                            <KindIcon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                            <span
+                                className="truncate"
+                                title={session.title}
+                                dir="auto"
+                                data-testid="fleet-session-title"
+                            >
+                                {session.title}
+                            </span>
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-sm font-normal text-text-muted dark:text-text-muted-dark">
                             {statusGlyph === 'none' ? (
@@ -121,7 +129,7 @@ export function SessionHeader({
                         <span>{t(`providers.${providerKey(session.provider)}`)}</span>
                         <span className="inline-flex items-center gap-1 min-w-0">
                             <Folder className="w-3 h-3" aria-hidden="true" />
-                            <span className="truncate font-mono" title={session.cwd}>
+                            <span dir="ltr" className="truncate font-mono" title={session.cwd}>
                                 {session.cwd}
                             </span>
                         </span>
@@ -151,7 +159,7 @@ export function SessionHeader({
                     <div data-slot="fl-06-git-line">{gitSlot}</div>
                     <div data-slot="fl-05-attention">{attentionSlot}</div>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="relative flex flex-wrap items-center gap-2">
                     {live && canDrive && role === 'viewer' && (
                         <Button
                             size="sm"

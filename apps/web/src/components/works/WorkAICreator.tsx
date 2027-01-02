@@ -4,6 +4,7 @@ import { useState, useTransition, useEffect, useCallback, useRef } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { toast } from 'sonner';
 import { createWorkWithAI, checkWorkSlug } from '@/app/actions/dashboard';
+import { useHandedOverPrompt } from '@/lib/hooks/use-handed-over-prompt';
 // `slugifyForWork` normalizes a typed slug; `workSlugFromName` derives one from
 // a Work name, including names with no Latin letters (the server action uses
 // the same helper, so both sides agree on the slug).
@@ -45,6 +46,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { RepositoryOwnerCard } from './RepositoryOwnerCard';
 import { DynamicPluginFields } from './detail/generator/DynamicPluginFields';
+import { sentPluginConfig, unreadableFields } from './detail/generator/plugin-config';
 import { ProviderSelectionSection } from './shared/ProviderSelectionSection';
 import { WorkTemplatePicker } from './shared/WorkTemplatePicker';
 import { CollapsibleSection } from './detail/shared';
@@ -55,6 +57,16 @@ import type { WebsiteTemplateOption } from '@/lib/api/work';
 import type { WorkBlueprintEntry } from '@/lib/api/work-templates';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 import { getWorkCapabilities } from '@ever-works/contracts';
+import {
+    clearCreateWorkDraft,
+    draftFlag,
+    draftText,
+    type CreateWorkDraftProps,
+} from '@/lib/works/create-work-draft.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
+import { openInNewTab } from '@/lib/open-in-new-tab';
 
 type InitialWorkKind =
     | 'website'
@@ -84,7 +96,7 @@ function aiCreatableKind(kind?: InitialWorkKind): AiCreatableWorkKind | undefine
     return kind && kind !== 'repo' && kind !== 'app' ? kind : undefined;
 }
 
-interface WorkAICreatorProps {
+interface WorkAICreatorProps extends CreateWorkDraftProps {
     gitProvider?: string;
     gitConnected?: boolean;
     /**
@@ -100,6 +112,17 @@ interface WorkAICreatorProps {
     proposal?: WorkProposal;
     initialPrompt?: string;
     initialKind?: InitialWorkKind;
+    /** The template already picked on `/new`; the picker opens on it. */
+    initialTemplateId?: string;
+}
+
+function openingSlug(proposal?: WorkProposal): string {
+    // An Idea's AI slug suggestion can run up to 80 characters: cut it to
+    // what a typed slug may be, so the form never opens with an error.
+    if (proposal?.slugSuggestion) {
+        return truncateWorkSlug(proposal.slugSuggestion, TYPED_WORK_SLUG_MAX_LENGTH);
+    }
+    return workSlugFromName(proposal?.title ?? '');
 }
 
 export function WorkAICreator({
@@ -112,6 +135,9 @@ export function WorkAICreator({
     proposal,
     initialPrompt,
     initialKind,
+    initialTemplateId = '',
+    draft = null,
+    onDraftChange,
 }: WorkAICreatorProps) {
     // Seed the prompt from the proposal so clicking "Build" on an Idea card
     // opens the form pre-filled. Prefer the AI-refined `generatedPrompt`, but
@@ -119,30 +145,52 @@ export function WorkAICreator({
     // manually-created Ideas — which have no `generatedPrompt` — still land
     // the user's text in the textarea. `||` (not `??`) so an empty
     // `generatedPrompt` string falls through to the description.
-    const [prompt, setPrompt] = useState(
-        proposal?.generatedPrompt || proposal?.description || initialPrompt || '',
-    );
-    const [workName, setWorkName] = useState(proposal?.title ?? '');
+    const handedOverPrompt = useHandedOverPrompt();
+    const [typedPrompt, setPrompt] = useState<string | null>(draftText(draft, 'prompt') ?? null);
+    const openingPrompt =
+        proposal?.generatedPrompt || proposal?.description || initialPrompt || handedOverPrompt;
+    const prompt = typedPrompt ?? openingPrompt;
+    const promptRef = useRef<HTMLTextAreaElement>(null);
+    // The dashboard keeps its scroll position when the address has a fragment.
+    useEffect(() => {
+        if (handedOverPrompt) {
+            promptRef.current?.scrollIntoView?.({ block: 'center' });
+        }
+    }, [handedOverPrompt]);
+    const [workName, setWorkName] = useState(draftText(draft, 'workName') ?? proposal?.title ?? '');
     // Slug is auto-generated from the name (mirrors WorkManualForm's
     // generateSlug) but stays user-editable so the combined Create
     // form lets users override the repo / URL identifier without
     // having to re-name the Work. We track whether the slug has been
     // manually edited so name changes don't overwrite a custom slug.
-    const [slug, setSlug] = useState(
-        // An Idea's AI slug suggestion can run up to 80 characters: cut it to
-        // what a typed slug may be, so the form never opens with an error.
-        proposal?.slugSuggestion
-            ? truncateWorkSlug(proposal.slugSuggestion, TYPED_WORK_SLUG_MAX_LENGTH)
-            : workSlugFromName(proposal?.title ?? ''),
+    const [slug, setSlug] = useState(() => draftText(draft, 'slug') ?? openingSlug(proposal));
+    const [slugDirty, setSlugDirty] = useState(
+        draftFlag(draft, 'slugDirty') ?? Boolean(proposal?.slugSuggestion),
     );
-    const [slugDirty, setSlugDirty] = useState(Boolean(proposal?.slugSuggestion));
     const [slugResult, setSlugResult] = useState<SlugCheckResult | null>(null);
-    const [organization, setOrganization] = useState(false);
-    const [owner, setOwner] = useState('');
-    const [websiteTemplateId, setWebsiteTemplateId] = useState('');
+    const [organization, setOrganization] = useState(draftFlag(draft, 'organization') ?? false);
+    const [owner, setOwner] = useState(draftText(draft, 'owner') ?? '');
+    const [websiteTemplateId, setWebsiteTemplateId] = useState(
+        draftText(draft, 'websiteTemplateId') ?? initialTemplateId,
+    );
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
     const t = useTranslations('dashboard.workCreation.ai');
+    const pluginT = useTranslations('dashboard.plugins');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
+
+    useEffect(() => {
+        onDraftChange?.({
+            prompt,
+            workName,
+            slug,
+            slugDirty,
+            organization,
+            owner,
+            websiteTemplateId,
+        });
+    }, [onDraftChange, prompt, workName, slug, slugDirty, organization, owner, websiteTemplateId]);
 
     // Provider/pipeline selection state
     const [formSchema, setFormSchema] = useState<GeneratorFormSchema | null>(null);
@@ -295,27 +343,43 @@ export function WorkAICreator({
             return;
         }
 
-        startTransition(async () => {
-            const result = await createWorkWithAI({
-                name: workName,
-                // Submit the same normalized candidate the live check
-                // validated (e.g. "My Work 2" -> "my-work-2"), not the raw
-                // field text — otherwise the server's slug regex rejects it
-                // and the user sees a format error despite the green
-                // "available" badge.
-                slug: slugCandidate || undefined,
-                prompt,
-                organization,
-                owner: organization ? owner : undefined,
-                gitProvider,
-                deployProvider,
-                providers: buildSelectedProviders(formSchema),
-                pluginConfig: Object.keys(pluginConfig).length > 0 ? pluginConfig : undefined,
-                websiteTemplateId: websiteTemplateId || undefined,
-                proposalId: proposal?.id,
-                workKind: aiCreatableKind(initialKind),
-            });
+        const unreadable = unreadableFields(formSchema?.pluginFields ?? [], pluginConfig);
+        if (unreadable.length > 0) {
+            toast.error(pluginT('invalidNumbers', { fields: unreadable.join(', ') }));
+            return;
+        }
 
+        startTransition(async () => {
+            const result = await answerOf(
+                createWorkWithAI({
+                    name: workName,
+                    // Submit the same normalized candidate the live check
+                    // validated (e.g. "My Work 2" -> "my-work-2"), not the raw
+                    // field text — otherwise the server's slug regex rejects it
+                    // and the user sees a format error despite the green
+                    // "available" badge.
+                    slug: slugCandidate || undefined,
+                    prompt,
+                    organization,
+                    owner: organization ? owner : undefined,
+                    gitProvider,
+                    deployProvider,
+                    providers: buildSelectedProviders(formSchema),
+                    pluginConfig: sentPluginConfig(pluginConfig),
+                    websiteTemplateId: websiteTemplateId || undefined,
+                    proposalId: proposal?.id,
+                    workKind: aiCreatableKind(initialKind),
+                }),
+            );
+
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => openInNewTab(ROUTES.DASHBOARD_WORKS));
+                return;
+            }
+            const createdWithoutGeneration = Boolean(result.generationNotStarted && result.work);
+            if (result.success || createdWithoutGeneration) {
+                clearCreateWorkDraft();
+            }
             if (result.success) {
                 toast.success(result.message || t('success.started'));
                 if (result.isGenerating) {
@@ -448,6 +512,7 @@ export function WorkAICreator({
 
                     {/* AI Prompt */}
                     <Textarea
+                        ref={promptRef}
                         label={`${t('promptLabel')} *`}
                         name="prompt"
                         // The server action's limit (AI_WORK_PROMPT_MAX_LENGTH).
@@ -485,7 +550,7 @@ export function WorkAICreator({
                         <h4 className="text-sm font-medium text-text dark:text-text-dark mb-2">
                             {t('featuresTitle')}
                         </h4>
-                        <ul className="space-y-1 text-sm text-text-secondary dark:text-text-secondary-dark border-l border-primary/20 pl-4">
+                        <ul className="space-y-1 text-sm text-text-secondary dark:text-text-secondary-dark border-s border-primary/20 ps-4">
                             <li className="flex items-start gap-2">
                                 <Check className="w-4 h-4 bg-black dark:bg-white p-1 rounded-full text-white dark:text-black mt-0.5 shrink-0" />
                                 <span>{t('features.0')}</span>
@@ -560,7 +625,7 @@ export function WorkAICreator({
             )}
 
             {/* Action Buttons */}
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
                 <Button
                     onClick={handleGenerate}
                     disabled={
@@ -569,7 +634,7 @@ export function WorkAICreator({
                     loading={isPending}
                     variant="primary"
                     size="lg"
-                    fullWidth
+                    className="flex-1"
                 >
                     {isPending ? (
                         t('generatingButton')

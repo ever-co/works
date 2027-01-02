@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import type { AgentAssignCandidate } from '@/lib/api/agents.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { assignAgentToWorkAction, listAssignableWorkAgentsAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
 import {
@@ -52,7 +53,7 @@ export function AssignWorkAgentDialog({
                 if (!signal.cancelled) setCandidates(rows);
             } catch (error) {
                 if (!signal.cancelled) {
-                    setLoadError(error instanceof Error ? error.message : t('assignLoadFailed'));
+                    setLoadError(readableErrorMessage(error, t('assignLoadFailed')));
                 }
             } finally {
                 if (!signal.cancelled) setLoading(false);
@@ -103,7 +104,7 @@ export function AssignWorkAgentDialog({
                 onAssigned?.();
                 router.refresh();
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('assignFailed'));
+                toast.error(readableErrorMessage(error, t('assignFailed')));
             } finally {
                 setAssigningId(null);
             }
@@ -122,14 +123,14 @@ export function AssignWorkAgentDialog({
                 </DialogHeader>
 
                 <div className="relative">
-                    <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark" />
+                    <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark" />
                     <input
                         type="search"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
                         placeholder={t('assignSearchPlaceholder')}
                         aria-label={t('assignSearchPlaceholder')}
-                        className="h-8 w-full rounded-lg border border-border dark:border-border-dark bg-transparent pl-8 pr-2 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none focus-visible:border-border-hover dark:focus-visible:border-border-hover-dark"
+                        className="h-8 w-full rounded-lg border border-border dark:border-border-dark bg-transparent ps-8 pe-2 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none focus-visible:border-border-hover dark:focus-visible:border-border-hover-dark"
                     />
                 </div>
 
@@ -158,7 +159,7 @@ export function AssignWorkAgentDialog({
                                             disabled={assigningId !== null}
                                             onClick={() => assign(agent)}
                                             className={cn(
-                                                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border dark:border-border-dark px-2 py-2 text-left transition-colors',
+                                                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border dark:border-border-dark px-2 py-2 text-start transition-colors',
                                                 'hover:border-border-hover dark:hover:border-border-hover-dark hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                                                 'focus-visible:border-border-hover dark:focus-visible:border-border-hover-dark focus-visible:bg-surface-hover dark:focus-visible:bg-surface-hover-dark outline-none',
                                                 assigningId !== null &&
@@ -170,10 +171,16 @@ export function AssignWorkAgentDialog({
                                                 <Bot className="h-3.5 w-3.5" />
                                             </span>
                                             <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-sm font-medium text-text dark:text-text-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate text-sm font-medium text-text dark:text-text-dark"
+                                                >
                                                     {agent.name}
                                                 </span>
-                                                <span className="mt-0.5 block truncate text-[11px] text-text-muted dark:text-text-muted-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="mt-0.5 block truncate text-[11px] text-text-muted dark:text-text-muted-dark"
+                                                >
                                                     {agent.title ?? agent.slug}
                                                 </span>
                                             </span>

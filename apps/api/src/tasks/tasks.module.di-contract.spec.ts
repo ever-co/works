@@ -23,6 +23,8 @@ jest.mock('@ever-works/agent/services', () => ({
     // The moved-repository refresh the planner injects by token. Its own dependencies are
     // pinned below by token, because the real class lives behind this barrel.
     WorkSourceRepositoryRefreshService: class WorkSourceRepositoryRefreshService {},
+    MemoryFactsModule: class MemoryFactsModule {},
+    MemoryFactRecallService: class MemoryFactRecallService {},
 }));
 jest.mock('@ever-works/trigger-tasks', () => ({
     agentTaskExecuteTriggerAdapter: {},
@@ -36,14 +38,19 @@ import { getRepositoryToken, TypeOrmModule } from '@nestjs/typeorm';
 import { ActivityLogService } from '@ever-works/agent/activity-log';
 import { DatabaseModule, WorkRepository } from '@ever-works/agent/database';
 import { DomainEventPublisher, DomainEventsModule } from '@ever-works/agent/domain-events';
-import { Goal, Mission } from '@ever-works/agent/entities';
+import { Goal, Mission, WorkProposal } from '@ever-works/agent/entities';
 import { GitFacadeService } from '@ever-works/agent/facades';
 import { PluginSettingsService } from '@ever-works/agent/plugins';
 import { AGENT_CONVERSATION_REPLY_DISPATCHER } from '@ever-works/agent/conversations';
 import { AGENT_CHAT_REPLY_DISPATCHER, TaskBoardService } from '@ever-works/agent/tasks-domain';
 import { SkillsService } from '@ever-works/agent/skills';
-import { WorkSourceRepositoryRefreshService } from '@ever-works/agent/services';
 import {
+    MemoryFactRecallService,
+    MemoryFactsModule,
+    WorkSourceRepositoryRefreshService,
+} from '@ever-works/agent/services';
+import {
+    FLEET_MEMORY_FACTS,
     FLEET_WORK_SOURCE_REFRESH,
     FleetAgentTaskPlannerService,
 } from '../fleet/fleet-agent-task-planner.service';
@@ -205,6 +212,18 @@ describe('TasksModule — the fleet providers can resolve their dependencies', (
         );
     });
 
+    it('binds the saved facts the planner injects by token', () => {
+        // Unbound, a Task on a person's own computer gets no saved facts, with no error.
+        const binding = moduleProviders.find(
+            (provider) => asToken(provider) === FLEET_MEMORY_FACTS,
+        ) as { useExisting?: unknown } | undefined;
+        expect(binding?.useExisting).toBe(MemoryFactRecallService);
+        expect(moduleImports).toContain(MemoryFactsModule);
+        const injected = (Reflect.getMetadata('self:paramtypes', FleetAgentTaskPlannerService) ??
+            []) as Array<{ param: unknown }>;
+        expect(injected.map((entry) => entry.param)).toContain(FLEET_MEMORY_FACTS);
+    });
+
     it('binds the moved-repository refresh the planner injects by token, over reachable deps', () => {
         // The planner takes it `@Optional()`: unbound, a Work whose GitHub repository was
         // transferred or renamed would keep being refused at dispatch, with no error.
@@ -228,14 +247,18 @@ describe('TasksModule — the fleet providers can resolve their dependencies', (
         expect(moduleImports).toContain(DomainEventsModule);
     });
 
-    it('reaches the Mission and Goal repositories the planner and the reconciler inject by token', () => {
+    it('reaches the Mission, Idea and Goal repositories the planner and the reconciler inject by token', () => {
         // The class-typed probe below skips `@Inject(TOKEN)` parameters, and a
         // repository token is not in any module's STATIC `exports`: it is
         // exported by the dynamic module `TypeOrmModule.forFeature(ENTITIES)`,
         // which `DatabaseModule` imports and republishes by exporting
         // `TypeOrmModule`. So this reads that dynamic module's own export list,
         // which is the list Nest walks at boot (review of #3145).
-        const wanted = [getRepositoryToken(Mission), getRepositoryToken(Goal)];
+        const wanted = [
+            getRepositoryToken(Mission),
+            getRepositoryToken(WorkProposal),
+            getRepositoryToken(Goal),
+        ];
         for (const Service of [FleetAgentTaskPlannerService, FleetAgentTaskReconcilerService]) {
             const injected = (Reflect.getMetadata('self:paramtypes', Service) ?? []) as Array<{
                 param: unknown;

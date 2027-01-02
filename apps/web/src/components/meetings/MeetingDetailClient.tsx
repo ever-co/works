@@ -20,6 +20,7 @@ import {
     X,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
@@ -38,6 +39,7 @@ import {
 } from '@/components/ui/dialog';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import {
     MEETING_PARTICIPANTS_MAX,
     MEETING_SOURCE_URL_MAX_CHARS,
@@ -66,6 +68,7 @@ import { MeetingSummary } from './MeetingSummary';
 import { MeetingSummaryGenerating } from './MeetingSummaryGenerating';
 import { deleteMeetingAction, ingestMeetingTranscriptAction, updateMeetingAction } from './actions';
 import { safeWebUrl } from '@/lib/utils/safe-link';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 export interface MeetingDetailClientProps {
     meeting: Meeting;
@@ -175,7 +178,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
             {/* One step below the label: the value is the denser column
                 (timestamps, ids, the source pill), and `text-[11px]`
                 matches the chips it sits alongside. */}
-            <span className="min-w-0 truncate text-right text-[11px] font-medium text-text dark:text-text-dark">
+            <span className="min-w-0 truncate text-end text-[11px] font-medium text-text dark:text-text-dark">
                 {children}
             </span>
         </div>
@@ -213,6 +216,8 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
  */
 export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDetailClientProps) {
     const t = useTranslations('dashboard.meetingDetail');
+    const timeZone = usePageTimeZone();
+    const unitText = useDurationUnitText();
     const router = useRouter();
 
     const [meeting, setMeeting] = useState<Meeting>(initial);
@@ -237,8 +242,8 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
 
     const [title, setTitle] = useState(initial.title);
     const [sourceUrl, setSourceUrl] = useState(initial.sourceUrl ?? '');
-    const [startedAt, setStartedAt] = useState(isoToLocalInput(initial.startedAt));
-    const [endedAt, setEndedAt] = useState(isoToLocalInput(initial.endedAt));
+    const [startedAt, setStartedAt] = useState(isoToLocalInput(initial.startedAt, timeZone));
+    const [endedAt, setEndedAt] = useState(isoToLocalInput(initial.endedAt, timeZone));
     const [workId, setWorkId] = useState(initial.workId ?? '');
     const [participantRows, setParticipantRows] = useState<ParticipantRow[]>(() =>
         participantRowsFrom(initial.participants ?? []),
@@ -301,7 +306,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                 );
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.transcriptError'));
+                toast.error(readableErrorMessage(err, t('toasts.transcriptError')));
             }
         });
     };
@@ -314,8 +319,8 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
     const openEdit = () => {
         setTitle(meeting.title);
         setSourceUrl(meeting.sourceUrl ?? '');
-        setStartedAt(isoToLocalInput(meeting.startedAt));
-        setEndedAt(isoToLocalInput(meeting.endedAt));
+        setStartedAt(isoToLocalInput(meeting.startedAt, timeZone));
+        setEndedAt(isoToLocalInput(meeting.endedAt, timeZone));
         setWorkId(meeting.workId ?? '');
         setParticipantRows(participantRowsFrom(meeting.participants ?? []));
         setEditOpen(true);
@@ -335,7 +340,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
 
         // `startedAt` is REQUIRED by the API and is now editable here, so an
         // emptied or unparseable field is a local error rather than a 400.
-        const startedIso = localInputToIso(startedAt);
+        const startedIso = localInputToIso(startedAt, timeZone);
         if (!startedIso) {
             toast.error(t('errors.startedAtInvalid'));
             return;
@@ -343,7 +348,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
 
         let endedIso: string | null = null;
         if (endedAt) {
-            endedIso = localInputToIso(endedAt);
+            endedIso = localInputToIso(endedAt, timeZone);
             if (!endedIso) {
                 toast.error(t('errors.endedAtInvalid'));
                 return;
@@ -389,15 +394,15 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                 // roster lines) rather than what was typed.
                 setTitle(updated.title);
                 setSourceUrl(updated.sourceUrl ?? '');
-                setStartedAt(isoToLocalInput(updated.startedAt));
-                setEndedAt(isoToLocalInput(updated.endedAt));
+                setStartedAt(isoToLocalInput(updated.startedAt, timeZone));
+                setEndedAt(isoToLocalInput(updated.endedAt, timeZone));
                 setWorkId(updated.workId ?? '');
                 setParticipantRows(participantRowsFrom(updated.participants ?? []));
                 setEditOpen(false);
                 toast.success(t('toasts.saved'));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.saveError'));
+                toast.error(readableErrorMessage(err, t('toasts.saveError')));
             }
         });
     };
@@ -434,7 +439,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
             router.refresh();
             return true;
         } catch (err) {
-            toast.error(err instanceof Error ? err.message : t('toasts.saveError'));
+            toast.error(readableErrorMessage(err, t('toasts.saveError')));
             return false;
         } finally {
             setAddingParticipant(false);
@@ -463,7 +468,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                 // `/meetings` redirect that would bounce them there anyway.
                 router.push(ROUTES.DASHBOARD_MEMORY_MEETINGS);
             } catch (err) {
-                setDeleteError(err instanceof Error ? err.message : t('deleteDialog.error'));
+                setDeleteError(readableErrorMessage(err, t('deleteDialog.error')));
             }
         });
     };
@@ -477,7 +482,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                         href={ROUTES.DASHBOARD_MEMORY_MEETINGS}
                         className="inline-flex min-w-0 items-center gap-1 text-xs text-text-muted transition-colors hover:text-text dark:text-text-muted-dark dark:hover:text-text-dark"
                     >
-                        <ChevronLeft className="h-3.5 w-3.5 shrink-0" />
+                        <ChevronLeft className="h-3.5 w-3.5 shrink-0 rtl:rotate-180" />
                         <span className="truncate">{t('backToMeetings')}</span>
                     </Link>
 
@@ -542,7 +547,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                             {minutes !== null ? (
                                 <>
                                     <span aria-hidden="true">·</span>
-                                    <span>{formatDuration(minutes)}</span>
+                                    <span>{formatDuration(minutes, unitText)}</span>
                                 </>
                             ) : null}
                         </p>
@@ -609,6 +614,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
 
                         {hasTranscript && !editingTranscript ? (
                             <pre
+                                dir="auto"
                                 data-testid="meeting-transcript-body"
                                 className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border/50 bg-surface p-4 font-mono text-xs leading-relaxed text-text dark:border-border-dark/50 dark:bg-surface-dark dark:text-text-dark"
                             >
@@ -684,7 +690,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                                 )}
                             </DetailRow>
                             <DetailRow label={t('details.duration')}>
-                                {formatDuration(minutes)}
+                                {formatDuration(minutes, unitText)}
                             </DetailRow>
                             <DetailRow label={t('details.work')}>
                                 {meeting.workId ? (
@@ -713,7 +719,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                             <div className="mb-2 flex items-center gap-1.5 text-xs text-text-muted dark:text-text-muted-dark">
                                 <Users className="h-3 w-3 shrink-0" />
                                 <span>{t('details.participants')}</span>
-                                <span className="ml-auto rounded-full border border-border bg-surface-secondary px-2 py-0.5 text-[11px] font-medium tabular-nums dark:border-border-dark dark:bg-surface-secondary-dark">
+                                <span className="ms-auto rounded-full border border-border bg-surface-secondary px-2 py-0.5 text-[11px] font-medium tabular-nums dark:border-border-dark dark:bg-surface-secondary-dark">
                                     {meeting.participants.length}
                                 </span>
                                 <MeetingParticipantQuickAdd
@@ -728,6 +734,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                                 <ul className="space-y-1" data-testid="meeting-participants">
                                     {meeting.participants.map((p, i) => (
                                         <li
+                                            dir="auto"
                                             key={`${p.name}-${p.email ?? ''}-${i}`}
                                             className="truncate text-xs text-text dark:text-text-dark"
                                         >

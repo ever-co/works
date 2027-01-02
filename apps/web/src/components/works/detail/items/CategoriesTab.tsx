@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Category, ItemData } from '@/lib/api/types-only';
+import { Category, ItemData, TaxonomyEntryInput } from '@/lib/api/types-only';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils/cn';
@@ -12,6 +12,7 @@ import { useRouter } from '@/i18n/navigation';
 import { getCategoryNames } from '@/lib/utils/items';
 import { CategoryModal } from './CategoryModal';
 import { createCategory, updateCategory, deleteCategory } from '@/app/actions/dashboard/taxonomy';
+import { taxonomyEntryKey } from '@/lib/works/taxonomy-entry.shared';
 import { toast } from 'sonner';
 
 /**
@@ -91,6 +92,7 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingCategory, setEditingCategory] = useState<Category | null>(null);
     const [isDeleting, setIsDeleting] = useState<string | null>(null);
+    const editingKey = editingCategory && taxonomyEntryKey(editingCategory);
 
     // Count items per category (items store slugified category, match against category.id)
     const itemCounts = useMemo(() => {
@@ -136,11 +138,12 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
             return;
         }
 
-        setIsDeleting(category.id);
+        const key = taxonomyEntryKey(category);
+        setIsDeleting(key);
         try {
-            const result = await deleteCategory(workId, category.id);
+            const result = await deleteCategory(workId, category.id, category.name);
             if (result.success) {
-                setCategories((prev) => prev.filter((c) => c.id !== category.id));
+                setCategories((prev) => prev.filter((c) => taxonomyEntryKey(c) !== key));
                 toast.success(t('categories.deleteSuccess'));
                 router.refresh();
             } else {
@@ -153,14 +156,21 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
         }
     };
 
-    const handleSave = async (data: Partial<Category>) => {
+    const handleSave = async (data: TaxonomyEntryInput<Category>) => {
         try {
             if (editingCategory) {
                 // Update existing category
-                const result = await updateCategory(workId, editingCategory.id, data);
+                const result = await updateCategory(
+                    workId,
+                    editingCategory.id,
+                    data,
+                    editingCategory.name,
+                );
                 if (result.success && result.category) {
                     setCategories((prev) =>
-                        prev.map((c) => (c.id === editingCategory.id ? result.category! : c)),
+                        prev.map((c) =>
+                            taxonomyEntryKey(c) === editingKey ? result.category! : c,
+                        ),
                     );
                     toast.success(t('categories.updateSuccess'));
                     router.refresh();
@@ -195,14 +205,14 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
             {/* Header with search and add button */}
             <div className="flex flex-col @sm/main:flex-row gap-4 items-start @sm/main:items-center justify-between">
                 <div className="relative flex-1 max-w-md">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
                     <Input
                         type="text"
                         placeholder={t('categories.searchPlaceholder')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         variant="form"
-                        className="pl-10"
+                        className="ps-10"
                     />
                 </div>
                 {canEdit && (
@@ -246,10 +256,10 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                     <table className="w-full">
                         <thead>
                             <tr className="bg-muted/40 dark:bg-muted/10 border-b border-border dark:border-border-dark">
-                                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                                <th className="text-start px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                     {t('categories.columns.name')}
                                 </th>
-                                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
+                                <th className="text-start px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
                                     {t('categories.columns.description')}
                                 </th>
                                 <th className="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
@@ -259,7 +269,7 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                                     {t('categories.columns.priority')}
                                 </th>
                                 {canEdit && (
-                                    <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
+                                    <th className="text-end px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
                                         {t('categories.columns.actions')}
                                     </th>
                                 )}
@@ -270,7 +280,7 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                                 const count = itemCounts[category.id.toLowerCase().trim()] || 0;
                                 return (
                                     <tr
-                                        key={category.id}
+                                        key={taxonomyEntryKey(category)}
                                         className="hover:bg-muted/20 dark:hover:bg-muted/10 transition-colors"
                                     >
                                         <td className="px-4 py-3">
@@ -282,7 +292,10 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                                             </div>
                                         </td>
                                         <td className="px-4 py-3 hidden @sm/main:table-cell">
-                                            <span className="text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-1">
+                                            <span
+                                                dir="auto"
+                                                className="text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-1"
+                                            >
                                                 {category.description || '—'}
                                             </span>
                                         </td>
@@ -321,7 +334,10 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                                                         variant="ghost"
                                                         size="sm"
                                                         onClick={() => handleDelete(category)}
-                                                        disabled={isDeleting === category.id}
+                                                        disabled={
+                                                            isDeleting ===
+                                                            taxonomyEntryKey(category)
+                                                        }
                                                         className="p-2 text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-900/20"
                                                     >
                                                         <Trash2
@@ -350,7 +366,7 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                 onSave={handleSave}
                 category={editingCategory}
                 existingNames={categories
-                    .filter((c) => c.id !== editingCategory?.id)
+                    .filter((c) => taxonomyEntryKey(c) !== editingKey)
                     .map((c) => c.name.toLowerCase())}
             />
         </div>

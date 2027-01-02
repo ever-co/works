@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { ACTIVITY_TYPE_KEYS } from '@/lib/activity-types';
 
 const TYPE_COLORS: Record<string, string> = {
     generation: 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300',
@@ -32,9 +33,13 @@ const TYPE_COLORS: Record<string, string> = {
     member_invited: 'bg-cyan-50 text-cyan-700 dark:bg-cyan-900/20 dark:text-cyan-300',
     member_role_changed: 'bg-cyan-50 text-cyan-700 dark:bg-cyan-900/20 dark:text-cyan-300',
     member_removed: 'bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300',
+    member_left: 'bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300',
     schedule_created: 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300',
     schedule_executed: 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300',
     schedule_skipped: 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300',
+    schedule_auto_paused: 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300',
+    schedule_duplicated: 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300',
+    schedule_reassigned: 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300',
     import: 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300',
     works_config_sync: 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300',
     user_signup: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300',
@@ -52,64 +57,49 @@ const TYPE_COLORS: Record<string, string> = {
     delegated_access: 'bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-900/20 dark:text-fuchsia-300',
     identity_provider_config_changed:
         'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300',
+    // The agent and task rows the API writes for a person's own actions: the
+    // same palettes as the Work lifecycle and the schedule rows they sit beside.
+    agent_created: 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300',
+    agent_archived: 'bg-gray-50 text-gray-700 dark:bg-gray-900/20 dark:text-gray-300',
+    agent_deleted: 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-300',
+    task_blocker_removed:
+        'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300',
+    task_recurrence_fired: 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300',
 };
 
 const DEFAULT_COLOR = 'bg-gray-50 text-gray-700 dark:bg-gray-900/20 dark:text-gray-300';
 
-// Maps backend actionType values to i18n filter label keys
-const TYPE_TO_I18N: Record<string, string> = {
-    generation: 'generation',
-    comparison_generation: 'comparison',
-    deployment: 'deployment',
-    // APW-11 (XC-24). Without this entry the row falls through to
-    // `actionType.replace(/_/g, ' ')` and reads "app launcher" in every
-    // locale — the raw wire value shown to a person who reads German.
-    app_launcher: 'appLauncher',
-    // APW-02 T30 (R-2) — the three `ActivityActionType` families of the fork
-    // lifecycle. Without these the row falls through to
-    // `actionType.replace(/_/g, ' ')` and reads "app fork" in every locale.
-    app_fork: 'appFork',
-    app_actions: 'appActions',
-    app_upstream: 'appUpstream',
-    // APW-08 T27 — without this the row reads the raw wire value "app change" in every locale.
-    app_change: 'appChange',
-    work_created: 'workCreated',
-    work_updated: 'workUpdated',
-    work_deleted: 'workDeleted',
-    plugin_enabled: 'pluginEnabled',
-    plugin_disabled: 'pluginDisabled',
-    plugin_configured: 'pluginConfigured',
-    member_invited: 'memberInvited',
-    member_role_changed: 'memberRoleChanged',
-    member_removed: 'memberRemoved',
-    schedule_created: 'scheduleCreated',
-    schedule_executed: 'scheduleExecuted',
-    // Recurring Tasks overlap limit — a scheduled fire skipped at the open-instance limit.
-    schedule_skipped: 'scheduleSkipped',
-    import: 'import',
-    user_signup: 'signup',
-    user_login: 'login',
-    password_changed: 'passwordChanged',
-    // APW-12 (Ever ID, T49). The row's summary still comes from the API as it is
-    // written; these name the type in the badge and the filter.
-    identity_linked: 'identityLinked',
-    identity_unlinked: 'identityUnlinked',
-    user_logout: 'logout',
-    delegated_access: 'delegatedAccess',
-    identity_provider_config_changed: 'identityProviderConfigChanged',
-};
+/**
+ * A translated label keeps the letter case its locale wrote ("Work erstellt",
+ * "Tâche créée"); only the raw value of an unmapped type is capitalized.
+ */
+function letterCaseClass(i18nKey: string | undefined): string {
+    if (i18nKey) {
+        return 'normal-case';
+    }
+    return 'capitalize';
+}
+
+/** The name of an activity type in the page's language, or its raw value when no text names it. */
+export function useActivityTypeLabel(): (actionType: string) => string {
+    const t = useTranslations('dashboard.activity');
+
+    return (actionType) => {
+        const i18nKey = ACTIVITY_TYPE_KEYS[actionType];
+        // Use translated label when available, fall back to formatted raw value
+        return i18nKey ? t(`filters.types.${i18nKey}` as any) : actionType.replace(/_/g, ' ');
+    };
+}
 
 export function ActivityTypeBadge({ actionType }: { actionType: string }) {
-    const t = useTranslations('dashboard.activity');
+    const typeLabel = useActivityTypeLabel();
     const color = TYPE_COLORS[actionType] || DEFAULT_COLOR;
-    const i18nKey = TYPE_TO_I18N[actionType];
-
-    // Use translated label when available, fall back to formatted raw value
-    const label = i18nKey ? t(`filters.types.${i18nKey}` as any) : actionType.replace(/_/g, ' ');
+    const i18nKey = ACTIVITY_TYPE_KEYS[actionType];
+    const label = typeLabel(actionType);
 
     return (
         <span
-            className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium capitalize ${color}`}
+            className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${letterCaseClass(i18nKey)} ${color}`}
         >
             {label}
         </span>

@@ -34,13 +34,15 @@ describe('centsToUsdInput / formatCeilingCents', () => {
     it('round-trips cents through the input representation', () => {
         expect(centsToUsdInput(1250)).toBe('12.50');
         expect(usdInputToCents(centsToUsdInput(1250))).toBe(1250);
+        expect(centsToUsdInput(1250, 'de')).toBe('12,50');
         expect(centsToUsdInput(null)).toBe('');
         expect(centsToUsdInput(undefined)).toBe('');
     });
 
     it('formats a ceiling for display and answers null for none', () => {
-        expect(formatCeilingCents(1250)).toBe('$12.50');
-        expect(formatCeilingCents(5)).toBe('$0.05');
-        expect(formatCeilingCents(null)).toBeNull();
+        expect(formatCeilingCents(1250, 'en')).toBe('$12.50');
+        expect(formatCeilingCents(1250, 'de')).toBe('12,50\u00a0$');
+        expect(formatCeilingCents(5, 'en')).toBe('$0.05');
+        expect(formatCeilingCents(null, 'en')).toBeNull();
     });
 });

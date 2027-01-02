@@ -6,6 +6,7 @@ import type { SeatsState } from '@/lib/api/billing.shared';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
+    useLocale: () => 'en',
 }));
 const { toastSuccess, toastError, updateSeats } = vi.hoisted(() => ({
     toastSuccess: vi.fn(),
@@ -42,7 +43,7 @@ const seats: SeatsState = {
     purchasable: true,
 };
 
-function renderSeats() {
+function renderSeats(shown: SeatsState = seats) {
     render(
         <BillingSettings
             paymentsEnabled
@@ -52,7 +53,7 @@ function renderSeats() {
             initialLedger={null}
             initialOverview={null}
             initialInvoices={null}
-            initialSeats={seats}
+            initialSeats={shown}
         />,
     );
 }
@@ -91,5 +92,37 @@ describe('BillingSettings — seats above the API cap', () => {
 
         await waitFor(() => expect(updateSeats).toHaveBeenCalledWith(10_000));
         expect(toastError).not.toHaveBeenCalled();
+    });
+});
+
+describe('BillingSettings — an installation without a seat limit', () => {
+    const fortyMembers: SeatsState = {
+        ...seats,
+        included: null,
+        allowance: null,
+        members: 38,
+        agents: 2,
+        used: 40,
+        available: null,
+        purchasable: false,
+    };
+
+    it('shows how many seats are in use, and nothing to compare them with or to pay for', () => {
+        renderSeats(fortyMembers);
+
+        const section = screen.getByTestId('billing-seats');
+        expect(screen.getByTestId('billing-seats-usage').textContent).toBe(
+            'seats.unlimited:{"used":"40"}',
+        );
+        expect(section.textContent).toContain('seats.breakdown:{"members":"38","agents":"2"}');
+        expect(section.textContent).not.toMatch(
+            /seats\.(usage|included|price|notManageable|totalLabel)/,
+        );
+    });
+
+    it('still says when the seats of a limited plan can be changed', () => {
+        renderSeats({ ...seats, purchasable: false });
+
+        expect(screen.getByTestId('billing-seats').textContent).toContain('seats.notManageable');
     });
 });

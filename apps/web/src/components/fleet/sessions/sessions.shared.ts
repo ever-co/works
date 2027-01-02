@@ -16,6 +16,7 @@ import {
     type FleetSessionView,
 } from '@ever-works/contracts';
 import { readNodeConsents } from '../fleet-consents.shared';
+import { fleetDuration } from '../fleet-duration.shared';
 import type { FleetStateTone } from '../fleet-hub.shared';
 
 /**
@@ -159,6 +160,7 @@ export function sessionStateGlyph(state: FleetSessionState): {
 export function sessionElapsed(
     session: Pick<FleetSessionView, 'startedAt' | 'createdAt' | 'endedAt'>,
     now: Date,
+    locale: string,
 ): string | null {
     const start = Date.parse(session.startedAt ?? session.createdAt);
     if (!Number.isFinite(start)) return null;
@@ -167,12 +169,16 @@ export function sessionElapsed(
         0,
         Math.floor(((Number.isFinite(end) ? end : now.getTime()) - start) / 1000),
     );
-    if (seconds < 60) return `${seconds} s`;
+    if (seconds < 60) return fleetDuration(seconds, 'second', locale);
     const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes} min`;
+    if (minutes < 60) return fleetDuration(minutes, 'minute', locale);
     const hours = Math.floor(minutes / 60);
-    if (hours < 48) return `${hours} h ${String(minutes % 60).padStart(2, '0')} min`;
-    return `${Math.floor(hours / 24)} d ${hours % 24} h`;
+    if (hours < 48) {
+        const rest = fleetDuration(minutes % 60, 'minute', locale, { minimumIntegerDigits: 2 });
+        return `${fleetDuration(hours, 'hour', locale)} ${rest}`;
+    }
+    const days = fleetDuration(Math.floor(hours / 24), 'day', locale);
+    return `${days} ${fleetDuration(hours % 24, 'hour', locale)}`;
 }
 
 /** Live sessions first (most recently active first), then ended ones (most recently ended first). */

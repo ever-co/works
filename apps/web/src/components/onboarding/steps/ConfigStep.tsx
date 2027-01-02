@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { OnboardingPluginStep } from '../OnboardingPluginStep';
 import type { UserPlugin } from '@/lib/api/plugins';
 import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
@@ -30,6 +31,8 @@ export function ConfigStep({
     isStatusLoading,
     returnPath,
 }: ConfigStepProps) {
+    const t = useTranslations('onboarding.setup.choices');
+
     return (
         <div className="space-y-5 max-w-2xl">
             <header>
@@ -48,8 +51,7 @@ export function ConfigStep({
                 />
             ) : (
                 <div className="rounded-xl border border-dashed border-border dark:border-border-dark p-4 text-sm text-text-muted dark:text-text-muted-dark">
-                    This integration isn&apos;t installed on this environment. You can pick a
-                    different option or skip and configure it later from Settings → Plugins.
+                    {t('notInstalled')}
                 </div>
             )}
         </div>

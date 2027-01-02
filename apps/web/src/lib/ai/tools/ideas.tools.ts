@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { tool } from 'ai';
+import { IDEA_BUILDABLE_WORK_KINDS } from '@ever-works/contracts';
 import { ROUTES } from '@/lib/constants';
 import { workProposalsAPI, type WorkProposal } from '@/lib/api/work-proposals';
 import {
@@ -92,6 +93,7 @@ export const getIdeaDetails = tool({
             ...summarizeIdea(idea),
             suggestedCategories: idea.suggestedCategories,
             suggestedFields: idea.suggestedFields,
+            suggestedKind: idea.suggestedKind ?? null,
             recommendedPlugins: idea.recommendedPlugins,
             reasoning: idea.reasoning,
         };
@@ -169,6 +171,7 @@ export const refreshIdeas = tool({
     description: [
         "Trigger the AI Ideas-research job to generate fresh proposals from the user's context.",
         'Server enforces a rate-limit; the tool returns `status: "rate-limited"` rather than throwing when the cap is hit.',
+        '`status: "research-off"` means nothing was started, because the user turned research about themselves off: say so and name Settings > Work Agent, where they can turn it on again.',
     ].join(' '),
     inputSchema: z.object({}),
     execute: async () => {
@@ -195,19 +198,40 @@ export function createBuildIdeaTool(userConfirmed?: UserConfirmationCheck) {
         ].join(' '),
         inputSchema: z.object({
             ideaId: z.string().describe('Idea ID to queue for build'),
+            kind: z
+                .enum(IDEA_BUILDABLE_WORK_KINDS)
+                .optional()
+                .describe(
+                    'Type of the new Work. Omit to keep the recorded one; getIdeaDetails returns the suggested type.',
+                ),
+            pluginIds: z
+                .array(z.string())
+                .optional()
+                .describe(
+                    'Plugins to turn on for the Work. One that still needs a key or an account is refused.',
+                ),
+            targetWorkId: z
+                .string()
+                .optional()
+                .describe('Improve this existing Work instead of creating a new one.'),
             confirmed: z.boolean().optional().describe(CONFIRMED_FIELD_DESCRIPTION),
         }),
-        execute: async ({ ideaId, confirmed }) => {
+        execute: async ({ ideaId, kind, pluginIds, targetWorkId, confirmed }) => {
+            const choices = {
+                ...(kind !== undefined && { kind }),
+                ...(pluginIds !== undefined && { pluginIds }),
+                ...(targetWorkId !== undefined && { targetWorkId }),
+            };
             const card = requireUserConfirmation({
                 toolName: 'buildIdea',
                 action: 'Queue an Idea for build',
                 target: ideaId,
-                args: { ideaId },
+                args: { ideaId, ...choices },
                 confirmed,
                 userConfirmed,
             });
             if (card) return card;
-            const result = await buildIdeaAction(ideaId);
+            const result = await buildIdeaAction(ideaId, choices);
             return {
                 queued: true,
                 idea: summarizeIdea(result.idea),

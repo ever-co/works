@@ -12,7 +12,7 @@ machine-friendly surfaces:
 - **MCP tools** under the `kb.*` namespace, served by the Ever Works
   MCP server (`apps/mcp`). External Claude / GPT / Gemini agents call
   these directly.
-- **CLI subcommands** under `ever works kb`, served by the public CLI
+- **CLI subcommands** under `ever-works kb`, served by the public CLI
   (`apps/cli`). Operators script these from shells and CI.
 
 Both surfaces are thin wrappers around the same REST endpoints
@@ -152,7 +152,7 @@ mode.
 There is deliberately no MCP unlock tool (works-security lane 3a,
 2026-10-18). A lock is how the owner keeps agents off a document, and an
 MCP caller can be an agent reading hostile content, so unlocking is a
-person's decision: use the workbench padlock, `ever works kb unlock`, or
+person's decision: use the workbench padlock, `ever-works kb unlock`, or
 `POST /api/works/:id/kb/documents/:docId/unlock` (which also refuses
 fleet-run tokens and integration keys). A document written through
 `kb.create` / `kb.update` by a fleet run lands `proposed` and waits for a
@@ -172,12 +172,15 @@ cases:
 | 409  | Conflict — e.g. `kb.create` with a duplicate path, or `kb.update` on a document locked `full` |
 | 422  | Validation failure — body didn't match the schema (Zod surface)                               |
 
-## CLI — `ever works kb`
+## CLI — `ever-works kb`
 
-The CLI mounts at `ever works kb <subcommand>`. Auth uses the same
-token store as the rest of `ever works` (`ever works auth login`).
+The CLI mounts at `ever-works kb <subcommand>`. Auth uses the same
+token store as the rest of `ever-works` (`ever-works auth login`).
 
-### `ever works kb list <workId>`
+`<work>` is the short name of the Work (its slug) or its id. `ever-works work list`
+prints both.
+
+### `ever-works kb list <work>`
 
 | Flag       | Type      | Default | Notes                                   |
 | ---------- | --------- | ------- | --------------------------------------- |
@@ -190,11 +193,11 @@ token store as the rest of `ever works` (`ever works auth login`).
 Example:
 
 ```bash
-ever works kb list 5b2f...d8e1 --class brand --limit 50
-ever works kb list 5b2f...d8e1 --q "tone of voice"
+ever-works kb list recipes --class brand --limit 50
+ever-works kb list 5b2f...d8e1 --q "tone of voice"
 ```
 
-### `ever works kb get <workId> <idOrPath>`
+### `ever-works kb get <work> <idOrPath>`
 
 Fetch a single document. Renders metadata + the Markdown body to
 stdout, or pass `--json` for the raw DTO (pipe to `jq` for scripting).
@@ -206,14 +209,73 @@ stdout, or pass `--json` for the raw DTO (pipe to `jq` for scripting).
 Example:
 
 ```bash
-ever works kb get 5b2f...d8e1 brand/voice
-ever works kb get 5b2f...d8e1 brand/voice --json | jq '.tags'
+ever-works kb get 5b2f...d8e1 brand/voice.md
+ever-works kb get 5b2f...d8e1 brand/voice.md --json | jq '.tags'
 ```
 
-The path arg legitimately accepts `/` separators — only path segments
-are URL-encoded, slashes survive.
+Write the path as `kb list` prints it, with its folder and its `.md`.
 
-### `ever works kb upload <workId> <filePath>`
+### `ever-works kb create <work> <path>`
+
+Write a new document. The text comes from a file, or from another
+command with `--file -`.
+
+| Flag      | Type     | Notes                                                                     |
+| --------- | -------- | ------------------------------------------------------------------------- |
+| `--title` | `string` | Title, 1 to 255 characters. Required                                      |
+| `--file`  | `string` | Markdown file with the text, or `-` for standard input. Required          |
+| `--class` | `string` | Class of the document. Without it the first folder of the path decides it |
+| `--json`  | flag     | Print `{ "ok": true, "data": <the saved document> }`                      |
+
+```bash
+ever-works kb create recipes brand/voice.md --title "Voice" --file ./voice.md
+```
+
+The path starts with the folder of a [class](./user-guide.md#what-lives-in-the-kb--document-classes)
+and ends in `.md`. When the Work has a document there already, nothing
+is saved and the exit code is `1`: change that one with `kb update`.
+A document with the same name and another ending, such as
+`brand/voice.txt`, takes the path too. The text is then saved under the
+next free name, `brand/voice-2.md`: the command says so and ends with
+`1`.
+
+### `ever-works kb update <work> <idOrPath>`
+
+Change a document. Only what you give changes.
+
+| Flag         | Type     | Notes                                                                     |
+| ------------ | -------- | ------------------------------------------------------------------------- |
+| `--file`     | `string` | Markdown file with the new text, or `-` for standard input                |
+| `--title`    | `string` | New title                                                                 |
+| `--class`    | `string` | New class. The path stays                                                 |
+| `--status`   | `string` | `draft`, `active` or `archived`                                           |
+| `--based-on` | `string` | The `contentHash` of the text you worked on. Another text is not replaced |
+| `--json`     | flag     | Print `{ "ok": true, "data": <the saved document> }`                      |
+
+```bash
+ever-works kb update recipes brand/voice.md --file ./voice.md
+ever-works kb update recipes brand/voice.md --status archived
+```
+
+The command reads the document first and sends the version of its text
+along, so a text that somebody saves in that moment is not lost. To
+notice a change that somebody made since your last run, keep the
+`contentHash` that `--json` prints and give it to `--based-on` the next
+time:
+
+```bash
+base=$(cat voice.hash)
+ever-works kb update recipes brand/voice.md --file voice.md --based-on "$base" --json > saved.json
+jq -r '.data.contentHash' saved.json > voice.hash
+```
+
+When the text has changed in between, nothing is saved, the command says
+so and ends with `1`. A document that is locked is refused in the words
+of the API. An empty text is never saved. With an API key instead of a
+sign-in in the browser, the document can wait for a review: the command
+says so, and `data.reviewState` is `proposed`.
+
+### `ever-works kb upload <work> <filePath>`
 
 Upload a source file. The server runs the full ingest pipeline
 (storage → MIME sniff → media normalize → transcribe / extract →
@@ -227,8 +289,8 @@ KB document).
 Example:
 
 ```bash
-ever works kb upload 5b2f...d8e1 ./brand-guide.pdf --class brand --title "Brand guide v3"
-ever works kb upload 5b2f...d8e1 ./calls/2025-12-01.mp3 --class transcripts
+ever-works kb upload 5b2f...d8e1 ./brand-guide.pdf --class brand --title "Brand guide v3"
+ever-works kb upload 5b2f...d8e1 ./calls/2025-12-01.mp3 --class transcripts
 ```
 
 The CLI sniffs the MIME type from the file extension for common cases
@@ -239,32 +301,33 @@ from the magic bytes regardless.
 **Output:** the upload row + the resulting KB document (or a notice
 that no document was created because no extractor matches the MIME).
 
-### `ever works kb lock <workId> <idOrPath> --mode <full|additions-only>`
+### `ever-works kb lock <work> <idOrPath> --mode <full|additions-only>`
 
 Lock a document. `--mode` is required.
 
 ```bash
-ever works kb lock 5b2f...d8e1 legal/disclaimer --mode full
-ever works kb lock 5b2f...d8e1 research/competitor-acme --mode additions-only
+ever-works kb lock 5b2f...d8e1 legal/disclaimer.md --mode full
+ever-works kb lock 5b2f...d8e1 research/competitor-acme.md --mode additions-only
 ```
 
 Resolves `idOrPath` to a UUID before issuing the POST (the lock route
 on the server is `:docId`-scoped).
 
-### `ever works kb unlock <workId> <idOrPath>`
+### `ever-works kb unlock <work> <idOrPath>`
 
 Symmetric to `lock`.
 
 ```bash
-ever works kb unlock 5b2f...d8e1 legal/disclaimer
+ever-works kb unlock 5b2f...d8e1 legal/disclaimer.md
 ```
 
 ### Common exit codes
 
-| Code | Cause                                                                                 |
-| ---- | ------------------------------------------------------------------------------------- |
-| `0`  | Success                                                                               |
-| `1`  | Validation error (bad flag value, file not found, missing required field, server 4xx) |
+| Code | Cause                                                                                                                     |
+| ---- | ------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | Success                                                                                                                   |
+| `1`  | Validation error (bad flag value, file not found, missing required field, server 4xx) or a Work that was not found        |
+| `2`  | `create`, `update`: something is missing or wrong on the command line. Two of your Works have this short name: use the id |
 
 Server-side errors are pretty-printed via the shared `handleCliError`
 helper — JSON body with status code, message, and request id when the
@@ -277,23 +340,17 @@ endpoints:
 
 | Operation     | REST endpoint                                    | MCP tool    | CLI command                     |
 | ------------- | ------------------------------------------------ | ----------- | ------------------------------- |
-| List docs     | `GET /api/works/:id/kb/documents`                | `kb.list`   | `ever works kb list`            |
-| Get one doc   | `GET /api/works/:id/kb/documents/:docIdOrPath`   | `kb.get`    | `ever works kb get`             |
-| Create doc    | `POST /api/works/:id/kb/documents`               | `kb.create` | —                               |
-| Update doc    | `PATCH /api/works/:id/kb/documents/:docId`       | `kb.update` | —                               |
-| Lock doc      | `POST /api/works/:id/kb/documents/:docId/lock`   | `kb.lock`   | `ever works kb lock --mode <m>` |
-| Unlock doc    | `POST /api/works/:id/kb/documents/:docId/unlock` | —           | `ever works kb unlock`          |
-| Upload source | `POST /api/works/:id/kb/uploads` (multipart)     | —           | `ever works kb upload`          |
+| List docs     | `GET /api/works/:id/kb/documents`                | `kb.list`   | `ever-works kb list`            |
+| Get one doc   | `GET /api/works/:id/kb/documents/:docIdOrPath`   | `kb.get`    | `ever-works kb get`             |
+| Create doc    | `POST /api/works/:id/kb/documents`               | `kb.create` | `ever-works kb create`          |
+| Update doc    | `PATCH /api/works/:id/kb/documents/:docId`       | `kb.update` | `ever-works kb update`          |
+| Lock doc      | `POST /api/works/:id/kb/documents/:docId/lock`   | `kb.lock`   | `ever-works kb lock --mode <m>` |
+| Unlock doc    | `POST /api/works/:id/kb/documents/:docId/unlock` | —           | `ever-works kb unlock`          |
+| Upload source | `POST /api/works/:id/kb/uploads` (multipart)     | —           | `ever-works kb upload`          |
 
-The two omissions are deliberate:
-
-- The CLI doesn't ship `create` / `update` for body editing — Markdown
-  bodies are uncomfortable to edit through a flag-driven command. Use
-  the workbench, the MCP `kb.create` / `kb.update` tools, or
-  `kb upload` for file-driven creation.
-- The MCP server doesn't ship `kb.upload` yet — multipart uploads
-  through an MCP client are awkward; agents typically call the REST
-  endpoint directly via the platform's HTTP fetch tool.
+The MCP server doesn't ship `kb.upload` yet — multipart uploads
+through an MCP client are awkward; agents typically call the REST
+endpoint directly via the platform's HTTP fetch tool.
 
 ## See also
 

@@ -30,7 +30,8 @@ type NarrationSource =
  *  - `text`   a sanitized string, plus a `has<Name>` = `yes` | `no` flag so a
  *             message can phrase the line with or without it;
  *  - `count`  a non-negative integer (for plural rules), plus the flag;
- *  - `choice` a lowercase token for a message `select`, `unknown` when the
+ *  - `choice` a lowercase token for a message `select` (a dotted id reads with
+ *             underscores, which a `select` key can hold), `unknown` when the
  *             value is missing or not token-shaped. Never free text.
  */
 type NarrationParamKind = 'text' | 'count' | 'choice';
@@ -64,6 +65,9 @@ const metadataText = (key: string): NarrationParamSpec => ({
 const WORK_NAME: NarrationParamSpec = { source: { from: 'workName' }, kind: 'text' };
 const STATUS: NarrationParamSpec = { source: { from: 'status' }, kind: 'choice' };
 
+/** Shared by the type of today and the `action` older records of the same thing carry. */
+const MEMBER_LEFT_NARRATOR: NarratorEntry = { key: 'memberLeft', params: { work: WORK_NAME } };
+
 /**
  * The bespoke narrations. Order follows the clusters of the `dashboard.feed.narration`
  * message block (agent, mission, task, goal, idea, skill, inbox, knowledge,
@@ -81,6 +85,8 @@ export const FEED_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
     [ActivityActionType.AGENT_HEARTBEAT_COMPLETED]: { key: 'agentHeartbeatCompleted' },
     [ActivityActionType.AGENT_HEARTBEAT_FAILED]: { key: 'agentHeartbeatFailed' },
     [ActivityActionType.AGENT_CREATED]: { key: 'agentCreated' },
+    [ActivityActionType.AGENT_ARCHIVED]: { key: 'agentArchived' },
+    [ActivityActionType.AGENT_DELETED]: { key: 'agentDeleted' },
     [ActivityActionType.AGENT_PAUSED]: { key: 'agentPaused' },
     [ActivityActionType.AGENT_RESUMED]: { key: 'agentResumed' },
     [ActivityActionType.AGENT_BUDGET_EXCEEDED]: { key: 'agentBudgetExceeded' },
@@ -126,6 +132,10 @@ export const FEED_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
     },
     [ActivityActionType.TASK_ASSIGNED]: { key: 'taskAssigned' },
     [ActivityActionType.TASK_ASSIGNEE_ADDED]: { key: 'taskAssigned' },
+    [ActivityActionType.TASK_BLOCKER_ADDED]: { key: 'taskBlockerAdded' },
+    [ActivityActionType.TASK_BLOCKER_REMOVED]: { key: 'taskBlockerRemoved' },
+    [ActivityActionType.TASK_APPROVED]: { key: 'taskApproved' },
+    [ActivityActionType.TASK_REJECTED]: { key: 'taskRejected' },
     [ActivityActionType.TASK_TRANSITIONED]: {
         key: 'taskTransitioned',
         params: { to: detailsChoice('to') },
@@ -165,11 +175,16 @@ export const FEED_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
         params: { subject: detailsText('skillSlug') },
     },
     [ActivityActionType.SKILL_INSTALLED]: { key: 'skillInstalled' },
+    [ActivityActionType.SKILL_UPDATED]: {
+        key: 'skillUpdated',
+        params: { subject: detailsText('skillName'), version: detailsText('version') },
+    },
     [ActivityActionType.SKILL_ATTACHED_TO_AGENT]: { key: 'skillAttachedToAgent' },
 
     // Inbox
     [ActivityActionType.INBOX_ITEM_CREATED]: { key: 'inboxItemCreated' },
     [ActivityActionType.INBOX_ITEM_ANSWERED]: { key: 'inboxItemAnswered' },
+    [ActivityActionType.INBOX_ANSWER_WITHDRAWN]: { key: 'inboxAnswerWithdrawn' },
 
     // Knowledge
     [ActivityActionType.KB_DOCUMENT_CREATED]: {
@@ -217,6 +232,50 @@ export const FEED_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
         key: 'memoryFolderSynced',
         params: { subject: detailsText('path') },
     },
+
+    // Members
+    [ActivityActionType.MEMBER_LEFT]: MEMBER_LEFT_NARRATOR,
+
+    // Safety
+    [ActivityActionType.SAFETY_RUNG_CHANGED]: {
+        key: 'safetyRungChanged',
+        params: {
+            category: detailsChoice('category'),
+            before: detailsChoice('before'),
+            after: detailsChoice('after'),
+            scope: detailsChoice('scopeType'),
+            agent: detailsText('agentName'),
+            note: detailsText('note'),
+        },
+    },
+    [ActivityActionType.SAFETY_HELD_ACTION_EXECUTED]: {
+        key: 'safetyHeldActionExecuted',
+        params: { subject: detailsText('title') },
+    },
+    [ActivityActionType.SAFETY_HELD_ACTION_FAILED]: {
+        key: 'safetyHeldActionFailed',
+        params: { subject: detailsText('title') },
+    },
+};
+
+/**
+ * Narrations by the dotted `action` of a record, for a family whose rows share one action type and read differently
+ * to a person (APW-18 T6: the App spec family, type `app_spec`). Looked up before {@link FEED_NARRATORS}; an action
+ * that is not here narrates by its type as before.
+ */
+export const FEED_ACTION_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
+    // APW-18 T6 (FR-6, plan §8): a person accepted a newer App spec file as it is read.
+    'app.spec.newer_accepted': {
+        key: 'appSpecNewerAccepted',
+        params: { version: detailsCount('appSpecVersion'), work: WORK_NAME },
+    },
+    // "Run now" that started nothing has the type of a run, and did not run.
+    'schedule.not_started': {
+        key: 'scheduleNotStarted',
+        params: { work: WORK_NAME },
+    },
+    // Records of a person who left a Work, written before MEMBER_LEFT existed.
+    'member.left': MEMBER_LEFT_NARRATOR,
 };
 
 /** The fallback message key for an action type with no bespoke narration. */
@@ -225,6 +284,8 @@ export const FEED_NARRATION_FALLBACK_KEY = 'fallback';
 /** The minimal record shape narration reads. */
 export interface NarratableActivity {
     actionType: string;
+    /** The dotted action of the record (`app.spec.newer_accepted`), when it has one. */
+    action?: string | null;
     status: string;
     details?: Record<string, unknown> | null;
     metadata?: Record<string, unknown> | null;
@@ -297,7 +358,12 @@ function flagName(param: string): string {
  */
 export function narrate(activity: NarratableActivity, actorLabel: string | null): FeedNarrationDto {
     const actor = sanitizeNarrationParam(actorLabel ?? '');
-    const entry = FEED_NARRATORS[activity.actionType];
+    const byAction =
+        typeof activity.action === 'string' &&
+        Object.prototype.hasOwnProperty.call(FEED_ACTION_NARRATORS, activity.action)
+            ? FEED_ACTION_NARRATORS[activity.action]
+            : undefined;
+    const entry = byAction ?? FEED_NARRATORS[activity.actionType];
     if (!entry) {
         return {
             key: FEED_NARRATION_FALLBACK_KEY,
@@ -309,7 +375,8 @@ export function narrate(activity: NarratableActivity, actorLabel: string | null)
     for (const [name, spec] of Object.entries(entry.params ?? {})) {
         const raw = readSource(activity, spec.source);
         if (spec.kind === 'choice') {
-            const token = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+            const word = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+            const token = word.replace(/\./g, '_');
             params[name] = CHOICE_TOKEN.test(token) ? token : 'unknown';
             continue;
         }

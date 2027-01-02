@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { RepoConnectionDto } from '@/lib/api/repo-connections';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
@@ -104,6 +105,12 @@ describe('TaskExtraReposPicker', () => {
         expect(screen.getByTestId('picker-loading')).toBeInTheDocument();
         expect(await screen.findByTestId('picker-conn-1')).toBeInTheDocument();
         expect(listRepoConnections).toHaveBeenCalledTimes(1);
+    });
+
+    it("shows the picker's own text when a production build hides why the registry failed", async () => {
+        listRepoConnections.mockRejectedValueOnce(hiddenServerError());
+        render(<TaskExtraReposPicker value={[]} onChange={() => undefined} testId="picker" />);
+        expect(await screen.findByTestId('picker-error')).toHaveTextContent(/^loadError$/);
     });
 
     it('points to Settings when the registry has no enabled connection', () => {

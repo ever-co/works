@@ -1,8 +1,10 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { listTasksWithRunsAction } from '@/app/actions/tasks';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { Task, TaskBoardQuery, TaskBoardResult, TaskStatus } from '@/lib/api/tasks';
 import { TasksList, type TasksListBoardData } from './TasksList';
 
@@ -320,6 +322,174 @@ describe('TasksList — board options on the /tasks board', () => {
     });
 });
 
+describe('TasksList — what waits for the person looking at the board', () => {
+    const counter = () => screen.getByTestId('task-board-waiting');
+    const board = (query: TaskBoardQuery, waitingOnYou: number | null, cards: Task[] = []) => (
+        <TasksList
+            tasks={[]}
+            view="board"
+            board={boardData(query, cards, { counters: { waitingOnYou } })}
+        />
+    );
+
+    beforeEach(() => {
+        replace.mockReset();
+        search = 'view=board&label=pricing';
+    });
+
+    it('counts the waiting Tasks and narrows the board to them, keeping the other filters', () => {
+        render(wrap(board({}, 3)));
+        expect(counter()).toHaveTextContent('3 waiting on you');
+        expect(counter()).toHaveAttribute('aria-pressed', 'false');
+
+        fireEvent.click(counter());
+
+        expect(counter()).toHaveAttribute('aria-pressed', 'true');
+        expect(lastReplaceUrl().searchParams.get('waiting')).toBe('1');
+        expect(lastReplaceUrl().searchParams.get('label')).toBe('pricing');
+    });
+
+    it('takes the filter off again, and leaves it behind when another view opens', () => {
+        search = 'view=board&waiting=1';
+        render(wrap(board({ waitingOnYou: true }, 1, [task()])));
+        expect(counter()).toHaveAttribute('aria-pressed', 'true');
+
+        fireEvent.click(counter());
+        expect(lastReplaceUrl().searchParams.has('waiting')).toBe(false);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Table' }));
+        expect(lastReplaceUrl().searchParams.has('waiting')).toBe(false);
+    });
+
+    it('says when nothing waits, and when it could not be counted', () => {
+        const { rerender } = render(wrap(board({ waitingOnYou: true }, 0)));
+        expect(screen.getByText('No Task is waiting for your decision.')).toBeInTheDocument();
+
+        rerender(wrap(board({}, 0)));
+        expect(counter()).toBeDisabled();
+
+        rerender(wrap(board({}, null)));
+        expect(counter()).toHaveTextContent('Waiting on you: not counted');
+    });
+
+    it('does not claim that nothing waits while a column could not be loaded', () => {
+        const data = boardData({ waitingOnYou: true }, [], { counters: { waitingOnYou: 1 } });
+        const [first, ...others] = data.result!.columns;
+        const partial = { ...data.result!, columns: [{ ...first, failed: true }, ...others] };
+        render(wrap(<TasksList tasks={[]} view="board" board={{ ...data, result: partial }} />));
+        expect(screen.queryByText('No Task is waiting for your decision.')).toBeNull();
+    });
+
+    it('counts down when the cards say that both questions are answered', async () => {
+        vi.useFakeTimers();
+        const asked = { openDecisions: { count: 1, firstId: 'item-1' } };
+        const run = { id: 'run-1', status: 'running' };
+        const cards = [task({ ...asked, run } as Partial<Task>), task(asked)];
+        render(wrap(board({}, 3, cards)));
+
+        const answered = cards.map((card) => ({ ...card, openDecisions: null }));
+        vi.mocked(listTasksWithRunsAction).mockResolvedValueOnce(answered);
+        await act(() => vi.advanceTimersByTimeAsync(10_000));
+        expect(counter()).toHaveTextContent('1 waiting on you');
+
+        const asksAgain = [{ ...answered[1], ...asked }];
+        vi.mocked(listTasksWithRunsAction).mockResolvedValueOnce(asksAgain);
+        await act(() => vi.advanceTimersByTimeAsync(10_000));
+        expect(counter()).toHaveTextContent('2 waiting on you');
+        vi.useRealTimers();
+    });
+
+    it('shows no counter for an API that does not count yet', () => {
+        render(wrap(<TasksList tasks={[]} view="board" board={boardData({})} />));
+        expect(screen.queryByTestId('task-board-waiting')).toBeNull();
+    });
+});
+
+describe('TasksList — sub-tasks and recurring Tasks on the /tasks board', () => {
+    const subtasks = () => screen.getByTestId('task-board-subtasks');
+    const recurring = {
+        total: 1,
+        tasks: [
+            {
+                id: 'weekly',
+                slug: 'T-90',
+                title: 'Check the prices',
+                state: 'active' as const,
+                cadenceRaw: '0 9 * * 1',
+                cadenceHuman: 'Mondays at 09:00',
+                timezone: 'UTC',
+                nextOccurrenceAt: '2030-01-07T09:00:00.000Z',
+                lastOccurrenceAt: null,
+            },
+        ],
+    };
+
+    beforeEach(() => {
+        replace.mockReset();
+        search = 'view=board&label=pricing&recurring=1';
+    });
+
+    it('writes "Show sub-tasks" to the address and takes it off again', () => {
+        const query: TaskBoardQuery = { includeSubtasks: 'orphans' };
+        const { rerender } = render(
+            wrap(<TasksList tasks={[]} view="board" board={boardData(query)} />),
+        );
+        expect(subtasks()).toHaveTextContent('Show sub-tasks');
+        expect(subtasks()).toHaveAttribute('aria-pressed', 'false');
+
+        fireEvent.click(subtasks());
+
+        expect(subtasks()).toHaveAttribute('aria-pressed', 'true');
+        expect(lastReplaceUrl().search).toBe('?view=board&label=pricing&recurring=1&subtasks=1');
+
+        search = 'view=board&subtasks=1';
+        const shown = boardData({ includeSubtasks: true });
+        rerender(wrap(<TasksList tasks={[]} view="board" board={shown} />));
+        fireEvent.click(subtasks());
+        expect(lastReplaceUrl().searchParams.has('subtasks')).toBe(false);
+    });
+
+    it('keeps the strip while the recurring Tasks are read as cards', () => {
+        const data = boardData({}, [], { recurring });
+        render(wrap(<TasksList tasks={[]} view="board" board={data} />));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Show as cards' }));
+
+        expect(lastReplaceUrl().searchParams.get('templates')).toBe('1');
+        expect(screen.getByRole('button', { name: 'Remove from the columns' })).toBeTruthy();
+        expect(screen.getByText('Check the prices')).toBeTruthy();
+    });
+
+    it('does not call the board empty when there are recurring Tasks, or nobody knows', () => {
+        const emptyBoard = (result: Partial<TaskBoardResult>) => ({
+            ...boardData({}, [], result),
+            filtersActive: false,
+        });
+        const show = (result: Partial<TaskBoardResult>) =>
+            wrap(<TasksList tasks={[]} view="board" board={emptyBoard(result)} />);
+
+        const { rerender } = render(show({ recurring }));
+        expect(screen.queryByTestId('task-board-empty')).toBeNull();
+
+        expect(screen.queryByTestId('task-recurring-strip-error')).toBeNull();
+
+        rerender(show({ recurring: null }));
+        expect(screen.queryByTestId('task-board-empty')).toBeNull();
+        expect(screen.queryByTestId('task-recurring-strip')).toBeNull();
+        const failure = screen.getByTestId('task-recurring-strip-error');
+        expect(failure).toHaveTextContent("Couldn't load the recurring Tasks.");
+        expect(within(failure).getByRole('link', { name: 'Open Schedules' })).toHaveAttribute(
+            'href',
+            '/activity?view=schedules&source=recurring_task',
+        );
+
+        rerender(show({ recurring: { total: 0, tasks: [] } }));
+        expect(screen.getByTestId('task-board-empty')).toBeTruthy();
+        expect(screen.queryByTestId('task-recurring-strip')).toBeNull();
+        expect(screen.queryByTestId('task-recurring-strip-error')).toBeNull();
+    });
+});
+
 describe('TasksList — board order on a scoped Mission / Work / Idea list', () => {
     beforeEach(() => {
         replace.mockReset();
@@ -357,5 +527,156 @@ describe('TasksList — board order on a scoped Mission / Work / Idea list', () 
     it('offers no completed-Task window, because a scoped list is not windowed', () => {
         openScopedBoard();
         expect(screen.queryByTestId('task-board-done-window')).toBeNull();
+        expect(screen.queryByTestId('task-board-subtasks')).toBeNull();
+    });
+});
+
+describe('TasksList — filtered count', () => {
+    it('keeps the shown and total counts in reading order on a right-to-left page', () => {
+        render(wrap(<TasksList tasks={[task(), task(), task()]} />));
+        const count = screen.getByText(
+            (_, element) => element?.textContent === '\u20663 / 3\u2069',
+        );
+        expect(count.tagName).toBe('SPAN');
+    });
+
+    it('does not say that no Task is done while older Tasks are not loaded', () => {
+        render(wrap(<TasksList tasks={[task(), task(), task()]} total={240} />));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+        expect(screen.getByText('Done: none among the 3 Tasks loaded so far.')).toBeInTheDocument();
+        expect(screen.queryByText(/No Tasks yet/)).toBeNull();
+    });
+
+    it('says that no Task is done once every Task is loaded', () => {
+        render(wrap(<TasksList tasks={[task(), task(), task()]} total={3} />));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+        expect(screen.getByText('No Tasks yet. (Done)')).toBeInTheDocument();
+    });
+});
+
+describe('TasksList: the status filter of a long tab', () => {
+    const WORK = { key: 'workId', id: 'work-1' } as const;
+    const loaded = [task({ title: 'Loaded one' }), task({ title: 'Loaded two' })];
+    const blocked = ['A', 'B', 'C', 'D'].map((title) => task({ title, status: 'blocked' }));
+    const page = (props: Partial<React.ComponentProps<typeof TasksList>> = {}) =>
+        wrap(<TasksList tasks={loaded} total={180} scope={WORK} {...props} />);
+    const pick = (status: string) => fireEvent.click(screen.getByRole('button', { name: status }));
+    const titles = () => screen.queryAllByRole('heading').map((title) => title.textContent);
+
+    beforeEach(() => {
+        replace.mockReset();
+        search = '';
+        window.history.replaceState(null, '', '/works/work-1/tasks');
+    });
+
+    it('asks the server and shows the Tasks that were not loaded', () => {
+        const { rerender } = render(page());
+        pick('Blocked');
+        expect(lastReplaceUrl().searchParams.get('status')).toBe('blocked');
+
+        const withStatus = { status: 'blocked', tasks: blocked, total: 4 } as const;
+        rerender(page({ withStatus }));
+        expect(titles()).toEqual(['A', 'B', 'C', 'D']);
+        expect(screen.queryByTestId('show-more-rows')).toBeNull();
+
+        pick('All');
+        expect(titles()).toEqual(['Loaded one', 'Loaded two']);
+        expect(screen.getByTestId('show-more-rows')).toHaveTextContent('2 of 180 Tasks');
+    });
+
+    it('never shows the answer to an earlier click', () => {
+        const { rerender } = render(page());
+        pick('Blocked');
+        pick('Done');
+        rerender(page({ withStatus: { status: 'blocked', tasks: blocked, total: 4 } }));
+        expect(titles()).toEqual([]);
+    });
+
+    it('opens with the status of the address, and tells none from not loaded', () => {
+        search = 'status=blocked';
+        const { rerender } = render(
+            page({ withStatus: { status: 'blocked', tasks: [], total: 0 } }),
+        );
+        expect(screen.getByText('No Tasks with the status Blocked.')).toBeInTheDocument();
+
+        rerender(page({ withStatus: { status: 'blocked', tasks: null, total: 0 } }));
+        expect(screen.getByText('We could not load your Tasks.')).toBeInTheDocument();
+        expect(screen.queryByText(/No Tasks/)).toBeNull();
+        expect(screen.getByText(/– \/ 180/)).toBeInTheDocument();
+    });
+
+    it('shows the loaded Tasks of the next status while the server answers', async () => {
+        let answer = () => {};
+        replace.mockReturnValue(
+            new Promise<void>((resolve) => {
+                answer = resolve;
+            }),
+        );
+        search = 'status=blocked';
+        render(page({ withStatus: { status: 'blocked', tasks: [], total: 0 } }));
+
+        pick('To do');
+        expect(titles()).toEqual(['Loaded one', 'Loaded two']);
+        await act(async () => answer());
+    });
+
+    it('lets the router see the address that it writes itself', () => {
+        window.history.replaceState({ __NA: true }, '', '/works/work-1/tasks');
+        const write = vi.spyOn(window.history, 'replaceState');
+        render(page({ tasks: [...loaded, blocked[0]], total: 3 }));
+        pick('Blocked');
+        expect(write).toHaveBeenCalledTimes(1);
+        expect(write.mock.calls[0][0]).toBeNull();
+        write.mockRestore();
+    });
+
+    it('answers without the server once every Task is loaded, and still writes the address', () => {
+        render(page({ tasks: [...loaded, blocked[0]], total: 3 }));
+        expect(screen.queryByTestId('show-more-rows')).toBeNull();
+        pick('Blocked');
+        expect(titles()).toEqual(['A']);
+        expect(replace).not.toHaveBeenCalled();
+        expect(window.location.search).toBe('?status=blocked');
+    });
+});
+
+describe('TasksList in German', () => {
+    const inGerman = (node: React.ReactNode) => (
+        <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
+            {node}
+        </NextIntlClientProvider>
+    );
+
+    it('names the status of a card, and of a row in the table', () => {
+        const { rerender } = render(
+            inGerman(
+                <TasksList tasks={[task({ status: 'in_progress' })]} enableStatusFilter={false} />,
+            ),
+        );
+        expect(screen.getByText('In Bearbeitung')).toBeInTheDocument();
+
+        rerender(
+            inGerman(
+                <TasksList
+                    view="table"
+                    tasks={[task({ status: 'in_review' })]}
+                    enableStatusFilter={false}
+                />,
+            ),
+        );
+        expect(screen.getByText('In Prüfung')).toBeInTheDocument();
+        expect(screen.getByRole('columnheader', { name: 'Aktualisiert' })).toBeInTheDocument();
+    });
+
+    it('names the chosen status when no Task has it', () => {
+        render(inGerman(<TasksList tasks={[task({ status: 'todo' })]} />));
+
+        fireEvent.click(screen.getByRole('button', { name: 'In Bearbeitung' }));
+
+        expect(screen.getByText(/\(In Bearbeitung\)$/)).toBeInTheDocument();
     });
 });

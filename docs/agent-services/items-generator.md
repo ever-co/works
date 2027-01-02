@@ -136,7 +136,7 @@ const result = await submissionService.removeItem(work, user, {
 2. Verify the item exists via `data.itemExists()`.
 3. Read item details for the response.
 4. Create a branch (if PR requested) or switch to main.
-5. Remove the item work via `data.removeItem()`.
+5. Remove the item folder via `data.removeItem()`.
 6. Commit with an optional reason in the message.
 7. Push and optionally create a PR.
 
@@ -153,7 +153,7 @@ const result = await submissionService.updateItem(work, user, {
 });
 ```
 
-Supports updating `featured` status and `order` position. Uses the same branch/PR strategy as other operations.
+Supports updating `featured` status, `order` position and `tags`: the list that is sent replaces the tags of the item, and an empty list removes them all. Uses the same branch/PR strategy as other operations. In a store it changes the `price` as well, and `null` takes the price away.
 
 ## DTOs
 
@@ -163,12 +163,13 @@ Supports updating `featured` status and `order` position. Uses the same branch/P
 | --------------------- | ---------- | ----------- | --------------------------------------------------- |
 | `name`                | `string`   | Yes         | Item display name                                   |
 | `description`         | `string`   | Yes         | Item description                                    |
-| `source_url`          | `string`   | Yes         | Canonical URL (must be HTTP/HTTPS)                  |
+| `source_url`          | `string`   | Conditional | HTTP/HTTPS URL (optional for posts and pages)       |
 | `category`            | `string`   | Conditional | Single category (required if `categories` is empty) |
 | `categories`          | `string[]` | Conditional | Category array (required if `category` is empty)    |
 | `tags`                | `string[]` | No          | Keywords and labels                                 |
 | `featured`            | `boolean`  | No          | Featured flag (default: false)                      |
 | `order`               | `number`   | No          | Sort order (min: 0)                                 |
+| `price`               | `string`   | No          | Price of a store's product, such as `$24.00`        |
 | `slug`                | `string`   | No          | URL-friendly identifier (auto-generated from name)  |
 | `brand`               | `string`   | No          | Brand/manufacturer name                             |
 | `brand_logo_url`      | `string`   | No          | Brand logo URL                                      |

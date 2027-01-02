@@ -55,6 +55,7 @@ import {
     makeDuplicatePath,
     renameErrorKey,
 } from './KbDocumentContextMenu';
+import { takeReaderStateChange } from '@/components/knowledge/reader-state-signal';
 import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
@@ -107,6 +108,7 @@ describe('KbDocumentContextMenu', () => {
 
     afterEach(() => {
         vi.restoreAllMocks();
+        vi.unstubAllGlobals();
     });
 
     it('does not render the menu until right-click fires', () => {
@@ -148,6 +150,54 @@ describe('KbDocumentContextMenu', () => {
         expect(screen.getByTestId('kb-workbench-context-delete')).toBeTruthy();
     });
 
+    it('stays inside the window, also when it grows after it opened', () => {
+        let onResize: () => void = () => undefined;
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                constructor(callback: () => void) {
+                    onResize = callback;
+                }
+                observe() {}
+                disconnect() {}
+            },
+        );
+        const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(200);
+        vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(224);
+        const x = window.innerWidth - 100;
+        const y = window.innerHeight - 100;
+
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        fireEvent.contextMenu(screen.getByTestId('row'), { clientX: x, clientY: y });
+
+        const menu = screen.getByTestId('kb-workbench-context-menu-doc-1');
+        expect(menu).toHaveStyle({
+            left: `${window.innerWidth - 232}px`,
+            top: `${window.innerHeight - 208}px`,
+        });
+
+        height.mockReturnValue(300);
+        onResize();
+        expect(menu).toHaveStyle({ top: `${window.innerHeight - 308}px` });
+    });
+
+    it('has the same width wherever it opens, so it moves only once', () => {
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        expect(screen.getByTestId('kb-workbench-context-menu-doc-1')).toHaveClass(
+            'w-max',
+            'max-w-[calc(100vw-1rem)]',
+        );
+    });
+
     it('opens the lock submenu and locks with the selected mode', async () => {
         lockActionMock.mockResolvedValueOnce({
             success: true,
@@ -171,6 +221,26 @@ describe('KbDocumentContextMenu', () => {
                 mode: 'additions-only',
             });
         });
+    });
+
+    it.each([
+        ['beside the menu when there is room', 600, 'start-full', 'top-full'],
+        ['below Lock when the side has no room', 1100, 'top-full', 'start-full'],
+    ])('opens the lock choices %s', (_case, right, expected, unexpected) => {
+        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
+            new DOMRect(right - 192, 100, 192, 70),
+        );
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-lock'));
+
+        const choices = screen.getByRole('menu', { name: 'lock' });
+        expect(choices).toHaveClass(expected);
+        expect(choices).not.toHaveClass(unexpected);
     });
 
     it('shows Unlock instead of Lock when document is locked', () => {
@@ -253,6 +323,24 @@ describe('KbDocumentContextMenu', () => {
         await waitFor(() => {
             expect(writes).toContain('brand/voice.md');
         });
+    });
+
+    it("shows the page's own text when the browser refuses to copy", async () => {
+        render(
+            <KbDocumentContextMenu
+                renameEnabled
+                workId="work-1"
+                document={doc()}
+                clipboardWrite={() => Promise.reject(new Error('Write permission denied.'))}
+            >
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-copy-path'));
+        expect((await screen.findByTestId('kb-workbench-context-menu-error')).textContent).toBe(
+            'copyFailed',
+        );
     });
 
     it('copies a wikilink to the clipboard', async () => {
@@ -362,10 +450,12 @@ describe('KbDocumentContextMenu', () => {
             const onRenamed = vi.fn();
             const onPatched = vi.fn();
             const input = renderRename({ onRenamed, onPatched });
+            takeReaderStateChange();
 
             submit(input, '  brand/tone.md ');
 
             await waitFor(() => expect(onRenamed).toHaveBeenCalledWith(moved));
+            expect(takeReaderStateChange()).toBe(true);
             const [url, init] = fetchSpy.mock.calls[0] as [string, RequestInit];
             expect(url).toBe('/api/works/work-1/kb/documents/doc-1/move');
             expect(init.method).toBe('POST');
@@ -528,6 +618,19 @@ describe('KbDocumentContextMenu', () => {
         });
     });
 
+    it('breaks a long name without spaces inside the delete confirmation', async () => {
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-delete'));
+
+        const instruction = await screen.findByText('deleteConfirmInstruction');
+        expect(instruction).toHaveClass('wrap-anywhere');
+    });
+
     it('duplicate posts to the duplicate endpoint and routes to the new doc', async () => {
         const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
             new Response(JSON.stringify({ id: 'doc-2', path: 'brand/voice-copy.md' }), {
@@ -559,6 +662,24 @@ describe('KbDocumentContextMenu', () => {
     // never returns a result. Each of these asserts the same two things the
     // Restore fix pinned: the failure is named, and the control it came from
     // is usable again instead of stuck behind `pending`.
+
+    it.each([
+        ['is refused', () => Promise.resolve(new Response('{}', { status: 500 }))],
+        ['never arrives', () => Promise.reject(new TypeError('Failed to fetch'))],
+    ])('says that the document could not be duplicated when the request %s', async (_, answer) => {
+        vi.spyOn(globalThis, 'fetch').mockImplementationOnce(answer);
+        render(
+            <KbDocumentContextMenu renameEnabled workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-duplicate'));
+
+        expect((await screen.findByTestId('kb-workbench-context-menu-error')).textContent).toBe(
+            'duplicateFailed',
+        );
+    });
 
     it('reports an archive whose server action rejects, and leaves the menu usable', async () => {
         updateActionMock.mockRejectedValueOnce(new Error('connection lost'));

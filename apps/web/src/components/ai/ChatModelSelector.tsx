@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, ChevronDown, Loader2, Search } from 'lucide-react';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import {
     cachedModels,
@@ -168,7 +169,7 @@ export function ChatModelSelector({
     if (!providerId) return null;
 
     return (
-        <div ref={ref} className="relative min-w-0">
+        <div ref={ref} className="relative min-w-0 max-w-40">
             <button
                 type="button"
                 onClick={() => !disabled && setOpen((p) => !p)}
@@ -177,7 +178,7 @@ export function ChatModelSelector({
                 title={`${t('label')}: ${activeLabel}`}
                 data-testid="chat-model-selector"
                 className={cn(
-                    'flex h-7 min-w-0 max-w-40 shrink items-center gap-1 rounded-lg px-1.5',
+                    'flex h-7 max-w-full items-center gap-1 rounded-lg px-1.5',
                     'text-[10px] font-medium',
                     'text-text-muted dark:text-white/40',
                     'hover:bg-card-hover hover:text-text dark:hover:bg-white/10 dark:hover:text-white',
@@ -186,7 +187,9 @@ export function ChatModelSelector({
                     'disabled:cursor-not-allowed disabled:opacity-40',
                 )}
             >
-                <span className="truncate">{activeLabel}</span>
+                <span dir={directionOfText(activeLabel)} className="truncate">
+                    {activeLabel}
+                </span>
                 <ChevronDown
                     className={cn(
                         'h-3 w-3 shrink-0 opacity-50 transition-transform duration-100',
@@ -201,7 +204,7 @@ export function ChatModelSelector({
                 // panel, so a downward menu would render off-screen.
                 <div
                     className={cn(
-                        'absolute bottom-full left-0 z-50 mb-1.5',
+                        'absolute bottom-full start-0 z-50 mb-1.5',
                         'w-72 max-w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-xl',
                         'bg-white dark:bg-surface-dark',
                         'border border-border dark:border-white/10',
@@ -212,7 +215,7 @@ export function ChatModelSelector({
                     <div className="border-b border-border p-1.5 dark:border-white/10">
                         <div className="relative">
                             <Search
-                                className="absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted"
+                                className="absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted"
                                 aria-hidden="true"
                             />
                             <input
@@ -222,7 +225,7 @@ export function ChatModelSelector({
                                 placeholder={t('searchPlaceholder')}
                                 aria-label={t('searchPlaceholder')}
                                 className={cn(
-                                    'w-full rounded-md py-1.5 pl-7 pr-2 text-xs',
+                                    'w-full rounded-md py-1.5 ps-7 pe-2 text-xs',
                                     'bg-surface-secondary dark:bg-white/[0.04]',
                                     'text-text dark:text-white',
                                     'border border-border dark:border-white/10',
@@ -334,7 +337,7 @@ function ModelRow({
             type="button"
             onClick={onSelect}
             className={cn(
-                'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs',
+                'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-xs',
                 'transition-colors duration-75 cursor-pointer',
                 active
                     ? 'bg-primary/8 text-text dark:bg-primary/12 dark:text-white'
@@ -342,9 +345,14 @@ function ModelRow({
             )}
         >
             <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium">{label}</span>
+                <span dir={directionOfText(label)} className="block truncate font-medium">
+                    {label}
+                </span>
                 {hint && (
-                    <span className="block truncate text-[10px] text-text-muted dark:text-text-muted-dark">
+                    <span
+                        dir={directionOfText(hint)}
+                        className="block truncate text-[10px] text-text-muted dark:text-text-muted-dark"
+                    >
                         {hint}
                     </span>
                 )}

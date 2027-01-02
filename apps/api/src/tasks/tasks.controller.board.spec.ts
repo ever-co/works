@@ -94,8 +94,10 @@ describe('TasksController — Task board routes', () => {
                 goalId: undefined,
                 includeSubtasks: false,
                 includeTemplates: false,
+                includeRecurring: false,
                 includeHidden: false,
                 includeCancelled: false,
+                waitingOnYou: false,
                 // Record visibility (EW-P1-3): the board defaults to the Mine tab.
                 view: 'mine',
             });
@@ -107,6 +109,14 @@ describe('TasksController — Task board routes', () => {
             await controller.board(auth, { view: 'everything' });
             expect(service.getBoard.mock.calls[0][1].view).toBe('organization');
             expect(service.getBoard.mock.calls[1][1].view).toBe('mine');
+        });
+
+        it('narrows to what waits for the caller only on an exact waitingOnYou=true', async () => {
+            const { controller, service } = make();
+            await controller.board(auth, { waitingOnYou: 'true' });
+            await controller.board(auth, { waitingOnYou: 'yes' });
+            const asked = service.getBoard.mock.calls.map((call) => call[1].waitingOnYou);
+            expect(asked).toEqual([true, false]);
         });
 
         it('passes layout=focus through and falls back to status for anything else', async () => {
@@ -184,6 +194,7 @@ describe('TasksController — Task board routes', () => {
         it.each([
             'includeSubtasks',
             'includeTemplates',
+            'includeRecurring',
             'includeHidden',
             'includeCancelled',
         ] as const)(
@@ -200,6 +211,12 @@ describe('TasksController — Task board routes', () => {
                 expect({ ...on, [flag]: false }).toEqual(baseline);
             },
         );
+
+        it("asks for the sub-tasks without a parent on the board with includeSubtasks='orphans'", async () => {
+            const { controller, service } = make();
+            await controller.board(auth, { includeSubtasks: 'orphans' });
+            expect(inputOf(service.getBoard).includeSubtasks).toBe('orphans');
+        });
 
         it('parses status and priority lists with the list route rules', async () => {
             const { controller, service } = make();

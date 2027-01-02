@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils/cn';
 import { useChatContext } from '../ChatProvider';
 import { CompanyParticipant } from './CompanyParticipant';
 import { WorkParticipant } from './WorkParticipant';
-import { formatActivityTime } from './ConversationListPanel';
+import { useActivityTimeText } from './ConversationListPanel';
 
 /** Agent statuses that can answer a message right now. */
 const ADDRESSABLE = new Set(['active', 'running']);
@@ -71,6 +71,7 @@ export function orderSwitcherAgents(
  */
 export function ParticipantSwitcher() {
     const t = useTranslations('dashboard.aiChat');
+    const activityTimeText = useActivityTimeText();
     const { panel, openAssistant, openAgentList, openAgentConversation } = useChatContext();
     const [agents, setAgents] = useState<AgentPickerOption[] | null>(null);
     const [conversations, setConversations] = useState<ConversationSummaryView[]>([]);
@@ -146,7 +147,10 @@ export function ParticipantSwitcher() {
                                 {t('panel.assistantHint')}
                             </span>
                         </span>
-                        <ChevronRight className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
+                        <ChevronRight
+                            className="h-3.5 w-3.5 text-text-muted rtl:rotate-180"
+                            aria-hidden="true"
+                        />
                     </button>
                 )}
 
@@ -219,7 +223,7 @@ export function ParticipantSwitcher() {
                                         addressable ? 'bg-success' : 'border border-text-muted',
                                     )}
                                 />
-                                <span className="min-w-0 flex-1 truncate text-sm">
+                                <span dir="auto" className="min-w-0 flex-1 truncate text-sm">
                                     {agent.name}
                                 </span>
                                 {agent.unread > 0 && (
@@ -230,7 +234,7 @@ export function ParticipantSwitcher() {
                                 )}
                                 {agent.lastMessageAt && (
                                     <span className="shrink-0 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                        {formatActivityTime(agent.lastMessageAt)}
+                                        {activityTimeText(agent.lastMessageAt)}
                                     </span>
                                 )}
                             </button>
@@ -243,6 +247,6 @@ export function ParticipantSwitcher() {
 }
 
 const rowClass = cn(
-    'flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left',
+    'flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-start',
     'text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-white/5 transition-colors',
 );

@@ -13,10 +13,13 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useRouter } from '@/i18n/navigation';
 import { PageHeader } from '@/components/common/PageHeader';
+import { ShowMoreRows } from '@/components/common/ShowMoreRows';
 import { unarchiveAgentAction } from '@/app/actions/agents';
 import { AgentCard } from './AgentCard';
 import { DeleteAgentDialog } from './DeleteAgentDialog';
 import type { Agent } from '@/lib/api/agents';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { ARCHIVED_AGENTS_STEP } from '@/lib/shown-rows';
 
 /**
  * `/agents/archived` — the archived Agents the catalog filters out
@@ -26,7 +29,14 @@ import type { Agent } from '@/lib/api/agents';
  * Per-card ⋯ menu carries the two moves available to an archived
  * Agent: restore it (ARCHIVED → PAUSED) or delete it for good.
  */
-export function ArchivedAgentsList({ agents }: { agents: Agent[] }) {
+export function ArchivedAgentsList({
+    agents,
+    total = agents.length,
+}: {
+    agents: Agent[];
+    /** Every archived Agent, those not in `agents` included. */
+    total?: number;
+}) {
     const t = useTranslations('dashboard.agentsPage.archived');
     const router = useRouter();
     const [pendingDelete, setPendingDelete] = useState<Agent | null>(null);
@@ -43,7 +53,7 @@ export function ArchivedAgentsList({ agents }: { agents: Agent[] }) {
             toast.success(t('unarchiveSuccess', { name: agent.name }));
             router.refresh();
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : t('unarchiveError'));
+            toast.error(readableErrorMessage(error, t('unarchiveError')));
         } finally {
             setRestoringIds((prev) => {
                 const next = new Set(prev);
@@ -106,6 +116,15 @@ export function ArchivedAgentsList({ agents }: { agents: Agent[] }) {
                         />
                     ))}
                 </div>
+            )}
+
+            {agents.length < total && (
+                <ShowMoreRows
+                    of="agents"
+                    loaded={agents.length}
+                    total={total}
+                    step={ARCHIVED_AGENTS_STEP}
+                />
             )}
 
             {pendingDelete ? (

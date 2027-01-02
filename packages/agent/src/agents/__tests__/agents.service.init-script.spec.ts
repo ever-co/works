@@ -25,6 +25,7 @@ function makeRepo(agent: Agent) {
         findById: jest.fn().mockResolvedValue(agent),
         findByIdAndUser: jest.fn().mockResolvedValue(agent),
         findByUserIdAndSlug: jest.fn().mockResolvedValue(null),
+        findNamesInScope: jest.fn(async () => []),
         updateById: jest.fn().mockResolvedValue(undefined),
     } as never;
 }

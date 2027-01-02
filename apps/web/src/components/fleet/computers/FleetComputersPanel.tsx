@@ -7,6 +7,7 @@ import { ArrowUpRight, Star } from 'lucide-react';
 import type { FleetEnrollableNodeKind } from '@ever-works/contracts';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { cn } from '@/lib/utils/cn';
 import type { FleetNodeView } from '@/lib/api/fleet';
 import { setFleetNodeFavoriteAction } from '@/app/actions/settings/fleet';
@@ -46,6 +47,7 @@ export function FleetComputersPanel({
         Object.fromEntries(initialNodes.map((node) => [node.id, Boolean(node.isFavorite)])),
     );
     const [isPending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     // Favourites first, then online by most recent check (FR-7, FR-24) —
     // with the live stars, so a toggle re-sorts at once.
     const orderNodes = useCallback(
@@ -64,14 +66,16 @@ export function FleetComputersPanel({
             setFavourites((prev) => ({ ...prev, [node.id]: next }));
             captureFleetEvent({ name: 'fleet_favorite_toggled', properties: { on: next } });
             startTransition(async () => {
-                const result = await setFleetNodeFavoriteAction(node.id, next);
+                const result = await answerOf(setFleetNodeFavoriteAction(node.id, next), {
+                    canRepeat: true,
+                });
                 if (!result.success) {
                     setFavourites((prev) => ({ ...prev, [node.id]: !next }));
                     toast.error(result.error || t('favouriteFailed'));
                 }
             });
         },
-        [favourites, t],
+        [favourites, t, answerOf],
     );
 
     const favorites: FleetComputersTableFavorites = {
@@ -117,7 +121,7 @@ export function FleetComputersPanel({
                 className="inline-flex items-center justify-center w-9 h-9 rounded-md text-text-muted dark:text-text-muted-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 data-testid={`fleet-node-open-page-${node.id}`}
             >
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
         ),
         renderName: (node) => (

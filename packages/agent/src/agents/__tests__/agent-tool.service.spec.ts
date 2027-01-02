@@ -71,7 +71,7 @@ describe('AgentToolService.resolveAllowedTools', () => {
         svc = new AgentToolService(agents, agentsService, skills, bindings, files);
     });
 
-    it('always exposes the placeholder tools (getActivity + getKbDocument)', () => {
+    it('always exposes getActivity + getKbDocument', () => {
         const tools = svc.resolveAllowedTools(makeAgent());
         const names = tools.map((t) => t.name);
         expect(names).toContain('getActivity');
@@ -393,6 +393,15 @@ describe('AgentToolService.resolveAllowedTools', () => {
             } as any);
             expect(facade.sendEmail).toHaveBeenCalledTimes(1);
             expect((ok as { providerMessageId: string }).providerMessageId).toBe('pm-1');
+
+            // Without a recipient only as an answer: the platform knows where it goes.
+            const letter = { subject: 'hello', bodyText: 'world' };
+            await expect(tool.invoke(letter as any)).resolves.toHaveProperty('error');
+            await tool.invoke({ ...letter, inReplyToMessageId: 'mail-1' } as any);
+            expect(facade.sendEmail).toHaveBeenCalledTimes(2);
+            expect(facade.sendEmail).toHaveBeenLastCalledWith(
+                expect.objectContaining({ to: undefined, inReplyToMessageId: 'mail-1' }),
+            );
         });
 
         it('accepts a template instead of bodyText and forwards it to the facade', async () => {

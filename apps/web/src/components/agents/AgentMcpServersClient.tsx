@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { Plug, RotateCcw } from 'lucide-react';
 import {
     clearAgentMcpBindingAction,
@@ -11,6 +12,8 @@ import {
 import type { AgentMcpServerState } from '@/lib/api/mcp-connections';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 interface Props {
     agentId: string;
@@ -24,6 +27,7 @@ interface Props {
  */
 export function AgentMcpServersClient({ agentId, initial }: Props) {
     const t = useTranslations('dashboard.agentsPage.mcpServers');
+    const answerOf = useAnswerOf();
     const [rows, setRows] = useState(initial.data);
     const [pending, startTransition] = useTransition();
     const [busyId, setBusyId] = useState<string | null>(null);
@@ -33,8 +37,18 @@ export function AgentMcpServersClient({ agentId, initial }: Props) {
         startTransition(() => {
             void (async () => {
                 try {
-                    await fn();
-                    const next = await listAgentMcpServersAction(agentId);
+                    const change = await answerOf(fn(), { canRepeat: true });
+                    if (isLostAnswer(change)) {
+                        toast.error(change.error);
+                        return;
+                    }
+                    const next = await answerOf(listAgentMcpServersAction(agentId), {
+                        canRepeat: true,
+                    });
+                    if (isLostAnswer(next)) {
+                        toast.error(next.error);
+                        return;
+                    }
                     setRows(next.data);
                 } finally {
                     setBusyId(null);
@@ -70,28 +84,34 @@ export function AgentMcpServersClient({ agentId, initial }: Props) {
                         <article key={row.connection.id} className="p-4 flex items-center gap-3">
                             <Plug className="w-4 h-4 text-primary shrink-0" />
                             <div className="min-w-0 flex-1">
-                                <div className="text-sm text-text dark:text-text-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="text-sm text-text dark:text-text-dark truncate"
+                                >
                                     {row.connection.name}{' '}
                                     <span className="text-text-muted dark:text-text-muted-dark text-xs font-mono">
                                         {row.connection.transport}
                                     </span>
                                     {row.inheritedFromTenant && (
-                                        <span className="ml-2 inline-flex items-center rounded-full bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-0.5 text-[10px] text-text-muted dark:text-text-muted-dark">
+                                        <span className="ms-2 inline-flex items-center rounded-full bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-0.5 text-[10px] text-text-muted dark:text-text-muted-dark">
                                             {t('inherited')}
                                         </span>
                                     )}
                                     {row.bindingSource === 'agent' && (
-                                        <span className="ml-2 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] text-primary">
+                                        <span className="ms-2 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] text-primary">
                                             {t('overridden')}
                                         </span>
                                     )}
                                     {!row.connection.enabled && (
-                                        <span className="ml-2 inline-flex items-center rounded-full bg-danger/10 px-2 py-0.5 text-[10px] text-danger">
+                                        <span className="ms-2 inline-flex items-center rounded-full bg-danger/10 px-2 py-0.5 text-[10px] text-danger">
                                             {t('connectionDisabled')}
                                         </span>
                                     )}
                                 </div>
-                                <div className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate"
+                                >
                                     {row.connection.url}
                                 </div>
                             </div>

@@ -59,7 +59,12 @@ jest.mock('@ever-works/agent/activity-log', () => ({
     ActivityStatus: { COMPLETED: 'completed' },
 }));
 
-import { ConflictException, InternalServerErrorException, NotFoundException } from '@nestjs/common';
+import {
+    BadRequestException,
+    ConflictException,
+    InternalServerErrorException,
+    NotFoundException,
+} from '@nestjs/common';
 import { AgentsController } from './agents.controller';
 
 /**
@@ -138,6 +143,11 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
                 missionId: null,
                 ideaId: null,
             }),
+            // `GET /:id/budget` reads the Agent and its cap row in one owner-gated call.
+            getBudget: jest.fn().mockResolvedValue({
+                agent: { id: agentId, userId: 'u1' },
+                budget: null,
+            }),
         };
         files = {};
         exportService = {};
@@ -161,9 +171,13 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
         agentRunLogs = { findByRun: jest.fn().mockResolvedValue([]) };
         skillBindings = { resolveActive: jest.fn().mockResolvedValue([]) };
         pluginUsage = { getTotalSpendCentsForOwner: jest.fn().mockResolvedValue(0) };
-        tasks = { getOne: jest.fn().mockResolvedValue({ id: taskId }) };
+        tasks = {
+            getOne: jest.fn().mockResolvedValue({ id: taskId }),
+            addAssignee: jest.fn().mockResolvedValue({ id: 'assignee-1' }),
+        };
         activityLog = {
             log: jest.fn().mockResolvedValue(undefined),
+            logRunEnd: jest.fn().mockResolvedValue(undefined),
             findAgentEvents: jest.fn().mockResolvedValue({ activities: [], total: 0 }),
         };
         heartbeatTrigger = { enqueue: jest.fn() };
@@ -688,7 +702,8 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
 
         it('interrupt records an activity row for the acting user', async () => {
             await controller.interruptRun(auth, agentId, runId);
-            expect(activityLog.log).toHaveBeenCalledWith(
+            expect(activityLog.logRunEnd).toHaveBeenCalledWith(
+                runId,
                 expect.objectContaining({
                     userId: 'u1',
                     details: expect.objectContaining({ runId, control: 'interrupt' }),
@@ -965,7 +980,8 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
             agentRuns.cancel.mockResolvedValueOnce({ found: true, previousStatus: 'queued' });
             const result = await controller.cancelRun(auth, agentId, runId);
             expect(result.cancelled).toBe(true);
-            expect(activityLog.log).toHaveBeenCalledWith(
+            expect(activityLog.logRunEnd).toHaveBeenCalledWith(
+                runId,
                 expect.objectContaining({ actionType: 'agent_run_cancelled' }),
             );
         });
@@ -978,6 +994,7 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
             const result = await controller.cancelRun(auth, agentId, runId);
             expect(result.cancelled).toBe(false);
             expect(activityLog.log).not.toHaveBeenCalled();
+            expect(activityLog.logRunEnd).not.toHaveBeenCalled();
         });
 
         it('throws 404 when run-id not found', async () => {
@@ -1177,7 +1194,7 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
                 expect.any(Date),
                 expect.any(Date),
                 undefined,
-                'USD',
+                'usd',
             );
         });
     });
@@ -1209,6 +1226,43 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
             expect(activityLog.log).toHaveBeenCalledWith(
                 expect.objectContaining({ actionType: 'agent_task_assigned' }),
             );
+        });
+
+        it('puts the Agent on the Task before it makes the run', async () => {
+            agentRuns.createQueued.mockResolvedValueOnce({ id: runId });
+
+            const result = await controller.assignTask(auth, agentId, { taskId });
+
+            expect(tasks.addAssignee).toHaveBeenCalledTimes(1);
+            expect(tasks.addAssignee).toHaveBeenCalledWith(
+                'u1',
+                taskId,
+                'agent',
+                agentId,
+                undefined,
+            );
+            const [assignedAt] = tasks.addAssignee.mock.invocationCallOrder;
+            const [runMadeAt] = agentRuns.createQueued.mock.invocationCallOrder;
+            expect(assignedAt).toBeLessThan(runMadeAt);
+            expect(result).toEqual({ runId, assigned: true });
+        });
+
+        it('starts the run of an Agent that is on the Task already', async () => {
+            tasks.addAssignee.mockRejectedValueOnce(new ConflictException('already has assignee'));
+            agentRuns.createQueued.mockResolvedValueOnce({ id: runId });
+
+            await expect(controller.assignTask(auth, agentId, { taskId })).resolves.toEqual({
+                runId,
+                assigned: true,
+            });
+        });
+
+        it('makes no run when the Agent cannot be put on the Task', async () => {
+            const refusal = new BadRequestException('Task actor is not reachable');
+            tasks.addAssignee.mockRejectedValueOnce(refusal);
+
+            await expect(controller.assignTask(auth, agentId, { taskId })).rejects.toBe(refusal);
+            expect(agentRuns.createQueued).not.toHaveBeenCalled();
         });
 
         it('returns the in-flight runId without dispatching when one is already running', async () => {
@@ -1324,6 +1378,7 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
             const result = await gatedController(gate).assignTask(auth, agentId, { taskId });
             expect(result).toEqual({
                 runId,
+                assigned: true,
                 queued: true,
                 queuedReason: 'concurrency-limit',
             });
@@ -1360,7 +1415,7 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
             agentRuns.findInFlightForTaskAgent.mockResolvedValueOnce({ id: runId });
             const gate = { admit: jest.fn() };
             const result = await gatedController(gate).assignTask(auth, agentId, { taskId });
-            expect(result).toEqual({ runId });
+            expect(result).toEqual({ runId, assigned: true });
             expect(gate.admit).not.toHaveBeenCalled();
         });
     });

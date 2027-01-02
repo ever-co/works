@@ -1,6 +1,7 @@
 import { ConflictException } from '@nestjs/common';
 import { AgentStatus } from '../../entities/agent.entity';
 import {
+    ROSTER_PROVISION_LIMITS,
     RosterProvisioningService,
     type RosterProvisionInput,
 } from '../roster-provisioning.service';
@@ -48,13 +49,26 @@ function seatError(): Error {
     return error;
 }
 
+interface LaneHolderRow {
+    id: string;
+    name: string;
+    lane: string;
+    status: AgentStatus;
+    organizationId: string | null;
+}
+
+/** The refusal the agents service gives for a taken name and for a filled lane alike. */
+function takenName(name: string): ConflictException {
+    return new ConflictException(`An Agent named "${name}" already exists in this scope.`);
+}
+
 interface Harness {
     service: RosterProvisioningService;
     templates: { createFromTemplate: jest.Mock };
     agents: { update: jest.Mock; resume: jest.Mock };
-    agentRepository: { findByUserAndLanes: jest.Mock };
+    agentRepository: { findByUserAndLanes: jest.Mock; findLaneHolder: jest.Mock };
     collaborators: { upsert: jest.Mock };
-    checklists: { patch: jest.Mock };
+    checklists: { patch: jest.Mock; findStoredProvisioning: jest.Mock };
     skillBinder: { attach: jest.Mock };
 }
 
@@ -62,6 +76,8 @@ function harness(
     options: {
         created?: (slug: string, name: string) => Promise<{ id: string; name: string }>;
         held?: Array<{ id: string; lane: string; status?: AgentStatus }>;
+        /** What holds each lane in any workspace, as the unique index sees it. */
+        laneHolders?: Record<string, LaneHolderRow>;
         withSkillBinder?: boolean;
     } = {},
 ): Harness {
@@ -87,9 +103,15 @@ function harness(
                 status: row.status ?? AgentStatus.ACTIVE,
             })),
         ),
+        findLaneHolder: jest.fn(
+            async (_userId: string, lane: string) => options.laneHolders?.[lane] ?? null,
+        ),
     };
     const collaborators = { upsert: jest.fn(async () => ({})) };
-    const checklists = { patch: jest.fn(async () => ({})) };
+    const checklists = {
+        patch: jest.fn(async () => ({})),
+        findStoredProvisioning: jest.fn(async () => null),
+    };
     const skillBinder = { attach: jest.fn(async () => undefined) };
 
     const service = new TestableService(
@@ -250,6 +272,135 @@ describe('RosterProvisioningService.execute', () => {
         expect(research?.failureReason).toBe('nameUnavailable');
         // The rest of the roster is unaffected.
         expect(record.lanes.find((lane) => lane.laneKey === 'content')?.outcome).toBe('created');
+    });
+
+    it('names the Agent of another workspace that fills the lane instead of trying other names', async () => {
+        const h = harness({
+            created: async (_slug, name) => {
+                if (name.startsWith('Research')) throw takenName(name);
+                return { id: `agent-${name}`, name };
+            },
+            laneHolders: {
+                research: {
+                    id: 'agent-personal-research',
+                    name: 'Research',
+                    lane: 'research',
+                    status: AgentStatus.ACTIVE,
+                    organizationId: null,
+                },
+            },
+        });
+
+        const record = await h.service.execute(input({ organizationId: 'org-garden-club' }));
+
+        const research = record.lanes.find((lane) => lane.laneKey === 'research');
+        expect(research?.outcome).toBe('failed');
+        expect(research?.failureReason).toBe('filledInOtherWorkspace');
+        expect(research?.filledBy).toEqual({
+            agentId: 'agent-personal-research',
+            name: 'Research',
+            organizationId: null,
+        });
+        const researchAttempts = h.templates.createFromTemplate.mock.calls.filter(
+            (call) => call[1] === 'lead-researcher',
+        );
+        expect(researchAttempts).toHaveLength(1);
+        expect(record.state).toBe('partial');
+    });
+
+    it('names the archived Agent that fills the lane', async () => {
+        const h = harness({
+            created: async (_slug, name) => {
+                if (name.startsWith('Content')) throw takenName(name);
+                return { id: `agent-${name}`, name };
+            },
+            laneHolders: {
+                content: {
+                    id: 'agent-archived-content',
+                    name: 'Content',
+                    lane: 'content',
+                    status: AgentStatus.ARCHIVED,
+                    organizationId: null,
+                },
+            },
+        });
+
+        const record = await h.service.execute(input());
+
+        const content = record.lanes.find((lane) => lane.laneKey === 'content');
+        expect(content?.outcome).toBe('failed');
+        expect(content?.failureReason).toBe('filledByArchivedAgent');
+        expect(content?.filledBy).toEqual({
+            agentId: 'agent-archived-content',
+            name: 'Content',
+            organizationId: null,
+        });
+    });
+
+    // An attempt is given up after 20 s, but the create it started can still
+    // go through. The next attempt then meets the lane filled by this run's
+    // own draft, which must get its skills and start like any created Agent.
+    it('starts the Agent a slow attempt made after all instead of leaving it a draft', async () => {
+        jest.useFakeTimers();
+        try {
+            let researchAttempts = 0;
+            const h = harness({
+                created: async (slug, name) => {
+                    if (slug !== 'lead-researcher') return { id: `agent-${slug}`, name };
+                    researchAttempts += 1;
+                    if (researchAttempts === 1) {
+                        return new Promise<{ id: string; name: string }>(() => {});
+                    }
+                    throw takenName(name);
+                },
+                laneHolders: {
+                    research: {
+                        id: 'agent-slow',
+                        name: 'Research',
+                        lane: 'research',
+                        status: AgentStatus.DRAFT,
+                        organizationId: null,
+                    },
+                },
+            });
+
+            const running = h.service.execute(input());
+            await jest.advanceTimersByTimeAsync(ROSTER_PROVISION_LIMITS.attemptTimeoutMs);
+            const record = await running;
+
+            const research = record.lanes.find((lane) => lane.laneKey === 'research');
+            expect(research).toMatchObject({ outcome: 'created', agentId: 'agent-slow' });
+            expect(h.agents.resume).toHaveBeenCalledWith('user-1', 'agent-slow', expect.anything());
+            expect(record.state).toBe('ready');
+        } finally {
+            jest.useRealTimers();
+        }
+    });
+
+    it('counts the lane as done when a run beside this one filled it in the same workspace', async () => {
+        const h = harness({
+            created: async (_slug, name) => {
+                if (name.startsWith('Research')) throw takenName(name);
+                return { id: `agent-${name}`, name };
+            },
+            laneHolders: {
+                research: {
+                    id: 'agent-research-from-other-run',
+                    name: 'Research',
+                    lane: 'research',
+                    status: AgentStatus.ACTIVE,
+                    organizationId: 'org-garden-club',
+                },
+            },
+        });
+
+        const record = await h.service.execute(input({ organizationId: 'org-garden-club' }));
+
+        const research = record.lanes.find((lane) => lane.laneKey === 'research');
+        expect(research?.outcome).toBe('reused');
+        expect(research?.agentId).toBe('agent-research-from-other-run');
+        expect(research?.filledBy ?? null).toBeNull();
+        expect(record.state).toBe('ready');
     });
 
     it('skips the current and every remaining lane when the plan runs out of seats', async () => {

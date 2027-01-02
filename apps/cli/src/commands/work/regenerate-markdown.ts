@@ -1,101 +1,66 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
-import ora from 'ora';
-import inquirer from 'inquirer';
-import { requireAuth } from '../auth';
 import { getApiService } from '../../services/api.service';
-import { WorkPromptService, canEdit } from './work-prompt.service';
-import { handleCliError } from '../../utils/error';
+import { addScriptOptions, confirmAction, type ScriptOptions } from '../../utils/script-command';
+import { addWorkArgument, ensureDone, runOnWork, runStep, type WorkContext } from './open-work';
 
-export const regenerateMarkdownCommand = new Command('regenerate-markdown')
-    .description('Regenerate readme markdown file for a work')
-    .action(async () => {
-        try {
-            console.log(chalk.cyan.bold('\nRegenerate Markdown Files\n'));
+async function regenerateMarkdown(
+    { work, print }: WorkContext,
+    options: ScriptOptions,
+): Promise<object | null> {
+    print('');
+    print(chalk.gray('This will:'));
+    print(chalk.gray('  • Regenerate the README.md file for the Work'));
+    print(chalk.gray('  • Update the data repository with new markdown content'));
+    print(chalk.gray('  • Preserve existing data while updating the presentation'));
 
-            // Ensure user is authenticated
-            await requireAuth();
+    const question = { message: 'Proceed with markdown regeneration?', default: true };
+    const isConfirmed = await confirmAction(question, options);
+    if (!isConfirmed) {
+        return null;
+    }
 
-            const apiService = getApiService();
-            const workPrompt = new WorkPromptService();
+    const response = await runStep(
+        {
+            start: 'Regenerating markdown...',
+            done: 'Markdown regeneration completed successfully!',
+            failed: 'Markdown regeneration failed',
+        },
+        () => getApiService().regenerateMarkdown(work.id),
+    );
+    ensureDone(response);
 
-            // Select work
-            const selection = await workPrompt.promptWorkSelection();
-            if (selection.cancelled || !selection.work) {
-                console.log(chalk.yellow('\nOperation cancelled.'));
-                return;
-            }
+    print(chalk.gray('Status:'), chalk.white(response.status));
+    if (response.message) {
+        print(chalk.yellow('\n⚠ Warning:'), chalk.white(response.message));
+    }
+    print(chalk.cyan('\nNext Steps:'));
+    print(chalk.gray('  • Check your data repository for the updated README.md'));
+    print(chalk.gray('  • Review the changes and commit if satisfied'));
+    print(chalk.gray('  • Use "work update-website" to update the website'));
 
-            const work = selection.work;
-            const role = selection.role!;
-            const isShared = selection.isShared!;
+    return {
+        id: work.id,
+        slug: work.slug,
+        status: response.status,
+        message: response.message ?? null,
+    };
+}
 
-            console.log(
-                chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
-                ),
-            );
+const command = new Command('regenerate-markdown').description(
+    'Regenerate readme markdown file for a Work',
+);
 
-            if (!canEdit(role)) {
-                console.log(chalk.yellow('\n⚠ You do not have permission to perform this action.'));
-                console.log(chalk.gray(`  Your role: ${role}. Required: editor or higher.`));
-                return;
-            }
-
-            // Show information about what will happen
-            console.log('');
-            console.log(chalk.gray('This will:'));
-            console.log(chalk.gray('  • Regenerate the README.md file for the work'));
-            console.log(chalk.gray('  • Update the data repository with new markdown content'));
-            console.log(chalk.gray('  • Preserve existing data while updating the presentation'));
-
-            const confirmed = await inquirer.prompt([
-                {
-                    type: 'confirm',
-                    name: 'proceed',
-                    message: 'Proceed with markdown regeneration?',
-                    default: true,
-                },
-            ]);
-
-            if (!confirmed.proceed) {
-                console.log(chalk.yellow('\nOperation cancelled.'));
-                return;
-            }
-
-            // Regenerate markdown
-            const spinner = ora('Regenerating markdown...').start();
-
-            try {
-                const response = await apiService.regenerateMarkdown(work.id);
-
-                if (response.status === 'error') {
-                    spinner.fail('Markdown regeneration failed');
-                } else {
-                    spinner.succeed('Markdown regeneration completed successfully!');
-                }
-
-                console.log(chalk.gray('Status:'), chalk.white(response.status));
-
-                if (response.message) {
-                    console.log(chalk.yellow('\n⚠ Warning:'), chalk.white(response.message));
-                }
-
-                if (response.status !== 'error') {
-                    console.log(chalk.cyan('\nNext Steps:'));
-                    console.log(
-                        chalk.gray('  • Check your data repository for the updated README.md'),
-                    );
-                    console.log(chalk.gray('  • Review the changes and commit if satisfied'));
-                    console.log(chalk.gray('  • Use "work update-website" to update the website'));
-                }
-            } catch (error) {
-                spinner.fail('Markdown regeneration failed');
-                throw error;
-            }
-        } catch (error) {
-            handleCliError(error);
-
-            process.exit(1);
-        }
-    });
+export const regenerateMarkdownCommand = addScriptOptions(addWorkArgument(command)).action(
+    async (reference: string | undefined, options: ScriptOptions) => {
+        await runOnWork(
+            {
+                title: 'Regenerate Markdown Files',
+                reference,
+                options,
+                need: 'edit',
+            },
+            (context) => regenerateMarkdown(context, options),
+        );
+    },
+);

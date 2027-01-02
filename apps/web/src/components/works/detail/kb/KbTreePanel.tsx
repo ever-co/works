@@ -6,6 +6,7 @@
 import { Link } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { cn } from '@/lib/utils/cn';
 import { KB_DOCUMENT_CLASSES } from '@ever-works/contracts';
 import type { KbDocumentClass, KbDocumentDto } from '@ever-works/contracts';
@@ -184,7 +185,7 @@ function KbTreeGroup({ workId, kbClass, label, docs, activePath }: KbTreeGroupPr
                  * fans out to `deleteKbDocumentAction` in parallel for
                  * every doc in the class.
                  */}
-                <span className="ml-auto">
+                <span className="ms-auto">
                     <KbTreeClassDeleteButton
                         workId={workId}
                         classLabel={label}
@@ -205,7 +206,7 @@ function KbTreeGroup({ workId, kbClass, label, docs, activePath }: KbTreeGroupPr
                                     title: doc.title,
                                     locked: doc.locked,
                                 }}
-                                href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
+                                href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                                 isActive={isActive}
                             />
                         </li>
@@ -260,7 +261,7 @@ function KbInheritedSection({
                 )}
             >
                 {sectionTitle}
-                <span className="ml-1 text-text-muted/60">({sorted.length})</span>
+                <span className="ms-1 text-text-muted/60">({sorted.length})</span>
             </h3>
             <p
                 className="text-[11px] text-text-muted dark:text-text-muted-dark/60"
@@ -272,7 +273,7 @@ function KbInheritedSection({
                 {sorted.map((doc) => (
                     <li key={doc.id}>
                         <Link
-                            href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
+                            href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                             data-testid={`kb-tree-inherited-${doc.class}-${doc.slug}`}
                             data-doc-path={doc.path}
                             data-doc-class={doc.class}
@@ -284,11 +285,13 @@ function KbInheritedSection({
                                 'hover:text-text dark:hover:text-text-dark',
                             )}
                         >
-                            <span className="truncate">{doc.title || doc.path}</span>
+                            <span dir="auto" className="truncate">
+                                {doc.title || doc.path}
+                            </span>
                             <span
                                 aria-label={lockedLabel}
                                 title={lockedLabel}
-                                className="ml-auto text-xs text-text-muted dark:text-text-muted-dark/60"
+                                className="ms-auto text-xs text-text-muted dark:text-text-muted-dark/60"
                             >
                                 🔒
                             </span>

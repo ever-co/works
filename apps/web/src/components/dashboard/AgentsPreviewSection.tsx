@@ -2,10 +2,12 @@
 
 import { Bot, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { AGENT_STATUS_KEYS } from '@/components/agents/agent-status-keys';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import type { Agent } from '@/lib/api/agents';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 const PREVIEW_LIMIT = 3;
 
@@ -96,6 +98,7 @@ function AgentPreviewCard({
     agent: Agent;
     t: ReturnType<typeof useTranslations<'dashboard.agentsPreview'>>;
 }) {
+    const tAgent = useTranslations('dashboard.agentsPage.card');
     const initials =
         agent.name
             .split(/\s+/)
@@ -128,11 +131,17 @@ function AgentPreviewCard({
                         )}
                     </div>
                     <div className="min-w-0">
-                        <h3 className="text-sm font-semibold text-text dark:text-text-dark truncate leading-snug">
+                        <h3
+                            dir="auto"
+                            className="text-sm font-semibold text-text dark:text-text-dark truncate leading-snug"
+                        >
                             {agent.name}
                         </h3>
                         {agent.title ? (
-                            <p className="text-xs text-text-muted dark:text-text-muted-dark truncate mt-0.5">
+                            <p
+                                dir="auto"
+                                className="text-xs text-text-muted dark:text-text-muted-dark truncate mt-0.5"
+                            >
                                 {agent.title}
                             </p>
                         ) : null}
@@ -144,7 +153,7 @@ function AgentPreviewCard({
                         STATUS_TONES[agent.status],
                     )}
                 >
-                    {agent.status}
+                    {tAgent(AGENT_STATUS_KEYS[agent.status])}
                 </span>
             </div>
 
@@ -155,7 +164,7 @@ function AgentPreviewCard({
                 </span>
                 {agent.heartbeatCadence ? (
                     <span className="truncate text-text-muted dark:text-text-muted-dark">
-                        {t('cadence', { cadence: agent.heartbeatCadence })}
+                        {t('cadence', { cadence: isolateLeftToRight(agent.heartbeatCadence) })}
                     </span>
                 ) : null}
             </div>

@@ -21,6 +21,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
 import { AssignWorkAgentDialog } from './AssignWorkAgentDialog';
 
 /**
@@ -43,7 +44,7 @@ import { AssignWorkAgentDialog } from './AssignWorkAgentDialog';
  * the Agent's status tone, tone-mapped status badge with the translated
  * `agentsPage.card.status*` labels) and expose a hover pause/resume
  * quick action mirroring the AgentSettingsClient semantics: pause is
- * offered for `active`, resume for `draft`/`paused`/`error`. All other
+ * offered for `active`/`running`, resume for `draft`/`paused`/`error`. All other
  * copy lives under `dashboard.workDetail.agentsDropdown`.
  */
 
@@ -145,11 +146,11 @@ export function WorkAgentsDropdown({
     };
 
     const toggleStatus = (agent: Agent) => {
-        const action = agent.status === 'active' ? 'pause' : 'resume';
+        const shouldPause = canPauseAgent(agent.status);
         setPending({ id: agent.id, kind: 'status' });
         startTransition(async () => {
             try {
-                if (action === 'pause') {
+                if (shouldPause) {
                     await pauseAgentAction(agent.id);
                     toast.success(tDropdown('pausedToast'));
                 } else {
@@ -157,10 +158,8 @@ export function WorkAgentsDropdown({
                     toast.success(tDropdown('activatedToast'));
                 }
                 router.refresh();
-            } catch (error) {
-                toast.error(
-                    error instanceof Error ? error.message : tDropdown('statusUpdateFailed'),
-                );
+            } catch {
+                toast.error(tDropdown('statusUpdateFailed'));
             } finally {
                 setPending(null);
             }
@@ -174,8 +173,8 @@ export function WorkAgentsDropdown({
                 await unassignAgentFromWorkAction(agent.id, workId);
                 toast.success(tDropdown('unassignedToast', { name: agent.name }));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : tDropdown('unassignFailed'));
+            } catch {
+                toast.error(tDropdown('unassignFailed'));
             } finally {
                 setPending(null);
             }
@@ -217,11 +216,8 @@ export function WorkAgentsDropdown({
                             </div>
                         ) : (
                             agents.map((agent) => {
-                                const canPause = agent.status === 'active';
-                                const canResume =
-                                    agent.status === 'draft' ||
-                                    agent.status === 'paused' ||
-                                    agent.status === 'error';
+                                const canPause = canPauseAgent(agent.status);
+                                const canResume = canResumeAgent(agent.status);
                                 const isPending = pending?.id === agent.id;
                                 const isStatusPending = isPending && pending?.kind === 'status';
                                 const isUnassignPending = isPending && pending?.kind === 'unassign';
@@ -242,8 +238,8 @@ export function WorkAgentsDropdown({
                                                 href={ROUTES.DASHBOARD_AGENT(agent.id)}
                                                 className={cn(
                                                     'cursor-pointer items-center gap-2.5 py-2',
-                                                    quickActionCount === 1 && 'pr-10',
-                                                    quickActionCount === 2 && 'pr-18',
+                                                    quickActionCount === 1 && 'pe-10',
+                                                    quickActionCount === 2 && 'pe-18',
                                                 )}
                                             >
                                                 <span
@@ -256,7 +252,10 @@ export function WorkAgentsDropdown({
                                                 </span>
                                                 <span className="min-w-0 flex-1">
                                                     <span className="flex items-center gap-2">
-                                                        <span className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                                        <span
+                                                            dir="auto"
+                                                            className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                                        >
                                                             {agent.name}
                                                         </span>
                                                         <span
@@ -275,7 +274,7 @@ export function WorkAgentsDropdown({
                                                         </span>
                                                     </span>
                                                     <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                                        <span className="truncate">
+                                                        <span dir="auto" className="truncate">
                                                             {agent.title ?? t('noTitle')}
                                                         </span>
                                                         {isAssigned && (
@@ -292,7 +291,7 @@ export function WorkAgentsDropdown({
                                             </Link>
                                         </DropdownMenuItem>
                                         {quickActionCount > 0 && (
-                                            <div className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 items-center gap-0.5">
+                                            <div className="absolute end-2 top-1/2 z-10 flex -translate-y-1/2 items-center gap-0.5">
                                                 {hasQuickAction && (
                                                     <button
                                                         type="button"

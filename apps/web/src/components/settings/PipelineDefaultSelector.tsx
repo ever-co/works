@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import type { UserPlugin } from '@/lib/api/plugins';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
 import { setGlobalPipelineDefault } from '@/app/actions/plugins';
 import { toast } from 'sonner';
@@ -14,6 +15,7 @@ interface PipelineDefaultSelectorProps {
 
 export function PipelineDefaultSelector({ plugins }: PipelineDefaultSelectorProps) {
     const t = useTranslations('dashboard.settings.plugins.pipelineDefault');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
     // Determine current state from plugin metadata
@@ -45,7 +47,9 @@ export function PipelineDefaultSelector({ plugins }: PipelineDefaultSelectorProp
         prevEnforce: boolean,
     ) => {
         startTransition(async () => {
-            const result = await setGlobalPipelineDefault(pluginId, enforceValue);
+            const result = await answerOf(setGlobalPipelineDefault(pluginId, enforceValue), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 setSelectedId(prevId);
                 setEnforce(prevEnforce);
@@ -127,7 +131,10 @@ export function PipelineDefaultSelector({ plugins }: PipelineDefaultSelectorProp
                                     {plugin.name}
                                 </p>
                                 {plugin.description && (
-                                    <p className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-1">
+                                    <p
+                                        dir="auto"
+                                        className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-1"
+                                    >
                                         {plugin.description}
                                     </p>
                                 )}
@@ -150,7 +157,7 @@ export function PipelineDefaultSelector({ plugins }: PipelineDefaultSelectorProp
                                 className="peer sr-only"
                             />
                             <div className="w-9 h-5 bg-border dark:bg-border-dark rounded-full peer-checked:bg-primary dark:peer-checked:bg-primary/70 transition-colors" />
-                            <div className="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4" />
+                            <div className="absolute top-0.5 start-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4" />
                         </div>
                         <div>
                             <div className="flex items-center gap-1.5">

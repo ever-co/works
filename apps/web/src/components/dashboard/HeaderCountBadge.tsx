@@ -26,7 +26,7 @@ export function HeaderCountBadge({ count, max, className, testId }: HeaderCountB
         <span
             data-testid={testId}
             className={cn(
-                'absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-danger rounded-full',
+                'absolute top-1 end-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-danger rounded-full',
                 className,
             )}
         >

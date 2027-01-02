@@ -219,7 +219,7 @@ function CatalogSection({
                                 <button
                                     type="button"
                                     onClick={() => onPick(tpl)}
-                                    className="flex flex-col gap-1 text-left"
+                                    className="flex flex-col gap-1 text-start"
                                     data-testid={`agent-template-card-${tpl.slug}`}
                                 >
                                     <span className="flex items-center gap-2">
@@ -230,12 +230,15 @@ function CatalogSection({
                                             {tpl.title}
                                         </span>
                                         {tpl.category && (
-                                            <span className="ml-auto rounded-full bg-foreground/5 px-2 py-0.5 text-[10px] text-text-muted dark:bg-white/10 dark:text-text-muted-dark">
+                                            <span className="ms-auto rounded-full bg-foreground/5 px-2 py-0.5 text-[10px] text-text-muted dark:bg-white/10 dark:text-text-muted-dark">
                                                 {tpl.category}
                                             </span>
                                         )}
                                     </span>
-                                    <span className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                                    <span
+                                        dir="auto"
+                                        className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                                    >
                                         {tpl.description}
                                     </span>
                                 </button>

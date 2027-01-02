@@ -788,13 +788,17 @@ describe('GoalsService — the Goal’s Work (APW-08 T31)', () => {
     let goalsRepo: ReturnType<typeof makeRepo>;
     let worksRepo: ReturnType<typeof makeRepo>;
 
+    const takeBackFailingNotice = jest.fn();
     const build = (works: unknown = worksRepo) =>
         new GoalsService(
             goalsRepo as unknown as Repository<Goal>,
             makeRepo('s') as unknown as Repository<GoalMetricSample>,
             makeRepo('mg') as unknown as Repository<MissionGoal>,
             makeRepo('m') as unknown as Repository<Mission>,
-            { evaluateOne: jest.fn() } as unknown as GoalEvaluationService,
+            {
+                evaluateOne: jest.fn(),
+                takeBackFailingNotice,
+            } as unknown as GoalEvaluationService,
             undefined,
             undefined,
             undefined,
@@ -889,6 +893,26 @@ describe('GoalsService — the Goal’s Work (APW-08 T31)', () => {
         });
         await expect(service.update('u1', 'g-paused', { workId: OTHER })).rejects.toBeInstanceOf(
             NotFoundException,
+        );
+    });
+
+    it('update: another source forgets the failed checks of the old one, and their notice', async () => {
+        const service = build();
+        const failing = { lastCheckError: 'keyRefused', failedChecks: 3 } as const;
+        goalsRepo._rows.push(makeGoalRow({ id: 'g-failing', ...failing }));
+
+        const sameSource = { pluginId: 'stripe', metricId: 'income' };
+        expect(await service.update('u1', 'g-failing', { metricSource: sameSource })).toMatchObject(
+            failing,
+        );
+        expect(takeBackFailingNotice).not.toHaveBeenCalled();
+        const otherSource = { pluginId: 'stripe', metricId: 'balance' };
+        expect(
+            await service.update('u1', 'g-failing', { metricSource: otherSource }),
+        ).toMatchObject({ lastCheckError: null, failedChecks: 0 });
+        expect(takeBackFailingNotice).toHaveBeenCalledWith(
+            expect.objectContaining({ id: 'g-failing' }),
+            3,
         );
     });
 

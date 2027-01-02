@@ -5,6 +5,7 @@ import { AnonymousAuthService } from './services/anonymous-auth.service';
 import { ClaimAccountService } from './services/claim-account.service';
 import { SocialClaimService } from './services/social-claim.service';
 import { SavedAccountSessionService } from './services/saved-account-session.service';
+import { AccountSessionsService } from './services/account-sessions.service';
 import { ApiKeyService } from './services/api-key.service';
 import { IntegrationKeyService } from './services/integration-key.service';
 import { IntegrationForbiddenGuard } from './integration/integration-forbidden.guard';
@@ -12,6 +13,7 @@ import { CAPTCHA_FETCH, CaptchaVerifierService } from './services/captcha-verifi
 import { GuestStartLimitService } from './services/guest-start-limit.service';
 import { ZeroFrictionFunnelService } from '@ever-works/agent/services';
 import { AuthController } from './controllers/auth.controller';
+import { AccountSessionsController } from './controllers/account-sessions.controller';
 import { ApiKeysController } from './controllers/api-keys.controller';
 import { OAuthController } from './controllers/oauth.controller';
 import { OAuthClaimController } from './controllers/oauth-claim.controller';
@@ -24,6 +26,7 @@ import { OAuthStateService } from './services/oauth-state.service';
 import { AuthSessionGuard } from './guards/auth-session.guard';
 import { TermsAcceptanceService } from '../terms/terms-acceptance.service';
 import { TermsController } from '../terms/terms.controller';
+import { TermsNoticeService } from '../terms/terms-notice.service';
 import { DataSource } from 'typeorm';
 import {
     DatabaseModule,
@@ -69,6 +72,7 @@ import { RelayTokenService } from './relay-token/relay-token.service';
         SocialClaimService,
         // EW-617: ends every credential of a temporary account when it is saved (both claims).
         SavedAccountSessionService,
+        AccountSessionsService,
         ApiKeyService,
         // EW-P1-2 — integration keys (create / list / revoke) and the guard that
         // keeps integration keys off session-only controllers.
@@ -111,6 +115,7 @@ import { RelayTokenService } from './relay-token/relay-token.service';
         // AUTH_RUNTIME_INSTANCE token and AuthController depends on it in turn;
         // a separate module would be a cycle for no gain.
         TermsAcceptanceService,
+        TermsNoticeService,
         // APW-12 (Ever ID) — additive: the relying-party services, guards and the
         // providers-field interceptor. `UsernameAllocatorService` is registered
         // here (stateless, DatabaseModule repositories only) to keep AuthModule
@@ -140,6 +145,7 @@ import { RelayTokenService } from './relay-token/relay-token.service';
         OAuthController,
         OAuthClaimController,
         AuthController,
+        AccountSessionsController,
         ApiKeysController,
         // AI-relay credential (slice a) — `POST /api/auth/relay-token`, 404 while off.
         RelayTokenController,

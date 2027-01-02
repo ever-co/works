@@ -36,7 +36,7 @@ Bienvenue dans le centre de support Ever Works. Nous sommes là pour vous aider 
 
 #### Problèmes d'installation
 
-- **Version de Node.js** : Assurez-vous d'utiliser Node.js 20+
+- **Version de Node.js** : Assurez-vous d'utiliser Node.js 26+
 - **Dépendances** : Exécutez `pnpm install` dans le répertoire racine
 - **Conflits de ports** : Utilisez le flag `--port` pour spécifier un port différent
 

@@ -16,16 +16,18 @@ import {
     DemoQuotaExceededError,
     DemoRateLimitedError,
 } from '@ever-works/agent/demo';
+import { BudgetExceededException } from '@ever-works/agent/budgets';
 import { OpenAiCompatController } from './openai-compat.controller';
 import { OpenAiCompatService } from './openai-compat.service';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 
-type Mutable<T> = { -readonly [K in keyof T]: T[K] };
-
 describe('OpenAiCompatController', () => {
     let controller: OpenAiCompatController;
     let service: jest.Mocked<
-        Pick<OpenAiCompatService, 'handleCompletion' | 'handleStreamingCompletion'>
+        Pick<
+            OpenAiCompatService,
+            'handleCompletion' | 'handleStreamingCompletion' | 'workBudgetReader'
+        >
     >;
     let res: jest.Mocked<{
         setHeader: (name: string, value: string) => void;
@@ -44,6 +46,7 @@ describe('OpenAiCompatController', () => {
         service = {
             handleCompletion: jest.fn(),
             handleStreamingCompletion: jest.fn().mockResolvedValue(undefined),
+            workBudgetReader: jest.fn(),
         } as any;
         res = {
             setHeader: jest.fn(),
@@ -57,6 +60,44 @@ describe('OpenAiCompatController', () => {
             writableEnded: false,
         };
         controller = new OpenAiCompatController(service as unknown as OpenAiCompatService);
+    });
+
+    it('omits a marked provider error from the compatibility error body', async () => {
+        const handling = 'urn:ever:conversation:display-only:v1';
+        const content = 'temporary synthetic reply';
+        service.handleCompletion.mockRejectedValue(Object.assign(new Error(content), { handling }));
+        await controller.chatCompletions(
+            auth,
+            undefined,
+            undefined,
+            { messages: [] } as never,
+            res,
+        );
+        expect(res.status).toHaveBeenCalledWith(422);
+        expect(res.json).toHaveBeenCalledWith({
+            error: {
+                type: 'provider_unavailable',
+                message: 'This reply can only be viewed in its original panel.',
+            },
+        });
+        expect(JSON.stringify(res.json.mock.calls)).not.toContain(content);
+    });
+
+    it('closes an already-started marked stream without forwarding an error or writing a body', async () => {
+        const cause = new Error('urn:ever:conversation:display-only:v1');
+        const wrapped = new Error('temporary synthetic reply', { cause });
+        service.handleStreamingCompletion.mockRejectedValue(wrapped);
+        res.headersSent = true;
+        await controller.chatCompletions(
+            auth,
+            undefined,
+            undefined,
+            { messages: [], stream: true } as never,
+            res,
+        );
+        expect(res.destroy.mock.calls).toEqual([[]]);
+        expect(res.write).not.toHaveBeenCalled();
+        expect(res.json).not.toHaveBeenCalled();
     });
 
     it('streaming branch sets SSE headers and delegates to handleStreamingCompletion', async () => {
@@ -91,6 +132,53 @@ describe('OpenAiCompatController', () => {
         expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
         expect(res.json).toHaveBeenCalledWith(result);
         expect(service.handleStreamingCompletion).not.toHaveBeenCalled();
+    });
+
+    it('answers 402 with the cap when the account reached its monthly cap', async () => {
+        const refusal = new BudgetExceededException({
+            workId: null,
+            scope: 'account',
+            currentSpendCents: 5_012,
+            capCents: 5_000,
+            currency: 'usd',
+            resetsAt: '2026-11-01T00:00:00.000Z',
+        });
+        service.handleCompletion.mockRejectedValue(refusal);
+
+        await controller.chatCompletions(
+            auth,
+            undefined,
+            undefined,
+            { messages: [] } as never,
+            res,
+        );
+
+        expect(res.status).toHaveBeenCalledWith(402);
+        expect(res.json).toHaveBeenCalledWith({
+            error: expect.objectContaining({ capCents: 5_000 }),
+        });
+    });
+
+    it.each([
+        ['global', 'work_budget_exceeded'],
+        ['a-later-scope', 'budget_exceeded'],
+    ])('answers 402 when a cap of scope %s refused the call', async (scope, code) => {
+        const refusal = new BudgetExceededException({
+            workId: 'w-1',
+            scope: scope as never,
+            currentSpendCents: 2_010,
+            capCents: 2_000,
+            currency: 'usd',
+        });
+        service.handleCompletion.mockRejectedValue(refusal);
+        service.workBudgetReader.mockResolvedValue({ workName: 'Garden shop', canRaiseCap: true });
+
+        await controller.chatCompletions(auth, undefined, 'w-1', { messages: [] } as never, res);
+
+        expect(res.status).toHaveBeenCalledWith(402);
+        const { error } = res.json.mock.calls[0][0] as { error: Record<string, unknown> };
+        expect(error).toMatchObject({ type: 'budget_exceeded', code });
+        expect(error.message).toBeTruthy();
     });
 
     it('treats missing stream flag as non-streaming', async () => {

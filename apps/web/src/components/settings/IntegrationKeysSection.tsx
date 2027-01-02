@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AlertTriangle, Copy, KeyRound, RefreshCw, Trash2 } from 'lucide-react';
 import {
     INTEGRATION_KEY_PRESETS,
+    INTEGRATION_OPT_IN_SCOPES,
     INTEGRATION_SCOPES,
     type IntegrationKeySummary,
     type IntegrationKind,
@@ -24,6 +25,11 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { createIntegrationKey, revokeApiKey, rotateApiKey } from '@/app/actions/api-keys';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { usePageRows } from '@/lib/hooks/use-page-rows';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
+import { keyLifetime } from './key-lifetime';
 
 /** An organization the key can be pinned to. */
 export interface IntegrationKeyOrganizationOption {
@@ -35,14 +41,17 @@ export interface IntegrationKeyOrganizationOption {
 type PresetChoice = 'ever-gauzy' | 'custom';
 
 interface IntegrationKeysSectionProps {
-    initialKeys: IntegrationKeySummary[];
-    organizations: IntegrationKeyOrganizationOption[];
+    /** `null` when the list could not be read. */
+    initialKeys: IntegrationKeySummary[] | null;
+    /** `null` when the Organizations could not be read. */
+    organizations: IntegrationKeyOrganizationOption[] | null;
     /** `?new=integration` — open the create dialog on arrival. */
     openOnArrival?: boolean;
     /** `?preset=ever-gauzy` — preselect a preset in that dialog. */
     initialPreset?: string | null;
 }
 
+const NO_ORGANIZATIONS: IntegrationKeyOrganizationOption[] = [];
 const EXPIRATION_DAYS = ['', '30', '90', '365'] as const;
 const GRACE_HOURS = ['0', '1', '24', '72', '168'] as const;
 
@@ -62,13 +71,22 @@ function presetScopes(preset: PresetChoice): IntegrationScope[] {
  */
 export function IntegrationKeysSection({
     initialKeys,
-    organizations,
+    organizations: knownOrganizations,
     openOnArrival = false,
     initialPreset = null,
 }: IntegrationKeysSectionProps) {
     const t = useTranslations('dashboard.settings.apiKeys.integration');
+    const tKeys = useTranslations('dashboard.settings.apiKeys');
+    const locale = useLocale();
+    const list = new Intl.ListFormat(locale, { type: 'conjunction' });
+    const optInScopes = list.format(INTEGRATION_OPT_IN_SCOPES);
+    const dateTimeText = useDateTimeText();
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
-    const [keys, setKeys] = useState<IntegrationKeySummary[]>(initialKeys);
+    const { rows: keys, setRows: setKeys, isMissing } = usePageRows(initialKeys);
+    const hasNoKeys = !isMissing && keys.length === 0;
+    const organizations = knownOrganizations ?? NO_ORGANIZATIONS;
+    const hasNoOrganizations = knownOrganizations?.length === 0;
 
     const startPreset: PresetChoice = initialPreset === 'ever-gauzy' ? 'ever-gauzy' : 'custom';
     // `?new=integration` opens the dialog on arrival.
@@ -103,15 +121,6 @@ export function IntegrationKeysSection({
         () => new Map(organizations.map((org) => [org.id, org])),
         [organizations],
     );
-
-    const formatDate = (iso: string | null) =>
-        iso
-            ? new Date(iso).toLocaleDateString(undefined, {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-              })
-            : '-';
 
     const choosePreset = (value: string) => {
         const next: PresetChoice = value === 'ever-gauzy' ? 'ever-gauzy' : 'custom';
@@ -156,14 +165,16 @@ export function IntegrationKeysSection({
             const expiresAt = expirationDays
                 ? new Date(Date.now() + Number(expirationDays) * 86_400_000).toISOString()
                 : undefined;
-            const result = await createIntegrationKey({
-                name: name.trim(),
-                description: description.trim() || undefined,
-                integrationKind,
-                scopes,
-                organizationIds: orgIds,
-                expiresAt,
-            });
+            const result = await answerOf(
+                createIntegrationKey({
+                    name: name.trim(),
+                    description: description.trim() || undefined,
+                    integrationKind,
+                    scopes,
+                    organizationIds: orgIds,
+                    expiresAt,
+                }),
+            );
             if (result.success && result.data) {
                 const { key, ...summary } = result.data;
                 setSecret(key);
@@ -179,7 +190,7 @@ export function IntegrationKeysSection({
         if (!rotateTarget) return;
         const target = rotateTarget;
         startTransition(async () => {
-            const result = await rotateApiKey(target.id, Number(graceHours));
+            const result = await answerOf(rotateApiKey(target.id, Number(graceHours)));
             if (result.success && result.data) {
                 const rotated = result.data;
                 setRotatedSecret(rotated.key);
@@ -219,7 +230,7 @@ export function IntegrationKeysSection({
         if (!revokeTarget) return;
         const targetId = revokeTarget.id;
         startTransition(async () => {
-            const result = await revokeApiKey(targetId);
+            const result = await answerOf(revokeApiKey(targetId));
             if (result.success) {
                 setKeys((prev) => prev.filter((key) => key.id !== targetId));
                 setRevokeTarget(null);
@@ -243,7 +254,7 @@ export function IntegrationKeysSection({
                 {value}
             </pre>
             <Button variant="secondary" size="sm" onClick={() => copy(value)} className="w-full">
-                <Copy className="w-4 h-4 mr-2" />
+                <Copy className="w-4 h-4 me-2" />
                 {copied ? t('dialog.copied') : t('dialog.copy')}
             </Button>
         </div>
@@ -251,8 +262,8 @@ export function IntegrationKeysSection({
 
     return (
         <section className="space-y-4" aria-labelledby="integration-keys-title">
-            <div className="flex justify-between items-start gap-4">
-                <div>
+            <div className="flex flex-wrap justify-between items-start gap-4">
+                <div className="min-w-0 flex-1 basis-60">
                     <h3
                         id="integration-keys-title"
                         className="text-lg font-semibold text-text dark:text-text-dark mb-1"
@@ -273,13 +284,15 @@ export function IntegrationKeysSection({
                 </Button>
             </div>
 
-            {keys.length === 0 ? (
-                <div className="text-center py-8 text-sm text-text-muted dark:text-text-muted-dark border border-dashed border-border dark:border-border-dark rounded-lg">
+            {isMissing && <PageListLoadFailed list="integrationKeys" />}
+            {hasNoKeys && (
+                <div className="text-center px-4 py-8 text-sm text-text-muted dark:text-text-muted-dark border border-dashed border-border dark:border-border-dark rounded-lg">
                     <p>{t('empty')}</p>
                     <p className="mt-1 text-xs">{t('ownerOnly')}</p>
                 </div>
-            ) : (
-                <div className="border border-border dark:border-border-dark rounded-lg overflow-hidden">
+            )}
+            {keys.length > 0 && (
+                <div className="border border-border dark:border-border-dark rounded-lg overflow-x-auto">
                     <table className="w-full" data-testid="integration-keys-table">
                         <thead>
                             <tr className="bg-surface-secondary dark:bg-surface-secondary-dark border-b border-border dark:border-border-dark">
@@ -287,13 +300,13 @@ export function IntegrationKeysSection({
                                     (column) => (
                                         <th
                                             key={column}
-                                            className="text-left px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark"
+                                            className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark"
                                         >
                                             {t(`columns.${column}`)}
                                         </th>
                                     ),
                                 )}
-                                <th className="text-right px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                                <th className="text-end px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('columns.actions')}
                                 </th>
                             </tr>
@@ -315,9 +328,7 @@ export function IntegrationKeysSection({
                                             renderedAt ? (
                                             <div className="text-warning mt-1">
                                                 {t('graceUntil', {
-                                                    date: new Date(
-                                                        key.previousKeyGraceUntil,
-                                                    ).toLocaleString(),
+                                                    date: dateTimeText(key.previousKeyGraceUntil),
                                                 })}
                                             </div>
                                         ) : null}
@@ -349,14 +360,14 @@ export function IntegrationKeysSection({
                                         {t('scopeCount', { count: key.scopes.length })}
                                     </td>
                                     <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark">
-                                        {formatDate(key.lastUsedAt)}
+                                        {dateTimeText(key.lastUsedAt, SHORT_DATE)}
                                     </td>
-                                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                                    <td className="px-4 py-3 text-end whitespace-nowrap">
                                         <Button
                                             variant="ghost"
                                             size="sm"
                                             onClick={() => setRotateTarget(key)}
-                                            aria-label={`${t('rotate.action')} ${key.name}`}
+                                            aria-label={t('rotate.actionFor', { name: key.name })}
                                         >
                                             <RefreshCw className="w-4 h-4" />
                                         </Button>
@@ -365,7 +376,7 @@ export function IntegrationKeysSection({
                                             size="sm"
                                             onClick={() => setRevokeTarget(key)}
                                             className="text-danger hover:text-danger"
-                                            aria-label={`${t('revoke.confirm')} ${key.name}`}
+                                            aria-label={t('revoke.confirmFor', { name: key.name })}
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </Button>
@@ -403,7 +414,7 @@ export function IntegrationKeysSection({
                             </DialogFooter>
                         </>
                     ) : (
-                        <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
+                        <div className="space-y-4 max-h-[70vh] overflow-y-auto pe-1">
                             <Input
                                 label={t('dialog.nameLabel')}
                                 value={name}
@@ -422,11 +433,13 @@ export function IntegrationKeysSection({
                                 <legend className="block text-sm font-medium text-text dark:text-text-dark mb-1.5">
                                     {t('dialog.organizationsLabel')}
                                 </legend>
-                                {organizations.length === 0 ? (
+                                {!knownOrganizations && <PageListLoadFailed list="organizations" />}
+                                {hasNoOrganizations && (
                                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {t('dialog.noOrganizations')}
                                     </p>
-                                ) : (
+                                )}
+                                {organizations.length > 0 && (
                                     <div className="flex flex-wrap gap-2">
                                         {organizations.map((org) => (
                                             <Checkbox
@@ -457,7 +470,7 @@ export function IntegrationKeysSection({
                                 </Select>
                                 {preset === 'ever-gauzy' ? (
                                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
-                                        {t('dialog.presetHint')}
+                                        {t('dialog.presetHint', { scopes: optInScopes })}
                                     </p>
                                 ) : null}
                             </div>
@@ -475,7 +488,7 @@ export function IntegrationKeysSection({
                                             key={scope}
                                             label={scope}
                                             checked={scopes.includes(scope)}
-                                            // Ticking an opt-in scope (org:write, email:write) under
+                                            // Ticking an opt-in scope (org:write, for example) under
                                             // the Ever Gauzy preset keeps the Ever Gauzy kind; only
                                             // the scope set grows.
                                             onChange={() =>
@@ -493,7 +506,9 @@ export function IntegrationKeysSection({
                                 <Select value={expirationDays} onValueChange={setExpirationDays}>
                                     {EXPIRATION_DAYS.map((days) => (
                                         <option key={days} value={days}>
-                                            {days ? `${days} d` : '∞'}
+                                            {days
+                                                ? keyLifetime(Number(days), 'day', locale)
+                                                : tKeys('neverExpires')}
                                         </option>
                                     ))}
                                 </Select>

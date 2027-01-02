@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
+import { workAccount } from '@/lib/works/work-account.shared';
 
 const MAX_VISIBLE = 15;
 
@@ -117,8 +118,9 @@ function getWorkColumn(work: Work): ColumnKey {
 
 // ─── Date formatter ────────────────────────────────────────────────────────
 
-const formatDate = (date: string, locale: string) =>
+const formatDate = (date: string, locale: string, timeZone: string | undefined) =>
     new Date(date).toLocaleDateString(locale, {
+        timeZone,
         month: 'short',
         day: 'numeric',
         year: 'numeric',
@@ -133,6 +135,7 @@ interface KanbanCardProps {
 
 function KanbanCard({ work, col }: KanbanCardProps) {
     const t = useTranslations('dashboard.works.kanban');
+    const account = workAccount(work);
     const status = work.generateStatus?.status;
     const isGenerating = status === GenerateStatusType.GENERATING;
     const hasWarnings = !!work.generateStatus?.warnings?.length;
@@ -152,12 +155,18 @@ function KanbanCard({ work, col }: KanbanCardProps) {
             {/* Header row */}
             <div className="flex items-start gap-2.5">
                 <div className="flex-1 min-w-0">
-                    <h4 className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
+                    <h4
+                        dir="auto"
+                        className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+                    >
                         {work.name}
                     </h4>
                     {work.slug && (
-                        <p className="text-[10px] text-text-muted dark:text-text-muted-dark mt-0.5 truncate">
-                            {work.owner ? `${work.owner}/` : ''}
+                        <p
+                            dir="auto"
+                            className="text-[10px] text-text-muted dark:text-text-muted-dark mt-0.5 truncate"
+                        >
+                            {account && `${account}/`}
                             {work.slug}
                         </p>
                     )}
@@ -169,7 +178,10 @@ function KanbanCard({ work, col }: KanbanCardProps) {
 
             {/* Description */}
             {work.description ? (
-                <p className="text-[11px] leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-2">
+                <p
+                    dir="auto"
+                    className="text-[11px] leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                >
                     {markdownExcerpt(work.description)}
                 </p>
             ) : (
@@ -182,7 +194,7 @@ function KanbanCard({ work, col }: KanbanCardProps) {
             <div className="flex items-center justify-between pt-2 border-t border-border dark:border-border-dark mt-auto">
                 <StatusBadge work={work} col={col} />
                 {work.updatedAt && (
-                    <span className="text-[10px] text-text-muted dark:text-text-muted-dark shrink-0 ml-2">
+                    <span className="text-[10px] text-text-muted dark:text-text-muted-dark shrink-0 ms-2">
                         <ShowDateTime value={work.updatedAt} customFormatter={formatDate} />
                     </span>
                 )}

@@ -10,7 +10,7 @@ import { handleCliError } from './error';
 
 @SubCommand({
     name: 'update',
-    description: 'Update a work and its repository',
+    description: 'Update a Work and its repository',
 })
 export class UpdateSubCommand extends CommandRunner {
     constructor(
@@ -43,7 +43,7 @@ export class UpdateSubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
@@ -77,7 +77,7 @@ export class UpdateSubCommand extends CommandRunner {
             }
 
             // Perform update
-            const spinner = ora('Updating work...').start();
+            const spinner = ora('Updating Work...').start();
 
             try {
                 const user = await this.userRepository.createOrGetLocalUser();
@@ -93,7 +93,7 @@ export class UpdateSubCommand extends CommandRunner {
                 spinner.stop();
 
                 if (result.status === 'error') {
-                    console.log(chalk.red('\n✗ Failed to update work'));
+                    console.log(chalk.red('\n✗ Failed to update Work'));
                 } else {
                     console.log(chalk.green('\n✓ Update initiated successfully!'));
                 }
@@ -116,14 +116,14 @@ export class UpdateSubCommand extends CommandRunner {
                 if (result.status === 'pending') {
                     console.log(chalk.cyan('\n--- Processing ---'));
                     console.log(chalk.gray('The update is being processed in the background.'));
-                    console.log(chalk.gray('Check the logs or data work for updates.'));
+                    console.log(chalk.gray('Check the logs or the data repository for updates.'));
                 }
             } catch (error) {
                 spinner.stop();
                 throw error;
             }
         } catch (error) {
-            handleCliError(error, 'Failed to update work content');
+            handleCliError(error, 'Failed to update Work content');
             process.exit(1);
         }
     }

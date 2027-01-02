@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetCommandRunView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { commandsClient } from './commands.client';
@@ -31,11 +31,12 @@ export function CommandRunCard({
     focused?: boolean;
 }) {
     const t = useTranslations('fleet.commands.card');
+    const locale = useLocale();
     const [expanded, setExpanded] = useState(false);
     const [copied, setCopied] = useState(false);
     const [fetching, setFetching] = useState(false);
     const [fullError, setFullError] = useState<string | null>(null);
-    const end = commandCardEnd(run);
+    const end = commandCardEnd(run, locale);
     const text = commandCardText(run);
     const name = run.nodeName ?? t('removed');
     const hasOutput = text.head.length > 0 || text.tail.length > 0;
@@ -70,6 +71,7 @@ export function CommandRunCard({
         anchor.remove();
         setTimeout(() => URL.revokeObjectURL(url), 10_000);
     };
+    const outputDirection = hasOutput ? 'ltr' : 'auto';
     const fullOutputReady = run.hasFullOutput && run.status !== 'running';
 
     return (
@@ -86,18 +88,22 @@ export function CommandRunCard({
             }}
             tabIndex={0}
         >
-            <header className="mb-2 flex items-baseline justify-between gap-3">
-                <h3 className="truncate text-sm font-semibold text-text dark:text-text-dark">
+            <header className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
+                <h3
+                    dir="auto"
+                    className="max-w-full truncate text-sm font-semibold text-text dark:text-text-dark"
+                >
                     {name}
                 </h3>
                 <span
-                    className={`shrink-0 text-xs ${TONE_CLASS[end.tone]}`}
+                    className={`min-w-0 break-words text-xs ${TONE_CLASS[end.tone]}`}
                     data-testid="fleet-command-card-end"
                 >
                     {t(end.key, end.values)}
                 </span>
             </header>
             <pre
+                dir={outputDirection}
                 className={`min-h-[3rem] overflow-auto whitespace-pre-wrap break-words rounded bg-black/5 p-2 font-mono text-xs text-text dark:bg-white/5 dark:text-text-dark ${
                     expanded ? 'max-h-[70vh]' : 'max-h-48'
                 }`}

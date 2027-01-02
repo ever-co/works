@@ -120,7 +120,7 @@ Phases 1-3 land MVP (Agent entity + Instructions tab + heartbeat runtime). Phase
 - [ ] **T64c**. Controller route `GET /agents/:id/export` returning the envelope (JSON body, `Content-Disposition: attachment; filename="agent-<slug>.json"` for browser download).
 - [ ] **T64d**. `AgentImportService.importOne(envelope, options): Agent` — validates against the Zod schema from `agent-yml-manifest-schema.md`; resolves conflict on `(userId, scope, slug)` per `?onConflict=skip|overwrite|rename` (default `rename`). Inline image bytes round-trip via existing KB upload pipeline.
 - [ ] **T64e**. Controller route `POST /agents/import?scope=...&missionId=...&onConflict=...` accepting `AgentExportEnvelope` body. Returns the created Agent.
-- [ ] **T64f**. UI: "Export" button on Agent detail page header → triggers download. "Import Agent" CTA on `/agents` list page → file picker → preview modal → confirm-and-create. Conflict-resolution radio in the modal.
+- [x] **T64f**. UI: "Export" button on Agent detail page header → triggers download. "Import Agent" CTA on `/agents` list page → file picker → preview modal → confirm-and-create. Conflict-resolution radio in the modal.
 - [ ] **T64g**. Activity events `AGENT_EXPORTED`, `AGENT_IMPORTED`.
 - [ ] **T64h**. Playwright e2e: export an Agent with image avatar → re-import as `agent-2` → verify byte-equality of MD files and re-upload of image.
 

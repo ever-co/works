@@ -1,13 +1,16 @@
 'use client';
 
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { GenerateStatusType } from '@/lib/api/enums';
 import {
     INITIAL_CONSOLE_STATE,
-    consoleReducer,
+    createConsoleReducer,
     isTerminalPhase,
     MAX_FAILED_POLLS,
     nextPollDelay,
+    resumedConsoleState,
+    type ResumedRun,
     type WorkStatusResult,
 } from './generation-console';
 
@@ -33,6 +36,8 @@ export interface UseGenerationConsoleOptions {
     readonly fetchStatus: FetchWorkStatus;
     /** The Work page polls every 5 s; the console is the only thing on screen, so 3 s. */
     readonly pollIntervalMs?: number;
+    /** Read once, on the first render. */
+    readonly resumed?: ResumedRun;
 }
 
 const FINAL_STATUSES: ReadonlySet<string> = new Set([
@@ -52,8 +57,14 @@ function nowIso(): string {
 export function useGenerationConsole({
     fetchStatus,
     pollIntervalMs = 3_000,
+    resumed,
 }: UseGenerationConsoleOptions) {
-    const [state, dispatch] = useReducer(consoleReducer, INITIAL_CONSOLE_STATE);
+    const t = useTranslations('onboarding.setup.console');
+    const reducer = useMemo(() => createConsoleReducer(t), [t]);
+    const [state, dispatch] = useReducer(reducer, undefined, () => {
+        if (!resumed) return INITIAL_CONSOLE_STATE;
+        return resumedConsoleState(resumed, nowIso(), t);
+    });
 
     // Always call the latest fetcher without restarting the poll when a parent
     // passes a new function identity.
@@ -133,6 +144,7 @@ export function useGenerationConsole({
         start: () => dispatch({ type: 'start', at: nowIso() }),
         started: (work: { id: string; slug: string; name: string }) =>
             dispatch({ type: 'started', work, at: nowIso() }),
-        startFailed: (message: string) => dispatch({ type: 'startFailed', message, at: nowIso() }),
+        startFailed: (message: string, code?: unknown) =>
+            dispatch({ type: 'startFailed', message, code, at: nowIso() }),
     };
 }

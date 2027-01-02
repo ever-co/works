@@ -3,6 +3,7 @@ import {
     type FleetGpuView,
     type FleetProcessView,
 } from '@ever-works/contracts';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { formatBytes } from '../machine/machine-actions.shared';
 
 /**
@@ -30,7 +31,10 @@ export function isProtected(process: FleetProcessView): boolean {
  * or `Apple M2 Max · 38 GB shared · utilisation unavailable` — never a dash
  * for a utilisation the vendor tool does not report.
  */
-export function gpuParts(gpu: FleetGpuView): {
+export function gpuParts(
+    gpu: FleetGpuView,
+    locale: string,
+): {
     model: string;
     utilization: number | null;
     memory: string | null;
@@ -41,9 +45,9 @@ export function gpuParts(gpu: FleetGpuView): {
     const used = gpu.memUsedBytes;
     const memory =
         total !== null && used !== null
-            ? `${formatBytes(used)} / ${formatBytes(total)}`
+            ? isolateLeftToRight(`${formatBytes(used, locale)} / ${formatBytes(total, locale)}`)
             : total !== null
-              ? formatBytes(total)
+              ? formatBytes(total, locale)
               : null;
     return {
         model,

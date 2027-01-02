@@ -210,7 +210,10 @@ export function TeamDetailClient({
                         />
                     </div>
                     <div className="min-w-0">
-                        <h1 className="text-2xl font-semibold text-text dark:text-text-dark truncate">
+                        <h1
+                            dir="auto"
+                            className="text-2xl font-semibold text-text dark:text-text-dark truncate"
+                        >
                             {team.name}
                         </h1>
                         {team.description ? (
@@ -288,11 +291,17 @@ export function TeamDetailClient({
                                     )}
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <div className="text-sm text-text dark:text-text-dark truncate">
+                                    <div
+                                        dir="auto"
+                                        className="text-sm text-text dark:text-text-dark truncate"
+                                    >
                                         {memberName(member)}
                                     </div>
                                     {member.title ? (
-                                        <div className="text-xs text-text-muted dark:text-text-muted-dark truncate">
+                                        <div
+                                            dir="auto"
+                                            className="text-xs text-text-muted dark:text-text-muted-dark truncate"
+                                        >
                                             {member.title}
                                         </div>
                                     ) : null}
@@ -436,11 +445,17 @@ export function TeamDetailClient({
                                         />
                                     </div>
                                     <div className="min-w-0">
-                                        <div className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                        <div
+                                            dir="auto"
+                                            className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                        >
                                             {subTeam.name}
                                         </div>
                                         {subTeam.description ? (
-                                            <div className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-2 mt-0.5">
+                                            <div
+                                                dir="auto"
+                                                className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-2 mt-0.5"
+                                            >
                                                 {markdownExcerpt(subTeam.description)}
                                             </div>
                                         ) : null}

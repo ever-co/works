@@ -4,13 +4,14 @@
 // a `.env` loaded later is invisible to it. Pinned by `__tests__/load-env.spec.ts`.
 import './load-env';
 import { NestFactory } from '@nestjs/core';
-import { Logger, ValidationPipe } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { SwaggerModule } from '@nestjs/swagger';
 import { serveIntegrationOpenApi } from './integrations-api/v1/integration-openapi';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { apiReference } from '@scalar/nestjs-api-reference';
 import { ApiModule } from './api.module';
 import { buildOpenApiConfig } from './openapi/openapi-document.config';
+import { GlobalValidationPipe } from './common/pipes/global-validation.pipe';
 import helmet from 'helmet';
 import { initSentry, initPostHog, PostHogLoggerService } from '@ever-works/monitoring';
 import { IncomingMessage, ServerResponse } from 'http';
@@ -35,6 +36,7 @@ import { config as agentConfig } from '@ever-works/agent/config';
 import { resolveTrustProxyHops } from './config/trust-proxy';
 import { applyHttpKeepAliveTimeouts } from './config/http-keep-alive';
 import { resolveListenAddress } from './config/listen-address';
+import { unrecognisedJobRuntimeWarning } from './config/job-runtime-boot-log';
 import { FleetPreviewHostHandler } from './fleet/ports/preview-host.handler';
 import { DataSource } from 'typeorm';
 import { assertMigrationsLoaded } from './config/migrations-loaded';
@@ -78,12 +80,7 @@ async function bootstrap() {
     const activeRuntime = agentConfig.jobRuntime.getActiveProviderId();
     const requestedRaw = (process.env.EVER_WORKS_JOB_RUNTIME ?? '').trim();
     if (requestedRaw && requestedRaw.toLowerCase() !== activeRuntime) {
-        bootLogger.warn(
-            `EVER_WORKS_JOB_RUNTIME='${requestedRaw}' is not a recognised provider id; ` +
-                `falling back to the default ('${activeRuntime}'). ` +
-                `Valid ids: trigger | temporal | bullmq | pgboss | inngest. ` +
-                `See docs/specs/architecture/job-runtime-providers.md §4.`,
-        );
+        bootLogger.warn(unrecognisedJobRuntimeWarning(requestedRaw, activeRuntime));
     }
     if (agentConfig.jobRuntime.isExperimentalProvider()) {
         bootLogger.warn(
@@ -191,7 +188,6 @@ async function bootstrap() {
     if (requestedBodyLimit) {
         const parsed = parseByteSize(requestedBodyLimit);
         if (parsed === null || parsed > MAX_BODY_LIMIT_BYTES) {
-            // eslint-disable-next-line no-console
             console.warn(
                 `[bootstrap] BODY_LIMIT="${requestedBodyLimit}" is invalid or exceeds the ${MAX_BODY_LIMIT_BYTES}-byte cap; falling back to ${DEFAULT_BODY_LIMIT}.`,
             );
@@ -287,7 +283,7 @@ async function bootstrap() {
     );
 
     app.useGlobalPipes(
-        new ValidationPipe({
+        new GlobalValidationPipe({
             whitelist: true,
             transform: true,
             forbidNonWhitelisted: true,

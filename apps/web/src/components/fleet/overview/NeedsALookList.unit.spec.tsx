@@ -148,7 +148,7 @@ describe('NeedsALookList', () => {
                 nodes={nodes}
             />,
         );
-        await userEvent.click(screen.getByRole('button', { name: 'Clear limit now' }));
+        await userEvent.click(screen.getByRole('button', { name: 'actions.clearLimit' }));
         await waitFor(() => expect(fetchFleetNeedsALookAction).toHaveBeenCalled());
         expect(handler).toHaveBeenCalledWith(expect.objectContaining({ kind: 'node-throttled' }));
         await waitFor(() =>
@@ -166,6 +166,26 @@ describe('NeedsALookList', () => {
         expect(screen.getByTestId('fleet-needs-a-look-failed')).toHaveTextContent('failed');
         await userEvent.click(screen.getByTestId('fleet-needs-a-look-retry'));
         await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(1));
+    });
+
+    it('says why it could not load, below the sentence that it did not', () => {
+        render(<NeedsALookList initial={null} initialError="The server is busy." nodes={nodes} />);
+
+        const alert = screen.getByTestId('fleet-needs-a-look-failed');
+        expect(within(alert).getByText('failed')).toBeInTheDocument();
+        expect(within(alert).getByText('The server is busy.')).toBeInTheDocument();
+    });
+
+    it('does not repeat the sentence when trying again gives no reason', async () => {
+        fetchFleetNeedsALookAction.mockRejectedValue(new Error('hidden'));
+        render(<NeedsALookList initial={null} initialError="The server is busy." nodes={nodes} />);
+
+        await userEvent.click(screen.getByTestId('fleet-needs-a-look-retry'));
+
+        await waitFor(() =>
+            expect(screen.queryByText('The server is busy.')).not.toBeInTheDocument(),
+        );
+        expect(screen.getAllByText('failed')).toHaveLength(1);
     });
 
     it('names an unknown computer generically rather than leaking its id', () => {
@@ -199,7 +219,7 @@ describe('NeedsALookList failures stay in the list (U11, review of PR 2)', () =>
                 nodes={nodes}
             />,
         );
-        const button = screen.getByRole('button', { name: 'Clear limit now' });
+        const button = screen.getByRole('button', { name: 'actions.clearLimit' });
         await userEvent.click(button);
         await waitFor(() =>
             expect(screen.getByTestId('fleet-needs-a-look-error')).toHaveTextContent(
@@ -228,7 +248,7 @@ describe('NeedsALookList failures stay in the list (U11, review of PR 2)', () =>
                 nodes={nodes}
             />,
         );
-        await userEvent.click(screen.getByRole('button', { name: 'Clear limit now' }));
+        await userEvent.click(screen.getByRole('button', { name: 'actions.clearLimit' }));
         await waitFor(() =>
             expect(screen.getByTestId('fleet-needs-a-look-error')).toHaveTextContent(
                 'Node is offline',
@@ -250,7 +270,7 @@ describe('NeedsALookList failures stay in the list (U11, review of PR 2)', () =>
                 nodes={nodes}
             />,
         );
-        await userEvent.click(screen.getByRole('button', { name: 'Clear limit now' }));
+        await userEvent.click(screen.getByRole('button', { name: 'actions.clearLimit' }));
         await waitFor(() =>
             expect(screen.getByTestId('fleet-needs-a-look-error')).toHaveTextContent('failed'),
         );

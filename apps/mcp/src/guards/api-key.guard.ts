@@ -1,7 +1,17 @@
-import { CanActivate, ExecutionContext, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+	BadRequestException,
+	CanActivate,
+	ExecutionContext,
+	Inject,
+	Injectable,
+	UnauthorizedException
+} from '@nestjs/common';
 import { timingSafeEqual } from 'crypto';
-import { McpConfigService } from '../config/mcp-config.service.js';
+import { McpConfigService, parseScopeSlug } from '../config/mcp-config.service.js';
 import { CallerContextService } from '../context/caller-context.service.js';
+
+/** The caller's own Organization choice for one connection: a slug or `@personal`. */
+export const CALLER_SCOPE_HEADER = 'x-ever-works-scope';
 
 /**
  * H-21 — MCP auth, dual mode.
@@ -21,6 +31,10 @@ import { CallerContextService } from '../context/caller-context.service.js';
  * - `Authorization: Bearer <shared-key>` — the existing shared-key path.
  * - `x-ever-works-jwt: <user-jwt>` — the per-user JWT for the upstream API.
  *   Separated from `Authorization` so a single request can carry both.
+ * - `x-ever-works-scope: <organization-slug | @personal>` (optional): the
+ *   Organization this caller works in. Only a selection; the upstream API
+ *   decides whether the caller belongs to it. Ignored when the operator pinned
+ *   the server with `EVER_WORKS_SCOPE_SLUG`.
  *
  * Constant-time compare on the shared key per H-08.
  */
@@ -33,7 +47,7 @@ export class ApiKeyGuard implements CanActivate {
 
 	canActivate(context: ExecutionContext): boolean {
 		const request = context.switchToHttp().getRequest<{
-			headers?: Record<string, string | string[] | undefined>;
+			headers?: RequestHeaders;
 		}>();
 		const headers = request.headers ?? {};
 
@@ -100,7 +114,35 @@ export class ApiKeyGuard implements CanActivate {
 			this.callerContext.setCallerJwt(userJwtHeader);
 		}
 
+		this.publishCallerScope(headers);
 		return true;
+	}
+
+	/**
+	 * Keeps the caller's Organization choice beside their identity. A malformed
+	 * value is refused: falling back to the personal workspace would answer the
+	 * caller with an empty list, or file their Task in the wrong place.
+	 */
+	private publishCallerScope(headers: RequestHeaders): void {
+		if (this.config.scopeSlug) {
+			return;
+		}
+		const scopeSlug = readCallerScope(headers);
+		if (scopeSlug) {
+			this.callerContext.setCallerScopeSlug(scopeSlug);
+		}
+	}
+}
+
+type RequestHeaders = Record<string, string | string[] | undefined>;
+
+function readCallerScope(headers: RequestHeaders): string | null {
+	const header = singleHeader(headers[CALLER_SCOPE_HEADER]);
+	try {
+		return parseScopeSlug(header, `The ${CALLER_SCOPE_HEADER} header`);
+	} catch (error) {
+		const message = error instanceof Error ? error.message : `Invalid ${CALLER_SCOPE_HEADER} header`;
+		throw new BadRequestException(message);
 	}
 }
 

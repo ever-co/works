@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { ROUTES } from '@/lib/constants';
 import {
@@ -15,9 +15,12 @@ import type {
     AppUpstreamSyncView,
 } from '@ever-works/contracts';
 import { AppUpstreamWarnings } from './AppUpstreamWarnings';
-import { formatUpstreamAge, UpstreamDivergenceBadge } from './UpstreamDivergenceBadge';
+import { UpstreamDivergenceBadge, useUpstreamAgeText } from './UpstreamDivergenceBadge';
 import { showUpstreamCardOnOverview } from '@/lib/works/app-upstream-visibility';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer, type LostAnswer } from '@/lib/lost-answer';
 
 /**
  * APW-02 T30 — the Upstream card (plan §5.2, `plan.md:629-640`; spec §6.1,
@@ -209,13 +212,13 @@ export function upstreamResultLine(sync: AppUpstreamSyncView | null): UpstreamRe
  * schedule is computed (`plan.md:756-762`), and because a relative time for a
  * future instant would drift under the reader's eyes.
  */
-export function formatNextSync(when: string): string {
+export function formatNextSync(when: string, locale: string): string {
     const at = new Date(when);
     if (Number.isNaN(at.getTime())) {
         return when;
     }
 
-    const parts = new Intl.DateTimeFormat('en-GB', {
+    const parts = new Intl.DateTimeFormat(locale, {
         weekday: 'short',
         hour: '2-digit',
         minute: '2-digit',
@@ -224,11 +227,6 @@ export function formatNextSync(when: string): string {
     }).format(at);
 
     return `${parts} UTC`;
-}
-
-/** `{ago}` for `Last synced {ago}` — the same sentence shape as the badge's. */
-export function formatLastSynced(when: string, now: number): string {
-    return formatUpstreamAge(when, now);
 }
 
 /**
@@ -260,6 +258,10 @@ export interface AppUpstreamCardProps {
 
 export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCardProps) {
     const t = useTranslations('dashboard.workDetail.appUpstream');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
+    const upstreamAgeText = useUpstreamAgeText();
+    const locale = useLocale();
     const [state, setState] = useState(initialState);
     const [pending, setPending] = useState(false);
     const [retrying, setRetrying] = useState(false);
@@ -320,18 +322,26 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
         return () => window.clearInterval(interval);
     }, [running, refresh]);
 
+    const showFailure = (result: AppUpstreamActionResult | LostAnswer) => {
+        if (isLostAnswer(result)) {
+            tellLostStart(result.error, () => void refresh());
+            return;
+        }
+        setFailure(result);
+    };
+
     const onSyncNow = async () => {
         setFailure(null);
         setPending(true);
 
         try {
-            const result = await syncUpstreamAction(workId);
+            const result = await answerOf(syncUpstreamAction(workId));
             if (result.success) {
                 // Optimistic **Syncing…** (plan §5.2): the job is queued, so the
                 // button says so before the next poll confirms the run started.
                 setOptimisticRunning(true);
             } else {
-                setFailure(result);
+                showFailure(result);
             }
         } finally {
             setPending(false);
@@ -348,15 +358,17 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
         setReleasing(true);
 
         try {
-            const result = await syncUpstreamAction(workId, {
-                confirmWorkflowChanges: true,
-                workflowHeadSha: headSha,
-            });
+            const result = await answerOf(
+                syncUpstreamAction(workId, {
+                    confirmWorkflowChanges: true,
+                    workflowHeadSha: headSha,
+                }),
+            );
             if (result.success) {
                 setConfirmingRelease(false);
                 setOptimisticRunning(true);
             } else {
-                setFailure(result);
+                showFailure(result);
             }
         } finally {
             setReleasing(false);
@@ -368,11 +380,11 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
         setRetrying(true);
 
         try {
-            const result = await retryUpstreamReadinessAction(workId);
+            const result = await answerOf(retryUpstreamReadinessAction(workId));
             if (result.success) {
                 void refresh();
             } else {
-                setFailure(result);
+                showFailure(result);
             }
         } finally {
             setRetrying(false);
@@ -449,7 +461,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                                     }
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="ml-2 text-primary dark:text-gray-100 hover:underline"
+                                    className="ms-2 text-primary dark:text-gray-100 hover:underline"
                                 >
                                     #{state.readiness.setupPullRequestNumber ?? ''}
                                 </a>
@@ -460,7 +472,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                                 data-testid="app-upstream-readiness-retry"
                                 onClick={onTryAgain}
                                 disabled={retrying}
-                                className="ml-2 font-medium text-primary dark:text-gray-100 underline hover:no-underline disabled:opacity-60"
+                                className="ms-2 font-medium text-primary dark:text-gray-100 underline hover:no-underline disabled:opacity-60"
                             >
                                 {t('readiness.tryAgain')}
                             </button>
@@ -475,12 +487,14 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                         <p>
                             {sync.lastFinishedAt
                                 ? t('lastSynced', {
-                                      ago: formatLastSynced(sync.lastFinishedAt, now),
+                                      ago: upstreamAgeText(sync.lastFinishedAt, now),
                                   })
                                 : t('notSyncedYet')}
                             {sync.nextRunAt && (
-                                <span className="ml-2">
-                                    {t('nextSync', { when: formatNextSync(sync.nextRunAt) })}
+                                <span className="ms-2">
+                                    {t('nextSync', {
+                                        when: formatNextSync(sync.nextRunAt, locale),
+                                    })}
                                 </span>
                             )}
                         </p>
@@ -493,7 +507,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                                         href={safeHttpsUrl(result.pullRequestUrl) ?? undefined}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="ml-2 text-primary dark:text-gray-100 hover:underline"
+                                        className="ms-2 text-primary dark:text-gray-100 hover:underline"
                                     >
                                         #{sync.pullRequest.number}
                                     </a>
@@ -501,7 +515,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                                 {result.taskId && (
                                     <a
                                         href={ROUTES.DASHBOARD_TASK(result.taskId)}
-                                        className="ml-2 text-primary dark:text-gray-100 hover:underline"
+                                        className="ms-2 text-primary dark:text-gray-100 hover:underline"
                                     >
                                         {t('openTheTask')}
                                     </a>
@@ -629,7 +643,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                         className="text-xs text-text-muted dark:text-text-muted-dark"
                     >
                         {t('workflowHold.released', {
-                            ago: formatLastSynced(workflowRelease.releasedAt, now),
+                            ago: upstreamAgeText(workflowRelease.releasedAt, now),
                         })}
                     </p>
                 )}
@@ -645,7 +659,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                               ? t('alreadyRunning')
                               : failure.code === 'sync_limit_reached'
                                 ? t('syncLimitReached', {
-                                      time: retryAt ? formatNextSync(retryAt) : 'later',
+                                      time: retryAt ? formatNextSync(retryAt, locale) : 'later',
                                   })
                                 : failure.code === 'edit_access_required'
                                   ? t('editAccessRequired')

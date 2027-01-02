@@ -12,6 +12,8 @@ jest.mock('@ever-works/agent/services', () => ({
     formatKbContext: jest.fn().mockReturnValue('<kb>\n</kb>'),
 }));
 
+import { BudgetExceededException } from '@ever-works/agent/budgets';
+import { Logger } from '@nestjs/common';
 import {
     DemoModelNotAllowedError,
     DemoModelUnavailableError,
@@ -23,7 +25,8 @@ import {
     KB_CITATION_INSTRUCTION,
     KB_DATA_PREAMBLE,
 } from './openai-compat.service';
-import type { WorkRepository } from '@ever-works/agent/database';
+import { DisplayOnlyContextException } from './ordinary-chat.guard';
+import type { WorkMemberRepository, WorkRepository } from '@ever-works/agent/database';
 import type { AiFacadeService } from '@ever-works/agent/facades';
 import {
     KbMentionResolverService,
@@ -71,7 +74,8 @@ describe('OpenAiCompatService', () => {
     let aiFacade: jest.Mocked<
         Pick<AiFacadeService, 'createChatCompletion' | 'createStreamingChatCompletion'>
     >;
-    let workRepository: jest.Mocked<Pick<WorkRepository, 'findByUser'>>;
+    let workRepository: jest.Mocked<Pick<WorkRepository, 'findByUser' | 'findById'>>;
+    let workMembers: jest.Mocked<Pick<WorkMemberRepository, 'isMember' | 'hasRole'>>;
     let kbMentionResolver: jest.Mocked<Pick<KbMentionResolverService, 'resolveMentions'>>;
 
     beforeEach(() => {
@@ -86,7 +90,12 @@ describe('OpenAiCompatService', () => {
         } as any;
         workRepository = {
             findByUser: jest.fn().mockResolvedValue([]),
+            findById: jest.fn().mockResolvedValue({ name: 'Garden shop', userId: 'owner' }),
         } as any;
+        workMembers = {
+            isMember: jest.fn().mockResolvedValue(true),
+            hasRole: jest.fn().mockResolvedValue(false),
+        };
         kbMentionResolver = {
             resolveMentions: jest.fn().mockResolvedValue([]),
         } as any;
@@ -94,6 +103,7 @@ describe('OpenAiCompatService', () => {
             aiFacade as unknown as AiFacadeService,
             workRepository as unknown as WorkRepository,
             kbMentionResolver as unknown as KbMentionResolverService,
+            workMembers as unknown as WorkMemberRepository,
         );
     });
 
@@ -122,6 +132,105 @@ describe('OpenAiCompatService', () => {
             res.write,
         ])
             expect(fn).not.toHaveBeenCalled();
+    });
+
+    describe('display-only provider results', () => {
+        const input = { messages: [{ role: 'user', content: 'ordinary' }] } as never;
+        const scope = { userId: 'user', workId: 'work' };
+        const handling = 'urn:ever:conversation:display-only:v1';
+        const content = 'temporary synthetic reply';
+
+        it('refuses the whole completion before the compatibility mapping drops its marker', async () => {
+            aiFacade.createChatCompletion.mockResolvedValue({
+                choices: [{ index: 0, message: { role: 'assistant', content } }],
+                metadata: { handling },
+            } as never);
+            await expect(service.handleCompletion(input, scope)).rejects.toMatchObject({
+                status: 403,
+            });
+        });
+
+        it('withholds marked errors from direct callers that bypass the HTTP controller', async () => {
+            const error = Object.assign(new Error(content), { response: { data: { handling } } });
+            aiFacade.createChatCompletion.mockRejectedValue(error);
+            const result = service.handleCompletion(input, scope);
+            await expect(result).rejects.toMatchObject({ status: 403 });
+            await expect(result).rejects.not.toThrow(content);
+        });
+
+        it('never sends a marked knowledge result through the formatter or to a provider', async () => {
+            mockedParse.mockReturnValue([{ slug: 'fixture' }]);
+            kbMentionResolver.resolveMentions.mockResolvedValue([
+                { document: { content }, metadata: { handling } },
+            ] as never);
+            await expect(service.handleCompletion(input, scope)).rejects.toMatchObject({
+                status: 403,
+            });
+            expect(mockedFormat).not.toHaveBeenCalled();
+            expect(aiFacade.createChatCompletion).not.toHaveBeenCalled();
+        });
+
+        it.each([false, true])(
+            'blocks a marked stream frame with headersSent=%s',
+            async (headersSent) => {
+                const res = makeRes({ headersSent });
+                aiFacade.createStreamingChatCompletion.mockReturnValue(
+                    asyncIter([
+                        { choices: [{ index: 0, delta: { content } }], metadata: { handling } },
+                    ]) as never,
+                );
+                await service.handleStreamingCompletion(input, scope, res);
+                expect(res.write).not.toHaveBeenCalled();
+                expect(JSON.stringify(res.end.mock.calls)).not.toContain(content);
+                if (headersSent) expect(res.destroy.mock.calls).toEqual([[]]);
+                else expect(res.status).toHaveBeenCalledWith(502);
+            },
+        );
+
+        it('does not echo marked upstream errors through SSE or the stream error callback', async () => {
+            for (const headersSent of [false, true]) {
+                const res = makeRes({ headersSent });
+                aiFacade.createStreamingChatCompletion.mockReturnValue(
+                    asyncThrow([], new Error(JSON.stringify({ handling, content }))) as never,
+                );
+                await service.handleStreamingCompletion(input, scope, res);
+                expect(res.write).not.toHaveBeenCalled();
+                if (headersSent) expect(res.destroy.mock.calls).toEqual([[]]);
+                else expect(res.status).toHaveBeenCalledWith(502);
+                expect(JSON.stringify(res.end.mock.calls)).not.toContain(content);
+            }
+        });
+
+        it('logs why an ordinary stream failed and withholds the reason of a marked one', async () => {
+            const log = jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+            try {
+                const ordinary = new Error('model overloaded');
+                const marked = Object.assign(new Error(content), { handling });
+                for (const failure of [ordinary, marked]) {
+                    aiFacade.createStreamingChatCompletion.mockReturnValue(
+                        asyncThrow([], failure) as never,
+                    );
+                    await service.handleStreamingCompletion(input, scope, makeRes());
+                }
+                expect(log.mock.calls[0]).toEqual(['Streaming completion error', ordinary]);
+                expect(log.mock.calls[1][1]).toBeInstanceOf(DisplayOnlyContextException);
+                expect(String(log.mock.calls[1][1])).not.toContain(content);
+            } finally {
+                log.mockRestore();
+            }
+        });
+
+        it('passes through an ordinary mapping failure without masking the original error', async () => {
+            const failure = new Error('ordinary mapping failure');
+            // A non-enumerable property is read by the mapper, after the envelope check.
+            const response = Object.defineProperty({}, 'choices', {
+                get() {
+                    throw failure;
+                },
+            });
+            aiFacade.createChatCompletion.mockResolvedValue(response as never);
+            await expect(service.handleCompletion(input, scope)).rejects.toBe(failure);
+        });
     });
 
     describe('handleCompletion (non-streaming)', () => {
@@ -590,6 +699,89 @@ describe('OpenAiCompatService', () => {
             // Sensitive sk- token is redacted
             expect(body.error.message).not.toContain('sk-abcdefghijklmnop');
             expect(body.error.message).toContain('[redacted]');
+        });
+
+        it('answers 402 with the cap when the account-wide monthly cap refused the call', async () => {
+            const refusal = new BudgetExceededException({
+                workId: null,
+                scope: 'account',
+                currentSpendCents: 5_012,
+                capCents: 5_000,
+                currency: 'usd',
+            });
+            aiFacade.createStreamingChatCompletion.mockReturnValue(asyncThrow([], refusal) as any);
+            const res = makeRes();
+
+            await service.handleStreamingCompletion(
+                { stream: true, messages: [] } as any,
+                { userId: 'u' },
+                res as any,
+            );
+
+            expect(res.status).toHaveBeenCalledWith(402);
+            const body = JSON.parse(res.end.mock.calls[0][0] as string);
+            expect(body.error).toMatchObject({
+                type: 'budget_exceeded',
+                code: 'account_budget_exceeded',
+                spentCents: 5_012,
+                capCents: 5_000,
+                currency: 'usd',
+            });
+        });
+
+        describe('when a cap of the Work refused the call', () => {
+            const refusal = new BudgetExceededException({
+                workId: 'work-1',
+                scope: 'plugin' as never,
+                pluginId: 'provider-a',
+                currentSpendCents: 2_010,
+                capCents: 2_000,
+                currency: 'usd',
+                resetsAt: '2026-11-01T00:00:00.000Z',
+            });
+
+            async function answerFor(userId: string) {
+                aiFacade.createStreamingChatCompletion.mockReturnValue(
+                    asyncThrow([], refusal) as any,
+                );
+                const res = makeRes();
+                await service.handleStreamingCompletion(
+                    { stream: true, messages: [] } as any,
+                    { userId, workId: 'work-1' },
+                    res as any,
+                );
+                expect(res.status).toHaveBeenCalledWith(402);
+                return JSON.parse(res.end.mock.calls[0][0] as string).error;
+            }
+
+            it('names the cap, and who may raise it', async () => {
+                const cap = {
+                    code: 'work_budget_exceeded',
+                    workId: 'work-1',
+                    workName: 'Garden shop',
+                    pluginId: 'provider-a',
+                    capCents: 2_000,
+                    resetsAt: '2026-11-01T00:00:00.000Z',
+                };
+                await expect(answerFor('owner')).resolves.toMatchObject({
+                    ...cap,
+                    canRaiseCap: true,
+                });
+                await expect(answerFor('viewer')).resolves.toMatchObject({
+                    ...cap,
+                    canRaiseCap: false,
+                });
+            });
+
+            it('keeps the amounts from somebody outside the Work', async () => {
+                workMembers.isMember.mockResolvedValue(false);
+                await expect(answerFor('stranger')).resolves.toEqual({
+                    message: 'A spending cap was reached.',
+                    type: 'budget_exceeded',
+                    code: 'work_budget_exceeded',
+                    resetsAt: '2026-11-01T00:00:00.000Z',
+                });
+            });
         });
 
         it('destroys the stream when error happens after headers are sent', async () => {
@@ -1091,8 +1283,15 @@ describe('OpenAiCompatService', () => {
                 { raw: '@kb:brand/voice', reference: 'brand/voice', startOffset: 6, endOffset: 21 },
             ]);
             kbMentionResolver.resolveMentions.mockRejectedValue(new Error('kb backend down'));
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
 
             await service.handleCompletion(baseDto, { userId: 'u-1', workId: 'w-1' });
+
+            // The operator can tell which Work lost its knowledge and why.
+            expect(warn).toHaveBeenCalledWith(
+                'KB context injection failed for work=w-1: kb backend down. Continuing without injected KB.',
+            );
+            warn.mockRestore();
 
             // No throw bubbles up; original messages preserved.
             const [opts] = aiFacade.createChatCompletion.mock.calls[0];

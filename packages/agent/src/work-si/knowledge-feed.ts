@@ -20,7 +20,10 @@ async function mergeRetained(
     // Read retained metadata AFTER the outbox. Purge writes floors before
     // removal, so a concurrent reader sees the event or the retained floor.
     const keys = new Map(
-        rows.map((row) => [knowledgeKey(binding.tenantId, binding.organizationId, row.id), row.id]),
+        rows.map((row) => [
+            knowledgeKey(binding.tenantId, binding.organizationId, row.id),
+            row.id.toLowerCase(),
+        ]),
     );
     const retained = await db
         .getRepository(DomainEventKnowledgeFloor)
@@ -50,10 +53,13 @@ async function watermarks(db: DataSource, binding: Binding, rows: KnowledgeRow[]
     // Personal Works have no organization event stream. The live document
     // and its explicit grant remain authoritative in every mode.
     if (!binding.organizationId || !rows.length) return result;
+    // Outbox IDs are text. Combine all spellings of a document UUID before
+    // taking either maximum, just as grants and retained floors do.
+    const document = 'LOWER(evt.aggregateId)';
     const query = db
         .getRepository<DomainEvent>('DomainEvent')
         .createQueryBuilder('evt')
-        .select('evt.aggregateId', 'document')
+        .select(document, 'document')
         .addSelect('MAX(evt.aggregateVersion)', 'latest')
         .addSelect(
             'MAX(CASE WHEN evt.type IN (:...withdrawals) OR evt.visibility = :privateVisibility THEN evt.aggregateVersion ELSE 0 END)',
@@ -61,12 +67,12 @@ async function watermarks(db: DataSource, binding: Binding, rows: KnowledgeRow[]
         )
         .where('evt.aggregateType = :kind', { kind: 'kb_document' })
         .andWhere('evt.organizationId = :org', { org: binding.organizationId })
-        .andWhere('evt.aggregateId IN (:...ids)', { ids: rows.map((row) => row.id) })
+        .andWhere(`${document} IN (:...ids)`, { ids: rows.map((row) => row.id.toLowerCase()) })
         .setParameters({
             withdrawals: KB_WITHDRAWALS,
             privateVisibility: 'private',
         })
-        .groupBy('evt.aggregateId');
+        .groupBy(document);
     if (binding.tenantId == null) query.andWhere('evt.tenantId IS NULL');
     else query.andWhere('evt.tenantId = :tenant', { tenant: binding.tenantId });
     for (const mark of await query.getRawMany<Watermark>()) result.set(mark.document, mark);
@@ -81,7 +87,7 @@ export async function replayKnowledge(db: DataSource, binding: Binding, rows: Kn
     return publicSummaries(binding, rows).flatMap((summary) => {
         const grant = grants.get(summary.slug)!;
         const row = documents.get(grant.documentId.toLowerCase())!;
-        const event = latest.get(row.id);
+        const event = latest.get(row.id.toLowerCase());
         // Current live state is mandatory. A newer event or a same-version
         // tombstone is a veto, never an alternate source of publishable text.
         if (event && !(Number(event.latest) <= row.version && Number(event.denied) < row.version))

@@ -57,7 +57,7 @@ describe('handleCliError', () => {
         handleCliError({ response: { status: 401 }, message: 'unauthorized' });
         expect(logSpy).toHaveBeenCalledTimes(2);
         expect(logSpy.mock.calls[0][0]).toContain('Authentication failed');
-        expect(logSpy.mock.calls[1][0]).toContain('ever-works auth login');
+        expect(logSpy.mock.calls[1][0]).toContain('works auth login');
     });
 
     it('emits the work-not-found hint on 404 when message contains "work"', () => {

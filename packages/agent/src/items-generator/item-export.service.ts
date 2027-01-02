@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import Papa from 'papaparse';
 import { format as formatDate } from 'date-fns';
 import type { ItemData, Tag, Brand } from '@ever-works/contracts';
-import { ALL_IMPORT_FIELDS, type ImportFieldName, serializeArrayCell } from './column-mapping';
+import { type ImportFieldName, importFieldsOf, serializeArrayCell } from './column-mapping';
 import type { ExportFormat, ExportPayload } from './item-import-export.types';
 // `exceljs` loads lazily — see `lazy-office-libs.ts` for why.
 import { loadExcelJs } from '../utils/lazy-office-libs';
@@ -25,6 +25,7 @@ const SAMPLE_ROWS: ReadonlyArray<Record<ImportFieldName, string>> = [
         brand: '',
         brand_logo_url: '',
         images: '',
+        price: '$24.00',
     },
     {
         name: 'Another Tool',
@@ -39,6 +40,7 @@ const SAMPLE_ROWS: ReadonlyArray<Record<ImportFieldName, string>> = [
         brand: 'Another Inc.',
         brand_logo_url: 'https://another.example.com/logo.png',
         images: 'https://another.example.com/screen1.png;https://another.example.com/screen2.png',
+        price: 'Price on request',
     },
 ];
 
@@ -59,19 +61,24 @@ export class ItemExportService {
     /**
      * Top-level dispatcher. Returns serialised bytes + the matching
      * content type so the controller can plug it straight into the
-     * response.
+     * response. The kind of the Work decides the columns.
      */
-    async exportItems(items: readonly ItemData[], format: ExportFormat): Promise<ExportPayload> {
+    async exportItems(
+        items: readonly ItemData[],
+        format: ExportFormat,
+        kind?: string | null,
+    ): Promise<ExportPayload> {
+        const fields = importFieldsOf(kind);
         const rows = items.map((item) => this.flattenItem(item));
         if (format === 'csv') {
             return {
-                data: this.serializeCSV(rows),
+                data: this.serializeCSV(rows, fields),
                 contentType: CSV_CONTENT_TYPE,
                 filename: this.buildFilename('items', 'csv'),
             };
         }
         return {
-            data: await this.serializeXLSX(rows),
+            data: await this.serializeXLSX(rows, fields),
             contentType: XLSX_CONTENT_TYPE,
             filename: this.buildFilename('items', 'xlsx'),
         };
@@ -81,17 +88,18 @@ export class ItemExportService {
      * Generates a blank import template (headers + 2 example rows) for
      * the user to fill in. Used by the import wizard in Phase 2.
      */
-    async generateSample(format: ExportFormat): Promise<ExportPayload> {
+    async generateSample(format: ExportFormat, kind?: string | null): Promise<ExportPayload> {
+        const fields = importFieldsOf(kind);
         const rows = SAMPLE_ROWS.map((row) => ({ ...row }));
         if (format === 'csv') {
             return {
-                data: this.serializeCSV(rows),
+                data: this.serializeCSV(rows, fields),
                 contentType: CSV_CONTENT_TYPE,
                 filename: 'items-import-template.csv',
             };
         }
         return {
-            data: await this.serializeXLSX(rows),
+            data: await this.serializeXLSX(rows, fields),
             contentType: XLSX_CONTENT_TYPE,
             filename: 'items-import-template.xlsx',
         };
@@ -107,11 +115,14 @@ export class ItemExportService {
         return `${slugOrPrefix}-export-${date}.${format}`;
     }
 
-    private serializeCSV(rows: ReadonlyArray<Record<ImportFieldName, string>>): string {
+    private serializeCSV(
+        rows: ReadonlyArray<Record<ImportFieldName, string>>,
+        fields: readonly ImportFieldName[],
+    ): string {
         return Papa.unparse(
             {
-                fields: ALL_IMPORT_FIELDS as unknown as string[],
-                data: rows.map((row) => ALL_IMPORT_FIELDS.map((field) => row[field] ?? '')),
+                fields: [...fields],
+                data: rows.map((row) => fields.map((field) => row[field] ?? '')),
             },
             { quotes: true, newline: '\r\n' },
         );
@@ -119,13 +130,14 @@ export class ItemExportService {
 
     private async serializeXLSX(
         rows: ReadonlyArray<Record<ImportFieldName, string>>,
+        fields: readonly ImportFieldName[],
     ): Promise<Buffer> {
         const { Workbook } = await loadExcelJs();
         const workbook = new Workbook();
         workbook.creator = 'Ever Works';
         workbook.created = new Date();
         const sheet = workbook.addWorksheet('Items');
-        sheet.columns = ALL_IMPORT_FIELDS.map((field) => ({
+        sheet.columns = fields.map((field) => ({
             header: field,
             key: field,
             width: 24,
@@ -163,6 +175,7 @@ export class ItemExportService {
             brand,
             brand_logo_url: brandLogo,
             images: serializeArrayCell(images),
+            price: String(item.price ?? ''),
         };
     }
 }

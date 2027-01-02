@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ClipboardPaste } from 'lucide-react';
 import {
     FLEET_CLIP_MAX_BYTES,
@@ -53,6 +53,7 @@ export function DesktopPastePanel({
     controlling: boolean;
 }) {
     const t = useTranslations('fleet.desktop.paste');
+    const locale = useLocale();
     const [available, setAvailable] = useState(false);
     const [allowed, setAllowed] = useState(false);
     const [open, setOpen] = useState(false);
@@ -168,7 +169,10 @@ export function DesktopPastePanel({
                         }
                         const result = body as FleetClipPasteResult;
                         setNotice(
-                            t('pasted', { size: formatFileBytes(result.bytes), node: nodeName }),
+                            t('pasted', {
+                                size: formatFileBytes(result.bytes, locale),
+                                node: nodeName,
+                            }),
                         );
                         setOpen(false);
                         return null;
@@ -190,6 +194,7 @@ export function DesktopPasteDialog({
     onPaste(text: string): Promise<string | null>;
 }) {
     const t = useTranslations('fleet.desktop.paste');
+    const locale = useLocale();
     const [text, setText] = useState('');
     const [error, setError] = useState<string | null>(null);
     const [pending, setPending] = useState(false);
@@ -237,8 +242,8 @@ export function DesktopPasteDialog({
                         }
                     >
                         {t('size', {
-                            size: formatFileBytes(bytes),
-                            cap: formatFileBytes(FLEET_CLIP_MAX_BYTES),
+                            size: formatFileBytes(bytes, locale),
+                            cap: formatFileBytes(FLEET_CLIP_MAX_BYTES, locale),
                         })}
                     </span>
                     <button

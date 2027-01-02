@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Copy, ExternalLink } from 'lucide-react';
+import { Copy, ExternalLink, Wrench } from 'lucide-react';
 import {
     APP_BUILD_FAILURE_CLASSES,
     type AppBuildDetail,
@@ -26,6 +26,9 @@ import {
     formatAppBuildDuration,
     shortSha,
 } from '@/lib/works/app-builds.shared';
+import { composeAppBuildFixRequest } from '@/lib/works/app-build-fix-request';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
+import { APP_CHANGE_REQUEST_MAX, RequestChangeDialog } from '../RequestChangeDialog';
 import { AppBuildStatusChip } from './AppBuildStatusChip';
 import { AppBuildBlockedNotice } from './AppBuildBlockedNotice';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
@@ -46,6 +49,8 @@ export interface AppBuildDrawerProps {
     canEdit: boolean;
     workflowPullRequestUrl?: string | null;
     repositoryFullName?: string | null;
+    /** The operator has switched new App Work changes off, so no agent can be asked. */
+    changesPaused?: boolean;
     /** Start a Build — of `commitSha` for **Rebuild this commit**, of the branch head otherwise. */
     onRebuild?: (commitSha?: string) => void;
 }
@@ -65,10 +70,12 @@ export function AppBuildFailurePanel({
     failureClass,
     failureDetail,
     excerpt,
+    children,
 }: {
     failureClass: AppBuildFailureClass;
     failureDetail: Record<string, unknown> | null | undefined;
     excerpt?: readonly string[];
+    children?: ReactNode;
 }) {
     const t = useTranslations('dashboard.workDetail.builds.failure');
     const params = appBuildMessageParams(failureDetail ?? undefined);
@@ -93,7 +100,69 @@ export function AppBuildFailurePanel({
                     </pre>
                 </div>
             )}
+            {children}
         </section>
+    );
+}
+
+/** Characters of the request left free for what the person wants to add to the prefilled text. */
+const FIX_REQUEST_ROOM = 400;
+
+/**
+ * **Ask an agent to fix this** (spec §6.3): **Request a change**, filled in with what this panel
+ * says, so the agent reads the words the member read. The person edits and sends it.
+ */
+export function AppBuildFixRequest({
+    workId,
+    build,
+    failureClass,
+    loading,
+}: {
+    workId: string;
+    build: AppBuildSummary & Partial<AppBuildDetail>;
+    failureClass: AppBuildFailureClass;
+    /** The log lines and the values of the failure are still on their way. */
+    loading: boolean;
+}) {
+    const t = useTranslations('dashboard.workDetail.builds');
+    const params = appBuildMessageParams(build.failureDetail ?? undefined);
+    const logsUrl = safeHttpsUrl(build.logsUrl);
+    const facts = [
+        t('fixRequest.intro', { number: build.number }),
+        t('fixRequest.problem', { title: t(`failure.${failureClass}.title`, params) }),
+        t('fixRequest.suggestion', {
+            suggestion: t(`failure.${failureClass}.suggestion`, params),
+        }),
+        t('fixRequest.commit', { sha: build.commitSha, branch: build.branch }),
+    ];
+    if (logsUrl) facts.push(t('fixRequest.logs', { url: logsUrl }));
+
+    const text = composeAppBuildFixRequest({
+        facts,
+        logNote: t('fixRequest.logNote'),
+        excerpt: build.failureExcerpt,
+        maxLength: APP_CHANGE_REQUEST_MAX - FIX_REQUEST_ROOM,
+    });
+
+    return (
+        <RequestChangeDialog
+            workId={workId}
+            initialText={text}
+            renderTrigger={(open) => (
+                <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    className="mt-3"
+                    onClick={open}
+                    disabled={loading}
+                    data-testid="app-build-ask-agent"
+                >
+                    <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t('failure.askAgent')}
+                </Button>
+            )}
+        />
     );
 }
 
@@ -113,9 +182,11 @@ export function AppBuildDrawer({
     canEdit,
     workflowPullRequestUrl,
     repositoryFullName,
+    changesPaused = false,
     onRebuild,
 }: AppBuildDrawerProps) {
     const t = useTranslations('dashboard.workDetail.builds');
+    const unitText = useDurationUnitText();
     const [detail, setDetail] = useState<AppBuildDetail | null>(null);
     const [loading, setLoading] = useState(false);
     const [loadFailed, setLoadFailed] = useState(false);
@@ -194,6 +265,7 @@ export function AppBuildDrawer({
         ? t(`trigger.${appBuildTriggerKey(view.trigger)}`, { number: view.pullRequestNumber ?? '' })
         : '';
     const failureClass = view && isFailureClass(view.failureClass) ? view.failureClass : null;
+    const canAskAgent = canEdit && !changesPaused;
 
     return (
         <Dialog open={Boolean(build)} onOpenChange={(open) => !open && onClose()}>
@@ -242,7 +314,17 @@ export function AppBuildDrawer({
                                     failureClass={failureClass}
                                     failureDetail={view.failureDetail}
                                     excerpt={view.failureExcerpt}
-                                />
+                                >
+                                    {canAskAgent && (
+                                        <AppBuildFixRequest
+                                            key={view.id}
+                                            workId={workId}
+                                            build={view}
+                                            failureClass={failureClass}
+                                            loading={loading}
+                                        />
+                                    )}
+                                </AppBuildFailurePanel>
                             </div>
                         )}
 
@@ -267,7 +349,7 @@ export function AppBuildDrawer({
                                 <Row label={t('detail.runner')}>{view.runnerLabel}</Row>
                             )}
                             <Row label={t('detail.duration')}>
-                                {formatAppBuildDuration(view.durationSeconds) ||
+                                {formatAppBuildDuration(view.durationSeconds, unitText) ||
                                     t('detail.notAvailable')}
                             </Row>
                             {imageReference && (

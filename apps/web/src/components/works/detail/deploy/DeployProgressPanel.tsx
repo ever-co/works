@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { CheckCircle2, AlertCircle, Loader2, ExternalLink, Clock } from 'lucide-react';
 
@@ -66,39 +67,32 @@ function safeExternalUrl(raw: string | undefined | null): string | undefined {
  *   - "retry imagePullSecret" button when the pod is `ImagePullBackOff`.
  *   - tailing `kubectl logs` of the deployed pod.
  */
-// Inline state labels keep this MVP self-contained — these strings are
-// the canonical deployment-state enum names plus a short user-facing
-// description. They live here (not in i18n catalogs) so adding a new
-// state on the platform side doesn't require touching 20 locale files.
-const STATE_LABELS: Record<string, { title: string; message: string }> = {
-    INITIALIZING: {
-        title: 'Initializing deploy',
-        message: 'Setting up your deploy environment.',
-    },
-    QUEUED: {
-        title: 'Queued',
-        message: 'Waiting for the deploy workflow runner to pick up the job.',
-    },
-    BUILDING: {
-        title: 'Building',
-        message: 'Building your container image and pushing to the registry.',
-    },
-    READY: { title: 'Deployed successfully', message: 'Your website is live.' },
-    ERROR: {
-        title: 'Deploy failed',
-        message:
-            'The deploy workflow finished with an error. Check the GitHub Actions logs on the website repository for details.',
-    },
-    CANCELED: { title: 'Deploy canceled', message: 'The deploy was canceled.' },
-    TIMEOUT: {
-        title: 'Deploy timed out',
-        message: 'The deploy took too long to finish. The cluster may still be rolling out.',
-    },
-    UNKNOWN: { title: 'Status unknown', message: 'No recent deploy activity yet.' },
-};
+/** The states the panel has texts for, by the name of their texts. */
+const STATE_TEXTS = {
+    INITIALIZING: 'initializing',
+    QUEUED: 'queued',
+    BUILDING: 'building',
+    READY: 'ready',
+    ERROR: 'error',
+    CANCELED: 'canceled',
+    TIMEOUT: 'timeout',
+    UNKNOWN: 'unknown',
+} as const;
+
+type KnownState = keyof typeof STATE_TEXTS;
+
+function isKnownState(state: string): state is KnownState {
+    return Object.hasOwn(STATE_TEXTS, state);
+}
+
+function stateTextName(state: string): (typeof STATE_TEXTS)[KnownState] {
+    if (isKnownState(state)) return STATE_TEXTS[state];
+    return STATE_TEXTS.UNKNOWN;
+}
 
 export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanelProps) {
     const t = useTranslations('dashboard.workDetail.deploy.progress');
+    const unitText = useDurationUnitText();
     const [status, setStatus] = useState<DeployStatus | null>(null);
     const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const [elapsedSeconds, setElapsedSeconds] = useState<number | null>(null);
@@ -174,6 +168,7 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
     }
 
     const stateKey = (status.deploymentState ?? 'UNKNOWN').toUpperCase();
+    const stateText = stateTextName(stateKey);
     const isReady = stateKey === 'READY';
     const isError = stateKey === 'ERROR' || stateKey === 'TIMEOUT';
     const isCanceled = stateKey === 'CANCELED';
@@ -188,15 +183,15 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
                 <div
                     className={cn(
                         'shrink-0 w-10 h-10 rounded-full flex items-center justify-center',
-                        isReady && 'bg-success/10 dark:bg-success-dark/10',
-                        isError && 'bg-error/10 dark:bg-error-dark/10',
+                        isReady && 'bg-success/10',
+                        isError && 'bg-danger/10',
                         isInFlight && 'bg-primary/10 dark:bg-primary-dark/10',
                         (isCanceled || stateKey === 'UNKNOWN') &&
                             'bg-surface-secondary dark:bg-surface-secondary-dark',
                     )}
                 >
                     {isReady && <CheckCircle2 className="w-5 h-5 text-success" />}
-                    {isError && <AlertCircle className="w-5 h-5 text-error" />}
+                    {isError && <AlertCircle className="w-5 h-5 text-danger" />}
                     {isInFlight && <Loader2 className="w-5 h-5 animate-spin text-primary" />}
                     {(isCanceled || stateKey === 'UNKNOWN') && (
                         <Clock className="w-5 h-5 text-text-muted dark:text-text-muted-dark" />
@@ -206,29 +201,29 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="text-sm font-semibold text-text dark:text-text-dark">
-                            {(STATE_LABELS[stateKey] || STATE_LABELS.UNKNOWN).title}
+                            {t(`states.${stateText}.title`)}
                         </h3>
                         <span
                             className={cn(
                                 'text-xs px-2 py-0.5 rounded-full font-medium',
                                 isReady && 'bg-success/10 text-success',
-                                isError && 'bg-error/10 text-error',
+                                isError && 'bg-danger/10 text-danger',
                                 isInFlight && 'bg-primary/10 text-primary',
                                 (isCanceled || stateKey === 'UNKNOWN') &&
-                                    'bg-surface-secondary text-text-muted',
+                                    'bg-surface-secondary text-text-muted dark:bg-surface-secondary-dark',
                             )}
                         >
                             {stateKey}
                         </span>
                         {displayedElapsedSeconds !== null && isInFlight && (
                             <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                                {formatElapsed(displayedElapsedSeconds)}
+                                {formatElapsed(displayedElapsedSeconds, unitText)}
                             </span>
                         )}
                     </div>
 
                     <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-1">
-                        {(STATE_LABELS[stateKey] || STATE_LABELS.UNKNOWN).message}
+                        {t(`states.${stateText}.message`)}
                     </p>
 
                     {isReady && safeWebsite && (
@@ -248,9 +243,9 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
     );
 }
 
-function formatElapsed(seconds: number) {
-    if (seconds < 60) return `${seconds}s`;
+function formatElapsed(seconds: number, unitText: DurationUnitText) {
+    if (seconds < 60) return unitText(seconds, 'second');
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${mins}m ${secs}s`;
+    return `${unitText(mins, 'minute')} ${unitText(secs, 'second')}`;
 }

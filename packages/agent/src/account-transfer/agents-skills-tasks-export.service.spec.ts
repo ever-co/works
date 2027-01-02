@@ -1,7 +1,12 @@
 import { AgentsSkillsTasksExportService } from './agents-skills-tasks-export.service';
+import { ExportUnreadParts } from './export-unread-parts';
+import { restoredCommentBody } from './restored-task';
 
 function makeSvc(over: any = {}) {
-    const agents = { findByUserIdScoped: jest.fn().mockResolvedValue({ rows: [], total: 0 }) };
+    const agents = {
+        findByUserIdScoped: jest.fn().mockResolvedValue({ rows: [], total: 0 }),
+        findById: jest.fn().mockResolvedValue(null),
+    };
     const agentExport = { exportOne: jest.fn() };
     const skills = { findByUserIdFiltered: jest.fn().mockResolvedValue({ rows: [], total: 0 }) };
     const bindings = { findBySkillId: jest.fn().mockResolvedValue([]) };
@@ -9,8 +14,12 @@ function makeSvc(over: any = {}) {
     const assignees = { findByTaskId: jest.fn().mockResolvedValue([]) };
     const reviewers = { findByTaskId: jest.fn().mockResolvedValue([]) };
     const approvers = { findByTaskId: jest.fn().mockResolvedValue([]) };
-    const chat = { findByTaskId: jest.fn().mockResolvedValue([]) };
+    const chat = {
+        findNewestByTaskId: jest.fn().mockResolvedValue([]),
+        countByTaskId: jest.fn().mockResolvedValue(0),
+    };
     const skillFiles = { findBySkillId: jest.fn().mockResolvedValue([]) };
+    const users = { findById: jest.fn().mockResolvedValue(null) };
     const deps = {
         agents,
         agentExport,
@@ -22,6 +31,7 @@ function makeSvc(over: any = {}) {
         approvers,
         chat,
         skillFiles,
+        users,
         ...over,
     };
     const svc = new AgentsSkillsTasksExportService(
@@ -35,6 +45,7 @@ function makeSvc(over: any = {}) {
         deps.approvers,
         deps.chat,
         deps.skillFiles,
+        deps.users,
     );
     return { svc, ...deps };
 }
@@ -163,6 +174,28 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
             },
         ]);
         expect(skillFiles.findBySkillId).toHaveBeenCalledWith('s1', 'u1');
+    });
+
+    it('marks a Skill nobody accepted yet and leaves out one that is still being written', async () => {
+        const { svc, skills } = makeSvc();
+        const row = { id: 's1', ownerType: 'tenant', slug: 'refunds', title: 'Refunds' };
+        const written = { ...row, contentHash: 'abc', reviewState: 'proposed' };
+        const accepted = { ...row, id: 's2', slug: 'cron', contentHash: 'def', reviewState: null };
+        const empty = {
+            ...row,
+            id: 's3',
+            contentHash: 'draft:writing:1:ab',
+            reviewState: 'proposed',
+        };
+        skills.findByUserIdFiltered.mockResolvedValueOnce({
+            rows: [written, accepted, empty],
+            total: 3,
+        });
+        const tail = await svc.exportTail('u1', { includeSkills: true });
+        expect(tail.skills!.map(({ slug, awaitsReview }) => [slug, awaitsReview])).toEqual([
+            ['refunds', true],
+            ['cron', undefined],
+        ]);
     });
 
     it('exports skills without files/invocationSlug as null/[] (older rows)', async () => {
@@ -402,7 +435,7 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
             ],
             total: 1,
         });
-        chat.findByTaskId.mockResolvedValue([
+        chat.findNewestByTaskId.mockResolvedValue([
             {
                 authorType: 'user',
                 authorId: 'u1',
@@ -414,5 +447,207 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
         expect(noChat.tasks?.[0].chat).toBeUndefined();
         const withChat = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
         expect(withChat.tasks?.[0].chat).toHaveLength(1);
+        expect(withChat.tasks?.[0].chatMessagesLeftOut).toBeUndefined();
+        expect(chat.countByTaskId).not.toHaveBeenCalled();
+    });
+
+    it('writes the newest 500 messages of a long chat and how many older ones it left out', async () => {
+        const { svc, tasks, chat } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        chat.findNewestByTaskId.mockResolvedValue(messagesOfDecember(500));
+        chat.countByTaskId.mockResolvedValue(742);
+
+        const tail = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
+
+        expect(chat.findNewestByTaskId).toHaveBeenCalledWith('t-long', 500);
+        const exported = tail.tasks?.[0];
+        expect(exported?.chat).toHaveLength(500);
+        expect(exported?.chat?.[0].body).toBe('Message 1');
+        expect(exported?.chat?.[499].body).toBe('Message 500');
+        expect(exported?.chatMessagesLeftOut).toBe(242);
+    });
+
+    it("names each message's author as the app shows them, never by an e-mail address", async () => {
+        const { svc, tasks, chat, users, agents } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        const at = new Date('2026-12-02T10:00:00.000Z');
+        chat.findNewestByTaskId.mockResolvedValue([
+            { authorType: 'user', authorId: 'u-lena', body: 'Room booked', createdAt: at },
+            { authorType: 'agent', authorId: 'a-scout', body: 'Agenda drafted', createdAt: at },
+            { authorType: 'user', authorId: 'u-omar', body: 'Thanks', createdAt: at },
+            { authorType: 'system', authorId: null, body: 'Status changed', createdAt: at },
+            { authorType: 'user', authorId: 'u-lena', body: 'See you there', createdAt: at },
+        ]);
+        users.findById.mockImplementation(async (id: string) => {
+            if (id === 'u-lena') return { displayName: 'Lena Hart', username: 'lena.hart' };
+            if (id === 'u-omar') return { displayName: null, username: 'omar@example.com' };
+            return null;
+        });
+        agents.findById.mockResolvedValue({ name: 'Scout' });
+
+        const tail = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
+
+        const names = tail.tasks?.[0].chat?.map((message) => message.authorName);
+        expect(names).toEqual(['Lena Hart', 'Scout', undefined, undefined, 'Lena Hart']);
+        expect(tail.tasks?.[0].chat?.[2]).not.toHaveProperty('authorName');
+        expect(users.findById).toHaveBeenCalledTimes(2);
+    });
+
+    it('writes the names of the files of a message that was sent without a text', async () => {
+        const { svc, tasks, chat } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        const [sent] = messagesOfDecember(1);
+        const attachments = [
+            { uploadId: 'upload-1', filename: 'prices.pdf' },
+            { uploadId: 'upload-2', filename: 'old page.png' },
+        ];
+        chat.findNewestByTaskId.mockResolvedValue([{ ...sent, body: '', attachments }]);
+
+        const tail = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
+
+        const message = tail.tasks?.[0].chat?.[0];
+        expect(message?.body).toBe('prices.pdf, old page.png');
+        expect(message && restoredCommentBody(message)).toBe('prices.pdf, old page.png');
+    });
+
+    it('names each part it could not read and still exports the rest', async () => {
+        const { svc, tasks, chat, assignees, skills, bindings } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        assignees.findByTaskId.mockRejectedValue(new Error('connection lost'));
+        chat.findNewestByTaskId.mockRejectedValue(new Error('connection lost'));
+        skills.findByUserIdFiltered.mockResolvedValue({
+            rows: [{ id: 's1', slug: 'weekly-digest', ownerType: 'tenant', frontmatter: {} }],
+            total: 1,
+        });
+        bindings.findBySkillId.mockRejectedValue(new Error('connection lost'));
+        const unread = new ExportUnreadParts();
+
+        const tail = await svc.exportTail(
+            'u1',
+            { includeSkills: true, includeTasks: true, includeTaskChat: true },
+            unread,
+        );
+
+        expect(tail.tasks?.[0].slug).toBe('T-7');
+        expect(tail.tasks?.[0].chat).toEqual([]);
+        expect(tail.skills?.[0].bindings).toEqual([]);
+        expect(unread.lines).toEqual([
+            'Skill weekly-digest: exported without its bindings, which could not be read',
+            'Task T-7: exported without its assignees, which could not be read',
+            'Task T-7: exported without its chat messages, which could not be read',
+        ]);
+    });
+
+    it('names a list it could not read and the count of older chat messages', async () => {
+        const { svc, tasks, chat, agents } = makeSvc();
+        agents.findByUserIdScoped.mockRejectedValue(new Error('connection lost'));
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        chat.findNewestByTaskId.mockResolvedValue(messagesOfDecember(500));
+        chat.countByTaskId.mockRejectedValue(new Error('connection lost'));
+        const unread = new ExportUnreadParts();
+
+        const tail = await svc.exportTail(
+            'u1',
+            { includeAgents: true, includeTasks: true, includeTaskChat: true },
+            unread,
+        );
+
+        expect(tail.agents).toEqual([]);
+        expect(tail.tasks?.[0].chat).toHaveLength(500);
+        expect(unread.lines).toEqual([
+            'Agents: none exported, because their list could not be read',
+            'Task T-7: exported without the number of older chat messages it left out, which could not be read',
+        ]);
+    });
+
+    it('gives each Task and Skill part it could not read its place in the file', async () => {
+        const { svc, tasks, chat, reviewers, approvers, skills, skillFiles } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        reviewers.findByTaskId.mockRejectedValue(new Error('connection lost'));
+        approvers.findByTaskId.mockRejectedValue(new Error('connection lost'));
+        chat.findNewestByTaskId.mockResolvedValue(messagesOfDecember(500));
+        chat.countByTaskId.mockRejectedValue(new Error('connection lost'));
+        skills.findByUserIdFiltered.mockResolvedValue({
+            rows: [{ id: 's1', slug: 'weekly-digest', ownerType: 'tenant', frontmatter: {} }],
+            total: 1,
+        });
+        skillFiles.findBySkillId.mockRejectedValue(new Error('connection lost'));
+        const unread = new ExportUnreadParts();
+
+        await svc.exportTail(
+            'u1',
+            { includeSkills: true, includeTasks: true, includeTaskChat: true },
+            unread,
+        );
+
+        expect(unread.places).toEqual([
+            { section: 'skills', slug: 'weekly-digest', field: 'files' },
+            { section: 'tasks', slug: 'T-7', field: 'reviewers' },
+            { section: 'tasks', slug: 'T-7', field: 'approvers' },
+            { section: 'tasks', slug: 'T-7', field: 'chatMessagesLeftOut' },
+        ]);
+    });
+
+    it('names nothing when every read works', async () => {
+        const { svc, tasks } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        const unread = new ExportUnreadParts();
+
+        await svc.exportTail(
+            'u1',
+            { includeAgents: true, includeTasks: true, includeTaskChat: true },
+            unread,
+        );
+
+        expect(unread.lines).toEqual([]);
+    });
+
+    it('writes no left-out count when a chat of exactly 500 messages fits', async () => {
+        const { svc, tasks, chat } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        chat.findNewestByTaskId.mockResolvedValue(messagesOfDecember(500));
+        chat.countByTaskId.mockResolvedValue(500);
+
+        const tail = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
+
+        expect(tail.tasks?.[0].chat).toHaveLength(500);
+        expect(tail.tasks?.[0].chatMessagesLeftOut).toBeUndefined();
     });
 });
+
+function chattyTask() {
+    return {
+        id: 't-long',
+        slug: 'T-7',
+        title: 'Plan the spring fair',
+        description: null,
+        status: 'in_progress',
+        priority: 'p2',
+        labels: null,
+        missionId: null,
+        ideaId: null,
+        workId: null,
+        parentTaskId: null,
+        isRecurring: false,
+        recurrenceRule: null,
+        recurrenceTimezone: null,
+        recurrenceEndsAt: null,
+        recurrenceMaxOccurrences: null,
+        parentRecurringTaskId: null,
+        requireAllApprovers: true,
+        createdAt: new Date('2026-11-01T08:00:00.000Z'),
+        startedAt: null,
+        completedAt: null,
+    };
+}
+
+/** `count` messages, oldest first, as the repository gives them. */
+function messagesOfDecember(count: number) {
+    const start = Date.parse('2026-12-01T08:00:00.000Z');
+    return Array.from({ length: count }, (_, index) => ({
+        authorType: 'user',
+        authorId: 'u1',
+        body: `Message ${index + 1}`,
+        createdAt: new Date(start + index * 60_000),
+    }));
+}

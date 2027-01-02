@@ -14,7 +14,7 @@ export const NOTIFICATION_TYPE_STYLES: Record<NotificationType, NotificationType
         iconColor: 'text-blue-500 dark:text-blue-400',
         dropdown: {
             bg: 'bg-blue-50 dark:bg-blue-900/20',
-            border: 'border-l-blue-500',
+            border: 'border-s-blue-500',
         },
         banner: {
             bg: 'bg-blue-50 dark:bg-blue-900/30',
@@ -27,7 +27,7 @@ export const NOTIFICATION_TYPE_STYLES: Record<NotificationType, NotificationType
         iconColor: 'text-yellow-500 dark:text-yellow-400',
         dropdown: {
             bg: 'bg-yellow-50 dark:bg-yellow-900/20',
-            border: 'border-l-yellow-500',
+            border: 'border-s-yellow-500',
         },
         banner: {
             bg: 'bg-yellow-50 dark:bg-yellow-900/30',
@@ -40,7 +40,7 @@ export const NOTIFICATION_TYPE_STYLES: Record<NotificationType, NotificationType
         iconColor: 'text-red-500 dark:text-red-400',
         dropdown: {
             bg: 'bg-red-50 dark:bg-red-900/20',
-            border: 'border-l-red-500',
+            border: 'border-s-red-500',
         },
         banner: {
             bg: 'bg-red-50 dark:bg-red-900/30',
@@ -53,7 +53,7 @@ export const NOTIFICATION_TYPE_STYLES: Record<NotificationType, NotificationType
         iconColor: 'text-green-500 dark:text-green-400',
         dropdown: {
             bg: 'bg-green-50 dark:bg-green-900/20',
-            border: 'border-l-green-500',
+            border: 'border-s-green-500',
         },
         banner: {
             bg: 'bg-green-50 dark:bg-green-900/30',

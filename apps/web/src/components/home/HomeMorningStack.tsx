@@ -3,13 +3,15 @@
 import type { ReactNode } from 'react';
 import { AlertTriangle, Sun } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { HomeSummaryDto } from '@ever-works/contracts';
+import type { HomeHideableBlockId, HomeSummaryDto } from '@ever-works/contracts';
 import { AttentionSection } from '@/components/dashboard/AttentionSection';
 import type { AttentionItem } from '@/components/dashboard/dashboard-signals.types';
 import { SoonSection } from '@/components/dashboard/SoonSection';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useActiveScope } from '@/lib/hooks/use-active-scope';
 import { ROUTES } from '@/lib/constants';
+import { cn } from '@/lib/utils/cn';
+import { useHomeBlocks } from './home-blocks';
 import { HomeStartComposer } from './HomeStartComposer';
 import { NeedsYouBlock } from './NeedsYouBlock';
 import { RecentActivityBlock } from './RecentActivityBlock';
@@ -21,6 +23,8 @@ interface HomeMorningStackProps {
     summary: HomeSummaryDto | null;
     /** Failures the platform raised on its own, composed from the page's existing reads. */
     attentionItems: AttentionItem[];
+    /** Every schedule that stopped without a person, also those without a card. */
+    stoppedSchedules?: number;
     jobRuntimeConfigured: boolean | null;
     /**
      * The `Your workspace` stats card (Today + All), built by the page because
@@ -71,10 +75,15 @@ export function isFirstRunSummary(summary: HomeSummaryDto): boolean {
  *
  * Each block renders its own state from the one summary; the composer never
  * depends on it. Retry re-renders the page, which reads the summary afresh.
+ *
+ * A block the person has hidden is left out. The composer and the counters stay,
+ * so a decision that waits is still counted, and so do the failures the page
+ * found by itself: they move out of `Needs you` when that block is hidden.
  */
 export function HomeMorningStack({
     summary,
     attentionItems,
+    stoppedSchedules,
     jobRuntimeConfigured,
     workspaceStats,
     disabledKinds = [],
@@ -82,6 +91,8 @@ export function HomeMorningStack({
     const t = useTranslations('dashboard.home');
     const router = useRouter();
     const { activeOrganization } = useActiveScope();
+    const blocks = useHomeBlocks();
+    const isShown = (blockId: HomeHideableBlockId) => !blocks?.hidden.includes(blockId);
     const retry = () => router.refresh();
 
     const composer = <HomeStartComposer disabledKinds={disabledKinds} />;
@@ -114,7 +125,9 @@ export function HomeMorningStack({
                         {t('summaryError.action')}
                     </button>
                 </div>
-                {attentionItems.length > 0 ? <AttentionSection items={attentionItems} /> : null}
+                {attentionItems.length > 0 ? (
+                    <AttentionSection items={attentionItems} stoppedSchedules={stoppedSchedules} />
+                ) : null}
             </div>
         );
     }
@@ -146,36 +159,67 @@ export function HomeMorningStack({
         );
     }
 
+    const todayShown = isShown('today');
+    const thisWeekShown = isShown('thisWeek');
+    const todayBesideThisWeek = todayShown && thisWeekShown;
+    const brokenOnItsOwn = !isShown('needsYou') && attentionItems.length > 0;
+
     return (
         <div data-testid="home-morning" className="space-y-4">
             {composer}
             {workspaceStats}
-            <NeedsYouBlock block={summary.needsYou} alsoBroken={attentionItems} onRetry={retry} />
-            <WorkingNowPanel block={summary.workingNow} onRetry={retry} />
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <SoonSection
-                    today={summary.today?.status === 'ok' ? summary.today.data : null}
-                    failed={summary.today?.status !== 'ok'}
-                    timeZone={summary.timezone}
+            {isShown('needsYou') && (
+                <NeedsYouBlock
+                    block={summary.needsYou}
+                    alsoBroken={attentionItems}
+                    stoppedSchedules={stoppedSchedules}
                     onRetry={retry}
                 />
-                <ThisWeekPanel
-                    block={summary.thisWeek}
-                    organizationName={
-                        activeOrganization
-                            ? (activeOrganization.displayName ??
-                              activeOrganization.legalName ??
-                              activeOrganization.slug)
-                            : null
-                    }
+            )}
+            {brokenOnItsOwn && (
+                <AttentionSection items={attentionItems} stoppedSchedules={stoppedSchedules} />
+            )}
+            {isShown('workingNow') && (
+                <WorkingNowPanel block={summary.workingNow} onRetry={retry} />
+            )}
+            {(todayShown || thisWeekShown) && (
+                <div
+                    className={cn(
+                        'grid grid-cols-1 gap-4',
+                        todayBesideThisWeek && 'lg:grid-cols-2',
+                    )}
+                >
+                    {todayShown && (
+                        <SoonSection
+                            today={summary.today?.status === 'ok' ? summary.today.data : null}
+                            failed={summary.today?.status === 'failed'}
+                            loading={!summary.today}
+                            timeZone={summary.timezone}
+                            onRetry={retry}
+                        />
+                    )}
+                    {thisWeekShown && (
+                        <ThisWeekPanel
+                            block={summary.thisWeek}
+                            organizationName={
+                                activeOrganization
+                                    ? (activeOrganization.displayName ??
+                                      activeOrganization.legalName ??
+                                      activeOrganization.slug)
+                                    : null
+                            }
+                            onRetry={retry}
+                        />
+                    )}
+                </div>
+            )}
+            {isShown('recentActivity') && (
+                <RecentActivityBlock
+                    block={summary.recentActivity}
+                    now={new Date(summary.computedAt)}
                     onRetry={retry}
                 />
-            </div>
-            <RecentActivityBlock
-                block={summary.recentActivity}
-                now={new Date(summary.computedAt)}
-                onRetry={retry}
-            />
+            )}
         </div>
     );
 }

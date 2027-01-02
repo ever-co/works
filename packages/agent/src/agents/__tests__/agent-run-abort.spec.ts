@@ -132,7 +132,8 @@ describe('AgentRunService — cooperative mid-run abort', () => {
         };
     });
 
-    function makeSvc(): AgentRunService {
+    /** The activity reads the run once when it starts. Without it only the check for a stop reads. */
+    function makeSvc(activityLog: typeof activity = activity): AgentRunService {
         return new AgentRunService(
             agents,
             runs,
@@ -140,7 +141,7 @@ describe('AgentRunService — cooperative mid-run abort', () => {
             budgets,
             assembler,
             skillBindings,
-            activity,
+            activityLog,
             chatBackPoster,
             taskFinisher,
             toolService as unknown as AgentToolService,
@@ -176,7 +177,7 @@ describe('AgentRunService — cooperative mid-run abort', () => {
         runs.findById
             .mockResolvedValueOnce({ id: 'r1', status: 'running' })
             .mockResolvedValue({ id: 'r1', status: 'cancelled' });
-        const result = await makeSvc().execute(baseContext);
+        const result = await makeSvc(null).execute(baseContext);
         expect(ai.dispatch).toHaveBeenCalledTimes(1);
         expect(result.status).toBe('cancelled');
     });
@@ -266,7 +267,7 @@ describe('AgentRunService — cooperative mid-run abort', () => {
         runs.findById
             .mockResolvedValueOnce({ id: 'r1', status: 'running' })
             .mockResolvedValue({ id: 'r1', status: 'failed' });
-        const result = await makeSvc().execute(baseContext);
+        const result = await makeSvc(null).execute(baseContext);
         expect(ai.dispatch).toHaveBeenCalledTimes(1);
         expect(result.status).toBe('cancelled');
     });
@@ -288,7 +289,7 @@ describe('AgentRunService — cooperative mid-run abort', () => {
         // Proves the short-circuit: the happy path pays zero query cost.
         const controller = new AbortController();
         controller.abort();
-        await makeSvc().execute({ ...baseContext, signal: controller.signal });
+        await makeSvc(null).execute({ ...baseContext, signal: controller.signal });
         expect(runs.findById).not.toHaveBeenCalled();
     });
 

@@ -47,6 +47,11 @@ export const apiKeysAPI = {
         return serverFetch<ApiKeyListItem[]>('/auth/api-keys');
     },
 
+    /** Where an assistant can use a personal key; `url` is null when the installation set none. */
+    mcpServer: async () => {
+        return serverFetch<{ url: string | null }>('/auth/api-keys/mcp-server');
+    },
+
     revoke: async (id: string) => {
         return serverMutation<{ message: string }>({
             endpoint: `/auth/api-keys/${id}`,

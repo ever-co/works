@@ -3,6 +3,7 @@ import { fleetZonedInstant } from '@ever-works/contracts';
 import { TaskStatus, type Task } from '../entities/task.entity';
 import { parseCron } from '../missions/cron-matcher';
 import { computeNextCronFire } from '../schedules/cadence';
+import { createSlotFinder } from './recurrence-slots';
 
 /**
  * Tasks feature — Phase 17.2 / 17.3.
@@ -77,7 +78,7 @@ export function validateRecurrenceCron(
 }
 
 /** The zone to evaluate a cadence in, or null for UTC (also for an unknown zone). */
-function cadenceTimeZone(timezone: string | null | undefined): string | null {
+export function cadenceTimeZone(timezone: string | null | undefined): string | null {
     if (!timezone || timezone === 'UTC' || timezone === 'Etc/UTC') return null;
     try {
         new Intl.DateTimeFormat('en-US', { timeZone: timezone });
@@ -269,9 +270,8 @@ export function computeNextOccurrence(ctx: NextOccurrenceContext): Date | null {
         return null;
     }
     const start = searchStart(ctx.from, ctx.now);
-    const next = timeZone
-        ? firstZonedSlotAfter((cursor) => parsed.after(cursor, false), start, timeZone)
-        : parsed.after(start, false);
+    const nextSlot = createSlotFinder(parsed);
+    const next = timeZone ? firstZonedSlotAfter(nextSlot, start, timeZone) : nextSlot(start);
     if (!next) return null;
     if (ctx.recurrenceEndsAt && next.getTime() > ctx.recurrenceEndsAt.getTime()) {
         return null;
@@ -337,6 +337,29 @@ export function computeNextTemplateOccurrence(ctx: TemplateCadenceContext): Date
         return null;
     }
     return next;
+}
+
+export type RecurrenceState = 'active' | 'paused' | 'ended';
+
+/** Whether a recurring Task will run again, is paused, or has made its last Task. */
+export function recurrenceState(
+    task: {
+        nextOccurrenceAt?: Date | null;
+        recurrencePausedAt?: Date | null;
+        recurrenceEndsAt?: Date | null;
+        recurrenceMaxOccurrences?: number | null;
+        recurrenceOccurredCount?: number;
+    },
+    now: Date,
+): RecurrenceState {
+    const maxOccurrences = task.recurrenceMaxOccurrences ?? null;
+    const occurred = task.recurrenceOccurredCount ?? 0;
+    const isExhausted = maxOccurrences !== null && occurred >= maxOccurrences;
+    const isPastItsEnd = task.recurrenceEndsAt != null && task.recurrenceEndsAt <= now;
+    const hasNoNextRun = !task.nextOccurrenceAt;
+    if (isExhausted || isPastItsEnd || hasNoNextRun) return 'ended';
+    if (task.recurrencePausedAt) return 'paused';
+    return 'active';
 }
 
 /** A deep copy of a `simple-json` list column (plain JSON by construction); null when absent or empty. */
@@ -428,9 +451,69 @@ export function cloneRecurringTaskAsInstance(template: Task): Partial<Task> {
         // Overlap limit — a template setting, never an instance's.
         recurrenceMaxOpenInstances: null,
         recurrenceSkippedAt: null,
+        // Failing schedules: the count belongs to the template.
+        recurrenceFailureStreak: 0,
+        recurrenceLastError: null,
+        recurrenceLastFailedFireAt: null,
+        recurrenceAutoPausedAt: null,
         parentRecurringTaskId: template.id,
         // One-shot columns — never inherited.
         scheduledAt: null,
         scheduleClaimedAt: null,
+    };
+}
+
+/** The longest title a Task may have (`TasksService.create` refuses more). */
+const TASK_TITLE_MAX_CHARS = 200;
+const COPY_SUFFIX = ' (copy)';
+
+/** `<name> (copy)`, shortened so it still fits the longest title a Task may have. */
+export function recurringCopyTitle(title: string): string {
+    const room = TASK_TITLE_MAX_CHARS - COPY_SUFFIX.length;
+    const kept = title.slice(0, room).trimEnd();
+    return `${kept}${COPY_SUFFIX}`;
+}
+
+/**
+ * AW-10 FR-20: a second recurring template with the instructions, the run settings, the cadence and
+ * the options of `template`, and none of its history. It starts paused, so nothing runs before its
+ * owner has looked at it. An end date that has passed is left out: the copy could never run with it.
+ */
+export function cloneRecurringTaskAsCopy(
+    template: Task,
+    copy: { createdById: string; now: Date },
+): Partial<Task> {
+    const endsAt = template.recurrenceEndsAt ?? null;
+    const endIsAhead = endsAt !== null && endsAt.getTime() > copy.now.getTime();
+    const recurrenceEndsAt = endIsAhead ? endsAt : null;
+    const cadence = {
+        recurrenceTimezone: template.recurrenceTimezone ?? null,
+        recurrenceEndsAt,
+        recurrenceMaxOccurrences: template.recurrenceMaxOccurrences ?? null,
+    };
+    const nextOccurrenceAt = computeNextTemplateOccurrence({
+        rule: template.recurrenceRule ?? null,
+        cron: template.recurrenceCron ?? null,
+        from: copy.now,
+        timezone: cadence.recurrenceTimezone,
+        recurrenceEndsAt,
+        recurrenceMaxOccurrences: cadence.recurrenceMaxOccurrences,
+        recurrenceOccurredCount: 0,
+    });
+    return {
+        ...cloneRecurringTaskAsInstance(template),
+        ...cadence,
+        title: recurringCopyTitle(template.title),
+        status: TaskStatus.BACKLOG,
+        createdByType: 'user',
+        createdById: copy.createdById,
+        isRecurring: true,
+        recurrenceRule: template.recurrenceRule ?? null,
+        recurrenceCron: template.recurrenceCron ?? null,
+        nextOccurrenceAt,
+        recurrenceMaxOpenInstances: template.recurrenceMaxOpenInstances ?? null,
+        recurrencePausedAt: copy.now,
+        parentRecurringTaskId: null,
+        hiddenFromBoard: template.hiddenFromBoard ?? false,
     };
 }

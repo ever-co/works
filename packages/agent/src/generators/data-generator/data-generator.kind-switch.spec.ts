@@ -11,6 +11,7 @@ import { CategoryIconService } from '../../services/category-icon';
 import { WorksConfigWriterService } from '../../works-config/services/works-config-writer.service';
 import { SiteContentGeneratorService } from '../site-content/site-content-generator.service';
 import { SITE_CONTENT_OUTPUT_KEY } from '../site-content/site-content.types';
+import { markSiteCopy } from '../site-content/site-copy-marks';
 import { DataGeneratorService } from './data-generator.service';
 import { DataRepository } from './data-repository';
 import { STORE_CATALOG_BRIEF } from './store-catalog';
@@ -94,6 +95,8 @@ describe('DataGeneratorService kind switch', () => {
             mergeConfig: jest.fn(),
             getNextVersion: jest.fn().mockResolvedValue('0.1.1'),
             writeSiteContent: jest.fn(),
+            getSiteContentMarks: jest.fn().mockResolvedValue(null),
+            writeSiteContentMarks: jest.fn(),
             createItemDir: jest.fn(),
             writeItem: jest.fn(),
             writeItemMarkdown: jest.fn(),
@@ -237,6 +240,7 @@ describe('DataGeneratorService kind switch', () => {
         });
         dataRepo.assertRuntimeCompatible = jest.fn();
         dataRepo.getSiteContent = jest.fn().mockResolvedValue(landing);
+        dataRepo.getSiteContentMarks = jest.fn().mockResolvedValue(markSiteCopy(landing));
         gitFacade.createPullRequest = jest
             .fn()
             .mockResolvedValue({ number: 7, url: 'https://pr/7' });
@@ -384,6 +388,33 @@ describe('DataGeneratorService kind switch', () => {
             .map(([item]) => item)
             .find((item: { slug: string }) => item.slug === 'soil-basics');
         expect(plain).not.toHaveProperty('price');
+    });
+
+    it('keeps the price of a product when an update run finds none, and takes one it finds', async () => {
+        const product = { ...post, source_url: 'https://kiln.example/mug' };
+        const mug = { ...product, name: 'Mug', slug: 'mug' };
+        const bowl = { ...product, name: 'Bowl', slug: 'bowl' };
+        dataRepo.assertRuntimeCompatible = jest.fn();
+        (dataRepo.getItems as jest.Mock).mockResolvedValue([
+            { ...mug, price: '$24.00' },
+            { ...bowl, price: '$30.00' },
+        ]);
+        pipelineOrchestrator.execute.mockResolvedValueOnce({
+            ...resultWith(),
+            outputs: {
+                ...resultWith().outputs,
+                items: [mug, { ...bowl, description: 'A bowl. Price: $35.00' }],
+            },
+        });
+
+        await service.initialize(workOf('store'), user, {
+            ...recreate,
+            generation_method: GenerationMethod.CREATE_UPDATE,
+        });
+
+        const written = (dataRepo.writeItem as jest.Mock).mock.calls.map(([item]) => item);
+        const pricesBySlug = Object.fromEntries(written.map((item) => [item.slug, item.price]));
+        expect(pricesBySlug).toEqual({ mug: '$24.00', bowl: '$35.00' });
     });
 
     it('never writes a price for a directory item, not even one the pipeline returned', async () => {

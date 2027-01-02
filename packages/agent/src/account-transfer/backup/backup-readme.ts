@@ -1,4 +1,8 @@
-import { BACKUP_DOMAINS, type BackupManifest } from '@ever-works/contracts';
+import {
+    BACKUP_DOMAINS,
+    type BackupManifest,
+    type BackupOmissionReason,
+} from '@ever-works/contracts';
 
 /**
  * Workspace backup (AW-22) — the `README.md` inside every archive.
@@ -30,32 +34,22 @@ export function buildReadme(input: BuildBackupReadmeInput): string {
     const names = (keys: ReadonlyArray<{ key: string }>) =>
         keys.map((entry) => entry.key).join(', ');
 
-    const omitted = manifest.files.omitted.length;
-    const omittedLine =
-        omitted > 0
-            ? `${omitted} uploaded file(s) were too large to carry and are listed in \`manifest.json\` with the reason \`size_limit\`. Their metadata rows are still here, so you can fetch them individually.`
-            : 'Every uploaded file that had bytes is included under `files/`.';
-
     return `# Your Ever Works workspace backup
 
-This is a complete copy of the workspace **${manifest.workspace.displayName}**, taken on
+This is a backup copy of the workspace **${manifest.workspace.displayName}**, taken on
 ${manifest.producedAt} by ${manifest.account.displayName} (${manifest.account.email}).
 Archive format ${manifest.formatVersion}, written by build ${manifest.producedBy.build}.
 
 ## What is in here
 
-- \`manifest.json\` — what this archive contains, section by section: record counts, what was
-  trimmed and from when, which files were left out, and what a restore could recreate. Every
-  count in it matches the number of lines in the file it describes.
-- \`data/\` — one folder per section, holding newline-delimited JSON. One line is one record.
-  Files are UTF-8 with LF line endings and are sorted oldest first, so two backups of unchanged
-  data differ only in their timestamps.
-- \`files/\` — the actual bytes of your uploaded documents and attachments, at
-  \`files/<id>/<original filename>\`. ${omittedLine}
-- \`checksums.txt\` — a SHA-256 for every other file in this archive. Verify it with
+- \`manifest.json\` — per section: record counts, what was trimmed, what a restore could recreate.
+- \`data/\` — one folder per section, newline-delimited JSON, UTF-8, oldest first.
+- \`files/\` — uploaded documents and attachments, at \`files/<id>/<original filename>\`.
+  ${omittedLine(manifest)}
+- \`checksums.txt\` — a SHA-256 for every other file. Verify with
   \`sha256sum -c checksums.txt\`.
 
-## What is deliberately not in here
+## What is not in here
 
 ${manifest.exclusions.map((exclusion) => `- ${exclusion.summary}`).join('\n')}
 
@@ -64,19 +58,40 @@ API keys or connection credentials.
 
 ## What can be put back
 
-- Recreated by a restore: ${names(restorable)}.
-- Partly recreated: ${names(partly)} — settings and addresses come back, message history and
-  machine inventory stay a record.
-- Kept as a record only: ${names(recordOnly)}. Runs, decisions, money and history describe
-  something that happened in this workspace; restoring them elsewhere would invent a past.
+- Recreated: ${names(restorable)}.
+- Partly recreated: ${names(partly)} — settings and addresses only.
+- Record only: ${names(recordOnly)}.
 
-## How long our copy lasted
+## Our copy
 
-We kept our copy of this archive for ${input.retentionDays} days after it was produced, then
-deleted it. The copy you are reading is yours and has no expiry.
+We deleted it ${input.retentionDays} days after it was produced. Yours has no expiry.
 
 Field reference: ${input.formatReferenceUrl}
 `;
+}
+
+/** In the order the README names them, short because of its word limit. */
+const OMISSION_TEXTS: ReadonlyArray<readonly [BackupOmissionReason, string]> = [
+    ['size_limit', 'too large'],
+    ['file_missing', 'gone'],
+    ['unreadable', 'not fully read'],
+];
+
+/** How many files are not whole and why, and where their names are. */
+function omittedLine(manifest: BackupManifest): string {
+    const { omitted } = manifest.files;
+    if (omitted.length === 0) {
+        return 'Every uploaded file that had bytes is included.';
+    }
+
+    const parts: string[] = [];
+    for (const [reason, text] of OMISSION_TEXTS) {
+        const count = omitted.filter((omission) => omission.reason === reason).length;
+        if (count > 0) {
+            parts.push(`${count} ${text} (\`${reason}\`)`);
+        }
+    }
+    return `Missing files: ${parts.join(', ')}. See \`files.omitted\` in \`manifest.json\`.`;
 }
 
 /** Word count as the spec FR-26 ceiling measures it. */

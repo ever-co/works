@@ -1,12 +1,14 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { Laptop, Server, Star, Users } from 'lucide-react';
 import type { FleetNodeView } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { useMounted } from '@/lib/hooks/use-mounted';
+import { percentText } from '@/lib/utils/number-text';
 import {
     FLEET_TONE_DOT_CLASS,
     absoluteTime,
@@ -101,12 +103,12 @@ function ComputerCardGroup({
                 historyEnabled={historyEnabled}
             />
             {group.children.length > 0 && (
-                <ul className="mt-2 ml-6 space-y-2 border-l border-border dark:border-border-dark pl-3">
+                <ul className="mt-2 ms-6 space-y-2 border-s border-border dark:border-border-dark ps-3">
                     {group.children.map((child) => (
                         <li key={child.id} className="relative">
                             <span
                                 aria-hidden="true"
-                                className="absolute -left-3 top-1/2 w-3 border-t border-border dark:border-border-dark"
+                                className="absolute -start-3 top-1/2 w-3 border-t border-border dark:border-border-dark"
                             />
                             <ComputerCard
                                 node={child}
@@ -132,6 +134,7 @@ function ComputerCard({
 }) {
     const t = useTranslations('fleet');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     // The absolute tooltips are the reader's time zone, so they wait for the
     // browser; the relative words re-render after hydration.
     const mounted = useMounted();
@@ -141,7 +144,7 @@ function ComputerCard({
     const health = readHealthCells(node as FleetNodeView & { health?: unknown });
     const checked = relativeTime(node.lastHeartbeatAt, now, locale);
     const checkedAbsolute = mounted
-        ? (absoluteTime(node.lastHeartbeatAt, locale) ?? undefined)
+        ? (absoluteTime(node.lastHeartbeatAt, locale, timeZone) ?? undefined)
         : undefined;
     const os = osKeyOf(node.platform);
     const shared = node.viewerRole !== undefined && node.viewerRole !== 'owner';
@@ -161,7 +164,7 @@ function ComputerCard({
             >
                 {value === null || value === undefined
                     ? t('overview.computers.noValue')
-                    : `${value}%`}
+                    : percentText(value, locale)}
             </span>
         </span>
     );
@@ -195,7 +198,9 @@ function ComputerCard({
                             aria-hidden="true"
                         />
                     )}
-                    <span className="truncate">{node.name}</span>
+                    <span dir="auto" className="truncate">
+                        {node.name}
+                    </span>
                 </span>
                 <span className="flex items-center gap-1.5 text-xs font-medium text-text dark:text-text-dark">
                     <span
@@ -228,8 +233,9 @@ function ComputerCard({
                             ? health.stale
                                 ? t('overview.computers.staleHealth', {
                                       time:
-                                          (mounted ? absoluteTime(health.at, locale) : null) ??
-                                          t('overview.computers.noValue'),
+                                          (mounted
+                                              ? absoluteTime(health.at, locale, timeZone)
+                                              : null) ?? t('overview.computers.noValue'),
                                   })
                                 : undefined
                             : t('overview.computers.healthUnavailable')
@@ -244,7 +250,7 @@ function ComputerCard({
                     {cell(t('overview.computers.disk'), health?.diskPercent)}
                 </span>
                 <span
-                    className="ml-auto text-xs text-text-muted dark:text-text-muted-dark whitespace-nowrap"
+                    className="ms-auto text-xs text-text-muted dark:text-text-muted-dark whitespace-nowrap"
                     title={checkedAbsolute}
                     suppressHydrationWarning
                 >
@@ -258,13 +264,13 @@ function ComputerCard({
             {/* FL-03: the state's why beside FL-01's word — a limit's reset time, the
                 node's own reason, "can be woken from build-01" — never a repeat of it. */}
             {mounted ? (
-                <div className="mt-1 ml-6">
+                <div className="mt-1 ms-6">
                     <ComputerStateSentence node={node} wakeVia={node.canWake?.name ?? null} />
                 </div>
             ) : null}
             {hostName && (
                 <p
-                    className="mt-1 ml-6 text-xs text-text-muted dark:text-text-muted-dark"
+                    className="mt-1 ms-6 text-xs text-text-muted dark:text-text-muted-dark"
                     data-testid="fleet-computer-card-host"
                 >
                     {node.virtualKind === 'container'

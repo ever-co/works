@@ -12,6 +12,7 @@ import type {
     FleetExecutionPreferenceView,
     FleetExecutionScopeType,
 } from '@/lib/api/fleet';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     clearFleetExecutionPreferenceAction,
     setFleetExecutionPreferenceAction,
@@ -47,6 +48,7 @@ export function FleetExecutionPreferences({
     error,
 }: FleetExecutionPreferencesProps) {
     const t = useTranslations('dashboard.settings.fleet.routing');
+    const answerOf = useAnswerOf();
     const [preferences, setPreferences] =
         useState<FleetExecutionPreferenceView[]>(initialPreferences);
     const [isPending, startTransition] = useTransition();
@@ -57,7 +59,10 @@ export function FleetExecutionPreferences({
 
     const handleAccountChange = (mode: FleetExecutionMode) => {
         startTransition(async () => {
-            const result = await setFleetExecutionPreferenceAction({ scopeType: 'user', mode });
+            const result = await answerOf(
+                setFleetExecutionPreferenceAction({ scopeType: 'user', mode }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 setPreferences((prev) => [
                     ...prev.filter((entry) => entry.scopeType !== 'user'),
@@ -72,7 +77,9 @@ export function FleetExecutionPreferences({
 
     const handleClear = (scopeType: FleetExecutionScopeType, scopeId: string | null) => {
         startTransition(async () => {
-            const result = await clearFleetExecutionPreferenceAction(scopeType, scopeId);
+            const result = await answerOf(clearFleetExecutionPreferenceAction(scopeType, scopeId), {
+                canRepeat: true,
+            });
             if (result.success) {
                 setPreferences((prev) =>
                     prev.filter(
@@ -163,7 +170,7 @@ export function FleetExecutionPreferences({
                                 <code className="font-mono truncate max-w-[16rem]">
                                     {entry.scopeId}
                                 </code>
-                                <span className="ml-auto">
+                                <span className="ms-auto">
                                     {t(`modes.${entry.mode}.label` as never)}
                                 </span>
                                 <Button

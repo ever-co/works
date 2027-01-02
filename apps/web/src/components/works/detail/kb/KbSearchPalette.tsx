@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
 interface KbSearchPaletteProps {
@@ -25,7 +26,7 @@ type FetchState =
     | { status: 'idle' }
     | { status: 'loading' }
     | { status: 'ready'; items: KbDocumentDto[]; total: number }
-    | { status: 'error'; error: string };
+    | { status: 'error' };
 
 const DEFAULT_DEBOUNCE_MS = 250;
 const MIN_QUERY_LENGTH = 2;
@@ -124,7 +125,7 @@ export function KbSearchPalette({
                         { signal: controller.signal, cache: 'no-store' },
                     );
                     if (!response.ok) {
-                        setState({ status: 'error', error: `HTTP ${response.status}` });
+                        setState({ status: 'error' });
                         return;
                     }
                     const json = (await response.json()) as SearchResponse;
@@ -136,10 +137,7 @@ export function KbSearchPalette({
                     setActiveIndex(0);
                 } catch (error) {
                     if ((error as Error).name === 'AbortError') return;
-                    setState({
-                        status: 'error',
-                        error: error instanceof Error ? error.message : 'Search failed',
-                    });
+                    setState({ status: 'error' });
                 }
             })();
         }, debounceMs);
@@ -155,7 +153,7 @@ export function KbSearchPalette({
     const navigateToDoc = useCallback(
         (doc: KbDocumentDto) => {
             setOpen(false);
-            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`);
+            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`);
         },
         [router, workId],
     );
@@ -202,9 +200,11 @@ export function KbSearchPalette({
             >
                 <span aria-hidden="true">🔍</span>
                 <span>{t('triggerLabel')}</span>
-                <kbd className="ml-2 rounded border border-border/60 bg-card/70 px-1 py-0.5 font-mono text-[10px] text-text-muted dark:border-border-dark/60 dark:bg-card-primary-dark/60 dark:text-text-muted-dark/70">
-                    ⌘K
-                </kbd>
+                <span className="ms-2 flex">
+                    <kbd className="rounded border border-border/60 bg-card/70 px-1 py-0.5 font-mono text-[10px] text-text-muted dark:border-border-dark/60 dark:bg-card-primary-dark/60 dark:text-text-muted-dark/70">
+                        ⌘K
+                    </kbd>
+                </span>
             </button>
 
             {open ? (
@@ -261,7 +261,7 @@ export function KbSearchPalette({
                                     data-testid="kb-search-error"
                                     className="px-3 py-4 text-center text-xs text-red-600 dark:text-red-400"
                                 >
-                                    {t('error', { error: state.error })}
+                                    {t('error')}
                                 </p>
                             ) : null}
                             {state.status === 'idle' && query.trim().length < MIN_QUERY_LENGTH ? (
@@ -295,13 +295,13 @@ export function KbSearchPalette({
                                                     onMouseEnter={() => setActiveIndex(index)}
                                                     onClick={() => navigateToDoc(doc)}
                                                     className={cn(
-                                                        'flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm',
+                                                        'flex w-full items-center gap-2 rounded px-3 py-2 text-start text-sm',
                                                         isActive
                                                             ? 'bg-primary/10 text-primary dark:bg-primary/20'
                                                             : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                                                     )}
                                                 >
-                                                    <span className="grow truncate">
+                                                    <span dir="auto" className="grow truncate">
                                                         {doc.title || doc.path}
                                                     </span>
                                                     <span

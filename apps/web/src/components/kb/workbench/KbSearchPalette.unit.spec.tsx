@@ -14,6 +14,10 @@ vi.mock('next-intl', () => ({
 
 const pushMock = vi.fn();
 
+vi.mock('@/components/kb/use-kb-value-label', () => ({
+    useKbValueLabel: () => (_kind: string, value: string) => value,
+}));
+
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) =>
         React.createElement('a', { href, ...rest }, children),
@@ -100,6 +104,15 @@ describe('workbench KbSearchPalette', () => {
         await waitFor(() => {
             expect(screen.queryByTestId('kb-workbench-search-palette')).toBeNull();
         });
+    });
+
+    it("names its close button in the page's language", async () => {
+        render(<KbSearchPalette workId="work-1" />);
+        act(() => {
+            fireEvent.keyDown(window, { key: 'k', metaKey: true });
+        });
+        expect(await screen.findByRole('button', { name: 'close' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
     });
 
     it('also opens on Ctrl+K (Windows)', async () => {

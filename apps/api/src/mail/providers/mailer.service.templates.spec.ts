@@ -30,8 +30,8 @@
  * performed with the process working directory moved somewhere unrelated,
  * which reproduces the container's condition inside a unit test.
  *
- * This file imports only `MailerService`, so it runs verbatim against the
- * pre-fix tree, where it fails.
+ * This file imports only `MailerService` (and the e-mail texts, read from the
+ * same folder), so it runs verbatim against the pre-fix tree, where it fails.
  */
 import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
@@ -39,6 +39,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 
 import { MailerService } from './mailer.service';
+import { emailText, writtenEmail } from '../email-texts';
 import type { FakerMailerService } from './faker-mailer.service';
 import type { MailerService as SmtpMailerService } from '@nestjs-modules/mailer';
 import type { Resend } from 'resend';
@@ -164,20 +165,23 @@ describe('MailerService template packaging (no mocks)', () => {
             // without it `users.emailVerified` can never flip, so the account
             // can never authenticate against the API.
             const service = buildService();
+            const values = {
+                appName: 'Ever Works',
+                companyOwner: 'Ever Co. LTD',
+                platformWebsite: 'https://ever.works',
+                currentYear: 2026,
+                firstName: 'Ada',
+                confirmationUrl: 'https://app.ever.works/verify?token=abc123',
+                confirmationToken: 'abc123',
+            };
+            // The sentences come from the texts, as MailService hands them over.
+            const written = emailText('signup-confirmation', 'en', values);
 
             await service.sendMail({
                 to: 'newuser@test.example',
-                subject: 'Confirm your Ever Works account',
+                subject: written.subject,
                 template: 'signup-confirmation',
-                context: {
-                    appName: 'Ever Works',
-                    companyOwner: 'Ever Co. LTD',
-                    platformWebsite: 'https://ever.works',
-                    currentYear: 2026,
-                    firstName: 'Ada',
-                    confirmationUrl: 'https://app.ever.works/verify?token=abc123',
-                    confirmationToken: 'abc123',
-                },
+                context: { ...values, text: written.text, lang: written.lang, rtl: written.rtl },
             });
 
             const sent = resend.emails.send.mock.calls[0][0];
@@ -197,12 +201,11 @@ describe('MailerService template packaging (no mocks)', () => {
             // nothing anywhere reports a problem. This asserts each
             // substitution actually landed.
             const service = buildService();
-
-            await service.sendMail({
-                to: 'newcomer@test.example',
-                subject: 'You have been invited to Acme',
-                template: 'organization-invitation',
-                context: {
+            // The sentences come from the texts, as MailService hands them over.
+            const written = writtenEmail(
+                'organization-invitation',
+                'en',
+                {
                     appName: 'Ever Works',
                     companyOwner: 'Ever Co. LTD',
                     platformWebsite: 'https://ever.works',
@@ -213,6 +216,14 @@ describe('MailerService template packaging (no mocks)', () => {
                     recipientEmail: 'newcomer@test.example',
                     expiresAtFormatted: 'Aug 25, 2026',
                 },
+                { strong: ['organizationName', 'recipientEmail'] },
+            );
+
+            await service.sendMail({
+                to: 'newcomer@test.example',
+                subject: written.subject,
+                template: 'organization-invitation',
+                context: written.context,
             });
 
             const sent = resend.emails.send.mock.calls[0][0];
@@ -229,6 +240,40 @@ describe('MailerService template packaging (no mocks)', () => {
 
             // And nothing was left unsubstituted.
             expect(sent.html).not.toContain('{{');
+        });
+
+        it('leaves out the password-changed details it does not know, such as location and device', async () => {
+            const service = buildService();
+            // The sentences come from the texts, as MailService hands them over: without
+            // them no label shows, and the checks below would pass for the wrong reason.
+            const written = writtenEmail('password-changed', 'en', {
+                appName: 'Ever Works',
+                companyOwner: 'Ever Co. LTD',
+                currentYear: 2026,
+                firstName: 'Ada',
+                changedAt: 'Dec 21, 2026, 7:30 AM',
+                ipAddress: '203.0.113.7',
+                location: '',
+                device: '',
+                browser: '',
+                secureAccountUrl: 'https://app.ever.works/forgot-password',
+            });
+
+            await service.sendMail({
+                to: 'ada@test.example',
+                subject: written.subject,
+                template: 'password-changed',
+                context: written.context,
+            });
+
+            const sent = resend.emails.send.mock.calls[0][0];
+            expect(sent.html).toContain('Dec 21, 2026, 7:30 AM');
+            expect(sent.html).toContain('203.0.113.7');
+            expect(sent.html).toContain('IP Address:');
+            expect(sent.html).toContain('https://app.ever.works/forgot-password');
+            expect(sent.html).not.toContain('Location:');
+            expect(sent.html).not.toContain('Device:');
+            expect(sent.html).not.toContain('Browser:');
         });
     });
 

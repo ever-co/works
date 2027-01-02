@@ -7,6 +7,13 @@ import {
     WebhookSubscriptionRepository,
 } from '@ever-works/agent/onboarding';
 import { OnboardingRequestRepository } from '@ever-works/agent/onboarding';
+import type { OnboardingRequest } from '@ever-works/agent/entities';
+import type { WebhookEventTerminal } from '@ever-works/contracts/api';
+import { GitFacadeService } from '@ever-works/agent/facades';
+import { getErrorMessage } from '@ever-works/agent/utils';
+import { WebhookSecretService } from '../webhooks/webhook-secret.service';
+
+const UNREADABLE_SECRET = 'The registration webhook secret could not be read.';
 
 export interface TerminalNotification {
     readonly onboardingId: string;
@@ -16,6 +23,14 @@ export interface TerminalNotification {
     readonly deploymentUrl?: string;
     readonly failureCode?: string;
     readonly failureMessage?: string;
+}
+
+/** The `onboarding.terminal` webhook body: the contract's fields, plus the `updatedAt` it always carried. */
+type TerminalWebhookBody = WebhookEventTerminal & Pick<StateMarkerPayload, 'updatedAt'>;
+
+export interface TerminalNotifyOptions {
+    /** Also post to the active webhook subscriptions of the Work (off unless set to true). */
+    readonly includeSubscriptions?: boolean;
 }
 
 export interface TerminalFanoutResult {
@@ -31,16 +46,15 @@ export interface TerminalFanoutResult {
  * Side effects (each best-effort, never throw out of this method):
  *   1. Resolve the OnboardingRequest row to find the agent's webhookUrl,
  *      subdomain, and (eventually) accountId-scoped webhook subscriptions.
- *   2. POST a signed webhook to every active subscription URL plus the
- *      per-request URL when present.
+ *   2. POST a signed webhook to the per-request URL when present, and to
+ *      every active subscription URL when the caller asks for it.
  *   3. Commit `.works/state.json` to the manifest repo if the agent opted
  *      in by configuring the marker (always on at v1).
  *   4. Persist delivery result counters onto the WebhookSubscription row.
  *
- * The state-marker write requires a `MarkerFileWriter` implementation that
- * holds the GitHub credential — that wiring lands with T9d/T11 follow-up.
- * For v1 we no-op the marker step when no writer is wired so the rest of
- * the fan-out still runs in development.
+ * The marker is written with the GitHub credential of the account that
+ * registered the Work. It is skipped when no marker service is bound or that
+ * account has no GitHub credential, and a failed write is logged, never thrown.
  */
 @Injectable()
 export class OnboardingTerminalService {
@@ -55,9 +69,18 @@ export class OnboardingTerminalService {
         @Optional()
         @Inject(StateMarkerService)
         private readonly stateMarker: StateMarkerService | null = null,
+        @Optional()
+        @Inject(GitFacadeService)
+        private readonly gitFacade: GitFacadeService | null = null,
+        @Optional()
+        @Inject(WebhookSecretService)
+        private readonly webhookSecrets: WebhookSecretService | null = null,
     ) {}
 
-    async notify(input: TerminalNotification): Promise<TerminalFanoutResult> {
+    async notify(
+        input: TerminalNotification,
+        options: TerminalNotifyOptions = {},
+    ): Promise<TerminalFanoutResult> {
         const row = await this.onboardingRepo.findById(input.onboardingId);
         if (!row) {
             this.logger.warn(`onboarding.terminal.unknown id=${input.onboardingId}`);
@@ -75,15 +98,18 @@ export class OnboardingTerminalService {
             failureMessage: input.failureMessage,
         };
 
+        const body = terminalWebhookBody(input, payload);
+
         let webhookResult: DeliveryResult | undefined;
         if (row.webhookUrl) {
-            webhookResult = await this.deliveryFor(row.webhookUrl, payload);
+            webhookResult = await this.deliverRegistrationWebhook(row, row.webhookUrl, body);
         }
 
-        if (row.accountId) {
+        const includeSubscriptions = options.includeSubscriptions === true;
+        if (row.accountId && includeSubscriptions) {
             const subs = await this.webhookSubs.listActiveForWork(input.workId).catch(() => []);
             for (const sub of subs) {
-                const result = await this.deliveryFor(sub.url, payload, sub.secretEncrypted);
+                const result = await this.deliveryFor(sub.url, body, sub.secretEncrypted);
                 if (result.ok) {
                     await this.webhookSubs.markSuccess(sub.id).catch(() => {});
                 } else {
@@ -97,29 +123,89 @@ export class OnboardingTerminalService {
 
         let markerWritten = false;
         if (this.stateMarker) {
-            // The token + writer wiring is done at the call site via T9d.
-            // The default service is null in v1 and this branch is skipped.
-            markerWritten = false;
+            markerWritten = await this.writeStateMarker(this.stateMarker, row, payload);
         }
 
         return { webhook: webhookResult, markerWritten };
     }
 
-    /** Test seam — the per-request webhook uses a per-account secret in the
-     * full implementation. For the per-request hook supplied during
-     * registration we use a deterministic placeholder until T10 wires the
-     * encrypted secret store; the agent verifies with the same value
-     * returned in the registration response (future). */
+    /** A webhook that cannot be sent is logged and leaves the rest of the fan-out running. */
+    private async deliverRegistrationWebhook(
+        row: OnboardingRequest,
+        url: string,
+        body: TerminalWebhookBody,
+    ): Promise<DeliveryResult | undefined> {
+        try {
+            const secret = this.registrationWebhookSecret(row);
+            return await this.deliveryFor(url, body, secret);
+        } catch (err) {
+            this.logger.warn(
+                `onboarding.terminal.webhook_failed id=${row.id} reason=${getErrorMessage(err)}`,
+            );
+            return undefined;
+        }
+    }
+
+    /**
+     * The secret issued with the registration, which the agent verifies with. A registration made
+     * without one keeps the server's fallback secret.
+     */
+    private registrationWebhookSecret(row: OnboardingRequest): string {
+        if (!row.webhookSecretEncrypted) {
+            return this.resolveFallbackSecret();
+        }
+        if (!this.webhookSecrets) {
+            throw new Error(UNREADABLE_SECRET);
+        }
+        const secret = this.webhookSecrets.decrypt(row.webhookSecretEncrypted);
+        if (!secret) {
+            throw new Error(UNREADABLE_SECRET);
+        }
+        return secret;
+    }
+
+    private async writeStateMarker(
+        stateMarker: StateMarkerService,
+        row: OnboardingRequest,
+        state: StateMarkerPayload,
+    ): Promise<boolean> {
+        try {
+            const token = await this.registrantGitToken(row);
+            if (!token) {
+                this.logger.warn(
+                    `onboarding.terminal.marker_skipped id=${row.id} reason=no_credential`,
+                );
+                return false;
+            }
+            await stateMarker.write({ repoUrl: row.repoUrlCanonical, token, state });
+            return true;
+        } catch (err) {
+            this.logger.warn(
+                `onboarding.terminal.marker_failed id=${row.id} reason=${getErrorMessage(err)}`,
+            );
+            return false;
+        }
+    }
+
+    private async registrantGitToken(row: OnboardingRequest): Promise<string | null> {
+        if (!row.accountId || !this.gitFacade) {
+            return null;
+        }
+        return this.gitFacade.getAccessToken({ providerId: 'github', userId: row.accountId });
+    }
+
+    /** Signs and sends one `onboarding.terminal` webhook (the server fallback secret unless given one). */
     private async deliveryFor(
         url: string,
-        payload: StateMarkerPayload,
+        body: TerminalWebhookBody,
         secret = this.resolveFallbackSecret(),
     ): Promise<DeliveryResult> {
         return this.delivery.deliver({
             url,
             secret,
-            event: 'onboarding.terminal',
-            payload: payload as unknown as Record<string, unknown>,
+            event: body.event,
+            payload: body as unknown as Record<string, unknown>,
+            deliveryId: body.deliveryId,
         });
     }
 
@@ -159,5 +245,25 @@ export class OnboardingTerminalService {
 function cryptoRandomUuid(): string {
     // Imported lazily so this file is also usable in environments where
     // the @nestjs lifecycle imports it before crypto is hot-loaded.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     return require('node:crypto').randomUUID();
+}
+
+function terminalWebhookBody(
+    input: TerminalNotification,
+    marker: StateMarkerPayload,
+): TerminalWebhookBody {
+    return {
+        event: 'onboarding.terminal',
+        deliveryId: marker.deliveryId,
+        occurredAt: marker.updatedAt,
+        onboardingId: input.onboardingId,
+        workId: marker.workId,
+        status: input.status,
+        subdomain: marker.subdomain,
+        deploymentUrl: marker.deploymentUrl,
+        failureCode: marker.failureCode,
+        failureMessage: marker.failureMessage,
+        updatedAt: marker.updatedAt,
+    };
 }

@@ -3,17 +3,21 @@
 import { useMemo, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { AlertTriangle, Info, RotateCw, ShieldOff, Undo2, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
-import { JobRuntimeCredentialsForm, validateCredentialFields } from './JobRuntimeCredentialsForm';
 import {
-    JOB_RUNTIME_PROVIDER_MODE_BANNERS,
-    PROVIDERS_WITHOUT_CREDENTIALS,
-} from './job-runtime-schemas';
+    JobRuntimeCredentialsForm,
+    useCredentialFieldList,
+    useModeBannerText,
+    validateCredentialFields,
+} from './JobRuntimeCredentialsForm';
+import { PROVIDERS_WITHOUT_CREDENTIALS } from './job-runtime-schemas';
 import { providerIconMap } from './job-runtime-provider-icons';
+import { jobRuntimeProviderLabel } from './job-runtime-provider-labels';
 import {
     Dialog,
     DialogClose,
@@ -34,6 +38,7 @@ import {
     rotateJobRuntimeAction,
     upsertJobRuntimeConfigAction,
 } from '@/app/actions/settings/job-runtime';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 interface JobRuntimeSettingsProps {
     initialConfig: TenantJobRuntimeConfigResponse;
@@ -50,35 +55,11 @@ interface JobRuntimeSettingsProps {
     loadError: string | null;
 }
 
-const PROVIDER_LABELS: Record<TenantJobRuntimeProviderId, string> = {
-    trigger: 'Trigger.dev',
-    temporal: 'Temporal',
-    bullmq: 'BullMQ',
-    pgboss: 'pg-boss',
-    inngest: 'Inngest',
-    node: 'Fleet nodes',
-};
-
 const MODE_OPTIONS: { value: TenantJobRuntimeMode; labelKey: string }[] = [
     { value: 'inherit', labelKey: 'mode.inherit' },
     { value: 'byo', labelKey: 'mode.byo' },
     { value: 'override', labelKey: 'mode.override' },
 ];
-
-function formatTimestamp(value: string | null): string {
-    if (!value) return '-';
-    try {
-        return new Date(value).toLocaleString(undefined, {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    } catch {
-        return value;
-    }
-}
 
 /**
  * EW-742 P2.1 — tenant admin UI for the job-runtime overlay.
@@ -105,21 +86,31 @@ export function JobRuntimeSettings({
     loadError,
 }: JobRuntimeSettingsProps) {
     const t = useTranslations('dashboard.settings.jobRuntime');
+    const answerOf = useAnswerOf();
+    const dateTimeText = useDateTimeText();
     const [config, setConfig] = useState<TenantJobRuntimeConfigResponse>(initialConfig);
 
     // EW-742 P5 (T34) — derive picker options from the operator
     // allow-list. Order follows the operator declaration (the server
     // preserves it). Memoised against the prop so toggling unrelated
     // form state doesn't re-build the array.
+    const nodeProviderName = t('node.providerName');
     const providerOptions = useMemo(
-        () => availableProviders.map((value) => ({ value, label: PROVIDER_LABELS[value] })),
-        [availableProviders],
+        () =>
+            availableProviders.map((value) => ({
+                value,
+                label: jobRuntimeProviderLabel(value, nodeProviderName),
+            })),
+        [availableProviders, nodeProviderName],
     );
 
     // EW-742 — brand-mark badges for the picker, keyed by provider id and fed
     // to the Select via `iconMap`; each <option> opts in with `data-icon`.
-    // Static (provider set is fixed), so build once.
-    const providerIcons = useMemo(() => providerIconMap(18), []);
+    // The provider set is fixed; only the Fleet nodes name follows the page's language.
+    const providerIcons = useMemo(
+        () => providerIconMap(18, { node: nodeProviderName }),
+        [nodeProviderName],
+    );
 
     // Form-local state mirrors the editable shape of the upsert payload.
     // We initialise providerId with a sane default when the row is the
@@ -155,6 +146,9 @@ export function JobRuntimeSettings({
                 : [],
         [needsCredentials, providerHasCredentials, providerId, mode, credentialValues],
     );
+    const credentialFieldList = useCredentialFieldList(providerId);
+    const modeBanner = useModeBannerText(providerId, mode);
+    const showsBannerAboveForm = !needsCredentials && providerHasCredentials;
 
     const applyConfig = (next: TenantJobRuntimeConfigResponse) => {
         setConfig(next);
@@ -173,6 +167,10 @@ export function JobRuntimeSettings({
         config.providerId !== null &&
         !availableProviders.includes(config.providerId);
     const noProvidersAvailable = availableProviders.length === 0;
+    let savedProviderName = t('readout.providerNone');
+    if (config.providerId) {
+        savedProviderName = jobRuntimeProviderLabel(config.providerId, nodeProviderName);
+    }
 
     const handleSave = () => {
         if (needsCredentials && !credentialsSecretRef.trim()) {
@@ -180,9 +178,8 @@ export function JobRuntimeSettings({
             return;
         }
         if (missingRequiredFields.length > 0) {
-            toast.error(
-                t('messages.requiredFieldsMissing', { fields: missingRequiredFields.join(', ') }),
-            );
+            const fields = credentialFieldList(missingRequiredFields);
+            toast.error(t('messages.requiredFieldsMissing', { fields }));
             return;
         }
 
@@ -197,7 +194,9 @@ export function JobRuntimeSettings({
         }
 
         startTransition(async () => {
-            const result = await upsertJobRuntimeConfigAction(payload);
+            const result = await answerOf(upsertJobRuntimeConfigAction(payload), {
+                canRepeat: true,
+            });
             if (result.success) {
                 applyConfig(result.data);
                 setCredentialsSecretRef('');
@@ -211,7 +210,7 @@ export function JobRuntimeSettings({
 
     const handleRotate = () => {
         startTransition(async () => {
-            const result = await rotateJobRuntimeAction();
+            const result = await answerOf(rotateJobRuntimeAction());
             if (result.success) {
                 const { credentialVersion } = result.data;
                 setConfig((prev) => ({
@@ -227,7 +226,7 @@ export function JobRuntimeSettings({
 
     const handleForceInvalidate = () => {
         startTransition(async () => {
-            const result = await forceInvalidateJobRuntimeAction();
+            const result = await answerOf(forceInvalidateJobRuntimeAction());
             setConfirmInvalidate(false);
             if (result.success) {
                 const { credentialVersion } = result.data;
@@ -244,7 +243,9 @@ export function JobRuntimeSettings({
 
     const handleRevert = () => {
         startTransition(async () => {
-            const result = await revertJobRuntimeToInheritAction();
+            const result = await answerOf(revertJobRuntimeToInheritAction(), {
+                canRepeat: true,
+            });
             setConfirmRevert(false);
             if (result.success) {
                 applyConfig(result.data);
@@ -280,7 +281,7 @@ export function JobRuntimeSettings({
                     <AlertTriangle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
                     <p className="text-sm text-text dark:text-text-dark">
                         {t('messages.providerNoLongerAllowed', {
-                            provider: PROVIDER_LABELS[config.providerId] ?? config.providerId,
+                            provider: jobRuntimeProviderLabel(config.providerId, nodeProviderName),
                         })}
                     </p>
                 </div>
@@ -297,10 +298,7 @@ export function JobRuntimeSettings({
 
             <div className="grid grid-cols-1 @lg/main:grid-cols-2 gap-4 p-4 rounded-lg border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40">
                 <Readout label={t('readout.mode')} value={t(`mode.${config.mode}` as never)} />
-                <Readout
-                    label={t('readout.provider')}
-                    value={config.providerId ?? t('readout.providerNone')}
-                />
+                <Readout label={t('readout.provider')} value={savedProviderName} />
                 <Readout
                     label={t('readout.credentialVersion')}
                     value={
@@ -317,7 +315,7 @@ export function JobRuntimeSettings({
                             : t('readout.noCredentials')
                     }
                 />
-                <Readout label={t('readout.updatedAt')} value={formatTimestamp(config.updatedAt)} />
+                <Readout label={t('readout.updatedAt')} value={dateTimeText(config.updatedAt)} />
                 <Readout
                     label={t('readout.enabled')}
                     value={config.enabled ? t('readout.yes') : t('readout.no')}
@@ -388,19 +386,15 @@ export function JobRuntimeSettings({
                   platform's shared project" copy). Render it above so the
                   operator sees what `inherit` means for the picked provider.
                 */}
-                {!needsCredentials &&
-                    providerHasCredentials &&
-                    JOB_RUNTIME_PROVIDER_MODE_BANNERS[providerId]?.[mode] && (
-                        <div
-                            className="flex items-start gap-2 p-3 bg-info/10 border border-info/20 rounded-lg"
-                            data-testid={`job-runtime-mode-banner-${providerId}-${mode}`}
-                        >
-                            <Info className="w-4 h-4 text-info flex-shrink-0 mt-0.5" aria-hidden />
-                            <p className="text-xs text-text dark:text-text-dark">
-                                {JOB_RUNTIME_PROVIDER_MODE_BANNERS[providerId]?.[mode]}
-                            </p>
-                        </div>
-                    )}
+                {showsBannerAboveForm && modeBanner && (
+                    <div
+                        className="flex items-start gap-2 p-3 bg-info/10 border border-info/20 rounded-lg"
+                        data-testid={`job-runtime-mode-banner-${providerId}-${mode}`}
+                    >
+                        <Info className="w-4 h-4 text-info flex-shrink-0 mt-0.5" aria-hidden />
+                        <p className="text-xs text-text dark:text-text-dark">{modeBanner}</p>
+                    </div>
+                )}
 
                 {needsCredentials && (
                     <div className="space-y-4 p-4 rounded-lg border border-border dark:border-border-dark">

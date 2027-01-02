@@ -124,6 +124,19 @@ describe('SaveAccountForm — saving with GitHub / Google (EW-617)', () => {
         expect(await screen.findByRole('alert')).toHaveTextContent('could not start');
     });
 
+    it('says so when the connection is lost before the round trip starts', async () => {
+        mocks.startSavingWithProvider.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderForm();
+        fireEvent.click(screen.getByRole('checkbox'));
+
+        await act(async () => {
+            fireEvent.click(providerButton('google'));
+        });
+
+        expect(await screen.findByRole('alert')).toHaveTextContent('api.errors.noAnswer');
+        expect(providerButton('google')).toBeEnabled();
+    });
+
     it('shows the "session ended" panel when no temporary session is left to save', async () => {
         mocks.startSavingWithProvider.mockResolvedValue({
             success: false,

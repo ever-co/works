@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { StatusPill } from '@/components/work-agent';
+import { MissionStatusPill } from './MissionStatusPill';
 import type { Mission } from '@/lib/api/missions';
 import { ChatAboutButton } from '@/components/ai/conversations/ConversationEntryButtons';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
@@ -49,23 +49,29 @@ export function MissionCard({ mission }: { mission: Mission }) {
                     'no-underline',
                 )}
             >
-                <div className="flex items-start gap-3 mb-3 pr-6 min-w-0">
+                <div className="flex items-start gap-3 mb-3 pe-6 min-w-0">
                     <div className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-concept-missions/10 border border-concept-missions/20">
                         <Target strokeWidth={1.4} className="w-4 h-4 text-concept-missions" />
                     </div>
                     <div className="min-w-0 flex-1">
-                        <h3 className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
+                        <h3
+                            dir="auto"
+                            className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+                        >
                             {mission.title}
                         </h3>
-                        <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                        <p
+                            dir="auto"
+                            className="mt-1 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                        >
                             {markdownExcerpt(mission.description)}
                         </p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ChevronRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
                 </div>
 
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <StatusPill status={mission.status} />
+                    <MissionStatusPill status={mission.status} />
                     {isScheduled ? (
                         <span className="inline-flex items-center gap-1 rounded-full border border-info/30 bg-info/5 dark:bg-info/10 px-2 py-0.5 text-[11px] font-medium text-info">
                             <CalendarClock className="w-3 h-3" />
@@ -92,7 +98,9 @@ export function MissionCard({ mission }: { mission: Mission }) {
                             <span className="font-medium text-text-secondary dark:text-text-secondary-dark">
                                 {t('schedulePrefix')}
                             </span>{' '}
-                            <code className="font-mono">{mission.schedule}</code>
+                            <code dir="ltr" className="font-mono">
+                                {mission.schedule}
+                            </code>
                         </div>
                     )}
                     <div>
@@ -108,7 +116,7 @@ export function MissionCard({ mission }: { mission: Mission }) {
                 contextType="mission"
                 contextId={mission.id}
                 label={mission.title}
-                className="absolute right-3 bottom-3"
+                className="absolute end-3 bottom-3"
             />
         </div>
     );

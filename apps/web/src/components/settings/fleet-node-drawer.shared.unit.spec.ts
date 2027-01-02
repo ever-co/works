@@ -1,5 +1,7 @@
+import { createFormatter } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import type { FleetJobView, FleetNodeJobHistoryEntry } from '@ever-works/contracts';
+import { durationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import {
     FLEET_JOB_FILTERS,
     filterFleetJobs,
@@ -13,6 +15,9 @@ import {
     formatFleetJobDuration,
     hasFleetNodeHousekeeping,
 } from './fleet-node-drawer.shared';
+
+const english = durationUnitText(createFormatter({ locale: 'en' }));
+const german = durationUnitText(createFormatter({ locale: 'de' }));
 
 function job(over: Partial<FleetJobView> = {}): FleetJobView {
     return {
@@ -133,20 +138,25 @@ describe('fleetJobDurationMs', () => {
 
 describe('formatFleetJobDuration', () => {
     it('renders sub-second spans in milliseconds', () => {
-        expect(formatFleetJobDuration(820)).toBe('820ms');
+        expect(formatFleetJobDuration(820, english)).toBe('820ms');
     });
 
     it('renders seconds, then minutes with seconds, then hours with minutes', () => {
-        expect(formatFleetJobDuration(12_000)).toBe('12s');
-        expect(formatFleetJobDuration(252_000)).toBe('4m 12s');
-        expect(formatFleetJobDuration(5_640_000)).toBe('1h 34m');
+        expect(formatFleetJobDuration(12_000, english)).toBe('12s');
+        expect(formatFleetJobDuration(252_000, english)).toBe('4m 12s');
+        expect(formatFleetJobDuration(5_640_000, english)).toBe('1h 34m');
     });
 
     it('returns null for an unknown span so the caller renders a dash', () => {
-        expect(formatFleetJobDuration(null)).toBeNull();
-        expect(formatFleetJobDuration(undefined)).toBeNull();
-        expect(formatFleetJobDuration(-1)).toBeNull();
-        expect(formatFleetJobDuration(Number.NaN)).toBeNull();
+        expect(formatFleetJobDuration(null, english)).toBeNull();
+        expect(formatFleetJobDuration(undefined, english)).toBeNull();
+        expect(formatFleetJobDuration(-1, english)).toBeNull();
+        expect(formatFleetJobDuration(Number.NaN, english)).toBeNull();
+    });
+
+    it('uses the units of the page', () => {
+        expect(formatFleetJobDuration(252_000, german)).toBe('4 Min. 12 Sek.');
+        expect(formatFleetJobDuration(5_640_000, german)).toBe('1h 34 Min.');
     });
 });
 

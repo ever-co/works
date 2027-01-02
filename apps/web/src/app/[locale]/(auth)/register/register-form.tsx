@@ -14,6 +14,9 @@ import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { OAuthProvider } from '@/lib/api/enums';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useMounted } from '@/lib/hooks/use-mounted';
 import type { TermsAcceptanceDocument } from '@/lib/api/types-only';
 
 interface RegisterFormProps {
@@ -54,6 +57,7 @@ export default function RegisterForm({
     // keeps the message a user reads BEFORE submit identical to the one they
     // would otherwise have read after.
     const tv = useTranslations('validation.auth');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
 
@@ -69,6 +73,16 @@ export default function RegisterForm({
         // state now, and the value it carries reaches the server.
         acceptedTerms: false,
     });
+    const isPageReady = useMounted();
+    const formRef = useEarlyInput((textOf) =>
+        setFormData({
+            name: textOf('name'),
+            email: textOf('email'),
+            password: textOf('password'),
+            confirmPassword: textOf('confirmPassword'),
+            acceptedTerms: textOf('terms') !== '',
+        }),
+    );
 
     /**
      * Errors keyed by the field they belong to.
@@ -177,7 +191,7 @@ export default function RegisterForm({
         }
 
         startTransition(async () => {
-            const response = await registerAction(
+            const registration = registerAction(
                 formData.name,
                 formData.email,
                 formData.password,
@@ -191,6 +205,8 @@ export default function RegisterForm({
                     locale,
                 })),
             );
+            // When the account was created after all, a second try answers that the address is taken.
+            const response = await answerOf(registration, { canRepeat: true });
 
             if (response && !response.success) {
                 setErrors({ general: response.error || t('errors.generic') });
@@ -204,10 +220,10 @@ export default function RegisterForm({
             subtitle={t('subtitle')}
             formWidth="lg:w-3/5"
             innerMaxWidth="max-w-xl"
-            mLeft="lg:-ml-10"
+            mLeft="lg:-ms-10"
         >
             <ThemeToggle variant="fixed" />
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form ref={formRef} method="post" onSubmit={handleSubmit} className="space-y-4">
                 {errors.general && (
                     <div className="bg-danger/10 border border-danger/20 text-danger px-4 py-3 rounded-lg text-sm">
                         {errors.general}
@@ -246,7 +262,7 @@ export default function RegisterForm({
                     </div>
                 )}
 
-                <div className="lg:grid grid-cols-2 gap-4">
+                <div className="grid gap-4 lg:grid-cols-2">
                     <Input
                         type="text"
                         label={t('form.name.label')}
@@ -333,6 +349,7 @@ export default function RegisterForm({
                     */}
                     <input
                         id="terms"
+                        name="terms"
                         type="checkbox"
                         required
                         checked={formData.acceptedTerms}
@@ -345,7 +362,7 @@ export default function RegisterForm({
 
                     <label
                         htmlFor="terms"
-                        className="ml-2 text-xs text-text-secondary dark:text-text-secondary-dark"
+                        className="ms-2 text-xs text-text-secondary dark:text-text-secondary-dark"
                     >
                         {t('form.terms.text')}{' '}
                         {/*
@@ -384,7 +401,7 @@ export default function RegisterForm({
 
                 <Button
                     type="submit"
-                    disabled={isPending || termsUnavailable}
+                    disabled={!isPageReady || isPending || termsUnavailable}
                     loading={isPending}
                     fullWidth
                     className="bg-primary hover:bg-primary-hover"
@@ -400,7 +417,7 @@ export default function RegisterForm({
                             </div>
 
                             <div className="relative flex justify-center text-sm">
-                                <span className="bg-background dark:bg-background-dark px-2 text-text-muted dark:text-text-muted-dark">
+                                <span className="bg-background dark:bg-surface-dark px-2 text-text-muted dark:text-text-muted-dark">
                                     {t('socialSignUp.divider')}
                                 </span>
                             </div>

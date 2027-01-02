@@ -15,6 +15,7 @@ import {
     RUN_RECEIPT_FLEET_USAGE_READER,
     type RunReceiptFleetUsageReader,
 } from './run-receipt-fleet-usage-reader';
+import { runReceiptFailure } from './run-time-limit';
 
 /**
  * Step names the receipt counts are composed from — the same literals the
@@ -72,8 +73,10 @@ export class RunReceiptService {
 
         // Same second gate the session-detail endpoint applies: the run's
         // Agent must be visible in this scope too.
+        let ownLimitSeconds: number | null;
         try {
-            await this.agents.getOne(userId, run.agentId, ownershipScope);
+            const agent = await this.agents.getOne(userId, run.agentId, ownershipScope);
+            ownLimitSeconds = agent?.maxRunDurationSeconds ?? null;
         } catch (error) {
             if (error instanceof NotFoundException) return null;
             throw error;
@@ -94,6 +97,8 @@ export class RunReceiptService {
             (path): path is string => typeof path === 'string' && path.length > 0,
         );
 
+        const failure = runReceiptFailure(run, ownLimitSeconds);
+
         return {
             row,
             cost,
@@ -108,6 +113,7 @@ export class RunReceiptService {
             filesTouched,
             captureTruncated: truncatedMarkers > 0,
             ...(this.fleetUsage ? { fleetUsage } : {}),
+            ...(failure ? { failure } : {}),
             knowledge: citations.map((citation): RunKnowledgeCitation => ({
                 documentId: citation.documentId,
                 workId: citation.workId,

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
     AlertCircle,
@@ -17,11 +17,16 @@ import {
     Zap,
     Check,
 } from 'lucide-react';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
+import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import {
     cancelSubscriptionAction,
     changePlanAction,
@@ -65,7 +70,6 @@ import {
     canManageSeats,
     canUpgradePlan,
     estimatePaygCents,
-    formatCentsPerCredit,
     canResumeSubscription,
     formatCardExpiry,
     formatPaymentMethod,
@@ -84,6 +88,9 @@ import {
     type SubscriptionState,
 } from '@/lib/api/billing.shared';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { PaygTierList } from '@/components/settings/billing/PaygTierList';
+import { PriceListLink } from '@/components/settings/billing/PriceListLink';
 
 interface BillingSettingsProps {
     paymentsEnabled: boolean;
@@ -108,6 +115,12 @@ const LEDGER_PAGE_SIZE = 10;
 /** The API's seat cap (`SetSeatsDto`, `@Max(10_000)` in apps/api/src/billing/dto/seats.dto.ts). */
 const MAX_SEATS = 10_000;
 
+/** The API's limit (`UpdateAutoRechargeDto`, `@Max(1_000_000)` in apps/api/src/billing/dto/billing.dto.ts). */
+const MAX_AUTO_RECHARGE_THRESHOLD = 1_000_000;
+
+const FIELD_STYLE =
+    'rounded-md border-border dark:border-border-dark bg-transparent dark:bg-transparent px-3 py-1.5 pe-8 rtl:pr-3 text-xs';
+
 const KIND_TONE_CLASSES: Record<ReturnType<typeof ledgerKindTone>, string> = {
     positive:
         'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20',
@@ -123,16 +136,6 @@ const STATUS_TONE_CLASSES: Record<ReturnType<typeof subscriptionStatusTone>, str
 };
 
 /** `Aug 12, 2026`, or null when the provider gave us no period end. */
-function formatPeriodDate(value: string | null): string | null {
-    if (!value) {
-        return null;
-    }
-    const date = new Date(value);
-    return Number.isNaN(date.getTime())
-        ? null
-        : date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
 function SectionCard({
     icon: Icon,
     title,
@@ -182,7 +185,7 @@ function PaymentMethodManageLink({ label }: { label: string }) {
             className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
         >
             {label}
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3 h-3 rtl:rotate-180" />
         </Link>
     );
 }
@@ -200,12 +203,13 @@ function PlanCheckoutSeats({
 }: {
     plan: SubscriptionPlanListItem;
     cycle: PlanBillingCycle;
-    value: string;
-    onChange: (value: string) => void;
+    value: FieldNumber;
+    onChange: (value: FieldNumber) => void;
 }) {
     const t = useTranslations('dashboard.settings.billing');
+    const locale = useLocale();
     const included = plan.seatsIncluded ?? 0;
-    const wanted = value === '' ? included : Number(value);
+    const wanted = typeof value === 'number' ? value : included;
     const extra = planExtraSeats(plan, wanted);
     const period =
         planCheckoutInterval(plan, cycle) === 'annual' ? t('plans.perYear') : t('plans.perMonth');
@@ -214,17 +218,17 @@ function PlanCheckoutSeats({
         <div className="space-y-1" data-testid={`billing-plan-checkout-seats-${plan.code}`}>
             <label className="flex items-center justify-between gap-2 text-xs text-text-muted dark:text-text-muted-dark">
                 {t('plans.checkoutSeats.label')}
-                <input
-                    type="number"
-                    min={included}
-                    step="1"
-                    inputMode="numeric"
-                    placeholder={String(included)}
-                    value={value}
-                    data-testid={`billing-plan-seats-input-${plan.code}`}
-                    onChange={(e) => onChange(e.target.value)}
-                    className="w-20 rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1 text-right text-xs text-text dark:text-text-dark"
-                />
+                <div className="w-24 shrink-0">
+                    <NumberInput
+                        value={value}
+                        onChange={onChange}
+                        min={included}
+                        isWhole
+                        placeholder={included.toLocaleString(locale)}
+                        data-testid={`billing-plan-seats-input-${plan.code}`}
+                        className={cn(FIELD_STYLE, 'px-2 py-1 pe-8 rtl:pr-2 text-end')}
+                    />
+                </div>
             </label>
             {extra > 0 ? (
                 <p
@@ -236,6 +240,7 @@ function PlanCheckoutSeats({
                         price: formatMonthlyPrice(
                             String(planSeatPricePerCycle(plan, cycle)),
                             plan.currency,
+                            locale,
                         ),
                         period,
                     })}
@@ -247,7 +252,7 @@ function PlanCheckoutSeats({
                     data-testid={`billing-plan-checkout-total-${plan.code}`}
                 >
                     {t('plans.checkoutSeats.total', {
-                        amount: formatMonthlyPrice(String(total), plan.currency),
+                        amount: formatMonthlyPrice(String(total), plan.currency, locale),
                         period,
                     })}
                 </p>
@@ -268,6 +273,11 @@ export function BillingSettings({
     initialSeats = null,
 }: BillingSettingsProps) {
     const t = useTranslations('dashboard.settings.billing');
+    const answerOf = useAnswerOf();
+    const dateTimeText = useDateTimeText();
+    const locale = useLocale();
+    const countText = useCallback((count: number) => count.toLocaleString(locale), [locale]);
+    const numbersToSave = useNumbersToSave();
     const [isPending, startTransition] = useTransition();
 
     const subscriptionsEnabled = initialPlans?.enabled ?? initialPlan?.enabled ?? false;
@@ -312,16 +322,14 @@ export function BillingSettings({
     // Billing cycle + Members count for a NEW subscription (Gauzy Ever Works #126). The cycle
     // toggle only renders when at least one paid plan sells a yearly price.
     const [billingCycle, setBillingCycle] = useState<PlanBillingCycle>('monthly');
-    const [checkoutSeats, setCheckoutSeats] = useState<Record<string, string>>({});
+    const [checkoutSeats, setCheckoutSeats] = useState<Record<string, FieldNumber>>({});
     const anyPlanSellsAnnual = plans.some((plan) => planSellsAnnual(plan));
     const [licencePendingCode, setLicencePendingCode] = useState<string | null>(null);
     const [licenceConfirmCode, setLicenceConfirmCode] = useState<string | null>(null);
 
     const [autoRechargeOn, setAutoRechargeOn] = useState(overview?.autoRecharge.enabled ?? false);
-    const [autoRechargeThreshold, setAutoRechargeThreshold] = useState(
-        overview?.autoRecharge.thresholdCredits != null
-            ? String(overview.autoRecharge.thresholdCredits)
-            : '',
+    const [autoRechargeThreshold, setAutoRechargeThreshold] = useState<FieldNumber>(
+        overview?.autoRecharge.thresholdCredits ?? null,
     );
     const [autoRechargePackId, setAutoRechargePackId] = useState(
         overview?.autoRecharge.packId ?? packs[0]?.id ?? '',
@@ -335,34 +343,38 @@ export function BillingSettings({
     const paygUiEnabled = canConfigurePayg(overview, paymentsEnabled);
     const [payg, setPayg] = useState<PaygState | null>(overview?.payg ?? null);
     const [paygOn, setPaygOn] = useState(overview?.payg?.enabled ?? false);
-    const [paygCap, setPaygCap] = useState(
-        overview?.payg ? String(overview.payg.monthlyCapCredits) : '',
-    );
+    const [paygCap, setPaygCap] = useState<FieldNumber>(overview?.payg?.monthlyCapCredits ?? null);
     const [paygSaving, setPaygSaving] = useState(false);
-    const paygCapNumber = Number(paygCap);
-    const paygCapEstimateCents =
-        payg && Number.isFinite(paygCapNumber) && paygCapNumber > 0
-            ? estimatePaygCents(paygCapNumber, payg.tiers)
-            : null;
-    const paygPeriodEndLabel = formatPeriodDate(payg?.periodEnd ?? null);
+    const hasPaygCap = typeof paygCap === 'number' && paygCap > 0;
+    const paygCapEstimateCents = payg && hasPaygCap ? estimatePaygCents(paygCap, payg.tiers) : null;
+    const periodDateText = (value: string | null | undefined): string | null => {
+        if (!value) return null;
+        return dateTimeText(value, SHORT_DATE);
+    };
+    const paygPeriodEndLabel = periodDateText(payg?.periodEnd);
 
     const handleSavePayg = useCallback(async () => {
+        const numbers = numbersToSave({
+            cap: { label: t('payg.capLabel'), value: paygCap, isNeeded: paygOn, isHidden: !paygOn },
+        });
+        if (numbers === null) return;
         setPaygSaving(true);
         try {
-            const cap = Number(paygCap);
-            const result = await updatePaygAction(
-                paygOn
-                    ? {
-                          enabled: true,
-                          monthlyCapCredits:
-                              Number.isFinite(cap) && cap > 0 ? Math.round(cap) : undefined,
-                      }
-                    : { enabled: false },
+            const result = await answerOf(
+                updatePaygAction(
+                    paygOn
+                        ? {
+                              enabled: true,
+                              monthlyCapCredits: numbers.cap ?? undefined,
+                          }
+                        : { enabled: false },
+                ),
+                { canRepeat: true },
             );
             if (result.success && result.payg) {
                 setPayg(result.payg);
                 setPaygOn(result.payg.enabled);
-                setPaygCap(String(result.payg.monthlyCapCredits));
+                setPaygCap(result.payg.monthlyCapCredits);
                 toast.success(t('payg.saved'));
             } else {
                 toast.error(result.error ?? t('payg.saveError'));
@@ -370,33 +382,33 @@ export function BillingSettings({
         } finally {
             setPaygSaving(false);
         }
-    }, [paygCap, paygOn, t]);
+    }, [answerOf, paygCap, paygOn, numbersToSave, t]);
 
     // ── Seats (billing spec §3.6) — employees OR agents ───────────────
     const [seats, setSeats] = useState<SeatsState | null>(initialSeats);
-    const [seatsInput, setSeatsInput] = useState(
-        initialSeats?.allowance != null ? String(initialSeats.allowance) : '',
-    );
+    const [seatsInput, setSeatsInput] = useState<FieldNumber>(initialSeats?.allowance ?? null);
     const [seatsSaving, setSeatsSaving] = useState(false);
     const seatsManageable = canManageSeats(seats, paymentsEnabled);
+    const hasSeatLimit = seats !== null && seats.allowance !== null;
+    const showSeatsNotManageable = hasSeatLimit && !seatsManageable;
 
     const handleSaveSeats = useCallback(async () => {
-        const wanted = Number(seatsInput);
-        if (!Number.isFinite(wanted) || wanted < 0) {
-            return;
-        }
-        // The input's `max` only bounds its spinner (it is in no form), so a
-        // typed 15000 reached the API, whose `@Max` answered a generic 400.
-        if (Math.round(wanted) > MAX_SEATS) {
-            toast.error(t('seats.tooMany', { max: MAX_SEATS.toLocaleString('en-US') }));
+        const numbers = numbersToSave({
+            seats: { label: t('seats.totalLabel'), value: seatsInput, isNeeded: true },
+        });
+        if (numbers === null) return;
+        // The field's `max` only bounds its arrows, so a typed 15000 reached the API, whose `@Max`
+        // answered a generic 400.
+        if (numbers.seats > MAX_SEATS) {
+            toast.error(t('seats.tooMany', { max: countText(MAX_SEATS) }));
             return;
         }
         setSeatsSaving(true);
         try {
-            const result = await updateSeatsAction(Math.round(wanted));
+            const result = await answerOf(updateSeatsAction(numbers.seats));
             if (result.success && result.seats) {
                 setSeats(result.seats);
-                setSeatsInput(result.seats.allowance != null ? String(result.seats.allowance) : '');
+                setSeatsInput(result.seats.allowance);
                 toast.success(t('seats.saved'));
             } else {
                 toast.error(result.error ?? t('seats.saveError'));
@@ -404,7 +416,7 @@ export function BillingSettings({
         } finally {
             setSeatsSaving(false);
         }
-    }, [seatsInput, t]);
+    }, [answerOf, seatsInput, numbersToSave, countText, t]);
 
     const invoices = initialInvoices?.invoices ?? [];
     const paymentMethodLabel = formatPaymentMethod(overview?.paymentMethod ?? null);
@@ -425,7 +437,7 @@ export function BillingSettings({
     const showCancel = canCancelSubscription(overviewWithLiveSubscription, paymentsEnabled);
     const showResume = canResumeSubscription(overviewWithLiveSubscription, paymentsEnabled);
     const statusToneClass = STATUS_TONE_CLASSES[subscriptionStatusTone(subscription.status)];
-    const periodEndLabel = formatPeriodDate(subscription.currentPeriodEnd);
+    const periodEndLabel = periodDateText(subscription.currentPeriodEnd);
     // Already subscribed ⇒ a second recurring checkout would 409 on the server (billing A1), so
     // the paid cards route to the billing portal and the cycle toggle / Members count are hidden.
     const subscribedRecurring =
@@ -434,7 +446,7 @@ export function BillingSettings({
     const handleCancelSubscription = useCallback(async () => {
         setLifecyclePending(true);
         try {
-            const result = await cancelSubscriptionAction();
+            const result = await answerOf(cancelSubscriptionAction());
             if (result.success && result.subscription) {
                 setSubscription(result.subscription);
                 toast.success(t('currentPlan.cancelSuccess'));
@@ -444,12 +456,12 @@ export function BillingSettings({
         } finally {
             setLifecyclePending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleResumeSubscription = useCallback(async () => {
         setLifecyclePending(true);
         try {
-            const result = await resumeSubscriptionAction();
+            const result = await answerOf(resumeSubscriptionAction());
             if (result.success && result.subscription) {
                 setSubscription(result.subscription);
                 toast.success(t('currentPlan.resumeSuccess'));
@@ -459,12 +471,12 @@ export function BillingSettings({
         } finally {
             setLifecyclePending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleOpenPortal = useCallback(async () => {
         setLifecyclePending(true);
         try {
-            const result = await openBillingPortalAction();
+            const result = await answerOf(openBillingPortalAction(), { canRepeat: true });
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -473,7 +485,7 @@ export function BillingSettings({
         } finally {
             setLifecyclePending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleBuyCredits = useCallback(async () => {
         if (!selectedPackId) {
@@ -482,7 +494,9 @@ export function BillingSettings({
         setCheckoutPending(true);
         try {
             // Only a PACK ID crosses the wire — the server prices it.
-            const result = await startCreditCheckoutAction(selectedPackId);
+            const result = await answerOf(startCreditCheckoutAction(selectedPackId), {
+                canRepeat: true,
+            });
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -491,7 +505,7 @@ export function BillingSettings({
         } finally {
             setCheckoutPending(false);
         }
-    }, [selectedPackId, t]);
+    }, [answerOf, selectedPackId, t]);
 
     /**
      * Start a recurring plan checkout on the chosen cycle and Members count.
@@ -507,19 +521,28 @@ export function BillingSettings({
             toast.info(t('plans.upgradeHint'));
             return;
         }
+        const numbers = numbersToSave({
+            seats: {
+                label: t('plans.checkoutSeats.label'),
+                value: checkoutSeats[plan.code] ?? null,
+                isHidden: !planSellsExtraSeats(plan),
+            },
+        });
+        if (numbers === null) return;
         setUpgradingPlanCode(plan.code);
         try {
             // Only hints cross the wire — the server prices the plan code. `interval` is sent only
             // for annual, so a monthly checkout keeps the original one-field body; `seats` (the
             // TOTAL wanted, allowance included) only when it actually buys extra Members.
             const interval = planCheckoutInterval(plan, billingCycle);
-            const wantedSeats = Number(checkoutSeats[plan.code]);
+            const wantedSeats = numbers.seats ?? 0;
             const buysExtraSeats =
                 planSellsExtraSeats(plan) && planExtraSeats(plan, wantedSeats) > 0;
-            const result = await startPlanCheckoutAction(plan.code, {
+            const checkout = startPlanCheckoutAction(plan.code, {
                 ...(interval === 'annual' ? { interval } : {}),
-                ...(buysExtraSeats ? { seats: Math.floor(wantedSeats) } : {}),
+                ...(buysExtraSeats ? { seats: wantedSeats } : {}),
             });
+            const result = await answerOf(checkout, { canRepeat: true });
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -531,7 +554,7 @@ export function BillingSettings({
     };
 
     /**
-     * Buy a perpetual self-hosted commercial licence.
+     * Buy a one-time self-hosted edition, with membership of Ever Platform.
      *
      * 🛑 Deliberately NOT wrapped in `useCallback`. A callback memoized on
      * `[upgradeEnabled, t]` (both stable for the mounted component) captures
@@ -548,9 +571,10 @@ export function BillingSettings({
         try {
             // `interval: lifetime` selects the one-off SKU; the server still
             // prices it from the catalog.
-            const result = await startPlanCheckoutAction(licence.code, {
-                interval: 'lifetime',
-            });
+            const result = await answerOf(
+                startPlanCheckoutAction(licence.code, { interval: 'lifetime' }),
+                { canRepeat: true },
+            );
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -563,17 +587,25 @@ export function BillingSettings({
     };
 
     const handleSaveAutoRecharge = useCallback(async () => {
+        const numbers = numbersToSave({
+            threshold: {
+                label: t('autoRecharge.thresholdPlaceholder'),
+                value: autoRechargeThreshold,
+                isNeeded: autoRechargeOn,
+                isHidden: !autoRechargeOn,
+            },
+        });
+        if (numbers === null) return;
         setAutoRechargeSaving(true);
         try {
-            const threshold = Number(autoRechargeThreshold);
-            const result = await updateAutoRechargeAction({
-                enabled: autoRechargeOn,
-                thresholdCredits:
-                    Number.isFinite(threshold) && threshold >= 0
-                        ? Math.round(threshold)
-                        : undefined,
-                packId: autoRechargePackId || undefined,
-            });
+            const result = await answerOf(
+                updateAutoRechargeAction({
+                    enabled: autoRechargeOn,
+                    thresholdCredits: numbers.threshold ?? undefined,
+                    packId: autoRechargePackId || undefined,
+                }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('autoRecharge.saved'));
             } else {
@@ -582,7 +614,7 @@ export function BillingSettings({
         } finally {
             setAutoRechargeSaving(false);
         }
-    }, [autoRechargeOn, autoRechargeThreshold, autoRechargePackId, t]);
+    }, [answerOf, autoRechargeOn, autoRechargeThreshold, autoRechargePackId, numbersToSave, t]);
 
     // ── Ledger paging + kind filter (client refetch via web proxy) ──
     const [ledger, setLedger] = useState<CreditsLedgerPage | null>(initialLedger);
@@ -626,7 +658,7 @@ export function BillingSettings({
 
     const handleSwitchPlan = (plan: SubscriptionPlanListItem) => {
         startTransition(async () => {
-            const result = await changePlanAction(plan.code);
+            const result = await answerOf(changePlanAction(plan.code));
             if (result.success) {
                 toast.success(t('plans.changeSuccess', { name: plan.name }));
             } else {
@@ -646,6 +678,8 @@ export function BillingSettings({
                 </h2>
                 <p className="text-text-muted dark:text-text-muted-dark text-sm">{t('subtitle')}</p>
             </div>
+
+            <AccountRequiredNote action="payment" />
 
             {/* ── Just-completed checkout ──────────────────────────────────
                 A perpetual licence deliberately writes no subscription row and
@@ -738,7 +772,7 @@ export function BillingSettings({
                             {currentPlan
                                 ? isFreePlan(currentPlan)
                                     ? t('plans.free')
-                                    : `${formatMonthlyPrice(currentPlan.monthlyPrice, currentPlan.currency)}${t('plans.perMonth')}`
+                                    : `${formatMonthlyPrice(currentPlan.monthlyPrice, currentPlan.currency, locale)}${t('plans.perMonth')}`
                                 : t('plans.free')}
                         </p>
                     </div>
@@ -885,7 +919,7 @@ export function BillingSettings({
                                     <p className="text-lg font-semibold text-text dark:text-text-dark">
                                         {isFreePlan(plan)
                                             ? t('plans.free')
-                                            : `${formatMonthlyPrice(planCyclePricePerMonth(plan, billingCycle), plan.currency)}${t('plans.perMonth')}`}
+                                            : `${formatMonthlyPrice(planCyclePricePerMonth(plan, billingCycle), plan.currency, locale)}${t('plans.perMonth')}`}
                                     </p>
                                     {!isFreePlan(plan) && billingCycle === 'annual' ? (
                                         <p
@@ -897,6 +931,7 @@ export function BillingSettings({
                                                       amount: formatMonthlyPrice(
                                                           plan.annualPrice ?? '0',
                                                           plan.currency,
+                                                          locale,
                                                       ),
                                                   })
                                                 : t('plans.monthlyOnly')}
@@ -929,6 +964,7 @@ export function BillingSettings({
                                                 amount: formatCreditsAsDollars(
                                                     plan.dailyFreeCredits,
                                                     plan.currency,
+                                                    locale,
                                                 ),
                                             })}
                                         </li>
@@ -954,7 +990,7 @@ export function BillingSettings({
                                     <PlanCheckoutSeats
                                         plan={plan}
                                         cycle={billingCycle}
-                                        value={checkoutSeats[plan.code] ?? ''}
+                                        value={checkoutSeats[plan.code] ?? null}
                                         onChange={(value) =>
                                             setCheckoutSeats((prev) => ({
                                                 ...prev,
@@ -1012,7 +1048,7 @@ export function BillingSettings({
                 )}
             </SectionCard>
 
-            {/* ── Commercial licence (self-hosted) ──────────────────────────
+            {/* ── One-time edition (self-hosted) ──────────────────────────
                 Deliberately its own card, BELOW the switcher and never inside
                 it. A licence is not a tier you can switch to: the activation
                 path writes no subscription row and grants no plan, because it
@@ -1039,6 +1075,7 @@ export function BillingSettings({
                                         {formatMonthlyPrice(
                                             String(licence.lifetimePrice ?? '0'),
                                             licence.currency,
+                                            locale,
                                         )}
                                     </p>
                                 </div>
@@ -1090,6 +1127,7 @@ export function BillingSettings({
                                             price: formatMonthlyPrice(
                                                 String(licence.lifetimePrice ?? '0'),
                                                 licence.currency,
+                                                locale,
                                             ),
                                         })}
                                     </Button>
@@ -1112,12 +1150,15 @@ export function BillingSettings({
                         className="text-2xl font-semibold text-text dark:text-text-dark"
                         data-testid="billing-balance"
                     >
-                        {balanceCredits === null ? '—' : formatCreditsAsDollars(balanceCredits)}
+                        {balanceCredits === null
+                            ? '—'
+                            : formatCreditsAsDollars(balanceCredits, 'usd', locale)}
                     </span>
                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                         {t('credits.balanceLabel')}
                     </span>
                 </div>
+                <PriceListLink testId="billing-price-list-link" />
 
                 {buyEnabled ? (
                     <div className="space-y-3">
@@ -1132,20 +1173,21 @@ export function BillingSettings({
                                         aria-pressed={selectedPackId === pack.id}
                                         onClick={() => setSelectedPackId(pack.id)}
                                         className={cn(
-                                            'rounded-lg border p-3 text-left transition-colors',
+                                            'rounded-lg border p-3 text-start transition-colors',
                                             selectedPackId === pack.id
                                                 ? 'border-primary/60 bg-primary/5'
                                                 : 'border-border dark:border-border-dark hover:border-primary/40',
                                         )}
                                     >
                                         <p className="text-sm font-semibold text-text dark:text-text-dark">
-                                            {pack.credits.toLocaleString('en-US')}
+                                            {countText(pack.credits)}
                                         </p>
                                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                             {t('credits.packPrice', {
                                                 price: formatCreditsAsDollars(
                                                     pack.priceCents,
                                                     pack.currency,
+                                                    locale,
                                                 ),
                                             })}
                                         </p>
@@ -1245,25 +1287,38 @@ export function BillingSettings({
                                 {t('autoRecharge.description')}
                             </label>
                             <div className="flex flex-wrap items-center gap-2">
-                                <input
-                                    type="number"
-                                    min="0"
-                                    inputMode="numeric"
-                                    placeholder={t('autoRecharge.thresholdPlaceholder')}
-                                    value={autoRechargeThreshold}
-                                    disabled={!autoRechargeOn}
-                                    data-testid="billing-auto-recharge-threshold"
-                                    onChange={(e) => setAutoRechargeThreshold(e.target.value)}
-                                    className="w-32 rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-1.5 text-xs text-text dark:text-text-dark disabled:opacity-50"
-                                />
+                                <div className="w-48">
+                                    <NumberInput
+                                        value={autoRechargeThreshold}
+                                        onChange={setAutoRechargeThreshold}
+                                        min={0}
+                                        max={MAX_AUTO_RECHARGE_THRESHOLD}
+                                        isWhole
+                                        staysInside
+                                        placeholder={t('autoRecharge.thresholdPlaceholder')}
+                                        disabled={!autoRechargeOn}
+                                        data-testid="billing-auto-recharge-threshold"
+                                        className={cn(FIELD_STYLE, 'disabled:opacity-50')}
+                                    />
+                                </div>
+                                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                    {t('payg.capRange', {
+                                        min: countText(0),
+                                        max: countText(MAX_AUTO_RECHARGE_THRESHOLD),
+                                    })}
+                                </p>
                                 <Select
                                     value={autoRechargePackId}
                                     onValueChange={(value: string) => setAutoRechargePackId(value)}
                                 >
                                     {packs.map((pack) => (
                                         <option key={pack.id} value={pack.id}>
-                                            {pack.credits.toLocaleString('en-US')} —{' '}
-                                            {formatCreditsAsDollars(pack.priceCents, pack.currency)}
+                                            {countText(pack.credits)} —{' '}
+                                            {formatCreditsAsDollars(
+                                                pack.priceCents,
+                                                pack.currency,
+                                                locale,
+                                            )}
                                         </option>
                                     ))}
                                 </Select>
@@ -1301,21 +1356,21 @@ export function BillingSettings({
                             data-testid="billing-seats-usage"
                         >
                             {seats.allowance === null
-                                ? t('seats.unlimited', { used: seats.used.toLocaleString('en-US') })
+                                ? t('seats.unlimited', { used: countText(seats.used) })
                                 : t('seats.usage', {
-                                      used: seats.used.toLocaleString('en-US'),
-                                      allowance: seats.allowance.toLocaleString('en-US'),
+                                      used: countText(seats.used),
+                                      allowance: countText(seats.allowance),
                                   })}
                         </p>
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {t('seats.breakdown', {
-                                members: seats.members.toLocaleString('en-US'),
-                                agents: seats.agents.toLocaleString('en-US'),
+                                members: countText(seats.members),
+                                agents: countText(seats.agents),
                             })}
                             {seats.included !== null
                                 ? ` · ${t('seats.included', {
-                                      included: seats.included.toLocaleString('en-US'),
-                                      purchased: seats.purchased.toLocaleString('en-US'),
+                                      included: countText(seats.included),
+                                      purchased: countText(seats.purchased),
                                   })}`
                                 : ''}
                         </p>
@@ -1323,22 +1378,26 @@ export function BillingSettings({
                             <div className="flex flex-wrap items-end gap-3">
                                 <label className="flex flex-col gap-1 text-xs text-text-muted dark:text-text-muted-dark">
                                     {t('seats.totalLabel')}
-                                    <input
-                                        type="number"
-                                        min={seats.used}
-                                        max={MAX_SEATS}
-                                        step="1"
-                                        inputMode="numeric"
-                                        value={seatsInput}
-                                        data-testid="billing-seats-input"
-                                        onChange={(e) => setSeatsInput(e.target.value)}
-                                        className="w-28 rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-1.5 text-xs text-text dark:text-text-dark"
-                                    />
+                                    <div className="w-28">
+                                        <NumberInput
+                                            value={seatsInput}
+                                            onChange={setSeatsInput}
+                                            min={seats.used}
+                                            max={MAX_SEATS}
+                                            isWhole
+                                            data-testid="billing-seats-input"
+                                            className={FIELD_STYLE}
+                                        />
+                                    </div>
                                 </label>
                                 {seats.seatPriceCents ? (
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {t('seats.price', {
-                                            price: formatCreditsAsDollars(seats.seatPriceCents),
+                                            price: formatCreditsAsDollars(
+                                                seats.seatPriceCents,
+                                                'usd',
+                                                locale,
+                                            ),
                                         })}
                                     </span>
                                 ) : null}
@@ -1352,11 +1411,12 @@ export function BillingSettings({
                                     {t('seats.save')}
                                 </Button>
                             </div>
-                        ) : (
+                        ) : null}
+                        {showSeatsNotManageable ? (
                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('seats.notManageable')}
                             </p>
-                        )}
+                        ) : null}
                     </div>
                 </SectionCard>
             ) : null}
@@ -1416,9 +1476,13 @@ export function BillingSettings({
                                 data-testid="billing-payg-cycle"
                             >
                                 {t('payg.thisCycle', {
-                                    used: payg.cycleUsedCredits.toLocaleString('en-US'),
-                                    cap: payg.monthlyCapCredits.toLocaleString('en-US'),
-                                    estimate: formatCreditsAsDollars(payg.cycleEstimateCents),
+                                    used: countText(payg.cycleUsedCredits),
+                                    cap: countText(payg.monthlyCapCredits),
+                                    estimate: formatCreditsAsDollars(
+                                        payg.cycleEstimateCents,
+                                        'usd',
+                                        locale,
+                                    ),
                                 })}
                                 {paygPeriodEndLabel
                                     ? ` · ${t('payg.cycleEnds', { date: paygPeriodEndLabel })}`
@@ -1428,23 +1492,28 @@ export function BillingSettings({
                         <div className="flex flex-wrap items-end gap-3">
                             <label className="flex flex-col gap-1 text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('payg.capLabel')}
-                                <input
-                                    type="number"
-                                    min={payg.minMonthlyCapCredits}
-                                    max={payg.maxMonthlyCapCredits}
-                                    step="100"
-                                    inputMode="numeric"
-                                    value={paygCap}
-                                    disabled={!paygOn}
-                                    data-testid="billing-payg-cap"
-                                    onChange={(e) => setPaygCap(e.target.value)}
-                                    className="w-40 rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-1.5 text-xs text-text dark:text-text-dark disabled:opacity-50"
-                                />
+                                <div className="w-40">
+                                    <NumberInput
+                                        value={paygCap}
+                                        onChange={setPaygCap}
+                                        min={payg.minMonthlyCapCredits}
+                                        max={payg.maxMonthlyCapCredits}
+                                        step={100}
+                                        isWhole
+                                        disabled={!paygOn}
+                                        data-testid="billing-payg-cap"
+                                        className={cn(FIELD_STYLE, 'disabled:opacity-50')}
+                                    />
+                                </div>
                             </label>
                             {paygCapEstimateCents !== null ? (
                                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                     {t('payg.capEstimate', {
-                                        estimate: formatCreditsAsDollars(paygCapEstimateCents),
+                                        estimate: formatCreditsAsDollars(
+                                            paygCapEstimateCents,
+                                            'usd',
+                                            locale,
+                                        ),
                                     })}
                                 </span>
                             ) : null}
@@ -1452,42 +1521,22 @@ export function BillingSettings({
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {t('payg.capHint')}{' '}
                             {t('payg.capRange', {
-                                min: payg.minMonthlyCapCredits.toLocaleString('en-US'),
-                                max: payg.maxMonthlyCapCredits.toLocaleString('en-US'),
+                                min: countText(payg.minMonthlyCapCredits),
+                                max: countText(payg.maxMonthlyCapCredits),
                             })}
                         </p>
                         <div>
                             <p className="text-xs font-medium text-text dark:text-text-dark">
                                 {t('payg.tiersTitle')}
                             </p>
-                            <ul
-                                className="mt-1 space-y-0.5 text-xs text-text-muted dark:text-text-muted-dark"
-                                data-testid="billing-payg-tiers"
-                            >
-                                {payg.tiers.map((tier, index) => {
-                                    const from =
-                                        index === 0 ? 1 : (payg.tiers[index - 1].upTo ?? 0) + 1;
-                                    return (
-                                        <li key={`${tier.upTo ?? 'inf'}-${tier.centsPerCredit}`}>
-                                            {tier.upTo === null
-                                                ? t('payg.tierRowOpen', {
-                                                      from: from.toLocaleString('en-US'),
-                                                  })
-                                                : t('payg.tierRow', {
-                                                      from: from.toLocaleString('en-US'),
-                                                      to: tier.upTo.toLocaleString('en-US'),
-                                                  })}
-                                            {' — '}
-                                            {t('payg.perCredit', {
-                                                rate: formatCentsPerCredit(tier.centsPerCredit),
-                                            })}
-                                        </li>
-                                    );
-                                })}
-                            </ul>
+                            <PaygTierList tiers={payg.tiers} testId="billing-payg-tiers" />
                             <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('payg.invoiceThreshold', {
-                                    amount: formatCreditsAsDollars(payg.invoiceThresholdCents),
+                                    amount: formatCreditsAsDollars(
+                                        payg.invoiceThresholdCents,
+                                        'usd',
+                                        locale,
+                                    ),
                                 })}
                             </p>
                         </div>
@@ -1517,20 +1566,20 @@ export function BillingSettings({
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm" data-testid="billing-invoices-table">
                             <thead>
-                                <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
-                                    <th className="py-2 pr-4 font-medium">
+                                <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('invoices.colNumber')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('invoices.colDate')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('invoices.colStatus')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium text-right">
+                                    <th className="py-2 pe-4 font-medium text-end">
                                         {t('invoices.colTotal')}
                                     </th>
-                                    <th className="py-2 font-medium text-right" />
+                                    <th className="py-2 font-medium text-end" />
                                 </tr>
                             </thead>
                             <tbody>
@@ -1540,16 +1589,13 @@ export function BillingSettings({
                                         data-testid="billing-invoice-row"
                                         className="border-b border-border/60 dark:border-border-dark/60 last:border-0"
                                     >
-                                        <td className="py-2 pr-4 text-text dark:text-text-dark">
+                                        <td className="py-2 pe-4 text-text dark:text-text-dark">
                                             {invoice.number ?? '—'}
                                         </td>
-                                        <td className="py-2 pr-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
-                                            {new Date(invoice.issuedAt).toLocaleDateString(
-                                                undefined,
-                                                { year: 'numeric', month: 'short', day: 'numeric' },
-                                            )}
+                                        <td className="py-2 pe-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
+                                            {dateTimeText(invoice.issuedAt, SHORT_DATE)}
                                         </td>
-                                        <td className="py-2 pr-4">
+                                        <td className="py-2 pe-4">
                                             <span
                                                 className={cn(
                                                     'inline-flex rounded-full px-2 py-0.5 text-xs font-medium',
@@ -1561,13 +1607,14 @@ export function BillingSettings({
                                                 {t(`invoices.statuses.${invoice.status}`)}
                                             </span>
                                         </td>
-                                        <td className="py-2 pr-4 text-right whitespace-nowrap text-text dark:text-text-dark">
+                                        <td className="py-2 pe-4 text-end whitespace-nowrap text-text dark:text-text-dark">
                                             {formatCreditsAsDollars(
                                                 invoice.totalCents,
                                                 invoice.currency,
+                                                locale,
                                             )}
                                         </td>
-                                        <td className="py-2 text-right">
+                                        <td className="py-2 text-end">
                                             {safeHttpsUrl(invoice.hostedUrl) ? (
                                                 <a
                                                     href={
@@ -1638,16 +1685,16 @@ export function BillingSettings({
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm" data-testid="billing-ledger-table">
                             <thead>
-                                <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
-                                    <th className="py-2 pr-4 font-medium">{t('ledger.colDate')}</th>
-                                    <th className="py-2 pr-4 font-medium">{t('ledger.colType')}</th>
-                                    <th className="py-2 pr-4 font-medium">
+                                <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
+                                    <th className="py-2 pe-4 font-medium">{t('ledger.colDate')}</th>
+                                    <th className="py-2 pe-4 font-medium">{t('ledger.colType')}</th>
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('ledger.colDescription')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium text-right">
+                                    <th className="py-2 pe-4 font-medium text-end">
                                         {t('ledger.colAmount')}
                                     </th>
-                                    <th className="py-2 font-medium text-right">
+                                    <th className="py-2 font-medium text-end">
                                         {t('ledger.colBalance')}
                                     </th>
                                 </tr>
@@ -1659,17 +1706,10 @@ export function BillingSettings({
                                         data-testid="billing-ledger-row"
                                         className="border-b border-border/60 dark:border-border-dark/60 last:border-0"
                                     >
-                                        <td className="py-2 pr-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
-                                            {new Date(entry.createdAt).toLocaleDateString(
-                                                undefined,
-                                                {
-                                                    year: 'numeric',
-                                                    month: 'short',
-                                                    day: 'numeric',
-                                                },
-                                            )}
+                                        <td className="py-2 pe-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
+                                            {dateTimeText(entry.createdAt, SHORT_DATE)}
                                         </td>
-                                        <td className="py-2 pr-4">
+                                        <td className="py-2 pe-4">
                                             <span
                                                 className={cn(
                                                     'inline-flex rounded-full px-2 py-0.5 text-xs font-medium',
@@ -1679,21 +1719,31 @@ export function BillingSettings({
                                                 {t(`ledger.kinds.${entry.kind}`)}
                                             </span>
                                         </td>
-                                        <td className="py-2 pr-4 text-text dark:text-text-dark max-w-64 truncate">
-                                            {entry.description ?? '—'}
+                                        <td className="py-2 pe-4 text-text dark:text-text-dark max-w-64">
+                                            <span dir="auto" className="block truncate">
+                                                {entry.description ?? '—'}
+                                            </span>
                                         </td>
                                         <td
                                             className={cn(
-                                                'py-2 pr-4 text-right font-medium whitespace-nowrap',
+                                                'py-2 pe-4 text-end font-medium whitespace-nowrap',
                                                 entry.amountCredits >= 0
                                                     ? 'text-emerald-600 dark:text-emerald-400'
                                                     : 'text-text dark:text-text-dark',
                                             )}
                                         >
-                                            {formatSignedCredits(entry.amountCredits)}
+                                            {formatSignedCredits(
+                                                entry.amountCredits,
+                                                'usd',
+                                                locale,
+                                            )}
                                         </td>
-                                        <td className="py-2 text-right whitespace-nowrap text-text-muted dark:text-text-muted-dark">
-                                            {formatCreditsAsDollars(entry.balanceAfter)}
+                                        <td className="py-2 text-end whitespace-nowrap text-text-muted dark:text-text-muted-dark">
+                                            {formatCreditsAsDollars(
+                                                entry.balanceAfter,
+                                                'usd',
+                                                locale,
+                                            )}
                                         </td>
                                     </tr>
                                 ))}

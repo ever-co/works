@@ -39,6 +39,7 @@ import type {
 	GitAddAllOptions,
 	GitCommitter,
 	GitFileChange,
+	GitFileBytes,
 	GitLocalCommit,
 	OAuthConfig,
 	OAuthToken,
@@ -81,7 +82,14 @@ import { GitHubApiService } from './github-api.service.js';
 // import the same resolver without importing this plugin back (a cycle).
 import { resolveGitHubE2eFakeOrigin } from './e2e-fakes.js';
 import { GitHubActionsService } from './github-actions.service.js';
-import type { GitHubSettings, GitHubPublicKey, GitHubCommitStatus } from './types.js';
+import type {
+	GitHubSettings,
+	GitHubPublicKey,
+	GitHubActionSecretTime,
+	GitHubActionSecretWrite,
+	GitHubActionVariable,
+	GitHubCommitStatus
+} from './types.js';
 import { GITHUB_CONNECTION_SCOPE_PRESETS } from './github.connection-scopes.js';
 
 export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, IConnectionScopesPlugin {
@@ -512,9 +520,15 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.apiService.createBranch(owner, repo, name, fromRef, token, settings.apiBaseUrl);
 	}
 
-	async deleteBranch(owner: string, repo: string, name: string, token: string): Promise<void> {
+	async deleteBranch(
+		owner: string,
+		repo: string,
+		name: string,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<void> {
 		const settings = await this.getSettings();
-		return this.apiService.deleteBranch(owner, repo, name, token, settings.apiBaseUrl);
+		return this.apiService.deleteBranch(owner, repo, name, token, settings.apiBaseUrl, requestOptions);
 	}
 
 	async getLatestCommit(owner: string, repo: string, branch: string, token: string): Promise<GitCommit | null> {
@@ -522,9 +536,15 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.apiService.getLatestCommit(owner, repo, branch, token, settings.apiBaseUrl);
 	}
 
-	async getCommitShaForRef(owner: string, repo: string, ref: string, token: string): Promise<string | null> {
+	async getCommitShaForRef(
+		owner: string,
+		repo: string,
+		ref: string,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<string | null> {
 		const settings = await this.getSettings();
-		return this.apiService.getCommitShaForRef(owner, repo, ref, token, settings.apiBaseUrl);
+		return this.apiService.getCommitShaForRef(owner, repo, ref, token, settings.apiBaseUrl, requestOptions);
 	}
 
 	// IGitProviderPlugin - Pull Request operations
@@ -534,9 +554,15 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.apiService.createPullRequest(options, token, settings.apiBaseUrl);
 	}
 
-	async getPullRequest(owner: string, repo: string, prNumber: number, token: string): Promise<GitPullRequest | null> {
+	async getPullRequest(
+		owner: string,
+		repo: string,
+		prNumber: number,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<GitPullRequest | null> {
 		const settings = await this.getSettings();
-		return this.apiService.getPullRequest(owner, repo, prNumber, token, settings.apiBaseUrl);
+		return this.apiService.getPullRequest(owner, repo, prNumber, token, settings.apiBaseUrl, requestOptions);
 	}
 
 	async mergePullRequest(
@@ -630,10 +656,19 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		repo: string,
 		ancestorSha: string,
 		descendantSha: string,
-		token: string
+		token: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<boolean | null> {
 		const settings = await this.getSettings();
-		return this.apiService.isAncestorCommit(owner, repo, ancestorSha, descendantSha, token, settings.apiBaseUrl);
+		return this.apiService.isAncestorCommit(
+			owner,
+			repo,
+			ancestorSha,
+			descendantSha,
+			token,
+			settings.apiBaseUrl,
+			requestOptions
+		);
 	}
 
 	// Upstream pull requests (APW-09 T2) — the two review reads and the temporary
@@ -743,6 +778,11 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.gitOps!.getMainBranch(dir);
 	}
 
+	async resolveRef(dir: string, ref: string): Promise<string | null> {
+		this.ensureGitOps();
+		return this.gitOps!.resolveRef(dir, ref);
+	}
+
 	async switchBranch(dir: string, branch: string, create?: boolean): Promise<string> {
 		this.ensureGitOps();
 		return this.gitOps!.switchBranch(dir, branch, create);
@@ -758,9 +798,19 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.gitOps!.readLocalCommit(dir, ref);
 	}
 
-	async resetBranchTo(dir: string, branch: string, sha: string): Promise<void> {
+	async resetBranchTo(dir: string, branch: string, sha: string, paths?: readonly string[]): Promise<void> {
 		this.ensureGitOps();
-		return this.gitOps!.resetBranchTo(dir, branch, sha);
+		return this.gitOps!.resetBranchTo(dir, branch, sha, paths);
+	}
+
+	async hasCommit(dir: string, oid: string): Promise<boolean> {
+		this.ensureGitOps();
+		return this.gitOps!.hasCommit(dir, oid);
+	}
+
+	async findMergeBase(dir: string, oids: readonly [string, string]): Promise<string | null> {
+		this.ensureGitOps();
+		return this.gitOps!.findMergeBase(dir, oids);
 	}
 
 	getLocalDir(owner: string, repo: string, checkoutKey?: string): string {
@@ -794,6 +844,18 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 	): Promise<{ content: string; encoding: string } | null> {
 		const settings = await this.getSettings();
 		return this.apiService.getFileContent(owner, repo, path, token || '', ref, settings.apiBaseUrl);
+	}
+
+	async getFileBytes(
+		owner: string,
+		repo: string,
+		path: string,
+		ref?: string,
+		token?: string,
+		maxBytes?: number
+	): Promise<GitFileBytes | null> {
+		const settings = await this.getSettings();
+		return this.apiService.getFileBytes(owner, repo, path, token || '', ref, settings.apiBaseUrl, maxBytes);
 	}
 
 	async listFileCommits(
@@ -842,9 +904,21 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		data: { key: string; value: string; repo: string; owner: string },
 		publicKey: GitHubPublicKey,
 		token: string
-	): Promise<void> {
+	): Promise<GitHubActionSecretWrite> {
 		const settings = await this.getSettings();
 		return this.actionsService.setActionSecret(data, publicKey, token, settings.apiBaseUrl);
+	}
+
+	/** The repository's Actions secrets with when each was last set. Never a value: GitHub does not return one. */
+	async listActionSecrets(data: { repo: string; owner: string }, token: string): Promise<GitHubActionSecretTime[]> {
+		const settings = await this.getSettings();
+		return this.actionsService.listActionSecrets(data.owner, data.repo, token, settings.apiBaseUrl);
+	}
+
+	/** The repository's Actions variables with their values. */
+	async listActionVariables(data: { repo: string; owner: string }, token: string): Promise<GitHubActionVariable[]> {
+		const settings = await this.getSettings();
+		return this.actionsService.listActionVariables(data.owner, data.repo, token, settings.apiBaseUrl);
 	}
 
 	/**
@@ -891,8 +965,9 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.actionsService.deleteActionSecret(data, token, settings.apiBaseUrl);
 	}
 
+	/** `exists: false` says the repository was just seen without it, so it is created without trying an update first. */
 	async setActionVariable(
-		data: { key: string; value: string; repo: string; owner: string },
+		data: { key: string; value: string; repo: string; owner: string; exists?: boolean },
 		token: string
 	): Promise<void> {
 		const settings = await this.getSettings();
@@ -1038,7 +1113,7 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			systemPlugin: true,
 			autoEnable: true,

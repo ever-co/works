@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
 import type { MergePolicyOverride, ResolvedMergePolicy } from '@ever-works/contracts';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 // `Button` pulls in `@/i18n/navigation`, whose next-intl client entry does
 // not resolve under vitest's ESM loader. Same stub the other component
 // specs use; nothing about the card's behaviour is mocked.
@@ -43,17 +45,20 @@ const RESOLUTION: ResolvedMergePolicy = {
 function mountCard(
     storedOverride: MergePolicyOverride | null,
     onSave = vi.fn().mockResolvedValue({ success: true }),
+    locale = 'en',
 ) {
     render(
-        <MergePolicyCard
-            scope="work"
-            workId="w1"
-            storedOverride={storedOverride}
-            onSave={onSave}
-            title="Merge policy"
-            subtitle="Whether agents may land pull requests."
-            testIdPrefix="mp"
-        />,
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} timeZone="UTC">
+            <MergePolicyCard
+                scope="work"
+                workId="w1"
+                storedOverride={storedOverride}
+                onSave={onSave}
+                title="Merge policy"
+                subtitle="Whether agents may land pull requests."
+                testIdPrefix="mp"
+            />
+        </NextIntlClientProvider>,
     );
     return onSave;
 }
@@ -63,7 +68,7 @@ function mountCard(
  *
  * The whole card renders immediately — switches, reset buttons, the summary —
  * while `mp-summary` reads "Loading the effective policy…" until the resolver
- * answers (`lib/merge-policy.ts`: `if (!policy) return …`). So `findByTestId`
+ * answers (`lib/merge-policy.ts`: `if (!policy) return 'loading'`). So `findByTestId`
  * hands back a control that exists but is not yet backed by data: a click lands
  * on a pre-hydration element and the save assertion that follows never sees its
  * call. It fails only when the resolver is slower than the test — i.e. on a
@@ -129,7 +134,7 @@ describe('MergePolicyCard', () => {
         mountCard(null);
         // findByTestId resolves as soon as the ELEMENT exists — and mp-summary
         // always exists, rendering "Loading the effective policy…" until the
-        // resolver answers (lib/merge-policy.ts: `if (!policy) return …`). The
+        // resolver answers (lib/merge-policy.ts: `if (!policy) return 'loading'`). The
         // synchronous toHaveTextContent then read the placeholder and failed on
         // a loaded CI runner. Poll the assertion itself, so the wait is for the
         // CONTENT this test is actually about.
@@ -216,5 +221,173 @@ describe('MergePolicyCard', () => {
         mountCard(null);
         expect(await screen.findByTestId('mp-error')).toBeInTheDocument();
         expect(screen.getByTestId('mp-summary')).toHaveTextContent('Loading the effective policy');
+    });
+
+    it('names the merge methods and the conditions in the language of the page', async () => {
+        const policy = {
+            ...RESOLUTION.policy,
+            requireHumanApproval: true,
+            allowedMergeMethods: ['squash', 'rebase'],
+        };
+        vi.stubGlobal(
+            'fetch',
+            vi.fn().mockResolvedValue({
+                ok: true,
+                json: () => Promise.resolve({ ...RESOLUTION, policy }),
+            }),
+        );
+        mountCard({ allowAgentMerge: true }, undefined, 'de');
+
+        await waitFor(() =>
+            expect(screen.getByTestId('mp-summary')).toHaveTextContent(
+                'Agenten dürfen mit squash oder rebase zusammenführen, wenn das Qualitäts-Gate grün ist und ein Mensch die Freigabe erteilt hat.',
+            ),
+        );
+        expect(screen.getByTestId('mp-requireGreenGate-origin')).toHaveTextContent(
+            'Vom Mandanten geerbt',
+        );
+        expect(screen.getByTestId('mp-allowAgentMerge-reset')).toHaveTextContent(
+            'Auf geerbten Wert zurücksetzen',
+        );
+        expect(screen.getByText('Geschützte Branches')).toBeInTheDocument();
+        expect(screen.getByTestId('mp-protected-branches-save')).toHaveTextContent(
+            'Branches speichern',
+        );
+    });
+
+    it('says in the language of the page that the policy could not be read', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({}) }),
+        );
+        mountCard(null, undefined, 'de');
+
+        expect(await screen.findByTestId('mp-error')).toHaveTextContent(
+            'Die geltende Merge-Richtlinie konnte nicht geladen werden.',
+        );
+        expect(screen.getByTestId('mp-summary')).toHaveTextContent(
+            'Die geltende Richtlinie wird geladen…',
+        );
+    });
+
+    it('says in the language of the page that the policy could not be saved', async () => {
+        mountCard(null, vi.fn().mockResolvedValue({ success: false }), 'de');
+        await waitFor(() => expect(screen.getByTestId('mp-allowAgentMerge')).not.toBeDisabled());
+        fireEvent.click(screen.getByTestId('mp-allowAgentMerge'));
+
+        await waitFor(() =>
+            expect(screen.getByTestId('mp-save-error')).toHaveTextContent(
+                'Die Merge-Richtlinie konnte nicht gespeichert werden.',
+            ),
+        );
+    });
+});
+
+/** The card with a server that keeps what is saved, one row for each organization. */
+describe('MergePolicyCard — branches that are typed and not saved', () => {
+    const ORGANIZATIONS = { o1: null, o2: { protectedBranches: ['release'] } };
+    let rows: Record<string, MergePolicyOverride | null>;
+    let sendAnswer: () => void;
+
+    function OrganizationCard({ organizationId }: { organizationId: string }) {
+        const save = (next: MergePolicyOverride | null) => {
+            rows[organizationId] = next;
+            return Promise.resolve({ success: true });
+        };
+        return (
+            <NextIntlClientProvider locale="en" messages={localeMessages('en')} timeZone="UTC">
+                <MergePolicyCard
+                    scope="organization"
+                    organizationId={organizationId}
+                    storedOverride={rows[organizationId]}
+                    onSave={save}
+                    title="Merge policy"
+                    subtitle="Whether agents may land pull requests."
+                    testIdPrefix="mp"
+                />
+            </NextIntlClientProvider>
+        );
+    }
+
+    const field = () => screen.getByTestId('mp-protected-branches');
+
+    /** Lets the server answer a load of the policy, and the card show it. */
+    async function waitForPolicy(loads: number) {
+        await waitFor(() => expect(fetch).toHaveBeenCalledTimes(loads));
+        await act(async () => {
+            sendAnswer();
+            await new Promise((resolve) => setTimeout(resolve));
+        });
+        expect(field()).toBeEnabled();
+    }
+
+    async function openAndType(text: string) {
+        const card = render(<OrganizationCard organizationId="o1" />);
+        await waitForPolicy(1);
+        fireEvent.change(field(), { target: { value: text } });
+        return card;
+    }
+
+    beforeEach(() => {
+        rows = { ...ORGANIZATIONS };
+        const answer = (url: string) => {
+            const organizationId = new URLSearchParams(url.split('?')[1]).get('organizationId');
+            const override = rows[organizationId ?? ''];
+            const policy = { ...RESOLUTION.policy, ...override };
+            const response = {
+                ok: true,
+                json: () => Promise.resolve({ ...RESOLUTION, policy }),
+            };
+            return new Promise((resolve) => {
+                sendAnswer = () => resolve(response);
+            });
+        };
+        vi.stubGlobal('fetch', vi.fn(answer));
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it.each(['mp-requireHumanApproval', 'mp-method-rebase'])(
+        'stay when %s is changed, and are saved with it',
+        async (control) => {
+            await openAndType('main\ndevelop\nrelease/2027');
+
+            fireEvent.click(screen.getByTestId(control));
+            await waitForPolicy(2);
+            expect(field()).toHaveValue('main\ndevelop\nrelease/2027');
+
+            fireEvent.click(screen.getByTestId('mp-protected-branches-save'));
+            await waitForPolicy(3);
+            expect(rows.o1?.protectedBranches).toEqual(['main', 'develop', 'release/2027']);
+        },
+    );
+
+    it('follow the stored list again once they are saved', async () => {
+        await openAndType(' main \n\nmain\nrelease');
+
+        fireEvent.click(screen.getByTestId('mp-protected-branches-save'));
+        await waitForPolicy(2);
+
+        expect(field()).toHaveValue('main\nrelease');
+    });
+
+    it('go when the branches are reset to the inherited ones', async () => {
+        await openAndType('release');
+        fireEvent.click(screen.getByTestId('mp-protected-branches-save'));
+        await waitForPolicy(2);
+
+        fireEvent.change(field(), { target: { value: 'release\nhotfix' } });
+        fireEvent.click(screen.getByTestId('mp-protectedBranches-reset'));
+        await waitForPolicy(3);
+
+        expect(field()).toHaveValue('main\ndevelop');
+    });
+
+    it('do not move to another organization', async () => {
+        const card = await openAndType('main\nhotfix');
+
+        card.rerender(<OrganizationCard organizationId="o2" />);
+        await waitForPolicy(2);
+
+        expect(field()).toHaveValue('release');
     });
 });

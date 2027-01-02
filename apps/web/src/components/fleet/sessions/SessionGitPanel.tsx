@@ -14,6 +14,7 @@ import { refreshCheckoutAction } from '@/app/actions/fleet-checkouts';
 import { SHORTCUT_PRIORITY } from '@/lib/keyboard/shortcut-registry';
 import { useShortcut } from '@/lib/hooks/use-shortcut';
 import { Button } from '@/components/ui/button';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { ChangesPanel } from './ChangesPanel';
 import { SessionGitLine } from './SessionGitLine';
 import { minutesSince, sessionGitErrorTitleKey } from './session-git.shared';
@@ -47,6 +48,7 @@ export function SessionGitPanel({
     const git = session.git ?? null;
     const [changesOpen, setChangesOpen] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
+    const answerOf = useCheckoutAnswerOf();
     const [facts, setFacts] = useState<FleetCheckoutPullRequestFacts | null>(null);
     const checkoutId = git?.checkoutId ?? null;
     const usable = git !== null && git.state === 'ready';
@@ -64,7 +66,9 @@ export function SessionGitPanel({
     const refresh = useCallback(async () => {
         if (!checkoutId || refreshing) return;
         setRefreshing(true);
-        const result = await refreshCheckoutAction(checkoutId);
+        const result = await answerOf(refreshCheckoutAction(checkoutId), {
+            canRepeat: true,
+        });
         setRefreshing(false);
         if (!result.success) {
             toast.error(
@@ -74,7 +78,7 @@ export function SessionGitPanel({
         }
         onRefreshed();
         void readFacts();
-    }, [checkoutId, refreshing, onRefreshed, readFacts, tErrors]);
+    }, [checkoutId, refreshing, onRefreshed, readFacts, tErrors, answerOf]);
 
     useShortcut(
         {
@@ -126,7 +130,7 @@ export function SessionGitPanel({
                         title={offline?.hint ?? undefined}
                         data-testid="fleet-session-changes-button"
                     >
-                        <FileDiff className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
+                        <FileDiff className="w-3.5 h-3.5 me-1" aria-hidden="true" />
                         {t('changes')}
                     </Button>
                     <Button

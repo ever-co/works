@@ -100,7 +100,7 @@ export function MemoryRail({ counts, view, onSelectView }: MemoryRailProps) {
                                 data-testid={`memory-rail-view-${candidate}`}
                                 onClick={() => onSelectView(candidate)}
                                 className={cn(
-                                    'flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-left transition-colors',
+                                    'flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-start transition-colors',
                                     selected
                                         ? 'bg-primary/10 text-primary dark:text-white font-medium'
                                         : 'text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-white/5',
@@ -130,7 +130,7 @@ export function MemoryRail({ counts, view, onSelectView }: MemoryRailProps) {
                                 type="button"
                                 data-testid={`memory-rail-jump-${section.key}`}
                                 onClick={() => jumpTo(section.selector)}
-                                className="w-full rounded-md px-2 py-1.5 text-left text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark hover:bg-surface-secondary dark:hover:bg-white/5 transition-colors"
+                                className="w-full rounded-md px-2 py-1.5 text-start text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark hover:bg-surface-secondary dark:hover:bg-white/5 transition-colors"
                             >
                                 {t(section.key)}
                             </button>

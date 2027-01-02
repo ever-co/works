@@ -1,11 +1,12 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
-import { Archive, Download, FolderClosed, Loader2, RotateCcw } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { Archive, Download, FolderClosed, Loader2, PinOff, RotateCcw } from 'lucide-react';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { Link } from '@/i18n/navigation';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
 import { cn } from '@/lib/utils/cn';
-import { formatLibraryDate, libraryDocumentHref } from './LibraryDocumentRow';
+import { libraryDocumentHref } from '@/lib/kb/document-href';
 
 export interface LibraryArchivedPanelProps {
     documents: KbLibraryDocumentDto[];
@@ -18,6 +19,8 @@ export interface LibraryArchivedPanelProps {
     onRetry: () => void;
     onRestore: (document: KbLibraryDocumentDto) => void;
     onExport: (document: KbLibraryDocumentDto) => void;
+    /** Take a pin off; an archived document keeps its pin until then. */
+    onUnpin?: (document: KbLibraryDocumentDto) => void;
     busyDocId?: string | null;
 }
 
@@ -26,6 +29,9 @@ export interface LibraryArchivedPanelProps {
  * exportable, with Restore and Export on every row. Restoring returns a
  * document to the folder it was archived from (the parent reports where it
  * landed). A member without edit access sees Restore disabled with the reason.
+ *
+ * An archived document keeps its pin for when it comes back, and it still
+ * counts towards the person's limit, so a pinned one can be unpinned here.
  */
 export function LibraryArchivedPanel({
     documents,
@@ -37,10 +43,11 @@ export function LibraryArchivedPanel({
     onRetry,
     onRestore,
     onExport,
+    onUnpin,
     busyDocId,
 }: LibraryArchivedPanelProps) {
     const t = useTranslations('dashboard.memoryPage.library');
-    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
 
     return (
         <section data-testid="library-archived-panel" className="flex flex-col gap-3">
@@ -105,18 +112,13 @@ export function LibraryArchivedPanel({
                                 className="flex flex-wrap items-center gap-3 rounded-lg border border-card-border bg-card p-3 dark:border-white/9 dark:bg-card-primary-dark"
                             >
                                 <div className="min-w-0 flex-1">
-                                    {href ? (
-                                        <Link
-                                            href={href}
-                                            className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
-                                        >
-                                            {doc.title}
-                                        </Link>
-                                    ) : (
-                                        <span className="truncate text-sm font-medium text-text dark:text-text-dark">
-                                            {doc.title}
-                                        </span>
-                                    )}
+                                    <Link
+                                        dir="auto"
+                                        href={href}
+                                        className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
+                                    >
+                                        {doc.title}
+                                    </Link>
                                     <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-text-muted dark:text-text-muted-dark">
                                         <span className="inline-flex items-center gap-1">
                                             <FolderClosed
@@ -129,13 +131,24 @@ export function LibraryArchivedPanel({
                                         {doc.archivedAt ? (
                                             <span>
                                                 {t('archivedAt', {
-                                                    date: formatLibraryDate(doc.archivedAt, locale),
+                                                    date: dateTimeText(doc.archivedAt, SHORT_DATE),
                                                 })}
                                             </span>
                                         ) : null}
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2">
+                                    {onUnpin && doc.pinnedAt ? (
+                                        <button
+                                            type="button"
+                                            data-testid={`library-archived-unpin-${doc.id}`}
+                                            onClick={() => onUnpin(doc)}
+                                            className="inline-flex items-center gap-1.5 rounded-md border border-card-border px-2.5 py-1 text-xs text-text dark:border-white/9 dark:text-text-dark"
+                                        >
+                                            <PinOff className="h-3.5 w-3.5" aria-hidden="true" />
+                                            {t('unpin')}
+                                        </button>
+                                    ) : null}
                                     <button
                                         type="button"
                                         data-testid={`library-archived-restore-${doc.id}`}

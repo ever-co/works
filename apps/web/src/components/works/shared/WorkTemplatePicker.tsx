@@ -18,7 +18,13 @@ import {
 import { cn } from '@/lib/utils/cn';
 import type { WebsiteTemplateOption } from '@/lib/api/work';
 import type { WorkBlueprintEntry } from '@/lib/api/work-templates';
-import { buildTemplatePickerOptions, type PickerOption } from './work-template-picker-options';
+import {
+    CHIP_TYPE_ORDER,
+    buildTemplatePickerOptions,
+    chipTypeForKind,
+    type ChipTypeName,
+    type PickerOption,
+} from './work-template-picker-options';
 
 /**
  * Create-Work template picker (Works Templates spec, ADR-014 §4.2–4.5).
@@ -42,37 +48,6 @@ import { buildTemplatePickerOptions, type PickerOption } from './work-template-p
  * custom row) — an empty value keeps the existing "use my default template"
  * semantics on submit.
  */
-
-/** Stable display order + the known `chipType` facet values. */
-const CHIP_TYPE_ORDER = [
-    'website',
-    'landing',
-    'blog',
-    'directory',
-    'store',
-    'company',
-    'awesome',
-] as const;
-type ChipTypeName = (typeof CHIP_TYPE_ORDER)[number];
-
-/**
- * Maps a Work-kind chip value to the manifest `chipType` facet.
- *
- * `repo` is intentionally absent: a Repository Work has no website template
- * facet (`WORK_KIND_CAPABILITIES.repo.repos.website` is false), and
- * `WorkAICreator` never mounts this picker for the kind. Should it ever be
- * reached with `kind: 'repo'`, the lookup yields `undefined` and the picker
- * renders no template list — which is the right answer, not a gap.
- */
-const KIND_TO_CHIP_TYPE: Record<string, ChipTypeName> = {
-    website: 'website',
-    'landing-page': 'landing',
-    blog: 'blog',
-    directory: 'directory',
-    'awesome-repo': 'awesome',
-    store: 'store',
-    company: 'company',
-};
 
 /** Curated lucide icons for chip types + blueprint `iconName` fields.
  *  Imported explicitly (not a dynamic barrel) to keep the bundle lean. */
@@ -132,12 +107,15 @@ export function WorkTemplatePicker({
 }: WorkTemplatePickerProps) {
     const t = useTranslations('dashboard.templateSelector');
 
-    const currentChipType: ChipTypeName =
-        (workKind ? KIND_TO_CHIP_TYPE[workKind] : undefined) ?? 'website';
+    const currentChipType = chipTypeForKind(workKind);
+    const hasOwnChip = currentChipType !== null;
 
     // Chip row = the current kind's chipType FIRST, then every other chipType
     // that has ≥1 pickable (non-placeholder) blueprint.
     const chipTypes = useMemo<ChipTypeName[]>(() => {
+        if (currentChipType === null) {
+            return [];
+        }
         const withBlueprints = new Set<string>();
         for (const b of blueprints) {
             if (b.status !== 'placeholder') withBlueprints.add(b.chipType);
@@ -205,10 +183,33 @@ export function WorkTemplatePicker({
         });
     }, [allOptions, normalizedQuery]);
 
+    const header = (
+        <div className="space-y-1">
+            <label className="text-sm font-medium text-text dark:text-text-dark">
+                {t('label')}
+            </label>
+            {helperText ? (
+                <p className="text-xs text-text-muted dark:text-text-muted-dark">{helperText}</p>
+            ) : null}
+            {!hasOwnChip && (
+                <p
+                    className="text-xs text-text-muted dark:text-text-muted-dark"
+                    data-testid="work-template-no-blueprints"
+                >
+                    {t('noBlueprintsForKind')}
+                </p>
+            )}
+        </div>
+    );
+
     // Selector visibility rule — only render when the chip resolves to ≥1
-    // pickable template.
+    // pickable template. A kind with no chip of its own still says why its
+    // list holds no blueprints.
     if (allOptions.length === 0) {
-        return null;
+        if (hasOwnChip) {
+            return null;
+        }
+        return <div className={cn('space-y-3', className)}>{header}</div>;
     }
 
     const yoursVisible = visibleOptions.filter((o) => o.group === 'yours');
@@ -216,16 +217,7 @@ export function WorkTemplatePicker({
 
     return (
         <div className={cn('space-y-3', className)}>
-            <div className="space-y-1">
-                <label className="text-sm font-medium text-text dark:text-text-dark">
-                    {t('label')}
-                </label>
-                {helperText ? (
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                        {helperText}
-                    </p>
-                ) : null}
-            </div>
+            {header}
 
             {/* Type chips — filter the blueprint list by chipType. */}
             {chipTypes.length > 1 ? (
@@ -268,7 +260,7 @@ export function WorkTemplatePicker({
             {/* Search + scrollable option list — built for hundreds. */}
             <div className="relative">
                 <Search
-                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                    className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                     aria-hidden="true"
                 />
                 <input
@@ -280,7 +272,7 @@ export function WorkTemplatePicker({
                     aria-label={t('searchAriaLabel')}
                     data-testid="work-template-search"
                     className={cn(
-                        'w-full rounded-lg border py-2 pl-9 pr-3 text-sm',
+                        'w-full rounded-lg border py-2 ps-9 pe-3 text-sm',
                         'border-border bg-surface text-text placeholder:text-text-muted',
                         'dark:border-border-dark dark:bg-white/4 dark:text-text-dark',
                         'focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary',
@@ -370,7 +362,7 @@ function OptionGroup({
                             onClick={() => onPick(option.value)}
                             data-testid={`work-template-option-${option.value}`}
                             className={cn(
-                                'flex w-full items-start gap-3 rounded-lg border px-3 py-2 text-left transition-colors',
+                                'flex w-full items-start gap-3 rounded-lg border px-3 py-2 text-start transition-colors',
                                 selected
                                     ? 'border-primary/60 bg-primary/10'
                                     : 'border-transparent hover:border-border hover:bg-surface dark:hover:border-border-dark dark:hover:bg-white/6',
@@ -396,7 +388,10 @@ function OptionGroup({
                                     ) : null}
                                 </span>
                                 {option.description ? (
-                                    <span className="mt-0.5 line-clamp-2 block text-xs text-text-muted dark:text-text-muted-dark">
+                                    <span
+                                        dir="auto"
+                                        className="mt-0.5 line-clamp-2 block text-xs text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {option.description}
                                     </span>
                                 ) : null}

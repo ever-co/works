@@ -23,9 +23,17 @@ import {
     BillingProviderNotConfiguredError,
     BillingService,
     NoActiveSubscriptionError,
+    type NoActiveSubscriptionReason,
     UnknownCreditPackError,
 } from '@ever-works/agent/subscriptions';
 import { Invoice } from '@ever-works/agent/entities';
+import {
+    BILLING_ERROR_CODES,
+    billingRefusal,
+    codedProviderFailure,
+    codeOfProviderError,
+    type BillingErrorCode,
+} from './billing-error-code';
 import {
     CreateCreditCheckoutDto,
     ListInvoicesQueryDto,
@@ -296,26 +304,36 @@ export class CreditsCheckoutController {
     }
 }
 
+const CODE_OF_NO_SUBSCRIPTION: Readonly<Record<NoActiveSubscriptionReason, BillingErrorCode>> = {
+    none: BILLING_ERROR_CODES.noActiveSubscription,
+    ended: BILLING_ERROR_CODES.subscriptionEnded,
+    'no-billing-account': BILLING_ERROR_CODES.noBillingAccount,
+};
+
 /**
  * Stable-name error mapping — the money path must never surface an
  * unmapped 500 (billing PRD §6).
  */
 function mapBillingError(error: unknown): unknown {
     if (error instanceof BillingProviderNotConfiguredError) {
-        return new ServiceUnavailableException(error.message);
+        return billingRefusal(
+            ServiceUnavailableException,
+            error,
+            BILLING_ERROR_CODES.notConfigured,
+        );
     }
     if (error instanceof UnknownCreditPackError) {
-        return new BadRequestException(error.message);
+        return billingRefusal(BadRequestException, error, BILLING_ERROR_CODES.unknownCreditPack);
     }
     // Subscription lifecycle (audit B07/B08): "you have nothing to
     // cancel/resume" is a state conflict, not a server fault — and it is
     // the same answer a cross-owner attempt gets, so the response cannot
     // be used to probe whether another account has a subscription.
     if (error instanceof NoActiveSubscriptionError) {
-        return new ConflictException(error.message);
+        return billingRefusal(ConflictException, error, CODE_OF_NO_SUBSCRIPTION[error.reason]);
     }
     if (error instanceof BillingProviderError) {
-        return new ConflictException(error.message);
+        return billingRefusal(ConflictException, error, codeOfProviderError(error));
     }
-    return error;
+    return codedProviderFailure(error);
 }

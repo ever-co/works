@@ -1,6 +1,7 @@
 import { FEED_NARRATION_PARAM_MAX_CHARS } from '@ever-works/contracts';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import {
+    FEED_ACTION_NARRATORS,
     FEED_NARRATION_FALLBACK_KEY,
     FEED_NARRATORS,
     humanizeActionType,
@@ -25,6 +26,71 @@ const row = (
 });
 
 describe('feed narration', () => {
+    describe('by action (APW-18 T6)', () => {
+        const accepted = (
+            details: Record<string, unknown> | null,
+            work: { name: string } | null = null,
+        ) => ({
+            ...row(ActivityActionType.APP_SPEC, { details, work }),
+            action: 'app.spec.newer_accepted',
+        });
+
+        it('narrates an accepted newer App spec file by its action, with the version and the Work', () => {
+            expect(
+                narrate(
+                    accepted({ appSpecVersion: 3, fileHash: 'abcdef012345' }, { name: 'Tools' }),
+                    'Ivy',
+                ),
+            ).toEqual({
+                key: 'appSpecNewerAccepted',
+                params: {
+                    actor: 'Ivy',
+                    version: 3,
+                    hasVersion: 'yes',
+                    work: 'Tools',
+                    hasWork: 'yes',
+                },
+            });
+        });
+
+        it('never reads the hash, and flags a missing version', () => {
+            const narration = narrate(accepted({ fileHash: 'abcdef012345' }), 'Ivy');
+            expect(narration.params).toEqual({ actor: 'Ivy', hasVersion: 'no', hasWork: 'no' });
+            expect(JSON.stringify(narration)).not.toContain('abcdef');
+        });
+
+        it('keeps the type narration for another App spec action, and uses only own keys', () => {
+            const other = { ...row(ActivityActionType.APP_SPEC), action: 'app.spec.applied' };
+            expect(narrate(other, 'Ivy').key).toBe(
+                FEED_NARRATORS[ActivityActionType.APP_SPEC]?.key ?? FEED_NARRATION_FALLBACK_KEY,
+            );
+            const inherited = { ...row(ActivityActionType.APP_SPEC), action: 'toString' };
+            expect(narrate(inherited, 'Ivy').key).not.toBe('appSpecNewerAccepted');
+        });
+
+        it('never says that an update ran which did not start', () => {
+            const notStarted = {
+                ...row(ActivityActionType.SCHEDULE_EXECUTED, {
+                    status: ActivityStatus.CANCELLED,
+                    work: { name: 'Tools' },
+                }),
+                action: 'schedule.not_started',
+            };
+            expect(narrate(notStarted, 'Ivy')).toEqual({
+                key: 'scheduleNotStarted',
+                params: { actor: 'Ivy', work: 'Tools', hasWork: 'yes' },
+            });
+            const ran = { ...notStarted, action: 'schedule.executed' };
+            expect(narrate(ran, 'Ivy').key).toBe('scheduleExecuted');
+        });
+
+        it('uses camelCase message keys', () => {
+            for (const entry of Object.values(FEED_ACTION_NARRATORS)) {
+                expect(entry.key).toMatch(/^[a-z][a-zA-Z0-9]*$/);
+            }
+        });
+    });
+
     it('covers at least 48 action types with bespoke narration', () => {
         expect(Object.keys(FEED_NARRATORS).length).toBeGreaterThanOrEqual(48);
     });
@@ -48,6 +114,18 @@ describe('feed narration', () => {
             expect(narration.params.actor).toBe('Ivy');
         },
     );
+
+    it.each([
+        [ActivityActionType.AGENT_ARCHIVED, 'agentArchived'],
+        [ActivityActionType.AGENT_DELETED, 'agentDeleted'],
+        [ActivityActionType.TASK_BLOCKER_ADDED, 'taskBlockerAdded'],
+        [ActivityActionType.TASK_BLOCKER_REMOVED, 'taskBlockerRemoved'],
+        [ActivityActionType.TASK_APPROVED, 'taskApproved'],
+        [ActivityActionType.TASK_REJECTED, 'taskRejected'],
+    ])('narrates %s with its own line, not the English fallback', (actionType, key) => {
+        const narration = narrate(row(actionType), 'Ivy');
+        expect(narration).toEqual({ key, params: { actor: 'Ivy' } });
+    });
 
     it('returns the fallback key with a humanised action label for an unknown action type', () => {
         const narration = narrate(row('some_brand_new_thing'), 'Wren');
@@ -135,6 +213,50 @@ describe('feed narration', () => {
         const subject = String(narration.params.subject);
         expect(subject.endsWith('…')).toBe(true);
         expect(Array.from(subject)).toHaveLength(FEED_NARRATION_PARAM_MAX_CHARS + 1);
+    });
+
+    it('says that a person left, also on a record from before the type existed', () => {
+        const older = {
+            ...row(ActivityActionType.MEMBER_REMOVED, { work: { name: 'Tools' } }),
+            action: 'member.left',
+        };
+        const removedByAnAdmin = {
+            ...row(ActivityActionType.MEMBER_REMOVED),
+            action: 'member.removed',
+        };
+
+        expect(narrate(older, null)).toEqual({
+            key: 'memberLeft',
+            params: { actor: '', work: 'Tools', hasWork: 'yes' },
+        });
+        expect(narrate(row(ActivityActionType.MEMBER_LEFT), null).key).toBe('memberLeft');
+        expect(narrate(removedByAnAdmin, null).key).toBe('fallback');
+    });
+
+    it('narrates a changed safety level with a category a message select can hold', () => {
+        const changed = row(ActivityActionType.SAFETY_RUNG_CHANGED, {
+            details: {
+                category: 'message.external',
+                before: 'ask',
+                after: 'draft',
+                scopeType: 'agent',
+                agentName: 'Scout',
+            },
+        });
+
+        expect(narrate(changed, null)).toEqual({
+            key: 'safetyRungChanged',
+            params: {
+                actor: '',
+                category: 'message_external',
+                before: 'ask',
+                after: 'draft',
+                scope: 'agent',
+                agent: 'Scout',
+                hasAgent: 'yes',
+                hasNote: 'no',
+            },
+        });
     });
 
     it('emits a select-safe token for choice params and `unknown` for anything else', () => {

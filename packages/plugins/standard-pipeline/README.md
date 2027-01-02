@@ -10,7 +10,7 @@ Standard Pipeline Plugin - Provides the standard 15-step generation pipeline.
 | Category     | `pipeline`                         |
 | Capabilities | `pipeline`, `form-schema-provider` |
 | Author       | Ever Works Team                    |
-| License      | AGPL-3.0                           |
+| License      | Apache-2.0                         |
 | Built-in     | yes                                |
 | Auto-enable  | yes                                |
 
@@ -35,6 +35,7 @@ The pipeline is organized into 6 phases:
 - **Step-level progress** — reports current step name, index, and percentage to the UI in real time
 - **Extensible** — pipeline-modifier plugins can inject, replace, or disable individual steps
 - **Provider-agnostic** — works with any AI, search, screenshot, or content-extractor plugin
+- **Reads the documents of the Work**: attached files and Knowledge Base documents shape the subject, the search queries and the AI-first items, and the items they list become items of the Work
 
 ## Settings
 
@@ -76,4 +77,4 @@ pnpm --filter @ever-works/standard-pipeline-plugin test
 
 ## License
 
-AGPL-3.0
+Apache-2.0

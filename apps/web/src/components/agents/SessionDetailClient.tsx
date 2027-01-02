@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     AlertTriangle,
     ChevronDown,
@@ -12,9 +12,12 @@ import {
     SquareTerminal,
     Wrench,
 } from 'lucide-react';
+import type { SkillCaptureStatus } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
+import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { formatMoneyCents } from '@/lib/utils/money';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type {
@@ -23,6 +26,7 @@ import type {
     AgentRunTimelineEntry,
 } from '@/lib/api/agents.shared';
 import { timelineEntryCursor } from '@/lib/api/agents.shared';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import {
     cancelAgentRunAction,
     getRunSessionDetailAction,
@@ -30,9 +34,13 @@ import {
     steerAgentRunAction,
 } from '@/app/actions/agents';
 import { useSessionDetailPolling } from '@/lib/hooks/use-session-detail-polling';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
 import { GateChip } from '@/components/tasks/GateChip';
+import { QueuedReason } from '@/components/runs/QueuedReason';
+import { SaveRunAsSkill } from '@/components/skills/SaveRunAsSkill';
 import { countFailedRequired } from '@/components/tasks/TaskChecksSection';
+import { useRunDurationText } from './use-run-duration-text';
 
 /**
  * Session detail (Feature K) — the drill-in behind each /agents/sessions
@@ -64,28 +72,6 @@ const STATUS_TONES: Record<AgentRunSessionStatus, string> = {
     cancelled: 'bg-slate-100 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400',
 };
 
-function formatDuration(ms: number): string {
-    if (!Number.isFinite(ms) || ms < 0) return '—';
-    const seconds = Math.floor(ms / 1000);
-    if (seconds < 60) return `${seconds}s`;
-    const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes}m ${seconds % 60}s`;
-    const hours = Math.floor(minutes / 60);
-    return `${hours}h ${minutes % 60}m`;
-}
-
-/**
- * Tool-call scale. `formatDuration` is the RUN-scale formatter (its
- * smallest unit is a whole second), and most tool calls finish in tens of
- * milliseconds — rendering them through it collapses every fast call to
- * "0s" and throws away the entire point of capturing `durationMs`.
- */
-function formatToolDuration(ms: number): string {
-    if (!Number.isFinite(ms) || ms < 0) return '—';
-    if (ms < 1000) return `${Math.round(ms)}ms`;
-    return formatDuration(ms);
-}
-
 function runDurationMs(run: AgentRunSessionDetail['run']): number | null {
     if (run.durationMs != null) return run.durationMs;
     if (!run.startedAt) return null;
@@ -102,6 +88,7 @@ function isOpen(status: AgentRunSessionStatus): boolean {
 /** `> toolName · args → result` expandable row (monospace). */
 function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
     const t = useTranslations('dashboard.agentsPage.sessions.detail');
+    const durationText = useRunDurationText();
     const summaryPreview = entry.argsPreview ?? '';
     return (
         <details
@@ -118,7 +105,7 @@ function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
                 )}
             >
                 <ChevronDown
-                    className="w-3 h-3 shrink-0 transition-transform -rotate-90 group-open:rotate-0"
+                    className="w-3 h-3 shrink-0 transition-transform -rotate-90 group-open:rotate-0 rtl:rotate-90 rtl:group-open:rotate-0"
                     aria-hidden
                 />
                 <Wrench className="w-3 h-3 shrink-0" aria-hidden />
@@ -131,10 +118,12 @@ function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
                         {t('toolError')}
                     </span>
                 )}
-                <span className="truncate flex-1 min-w-0 opacity-70">{summaryPreview}</span>
+                <span dir="auto" className="truncate flex-1 min-w-0 opacity-70">
+                    {summaryPreview}
+                </span>
                 {entry.durationMs != null && (
                     <span className="shrink-0 tabular-nums text-text-muted">
-                        {formatToolDuration(entry.durationMs)}
+                        {durationText.toolCall(entry.durationMs)}
                     </span>
                 )}
             </summary>
@@ -175,6 +164,7 @@ function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
 
 function MessageBubble({ entry }: { entry: AgentRunTimelineEntry }) {
     const t = useTranslations('dashboard.agentsPage.sessions.detail');
+    const dateTimeText = useDateTimeText();
     const isUser = entry.kind === 'user-message';
     return (
         <div
@@ -191,11 +181,8 @@ function MessageBubble({ entry }: { entry: AgentRunTimelineEntry }) {
             >
                 <p className="text-[10px] uppercase tracking-wide text-text-muted mb-1">
                     {isUser ? t('roleUser') : t('roleAgent')}
-                    <span className="ml-2 normal-case tracking-normal tabular-nums">
-                        {new Date(entry.createdAt).toLocaleTimeString(undefined, {
-                            hour: '2-digit',
-                            minute: '2-digit',
-                        })}
+                    <span className="ms-2 normal-case tracking-normal tabular-nums">
+                        {dateTimeText(entry.createdAt, CLOCK_TIME)}
                     </span>
                 </p>
                 {entry.text}
@@ -211,14 +198,26 @@ export function SessionDetailClient({
     initialDetail,
     agentName,
     taskTitle,
+    skillCapture = null,
+    isAgentPaused,
+    workRole,
 }: {
     initialDetail: AgentRunSessionDetail;
     agentName: string;
     /** Resolved server-side when the run is task-attached; null otherwise. */
     taskTitle: string | null;
+    /** Where the Skill drafted from this run stands, if one was asked for. */
+    skillCapture?: SkillCaptureStatus | null;
+    /** Unknown when the Agent could not be read. */
+    isAgentPaused?: boolean;
+    /** The person's own role in the run's Work, for what they may change there. */
+    workRole?: WorkMemberRole;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
+    const dateTimeText = useDateTimeText();
     const td = useTranslations('dashboard.agentsPage.sessions.detail');
+    const locale = useLocale();
+    const durationText = useRunDurationText();
 
     const [run, setRun] = useState(initialDetail.run);
     const [counts, setCounts] = useState(initialDetail.counts);
@@ -331,7 +330,7 @@ export function SessionDetailClient({
             setSteerMessage('');
             setSteerNotice(res.dispatched === 'injected' ? td('steerQueued') : td('steerNewRun'));
         } catch (err) {
-            setControlError(err instanceof Error ? err.message : String(err));
+            setControlError(readableErrorMessage(err, td('controlFailed')));
         } finally {
             setSteerBusy(false);
         }
@@ -343,9 +342,9 @@ export function SessionDetailClient({
             await interruptAgentRunAction(run.agentId, run.id);
             refresh();
         } catch (err) {
-            setControlError(err instanceof Error ? err.message : String(err));
+            setControlError(readableErrorMessage(err, td('controlFailed')));
         }
-    }, [run.agentId, run.id, refresh]);
+    }, [run.agentId, run.id, refresh, td]);
 
     const cancel = useCallback(async () => {
         setControlError(null);
@@ -353,9 +352,9 @@ export function SessionDetailClient({
             await cancelAgentRunAction(run.agentId, run.id);
             refresh();
         } catch (err) {
-            setControlError(err instanceof Error ? err.message : String(err));
+            setControlError(readableErrorMessage(err, td('controlFailed')));
         }
-    }, [run.agentId, run.id, refresh]);
+    }, [run.agentId, run.id, refresh, td]);
 
     const durationMs = runDurationMs(run);
     const tone = STATUS_TONES[run.status] ?? STATUS_TONES.cancelled;
@@ -407,14 +406,14 @@ export function SessionDetailClient({
                 )}
                 <span className="text-[11px] text-text-muted tabular-nums">
                     {run.startedAt
-                        ? new Date(run.startedAt).toLocaleString(undefined, {
+                        ? dateTimeText(run.startedAt, {
                               month: 'short',
                               day: 'numeric',
                               hour: '2-digit',
                               minute: '2-digit',
                           })
                         : t('notStarted')}
-                    {durationMs != null && ` · ${formatDuration(durationMs)}`}
+                    {durationMs != null && ` · ${durationText.run(durationMs)}`}
                 </span>
                 <span className="flex-1" />
                 {run.taskId && (
@@ -448,13 +447,29 @@ export function SessionDetailClient({
                     ) : (
                         <RefreshCw className="w-3.5 h-3.5" aria-hidden />
                     )}
-                    <span className="ml-1">{td('refresh')}</span>
+                    <span className="ms-1">{td('refresh')}</span>
                 </Button>
             </div>
+
+            {run.status === 'queued' && run.queuedReason ? (
+                <p
+                    className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                    data-testid="session-detail-queued-reason"
+                >
+                    <QueuedReason
+                        code={run.queuedReason}
+                        agentId={run.agentId}
+                        isAgentPaused={isAgentPaused}
+                        workId={run.workId}
+                        workRole={workRole}
+                    />
+                </p>
+            ) : null}
 
             {/* Live current-activity line — plain text by contract. */}
             {(run.currentActivity || run.summary || run.errorMessage) && (
                 <p
+                    dir="auto"
                     className={cn(
                         'text-xs',
                         run.errorMessage
@@ -489,15 +504,22 @@ export function SessionDetailClient({
                         className="inline-flex items-center gap-1 rounded border border-border/60 dark:border-border-dark/60 px-2 py-0.5 font-mono"
                         title={t('tokens', { count: run.totalTokens })}
                     >
-                        {formatCompactTokens(run.totalTokens)}
+                        {formatCompactTokens(run.totalTokens, locale)}
                     </span>
                 )}
                 {run.costCents != null && (
                     <span className="inline-flex items-center gap-1 rounded border border-border/60 dark:border-border-dark/60 px-2 py-0.5 font-mono">
-                        ${(run.costCents / 100).toFixed(2)}
+                        {formatMoneyCents(run.costCents, 'usd', locale)}
                     </span>
                 )}
             </div>
+
+            <SaveRunAsSkill
+                runId={run.id}
+                runStatus={run.status}
+                agent={{ id: run.agentId, name: agentName }}
+                initialStatus={skillCapture}
+            />
 
             {/* ── Files touched ──────────────────────────────────────── */}
             {(filesTouched.length > 0 || showFallbackFileCount) && (
@@ -507,7 +529,7 @@ export function SessionDetailClient({
                 >
                     <summary className="flex items-center gap-2 px-3 py-2 cursor-pointer select-none text-xs font-medium text-text dark:text-text-dark">
                         <ChevronDown
-                            className="w-3 h-3 transition-transform -rotate-90 group-open:rotate-0"
+                            className="w-3 h-3 transition-transform -rotate-90 group-open:rotate-0 rtl:rotate-90 rtl:group-open:rotate-0"
                             aria-hidden
                         />
                         {td('filesTouched')}
@@ -517,7 +539,7 @@ export function SessionDetailClient({
                         {filesTouched.length > 0 ? (
                             <ul className="space-y-0.5 font-mono text-[11px] text-text-secondary dark:text-text-secondary-dark">
                                 {filesTouched.map((path) => (
-                                    <li key={path} className="truncate" title={path}>
+                                    <li dir="auto" key={path} className="truncate" title={path}>
                                         {path}
                                     </li>
                                 ))}
@@ -569,7 +591,7 @@ export function SessionDetailClient({
                             data-testid="session-timeline-load-more"
                         >
                             {loadingMore && (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" aria-hidden />
+                                <Loader2 className="w-3.5 h-3.5 animate-spin me-1" aria-hidden />
                             )}
                             {td('loadMore')}
                         </Button>
@@ -605,7 +627,7 @@ export function SessionDetailClient({
                             data-testid="session-detail-steer-send"
                         >
                             {steerBusy && (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" aria-hidden />
+                                <Loader2 className="w-3.5 h-3.5 animate-spin me-1" aria-hidden />
                             )}
                             {td('steerSend')}
                         </Button>

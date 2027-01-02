@@ -145,7 +145,7 @@ export function PluginDeviceAuthConnection({
                                 window.open(safeVerificationUrl, '_blank', 'noopener,noreferrer')
                             }
                         >
-                            <ExternalLink className="w-4 h-4 mr-1.5" />
+                            <ExternalLink className="w-4 h-4 me-1.5" />
                             {t('open')}
                         </Button>
                     )}
@@ -168,7 +168,7 @@ export function PluginDeviceAuthConnection({
                         onClick={() => void refresh()}
                         disabled={isLoading}
                     >
-                        <RefreshCw className={cn('w-4 h-4 mr-1.5', isLoading && 'animate-spin')} />
+                        <RefreshCw className={cn('w-4 h-4 me-1.5', isLoading && 'animate-spin')} />
                         {t('refresh')}
                     </Button>
                 </div>

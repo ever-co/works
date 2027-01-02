@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 import { getAuthFromCookie } from '@/lib/auth';
 import {
@@ -23,6 +22,7 @@ import {
     type InitialWorkKind,
 } from '@/lib/work-kinds/chip-values';
 import { getDisabledWorkKinds } from '@/lib/feature-flags/work-kinds';
+import { isProjectWorksEnabled } from '@/lib/feature-flags/project-works';
 import { fetchWorkTemplateCatalog } from '@/lib/api/work-templates.server';
 import type { WorkBlueprintEntry } from '@/lib/api/work-templates';
 import type { DeployProvider } from './deploy-provider-selector';
@@ -30,6 +30,7 @@ import { workProposalsAPI } from '@/lib/api/work-proposals';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 import { ROUTES } from '@/lib/constants';
 import { resolveManagedStorageStatus } from '@/lib/works/managed-storage';
+import { resolveNewWorkDeployDefault } from '@/lib/works/onboarding-deploy.server';
 import {
     blueprintHandoffFormHref,
     readEnabledBlueprintHandoff,
@@ -40,11 +41,13 @@ import {
     workspaceOfBlueprintHandoff,
 } from '@/lib/works/blueprint-handoff.server';
 import {
-    BROWSER_WORKSPACE_SCOPE_HEADER,
-    buildWorkspaceHref,
-    parseWorkspaceSelector,
-    type WorkspaceScope,
-} from '@/lib/workspace-scope';
+    configuredDeployProviderOf,
+    connectedGitProviderOf,
+    readTemplateParam,
+} from '@/lib/works/template-handoff.shared';
+import { resolveTemplateHandoff } from '@/components/works/shared/work-template-picker-options';
+import { currentWorkspace, inCurrentWorkspace } from '@/lib/current-workspace';
+import { buildWorkspaceHref } from '@/lib/workspace-scope';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -62,22 +65,17 @@ interface NewWorkPageProps {
         mode?: string;
         prompt?: string;
         kind?: string;
+        /** The template picked on `/new`: a Website Template id or a Work blueprint slug. */
+        template?: string | string[];
         // A Blueprint hand-off from Ever Platform's marketplace
         // (`@/lib/works/blueprint-handoff.shared`): read only with `kind=app`,
         // and only with `EVER_CONNECT_BLUEPRINT_HANDOFF_ENABLED=true`.
         blueprint?: string | string[];
         install?: string | string[];
         ever_org?: string | string[];
+        /** Added by the OAuth callback when the sidebar's Connect sign-in sends the person back. */
+        oauth_provider?: string | string[];
     }>;
-}
-
-/** The workspace the visitor is in, as the proxy read it from the address. */
-async function currentWorkspace(): Promise<WorkspaceScope> {
-    try {
-        return parseWorkspaceSelector((await headers()).get(BROWSER_WORKSPACE_SCOPE_HEADER));
-    } catch {
-        return { kind: 'personal' };
-    }
 }
 
 const KUBERNETES_DEPLOY_PROVIDER_ID = 'k8s';
@@ -104,7 +102,7 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
             : null;
 
     if (!proposalId && !initialMode) {
-        redirect(ROUTES.DASHBOARD_NEW);
+        redirect(await inCurrentWorkspace(ROUTES.DASHBOARD_NEW));
     }
     const user = await getAuthFromCookie();
 
@@ -210,6 +208,20 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
         workBlueprints = [];
     }
 
+    // The template picked on `/new`. One that cannot be created here is ignored
+    // and the form opens on the kind's default. The providers it asks for are
+    // only a starting point: the connected ones, behind the onboarding answer.
+    const handedTemplate = resolveTemplateHandoff({
+        slug: readTemplateParam(params.template),
+        customTemplates: websiteTemplates,
+        blueprints: workBlueprints,
+    });
+    const templateGitProvider = connectedGitProviderOf(handedTemplate?.blueprint, providers);
+    const templateDeployProvider = configuredDeployProviderOf(
+        handedTemplate?.blueprint,
+        deployProviders,
+    );
+
     let proposal: WorkProposal | null = null;
     if (proposalId) {
         // `get` now rethrows transient failures (only 404/403 → null). This
@@ -219,7 +231,7 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
         // If the proposal is already accepted AND has a built Work, send the
         // user to the existing Work instead of starting a duplicate create flow.
         if (proposal?.status === 'accepted' && proposal.acceptedWorkId) {
-            redirect(`/works/${proposal.acceptedWorkId}`);
+            redirect(await inCurrentWorkspace(`/works/${proposal.acceptedWorkId}`));
         }
         // Any other status (pending / queued / building / failed / dismissed, or
         // accepted-without-a-Work) keeps the proposal so the create form opens
@@ -232,7 +244,10 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
     // Fail-open: no PostHog config / errors / missing flags → everything
     // enabled. The current user id is the flag distinct id so per-user /
     // percentage rollouts work; falls back to 'anonymous' otherwise.
-    const disabledSet = await getDisabledWorkKinds(ALL_WORK_KIND_CHIP_VALUES, user.id);
+    const [disabledSet, projectWorksEnabled] = await Promise.all([
+        getDisabledWorkKinds(ALL_WORK_KIND_CHIP_VALUES, user.id),
+        isProjectWorksEnabled(),
+    ]);
     const disabledKinds = Array.from(disabledSet);
 
     // Whether this user's Works are pushed to the managed Ever Works GitHub
@@ -242,7 +257,17 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
     // env var that a client component cannot see. When it's on, the Git
     // Provider section must not claim "Not connected": there is nothing to
     // connect.
-    const managedStorage = await resolveManagedStorageStatus();
+    //
+    // The deploy provider the page starts on follows the person's onboarding
+    // answer when there is one: the page always sends the provider it shows,
+    // so its own default would otherwise replace that answer.
+    const [managedStorage, deployDefault] = await Promise.all([
+        resolveManagedStorageStatus(),
+        resolveNewWorkDeployDefault(
+            deployProviders,
+            templateDeployProvider ?? defaultDeployProviderId,
+        ),
+    ]);
 
     // A kind disabled by a feature flag must not be preselectable via the
     // `?kind=` URL handoff — otherwise a user could deep-link a "Soon"
@@ -250,6 +275,11 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
     // disabled, drop it back to the default (null → client defaults to
     // its own first live kind).
     const safeInitialKind = initialKind && disabledSet.has(initialKind) ? null : initialKind;
+    // A template picked for a kind that is switched off is not carried to another kind.
+    let initialTemplateId: string | undefined;
+    if (safeInitialKind === initialKind) {
+        initialTemplateId = handedTemplate?.templateId;
+    }
 
     // The Blueprint of a hand-off, as this installation's Apps catalog names it.
     // Read only when the App form will be shown; a catalog that cannot be read,
@@ -263,18 +293,21 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
         <NewWorkClient
             user={user!}
             providers={providers}
-            defaultProviderId={defaultProviderId}
-            deployProviders={deployProviders}
-            defaultDeployProviderId={defaultDeployProviderId}
+            defaultProviderId={templateGitProvider ?? defaultProviderId}
+            deployProviders={deployDefault.providers}
+            defaultDeployProviderId={deployDefault.defaultProviderId}
             websiteTemplates={websiteTemplates}
             workBlueprints={workBlueprints}
             proposal={proposal}
             initialMode={initialMode}
             initialPrompt={initialPrompt}
             initialKind={safeInitialKind}
+            initialTemplateId={initialTemplateId}
             appBlueprintHandoff={appBlueprintHandoff}
             disabledKinds={disabledKinds}
             managedGitStorage={managedStorage.managedGitActive}
+            projectWorksEnabled={projectWorksEnabled}
+            returnedFromConnect={Boolean(params.oauth_provider)}
         />
     );
 }

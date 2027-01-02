@@ -6,13 +6,7 @@ export { GoalCard } from './GoalCard';
 export { GoalForm } from './GoalForm';
 export { GoalDetailClient } from './GoalDetailClient';
 export { Sparkline } from './Sparkline';
-export {
-    OutcomeBadge,
-    GoalKindBadge,
-    COMPARATOR_GLYPH,
-    formatMetricValue,
-    formatDateTime,
-} from './goal-ui';
+export { OutcomeBadge, GoalKindBadge, COMPARATOR_GLYPH, formatMetricValue } from './goal-ui';
 export {
     buildCreateGoalPayload,
     parseDodLines,

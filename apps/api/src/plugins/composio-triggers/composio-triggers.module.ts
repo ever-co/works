@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from '../../auth/auth.module';
 import { ComposioTriggerSubscription } from '@ever-works/agent/entities';
+import { EventIngestModule } from '@ever-works/agent/ingest';
 import { ComposioTriggersController } from './composio-triggers.controller';
 import { ComposioTriggersService } from './composio-triggers.service';
 import { ComposioApiModule } from '../composio/composio.module';
@@ -11,6 +12,7 @@ import { ComposioApiModule } from '../composio/composio.module';
         TypeOrmModule.forFeature([ComposioTriggerSubscription]),
         AuthModule,
         ComposioApiModule,
+        EventIngestModule,
     ],
     controllers: [ComposioTriggersController],
     providers: [ComposioTriggersService],

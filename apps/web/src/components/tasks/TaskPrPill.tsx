@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import type { Task, TaskCiState, TaskPrState } from '@/lib/api/tasks';
 import { activeGuardRefusal } from './task-guard-refusal';
@@ -41,12 +42,13 @@ const CI_DOT: Record<TaskCiState, string> = {
     unknown: 'bg-slate-400',
 };
 
-const CI_LABEL: Record<TaskCiState, string> = {
-    passing: 'checks passing',
-    failing: 'checks failing',
-    pending: 'checks running',
-    unknown: 'no checks reported',
-};
+const STATE_KEYS = {
+    open: 'open',
+    draft: 'draft',
+    merged: 'merged',
+    closed: 'closed',
+    not_found: 'notFound',
+} as const satisfies Record<TaskPrState, string>;
 
 const PR_TONES: Record<TaskPrState, string> = {
     open: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300',
@@ -79,18 +81,23 @@ export function safePrUrl(raw: string | null | undefined): string | null {
 }
 
 /** Human summary for the pill's tooltip — plain text, never markup. */
-export function describeChecks(task: Pick<Task, 'ciState' | 'prChecks'>): string {
+export function describeChecks(
+    task: Pick<Task, 'ciState' | 'prChecks'>,
+    t: ReturnType<typeof useTranslations<'dashboard.tasksPage.prPill'>>,
+): string {
     const ciState = (task.ciState ?? 'unknown') as TaskCiState;
+    const state = t(`checks.${ciState in CI_DOT ? ciState : 'unknown'}`);
     const checks = task.prChecks ?? [];
-    if (checks.length === 0) return CI_LABEL[ciState] ?? CI_LABEL.unknown;
+    if (checks.length === 0) return state;
     const failing = checks
         .filter((check) => check.conclusion === 'failure' || check.conclusion === 'timed_out')
         .map((check) => check.name);
-    if (failing.length > 0) return `Failing: ${failing.join(', ')}`;
-    return `${CI_LABEL[ciState] ?? CI_LABEL.unknown} (${checks.length})`;
+    if (failing.length > 0) return t('failingChecks', { names: failing.join(', ') });
+    return `${state} (${checks.length})`;
 }
 
 export function TaskPrPill({ task }: { task: Task }) {
+    const t = useTranslations('dashboard.tasksPage.prPill');
     if (task.prNumber == null) return null;
 
     const prState = (task.prState ?? 'open') as TaskPrState;
@@ -101,12 +108,14 @@ export function TaskPrPill({ task }: { task: Task }) {
     // The provider keeps answering "not found" for it: there are no checks to show, only that
     // (the platform re-checks it on its own and the pill returns once it is found again).
     const notFound = prState === 'not_found';
-    const stateText = notFound
-        ? 'not found by the git provider (deleted, or no longer visible to the connection)'
-        : prState;
-    const title = `Pull request #${task.prNumber} — ${stateText}${
-        guardRefused ? " · blocked by an App Work's change guard, do not merge it as it stands" : ''
-    }${notFound ? '' : ` · ${describeChecks(task)}`}`;
+    const state = PR_TONES[prState] ? t(`states.${STATE_KEYS[prState]}`) : prState;
+    const title = [
+        t('title', { number: task.prNumber, state: notFound ? t('notFoundLong') : state }),
+        guardRefused ? t('blocked') : null,
+        notFound ? null : describeChecks(task, t),
+    ]
+        .filter(Boolean)
+        .join(' · ');
 
     const body = (
         <>
@@ -119,11 +128,11 @@ export function TaskPrPill({ task }: { task: Task }) {
                 />
             )}
             <span className="truncate">#{task.prNumber}</span>
-            {prState === 'draft' && <span className="shrink-0 opacity-70">draft</span>}
-            {prState === 'merged' && <span className="shrink-0 opacity-70">merged</span>}
-            {prState === 'closed' && <span className="shrink-0 opacity-70">closed</span>}
-            {notFound && <span className="shrink-0 opacity-70">not found</span>}
-            {guardRefused && <span className="shrink-0 font-semibold">refused</span>}
+            {prState === 'draft' && <span className="shrink-0 opacity-70">{state}</span>}
+            {prState === 'merged' && <span className="shrink-0 opacity-70">{state}</span>}
+            {prState === 'closed' && <span className="shrink-0 opacity-70">{state}</span>}
+            {notFound && <span className="shrink-0 opacity-70">{state}</span>}
+            {guardRefused && <span className="shrink-0 font-semibold">{t('refused')}</span>}
         </>
     );
 

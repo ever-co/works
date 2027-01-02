@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { KbTreePanel, type KbTreePanelProps } from '@/components/kb/workbench/KbTreePanel';
 import { UploadDropZone } from '@/components/kb/workbench/UploadDropZone';
@@ -9,7 +10,9 @@ import {
     type UploadClassificationModalInput,
 } from '@/components/kb/workbench/UploadClassificationModal';
 import { UploadProgress, type UploadEntry } from '@/components/kb/workbench/UploadProgress';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { uploadKbFile, KbUploadError } from '@/lib/kb/kb-uploads';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { KbDocumentClass } from '@ever-works/contracts';
 
 /**
@@ -32,6 +35,13 @@ export interface WorkbenchUploadCoordinatorProps {
     readonly workId: string;
     /** Forwarded to `KbTreePanel` so the active row stays highlighted. */
     readonly currentDocPath?: string;
+    /**
+     * Forwarded to `KbTreePanel`: shows "New document" to people who may edit the Work. `false`
+     * also refuses a dropped file, as the server would.
+     */
+    readonly canCreateDocument?: boolean;
+    /** Forwarded to `KbTreePanel`: the Work's choice about company documents. */
+    readonly companyDocumentsKey?: string;
 }
 
 interface PendingDrop {
@@ -46,7 +56,12 @@ function makeEntryId(file: File, idx: number): string {
 export function WorkbenchUploadCoordinator({
     workId,
     currentDocPath,
+    canCreateDocument,
+    companyDocumentsKey,
 }: WorkbenchUploadCoordinatorProps) {
+    const tUpload = useTranslations('common.promptComposer');
+    const tViewer = useTranslations('dashboard.workDetail.kb.workbench.forViewers');
+    const failedAnswerText = useFailedAnswerText();
     const router = useRouter();
     const [pending, setPending] = useState<PendingDrop | null>(null);
     const [uploads, setUploads] = useState<UploadEntry[]>([]);
@@ -114,12 +129,11 @@ export function WorkbenchUploadCoordinator({
                             ),
                         );
                     } catch (err) {
-                        const message =
-                            err instanceof KbUploadError
-                                ? err.message
-                                : err instanceof Error
-                                  ? err.message
-                                  : 'Upload failed';
+                        const fallback = tUpload('uploadFailed');
+                        let message = readableErrorMessage(err, fallback);
+                        if (err instanceof KbUploadError) {
+                            message = failedAnswerText(err, { fallback });
+                        }
                         setUploads((prev) =>
                             prev.map((e) =>
                                 e.id === entryId ? { ...e, status: 'failed', error: message } : e,
@@ -140,22 +154,25 @@ export function WorkbenchUploadCoordinator({
                 /* in tests `useRouter` is a no-op stub */
             }
         },
-        [pending, workId, router],
+        [pending, workId, router, tUpload, failedAnswerText],
     );
 
     const cancelModal = useCallback(() => {
         setPending(null);
     }, []);
 
+    const refusal = canCreateDocument === false ? tViewer('drop') : undefined;
     const treeProps: KbTreePanelProps = {
         workId,
         currentDocPath,
         refreshKey,
+        canCreateDocument,
+        companyDocumentsKey,
     };
 
     return (
         <>
-            <UploadDropZone onDrop={handleDrop}>
+            <UploadDropZone onDrop={handleDrop} refusal={refusal}>
                 <KbTreePanel {...treeProps} />
             </UploadDropZone>
             {pending ? (

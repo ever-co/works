@@ -9,14 +9,22 @@ import { Button } from '@/components/ui/button';
 import { CollapsibleCard } from '@/components/ui/collapsible-card';
 import { Save, Check, AlertCircle, Server } from 'lucide-react';
 import { updatePluginSettings } from '@/app/actions/plugins';
+import { BringInOlderItems } from '@/components/plugins/BringInOlderItems';
+import {
+    EventSourceFailureLabel,
+    EventSourceFailureNotice,
+} from '@/components/plugins/EventSourceFailure';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
+import { PluginLoadFailure } from '@/components/plugins/PluginLoadFailure';
 import { PluginSettingsField } from '@/components/plugins/form/PluginSettingsField';
 import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganizationsSettings';
 import { PluginDeviceAuthConnection } from '@/components/settings/PluginDeviceAuthConnection';
 import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnection';
-import { getCapabilityLabel } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
+import { PluginSaveError } from '@/lib/plugin-save-error';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 // Security: `plugin.uiHints.setupLink.url` originates from an untrusted
 // plugin manifest and is typed as a plain string with no protocol
@@ -54,6 +62,8 @@ export function PluginSettingsInline({
 }: PluginSettingsInlineProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
+    const answerOf = useAnswerOf();
+    const { capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
     const [byokRevealed, setByokRevealed] = useState(
@@ -76,9 +86,11 @@ export function PluginSettingsInline({
             settings?: Record<string, unknown>;
             secretSettings?: Record<string, unknown>;
         }) => {
-            const result = await updatePluginSettings(plugin.pluginId, data);
+            const result = await answerOf(updatePluginSettings(plugin.pluginId, data), {
+                canRepeat: true,
+            });
             if (!result.success) {
-                throw new Error(result.error);
+                throw new PluginSaveError(result);
             }
 
             const validation = (result.data as Record<string, unknown>)?.validation as
@@ -103,7 +115,7 @@ export function PluginSettingsInline({
                 };
             }
         },
-        [plugin.pluginId],
+        [answerOf, plugin.pluginId],
     );
 
     const {
@@ -154,6 +166,7 @@ export function PluginSettingsInline({
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
                     <span
+                        dir="auto"
                         className="text-sm font-semibold text-text dark:text-text-dark truncate"
                         title={plugin.name}
                     >
@@ -168,6 +181,7 @@ export function PluginSettingsInline({
                             {t('enabled')}
                         </span>
                     )}
+                    <EventSourceFailureLabel plugin={plugin} className="text-xs" />
                     {plugin.capabilities
                         .filter((cap) => cap !== plugin.category)
                         .slice(0, 2)
@@ -176,12 +190,15 @@ export function PluginSettingsInline({
                                 key={cap}
                                 className="text-xs px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted dark:text-text-muted-dark"
                             >
-                                {getCapabilityLabel(cap)}
+                                {capabilityName(cap)}
                             </span>
                         ))}
                 </div>
                 {plugin.description && (
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-1">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-1"
+                    >
                         {plugin.description}
                     </p>
                 )}
@@ -192,6 +209,8 @@ export function PluginSettingsInline({
     return (
         <CollapsibleCard header={headerContent} defaultExpanded={defaultExpanded}>
             <div className="p-5 space-y-5">
+                <EventSourceFailureNotice plugin={plugin} />
+
                 {/* OAuth Connection Section */}
                 {hasOAuth && (
                     <PluginOAuthConnection
@@ -292,7 +311,7 @@ export function PluginSettingsInline({
                                 disabled={!hasChanges || isSaving || saveBlockedByEnableState}
                                 loading={isSaving}
                             >
-                                <Save className="w-3.5 h-3.5 mr-1.5" />
+                                <Save className="w-3.5 h-3.5 me-1.5" />
                                 {plugin.uiHints?.verifiesOnSave
                                     ? t('saveAndVerify')
                                     : t('saveSettings')}
@@ -312,15 +331,42 @@ export function PluginSettingsInline({
                             )}
                         </div>
                     </div>
-                ) : !hasOAuth && !hasDeviceAuth ? (
-                    <div className="py-4 text-center">
-                        <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                            {t('noSettings')}
-                        </p>
-                    </div>
-                ) : null}
+                ) : (
+                    <NoFieldsNote
+                        couldNotLoad={plugin.state === 'error'}
+                        hasConnection={hasOAuth || hasDeviceAuth}
+                    />
+                )}
+
+                <BringInOlderItems plugin={plugin} />
             </div>
         </CollapsibleCard>
+    );
+}
+
+/** Stands in place of the fields when a plugin has none. */
+function NoFieldsNote({
+    couldNotLoad,
+    hasConnection,
+}: {
+    couldNotLoad: boolean;
+    hasConnection: boolean;
+}) {
+    const t = useTranslations('dashboard.plugins');
+
+    if (couldNotLoad) {
+        return (
+            <div className="py-4 text-center">
+                <PluginLoadFailure />
+            </div>
+        );
+    }
+    if (hasConnection) return null;
+
+    return (
+        <div className="py-4 text-center">
+            <p className="text-sm text-text-muted dark:text-text-muted-dark">{t('noSettings')}</p>
+        </div>
     );
 }
 
@@ -359,7 +405,7 @@ function ValidationDetailsPanel({ details }: { details: Record<string, unknown> 
                     : clusterName || serverVersion || t('verifySuccessHeader')}
             </div>
             {ingressClasses.length > 0 ? (
-                <ul className="text-xs text-text-muted dark:text-text-muted-dark space-y-0.5 pl-6 list-disc">
+                <ul className="text-xs text-text-muted dark:text-text-muted-dark space-y-0.5 ps-6 list-disc">
                     {ingressClasses.map((c) => (
                         <li key={c.name}>
                             <span className="font-mono">{c.name}</span>
@@ -371,7 +417,7 @@ function ValidationDetailsPanel({ details }: { details: Record<string, unknown> 
                     ))}
                 </ul>
             ) : (
-                <p className="text-xs text-warning dark:text-warning pl-6">
+                <p className="text-xs text-warning dark:text-warning ps-6">
                     {t('verifyNoIngressClasses')}
                 </p>
             )}

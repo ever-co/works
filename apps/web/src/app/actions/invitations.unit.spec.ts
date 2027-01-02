@@ -3,10 +3,35 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { createMock } = vi.hoisted(() => ({ createMock: vi.fn() }));
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
+vi.mock('next-intl/server', async () => {
+    const { createTranslator } = await import('next-intl');
+    const { localeMessages } = await import('@/lib/__tests__/locale-messages');
+    return {
+        getTranslations: async (namespace: string) =>
+            createTranslator({
+                locale: 'en',
+                messages: localeMessages('en'),
+                namespace: namespace as 'api.errors',
+            }),
+    };
+});
 vi.mock('@/lib/api/invitations', () => ({
     invitationsAPI: { create: createMock, list: vi.fn(), revoke: vi.fn() },
 }));
+vi.mock('@/lib/api/server-api', () => {
+    class ApiResponseError extends Error {
+        constructor(
+            message: string,
+            readonly statusCode: number,
+            readonly code?: string,
+        ) {
+            super(message);
+        }
+    }
+    return { ApiResponseError };
+});
 
+import { ApiResponseError } from '@/lib/api/server-api';
 import { createInvitation } from './invitations';
 
 /** What `serverFetch` throws for a failed API answer (`ApiResponseError`'s shape). */
@@ -37,8 +62,47 @@ describe('createInvitation', () => {
         });
     });
 
+    it('keeps the reason when a temporary account must sign up first', async () => {
+        const reason = 'Sign up to invite people or share this.';
+        createMock.mockRejectedValue(apiError(reason, 403, 'ACCOUNT_REQUIRED'));
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+        await expect(
+            createInvitation('w-1', { email: 'a@example.test', role: 'editor' } as never),
+        ).resolves.toEqual({ ok: false, error: reason });
+    });
+
+    it('marks a 403 from the API, so the dialog can say the role does not allow it', async () => {
+        createMock.mockRejectedValue(
+            new ApiResponseError(
+                'You do not have the required permission level for this action',
+                403,
+            ),
+        );
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+        await expect(
+            createInvitation('w-1', { email: 'a@example.test', role: 'editor' } as never),
+        ).resolves.toEqual({
+            ok: false,
+            error: 'Failed to invite member. Please try again.',
+            code: 'forbidden',
+        });
+    });
+
+    it('keeps the reason of a 403 that asks a temporary account to sign up, without a code', async () => {
+        const reason = 'Sign up to invite people or share this.';
+        createMock.mockRejectedValue(new ApiResponseError(reason, 403, 'ACCOUNT_REQUIRED'));
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+        await expect(
+            createInvitation('w-1', { email: 'a@example.test', role: 'editor' } as never),
+        ).resolves.toEqual({ ok: false, error: reason });
+    });
+
     it.each([
         ['another API refusal', apiError('email already invited', 409, 'ALREADY_INVITED')],
+        ['a 400 from the API', new ApiResponseError('email is required', 400)],
         ['a 403 without a demo code', apiError('Forbidden', 403)],
         ['a network failure', new TypeError('fetch failed')],
     ])('answers the generic message for %s, as before', async (_label, error) => {
@@ -49,7 +113,7 @@ describe('createInvitation', () => {
             createInvitation('w-1', { email: 'a@example.test', role: 'editor' } as never),
         ).resolves.toEqual({
             ok: false,
-            error: 'Failed to send invitation. Please try again.',
+            error: 'Failed to invite member. Please try again.',
         });
     });
 });

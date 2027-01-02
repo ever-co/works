@@ -12,6 +12,7 @@ import type {
     FeedEntry,
     FeedResponse,
 } from '@/lib/api/works/activity-feed.types';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { DegradedBanner } from './DegradedBanner';
 import { FeedFilterChips } from './FeedFilterChips';
 import { FeedStatusSelect } from './FeedStatusSelect';
@@ -37,6 +38,7 @@ export function ActivityFeedClient({
     const t = useTranslations('dashboard.workDetail.activity');
     // Filtered-empty copy reuses the global activity-log translations.
     const tActivity = useTranslations('dashboard.activity');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -75,11 +77,14 @@ export function ActivityFeedClient({
                     silent && !append
                         ? Math.min(200, Math.max(PAGE_LIMIT, entriesCountRef.current))
                         : PAGE_LIMIT;
-                const result = await getActivityFeed(workId, {
-                    category: cat,
-                    limit,
-                    ...(cursor && { cursor }),
-                });
+                const result = await answerOf(
+                    getActivityFeed(workId, {
+                        category: cat,
+                        limit,
+                        ...(cursor && { cursor }),
+                    }),
+                    { canRepeat: true },
+                );
                 // Discard if a newer request has been issued in the meantime.
                 if (currentRequestId !== requestIdRef.current) return false;
                 if (result.success) {
@@ -107,7 +112,7 @@ export function ActivityFeedClient({
                 }
             }
         },
-        [workId],
+        [answerOf, workId],
     );
 
     // Initial fetch + refetch on category change.
@@ -295,7 +300,7 @@ export function ActivityFeedClient({
             {error && (
                 <div
                     role="alert"
-                    className="rounded-md border border-error/30 bg-error/10 p-3 text-sm text-error"
+                    className="rounded-md border border-danger/30 bg-danger/10 p-3 text-sm text-danger"
                 >
                     {error}
                 </div>

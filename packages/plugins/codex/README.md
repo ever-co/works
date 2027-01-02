@@ -10,7 +10,7 @@ Full pipeline plugin that delegates work generation to the [Codex CLI](https://g
 | Category     | `pipeline`                                        |
 | Capabilities | `pipeline`, `form-schema-provider`, `device-auth` |
 | Author       | Ever Works Team                                   |
-| License      | AGPL-3.0                                          |
+| License      | Apache-2.0                                        |
 | Built-in     | yes                                               |
 | Auto-enable  | no                                                |
 
@@ -47,7 +47,7 @@ If no API key is configured, the plugin can use local Codex CLI auth stored in a
 codex login
 ```
 
-The plugin materializes an isolated `CODEX_HOME` for each Ever Works user under its managed temp work, so local Codex auth does not rely on a shared `~/.codex/auth.json`.
+The plugin materializes an isolated `CODEX_HOME` for each Ever Works user under its managed temp folder, so local Codex auth does not rely on a shared `~/.codex/auth.json`.
 
 The onboarding UI provides a 3-step flow: choose auth mode, configure credentials, and verify the connection.
 
@@ -268,4 +268,4 @@ usage, or a warning when the run printed none.
 
 ## License
 
-AGPL-3.0
+Apache-2.0

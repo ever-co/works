@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import type { FleetFileConflictView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import {
@@ -51,15 +52,18 @@ export function FilesConflictDialog({
 }) {
     const t = useTranslations('fleet.files.conflicts');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const [choices, setChoices] = useState<Record<string, ConflictChoice>>(() =>
         Object.fromEntries(conflicts.map((conflict) => [conflict.name, 'skip' as const])),
     );
     const policy = conflictPolicy(choices);
     const when = (iso: string | null) =>
         iso
-            ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(
-                  new Date(iso),
-              )
+            ? new Intl.DateTimeFormat(locale, {
+                  timeZone,
+                  dateStyle: 'medium',
+                  timeStyle: 'short',
+              }).format(new Date(iso))
             : '—';
     const setAll = (choice: ConflictChoice) =>
         setChoices(Object.fromEntries(conflicts.map((conflict) => [conflict.name, choice])));
@@ -85,7 +89,7 @@ export function FilesConflictDialog({
                                 </span>{' '}
                                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                     {t('line', {
-                                        size: formatFileBytes(conflict.size),
+                                        size: formatFileBytes(conflict.size, locale),
                                         when: when(conflict.modifiedAt),
                                         node: nodeName,
                                     })}

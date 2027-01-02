@@ -111,7 +111,7 @@ The `DataGeneratorService.initialize()` method handles first-time work creation:
 2. **Clone & Setup** -- Clones the repository locally and creates a `DataRepository` instance.
 3. **Config Initialization** -- Writes default `.works/works.yml` with work metadata.
 4. **Pipeline Execution** -- Delegates to the `PipelineOrchestratorService` to run the AI generation pipeline.
-5. **Item Writing** -- Writes generated items to YAML files in the `data/` work.
+5. **Item Writing** -- Writes generated items to YAML files in the `data/` folder.
 6. **Deduplication** -- Skips writing items whose content matches existing files (no spurious Git diffs).
 7. **Commit & Push** -- Stages all changes, commits, and pushes to the remote.
 

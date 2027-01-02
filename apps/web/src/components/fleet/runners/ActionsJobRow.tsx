@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import type { FleetActionsJobView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -17,7 +17,7 @@ const LINK = 'inline-flex items-center gap-1 text-xs text-primary hover:underlin
  * ```
  * ◐ acme/api   CI · test · ubuntu   #4821   build-01-2 · running 4 min
  * ◷ acme/api   CI · e2e · windows   #4822   queued 6 min
- *              ⚠ no runner can take it — no runner has the label windows   [Cancel workflow run…]
+ *              ⚠ no runner can take it · no runner has the label windows   [Cancel workflow run…]
  * ◷ acme/api   CI · lint            #4823   queued 2 min · waiting for build-01-1
  * ```
  *
@@ -47,10 +47,11 @@ export function ActionsJobRow({
 }) {
     const t = useTranslations('fleet.runners.jobs');
     const tDiagnosis = useTranslations('fleet.runners.diagnosis');
+    const locale = useLocale();
     const ref = useRef<HTMLLIElement | null>(null);
     const diagnosis = jobDiagnosisLine(job);
     const running = job.status === 'in_progress';
-    const waited = formatWaited(running ? job.startedAt : job.queuedAt);
+    const waited = formatWaited(running ? job.startedAt : job.queuedAt, locale);
     const title = job.workflowName ? `${job.workflowName} · ${job.name}` : job.name;
 
     useEffect(() => {
@@ -115,7 +116,7 @@ export function ActionsJobRow({
                     {diagnosis.problem ? (
                         <>
                             <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden />
-                            {`${t('noRunner')} — `}
+                            {`${t('noRunner')} · `}
                         </>
                     ) : null}
                     {tDiagnosis(diagnosis.key, diagnosis.values)}

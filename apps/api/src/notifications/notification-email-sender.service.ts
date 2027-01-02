@@ -5,8 +5,14 @@ import type {
     NotificationEmailResult,
     NotificationEmailSender,
 } from '@ever-works/agent/notifications';
-import type { NotificationEmailAvailability } from '@ever-works/contracts';
+import type {
+    NotificationEmailAvailability,
+    NotificationTestEmailFailure,
+    NotificationTestEmailResultDto,
+} from '@ever-works/contracts';
 import { config } from '@src/config/constants';
+import { pickEmailLocale } from '@src/mail/email-locale';
+import { emailPhrase } from '@src/mail/email-texts';
 import { MailService } from '@src/mail/mail.service';
 
 /** Where the "change what you hear about" link in every notification email lands. */
@@ -73,6 +79,7 @@ export class NotificationEmailSenderService implements NotificationEmailSender {
             actionUrl: input.actionUrl ?? null,
             actionLabel: input.actionLabel ?? null,
             settingsPath: NOTIFICATION_SETTINGS_PATH,
+            locale: user.locale,
         });
         if (!sent) {
             return { status: 'failed', error: 'no-address' };
@@ -81,6 +88,53 @@ export class NotificationEmailSenderService implements NotificationEmailSender {
             `Notification email sent for user=${input.userId} event=${input.eventKey}`,
         );
         return { status: 'delivered' };
+    }
+
+    /**
+     * One test email to the account's own address. The address always comes from
+     * the stored account, so a caller cannot aim it at anybody else. Refuses in
+     * the same cases as {@link deliver}, and is strict where a notification is
+     * not: a message the mail service turned down never reads as sent.
+     */
+    async sendTest(userId: string): Promise<NotificationTestEmailResultDto> {
+        const user = await this.users.findById(userId);
+        const address = user?.email ?? null;
+        if (!this.isTransportConfigured() || !this.mail.canDeliver()) {
+            return testNotSent('not-configured', address);
+        }
+        if (!user || !address) {
+            return testNotSent('no-address', null);
+        }
+        if (!user.emailVerified) {
+            return testNotSent('address-unverified', address);
+        }
+
+        const locale = pickEmailLocale(user.locale);
+        const title = emailPhrase('test-email', 'title', locale);
+        try {
+            await this.mail.sendNotificationEmail(
+                address,
+                user.username ?? 'there',
+                {
+                    title,
+                    message: emailPhrase('test-email', 'message', locale),
+                    eventTitle: title,
+                    reason: emailPhrase('test-email', 'reason', locale),
+                    actionUrl: NOTIFICATION_SETTINGS_PATH,
+                    actionLabel: emailPhrase('test-email', 'action', locale),
+                    settingsPath: NOTIFICATION_SETTINGS_PATH,
+                    locale: user.locale,
+                },
+                { strict: true },
+            );
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `Test email for user=${userId} was not sent: ${reason.replaceAll(address, '[address]')}`,
+            );
+            return testNotSent('refused', address);
+        }
+        return { status: 'sent', address, error: null };
     }
 
     /** The registry title names the matrix row the "you get this because" line points at. */
@@ -93,4 +147,11 @@ export class NotificationEmailSenderService implements NotificationEmailSender {
             return input.title;
         }
     }
+}
+
+function testNotSent(
+    error: NotificationTestEmailFailure,
+    address: string | null,
+): NotificationTestEmailResultDto {
+    return { status: 'failed', address, error };
 }

@@ -5,6 +5,7 @@ import type { NodeAgentProfileView } from '@ever-works/contracts';
 import { ComputerProfilePanel } from './ComputerProfilePanel';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (namespace: string) => (key: string, values?: Record<string, unknown>) =>
         `${namespace.replace('dashboard.computer.', '')}.${key}${values ? `:${Object.values(values).join(',')}` : ''}`,
 }));

@@ -32,6 +32,7 @@ import {
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { applyBrowserWorkspaceScope, browserApiFetch } from '@/lib/api/browser-api';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { parseWorkspacePath, withWorkspaceScopeQuery } from '@/lib/workspace-scope';
 import { relativeTime } from '../fleet-hub.shared';
 import { FLEET_FILES_DOCS_URL } from '../fleet-links';
@@ -390,7 +391,7 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
         xhr.onerror = () => {
             const message = t('operations.interrupted', {
                 node: node.name,
-                moved: formatFileBytes(upload.loaded),
+                moved: formatFileBytes(upload.loaded, locale),
             });
             patch({ state: 'failed', message });
             setAnnouncement(message);
@@ -609,17 +610,17 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
                   ? [t('footer.checkouts', { count: summary.checkouts })]
                   : []),
               ...(summary.workspace ? [t('footer.workspace')] : []),
-              ...summary.listed,
+              ...summary.listed.map(isolateLeftToRight),
           ].join(', ')
         : '';
     const current = transfers?.transfers.find((view) => view.state === 'running') ?? null;
-    const today = formatFileBytes(transfers?.todayBytes ?? 0);
+    const today = formatFileBytes(transfers?.todayBytes ?? 0, locale);
     const tooMany = selectionTooLarge(selection.length);
 
     return (
         <div className="space-y-3" data-testid="fleet-files-tab">
             <div className="flex flex-wrap items-center gap-2 text-sm">
-                <label className="inline-flex items-center gap-2">
+                <label className="inline-flex max-w-full items-center gap-2">
                     <span className="text-text-muted dark:text-text-muted-dark">
                         {t('roots.label')}
                     </span>
@@ -630,7 +631,7 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
                             setRootId(event.target.value);
                             setPath('');
                         }}
-                        className="rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1"
+                        className="min-w-0 rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1"
                         data-testid="fleet-files-root"
                     >
                         {(roots?.roots ?? []).map((candidate) => (
@@ -756,7 +757,7 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
                         {selection.length > 0
                             ? t('actions.selected', {
                                   count: selection.length,
-                                  size: formatFileBytes(selectionBytes),
+                                  size: formatFileBytes(selectionBytes, locale),
                               })
                             : t('grid.keyboardHint')}
                     </span>
@@ -862,7 +863,10 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
                     </p>
                     <p>
                         {current
-                            ? t('footer.cost', { current: formatFileBytes(current.bytes), today })
+                            ? t('footer.cost', {
+                                  current: formatFileBytes(current.bytes, locale),
+                                  today,
+                              })
                             : t('footer.costIdle', { today })}
                     </p>
                 </footer>
@@ -1060,7 +1064,7 @@ function FilesStateCard({
                             </p>
                             {card.hint && (
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark font-mono">
-                                    {card.hint}
+                                    <bdi>{card.hint}</bdi>
                                 </p>
                             )}
                             <Button size="sm" variant="secondary" onClick={onRetry}>

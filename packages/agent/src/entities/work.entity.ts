@@ -110,6 +110,56 @@ export function normalizeCreateWorkKind(value?: string | null): WorkKind | undef
     return canonical;
 }
 
+/** The kinds a create request may name: the chip catalog and the column default. */
+const REQUESTABLE_WORK_KINDS: ReadonlySet<string> = new Set<string>([
+    ...USER_SELECTABLE_WORK_KINDS,
+    'default',
+]);
+
+/**
+ * Normalize the `kind` of a create REQUEST — the `CreateWorkDto` and
+ * `QuickCreateWorkDto` transforms. Same rules as `normalizeCreateWorkKind`:
+ * a kind with its own create route (`campaign`, `project`) is kept, so the
+ * DTOs' `@IsIn` refuses it with that route ({@link requestedWorkKindRefusal}),
+ * and any other value outside the catalog becomes `'default'`.
+ *
+ * Programmatic callers (the create service, the account import) keep
+ * `normalizeCreateWorkKind`.
+ */
+export function normalizeRequestedWorkKind(value?: string | null): WorkKind | undefined {
+    const kind = normalizeCreateWorkKind(value);
+    if (kind === undefined) {
+        return undefined;
+    }
+    const isRequestable = REQUESTABLE_WORK_KINDS.has(kind);
+    const hasOwnRoute = OWN_CREATE_ROUTE_BY_KIND.has(kind);
+    if (isRequestable || hasOwnRoute) {
+        return kind;
+    }
+    return 'default';
+}
+
+/**
+ * Kinds the general create endpoints do not make, with the route that does.
+ * A `default` Work in their place would provision repositories (and, on
+ * quick-create, start generation) for a caller who asked for neither.
+ */
+const OWN_CREATE_ROUTE_BY_KIND: ReadonlyMap<string, string> = new Map([
+    ['campaign', 'POST /api/works/from-campaign-template'],
+    ['project', 'POST /api/works/projects'],
+]);
+
+/** The 400 message of the create DTOs' `kind` check. */
+export function requestedWorkKindRefusal(kind: unknown): string {
+    if (typeof kind === 'string') {
+        const route = OWN_CREATE_ROUTE_BY_KIND.get(kind);
+        if (route) {
+            return `kind "${kind}" is not created by this endpoint: use ${route}`;
+        }
+    }
+    return `kind must be one of the following values: ${[...REQUESTABLE_WORK_KINDS].join(', ')}`;
+}
+
 /**
  * EW-665 (Tenants & Organizations Phase 13) — Work lifecycle status.
  *
@@ -416,6 +466,40 @@ export class Work {
     @Column({ type: 'varchar', length: 32, nullable: true })
     websiteRepositoryId?: string | null;
 
+    /**
+     * The data repository and the main repository (the `work` role) THIS Work made for itself,
+     * as `owner/repo`, and GitHub's id of each (migration
+     * 1798540000000-AddWorkContentRepositoryOwnership). The Work delete removes one only with
+     * this record (`works/content-repository-ownership.ts`).
+     *
+     * Written only when a create call of this Work MADE the repository, never for one it found
+     * or was linked to, and never from a request. On Ever Works Git storage the record is
+     * `sourceRepository.repositoryId` instead. `NULL` on every Work from before.
+     */
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    dataRepositoryFullName?: string | null;
+
+    @Column({ type: 'varchar', length: 32, nullable: true })
+    dataRepositoryId?: string | null;
+
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    mainRepositoryFullName?: string | null;
+
+    @Column({ type: 'varchar', length: 32, nullable: true })
+    mainRepositoryId?: string | null;
+
+    /**
+     * The owner named in the account file an import made this Work from (migration
+     * 1798590000000-AddWorkImportedFromOwner). Written only by the account import, for a Work it
+     * made with repository content: the same as `owner` while that content has not arrived,
+     * another login once the import moved the Work to the account it created the data repository
+     * in, `NULL` once the content arrived under the owner of the file, and on every other Work.
+     *
+     * Never selected by default, so no API answer and no export carries it.
+     */
+    @Column({ type: 'varchar', length: 255, nullable: true, select: false })
+    importedFromOwner?: string | null;
+
     // Repository FIELDS
     @Column('simple-json', { nullable: true })
     lastPullRequest?: { main?: PRUpdate; data?: PRUpdate };
@@ -718,6 +802,14 @@ export class Work {
     // Website Template Auto-Update FIELDS
     @Column({ type: 'boolean', default: false })
     websiteTemplateAutoUpdate: boolean;
+
+    /**
+     * Redeploy the live site after the hourly sync gave it a newer template. Off by default: every redeploy makes
+     * GitHub calls on the Work owner's account. `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC=true` turns it on for every Work,
+     * whatever this says.
+     */
+    @Column({ type: 'boolean', default: false })
+    websiteTemplateAutoRedeploy: boolean;
 
     @Column({ type: 'boolean', default: false })
     websiteTemplateUseBeta: boolean;

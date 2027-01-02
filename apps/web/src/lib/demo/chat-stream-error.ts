@@ -1,5 +1,7 @@
 import 'server-only';
 import { APICallError, RetryError } from 'ai';
+import { accountBudgetStopText, readAccountBudgetStop } from '@/lib/budgets/account-budget-stop';
+import { readWorkBudgetStop, workBudgetStopText } from '@/lib/budgets/work-budget-stop';
 import { demoErrorKey, demoErrorKeyFromText } from './demo-errors';
 
 /** What the AI SDK itself puts on the stream for an error `onError` does not translate. */
@@ -39,7 +41,8 @@ function streamErrorDemoCode(error: unknown): string | null {
 /**
  * The text a chat stream carries for a failed model call. The route's `onError` keeps the API's
  * status, `code`, `retryAfterMs` and `quotaScope` as JSON for a demo code (the client maps it to a
- * friendly message, `useDemoErrorMessage`) and leaves every other error as the SDK's own default.
+ * friendly message, `useDemoErrorMessage`), keeps the cap when a spending cap of the account or of a
+ * Work refused the call, and leaves every other error as the SDK's own default.
  */
 export function chatStreamErrorText(error: unknown): string {
     const streamCode = streamErrorDemoCode(error);
@@ -47,6 +50,11 @@ export function chatStreamErrorText(error: unknown): string {
 
     const apiError = apiCallErrorOf(error);
     const responseBody = apiError?.responseBody;
+    const accountStop = readAccountBudgetStop(responseBody);
+    if (accountStop) return accountBudgetStopText(accountStop);
+    const workStop = readWorkBudgetStop(responseBody);
+    if (workStop) return workBudgetStopText(workStop);
+
     if (typeof responseBody !== 'string' || !demoErrorKeyFromText(responseBody)) {
         return CHAT_STREAM_DEFAULT_ERROR;
     }

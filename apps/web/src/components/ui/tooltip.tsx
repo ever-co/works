@@ -7,9 +7,14 @@ interface TooltipProps {
     content: string;
     children: ReactNode;
     position?: 'top' | 'bottom' | 'right' | 'left';
+    /**
+     * Above or below a button at the end of a row: `end` keeps the hint inside the row. Even while it is invisible,
+     * a centred one makes a page with hidden overflow wider, and the next focus moves that page sideways.
+     */
+    align?: 'center' | 'end';
 }
 
-export function Tooltip({ content, children, position = 'top' }: TooltipProps) {
+export function Tooltip({ content, children, position = 'top', align = 'center' }: TooltipProps) {
     const [visible, setVisible] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -22,6 +27,8 @@ export function Tooltip({ content, children, position = 'top' }: TooltipProps) {
         if (timerRef.current) clearTimeout(timerRef.current);
         setVisible(false);
     };
+
+    const isAboveOrBelow = position === 'top' || position === 'bottom';
 
     return (
         <span
@@ -37,10 +44,12 @@ export function Tooltip({ content, children, position = 'top' }: TooltipProps) {
                     'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900',
                     'transition-opacity duration-150',
                     visible ? 'opacity-100' : 'opacity-0',
-                    position === 'top' && 'bottom-full left-1/2 -translate-x-1/2 mb-2',
-                    position === 'bottom' && 'top-full left-1/2 -translate-x-1/2 mt-2',
-                    position === 'right' && 'left-full top-1/2 -translate-y-1/2 ml-2',
-                    position === 'left' && 'right-full top-1/2 -translate-y-1/2 mr-2',
+                    position === 'top' && 'bottom-full mb-2',
+                    position === 'bottom' && 'top-full mt-2',
+                    isAboveOrBelow && align === 'center' && 'left-1/2 -translate-x-1/2',
+                    isAboveOrBelow && align === 'end' && 'end-0',
+                    position === 'right' && 'start-full top-1/2 -translate-y-1/2 ms-2',
+                    position === 'left' && 'end-full top-1/2 -translate-y-1/2 me-2',
                 )}
                 role="tooltip"
             >

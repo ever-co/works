@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetLinkError, FleetUsageView } from '@ever-works/contracts';
 import { getFleetUsageAction } from '@/app/actions/fleet/usage';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { UsagePayerNote } from '@/components/fleet/usage/UsagePayerNote';
-import { usageMoney } from '@/components/fleet/usage/usage.shared';
+import { usageCount, usageMoney } from '@/components/fleet/usage/usage.shared';
 
 /**
  * Usage & cost on the fleet (FL-20 P2, spec FR-14, FR-15, §5.5) — the Agent
@@ -19,6 +19,7 @@ import { usageMoney } from '@/components/fleet/usage/usage.shared';
  */
 export function AgentFleetUsageRows({ agentId }: { agentId: string }) {
     const t = useTranslations('fleet.usage.agent');
+    const locale = useLocale();
     const [state, setState] = useState<{
         view: FleetUsageView | null;
         error: FleetLinkError | null;
@@ -81,8 +82,8 @@ export function AgentFleetUsageRows({ agentId }: { agentId: string }) {
                             </Link>
                             <span>
                                 {t('row', {
-                                    cost: usageMoney(line.costCents) ?? t('tokensOnly'),
-                                    requests: line.requests,
+                                    cost: usageMoney(line.costCents, locale) ?? t('tokensOnly'),
+                                    requests: usageCount(line.requests, locale),
                                 })}
                             </span>
                         </li>

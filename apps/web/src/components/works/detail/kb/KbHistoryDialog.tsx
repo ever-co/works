@@ -6,8 +6,9 @@ import { useCallback, useEffect, useState, useTransition } from 'react';
 // keep the active locale prefix on catch-all KB routes.
 import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import {
     getKbDocumentHistoryAction,
@@ -28,7 +29,7 @@ type FetchState =
     | { status: 'idle' }
     | { status: 'loading' }
     | { status: 'ready'; items: KbDocumentCommitDto[] }
-    | { status: 'error'; error: string };
+    | { status: 'error'; error: string | undefined };
 
 /**
  * EW-641 Phase 1B/d row 18c — restore-from-history dialog.
@@ -50,6 +51,10 @@ type FetchState =
  */
 export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistoryDialogProps) {
     const t = useTranslations('dashboard.workDetail.kb.history');
+    const tKb = useTranslations('dashboard.workDetail.kb');
+    const tUi = useTranslations('common.ui');
+    const answerOf = useAnswerOf();
+    const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const [state, setState] = useState<FetchState>({ status: 'idle' });
     const [activeSha, setActiveSha] = useState<string | null>(null);
@@ -67,12 +72,14 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
         let cancelled = false;
         setState({ status: 'loading' });
         void (async () => {
-            const result = await getKbDocumentHistoryAction({ workId, docId });
+            const result = await answerOf(getKbDocumentHistoryAction({ workId, docId }), {
+                canRepeat: true,
+            });
             if (cancelled) return;
             if (!result.success || !result.data) {
                 setState({
                     status: 'error',
-                    error: result.error ?? 'Failed to load history',
+                    error: result.error,
                 });
                 return;
             }
@@ -81,36 +88,30 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
         return () => {
             cancelled = true;
         };
-    }, [open, workId, docId]);
+    }, [answerOf, open, workId, docId]);
 
     const onConfirmRestore = useCallback(() => {
         if (!activeSha) return;
         setRestoreError(null);
         startRestore(async () => {
-            const result = await restoreKbDocumentAction({
-                workId,
-                docId,
-                path,
-                commitSha: activeSha,
-            });
+            const result = await answerOf(
+                restoreKbDocumentAction({
+                    workId,
+                    docId,
+                    path,
+                    commitSha: activeSha,
+                }),
+            );
             if (!result.success) {
-                setRestoreError(result.error ?? 'Restore failed');
+                setRestoreError(result.error ?? tKb('workbench.history.failed'));
                 return;
             }
             router.refresh();
             onClose();
         });
-    }, [activeSha, workId, docId, path, router, onClose]);
+    }, [answerOf, activeSha, workId, docId, path, router, onClose, tKb]);
 
     if (!open) return null;
-
-    const formatRelative = (iso: string) => {
-        try {
-            return formatDistanceToNow(new Date(iso), { addSuffix: true });
-        } catch {
-            return iso;
-        }
-    };
 
     return (
         <div
@@ -167,7 +168,9 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                             data-testid="kb-history-error"
                             className="px-3 py-6 text-center text-xs text-red-600 dark:text-red-400"
                         >
-                            {t('error', { error: state.error })}
+                            {state.error
+                                ? t('error', { error: state.error })
+                                : tUi('listLoadFailed')}
                         </p>
                     ) : null}
                     {state.status === 'ready' && state.items.length === 0 ? (
@@ -194,7 +197,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                                             aria-selected={isActive}
                                             onClick={() => setActiveSha(commit.sha)}
                                             className={cn(
-                                                'flex w-full flex-col items-start gap-1 rounded px-3 py-2 text-left text-sm',
+                                                'flex w-full flex-col items-start gap-1 rounded px-3 py-2 text-start text-sm',
                                                 isActive
                                                     ? 'bg-primary/10 text-primary dark:bg-primary/20'
                                                     : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
@@ -204,14 +207,14 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                                                 <span className="font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
                                                     {shortSha}
                                                 </span>
-                                                <span className="grow truncate">
+                                                <span dir="auto" className="grow truncate">
                                                     {commit.message}
                                                 </span>
                                             </div>
                                             <div className="flex items-center gap-2 text-[11px] text-text-muted dark:text-text-muted-dark/60">
                                                 <span>{commit.authorName}</span>
                                                 <span>·</span>
-                                                <span>{formatRelative(commit.authoredAt)}</span>
+                                                <span>{relativeTimeText(commit.authoredAt)}</span>
                                             </div>
                                         </button>
                                     </li>

@@ -2,8 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => page.locale,
 }));
 
 const refreshMock = vi.fn();
@@ -317,7 +320,7 @@ describe('KbUploadZone', () => {
         expect(refreshMock).not.toHaveBeenCalled();
     });
 
-    it('handles network errors with a generic message', async () => {
+    it("names a network error in the page's language", async () => {
         render(<KbUploadZone workId="work-1" />);
         await pickAndConfirm(fileLike('voice.md'));
         await waitFor(() => expect(xhrInstances.length).toBe(1));
@@ -329,7 +332,7 @@ describe('KbUploadZone', () => {
         await waitFor(() => {
             const entry = screen.getByTestId('kb-upload-entry');
             expect(entry.getAttribute('data-status')).toBe('failed');
-            expect(entry.textContent).toContain('Network error');
+            expect(entry.textContent).toBe('voice.mdnetwork×');
         });
     });
 
@@ -344,6 +347,20 @@ describe('KbUploadZone', () => {
         const entry = screen.getByTestId('kb-upload-entry');
         expect(entry.getAttribute('data-status')).toBe('uploading');
         expect(entry.textContent).toContain('25%'); // 50/200
+    });
+
+    it('writes the upload progress the way the language of the page does', async () => {
+        page.locale = 'tr';
+        render(<KbUploadZone workId="work-1" />);
+        await pickAndConfirm(fileLike('voice.md'));
+        await waitFor(() => expect(xhrInstances.length).toBe(1));
+
+        await act(async () => {
+            xhrInstances[0].fireProgress(50, 200);
+        });
+        page.locale = 'en';
+
+        expect(screen.getByTestId('kb-upload-entry').textContent).toContain('%25');
     });
 
     it('flips data-drag-active when dragging files over the zone', async () => {

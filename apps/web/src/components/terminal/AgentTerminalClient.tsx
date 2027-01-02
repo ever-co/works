@@ -3,11 +3,15 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { useRunTriggerLabel } from '@/components/runs/RunOutcomeBadge';
+import type { AgentRunSessionStatus } from '@/lib/api/agents.shared';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { TerminalPane } from './TerminalPane';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 interface RunRow {
     id: string;
-    status: string;
+    status: AgentRunSessionStatus;
     triggerKind: string;
     createdAt: string;
     summary: string | null;
@@ -29,6 +33,10 @@ export function AgentTerminalClient({
     initialRunId: string | null;
 }) {
     const t = useTranslations('dashboard.terminal');
+    const tStatus = useTranslations('dashboard.agentsPage.sessions.status');
+    const triggerLabel = useRunTriggerLabel();
+    const dateTimeText = useDateTimeText();
+    const failedAnswerText = useFailedAnswerText();
     const defaultRun = useMemo(() => {
         if (initialRunId && runs.some((r) => r.id === initialRunId)) return initialRunId;
         return runs[0]?.id ?? null;
@@ -55,8 +63,13 @@ export function AgentTerminalClient({
             if (!res.ok) {
                 // The API's 409 messages ("already live", "run has finished")
                 // are the useful ones — surface them verbatim when present.
-                const body = (await res.json().catch(() => null)) as { message?: string } | null;
-                setStartError(body?.message ?? t('startFailed'));
+                const body: unknown = await res.json().catch(() => null);
+                const text = failedAnswerText(
+                    { status: res.status, body },
+                    // Starting again is safe: the API refuses a second session for the run.
+                    { fallback: t('startFailed'), changesNothing: true },
+                );
+                setStartError(text);
                 return;
             }
             setPaneKey((k) => k + 1);
@@ -65,7 +78,7 @@ export function AgentTerminalClient({
         } finally {
             setStarting(false);
         }
-    }, [agentId, selected, starting, t]);
+    }, [agentId, selected, starting, t, failedAnswerText]);
 
     if (runs.length === 0) {
         return (
@@ -77,7 +90,7 @@ export function AgentTerminalClient({
 
     return (
         <div className="flex flex-col h-full min-h-0 p-4 gap-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
                 <label
                     htmlFor="terminal-run-picker"
                     className="text-xs text-text-secondary dark:text-text-secondary-dark"
@@ -89,12 +102,12 @@ export function AgentTerminalClient({
                     data-testid="terminal-run-picker"
                     value={selected ?? ''}
                     onChange={(e) => setSelected(e.target.value || null)}
-                    className="rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-2 h-8 text-xs text-text dark:text-text-dark max-w-md"
+                    className="rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-2 h-8 text-xs text-text dark:text-text-dark min-w-0 max-w-md"
                 >
                     {runs.map((run) => (
                         <option key={run.id} value={run.id}>
-                            {new Date(run.createdAt).toLocaleString()} · {run.triggerKind} ·{' '}
-                            {run.status}
+                            {dateTimeText(run.createdAt)} · {triggerLabel(run.triggerKind)} ·{' '}
+                            {tStatus(run.status)}
                         </option>
                     ))}
                 </select>
@@ -103,7 +116,7 @@ export function AgentTerminalClient({
                     onClick={() => void startSession()}
                     disabled={!selected || starting}
                     data-testid="terminal-start-session"
-                    className="ml-auto inline-flex items-center gap-1 rounded-md border border-border/60 dark:border-border-dark/60 px-2 h-8 text-xs text-text dark:text-text-dark hover:bg-card-hover dark:hover:bg-card-hover-dark disabled:opacity-50"
+                    className="ms-auto inline-flex items-center gap-1 rounded-md border border-border/60 dark:border-border-dark/60 px-2 h-8 text-xs text-text dark:text-text-dark hover:bg-card-hover dark:hover:bg-card-hover-dark disabled:opacity-50"
                 >
                     {starting ? t('startingSession') : t('startSession')}
                 </button>

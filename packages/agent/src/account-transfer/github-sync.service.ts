@@ -8,11 +8,21 @@ import { UserSyncConfigRepository } from './repositories/user-sync-config.reposi
 import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
 import { redactSecrets } from '../utils/secret-scan';
+import { ExportUnreadParts } from './export-unread-parts';
+import {
+    OWNER_WORKS_FOLDER,
+    syncWorkFolders,
+    textOfSafeFolderName,
+    workFolderSeeds,
+    type WorkFolderSeed,
+} from './sync-work-folders';
+import type { UnreadPlace, WorkContentPart } from './export-unread-parts';
 import type {
     SyncStatus,
     ConfigureSyncDto,
     SyncPushOptions,
     AccountExportPayload,
+    ExportedWork,
     ImportPreview,
     ConflictResolution,
     ImportResult,
@@ -27,6 +37,28 @@ const PROVIDER_ID = 'github';
 // names like `.`/`..`, so we additionally require a strict allowlist matching
 // the `slugifyText` output charset ([A-Za-z0-9_-]) before any path is built.
 const SAFE_SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
+
+const KEPT_PARTS_NOTE =
+    'These parts could not be read; where the repository has a copy from an earlier sync, it keeps that copy:';
+
+const KEPT_COPIES_NOTE = 'Kept from an earlier sync:';
+
+/** The files the sync writes into the folder of a Work. */
+const WORK_FOLDER_FILES = [
+    'config.json',
+    'members.json',
+    'domains.json',
+    'plugins.json',
+    'prompts.json',
+    'schedule.json',
+    'site-config.json',
+    'markdown-template.json',
+    'items.json',
+    'categories.json',
+    'tags.json',
+    'collections.json',
+    'comparisons.json',
+];
 
 @Injectable()
 export class GitHubSyncService {
@@ -188,13 +220,18 @@ export class GitHubSyncService {
             // GitHub sync push actually picks up Agents/Skills/Tasks.
             // Defaults: Agents + Skills auto-mirror (small footprint),
             // Tasks opt-in (volume), Task chat double-opt-in (bloat).
-            const payload = await this.exportService.exportAccountData(userId, {
-                includeSecrets: options.includeSecrets || config.includeSecrets,
-                includeAgents: options.includeAgents ?? true,
-                includeSkills: options.includeSkills ?? true,
-                includeTasks: options.includeTasks ?? false,
-                includeTaskChat: options.includeTaskChat ?? false,
-            });
+            const unread = new ExportUnreadParts();
+            const payload = await this.exportService.exportAccountData(
+                userId,
+                {
+                    includeSecrets: options.includeSecrets || config.includeSecrets,
+                    includeAgents: options.includeAgents ?? true,
+                    includeSkills: options.includeSkills ?? true,
+                    includeTasks: options.includeTasks ?? false,
+                    includeTaskChat: options.includeTaskChat ?? false,
+                },
+                unread,
+            );
 
             const user = await this.userRepository.findById(userId);
             const committer =
@@ -207,7 +244,12 @@ export class GitHubSyncService {
             );
 
             // Write structured files
-            this.writeExportFiles(dir, payload);
+            const keptCopies = this.writeExportFiles(
+                dir,
+                payload,
+                unread.places,
+                unread.worksWithEmptyRepository,
+            );
 
             // Stage, commit, push
             await this.gitFacade.addAll(PROVIDER_ID, dir);
@@ -220,7 +262,7 @@ export class GitHubSyncService {
             await this.gitFacade.commit(
                 PROVIDER_ID,
                 dir,
-                `sync: update account configuration (${new Date().toISOString()})`,
+                syncCommitMessage(payload.notRead, keptCopies),
                 committer,
             );
             await this.gitFacade.push({ dir }, gitOptions);
@@ -402,14 +444,25 @@ export class GitHubSyncService {
         return row;
     }
 
-    private writeExportFiles(dir: string, payload: AccountExportPayload): void {
+    /**
+     * `kept` are the places of the parts the export could not read: each keeps the copy an
+     * earlier sync wrote, so a failed read never replaces it with an empty part. The Works of
+     * `emptyRepositories`, whose data repository holds no Work data, keep their content the
+     * same way. Answers a line for each of those Works that did keep a copy.
+     */
+    private writeExportFiles(
+        dir: string,
+        payload: AccountExportPayload,
+        kept: readonly UnreadPlace[] = [],
+        emptyRepositories: readonly string[] = [],
+    ): string[] {
         // Phase 19.5 — manifest carries the v2 tail counts when present
         // so a pull-side reader can decide which subdirs to walk
         // without crawling the whole tree first.
         const agents = payload.data.agents ?? [];
         const skills = payload.data.skills ?? [];
         const tasks = payload.data.tasks ?? [];
-        const manifest = {
+        const manifest: Record<string, unknown> = {
             version: payload.version,
             syncedAt: new Date().toISOString(),
             workCount: payload.data.works.length,
@@ -418,7 +471,9 @@ export class GitHubSyncService {
             skillCount: skills.length,
             taskCount: tasks.length,
         };
-        this.writeJsonFile(path.join(dir, 'manifest.json'), manifest);
+        if (payload.notRead) {
+            manifest.notRead = payload.notRead;
+        }
 
         // Write profile
         this.writeJsonFile(path.join(dir, 'profile.json'), payload.data.profile);
@@ -431,12 +486,32 @@ export class GitHubSyncService {
         // Write works
         const worksDir = path.join(dir, 'works');
         fs.mkdirSync(worksDir, { recursive: true });
+        const keptCopies: string[] = [];
+        const earlierOwners = new Map<string, string | null>();
+        const earlierOwnerOf = (slug: string): string | null => {
+            if (!earlierOwners.has(slug)) {
+                earlierOwners.set(slug, this.earlierOwnerOf(worksDir, slug));
+            }
+            return earlierOwners.get(slug) ?? null;
+        };
+        const hasEarlierFolder = (segments: readonly string[]): boolean => {
+            const folder = this.workFolderPath(dir, segments);
+            return folder !== null && isPlainFile(path.join(folder, 'config.json'));
+        };
+        const works = this.worksWithSafeSlugs(payload.data.works, worksDir);
+        const folders = syncWorkFolders(works, earlierOwnerOf, hasEarlierFolder);
+        const seeds = workFolderSeeds(works, folders, earlierOwnerOf, hasEarlierFolder);
+        this.seedWorkFolders(dir, folders, seeds);
+        const ownerFolders = new Set<string>();
 
-        for (const work of payload.data.works) {
-            const dirPath = this.safeSlugDir(worksDir, work.slug);
+        for (const [index, work] of works.entries()) {
+            const dirPath = this.workFolderPath(dir, folders[index]);
             if (!dirPath) {
                 this.logger.warn(`Skipping work with invalid slug: ${work.slug}`);
                 continue;
+            }
+            if (folders[index][0] === OWNER_WORKS_FOLDER) {
+                ownerFolders.add(dirPath);
             }
             fs.mkdirSync(dirPath, { recursive: true });
 
@@ -459,34 +534,63 @@ export class GitHubSyncService {
             this.writeJsonFile(path.join(dirPath, 'members.json'), members);
             this.writeJsonFile(path.join(dirPath, 'domains.json'), customDomains);
             this.writeJsonFile(path.join(dirPath, 'plugins.json'), workPlugins);
-            if (advancedPrompts && Object.keys(advancedPrompts).length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'prompts.json'), advancedPrompts);
-            }
-            if (schedule) {
-                this.writeJsonFile(path.join(dirPath, 'schedule.json'), schedule);
-            }
-            if (siteConfig && Object.keys(siteConfig).length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'site-config.json'), siteConfig);
-            }
-            if (markdownTemplate && (markdownTemplate.header || markdownTemplate.footer)) {
-                this.writeJsonFile(path.join(dirPath, 'markdown-template.json'), markdownTemplate);
-            }
-            if (items && items.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'items.json'), items);
-            }
-            if (categories && categories.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'categories.json'), categories);
-            }
-            if (tags && tags.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'tags.json'), tags);
-            }
-            if (collections && collections.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'collections.json'), collections);
-            }
-            if (comparisons && comparisons.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'comparisons.json'), comparisons);
+
+            const unreadParts = keptWorkParts(kept, work.slug);
+            const hasEmptyRepository = emptyRepositories.includes(work.slug);
+            let keptForEmptyRepository = false;
+            const writePart = (
+                fileName: string,
+                content: unknown,
+                hasContent: boolean,
+                part?: WorkContentPart,
+            ) => {
+                const isContentPart = part !== undefined;
+                const keepsForEmptyRepository = hasEmptyRepository && isContentPart;
+                const keepsEarlier = keepsForEmptyRepository || isUnreadWorkPart(unreadParts, part);
+                const keptEarlier = this.writeOrRemovePart(
+                    path.join(dirPath, fileName),
+                    content,
+                    hasContent,
+                    keepsEarlier,
+                );
+                if (keptEarlier && keepsForEmptyRepository) {
+                    keptForEmptyRepository = true;
+                }
+            };
+            writePart('prompts.json', advancedPrompts, hasEntries(advancedPrompts));
+            writePart('schedule.json', schedule, Boolean(schedule));
+            writePart('site-config.json', siteConfig, hasEntries(siteConfig), 'siteConfig');
+            writePart(
+                'markdown-template.json',
+                markdownTemplate,
+                hasTemplateText(markdownTemplate),
+                'markdownTemplate',
+            );
+            writePart('items.json', items, hasRows(items), 'items');
+            writePart('categories.json', categories, hasRows(categories), 'categories');
+            writePart('tags.json', tags, hasRows(tags), 'tags');
+            writePart('collections.json', collections, hasRows(collections), 'collections');
+            const comparisonsPath = path.join(dirPath, 'comparisons.json');
+            const comparisonRows = this.withKeptComparisonTexts(
+                comparisons ?? [],
+                comparisonsPath,
+                keptComparisonSlugs(kept, work.slug),
+            );
+            writePart('comparisons.json', comparisonRows, hasRows(comparisons), 'comparisons');
+            if (keptForEmptyRepository) {
+                keptCopies.push(
+                    `Work ${work.slug}: its data repository holds no Work data now, the last copy was kept`,
+                );
             }
         }
+        // A Work the export did not read may be missing from this push for that reason alone.
+        if (!payload.notRead) {
+            this.removeLeftOwnerFolders(dir, ownerFolders);
+        }
+        if (keptCopies.length > 0) {
+            manifest.keptCopies = keptCopies;
+        }
+        this.writeJsonFile(path.join(dir, 'manifest.json'), manifest);
 
         // Phase 19.5 — Agents/Skills/Tasks v2 tail. Each section
         // becomes its own subdir for cleaner diffs in the sync repo:
@@ -519,8 +623,17 @@ export class GitHubSyncService {
                 // Security: scrub secrets from the skill body before it lands
                 // in the remote repo (the skill-write path scans on save, but
                 // this sync serializer otherwise bypasses that hygiene).
-                const safeSkill = this.redactBodyForRepo(skill, ['instructionsMd', 'description']);
-                this.writeJsonFile(`${safeDir}.json`, safeSkill);
+                const skillPath = `${safeDir}.json`;
+                const keptSkill = this.withKeptParts(
+                    skill,
+                    skillPath,
+                    keptKeysOf(kept, 'skills', skill.slug),
+                );
+                const safeSkill = this.redactBodyForRepo(keptSkill, [
+                    'instructionsMd',
+                    'description',
+                ]);
+                this.writeJsonFile(skillPath, safeSkill);
             }
         }
         if (tasks.length > 0) {
@@ -537,7 +650,13 @@ export class GitHubSyncService {
                 // descriptions/chat are redact-on-save (not hard-reject), so a
                 // body could legitimately have carried a secret pre-scan; this
                 // mirrors that posture on the sync-out path.
-                let safeTask = this.redactBodyForRepo(task, ['description']);
+                const taskPath = `${safeDir}.json`;
+                const keptTask = this.withKeptParts(
+                    task,
+                    taskPath,
+                    keptKeysOf(kept, 'tasks', task.slug),
+                );
+                let safeTask = this.redactBodyForRepo(keptTask, ['description']);
                 if (Array.isArray(safeTask.chat) && safeTask.chat.length > 0) {
                     let chatChanged = false;
                     const safeChat = safeTask.chat.map((m) => {
@@ -549,9 +668,332 @@ export class GitHubSyncService {
                         safeTask = { ...safeTask, chat: safeChat };
                     }
                 }
-                this.writeJsonFile(`${safeDir}.json`, safeTask);
+                this.writeJsonFile(taskPath, safeTask);
             }
         }
+        return keptCopies;
+    }
+
+    /**
+     * `row` with the fields in `keys` taken from the copy an earlier sync wrote at
+     * `filePath`, or left out when that copy has none. Without an earlier copy, `row` is
+     * written as the export gave it.
+     */
+    private withKeptParts<T extends Record<string, any>>(
+        row: T,
+        filePath: string,
+        keys: readonly string[],
+    ): T {
+        if (keys.length === 0) {
+            return row;
+        }
+        const earlier = this.readEarlierCopy(filePath);
+        if (!isJsonObject(earlier)) {
+            return row;
+        }
+        const kept: Record<string, unknown> = { ...row };
+        for (const key of keys) {
+            if (!Object.prototype.hasOwnProperty.call(earlier, key)) {
+                delete kept[key];
+                continue;
+            }
+            if (hasKeptForm(key, earlier[key])) {
+                kept[key] = earlier[key];
+            }
+        }
+        return kept as T;
+    }
+
+    /** `comparisons` with the text of each one in `slugs` taken from the earlier copy. */
+    private withKeptComparisonTexts<T extends { slug: string; markdown?: string }>(
+        comparisons: T[],
+        filePath: string,
+        slugs: ReadonlySet<string>,
+    ): T[] {
+        if (slugs.size === 0) {
+            return comparisons;
+        }
+        const earlier = this.readEarlierCopy(filePath);
+        if (!Array.isArray(earlier)) {
+            return comparisons;
+        }
+        const earlierTexts = new Map<string, string>();
+        for (const entry of earlier) {
+            if (!isJsonObject(entry)) {
+                continue;
+            }
+            if (typeof entry.slug !== 'string') {
+                continue;
+            }
+            if (typeof entry.markdown !== 'string') {
+                continue;
+            }
+            earlierTexts.set(entry.slug, entry.markdown);
+        }
+        return comparisons.map((comparison) => {
+            const earlierText = earlierTexts.get(comparison.slug);
+            if (!slugs.has(comparison.slug) || earlierText === undefined) {
+                return comparison;
+            }
+            return { ...comparison, markdown: earlierText };
+        });
+    }
+
+    /**
+     * A part with content is written. A part the export read and found empty loses its file,
+     * so the repository looks like that of a Work that never had it and a restore brings
+     * nothing back: every reader of this layout reads a missing file as an empty part, while
+     * an empty object in `schedule.json` would restore a schedule. With `keepsEarlier`, for a
+     * part the export could not read, the file an earlier sync wrote stays. Answers whether
+     * such a file was there and stayed.
+     */
+    private writeOrRemovePart(
+        filePath: string,
+        content: unknown,
+        hasContent: boolean,
+        keepsEarlier: boolean,
+    ): boolean {
+        if (hasContent) {
+            this.writeJsonFile(filePath, content);
+            return false;
+        }
+        if (keepsEarlier) {
+            return isPlainFile(filePath);
+        }
+        this.removeEarlierCopy(filePath);
+        return false;
+    }
+
+    /** Removes the file itself, never what a link in the repository points to. */
+    private removeEarlierCopy(filePath: string): void {
+        let entry: fs.Stats;
+        try {
+            entry = fs.lstatSync(filePath);
+        } catch {
+            return;
+        }
+        if (entry.isDirectory()) {
+            return;
+        }
+        fs.unlinkSync(filePath);
+    }
+
+    /**
+     * What an earlier sync wrote at `filePath`, or `null` when there is no plain file there to
+     * trust. A link is refused for the same reason {@link readJsonDir} refuses one.
+     */
+    private readEarlierCopy(filePath: string): unknown {
+        try {
+            if (!fs.lstatSync(filePath).isFile()) {
+                return null;
+            }
+            return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        } catch {
+            return null;
+        }
+    }
+
+    /**
+     * Gives each folder of `seeds` the files the earlier sync wrote for its Work, or none, before
+     * the Works are written. All are read before any is written, as two Works can trade folders.
+     * A folder under `works-by-owner/` a Work left this way, and no Work is written to now, is
+     * emptied too, so a pull never brings that Work back twice.
+     */
+    private seedWorkFolders(
+        dir: string,
+        folders: readonly string[][],
+        seeds: readonly (WorkFolderSeed | null)[],
+    ): void {
+        const copies = seeds.map((seed) => this.readSeedFiles(dir, seed));
+        const targets = new Set<string>();
+        for (const segments of folders) {
+            const target = this.workFolderPath(dir, segments);
+            if (target) {
+                targets.add(target);
+            }
+        }
+        for (const [index, seed] of seeds.entries()) {
+            const target = this.workFolderPath(dir, folders[index]);
+            if (seed && target) {
+                this.replaceWorkFiles(target, copies[index]);
+            }
+        }
+        for (const seed of seeds) {
+            const source = this.seedSourceFolder(dir, seed);
+            const isOwnerFolder = seed?.from?.[0] === OWNER_WORKS_FOLDER;
+            const isLeft = source !== null && !targets.has(source);
+            if (isOwnerFolder && isLeft) {
+                this.replaceWorkFiles(source, new Map());
+                removeIfEmpty(source);
+                removeIfEmpty(path.dirname(source));
+            }
+        }
+        removeIfEmpty(path.join(dir, OWNER_WORKS_FOLDER));
+    }
+
+    /** The files a sync writes for a Work, as `seed.from` holds them; none without one. */
+    private readSeedFiles(dir: string, seed: WorkFolderSeed | null): Map<string, Buffer> {
+        const files = new Map<string, Buffer>();
+        const source = this.seedSourceFolder(dir, seed);
+        if (!source) {
+            return files;
+        }
+        for (const fileName of WORK_FOLDER_FILES) {
+            const filePath = path.join(source, fileName);
+            if (isPlainFile(filePath)) {
+                files.set(fileName, fs.readFileSync(filePath));
+            }
+        }
+        return files;
+    }
+
+    /** The folder `seed` takes the files from, or `null` when it takes none. */
+    private seedSourceFolder(dir: string, seed: WorkFolderSeed | null): string | null {
+        const from = seed?.from;
+        if (!from) {
+            return null;
+        }
+        return this.workFolderPath(dir, from);
+    }
+
+    /** Makes the files a sync writes in `folder` exactly `files`; nothing else there changes. */
+    private replaceWorkFiles(folder: string, files: ReadonlyMap<string, Buffer>): void {
+        fs.mkdirSync(folder, { recursive: true });
+        for (const fileName of WORK_FOLDER_FILES) {
+            const filePath = path.join(folder, fileName);
+            this.removeEarlierCopy(filePath);
+            const content = files.get(fileName);
+            if (content) {
+                fs.writeFileSync(filePath, content);
+            }
+        }
+    }
+
+    /**
+     * The Works whose short name is a safe folder name of `works/`; any other is skipped, as an
+     * owner folder writes its short name in a form that would let it through.
+     */
+    private worksWithSafeSlugs(works: ExportedWork[], worksDir: string): ExportedWork[] {
+        return works.filter((work) => {
+            const isSafe = this.safeSlugDir(worksDir, work.slug) !== null;
+            if (!isSafe) {
+                this.logger.warn(`Skipping work with invalid slug: ${work.slug}`);
+            }
+            return isSafe;
+        });
+    }
+
+    /** The folder at `segments` from the repository root, or `null` when one is not safe. */
+    private workFolderPath(dir: string, segments: readonly string[]): string | null {
+        let folder: string | null = dir;
+        for (const segment of segments) {
+            folder = this.safeSlugDir(folder, segment);
+            if (!folder) {
+                return null;
+            }
+        }
+        return folder;
+    }
+
+    /** The owner an earlier sync wrote in `works/<slug>/config.json`; see `syncWorkFolders`. */
+    private earlierOwnerOf(worksDir: string, slug: string): string | null {
+        const folder = this.safeSlugDir(worksDir, slug);
+        if (!folder) {
+            return null;
+        }
+        const config = this.readEarlierCopy(path.join(folder, 'config.json'));
+        if (!isJsonObject(config)) {
+            return null;
+        }
+        if (typeof config.owner !== 'string') {
+            return '';
+        }
+        return config.owner;
+    }
+
+    /**
+     * Empties each Work folder under `works-by-owner/` this sync did not write, as the one a
+     * transfer or a new short name left, so a restore never brings that Work back twice. Only
+     * the files a sync writes go, each the way an emptied part goes; a folder goes once it
+     * holds nothing else.
+     */
+    private removeLeftOwnerFolders(dir: string, written: ReadonlySet<string>): void {
+        const ownersDir = path.join(dir, OWNER_WORKS_FOLDER);
+        for (const owner of realChildFolders(ownersDir)) {
+            const ownerDir = path.join(ownersDir, owner);
+            for (const slug of realChildFolders(ownerDir)) {
+                const workDir = path.join(ownerDir, slug);
+                if (written.has(workDir)) {
+                    continue;
+                }
+                for (const fileName of WORK_FOLDER_FILES) {
+                    this.removeEarlierCopy(path.join(workDir, fileName));
+                }
+                removeIfEmpty(workDir);
+            }
+            removeIfEmpty(ownerDir);
+        }
+        removeIfEmpty(ownersDir);
+    }
+
+    /**
+     * The Works of `works-by-owner/<owner>/<slug>/`, none in a repository without it. A folder
+     * without its `config.json`, as one a sync emptied around a file of someone else, holds no
+     * Work, and neither does one whose name is not a safe short name written the way a sync
+     * writes it.
+     */
+    private readOwnerWorkFolders(dir: string): ExportedWork[] {
+        const ownersDir = path.join(dir, OWNER_WORKS_FOLDER);
+        const works: ExportedWork[] = [];
+        for (const owner of realChildFolders(ownersDir)) {
+            const ownerDir = path.join(ownersDir, owner);
+            for (const folderName of realChildFolders(ownerDir)) {
+                const slug = textOfSafeFolderName(folderName);
+                const isSafeSlug = slug !== null && SAFE_SLUG_PATTERN.test(slug);
+                const workDir = path.join(ownerDir, folderName);
+                const holdsWork = isPlainFile(path.join(workDir, 'config.json'));
+                if (isSafeSlug && holdsWork) {
+                    works.push(this.readWorkFolder(workDir, slug));
+                }
+            }
+        }
+        return works;
+    }
+
+    /** The Work a synced folder holds; `slug` is the folder's name. */
+    private readWorkFolder(dirPath: string, slug: string): ExportedWork {
+        const config = this.readJsonFile(path.join(dirPath, 'config.json')) || {};
+        const members = this.readJsonFile(path.join(dirPath, 'members.json')) || [];
+        const customDomains = this.readJsonFile(path.join(dirPath, 'domains.json')) || [];
+        const workPlugins = this.readJsonFile(path.join(dirPath, 'plugins.json')) || [];
+
+        const advancedPrompts = this.readJsonFile(path.join(dirPath, 'prompts.json')) || undefined;
+        const schedule = this.readJsonFile(path.join(dirPath, 'schedule.json')) || undefined;
+        const siteConfig = this.readJsonFile(path.join(dirPath, 'site-config.json')) || undefined;
+        const markdownTemplate =
+            this.readJsonFile(path.join(dirPath, 'markdown-template.json')) || undefined;
+        const items = this.readJsonFile(path.join(dirPath, 'items.json')) || [];
+        const categories = this.readJsonFile(path.join(dirPath, 'categories.json')) || [];
+        const tags = this.readJsonFile(path.join(dirPath, 'tags.json')) || [];
+        const collections = this.readJsonFile(path.join(dirPath, 'collections.json')) || [];
+        const comparisons = this.readJsonFile(path.join(dirPath, 'comparisons.json')) || [];
+
+        return {
+            ...config,
+            slug,
+            members,
+            customDomains,
+            workPlugins,
+            advancedPrompts,
+            schedule,
+            siteConfig,
+            markdownTemplate,
+            items,
+            categories,
+            tags,
+            collections,
+            comparisons,
+        };
     }
 
     private readExportFiles(dir: string): AccountExportPayload | null {
@@ -578,49 +1020,10 @@ export class GitHubSyncService {
                 for (const slug of slugs) {
                     const safeName = path.basename(slug);
                     if (safeName !== slug) continue;
-                    const dirPath = path.join(worksDir, safeName);
-                    const config = this.readJsonFile(path.join(dirPath, 'config.json')) || {};
-                    const members = this.readJsonFile(path.join(dirPath, 'members.json')) || [];
-                    const customDomains =
-                        this.readJsonFile(path.join(dirPath, 'domains.json')) || [];
-                    const workPlugins = this.readJsonFile(path.join(dirPath, 'plugins.json')) || [];
-
-                    const advancedPrompts =
-                        this.readJsonFile(path.join(dirPath, 'prompts.json')) || undefined;
-                    const schedule =
-                        this.readJsonFile(path.join(dirPath, 'schedule.json')) || undefined;
-                    const siteConfig =
-                        this.readJsonFile(path.join(dirPath, 'site-config.json')) || undefined;
-                    const markdownTemplate =
-                        this.readJsonFile(path.join(dirPath, 'markdown-template.json')) ||
-                        undefined;
-                    const items = this.readJsonFile(path.join(dirPath, 'items.json')) || [];
-                    const categories =
-                        this.readJsonFile(path.join(dirPath, 'categories.json')) || [];
-                    const tags = this.readJsonFile(path.join(dirPath, 'tags.json')) || [];
-                    const collections =
-                        this.readJsonFile(path.join(dirPath, 'collections.json')) || [];
-                    const comparisons =
-                        this.readJsonFile(path.join(dirPath, 'comparisons.json')) || [];
-
-                    works.push({
-                        ...config,
-                        slug,
-                        members,
-                        customDomains,
-                        workPlugins,
-                        advancedPrompts,
-                        schedule,
-                        siteConfig,
-                        markdownTemplate,
-                        items,
-                        categories,
-                        tags,
-                        collections,
-                        comparisons,
-                    });
+                    works.push(this.readWorkFolder(path.join(worksDir, safeName), slug));
                 }
             }
+            works.push(...this.readOwnerWorkFolders(dir));
 
             // Phase 19.5 — Agents/Skills/Tasks v2 tail. Read whichever
             // subdirs are present; missing subdir => empty array (which
@@ -729,4 +1132,164 @@ export class GitHubSyncService {
             );
         }
     }
+}
+
+/** The sync commit's message, with the parts the export could not read named in its body. */
+function syncCommitMessage(
+    notRead: readonly string[] | undefined,
+    keptCopies: readonly string[] = [],
+): string {
+    const subject = `sync: update account configuration (${new Date().toISOString()})`;
+    const message = [subject];
+    if (notRead && notRead.length > 0) {
+        message.push('', KEPT_PARTS_NOTE, ...notRead.map((line) => `- ${line}`));
+    }
+    if (keptCopies.length > 0) {
+        message.push('', KEPT_COPIES_NOTE, ...keptCopies.map((line) => `- ${line}`));
+    }
+    return message.join('\n');
+}
+
+/**
+ * The folders right inside `parent` whose names are safe, never a link; none when `parent` is
+ * missing or is not a folder itself.
+ */
+function realChildFolders(parent: string): string[] {
+    let entries: fs.Dirent[];
+    try {
+        if (!fs.lstatSync(parent).isDirectory()) {
+            return [];
+        }
+        entries = fs.readdirSync(parent, { withFileTypes: true });
+    } catch {
+        return [];
+    }
+    return entries
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name)
+        .filter((name) => SAFE_SLUG_PATTERN.test(name))
+        .sort();
+}
+
+/** Removes the folder `folderPath` when it is a real one that holds nothing. */
+function removeIfEmpty(folderPath: string): void {
+    try {
+        const isFolder = fs.lstatSync(folderPath).isDirectory();
+        if (isFolder && fs.readdirSync(folderPath).length === 0) {
+            fs.rmdirSync(folderPath);
+        }
+    } catch {
+        return;
+    }
+}
+
+/** A file itself is at `filePath`, not a link or a folder. */
+function isPlainFile(filePath: string): boolean {
+    try {
+        return fs.lstatSync(filePath).isFile();
+    } catch {
+        return false;
+    }
+}
+
+/** The fields of the row `slug` of `section` that keep the copy of an earlier sync. */
+function keptKeysOf(
+    places: readonly UnreadPlace[],
+    section: 'tasks' | 'skills',
+    slug: string,
+): string[] {
+    const keys: string[] = [];
+    for (const place of places) {
+        if (place.section === 'comparisons') {
+            continue;
+        }
+        if (place.section !== section || place.slug !== slug) {
+            continue;
+        }
+        keys.push(...keptKeysOfField(place.field));
+    }
+    return keys;
+}
+
+/** A Task's chat keeps its count of older messages with it, from the same copy. */
+function keptKeysOfField(field: string): string[] {
+    if (field === 'chat') {
+        return ['chat', 'chatMessagesLeftOut'];
+    }
+    return [field];
+}
+
+/** The comparisons of the Work `workSlug` whose text keeps the copy of an earlier sync. */
+function keptComparisonSlugs(places: readonly UnreadPlace[], workSlug: string): Set<string> {
+    const slugs = new Set<string>();
+    for (const place of places) {
+        if (place.section !== 'comparisons' || place.workSlug !== workSlug) {
+            continue;
+        }
+        slugs.add(place.slug);
+    }
+    return slugs;
+}
+
+/**
+ * An earlier value is kept only in the form its field has, so a file edited by hand cannot
+ * stop every later push: a count of older chat messages is a number, every other kept field
+ * a list of objects.
+ */
+function hasKeptForm(key: string, earlier: unknown): boolean {
+    if (key === 'chatMessagesLeftOut') {
+        return typeof earlier === 'number';
+    }
+    return Array.isArray(earlier) && earlier.every(isJsonObject);
+}
+
+/** The content parts of the Work `workSlug` that the export could not read. */
+function keptWorkParts(places: readonly UnreadPlace[], workSlug: string): Set<WorkContentPart> {
+    const parts = new Set<WorkContentPart>();
+    for (const place of places) {
+        if (place.section !== 'works' || place.slug !== workSlug) {
+            continue;
+        }
+        parts.add(place.field);
+    }
+    return parts;
+}
+
+/** A part kept in the Work's database, such as its schedule, is always read with the Work. */
+function isUnreadWorkPart(
+    unreadParts: ReadonlySet<WorkContentPart>,
+    part: WorkContentPart | undefined,
+): boolean {
+    if (!part) {
+        return false;
+    }
+    if (unreadParts.has('content')) {
+        return true;
+    }
+    return unreadParts.has(part);
+}
+
+function hasRows(value: readonly unknown[] | undefined): boolean {
+    return Array.isArray(value) && value.length > 0;
+}
+
+function hasEntries(value: object | null | undefined): boolean {
+    if (!value) {
+        return false;
+    }
+    return Object.keys(value).length > 0;
+}
+
+function hasTemplateText(template: { header?: string; footer?: string } | undefined): boolean {
+    if (!template) {
+        return false;
+    }
+    return Boolean(template.header || template.footer);
+}
+
+function isJsonObject(value: unknown): value is Record<string, unknown> {
+    if (typeof value !== 'object' || value === null) {
+        return false;
+    }
+    return !Array.isArray(value);
 }

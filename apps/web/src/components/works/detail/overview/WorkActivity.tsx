@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
+import { TextArrow } from '@/components/ui/text-arrow';
 import { Link } from '@/i18n/navigation';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { getActivityFeed } from '@/app/actions/dashboard/activity-feed';
 import type { FeedEntry } from '@/lib/api/works/activity-feed.types';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface WorkActivityProps {
     workId: string;
@@ -26,13 +28,17 @@ const POLL_INTERVAL = 5000;
  */
 export function WorkActivity({ workId }: WorkActivityProps) {
     const t = useTranslations('dashboard.workDetail.activity');
+    const answerOf = useAnswerOf();
+    const relativeTimeText = useRelativeTimeText();
 
     const [entries, setEntries] = useState<FeedEntry[] | null>(null);
     const requestIdRef = useRef(0);
 
     const fetchFeed = useCallback(async () => {
         const currentRequestId = ++requestIdRef.current;
-        const result = await getActivityFeed(workId, { limit: OVERVIEW_LIMIT });
+        const result = await answerOf(getActivityFeed(workId, { limit: OVERVIEW_LIMIT }), {
+            canRepeat: true,
+        });
         if (currentRequestId !== requestIdRef.current) return;
         if (result.success) {
             setEntries(result.data.entries);
@@ -42,7 +48,7 @@ export function WorkActivity({ workId }: WorkActivityProps) {
             // retry every POLL_INTERVAL and recover if the API comes back.
             setEntries((prev) => (prev === null ? [] : prev));
         }
-    }, [workId]);
+    }, [answerOf, workId]);
 
     useEffect(() => {
         void fetchFeed();
@@ -89,7 +95,7 @@ export function WorkActivity({ workId }: WorkActivityProps) {
                     href={ROUTES.DASHBOARD_WORK_ACTIVITY(workId)}
                     className="text-xs font-medium text-primary hover:underline"
                 >
-                    {t('actions.viewAll')} &rarr;
+                    {t('actions.viewAll')} <TextArrow />
                 </Link>
             </header>
 
@@ -142,13 +148,14 @@ export function WorkActivity({ workId }: WorkActivityProps) {
                                 </svg>
                             </span>
                             <div className="flex-1 min-w-0">
-                                <p className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                <p
+                                    dir="auto"
+                                    className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                >
                                     {entry.summary}
                                 </p>
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5">
-                                    {formatDistanceToNow(new Date(entry.timestamp), {
-                                        addSuffix: true,
-                                    })}
+                                    {relativeTimeText(entry.timestamp)}
                                 </p>
                             </div>
                         </li>

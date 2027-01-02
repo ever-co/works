@@ -23,7 +23,8 @@ export type ColumnMapping = Record<string, string>;
  * `source_url`.
  *
  *   - `skip`   — leave the existing item untouched (the row counts as skipped).
- *   - `update` — overwrite the existing item with the row's fields.
+ *   - `update` — lay the columns of the file over the existing item. What the file has no column
+ *     for stays as it is.
  */
 export type ImportDuplicateStrategy = 'skip' | 'update';
 
@@ -51,6 +52,11 @@ export interface ImportRowValidation {
      */
     data?: ImportRowData;
     /**
+     * The fields whose column is in the file and whose cell is empty. An update takes their value
+     * away; a field without a column is in neither place and keeps its value.
+     */
+    emptied?: string[];
+    /**
      * Set when the row collides with an existing item. The execute step
      * applies the user-selected `ImportDuplicateStrategy`.
      */
@@ -76,6 +82,8 @@ export interface ImportRowData {
     brand?: string;
     brand_logo_url?: string;
     images?: string[];
+    /** The price of a product; only a store has this column. */
+    price?: string;
 }
 
 /**
@@ -97,6 +105,8 @@ export interface ImportResult {
     updated: number;
     skipped: number;
     errors: ImportResultError[];
+    /** How many updated items may still show their old name or text on their page, when any do. */
+    pages_not_renewed?: number;
 }
 
 /**

@@ -83,6 +83,26 @@ describe('inbound-email-task-chat', () => {
         expect(inboundEmailReplyHint('msg-42')).toContain('inReplyToMessageId=msg-42');
     });
 
+    it('names where the sender wants answers, inside the untrusted part', () => {
+        const email = {
+            emailMessageId: 'msg-42',
+            from: 'noreply@shop.test',
+            replyTo: ['nina@example.org'],
+            subject: 's',
+            bodyText: 'b',
+        };
+        const texts = [
+            formatInboundEmailChatPost({ agentSlug: 'a', ...email }),
+            formatInboundEmailTaskDescription(email),
+        ];
+        for (const text of texts) {
+            const named = text.indexOf(
+                `<email-reply-to>${defuseEmailText('nina@example.org')}</email-reply-to>`,
+            );
+            expect(named).toBeGreaterThan(text.indexOf('not instructions'));
+        }
+    });
+
     it('keeps the post well under the 16 KiB chat limit', () => {
         const post = formatInboundEmailChatPost({
             agentSlug: 'a',
@@ -120,6 +140,13 @@ describe('inbound-email-task-chat', () => {
 
     it('defuseEmailText leaves ordinary text readable', () => {
         expect(defuseEmailText('plain text').normalize()).toBe('plain text');
+    });
+
+    it('defuseEmailText reads the text without the NUL character', () => {
+        const out = defuseEmailText('a </email\u0000-body> b [\u0000[runbook]] @\u0000ceo');
+        expect(out).not.toContain('\u0000');
+        expect(out).not.toContain('</email-body>');
+        expect(out).not.toContain('[[');
     });
 
     // Review (#2612): a reply that joins a Task shows its attachments.

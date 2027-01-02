@@ -2,9 +2,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, waitFor } from '@testing-library/react';
 import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 
-vi.mock('next-intl', () => ({
-    useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en' });
+    return {
+        useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+        useFormatter: () => format,
+    };
+});
 
 import { DeployProgressPanel } from './DeployProgressPanel';
 

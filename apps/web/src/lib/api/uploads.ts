@@ -50,13 +50,55 @@ export interface UploadFileOptions {
     signal?: AbortSignal;
 }
 
+/**
+ * Why an upload failed. `server` means the API worded the refusal itself
+ * (`message` is its text); the others are this module's own failures.
+ */
+export type UploadErrorReason =
+    | 'aborted'
+    | 'invalidScope'
+    | 'network'
+    | 'timeout'
+    | 'malformed'
+    | 'invalidResponse'
+    | 'rejected'
+    | 'server';
+
+/**
+ * `message` stays English for logs; screens word the failure from `reason`
+ * and the API's refusal `code` (`FileTooLarge`, `MimeNotAllowed`, ...).
+ */
 export class UploadError extends Error {
     readonly status: number;
-    constructor(message: string, status: number) {
+    readonly reason: UploadErrorReason;
+    readonly code?: string;
+    constructor(
+        message: string,
+        status: number,
+        reason: UploadErrorReason = 'server',
+        code?: string,
+    ) {
         super(message);
         this.name = 'UploadError';
         this.status = status;
+        this.reason = reason;
+        this.code = code;
     }
+}
+
+/** A non-2xx answer: the API's own message and code when its body carries them. */
+function refusalError(rawText: string, status: number): UploadError {
+    let body: { message?: unknown; code?: unknown } | null = null;
+    try {
+        body = JSON.parse(rawText) as { message?: unknown; code?: unknown } | null;
+    } catch {
+        /* non-JSON; keep the generic message */
+    }
+    const code = typeof body?.code === 'string' ? body.code : undefined;
+    if (typeof body?.message === 'string') {
+        return new UploadError(body.message, status, 'server', code);
+    }
+    return new UploadError(`Upload failed (${status})`, status, 'rejected', code);
 }
 
 /**
@@ -69,11 +111,64 @@ export class UploadError extends Error {
  * 400 / 413 / 415 messaging from the server.
  */
 export function uploadFile(file: File, opts?: UploadFileOptions): Promise<UploadResult> {
-    const { onProgress, workId, signal } = opts ?? {};
+    const { workId, ...sending } = opts ?? {};
+    const url = workId
+        ? `/api/uploads/file?workId=${encodeURIComponent(workId)}`
+        : '/api/uploads/file';
+    return sendFile(url, file, sending, readUploadResult);
+}
 
+/** A file stored with a Work: everybody who may view the Work opens it at `url`. */
+export interface WorkUploadResult {
+    readonly id: string;
+    readonly url: string;
+    readonly mimeType: string;
+}
+
+/**
+ * Upload a file to a Work. The rules of the Work's own files apply: who may add one, its size and
+ * its type. Throws `UploadError` like {@link uploadFile}.
+ */
+export function uploadWorkFile(
+    workId: string,
+    file: File,
+    opts: Omit<UploadFileOptions, 'workId'> = {},
+): Promise<WorkUploadResult> {
+    const uploads = `/api/works/${encodeURIComponent(workId)}/kb/uploads`;
+    return sendFile(uploads, file, opts, (answer) => {
+        const stored = storedWorkFile(answer);
+        if (typeof stored.id !== 'string') return null;
+        const mimeType = typeof stored.mimeType === 'string' ? stored.mimeType : file.type;
+        return { id: stored.id, url: `${uploads}/${stored.id}/download`, mimeType };
+    });
+}
+
+interface StoredWorkFile {
+    id?: unknown;
+    mimeType?: unknown;
+}
+
+function storedWorkFile(answer: unknown): StoredWorkFile {
+    const body = (answer ?? {}) as StoredWorkFile & { upload?: StoredWorkFile };
+    return body.upload ?? body;
+}
+
+function readUploadResult(answer: unknown): UploadResult | null {
+    const result = answer as UploadResult | null;
+    if (typeof result?.id !== 'string') return null;
+    return result;
+}
+
+/** Sends one file as a form. `read` answers null when the server's answer is not usable. */
+function sendFile<T>(
+    url: string,
+    file: File,
+    { onProgress, signal }: Omit<UploadFileOptions, 'workId'>,
+    read: (answer: unknown) => T | null,
+): Promise<T> {
     return new Promise((resolve, reject) => {
         if (signal?.aborted) {
-            reject(new UploadError('Upload aborted', 0));
+            reject(new UploadError('Upload aborted', 0, 'aborted'));
             return;
         }
 
@@ -84,16 +179,12 @@ export function uploadFile(file: File, opts?: UploadFileOptions): Promise<Upload
         try {
             scopeHeaders = applyBrowserWorkspaceScope();
         } catch {
-            reject(new UploadError('Invalid workspace scope', 0));
+            reject(new UploadError('Invalid workspace scope', 0, 'invalidScope'));
             return;
         }
 
         const form = new FormData();
         form.append('file', file, file.name);
-
-        const url = workId
-            ? `/api/uploads/file?workId=${encodeURIComponent(workId)}`
-            : '/api/uploads/file';
 
         // eslint-disable-next-line no-restricted-syntax -- selector set below via applyBrowserWorkspaceScope + setRequestHeader (EW-788)
         const xhr = new XMLHttpRequest();
@@ -120,30 +211,35 @@ export function uploadFile(file: File, opts?: UploadFileOptions): Promise<Upload
             const status = xhr.status;
             const rawText = xhr.responseText || '';
             if (status < 200 || status >= 300) {
-                let message = `Upload failed (${status})`;
-                try {
-                    const body = JSON.parse(rawText) as { message?: string };
-                    if (body && typeof body.message === 'string') message = body.message;
-                } catch {
-                    /* non-JSON; keep generic message */
-                }
-                reject(new UploadError(message, status));
+                reject(refusalError(rawText, status));
                 return;
             }
             try {
-                const body = JSON.parse(rawText) as UploadResult;
-                if (!body || typeof body.id !== 'string') {
-                    reject(new UploadError('Upload succeeded but response was malformed', status));
+                const result = read(JSON.parse(rawText));
+                if (result === null) {
+                    reject(
+                        new UploadError(
+                            'Upload succeeded but response was malformed',
+                            status,
+                            'malformed',
+                        ),
+                    );
                     return;
                 }
-                resolve(body);
+                resolve(result);
             } catch {
-                reject(new UploadError('Upload response was not valid JSON', status));
+                reject(
+                    new UploadError(
+                        'Upload response was not valid JSON',
+                        status,
+                        'invalidResponse',
+                    ),
+                );
             }
         };
-        xhr.onerror = () => reject(new UploadError('Network error during upload', 0));
-        xhr.onabort = () => reject(new UploadError('Upload aborted', 0));
-        xhr.ontimeout = () => reject(new UploadError('Upload timed out', 0));
+        xhr.onerror = () => reject(new UploadError('Network error during upload', 0, 'network'));
+        xhr.onabort = () => reject(new UploadError('Upload aborted', 0, 'aborted'));
+        xhr.ontimeout = () => reject(new UploadError('Upload timed out', 0, 'timeout'));
 
         if (signal) {
             const onAbort = () => {

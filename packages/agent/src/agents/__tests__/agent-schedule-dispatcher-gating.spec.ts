@@ -48,7 +48,7 @@ describe('AgentScheduleDispatcherService — heartbeat dispatch is gated', () =>
             tryClaimForManualRun: jest
                 .fn()
                 .mockResolvedValue({ priorNextHeartbeatAt: new Date('2026-01-02') }),
-            releaseAfterRun: jest.fn().mockResolvedValue(undefined),
+            releaseAfterUncountedRun: jest.fn().mockResolvedValue(undefined),
             releaseAfterManualRunFailure: jest.fn().mockResolvedValue(undefined),
             updateById: jest.fn().mockResolvedValue(undefined),
         };
@@ -109,7 +109,7 @@ describe('AgentScheduleDispatcherService — heartbeat dispatch is gated', () =>
             expect(agentRepository.tryClaimForRun).not.toHaveBeenCalled();
             expect(agentRunRepository.createQueued).not.toHaveBeenCalled();
             expect(trigger.enqueue).not.toHaveBeenCalled();
-            expect(agentRepository.releaseAfterRun).not.toHaveBeenCalled();
+            expect(agentRepository.releaseAfterUncountedRun).not.toHaveBeenCalled();
         });
 
         it('never PARKS a heartbeat run (nothing could ever drain it)', async () => {

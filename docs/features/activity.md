@@ -8,7 +8,7 @@ sidebar_label: Activity
 
 **Activity** is the record of what the platform has done for your account — every generation, deployment, import, plugin change, schedule run, and sign-in, newest first. Reach for it when you want to know what happened and when, whether something is still running, or why a Work no longer looks the way you left it.
 
-The page lives at `/activity` and holds three views: **Log** (what already happened, as an audit table), **Live Feed** (the same history read as plain sentences about who did what) and **Schedules** (what is set to happen).
+The page lives at `/activity` and holds five views: **Log** (what already happened, as an audit table), **Runs** (every agent run on a day, week or month calendar), **Live Feed** (the same history read as plain sentences about who did what), **Schedules** (what is set to happen) and **Sessions** (the sessions on your computers, shown only when that feature is on).
 
 ## Which view you want
 
@@ -30,13 +30,15 @@ Entries are ordered newest first and paginated **25 to a page**. In the Log view
 
 ### Columns
 
-| Column          | What it holds                                                                                                                                     |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Date / Time** | When the entry was recorded.                                                                                                                      |
-| **Work**        | The Work it belongs to, as a link. Account-level events (login, signup) show `—`.                                                                 |
-| **Type**        | The kind of event.                                                                                                                                |
-| **Summary**     | A one-line description. A completed generation summarises what it added and changed, or reports no item changes — with the item total either way. |
-| **Status**      | Pending, In Progress, Completed, Failed, or Cancelled.                                                                                            |
+| Column          | What it holds                                                                                                                                                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Date / Time** | When the entry was recorded.                                                                                                                                                                                                                    |
+| **Work**        | The Work it belongs to, as a link. Account-level events (login, signup) show `—`.                                                                                                                                                               |
+| **Type**        | The kind of event.                                                                                                                                                                                                                              |
+| **Summary**     | A one-line description. A completed generation summarises what it added and changed, or reports no item changes — with the item total either way. Sign-ins, account changes and what happens to a Task are written in the language of the page. |
+| **Status**      | Pending, In Progress, Completed, Failed, or Cancelled.                                                                                                                                                                                          |
+
+A Task row starts with the title of its Task, or with "A Task" on an older entry that stored no title. Click it to open the Task in its own workspace. It is plain text when the entry records the deletion of the Task, and when the Task cannot be opened from where you are, for example a personal Task seen from an organization's Activity page.
 
 Click any row to expand it. The panel shows the exact **Action**, the status, the creation time, and — when the entry carries them — **Details**, **Metadata**, and a **Raw JSON** dump. While an expanded row is still **In Progress**, the platform re-fetches that one entry every 3 seconds (paused when the tab is hidden); for a running generation that is where **Live Logs** stream in.
 
@@ -72,20 +74,22 @@ The "Showing 1 to 25 of …" line below the list _does_ give you the filtered to
 
 ## Filters
 
-| Filter     | What it matches                                                                               |
-| ---------- | --------------------------------------------------------------------------------------------- |
-| **Search** | The entry's summary **or** the Work's name. Case-insensitive, matches anywhere in the text.   |
-| **Type**   | One event type, chosen from the dropdown.                                                     |
-| **Status** | Pending, In Progress, Completed, Failed, or Cancelled — the same values as the summary cards. |
+| Filter     | What it matches                                                                                    |
+| ---------- | -------------------------------------------------------------------------------------------------- |
+| **Search** | The entry's stored summary **or** the Work's name. Case-insensitive, matches anywhere in the text. |
+| **Type**   | One event type, chosen from the dropdown.                                                          |
+| **Status** | Pending, In Progress, Completed, Failed, or Cancelled — the same values as the summary cards.      |
 
 The three combine with AND: a search of `deploy` with Type **Deployment** and Status **Failed** returns only failed deployments whose summary or Work name contains "deploy". Search is applied after a short pause in typing, so results settle a moment after you stop. A **Clear filters** button appears next to the filters whenever any of them is set.
 
-The Type dropdown offers: Generation, Comparison, Deployment, Work Created, Work Updated, Work Deleted, Plugin Enabled, Plugin Disabled, Plugin Configured, Member Invited, Schedule Executed, Import, Login, and Signup.
+Search reads the summary as it was stored, which is English. Where the list shows a sentence in another language, search for the English words, such as `signed in`, or for the name of the Work.
+
+The Type dropdown offers: Generation, Comparison, Deployment, Work Created, Work Updated, Work Deleted, Plugin Enabled, Plugin Disabled, Plugin Configured, Member Invited, Schedule Executed, Import, Login, Signup, Logout, Identity Connected, Identity Disconnected, Delegated Access, Identity Provider Configured, and Safety Level Changed.
 
 :::caution The Type dropdown lists fewer types than the log records
-The platform records many more event kinds than the dropdown offers — item changes, settings updates, data-sync outcomes, template and knowledge-base events, member role changes, and schedule create/update/delete among them. Those entries appear normally in the list and in the export, but you cannot select them in the Type filter. Use **Search** to find them by their summary text.
+The platform records many more event kinds than the dropdown offers — item changes, settings updates, data-sync outcomes, template and knowledge-base events, member role changes, and schedule create/update/delete among them. Those entries appear normally in the list and in the export, but you cannot select them in the Type filter. Use **Search** to find them by their stored summary.
 
-Whether one of these entries still gets a readable badge depends on a separate label list, not on the dropdown: a member role change reads **Role Changed**, while a website-ingested signup has no label at all and falls back to the raw value with underscores turned into spaces — **Website User Registered**.
+Each of these entries still carries a readable badge in the language of the page: a member role change reads **Role Changed**, somebody who left a Work reads **Member Left**, and a signup on a deployed site reads **Website User Registered**.
 :::
 
 :::caution No date-range control
@@ -100,14 +104,14 @@ The underlying API accepts a date range, but the Activity page never sends one a
 
 It exports **every matching row, not just the current page**, with these six columns:
 
-| Column          | Contents                                                         |
-| --------------- | ---------------------------------------------------------------- |
-| **Date**        | Full ISO 8601 timestamp in UTC, e.g. `2026-08-14T09:31:07.482Z`. |
-| **Action Type** | The event type as a raw value (`generation`, `work_created`, …). |
-| **Action**      | The specific action recorded for the entry.                      |
-| **Status**      | `pending`, `in_progress`, `completed`, `failed`, or `cancelled`. |
-| **Work**        | The Work's name, or empty for account-level events.              |
-| **Summary**     | The same one-line summary shown in the list.                     |
+| Column          | Contents                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| **Date**        | Full ISO 8601 timestamp in UTC, e.g. `2026-08-14T09:31:07.482Z`.                            |
+| **Action Type** | The event type as a raw value (`generation`, `work_created`, …).                            |
+| **Action**      | The specific action recorded for the entry.                                                 |
+| **Status**      | `pending`, `in_progress`, `completed`, `failed`, or `cancelled`.                            |
+| **Work**        | The Work's name, or empty for account-level events.                                         |
+| **Summary**     | The summary as it was stored, in English. The list can show it in the language of the page. |
 
 Two things about the file are worth knowing before you open it:
 
@@ -118,15 +122,48 @@ Two things about the file are worth knowing before you open it:
 A single download returns at most 10,000 matching entries, and it gives you no warning when it truncates. If your log is larger than that, narrow the filters — by Type or Status — and take several exports rather than one.
 :::
 
+## Runs of the last days
+
+The **Runs** view shows a day, a week or a month, or the **last 7, 30 or 90 days** up to now. The last days begin at midnight UTC, like the days on the spending pages, so a row under **Usage & Credits → Breakdown** opens the runs it was counted from. A run is listed under the day it began. The **Tool** filter keeps the runs that used one kind of call, such as **Web search** or **Page reading**.
+
+## Taking the runs with you
+
+**Download CSV** at the end of the filter bar in the **Runs** view (and in the **Ledger** view at `/agents/activity`) saves the runs of the day, week, month or last days on screen as one file. It holds every run your filters match, not only the rows loaded so far: pick **Month**, step to November, choose an Agent, and the file is what that Agent did in November.
+
+One line is one run: when it started, finished and was created (UTC), how long it took in milliseconds, the Agent, the trigger, the outcome, the model, the tokens, the cost in cents, the Mission, the Task, the Work, the first 500 characters of its summary, and the ids. An empty cell means that the number was not measured, never that it was zero. Trigger and outcome are the raw values (`heartbeat` is **Scheduled**, `completed` is **Succeeded**).
+
+A file holds at most 50,000 runs and 92 days. A larger one is refused before it starts, so a file you receive is always complete: choose a shorter window or narrower filters. You can download ten files a minute.
+
 ## The Schedules view
 
-The **Schedules** toggle in the page header swaps the log for everything scheduled to run across your account, gathered from every source in one list: **Recurring task**, **Agent heartbeat**, **Work schedule**, **Mission tick**, **Source validation**, **Data sync**, and **Inbound trigger**.
+The **Schedules** toggle in the page header swaps the log for everything scheduled to run across your account, gathered from every source in one list: **Recurring task**, **Agent heartbeat**, **Work schedule**, **Mission tick**, **Source validation**, **Data sync**, **Inbound trigger**, **Computer** and **Upstream sync**.
 
-Each row shows **Owner** (a link to the thing that owns the schedule), **Cadence**, **Next run**, and **Status** — Active, Paused, Disabled, Error, or Ended. A recurring Task whose latest scheduled fire was skipped by its **At most open at a time** limit shows **Skipped** and when in its last-run column (see [Recurring Tasks](./tasks.md#at-most-n-open-at-a-time)). Filter chips across the top narrow the list by source and carry a count each; a source with nothing scheduled gets no chip at all. An **Active only** checkbox hides everything currently switched off. The list is fetched once when you open the view — there is no polling here; reopen the view to refresh it.
+Each row shows **Owner** (a link to the thing that owns the schedule), **Cadence**, **Next run**, and **Status** — Active, Paused, Disabled, Error, or Ended. A recurring Task whose latest scheduled fire was skipped by its **At most open at a time** limit shows **Skipped** and when in its last-run column (see [Recurring Tasks](./recurring-tasks.md#at-most-n-open-at-a-time)). One that failed twice or more in a row shows **Failing** as its health and the count with the last error under its row, and after five failures in a row it is paused with a **Resume** button there (see [When it keeps failing](./recurring-tasks.md#when-it-keeps-failing)). Filter chips across the top narrow the list by source and carry a count each; a source with nothing scheduled gets no chip at all. An **Active only** checkbox hides everything currently switched off. The list is fetched once when you open the view — there is no polling here; reopen the view to refresh it.
 
-:::caution Schedules is a read-only list
-You cannot pause, edit, or delete a schedule from this page. Follow the Owner link to the Work, Agent, Mission, or Task that owns it and change it there. The one exception is Inbound triggers, below.
+:::note What you can change from here
+The menu at the end of each row has **Run now**, **Pause**, **Resume**, **Edit**, **Duplicate** and **Reassign**. One that does not apply to a source stays in the menu, greyed out, with the reason under it. **Edit** opens the Work, Agent, Mission, Task or computer that owns the schedule, and deleting is done there too. For a command on a computer, **Duplicate** and **Move to another computer** open the form on that computer's Schedules tab. See [Copying it or giving it to another Agent](./recurring-tasks.md#copying-it-or-giving-it-to-another-agent) for recurring Tasks, and the Inbound triggers panel below.
+
+A **Work schedule** runs, pauses and resumes here just as on the Work's own schedule page, for everyone who may change that Work. A **Data sync** has **Run now** only: how often it runs is set on the Work. While the whole Work is paused, both wait until you resume the Work.
 :::
+
+### The calendar
+
+**List** and **Calendar** at the top of the view show the same schedules with the same filters. The calendar has a **Week** and a **Month**, with arrows, **Today** and all times in your time zone. Each time is a chip with its hour, the name and a word: **Planned**, **Paused**, **Running**, **Ran**, **Failed**, **Did not run** or **Unknown**. Click a chip for the details and the links to the schedule and its run. A crowded cell shows a few chips and **+5 more**; what failed or did not run is shown before the rest. A schedule that runs more than twelve times a day gets one chip for the whole day. On a phone the days stand one below the other. The address keeps the calendar and its days, so you can share the link.
+
+- **Did not run** appears only when the source would have left a record. A Mission leaves none when it stays quiet, so those times are **Unknown**, and so are times whose runs are deleted by now.
+- Times are drawn from the cadence the schedule has today. For Work schedules and data syncs the past shows the runs on record.
+- At most 500 times per schedule and 2,000 in all fit. The rare schedules come first, and a line names every schedule that did not fit.
+- Inbound triggers and other schedules that run on an event have no time to show. A line counts them.
+
+The same answer is available from the API as `GET /api/schedules/calendar?from=…&to=…`, for up to 92 days at once.
+
+### Pause everything
+
+When something goes wrong and you cannot tell which schedule it is, **Pause everything** at the top of the view stops all of them. The question names how many schedules will be paused, whether heartbeats and whole missions are among them, how many stay on because they are managed elsewhere or are not yours to pause, and how many runs are going on. Those runs are not stopped, and a link shows them. Type `PAUSE` to go on. To pause the schedules of one agent, pick it in the agent filter and use **Pause all schedules of** that agent: one click is enough there.
+
+Nothing is deleted. For 15 minutes a line on the view says what was paused and offers **Undo**, which resumes exactly those schedules. One that somebody changed, resumed or removed in the meantime is left alone and counted. After that you resume them one by one: **Show the paused schedules** lists them. One pause covers up to 500 schedules.
+
+The API has the same in `GET /api/schedules/disable-all/preview`, `POST /api/schedules/disable-all` and `POST /api/schedules/bulk/:bulkActionId/undo`.
 
 ### Inbound triggers
 
@@ -153,9 +190,12 @@ Rotating twice inside the same 24 hours does **not** give you two live old secre
 - **Opening a line.** A line opens the most specific thing it is about — the run, the task, the mission, the idea, the agent, the Work, the skill or the Inbox item. A line with nothing left to open (for example about an agent that was since deleted) is plain text.
 - **Reading back.** Older entries load as you scroll, or with **Load older**. The view reads back **90 days**; past that, or after 20 pages in one visit, it stops and points you to the Log.
 - **Who did it.** A line names the actor as it was when the entry was written, so renaming or deleting an agent later does not change its past lines. That holds for entries that saved the actor's name when they were written, as new entries normally do. Entries from before Live Feed saved no name: they show the agent's current name, so renaming the agent changes them too, and once the agent is deleted they read "A deleted agent". Something you did to an agent — exporting or importing it, for example — is your line, not the agent's; it still shows up when you filter by that agent and still opens it.
+- **Runs of an agent.** Every run that a Task, a chat, an event or **Run now** starts writes two lines: one when the agent starts and one for how it ended, which is finished, failed or cancelled. That holds in the cloud and on your own computers, and also when a run is cancelled together with its Task. A run that you stop, or that lost contact half-way and waits for **Resume**, counts as cancelled. A run that its budget refused writes one line, which says so. A job that is retried adds no second line. A scheduled run writes one line, when it ends.
+- **Where you stopped.** Above the entries that arrived since your last visit it says **New** with their number, and above the newest entry you have already seen it says **You stopped here**. Both stay where they are for the whole visit, also when you open an entry and come back. An entry counts as seen once the newest entry has been on screen with the feed in front of you for 3 seconds, without filters. **Mark all seen** does it at once. What you did yourself is never counted as new, and each organization has its own mark. While you are on another view of the page, the **Live Feed** tab shows how many entries are new.
+- **While you were away.** After at least 30 minutes away, a card on top says how long you were gone and what happened: how many entries of each kind and which agents were busiest. Select a number to see exactly those entries, and select it again to get your usual filters back. The card counts records and uses no AI. It looks back 7 days and counts the newest 1,000 entries at most, and says so when that left something out. Close it and it stays closed until your next absence. If the counts cannot be made, the card says so and the feed below still works.
 - **Refreshing.** The view checks for new entries every 10 seconds while the tab is in the foreground. When more arrived than fits one page, it loads everything between the newest entry and what you already have, so nothing is skipped; after a very large burst it starts the list over from the newest entry instead, and **Load older** reaches the rest.
 
-Keyboard, when no text field has focus: `j` / `k` move between lines, `Enter` or `o` opens the selected line, `Esc` clears the selection, `a` opens the agent picker, `1`–`5` toggle the kinds in order, `x` toggles **Only failed**, and `Shift`+`L` loads older entries.
+Keyboard, when no text field has focus: `j` / `k` move between lines, `Enter` or `o` opens the selected line, `Esc` clears the selection, `a` opens the agent picker, `1`–`5` toggle the kinds in order, `x` toggles **Only failed**, `m` marks everything as seen, and `Shift`+`L` loads older entries.
 
 ## Per-Work feed vs the global Log
 
@@ -207,7 +247,7 @@ The endpoint applies your owner scope first and unconditionally, so a Work id yo
 
 Activity is a page you visit. A **digest** is the same history delivered without you asking: one message covering the last 24 hours (daily) or the last 7 days (weekly), counting the agent runs that finished, the tasks that reached done or review, the pull requests that opened, the events that arrived from your connected sources — the same ingested events the External activity panel shows per Work — the escalations still waiting on you, and where your goals stand.
 
-Digests are **off by default**. Turn one on at **Settings → Digest** (`/settings/digest`); it then arrives in-app and on your notification channels. A digest is scheduled on its own, so it is not one of the seven sources aggregated into the Schedules view above. See [Digests](./digests.md).
+Digests are **off by default**. Turn one on at **Settings → Digest** (`/settings/digest`); it then arrives in-app and on your notification channels. A digest is scheduled on its own, so it is not one of the nine sources aggregated into the Schedules view above. See [Digests](./digests.md).
 
 ## Known layout trap
 

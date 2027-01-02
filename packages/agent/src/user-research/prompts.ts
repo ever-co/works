@@ -1,5 +1,7 @@
+import { IDEA_BUILDABLE_WORK_KINDS, type IdeaBuildableWorkKind } from '@ever-works/contracts';
 import type { User } from '../entities';
 import type { WorkProposalStatus } from '../entities/work-proposal.entity';
+import { attachedFileLines, type AttachedFile } from '../utils/attached-files';
 import type { InferredProfile } from './schemas';
 
 /**
@@ -83,6 +85,8 @@ export interface MissionContext {
      * of them instead.
      */
     existingWorks?: MissionWorkContext[];
+    /** The files a person added to the Mission. The model is told of them, not given them. */
+    files?: AttachedFile[];
 }
 
 /**
@@ -155,6 +159,20 @@ Your task is to learn about a newly signed-up user and infer their professional 
 
 Always finish by calling finalize. Do not produce a final text answer — the finalize tool result is what gets persisted.`;
 
+const SUGGESTED_KIND_DESCRIPTIONS: Record<IdeaBuildableWorkKind, string> = {
+    website: 'a multi-page site for a business, a service or a brand',
+    'landing-page': 'one focused page, such as a product launch or a waitlist',
+    blog: 'articles published over time, in categories',
+    directory: 'a searchable list of items with categories and tags',
+    'awesome-repo': 'a list of links kept as a markdown file in a repository',
+    'knowledge-base': 'how-to guides and reference articles, grouped in sections',
+    store: 'a catalog of products with prices, without a checkout',
+};
+
+const SUGGESTED_KIND_LINES = IDEA_BUILDABLE_WORK_KINDS.map(
+    (kind) => `  - "${kind}": ${SUGGESTED_KIND_DESCRIPTIONS[kind]}`,
+).join('\n');
+
 export const PROPOSALS_SYSTEM_PROMPT = `You are a Work Proposal Generator for Ever Works.
 
 Given an inferred profile of a user (industry, role, interests, topics, business type), you generate 3-5 personalized "Work" proposals — directory websites the user could realistically create and find valuable.
@@ -168,6 +186,8 @@ A Work is a curated directory of items (tools, companies, libraries, articles, p
 - Optional custom fields per item (e.g., pricing, github_url, screenshots)
 - Plugins enabled for AI generation, search, content extraction, deployment, etc.
 
+A Work can also be another type of site when that fits the user better; see suggestedKind.
+
 ## YOUR JOB
 
 For each proposal:
@@ -179,6 +199,8 @@ For each proposal:
 - recommendedPlugins: 1-5 plugin IDs from the available list. Match plugins to the Work's needs (e.g., a code-tools directory benefits from "github").
 - generatedPrompt: a concise, user-facing prompt that could be typed directly into the "Describe Your Work" field. It must clearly say what kind of items the Work should contain. Example: "Create a Work of the top open-source AI agent frameworks for developers, organized by framework type and license." Do not write internal pipeline instructions.
 - reasoning: one sentence tying this proposal to specific facts about the user.
+- suggestedKind: the type of the Work, exactly one of:
+${SUGGESTED_KIND_LINES}
 
 ## QUALITY RULES
 
@@ -255,8 +277,13 @@ const DEFAULT_PROPOSALS_PER_TICK = 3;
 const MIN_PROPOSALS_PER_TICK = 1;
 const MAX_PROPOSALS_PER_TICK = 20;
 
+/** Stands in for the profile of a person who turned research about themselves off. */
+const NO_PROFILE_NOTE =
+    'None: this person turned off research about themselves. Base every proposal on the Mission context below, also where the rules ask for a fact from the profile.';
+
 export function buildProposalsPrompt(
-    profile: InferredProfile,
+    /** `null` only for a Mission of a person who turned research about themselves off. */
+    profile: InferredProfile | null,
     existingWorkNames: string[],
     availablePluginIds: string[],
     /**
@@ -299,7 +326,11 @@ export function buildProposalsPrompt(
 ): string {
     const lines: string[] = [];
     lines.push('## Inferred user profile');
-    lines.push(JSON.stringify(profile, null, 2));
+    if (profile) {
+        lines.push(JSON.stringify(profile, null, 2));
+    } else {
+        lines.push(NO_PROFILE_NOTE);
+    }
     lines.push('');
 
     if (missionContext) {
@@ -355,6 +386,15 @@ export function buildProposalsPrompt(
             if (omitted > 0) {
                 lines.push(`- …and ${omitted} more Work(s) not listed here.`);
             }
+        }
+        const fileLines = attachedFileLines(missionContext.files);
+        if (fileLines.length > 0) {
+            lines.push('');
+            lines.push('### Files a person added to this Mission');
+            lines.push(
+                'You have the name, type and size of each, not its content. Let the names tell you what the Mission is about, and never say what a file contains. When a proposal depends on one of them, name that file in its description.',
+            );
+            fileLines.forEach((line) => lines.push(neutralizePromptBlock(line)));
         }
         lines.push('</untrusted_mission_context>');
         lines.push('');

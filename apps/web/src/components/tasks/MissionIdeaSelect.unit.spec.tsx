@@ -1,5 +1,9 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { render as renderBare, screen, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 vi.mock('@/app/actions/dashboard/missions', () => ({
     listMissionsAction: vi.fn(),
@@ -53,6 +57,15 @@ const IDEAS = [
 ];
 
 /** The option labels a picker is currently offering, in order. */
+/** Renders a picker inside the texts of a language, English unless another one is named. */
+function render(picker: ReactElement, locale = 'en') {
+    return renderBare(
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
+            {picker}
+        </NextIntlClientProvider>,
+    );
+}
+
 function optionLabels(testId: string): string[] {
     const select = screen.getByTestId(testId) as HTMLSelectElement;
     return Array.from(select.options).map((o) => o.textContent ?? '');
@@ -176,5 +189,21 @@ describe('IdeaSelect', () => {
         );
 
         await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('ideas are down'));
+    });
+});
+
+describe('a list that could not be loaded', () => {
+    const LOAD_FAILED = 'Diese Liste konnte nicht geladen werden. Bitte versuchen Sie es erneut.';
+
+    it('is reported in German by the Mission picker', async () => {
+        listMissions.mockRejectedValueOnce(hiddenServerError());
+        render(<MissionSelect value="" onValueChange={vi.fn()} noneLabel="Keine Mission" />, 'de');
+        expect((await screen.findByRole('alert')).textContent).toBe(LOAD_FAILED);
+    });
+
+    it('is reported in German by the Idea picker', async () => {
+        listIdeas.mockRejectedValueOnce(hiddenServerError());
+        render(<IdeaSelect value="" onValueChange={vi.fn()} noneLabel="Keine Idea" />, 'de');
+        expect((await screen.findByRole('alert')).textContent).toBe(LOAD_FAILED);
     });
 });

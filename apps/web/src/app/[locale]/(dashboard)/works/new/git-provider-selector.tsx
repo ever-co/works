@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils/cn';
 import { connectOAuthProvider } from '@/app/actions/dashboard/oauth';
 import { toast } from 'sonner';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Github, GitlabIcon, Boxes, Check, Link as LinkIcon, ShieldCheck } from 'lucide-react';
@@ -25,6 +26,12 @@ interface GitProviderSelectorProps {
      */
     managedGitStorage?: boolean;
     compact?: boolean;
+    /**
+     * Called as Connect is pressed: keeps what the page needs across the
+     * provider's sign-in and answers where the sign-in sends the person back.
+     * Without it they come back to the create page itself.
+     */
+    prepareConnect?: () => string;
 }
 
 function getProviderIcon(providerId: string) {
@@ -67,13 +74,18 @@ export function GitProviderSelector({
     onSelect,
     managedGitStorage = false,
     compact = false,
+    prepareConnect,
 }: GitProviderSelectorProps) {
     const [isPending, startTransition] = useTransition();
     const t = useTranslations('dashboard.gitProvider.selector');
+    const answerOf = useAnswerOf();
 
     const handleConnect = (providerId: string) => {
+        const returnPath = prepareConnect?.() ?? ROUTES.DASHBOARD_WORKS_NEW;
         startTransition(async () => {
-            const result = await connectOAuthProvider(providerId, ROUTES.DASHBOARD_WORKS_NEW);
+            const result = await answerOf(connectOAuthProvider(providerId, returnPath), {
+                canRepeat: true,
+            });
 
             if (result.success && result.url) {
                 window.location.href = result.url;
@@ -152,7 +164,7 @@ export function GitProviderSelector({
                             <button
                                 onClick={() => onSelect(provider.id)}
                                 className={cn(
-                                    'w-full flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-left',
+                                    'w-full flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-start',
                                     isSelected
                                         ? 'bg-white/5 dark:bg-white/5 ring-1 ring-primary/30'
                                         : 'hover:bg-white/5 dark:hover:bg-white/5 ring-1 ring-transparent hover:ring-white/10',
@@ -214,7 +226,7 @@ export function GitProviderSelector({
                                     ) : (
                                         <>
                                             <LinkIcon className="w-3 h-3" />
-                                            {t('connect')} {provider.name}
+                                            {t('connectProvider', { provider: provider.name })}
                                         </>
                                     )}
                                 </button>
@@ -283,7 +295,7 @@ export function GitProviderSelector({
                             </div>
                             {isSelected && (
                                 <Check
-                                    className="w-3.5 h-3.5 text-primary ml-1 shrink-0"
+                                    className="w-3.5 h-3.5 text-primary ms-1 shrink-0"
                                     strokeWidth={2.5}
                                 />
                             )}

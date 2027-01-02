@@ -64,6 +64,7 @@ import { EverIdLinkingService } from '../services/ever-id-linking.service';
 import { EverIdSessionService } from '../services/ever-id-session.service';
 import { EverIdSignInService } from '../services/ever-id-sign-in.service';
 import { trustedClientIp } from '../../config/trust-proxy';
+import { readRequestLocale } from '../utils/request-locale';
 
 /**
  * Platform administrators only — and a non-administrator is told the route does
@@ -121,7 +122,11 @@ function requestContext(req: {
 }): EverIdRequestContext {
     const ipAddress = trustedClientIp(req);
     const userAgent = req.headers?.['user-agent'];
-    return { ipAddress, userAgent: typeof userAgent === 'string' ? userAgent : null };
+    return {
+        ipAddress,
+        userAgent: typeof userAgent === 'string' ? userAgent : null,
+        locale: readRequestLocale(req.headers),
+    };
 }
 
 function bearerOf(req: { headers?: Record<string, unknown> }): string | null {
@@ -197,7 +202,11 @@ export class EverIdController {
     })
     @ApiResponse({ status: 200, description: 'An `EverIdCallbackOutcome`.' })
     @ApiResponse({ status: 400, description: '`transaction_invalid`, `token_in_query`' })
-    @ApiResponse({ status: 401, description: '`transaction_invalid` — the ID token was refused' })
+    @ApiResponse({
+        status: 401,
+        description:
+            '`transaction_invalid` — the ID token was refused; `sign_in_expired` — Ever ID no longer accepts the code',
+    })
     @ApiResponse({
         status: 403,
         description:

@@ -19,12 +19,18 @@ import {
     Trash2,
     Zap,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import {
+    WORK_METRICS_SOURCE_ID,
+    getWorkMetricDefinition,
+    type WorkMetricsSourceStatus,
+} from '@ever-works/contracts';
 import { Link, useRouter } from '@/i18n/navigation';
-import { StatusPill } from '@/components/work-agent';
+import { GoalStatusPill } from './GoalStatusPill';
 import { Select } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 // Runtime value from the client-safe module — see GoalLimitsDialog.tsx.
@@ -36,18 +42,15 @@ import {
     type GoalOutcome,
     type GoalSession,
 } from '@/lib/api/goals';
-import {
-    COMPARATOR_GLYPH,
-    GoalKindBadge,
-    OutcomeBadge,
-    formatDateTime,
-    formatMetricValue,
-} from './goal-ui';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { COMPARATOR_GLYPH, GoalKindBadge, OutcomeBadge, formatMetricValue } from './goal-ui';
 import { DodProgressBar, DodRollup, LoopStatusBadge, formatCents } from './goal-loop-ui';
 import { Sparkline } from './Sparkline';
 import { GoalDodPanel } from './GoalDodPanel';
 import { GoalLimitsDialog, type GoalAgentOption } from './GoalLimitsDialog';
 import { GoalOrchestratorLog } from './GoalOrchestratorLog';
+import { GoalCheckNotice } from './GoalCheckNotice';
+import { GoalMetricSourceNotice } from './GoalMetricSourceNotice';
 import { GoalWorkSection } from './GoalWorkSection';
 import { GoalSessionsPanel } from './GoalSessionsPanel';
 import { GoalResultsPanel } from './GoalResultsPanel';
@@ -84,6 +87,11 @@ export interface GoalDetailClientProps {
      * longer the viewer's): shown as a deleted Agent, which the owner can unpin.
      */
     missingAgentId?: string | null;
+    /**
+     * Whether the number of the Goal's Work can be read. `null` for a Goal that measures something
+     * else, and when the server could not tell.
+     */
+    metricSource?: WorkMetricsSourceStatus | null;
     /**
      * Whether the viewer may change this Goal (the owner — the API's
      * record-visibility answer). Gates the Edit action; defaults to `true`
@@ -126,7 +134,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
             <span className="text-xs text-text-muted dark:text-text-muted-dark shrink-0">
                 {label}
             </span>
-            <span className="text-xs font-medium text-text dark:text-text-dark text-right min-w-0 truncate">
+            <span className="text-xs font-medium text-text dark:text-text-dark text-end min-w-0 truncate">
                 {children}
             </span>
         </div>
@@ -154,9 +162,13 @@ export function GoalDetailClient({
     sessions,
     agents = [],
     missingAgentId = null,
+    metricSource = null,
     canEdit = true,
 }: GoalDetailClientProps) {
     const t = useTranslations('dashboard.goalDetail');
+    const tWorkMetric = useTranslations('dashboard.workDetail.stats');
+    const dateTimeText = useDateTimeText();
+    const locale = useLocale();
     const router = useRouter();
 
     const [goal, setGoalState] = useState<Goal>(initial);
@@ -175,6 +187,17 @@ export function GoalDetailClient({
                       : null,
         }));
     }, []);
+    // A failed check answers with an error only, so what it left on the Goal comes with the refresh.
+    const [loaded, setLoaded] = useState<Goal>(initial);
+    if (loaded !== initial) {
+        setLoaded(initial);
+        setGoalState((prev) => ({
+            ...prev,
+            lastCheckedAt: initial.lastCheckedAt,
+            lastCheckError: initial.lastCheckError,
+            failedChecks: initial.failedChecks,
+        }));
+    }
     const [tab, setTab] = useState<GoalTab>('dod');
     const [limitsOpen, setLimitsOpen] = useState(false);
     const [editOpen, setEditOpen] = useState(false);
@@ -196,6 +219,10 @@ export function GoalDetailClient({
     const canEvaluate = goal.status === 'active';
     const isDelivery = goal.goalKind === 'delivery';
     const unit = goal.unit ?? undefined;
+    const measuresWork = goal.metricSource?.pluginId === WORK_METRICS_SOURCE_ID;
+    const workMetric = measuresWork
+        ? getWorkMetricDefinition(goal.metricSource?.metricId ?? '')
+        : undefined;
     const loopRunning = goal.loopStatus === 'running';
     const loopStartable = !loopRunning && goal.loopStatus !== 'cancelled' && !goal.archivedAt;
 
@@ -206,7 +233,7 @@ export function GoalDetailClient({
                 setGoal(updated);
                 toast.success(t(`toasts.${verb}`));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.lifecycleError'));
+                toast.error(readableErrorMessage(err, t('toasts.lifecycleError')));
             }
         });
     };
@@ -227,7 +254,7 @@ export function GoalDetailClient({
                 toast.success(t(toastKey));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.loopError'));
+                toast.error(readableErrorMessage(err, t('toasts.loopError')));
             }
         });
     };
@@ -236,11 +263,18 @@ export function GoalDetailClient({
         startEvaluate(async () => {
             try {
                 const result = await evaluateGoalNowAction(goal.id);
+                if ('problem' in result) {
+                    toast.error(t(`workMetrics.${result.problem}.title`));
+                    router.refresh();
+                    return;
+                }
                 setGoal(result.goal);
                 toast.success(t('toasts.evaluated'));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.evaluateError'));
+                toast.error(readableErrorMessage(err, t('toasts.evaluateError')));
+                // The failed check is kept on the Goal, and the page says why it failed.
+                router.refresh();
             }
         });
     };
@@ -253,7 +287,7 @@ export function GoalDetailClient({
                 setGoal(updated);
                 toast.success(t('toasts.outcomeSaved'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.outcomeError'));
+                toast.error(readableErrorMessage(err, t('toasts.outcomeError')));
             }
         });
     };
@@ -266,7 +300,7 @@ export function GoalDetailClient({
                 toast.success(t('toasts.deleted'));
                 router.push('/goals');
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.deleteError'));
+                toast.error(readableErrorMessage(err, t('toasts.deleteError')));
             }
         });
     };
@@ -283,26 +317,26 @@ export function GoalDetailClient({
                 toast.success(t('toasts.nudged'));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.loopError'));
+                toast.error(readableErrorMessage(err, t('toasts.loopError')));
             }
         });
     };
 
     return (
-        <div className="w-full p-6 max-w-screen-2xl mx-auto space-y-6">
+        <div className="w-full p-6 max-w-screen-2xl mx-auto space-y-6 wrap-break-word">
             {/* Header */}
             <div>
                 <Link
                     href="/goals"
                     className="inline-flex items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
                 >
-                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                     {t('backToGoals')}
                 </Link>
 
                 <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
                     {/* A real flex basis (not flex-1's 0%): with 0% the row never wraps, so the
-                        shrink-0 actions kept their full width and squeezed the title and the
+                        actions kept their full width and squeezed the title and the
                         description into a one-word column whenever the page was narrow (Ever SI
                         panel open at 100% zoom). With 22rem the actions drop to their own line. */}
                     <div className="flex items-start gap-3 min-w-0 flex-[1_1_22rem]">
@@ -314,7 +348,7 @@ export function GoalDetailClient({
                                 {goal.title}
                             </h1>
                             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                                <StatusPill status={goal.status} />
+                                <GoalStatusPill status={goal.status} />
                                 <GoalKindBadge kind={goal.goalKind} />
                                 {goal.outcome ? <OutcomeBadge outcome={goal.outcome} /> : null}
                                 {goal.loopStatus ? (
@@ -330,11 +364,11 @@ export function GoalDetailClient({
                                 <span>{t('loop.iteration', { n: goal.iteration })}</span>
                                 <span>
                                     {t('loop.spent', {
-                                        spent: formatCents(goal.spentCents),
+                                        spent: formatCents(goal.spentCents, locale),
                                         cap:
                                             goal.spendCapCents === null
                                                 ? t('loop.uncapped')
-                                                : formatCents(goal.spendCapCents),
+                                                : formatCents(goal.spendCapCents, locale),
                                     })}
                                 </span>
                                 <DodRollup summary={goal.dodSummary} />
@@ -353,7 +387,7 @@ export function GoalDetailClient({
                     {/* Every action below is the owner’s: on a Goal shared with the viewer
                         each one answered 404 (all Goal writes are owner-only). */}
                     {canEdit ? (
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <div className="flex flex-wrap items-center gap-2">
                             <button
                                 type="button"
                                 data-testid="goal-edit-button"
@@ -552,6 +586,9 @@ export function GoalDetailClient({
                 ) : null}
             </div>
 
+            <GoalMetricSourceNotice goal={goal} source={metricSource} />
+            <GoalCheckNotice goal={goal} source={metricSource} canEdit={canEdit} />
+
             {/* Tab strip */}
             <div
                 role="tablist"
@@ -618,7 +655,7 @@ export function GoalDetailClient({
                                             {t('progress.current')}
                                         </p>
                                         <p className="text-2xl font-semibold text-text dark:text-text-dark tabular-nums">
-                                            {formatMetricValue(goal.currentValue, unit)}
+                                            {formatMetricValue(goal.currentValue, locale, unit)}
                                         </p>
                                     </div>
                                     <span
@@ -636,7 +673,7 @@ export function GoalDetailClient({
                                             {t('progress.target')}
                                         </p>
                                         <p className="text-2xl font-semibold text-text-secondary dark:text-text-secondary-dark tabular-nums">
-                                            {formatMetricValue(goal.targetValue, unit)}
+                                            {formatMetricValue(goal.targetValue, locale, unit)}
                                         </p>
                                     </div>
                                 </div>
@@ -675,16 +712,25 @@ export function GoalDetailClient({
                                 {!isDelivery ? (
                                     <>
                                         <DetailRow label={t('details.plugin')}>
-                                            {goal.metricSource?.pluginId ?? '—'}
+                                            {measuresWork
+                                                ? t('workMetrics.source')
+                                                : (goal.metricSource?.pluginId ?? '—')}
                                         </DetailRow>
+                                        {metricSource?.providerName ? (
+                                            <DetailRow label={t('workMetrics.countedBy')}>
+                                                {metricSource.providerName}
+                                            </DetailRow>
+                                        ) : null}
                                         <DetailRow label={t('details.metric')}>
-                                            {goal.metricSource?.metricId ?? '—'}
+                                            {workMetric
+                                                ? tWorkMetric(workMetric.labelKey)
+                                                : (goal.metricSource?.metricId ?? '—')}
                                         </DetailRow>
                                         <DetailRow label={t('details.window')}>
                                             {t(`window.${goal.window}`)}
                                         </DetailRow>
                                         <DetailRow label={t('details.baseline')}>
-                                            {formatMetricValue(goal.baselineValue, unit)}
+                                            {formatMetricValue(goal.baselineValue, locale, unit)}
                                         </DetailRow>
                                     </>
                                 ) : null}
@@ -695,21 +741,25 @@ export function GoalDetailClient({
                                     {goal.nextCheckAt ? (
                                         <span className="inline-flex items-center gap-1">
                                             <Clock className="w-3 h-3 shrink-0" />
-                                            <time
-                                                dateTime={goal.nextCheckAt}
-                                                suppressHydrationWarning
-                                            >
-                                                {formatDateTime(goal.nextCheckAt)}
+                                            <time dateTime={goal.nextCheckAt}>
+                                                {dateTimeText(goal.nextCheckAt, DAY_AND_TIME)}
                                             </time>
                                         </span>
                                     ) : (
                                         '—'
                                     )}
                                 </DetailRow>
+                                {goal.lastCheckedAt ? (
+                                    <DetailRow label={t('details.lastGoodCheck')}>
+                                        <time dateTime={goal.lastCheckedAt}>
+                                            {dateTimeText(goal.lastCheckedAt, DAY_AND_TIME)}
+                                        </time>
+                                    </DetailRow>
+                                ) : null}
                                 <DetailRow label={t('details.deadline')}>
                                     {goal.deadline ? (
-                                        <time dateTime={goal.deadline} suppressHydrationWarning>
-                                            {formatDateTime(goal.deadline)}
+                                        <time dateTime={goal.deadline}>
+                                            {dateTimeText(goal.deadline, DAY_AND_TIME)}
                                         </time>
                                     ) : (
                                         t('details.noDeadline')
@@ -717,11 +767,8 @@ export function GoalDetailClient({
                                 </DetailRow>
                                 <DetailRow label={t('details.lastObserved')}>
                                     {goal.currentValueAt ? (
-                                        <time
-                                            dateTime={goal.currentValueAt}
-                                            suppressHydrationWarning
-                                        >
-                                            {formatDateTime(goal.currentValueAt)}
+                                        <time dateTime={goal.currentValueAt}>
+                                            {dateTimeText(goal.currentValueAt, DAY_AND_TIME)}
                                         </time>
                                     ) : (
                                         '—'
@@ -738,10 +785,10 @@ export function GoalDetailClient({
                                 <DetailRow label={t('limits.fields.spendCap')}>
                                     {goal.spendCapCents === null
                                         ? t('loop.uncapped')
-                                        : formatCents(goal.spendCapCents)}
+                                        : formatCents(goal.spendCapCents, locale)}
                                 </DetailRow>
                                 <DetailRow label={t('limits.spentToDate')}>
-                                    {formatCents(goal.spentCents)}
+                                    {formatCents(goal.spentCents, locale)}
                                 </DetailRow>
                                 <DetailRow label={t('limits.fields.wallClock')}>
                                     {goal.wallClockLimitHours ?? t('loop.uncapped')}

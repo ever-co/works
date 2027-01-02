@@ -1,7 +1,9 @@
 'use client';
 
 import { memo } from 'react';
+import { Checkbox } from '@/components/ui/checkbox';
 import { ItemData, ItemBadges } from '@/lib/api/types-only';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
@@ -16,6 +18,13 @@ interface ItemCardProps {
     viewMode: 'grid' | 'list';
     onDelete?: () => void;
     onUpdate?: (item: Partial<ItemData>) => void;
+    /** While several items are picked, the card shows a box to pick it instead of its menu. */
+    picking?: ItemPicking;
+}
+
+export interface ItemPicking {
+    isPicked: boolean;
+    onToggle: () => void;
 }
 
 /**
@@ -46,16 +55,31 @@ export const ItemCard = memo(function ItemCard({
     viewMode,
     onDelete,
     onUpdate,
+    picking,
 }: ItemCardProps) {
     const { canEdit } = useItemsContext();
 
     if (viewMode === 'list') {
         return (
-            <ItemCardList item={item} canEdit={canEdit} onDelete={onDelete} onUpdate={onUpdate} />
+            <ItemCardList
+                item={item}
+                canEdit={canEdit}
+                onDelete={onDelete}
+                onUpdate={onUpdate}
+                picking={picking}
+            />
         );
     }
 
-    return <ItemCardGrid item={item} canEdit={canEdit} onDelete={onDelete} onUpdate={onUpdate} />;
+    return (
+        <ItemCardGrid
+            item={item}
+            canEdit={canEdit}
+            onDelete={onDelete}
+            onUpdate={onUpdate}
+            picking={picking}
+        />
+    );
 });
 
 // ── List view ────────────────────────────────────────────────────
@@ -65,6 +89,28 @@ interface ItemCardViewProps {
     canEdit: boolean;
     onDelete?: () => void;
     onUpdate?: (item: Partial<ItemData>) => void;
+    picking?: ItemPicking;
+}
+
+const PICKED_CARD = 'outline-2 -outline-offset-2 outline-primary dark:outline-primary-dark';
+
+/** The menu of a card, or its box while several items are picked. */
+function ItemCardControl({ item, canEdit, onDelete, onUpdate, picking }: ItemCardViewProps) {
+    const t = useTranslations('dashboard.workDetail.items.selectSeveral');
+
+    if (!canEdit || !onDelete) {
+        return null;
+    }
+    if (picking) {
+        return (
+            <Checkbox
+                checked={picking.isPicked}
+                onChange={picking.onToggle}
+                aria-label={t('selectItem', { name: item.name })}
+            />
+        );
+    }
+    return <ItemActions item={item} onDelete={onDelete} onUpdate={onUpdate} />;
 }
 
 const ItemCardList = memo(function ItemCardList({
@@ -72,6 +118,7 @@ const ItemCardList = memo(function ItemCardList({
     canEdit,
     onDelete,
     onUpdate,
+    picking,
 }: ItemCardViewProps) {
     const { workWebsite } = useItemsContext();
     const t = useTranslations('dashboard.workDetail.items');
@@ -89,6 +136,7 @@ const ItemCardList = memo(function ItemCardList({
                 isFeatured
                     ? 'border-primary/25 bg-card dark:bg-card-primary-dark/60 dark:border-primary/20 shadow-sm shadow-primary/50 dark:shadow-none'
                     : 'border-card-border dark:border-border-dark hover:border-primary/30 dark:hover:border-border-secondary-dark hover:shadow-sm',
+                picking?.isPicked && PICKED_CARD,
             )}
         >
             {/* Main content — takes remaining space, truncates */}
@@ -97,15 +145,20 @@ const ItemCardList = memo(function ItemCardList({
                     {isFeatured && (
                         <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
                     )}
-                    <span className="font-medium text-sm text-text dark:text-text-dark truncate">
+                    <span
+                        dir="auto"
+                        className="font-medium text-sm text-text dark:text-text-dark truncate"
+                    >
                         {item.name}
                     </span>
                     <ItemHealthBadge item={item} />
                 </div>
                 {item.description && (
-                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark truncate mt-0.5 mr-10">
-                        {item.description}
-                    </p>
+                    <div className="mt-0.5 me-10 text-xs text-text-secondary dark:text-text-secondary-dark">
+                        <p dir="auto" className="truncate">
+                            {item.description}
+                        </p>
+                    </div>
                 )}
             </div>
 
@@ -118,11 +171,16 @@ const ItemCardList = memo(function ItemCardList({
                     </span>
                 )}
                 {categoryName && (
-                    <span className="px-1.5 py-0.5 text-[11px] rounded-full bg-primary/10 text-primary font-medium truncate max-w-[120px]">
+                    <span
+                        dir="auto"
+                        className="px-1.5 py-0.5 text-[11px] rounded-full bg-primary/10 text-primary font-medium truncate max-w-[120px]"
+                    >
                         {categoryName}
                     </span>
                 )}
             </div>
+
+            <ItemPrice item={item} className="shrink-0 max-w-24 sm:max-w-40" />
 
             {/* Links + actions — fixed width area */}
             <div className="flex items-center gap-1 shrink-0">
@@ -148,9 +206,13 @@ const ItemCardList = memo(function ItemCardList({
                         <ExternalLink className="w-3.5 h-3.5" />
                     </Link>
                 )}
-                {canEdit && onDelete && (
-                    <ItemActions item={item} onDelete={onDelete} onUpdate={onUpdate} />
-                )}
+                <ItemCardControl
+                    item={item}
+                    canEdit={canEdit}
+                    onDelete={onDelete}
+                    onUpdate={onUpdate}
+                    picking={picking}
+                />
             </div>
         </div>
     );
@@ -163,6 +225,7 @@ const ItemCardGrid = memo(function ItemCardGrid({
     canEdit,
     onDelete,
     onUpdate,
+    picking,
 }: ItemCardViewProps) {
     const { workWebsite } = useItemsContext();
     const t = useTranslations('dashboard.workDetail.items');
@@ -180,6 +243,7 @@ const ItemCardGrid = memo(function ItemCardGrid({
                 isFeatured
                     ? 'border-primary/25 dark:border-primary/20 shadow-sm shadow-primary/50 bg-card dark:bg-card-primary-dark/60 dark:shadow-none'
                     : 'border-card-border dark:border-border-dark hover:border-primary/30 dark:hover:border-border-secondary-dark hover:shadow-md hover:shadow-black/5 dark:hover:shadow-none',
+                picking?.isPicked && PICKED_CARD,
             )}
         >
             {/* Header: title + actions on same line */}
@@ -188,14 +252,23 @@ const ItemCardGrid = memo(function ItemCardGrid({
                     {isFeatured && (
                         <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
                     )}
-                    <h4 className="font-semibold text-sm text-text dark:text-text-dark truncate leading-snug">
+                    <h4
+                        dir="auto"
+                        className="font-semibold text-sm text-text dark:text-text-dark truncate leading-snug"
+                    >
                         {item.name}
                     </h4>
                     <ItemHealthBadge item={item} />
                 </div>
                 {canEdit && onDelete && (
-                    <div className="shrink-0 -mt-1 -mr-1">
-                        <ItemActions item={item} onDelete={onDelete} onUpdate={onUpdate} />
+                    <div className="shrink-0 -mt-1 -me-1">
+                        <ItemCardControl
+                            item={item}
+                            canEdit={canEdit}
+                            onDelete={onDelete}
+                            onUpdate={onUpdate}
+                            picking={picking}
+                        />
                     </div>
                 )}
             </div>
@@ -205,21 +278,28 @@ const ItemCardGrid = memo(function ItemCardGrid({
 
             {/* Description */}
             {item.description && (
-                <p className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-3 flex-1 leading-relaxed">
+                <p
+                    dir="auto"
+                    className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-3 flex-1 leading-relaxed"
+                >
                     {item.description}
                 </p>
             )}
 
             {/* Footer: metadata + links */}
-            <div className="flex items-center justify-between mt-auto pt-1">
-                <div className="flex items-center gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2 mt-auto pt-1">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    <ItemPrice item={item} className="max-w-[min(100%,10rem)]" />
                     {item.order != null && (
                         <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-muted/60 dark:bg-muted/20 text-text-muted dark:text-text-muted-dark ring-1 ring-border dark:ring-border-dark">
                             #{item.order}
                         </span>
                     )}
                     {categoryName && (
-                        <span className="px-2 py-0.5 text-[11px] rounded-full bg-primary/10 text-primary font-medium truncate max-w-[120px]">
+                        <span
+                            dir="auto"
+                            className="px-2 py-0.5 text-[11px] rounded-full bg-primary/10 text-primary font-medium truncate max-w-[120px]"
+                        >
                             {categoryName}
                         </span>
                     )}
@@ -255,8 +335,29 @@ const ItemCardGrid = memo(function ItemCardGrid({
 
 // ── Shared components ────────────────────────────────────────────
 
+/** What a product of a store costs, as the store shows it. */
+function ItemPrice({ item, className }: { item: ItemData; className: string }) {
+    const { hasPrice } = useItemsContext();
+    if (!hasPrice || !item.price) {
+        return null;
+    }
+    return (
+        <span
+            dir="auto"
+            title={item.price}
+            className={cn(
+                'truncate text-xs font-medium tabular-nums text-text dark:text-text-dark',
+                className,
+            )}
+        >
+            {item.price}
+        </span>
+    );
+}
+
 function ItemHealthBadge({ item }: { item: ItemData }) {
     const t = useTranslations('dashboard.workDetail.items.sourceValidation');
+    const dateTimeText = useDateTimeText();
 
     if (!item.health || item.health.status === 'healthy' || item.health.status === 'unchecked') {
         return null;
@@ -265,12 +366,7 @@ function ItemHealthBadge({ item }: { item: ItemData }) {
     const isBroken = item.health.status === 'broken';
     const label = isBroken ? t('brokenLink') : t('needsReview');
     const detail = item.health.message || label;
-    const checkedAt = item.health.checked_at
-        ? new Date(item.health.checked_at).toLocaleString(undefined, {
-              dateStyle: 'medium',
-              timeStyle: 'short',
-          })
-        : null;
+    const checkedAt = item.health.checked_at ? dateTimeText(item.health.checked_at) : null;
 
     return (
         <HoverPopup

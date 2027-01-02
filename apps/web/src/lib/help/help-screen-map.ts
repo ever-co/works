@@ -1,4 +1,5 @@
 import { ROUTES } from '@/lib/constants';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import type { HelpArticleMeta } from './help-types';
 
 type RouteKey = keyof typeof ROUTES;
@@ -31,6 +32,13 @@ function normalizePath(path: string): string {
     const bare = path.split(/[?#]/)[0] || '/';
     const trimmed = bare.length > 1 ? bare.replace(/\/+$/, '') : bare;
     return trimmed || '/';
+}
+
+/** The home page is also `/dashboard`, and `/org/<slug>/dashboard` in an Organization. */
+function screenPath(pathname: string): string {
+    const path = normalizePath(withoutWorkspacePrefix(pathname));
+    if (path === '/dashboard') return ROUTES.DASHBOARD;
+    return path;
 }
 
 function toSegments(path: string): string[] {
@@ -106,7 +114,7 @@ export function matchHelpScreen(
     articles: readonly HelpArticleMeta[],
 ): HelpScreenMatch {
     if (!pathname) return { routeKeys: [], articleIds: [] };
-    for (const candidate of candidatesFor(pathname)) {
+    for (const candidate of candidatesFor(screenPath(pathname))) {
         const keys = new Set(candidate.keys);
         const articleIds = articles
             .filter((article) => article.documents.some((key) => keys.has(key)))

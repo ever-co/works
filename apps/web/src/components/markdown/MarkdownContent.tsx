@@ -358,7 +358,10 @@ function PlainTextFallback({ content }: { content: string }) {
             <p className="text-[11px] text-text-muted dark:text-text-muted-dark">
                 {t('plainTextFallback')}
             </p>
-            <pre className="m-0 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark">
+            <pre
+                dir="auto"
+                className="m-0 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark"
+            >
                 {content}
             </pre>
         </div>
@@ -442,6 +445,7 @@ export const MarkdownInline = memo(function MarkdownInline({
 
     return (
         <span
+            dir="auto"
             data-testid={testId}
             className={cn(
                 '[&_code]:rounded [&_code]:bg-black/5 dark:[&_code]:bg-white/10 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.9em]',

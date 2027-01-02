@@ -673,7 +673,7 @@ test.describe('Agent inbox + messaging', () => {
         // agent name (here "Inbox UI-…"), which a substring name match would also catch.
         const heading = page.getByRole('heading', { name: 'Inbox', exact: true });
         await expect(heading).toBeVisible({ timeout: 30_000 });
-        await expect(page.getByText(/Inbound \+ outbound email for this agent\./i)).toBeVisible({
+        await expect(page.getByText(/Inbound and outbound email for this Agent\./i)).toBeVisible({
             timeout: 30_000,
         });
 

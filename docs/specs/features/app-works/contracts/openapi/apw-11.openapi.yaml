@@ -345,6 +345,11 @@ components:
                         worksTotal:
                             type: integer
                             description: How many Works this scope holds.
+                        worksHidden:
+                            type: integer
+                            description: >-
+                                How many live Works of this scope the person has hidden. `0` when nothing
+                                is hidden. Optional: a server older than this field leaves it out.
                         total:
                             type: integer
                             description: >-

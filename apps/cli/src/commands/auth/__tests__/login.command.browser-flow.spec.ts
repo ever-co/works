@@ -245,6 +245,58 @@ describe('ever-works auth login without --ever-id (characterisation)', () => {
             expect(exitSpy).not.toHaveBeenCalled();
         });
 
+        describe('when the profile cannot be read and an organization was chosen before', () => {
+            const savedLogin = {
+                token: SESSION_TOKEN,
+                apiUrl: API_URL,
+                email: 'alice@example.com',
+                organization: 'acme',
+            };
+
+            const lastSaved = () => mocks.fs.writeJson.mock.lastCall?.[1];
+
+            beforeEach(() => {
+                mocks.fs.pathExists.mockResolvedValue(true);
+                mocks.fs.readJson.mockResolvedValue(savedLogin);
+                mocks.prompt.mockResolvedValue({ proceed: true });
+                mocks.getProfile.mockRejectedValue(new Error('profile unavailable'));
+            });
+
+            it('keeps the organization of the same person', async () => {
+                browserOpens((url) => void finishInBrowser(url, { sessionToken: SESSION_TOKEN }));
+
+                await login('--api-url', API_URL);
+
+                expect(lastSaved()).toMatchObject({ organization: 'acme' });
+                expect(output.join('\n')).toContain('You keep working in the organization "acme".');
+            });
+
+            it('says how to go back when the token does not name the person', async () => {
+                const namelessToken = jwt({ exp: Math.floor(Date.now() / 1000) + 3600 });
+                browserOpens((url) => void finishInBrowser(url, { sessionToken: namelessToken }));
+
+                await login('--api-url', API_URL);
+
+                expect(lastSaved()).toMatchObject({ token: namelessToken });
+                expect(lastSaved().organization).toBeUndefined();
+                expect(output.join('\n')).toContain('"works org use acme" takes you back');
+            });
+
+            it('does not carry the organization over to another person', async () => {
+                const otherToken = jwt({
+                    email: 'bob@example.com',
+                    exp: Math.floor(Date.now() / 1000) + 3600,
+                });
+                browserOpens((url) => void finishInBrowser(url, { sessionToken: otherToken }));
+
+                await login('--api-url', API_URL);
+
+                expect(lastSaved()).toMatchObject({ email: 'bob@example.com' });
+                expect(lastSaved().organization).toBeUndefined();
+                expect(output.join('\n')).not.toContain('acme');
+            });
+        });
+
         it('refuses a callback that does not carry the state it generated, stores nothing and exits 1', async () => {
             browserOpens(
                 (url) => void finishInBrowser(url, { sessionToken: SESSION_TOKEN }, 'f'.repeat(64)),

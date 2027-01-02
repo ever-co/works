@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Switch } from '@/components/ui/switch';
 import {
     Accordion,
@@ -13,6 +14,8 @@ import {
 } from '@/components/ui/accordion';
 import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import { getWebsiteSettings, updateWebsiteSettings } from '@/app/actions/dashboard/works';
 
 interface ItemImportExportSettingsProps {
@@ -22,14 +25,16 @@ interface ItemImportExportSettingsProps {
 interface FormState {
     export_enabled: boolean;
     import_enabled: boolean;
-    import_max_rows: number;
+    import_max_rows: FieldNumber;
 }
 
+const DEFAULT_MAX_ROWS = 500;
 const DEFAULT_FORM: FormState = {
     export_enabled: false,
     import_enabled: false,
-    import_max_rows: 500,
+    import_max_rows: DEFAULT_MAX_ROWS,
 };
+const MAX_ROWS_CEILING = 2000;
 
 /**
  * Per-directory toggles for the CSV/Excel item import + export feature
@@ -38,11 +43,13 @@ const DEFAULT_FORM: FormState = {
  * are sent, so the deep-merge on the server preserves every other setting.
  */
 export function ItemImportExportSettings({ workId }: ItemImportExportSettingsProps) {
+    const t = useTranslations('dashboard.workDetail.settings.itemImportExport');
     const [isExpanded, setIsExpanded] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [hasLoaded, setHasLoaded] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [formData, setFormData] = useState<FormState>(DEFAULT_FORM);
+    const numbersToSave = useNumbersToSave();
 
     useEffect(() => {
         if (!isExpanded || hasLoaded) {
@@ -60,14 +67,14 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                     setFormData({
                         export_enabled: settings.export_enabled ?? false,
                         import_enabled: settings.import_enabled ?? false,
-                        import_max_rows: settings.import_max_rows ?? 500,
+                        import_max_rows: settings.import_max_rows ?? DEFAULT_MAX_ROWS,
                     });
                     setHasLoaded(true);
                 }
             })
             .catch(() => {
                 if (!cancelled) {
-                    toast.error('Failed to load item import/export settings');
+                    toast.error(t('loadFailed'));
                 }
             })
             .finally(() => {
@@ -78,23 +85,27 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
         return () => {
             cancelled = true;
         };
-    }, [isExpanded, hasLoaded, workId]);
+    }, [isExpanded, hasLoaded, workId, t]);
 
     const handleSave = async () => {
+        const numbers = numbersToSave({
+            maxRows: { label: t('maxRows'), value: formData.import_max_rows },
+        });
+        if (!numbers) return;
         setIsSaving(true);
         try {
             const result = await updateWebsiteSettings(workId, {
                 export_enabled: formData.export_enabled,
                 import_enabled: formData.import_enabled,
-                import_max_rows: formData.import_max_rows,
+                import_max_rows: numbers.maxRows ?? DEFAULT_MAX_ROWS,
             });
             if (result.success) {
-                toast.success('Item import/export settings saved');
+                toast.success(t('saved'));
             } else {
-                toast.error(result.error || 'Failed to save settings');
+                toast.error(result.error || t('saveFailed'));
             }
         } catch {
-            toast.error('Failed to save settings');
+            toast.error(t('saveFailed'));
         } finally {
             setIsSaving(false);
         }
@@ -115,12 +126,12 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                 )}
             >
                 <AccordionTrigger className="px-5 py-3.5 hover:no-underline hover:bg-surface/50 dark:hover:bg-surface-dark/50">
-                    <div className="text-left">
+                    <div className="text-start">
                         <span className="text-sm font-semibold text-text dark:text-text-dark">
-                            Item Import &amp; Export
+                            {t('title')}
                         </span>
                         <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 font-normal">
-                            Bulk CSV / Excel import and export for directory items.
+                            {t('description')}
                         </p>
                     </div>
                 </AccordionTrigger>
@@ -132,8 +143,7 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                     ) : (
                         <div className="space-y-4">
                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                Both flows are off by default. Enable per directory to expose the
-                                Export dropdown on the items page and the bulk-import wizard.
+                                {t('intro')}
                             </p>
                             <div className="grid grid-cols-1 @md/main:grid-cols-2 gap-4">
                                 <Switch
@@ -144,7 +154,7 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                                             export_enabled: checked,
                                         }))
                                     }
-                                    label="Enable item export"
+                                    label={t('exportLabel')}
                                 />
                                 <Switch
                                     checked={formData.import_enabled}
@@ -154,27 +164,28 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                                             import_enabled: checked,
                                         }))
                                     }
-                                    label="Enable item import"
+                                    label={t('importLabel')}
                                 />
                             </div>
                             <div className="grid grid-cols-1 @md/main:grid-cols-2 gap-4 pt-3 border-t border-card-border dark:border-border-secondary-dark">
-                                <Input
-                                    type="number"
-                                    label="Max rows per import upload"
-                                    value={String(formData.import_max_rows)}
-                                    onChange={(e) => {
-                                        const parsed = Number.parseInt(e.target.value, 10);
+                                <NumberInput
+                                    label={t('maxRows')}
+                                    value={formData.import_max_rows}
+                                    onChange={(maxRows) =>
                                         setFormData((prev) => ({
                                             ...prev,
-                                            import_max_rows:
-                                                Number.isFinite(parsed) && parsed > 0
-                                                    ? parsed
-                                                    : 500,
-                                        }));
-                                    }}
+                                            import_max_rows: maxRows,
+                                        }))
+                                    }
                                     min={1}
-                                    max={2000}
-                                    helperText="Hard ceiling is 2000. Default is 500. Files above the limit are rejected before any write."
+                                    max={MAX_ROWS_CEILING}
+                                    isWhole
+                                    staysInside
+                                    placeholder={String(DEFAULT_MAX_ROWS)}
+                                    helperText={t('maxRowsHelp', {
+                                        max: MAX_ROWS_CEILING,
+                                        standard: DEFAULT_MAX_ROWS,
+                                    })}
                                     variant="form"
                                 />
                             </div>
@@ -186,7 +197,7 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                                     loading={isSaving}
                                     className="text-sm"
                                 >
-                                    Save Settings
+                                    {t('save')}
                                 </Button>
                             </div>
                         </div>

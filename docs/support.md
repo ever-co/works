@@ -48,7 +48,7 @@ Welcome to the Ever Works support center. We're here to help you get the most ou
 ### Self-Hosted Options
 
 - **[GitHub Repository](https://github.com/ever-co/works)** - Clone and self-host your instance
-- **[Docker Deployment](https://github.com/ever-co/works#docker)** - Container-based installation
+- **[Docker Deployment](https://github.com/ever-co/works#with-docker-compose)** - Container-based installation
 
 ## Troubleshooting
 
@@ -56,7 +56,7 @@ Welcome to the Ever Works support center. We're here to help you get the most ou
 
 #### Installation Problems
 
-- **Node.js Version**: Ensure you're using Node.js 22+ (matches the platform's `package.json` engines requirement)
+- **Node.js Version**: Ensure you're using Node.js 26+ (matches the platform's `package.json` engines requirement)
 - **Dependencies**: Run `pnpm install` in the project root
 - **Port Conflicts**: Use `--port` flag to specify a different port
 
@@ -104,10 +104,7 @@ Contact us at [works@ever.co](mailto:works@ever.co) for enterprise support optio
 
 ## License
 
-Ever Works Platform is available under dual licensing:
-
-- **[AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html)** - For open source use
-- **Commercial License** - For proprietary use, contact [works@ever.co](mailto:works@ever.co)
+Ever Works Platform is open source under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). You may use it in open-source and in closed-source work. Questions: [works@ever.co](mailto:works@ever.co)
 
 ## Contact Information
 

@@ -4,8 +4,9 @@ These files are the published, machine-readable half of the Ever Works integrati
 it under `/api/integrations/v1`, and Ever Gauzy codes against it (its mock Ever Works server and its tests load these
 files). The prose half is [`../spec.md`](../spec.md).
 
-**Contract version** is `v1-draft.18` (2026-12-20). CR-16 documents the Ever SI key and the errors the SI feed returns.
-The [version history](../spec.md) covers previous changes, including the integration inbox push in draft.17.
+**Contract version** is `v1-draft.19` (2026-12-29). CR-17 adds the optional answer address of an email (`replyTo`) to
+`POST /email/inbound`. The [version history](../spec.md) covers previous changes, including the Ever SI key and the
+errors of its feed in draft.18 and the integration inbox push in draft.17.
 The Gauzy and Ever Works integration plan defines the contract in document 03
 Part B (private `ever-co/homelab` repo,
 `docs/superpowers/specs/2026-10-15-gauzy-ever-works-integration/03-events-sync-engine-and-contract.md`). Every change

@@ -9,7 +9,8 @@ import {
     useState,
     type KeyboardEvent,
 } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ArrowDown, ArrowUpToLine, Copy, Download, Pause, Play, RotateCw } from 'lucide-react';
 import type { FleetLogSource } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -65,6 +66,8 @@ export function LogViewer({
     at?: string | null;
 }) {
     const t = useTranslations('fleet.logs');
+    const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const { state, pause, resume, reopen, startFollowing, loadEarlier } = useLogFollow({
         nodeId,
         sources,
@@ -219,6 +222,7 @@ export function LogViewer({
             nodeName,
             merged ? (title ?? 'merged') : (sources[0] ?? 'log'),
             new Date(),
+            timeZone,
         );
         document.body.appendChild(anchor);
         anchor.click();
@@ -271,19 +275,22 @@ export function LogViewer({
               ? { text: t('viewer.live'), className: 'text-success' }
               : null;
 
-    const footer = logFooterParts({
-        phase: state.phase,
-        following: state.following && pinned,
-        paused: state.paused,
-        pausedCount: state.pausedCount,
-        held: state.window.lines.length,
-        shown: shown.length,
-        filter,
-        bytes: state.bytes,
-        redactions: state.redactions,
-        dropped: state.dropped,
-        discarded: state.window.discarded,
-    });
+    const footer = logFooterParts(
+        {
+            phase: state.phase,
+            following: state.following && pinned,
+            paused: state.paused,
+            pausedCount: state.pausedCount,
+            held: state.window.lines.length,
+            shown: shown.length,
+            filter,
+            bytes: state.bytes,
+            redactions: state.redactions,
+            dropped: state.dropped,
+            discarded: state.window.discarded,
+        },
+        locale,
+    );
 
     const errorBody = state.error ? (
         <div
@@ -299,11 +306,11 @@ export function LogViewer({
             </p>
             {state.error.hint && (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark font-mono">
-                    {state.error.hint}
+                    <bdi>{state.error.hint}</bdi>
                 </p>
             )}
             <Button size="sm" variant="secondary" onClick={reopen} data-testid="fleet-logs-retry">
-                <RotateCw className="w-3 h-3 mr-1" aria-hidden="true" />
+                <RotateCw className="w-3 h-3 me-1" aria-hidden="true" />
                 {t('states.tryAgain')}
             </Button>
         </div>
@@ -365,9 +372,9 @@ export function LogViewer({
                     data-testid="fleet-logs-pause"
                 >
                     {state.paused ? (
-                        <Play className="w-3 h-3 mr-1" aria-hidden="true" />
+                        <Play className="w-3 h-3 me-1" aria-hidden="true" />
                     ) : (
-                        <Pause className="w-3 h-3 mr-1" aria-hidden="true" />
+                        <Pause className="w-3 h-3 me-1" aria-hidden="true" />
                     )}
                     {state.paused ? t('viewer.resume') : t('viewer.pause')}
                 </Button>
@@ -397,7 +404,7 @@ export function LogViewer({
                     onClick={() => void copy('selection')}
                     data-testid="fleet-logs-copy-selection"
                 >
-                    <Copy className="w-3 h-3 mr-1" aria-hidden="true" />
+                    <Copy className="w-3 h-3 me-1" aria-hidden="true" />
                     {copied === 'selection' ? t('viewer.copied') : t('viewer.copySelection')}
                 </Button>
                 <Button
@@ -415,7 +422,7 @@ export function LogViewer({
                     disabled={shown.length === 0}
                     data-testid="fleet-logs-download"
                 >
-                    <Download className="w-3 h-3 mr-1" aria-hidden="true" />
+                    <Download className="w-3 h-3 me-1" aria-hidden="true" />
                     {t('viewer.download')}
                 </Button>
             </div>
@@ -460,6 +467,7 @@ export function LogViewer({
                         tabIndex={0}
                         onScroll={onScroll}
                         onKeyDown={onListKey}
+                        dir="ltr"
                         className="h-[60vh] min-h-[16rem] overflow-auto font-mono text-xs focus:outline-none"
                         data-testid="fleet-logs-lines"
                     >
@@ -585,7 +593,7 @@ function EarlierControl({
             disabled={loading}
             data-testid="fleet-logs-load-earlier"
         >
-            <ArrowUpToLine className="w-3 h-3 mr-1" aria-hidden="true" />
+            <ArrowUpToLine className="w-3 h-3 me-1" aria-hidden="true" />
             {loading ? t('viewer.loadingEarlier') : t('viewer.loadEarlier')}
         </Button>
     );
@@ -603,6 +611,7 @@ function LogRow({
     highlight: boolean;
 }) {
     const t = useTranslations('fleet.logs');
+    const timeZone = usePageTimeZone();
     const { line } = held;
     const tone =
         line.level === 'error'
@@ -612,7 +621,7 @@ function LogRow({
               : 'text-text dark:text-text-dark';
     return (
         <div
-            className={`absolute left-0 right-0 flex gap-3 px-3 whitespace-pre ${tone} ${
+            className={`absolute start-0 end-0 flex gap-3 px-3 whitespace-pre ${tone} ${
                 highlight ? 'bg-warning/15 ring-1 ring-warning/40' : ''
             }`}
             style={{ top, height: ROW_HEIGHT, lineHeight: `${ROW_HEIGHT}px` }}
@@ -620,7 +629,7 @@ function LogRow({
             data-highlight={highlight ? 'true' : undefined}
         >
             <span className="shrink-0 text-text-muted dark:text-text-muted-dark select-none w-16">
-                {formatLogTime(line.ts)}
+                {formatLogTime(line.ts, timeZone)}
             </span>
             {chip !== null && (
                 <span

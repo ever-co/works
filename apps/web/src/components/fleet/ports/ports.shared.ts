@@ -12,6 +12,7 @@ import {
 } from '@ever-works/contracts';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { readSessionError, type SessionErrorRead } from '../sessions/sessions.shared';
+import { sizeText, type SizeUnit } from '@/lib/utils/size-text';
 
 /**
  * Servers and ports (FL-10, spec §5) — the pure half of the Ports tab and the
@@ -92,16 +93,19 @@ export function portAddress(port: FleetListeningPort): string {
 }
 
 /** `1.2 MB` — a tunnel's bytes, for its row. */
-export function formatBytes(bytes: number): string {
-    if (!Number.isFinite(bytes) || bytes < 1024) return `${Math.max(0, Math.round(bytes || 0))} B`;
-    const units = ['KB', 'MB', 'GB', 'TB'];
+export function formatBytes(bytes: number, locale: string): string {
+    if (!Number.isFinite(bytes) || bytes < 1024) {
+        return sizeText(Math.max(0, Math.round(bytes || 0)), 'B', locale);
+    }
+    const units: SizeUnit[] = ['KB', 'MB', 'GB', 'TB'];
     let value = bytes / 1024;
     let unit = 0;
     while (value >= 1024 && unit < units.length - 1) {
         value /= 1024;
         unit++;
     }
-    return `${value >= 10 ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
+    const decimals = value >= 10 ? 0 : 1;
+    return sizeText(value, units[unit], locale, decimals);
 }
 
 /** The open tunnel of a port in a list response, if the viewer holds one. */

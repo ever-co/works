@@ -159,7 +159,7 @@ export function AppLiveCard({ workId, status, canEdit, onReload }: AppLiveCardPr
                             disabled={pending !== null || cooldown > 0}
                             data-testid="app-live-refresh"
                         >
-                            <RefreshCw className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                            <RefreshCw className="me-1 h-3.5 w-3.5" aria-hidden="true" />
                             {cooldown > 0 ? t('refreshIn', { seconds: cooldown }) : t('refresh')}
                         </Button>
                         <Button
@@ -178,7 +178,7 @@ export function AppLiveCard({ workId, status, canEdit, onReload }: AppLiveCardPr
                             }
                             data-testid="app-live-smoke"
                         >
-                            <FlaskConical className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                            <FlaskConical className="me-1 h-3.5 w-3.5" aria-hidden="true" />
                             {t('runSmoke')}
                         </Button>
                     </div>

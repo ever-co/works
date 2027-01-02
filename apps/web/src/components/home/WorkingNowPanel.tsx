@@ -3,23 +3,13 @@
 import { Bot } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { HomeBlock, HomeRunningRow, HomeWorkingNow } from '@ever-works/contracts';
-import { buildRunsSearch } from '@/components/runs/runs.shared';
+import { runReceiptHref } from '@/components/runs/runs.shared';
 import { Link } from '@/i18n/navigation';
-import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { runsTodayHref } from './GlanceCounters';
 import { HomeBlockShell } from './HomeBlockShell';
 import { formatCount, formatElapsed, HOME_COMPOSER_INPUT_ID, homeRunChip } from './home.shared';
-
-/** A run's receipt in the Runs ledger — the Activity page's `Runs` view. */
-export function runReceiptHref(runId: string): string {
-    return `${ROUTES.DASHBOARD_ACTIVITY_RUNS}&${buildRunsSearch({
-        granularity: 'day',
-        date: null,
-        filters: {},
-        runId,
-    })}`;
-}
+import { TextArrow } from '@/components/ui/text-arrow';
 
 interface WorkingNowPanelProps {
     block: HomeBlock<HomeWorkingNow> | undefined;
@@ -71,7 +61,7 @@ export function WorkingNowPanel({ block, onRetry }: WorkingNowPanelProps) {
                         {data.total > data.rows.length
                             ? t('workingNow.seeAllCount', { count: formatCount(data.total) })
                             : t('workingNow.seeAll')}{' '}
-                        →
+                        <TextArrow />
                     </Link>
                 ) : null
             }
@@ -114,7 +104,10 @@ function RunningRow({ row }: { row: HomeRunningRow }) {
                 <span className="shrink-0 font-medium text-text dark:text-text-dark">
                     {row.agentName ?? t('unknownAgent')}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-text-secondary dark:text-text-secondary-dark">
+                <span
+                    dir="auto"
+                    className="min-w-0 flex-1 truncate text-text-secondary dark:text-text-secondary-dark"
+                >
                     {row.activity ?? t('fallback')}
                 </span>
                 <span className="shrink-0 tabular-nums text-text-secondary dark:text-text-secondary-dark">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -195,14 +196,16 @@ export function SlashCommandPopup({
     state: SlashCommandsState;
     className?: string;
 }) {
+    const t = useTranslations('dashboard.skillsPage');
+
     if (!state.open) return null;
     return (
         <div
             role="listbox"
-            aria-label="Skill slash commands"
+            aria-label={t('slashCommands')}
             data-testid="composer-slash-popup"
             className={cn(
-                'absolute bottom-full left-0 right-0 z-50 mb-2 max-h-56 overflow-auto',
+                'absolute bottom-full start-0 end-0 z-50 mb-2 max-h-56 overflow-auto',
                 'rounded-xl border border-border dark:border-border-dark',
                 'bg-surface dark:bg-surface-dark shadow-lg p-1',
                 className,
@@ -220,7 +223,7 @@ export function SlashCommandPopup({
                     onClick={() => state.pick(option)}
                     onMouseEnter={() => state.setActiveIndex(i)}
                     className={cn(
-                        'flex w-full items-baseline gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] transition-colors',
+                        'flex w-full items-baseline gap-2 rounded-lg px-2 py-1.5 text-start text-[13px] transition-colors',
                         i === state.activeIndex
                             ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark'
                             : 'text-text-secondary dark:text-text-secondary-dark',
@@ -229,7 +232,10 @@ export function SlashCommandPopup({
                     <span className="font-mono text-primary shrink-0">
                         /{option.invocationSlug}
                     </span>
-                    <span className="truncate text-text-muted dark:text-text-muted-dark text-xs">
+                    <span
+                        dir="auto"
+                        className="truncate text-text-muted dark:text-text-muted-dark text-xs"
+                    >
                         {option.title}
                     </span>
                 </button>

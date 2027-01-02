@@ -109,6 +109,8 @@ export interface UpdateProfileDto {
     committerEmail?: string | null;
     /** EW-602: opt-in/out for budget threshold alert emails. */
     emailBudgetAlerts?: boolean;
+    /** The language the e-mails to this account are written in, one of the web app's. */
+    locale?: string;
 }
 
 // DTOs - Email Verification
@@ -209,6 +211,10 @@ export interface UserProfile {
     anonymousExpiresAt?: string | null;
     /** How the account was made: `local`, `github`, `google`, `anonymous`, `demo`, … */
     registrationProvider?: string;
+    /** `GET /auth/profile/fresh` only: the zone chosen in Settings, null when none was chosen. */
+    timezone?: string | null;
+    /** False when the account has no password to change, as after signing up with GitHub. */
+    hasPassword?: boolean;
     /**
      * Platform demo mode: set on a demo sandbox account of a demo instance (the strip's data);
      * null for everyone else and whenever the demo is off.
@@ -261,6 +267,7 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
         });
     },
 
@@ -270,6 +277,8 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
+            changesNothing: true,
         });
     },
 
@@ -346,6 +355,16 @@ export const authAPI = {
         });
     },
 
+    /** Stores the person's language on their own account, whatever workspace the page shows. */
+    updateLanguage: async (locale: string, signal: AbortSignal) => {
+        return serverFetch<AuthResponse['user']>('/auth/profile', {
+            method: 'PUT',
+            body: JSON.stringify({ locale }),
+            publicRouteScope: 'personal',
+            signal,
+        });
+    },
+
     // OAuth URLs
     //
     // The API server mints the CSRF state nonce and returns it alongside the
@@ -394,6 +413,7 @@ export const authAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -408,6 +428,8 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
+            changesNothing: true,
         });
     },
 
@@ -417,6 +439,7 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
             // Email callbacks live under /api and intentionally bypass the
             // workspace proxy. Authentication tokens are never org-scoped.
             publicRouteScope: 'personal',
@@ -429,6 +452,8 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
+            changesNothing: true,
         });
     },
 
@@ -438,19 +463,21 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
         });
     },
 
     validateEmailVerificationToken: async (token: string) => {
         return serverFetch<TokenValidationResponse>(
             `/auth/validate-email-token?token=${encodeURIComponent(token)}`,
+            { headers: await clientIpHeaders() },
         );
     },
 
     validatePasswordResetToken: async (token: string) => {
         return serverFetch<TokenValidationResponse>(
             `/auth/validate-reset-token?token=${encodeURIComponent(token)}`,
-            { publicRouteScope: 'personal' },
+            { headers: await clientIpHeaders(), publicRouteScope: 'personal' },
         );
     },
 
@@ -462,6 +489,8 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
+            changesNothing: true,
         });
     },
 
@@ -471,6 +500,7 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
         });
     },
     // EW-617 G2 — mint a temporary anonymous session. API_URL already ends in

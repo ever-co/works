@@ -1,6 +1,7 @@
 'use server';
 
 import type {
+    ConversationMentionCandidate,
     TaskCostView,
     TaskDeliveryState,
     TaskDeliveryView,
@@ -19,6 +20,7 @@ import {
     type TaskAssignCandidate,
     type TaskBoardColumn,
     type TaskBoardQuery,
+    type SentTaskChatFile,
     type TaskChatMessage,
     type TaskDiff,
     type TaskPriority,
@@ -28,9 +30,14 @@ import {
     type TaskScopeKey,
     type TaskStatus,
 } from '@/lib/api/tasks';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { workAPI } from '@/lib/api/work';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+import { isWorkReason } from '@/lib/runs/queued-reason';
+import { taskLabelsAfter, type TaskLabelChange } from '@/lib/tasks/task-labels.shared';
+import { isTaskPartRefusal, isTaskRepositoryRefusal } from '@/lib/tasks/task-refusal-text.shared';
 
 export async function createTaskAction(input: {
     title: string;
@@ -131,6 +138,54 @@ export async function updateTaskPlanningAction(
     }
 }
 
+/** `message` is the API's own reason for a refusal, empty when it gave none. */
+export type SaveTaskDetailsResult = { ok: true; task: Task } | { ok: false; message: string };
+
+async function savedOrRefused(save: () => Promise<Task | null>): Promise<SaveTaskDetailsResult> {
+    try {
+        const task = await save();
+        if (!task) return { ok: false, message: '' };
+        revalidatePath('/tasks');
+        revalidatePath(`/tasks/${task.id}`);
+        return { ok: true, task };
+    } catch (err) {
+        if (err instanceof ApiResponseError) return { ok: false, message: err.message };
+        console.error('task details save failed', err);
+        return { ok: false, message: '' };
+    }
+}
+
+/** The title or priority of a Task, saved from its page: a refusal comes back as a value. */
+export async function saveTaskDetailsAction(
+    id: string,
+    patch: Partial<Pick<Task, 'title' | 'priority'>>,
+): Promise<SaveTaskDetailsResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    return savedOrRefused(() => tasksAPI.update(id, patch));
+}
+
+/**
+ * The API takes the whole list of labels, so the list is read again right before it is written:
+ * a label an Agent added while the page was open stays.
+ */
+export async function changeTaskLabelsAction(
+    id: string,
+    change: TaskLabelChange,
+): Promise<SaveTaskDetailsResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    return savedOrRefused(async () => {
+        const current = await tasksAPI.get(id);
+        if (!current) return null;
+        return tasksAPI.update(id, { labels: taskLabelsAfter(current.labels, change) });
+    });
+}
+
 export async function deleteTaskAction(id: string): Promise<{ deleted: true }> {
     // Security: verify session server-side before mutating data
     const user = await getAuthFromCookie();
@@ -162,7 +217,7 @@ export async function transitionTaskAction(
  * The server's reason for refusing a move ("has 2 open blocker(s)") is the
  * one thing the user needs to see, and production redacts the message of
  * an error thrown out of a Server Action. So the board gets a value it can
- * render. `transitionTaskAction` above is unchanged for its other callers.
+ * render. `transitionTaskAction` above stays as it was.
  */
 export type TransitionTaskBoardResult =
     { ok: true; task: Task } | { ok: false; code: string; message: string };
@@ -227,6 +282,7 @@ export async function listTasksWithRunsAction(
         ...query,
         limit: Math.min(200, query.limit ?? 200),
         includeRun: true,
+        includeDecisions: true,
     });
     return result.data;
 }
@@ -424,7 +480,12 @@ export async function unassignTaskFromScopeAction(
  * live run, report a park — travels in the return value.
  */
 export type RunTaskActionResult =
-    | { ok: true; run: RunTaskResult }
+    | {
+          ok: true;
+          run: RunTaskResult;
+          /** For a run its Work holds back: that Work, and what this person may do in it. */
+          work?: { id: string; role?: WorkMemberRole };
+      }
     | {
           ok: false;
           /** Machine code; `RUN_*` for the handled cases, `RUN_FAILED` otherwise. */
@@ -435,6 +496,22 @@ export type RunTaskActionResult =
           /** Present on RUN_ALREADY_IN_FLIGHT. */
           runId?: string;
       };
+
+/** Only for the link beside the reason, so a read that fails just leaves the link out. */
+async function workThatHolds(
+    run: RunTaskResult,
+): Promise<{ id: string; role?: WorkMemberRole } | null> {
+    const isHeldByWork = run.parked && isWorkReason(run.queuedReason);
+    if (!isHeldByWork) return null;
+    try {
+        const task = await tasksAPI.get(run.taskId);
+        if (!task?.workId) return null;
+        const { work } = await workAPI.get(task.workId);
+        return { id: work.id, role: work.userRole };
+    } catch {
+        return null;
+    }
+}
 
 function toRunFailure(err: unknown): RunTaskActionResult {
     if (err instanceof ApiResponseError) {
@@ -475,7 +552,8 @@ export async function runTaskAction(
         const run = await tasksAPI.run(id, agentId ?? null);
         revalidatePath('/tasks');
         revalidatePath(`/tasks/${id}`);
-        return { ok: true, run };
+        const work = await workThatHolds(run);
+        return { ok: true, run, ...(work ? { work } : {}) };
     } catch (err) {
         return toRunFailure(err);
     }
@@ -524,6 +602,31 @@ export async function runTasksBatchAction(
     }
 }
 
+/** `message` is the API's own reason for a refusal, empty when it gave none. */
+export type SendTaskBackResult =
+    { ok: true; run: RunBatchItemResult | null } | { ok: false; message: string };
+
+/** Send a Task back with feedback. How the new run started comes back as data in `run`. */
+export async function sendTaskBackAction(
+    id: string,
+    input: { feedback: string; runNow: boolean },
+): Promise<SendTaskBackResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const rejection = await tasksAPI.reject(id, input);
+        revalidatePath('/tasks');
+        revalidatePath(`/tasks/${id}`);
+        return { ok: true, run: rejection.run ?? null };
+    } catch (err) {
+        if (err instanceof ApiResponseError) return { ok: false, message: err.message };
+        console.error('sending a task back failed', err);
+        return { ok: false, message: '' };
+    }
+}
+
 // ── PR insights (kanban M5 / M6) ──────────────────────────────────
 
 /**
@@ -561,7 +664,15 @@ export async function getTaskPrStatusAction(
  */
 export type TaskDiffActionResult =
     | { ok: true; data: TaskDiff }
-    | { ok: false; code: 'NOT_FOUND' | 'PROVIDER_UNAVAILABLE' | 'DIFF_FAILED' };
+    | {
+          ok: false;
+          code:
+              | 'NOT_FOUND'
+              | 'NEEDS_WORK'
+              | 'REPOSITORY_CLOSED'
+              | 'PROVIDER_UNAVAILABLE'
+              | 'DIFF_FAILED';
+      };
 
 export async function getTaskDiffAction(
     id: string,
@@ -575,6 +686,8 @@ export async function getTaskDiffAction(
         return { ok: true, data: await tasksAPI.diff(id, opts) };
     } catch (err) {
         if (err instanceof ApiResponseError) {
+            if (isTaskPartRefusal(err.code)) return { ok: false, code: 'NEEDS_WORK' };
+            if (isTaskRepositoryRefusal(err.code)) return { ok: false, code: 'REPOSITORY_CLOSED' };
             if (err.statusCode === 404) return { ok: false, code: 'NOT_FOUND' };
             if (err.statusCode === 409) return { ok: false, code: 'PROVIDER_UNAVAILABLE' };
         }
@@ -636,25 +749,58 @@ export async function discardTaskBranchAction(id: string): Promise<{ ok: true }>
     return res;
 }
 
-export async function postTaskChatAction(taskId: string, body: string): Promise<TaskChatMessage> {
-    // Security: verify session server-side before mutating data
-    const user = await getAuthFromCookie();
-    if (!user) redirect(ROUTES.AUTH_LOGIN);
-
-    const message = await tasksAPI.postChat(taskId, body);
-    revalidatePath(`/tasks/${taskId}`);
-    return message;
-}
-
-export async function editTaskChatAction(
-    messageId: string,
+export async function postTaskChatAction(
+    taskId: string,
     body: string,
+    attachments?: SentTaskChatFile[],
 ): Promise<TaskChatMessage> {
     // Security: verify session server-side before mutating data
     const user = await getAuthFromCookie();
     if (!user) redirect(ROUTES.AUTH_LOGIN);
 
-    return tasksAPI.editChat(messageId, body);
+    const message = await tasksAPI.postChat(taskId, body, attachments);
+    revalidatePath(`/tasks/${taskId}`);
+    return message;
+}
+
+/** `message` is the API's own reason for a refusal, empty when it gave none. */
+export type EditTaskChatResult =
+    { ok: true; edited: TaskChatMessage } | { ok: false; message: string };
+
+/** Change your own message in a Task's chat: a refusal comes back as a value. */
+export async function editTaskChatAction(
+    messageId: string,
+    body: string,
+): Promise<EditTaskChatResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const edited = await tasksAPI.editChat(messageId, body);
+        revalidatePath(`/tasks/${edited.taskId}`);
+        return { ok: true, edited };
+    } catch (err) {
+        if (err instanceof ApiResponseError) return { ok: false, message: err.message };
+        console.error('editing a task chat message failed', err);
+        return { ok: false, message: '' };
+    }
+}
+
+/** People and Agents to mention in a Task's chat; `null` when they could not be read. */
+export async function listTaskMentionCandidatesAction(
+    taskId: string,
+    query: string,
+): Promise<ConversationMentionCandidate[] | null> {
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const { candidates } = await tasksAPI.mentionCandidates(taskId, query.slice(0, 80));
+        return candidates;
+    } catch {
+        return null;
+    }
 }
 
 /**
@@ -741,12 +887,13 @@ export async function attachUploadAction(
     taskId: string,
     uploadId: string,
     role: 'initial' | 'result' = 'initial',
+    filename?: string,
 ) {
     // Security: verify session server-side before mutating data
     const user = await getAuthFromCookie();
     if (!user) redirect(ROUTES.AUTH_LOGIN);
 
-    const row = await tasksAPI.addAttachment(taskId, uploadId, role);
+    const row = await tasksAPI.addAttachment(taskId, uploadId, role, filename);
     revalidatePath(`/tasks/${taskId}`);
     return row;
 }

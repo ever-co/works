@@ -1,3 +1,4 @@
+import { config } from '../config';
 import { TASK_PR_NOT_FOUND_RECHECK_MS, TASK_PR_NOT_FOUND_STATE } from './task-open-work';
 
 /**
@@ -125,6 +126,17 @@ export function prReadCredentialKey(
         return `installation:${auth.installationId}`;
     }
     return `owner:${userId}:${work.gitProvider ?? ''}`;
+}
+
+/** {@link prReadCredentialKey} with the git storage of this installation. */
+export function currentPrReadCredentialKey(
+    work: Parameters<typeof prReadCredentialKey>[0],
+    userId: string,
+): string {
+    const storage = config.everWorks.git;
+    // The facade reads with the platform's token only while that storage is configured.
+    const platformTokenActive = storage.isEnabled() && storage.hasCredential();
+    return prReadCredentialKey(work, userId, { platformTokenActive });
 }
 
 /** The provider's typed rate-limit reasons (`GitProviderRequestError.reason`). */

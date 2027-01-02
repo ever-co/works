@@ -8,6 +8,8 @@
  * client bundle — same split as `credits.shared.ts`.
  */
 
+import { percentText } from '@/lib/utils/number-text';
+
 // ── Window vocabulary ───────────────────────────────────────────────
 
 /**
@@ -153,6 +155,8 @@ export interface CostsBreakdownRow {
     credits: number;
     costCents: number;
     sharePercent: number;
+    /** How many runs made these calls; absent on a folded row. */
+    runs?: number;
 }
 
 /** AW-17 — `GET /api/usage/costs/by-tool` and `/by-mission`. */
@@ -205,7 +209,7 @@ export function parseCostsWindowDays(value: unknown): CostsWindowDays | undefine
 
 /** Build the `/usage/costs/<section>` query string (omits defaults). */
 export function buildCostsQuery(
-    params: { windowDays?: CostsWindowDays; limit?: number } = {},
+    params: { windowDays?: CostsWindowDays; limit?: number; full?: boolean } = {},
 ): string {
     const search = new URLSearchParams();
     if (params.windowDays) {
@@ -213,6 +217,9 @@ export function buildCostsQuery(
     }
     if (params.limit) {
         search.set('limit', String(params.limit));
+    }
+    if (params.full) {
+        search.set('full', 'true');
     }
     const qs = search.toString();
     return qs ? `?${qs}` : '';
@@ -231,13 +238,11 @@ export function shareBarWidth(sharePercent: number): string {
     return `${Math.min(100, sharePercent)}%`;
 }
 
-/** `12.5` → `12.5%`; whole numbers drop the decimal. */
-export function formatSharePercent(sharePercent: number): string {
-    if (!Number.isFinite(sharePercent)) {
-        return '0%';
-    }
-    const rounded = Math.round(sharePercent * 10) / 10;
-    return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)}%`;
+/** `12.5` → `12.5%`, `%12,5` in Turkish; whole numbers drop the decimal. */
+export function formatSharePercent(sharePercent: number, locale: string): string {
+    const share = Number.isFinite(sharePercent) ? sharePercent : 0;
+    const rounded = Math.round(share * 10) / 10;
+    return percentText(rounded, locale);
 }
 
 /** `2026-08-14` → `08-14` for a dense chart axis. */

@@ -16,8 +16,14 @@
     --color-surface: #fafafa;
     --color-surface-secondary: #f1f5f9;
     --color-surface-tertiary: #e2e8f0;
+    /* Hover and keyboard highlight of rows, menu items and options: the same tint as the
+       ghost button's hover. */
+    --color-surface-hover: var(--color-surface-secondary);
 
     --color-card: #ffffff;
+    /* Light halves of card-primary-dark and card-secondary-dark, as most components pair them. */
+    --color-card-primary: var(--color-card);
+    --color-card-secondary: var(--color-surface-secondary);
     --color-card-hover: #f8fafc;
     --color-card-border: #e2e8f0;
 
@@ -37,6 +43,7 @@
 
     --color-border: #e2e8f0;
     --color-border-secondary: #cbd5e1;
+    --color-border-hover: var(--color-border-secondary);
 
     --color-success: #05df72;
     --color-warning: #f59e0b;
@@ -58,6 +65,7 @@
     --color-input-bg-dark: #101827;
     --color-surface-secondary-dark: #ffffff08;
     --color-surface-tertiary-dark: #334155;
+    --color-surface-hover-dark: var(--color-surface-secondary-dark);
 
     --color-card-dark: #1e293b;
     --color-card-primary-dark: #ffffff08;
@@ -66,12 +74,18 @@
     --color-card-hover-dark: #334155;
     --color-card-border-dark: #232f43;
 
+    /* `primary` already turns lighter in dark mode (`.dark` sets `--primary`), so the dark
+       half of a `text-primary dark:text-primary-dark` pair is the same colour. */
+    --color-primary-dark: var(--color-primary);
+
     --color-text-dark: #e2e8f0;
     --color-text-secondary-dark: #9ca3af;
     --color-text-muted-dark: #6b7280;
 
     --color-border-dark: #ffffff17;
     --color-border-secondary-dark: #ffffff17;
+    /* White at 20%, the hover border of most dark cards. */
+    --color-border-hover-dark: #ffffff33;
 
     /* Button colors */
     --color-button-primary: #000000;
@@ -116,8 +130,9 @@
 }
 
 /* The darker light-mode text tones above would be too dark on the dark surfaces, where the
-   bright ones read well: dark mode keeps them. */
+   bright ones read well: dark mode keeps them. The secondary grey was 2.4 to 2.8:1 there. */
 .dark {
+    --color-text-secondary: var(--color-text-secondary-dark);
     --color-text-muted: #94a3b8;
     --text-color-success: var(--color-success);
     --text-color-danger: var(--color-danger);
@@ -153,6 +168,17 @@ html {
 body {
     max-width: 100vw;
     overflow-x: hidden;
+}
+
+/* The empty page, the scroll bars and the fields a browser draws itself follow the theme. */
+.dark {
+    color-scheme: dark;
+}
+
+/* A page inside a frame keeps its own colours: with another scheme than the page around it, a
+   frame gets a white background. */
+.dark iframe {
+    color-scheme: normal;
 }
 
 /* Custom select dropdown animation */
@@ -563,6 +589,36 @@ select:-webkit-autofill:focus {
     body {
         @apply bg-background text-foreground;
     }
+    /* A command, an address, a schedule or a block of data reads from the left in every language.
+       A <pre> that shows what a person or an Agent wrote says dir="auto". */
+    code,
+    kbd,
+    pre:not([dir]) {
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+    /* A browser centres the heading of a column while its row has no side, and "start" counts
+       as none. */
+    .text-start th {
+        text-align: inherit;
+    }
+    /* A name chooses its reading order, so it is cut at its end, and stays on the side of the
+       text around it. A <pre> and a field stand on the side of their own language. */
+    [dir='auto']:not(pre, input, textarea),
+    .truncate[dir] {
+        text-align: -webkit-match-parent;
+        text-align: match-parent;
+    }
+    /* In a Markdown text every paragraph chooses its reading order. The sides of the page stay,
+       so the marker of a list does not leave its place. */
+    .prose :is(p, li, h1, h2, h3, h4, h5, h6) {
+        unicode-bidi: plaintext;
+    }
+    /* The README of a plugin may centre a heading with the attribute align. */
+    .prose :is(p, li, h1, h2, h3, h4, h5, h6):not([align]) {
+        text-align: -webkit-match-parent;
+        text-align: match-parent;
+    }
 }
 
 /* ─── GenerationProgress ──────────────────────────────────────────────────── */
@@ -694,6 +750,9 @@ select:-webkit-autofill:focus {
     background: linear-gradient(90deg, transparent 0%, var(--gp-bar-shimmer) 50%, transparent 100%);
     animation: gp-shimmer 2.4s ease-in-out infinite;
 }
+[dir='rtl'] .gp-shimmer {
+    animation-direction: reverse;
+}
 
 /* Entrance animation for progress sections */
 .gp-enter {
@@ -795,6 +854,23 @@ select:-webkit-autofill:focus {
     100% {
         transform: translateX(400%);
     }
+}
+
+/* ─── Charts in a right-to-left page ───────────────────────────────────────────
+   A chart is drawn from left to right in every language and places its texts by their
+   left or right edge. SVG calls these edges `start` and `end`, and a right-to-left page
+   swaps them, so the numbers beside a chart covered its first bars. */
+[dir='rtl'] .recharts-text[text-anchor='end'] {
+    text-anchor: start;
+}
+
+[dir='rtl'] .recharts-text[text-anchor='start'] {
+    text-anchor: end;
+}
+
+/* The chart sets the gap between a legend's square and its name inline, on the right. */
+[dir='rtl'] .recharts-legend-item .recharts-surface {
+    margin-inline: 0 4px !important;
 }
 
 /* ─── Meeting detail (`/meetings/[id]`) — summary generation ──────────────────
@@ -914,6 +990,10 @@ select:-webkit-autofill:focus {
     height: 0;
     pointer-events: none;
     color: var(--color-text-muted);
+}
+
+[dir='rtl'] .ew-markdown-field-rich .tiptap p.is-editor-empty:first-child::before {
+    float: right;
 }
 
 /* Its tables (`markdown-table.ts`): a wide one scrolls inside the field, and a

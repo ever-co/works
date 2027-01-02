@@ -20,11 +20,11 @@ installs), see the [Skills API](/api/skills).
 
 :::note Where to find it
 Skills have no sidebar entry of their own — nobody browses Skills without an
-Agent in mind — so the catalog renders as the **Skills** block at the bottom
-of **Sidebar → Teams → Agents tab** (anchor `/agents#skills`). Its tabs
+Agent in mind — so the catalog is the **Skills** sub-tab of
+**Sidebar → Teams → Agents tab** (`/agents/skills`), beside **Agents** and **Activity**. Its tabs
 (**Installed / Available / Custom**), search, **Browse templates** and **New
-skill** are unchanged. The old `/skills` link still works: it redirects to
-that block and carries your filters across. Skill detail pages
+Skill** are unchanged. The old `/skills` link and the `/agents#skills` anchor still work: both redirect to
+that sub-tab, and `/skills` carries your filters across. Skill detail pages
 (`/skills/:id`), `/skills/new` and `/skills/templates` are unchanged, as is
 the per-Agent **Skills** tab on an Agent's detail page.
 :::
@@ -120,6 +120,16 @@ license and source attributed:
   installed versions against the catalog and reports the Skills whose
   version changed.
 
+### Updating an installed Skill
+
+When the catalog has a newer version of a Skill you installed, its card shows
+**Update available** and its page offers the update. Nothing changes until you
+confirm. The new version replaces the title, the description, the header fields
+and the instructions; what the Skill is attached to, its command, its files and
+its switch stay. If you changed the Skill after you installed it, the
+confirmation says that your changes will be replaced. For a Skill installed
+before this was recorded, it says so in case you did.
+
 ### `autoEnable`
 
 The plugin's `package.json` declares it under an `everworks.plugin`
@@ -198,8 +208,8 @@ The pack covers seven of the pipeline's eight stages. There is deliberately
 [Campaigns](./campaigns.md) for how the gate and its approvals work.
 :::
 
-Where to find them: the same **Skills** block at the bottom of **Sidebar →
-Teams → Agents** (`/agents#skills`) as every other Skill — same tabs, same
+Where to find them: the same **Skills** sub-tab of **Sidebar →
+Teams → Agents** (`/agents/skills`) as every other Skill — same tabs, same
 search, same install and attach path — and on an Agent's own **Skills** tab.
 The prebuilt go-to-market Agent templates already name these slugs as their
 suggested Skills.
@@ -211,14 +221,16 @@ manifest. The schema (`ever-works/agents` →
 `schema/skills.schema.json`) has two required arrays, `required` and
 `recommended`, each a list of `{ slug, why }` entries:
 
-- **`required`** — Skills the Create-Agent wizard **auto-attaches and
-  locks**. The user can remove them, but the wizard warns.
-- **`recommended`** — Skills the wizard **pre-checks** but leaves the user
-  free to deselect.
+- **`required`**: Skills the Agent needs to work at all.
+- **`recommended`**: Skills that help but are optional.
+
+The Create-Agent wizard does not read `skills.yml` yet: picking a template
+fills in only the name and title. Attach the Skills on the Agent's
+**Skills** tab after you create it.
 
 Each entry needs a `slug` (kebab-case, resolved against the
-`ever-works/skills` catalog) and a `why` (8–200 chars, shown as a tooltip
-in the wizard). A real example (`templates/starter-coder/skills.yml`):
+`ever-works/skills` catalog) and a `why` (8–200 chars, a short reason
+for the Skill). A real example (`templates/starter-coder/skills.yml`):
 
 ```yaml
 required:
@@ -239,6 +251,80 @@ A `skills.yml` slug that doesn't (yet) resolve against the catalog is
 description). This keeps templates forward-compatible with Skills that
 haven't landed in the catalog.
 :::
+
+## Repairing a Skill that is not ready
+
+A Skill that no run can use says why, on its card and on its page. The repair
+is offered right there:
+
+- **Not reaching any agent**: "Fix it here" lets you choose what it is attached
+  to. When everything it is attached to is switched off, you see the list and
+  switch it back on.
+- **Missing requirements** or **Blocked by your access rules**: "Fix it here"
+  lists what is missing, each with a link to the row where it is set. A
+  credential only an operator can set keeps its name and says so.
+- **Switched off**, **Not checked yet** and **Couldn't check** are repaired by
+  the one button in the badge.
+
+"Ask an Agent to fix this" hands the repair over. The Agent you choose gets one
+private Task that lists exactly what is missing, and starts on it. Until that
+Task is done or cancelled the Skill shows "Repair in progress" with a link to
+it, and nobody can open a second one. When the Task is finished, the Skill is
+checked again within two hours, or at once with "Re-check".
+
+## Saving a finished run as a Skill
+
+A run that went well can become a Skill, so the next run repeats it. The
+text is drafted from what the run did, and **no run uses it before a
+person has read and accepted it**.
+
+1. Open the run under **Agents → Activity** and choose **Save this as a
+   Skill**. A form asks what to attach it to, and takes an optional title and
+   one thing to stress.
+2. The draft is written in the background, in about a minute. The run page
+   then shows **View the Skill from this run**.
+3. The Skill's page says **Needs your review**. Read the text, correct it, then
+   choose **Accept** or **Discard**. When nothing uses the Skill yet, the page
+   offers to attach it in the same step.
+
+Good to know:
+
+- Only a run that finished cleanly can be saved, and only by the person it
+  belongs to. One run gives one Skill: asking again answers with the same one.
+- The draft is attached to the Agent of the run unless you name something
+  else.
+- What the run saw is treated as untrusted text. Secrets, e-mail addresses,
+  phone numbers and similar personal data are taken out before the text is
+  drafted, and the draft is checked again before it is stored.
+- When a run holds nothing worth repeating, no Skill is kept.
+- An account export marks a Skill nobody has accepted yet, and an import
+  brings it back as one that still waits.
+
+The routes are on the [Skills API](/api/skills) page.
+
+## Skills of a Work
+
+The **Skills** tab of a Work, between the Worker and the Plugins, shows the
+Skills the Work follows. Its owner attaches a Skill from the library there and
+decides what each one is used for:
+
+- **Generation**: the runs the owner starts or schedules follow the Skill when
+  they write the content of the Work. It is on when you attach a Skill in this
+  tab, and is not offered for a Work whose content is not generated.
+- **Agents of this Work**: the Agents that belong to the Work follow the Skill
+  in their runs.
+
+A Skill that is switched off or waits for your review stays in the list with a
+note, because no run uses it. Skills attached to your whole account reach the
+Work too and are listed below; open one to detach it.
+
+A Skill's own page has the same choice in its **Bindings** section. For a Work
+and for the whole workspace, the box **Also use it when content is written**
+switches the Skill on for generation, while you attach it or later. A Skill
+whose text is longer than about 16,000 characters does not fit into a
+generation run and is left out; the box says so. A Skill can be attached to the
+same place only once. Where an older account has it twice, **Remove one** takes
+the second one away.
 
 ## Related pages
 

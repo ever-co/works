@@ -47,8 +47,8 @@ describe('Work training rights', () => {
         const registry = new TrainingRegistry(env);
         expect(registry.policy(work)).toEqual(plan);
         expect(registry.policy({ ...work, userId: 'other' })).toBeUndefined();
-        expect(registry.authorized('w', 'Bearer ' + token)).toBe(true);
-        expect(registry.authorized('other', 'Bearer ' + token)).toBe(false);
+        expect(registry.authorized(work, 'Bearer ' + token)).toBe(true);
+        expect(registry.authorized({ ...work, id: 'other' }, 'Bearer ' + token)).toBe(false);
         for (const settings of [
             { WORK_SI_TRAINING_ENABLED: 'false' },
             { WORK_SI_ENABLED: 'false' },
@@ -58,7 +58,7 @@ describe('Work training rights', () => {
         ]) {
             const invalid = new TrainingRegistry({ ...env, ...settings });
             expect(invalid.policy(work)).toBeUndefined();
-            expect(invalid.authorized('w', 'Bearer ' + token)).toBe(false);
+            expect(invalid.authorized(work, 'Bearer ' + token)).toBe(false);
         }
     });
     it('rejects expired or incomplete grants, duplicated sources and arbitrary environment names', () => {

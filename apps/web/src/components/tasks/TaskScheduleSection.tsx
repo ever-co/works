@@ -3,12 +3,17 @@
 import { useRouter } from '@/i18n/navigation';
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { CalendarClock, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import type { Task } from '@/lib/api/tasks';
 import { scheduleTaskAction, unscheduleTaskAction } from '@/app/actions/tasks';
 import { TaskRecurringSection } from './TaskRecurringSection';
+import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { dateTimeInputOf, instantOfInput } from '@/lib/zoned-input';
 
 /**
  * Tasks upgrades — the Task-detail Schedule section.
@@ -32,18 +37,14 @@ import { TaskRecurringSection } from './TaskRecurringSection';
 
 type ScheduleMode = 'once' | 'scheduled' | 'recurring';
 
-/** `<input type="datetime-local">` wants `YYYY-MM-DDTHH:mm` in LOCAL time. */
-function toLocalInputValue(iso: string | null | undefined): string {
-    if (!iso) return '';
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return '';
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
-        date.getHours(),
-    )}:${pad(date.getMinutes())}`;
-}
-
-export function TaskScheduleSection({ task }: { task: Task }) {
+export function TaskScheduleSection({
+    task,
+    canEdit = false,
+}: {
+    task: Task;
+    /** Only the owner of the Task may pause and resume its repetition. */
+    canEdit?: boolean;
+}) {
     const t = useTranslations('dashboard.tasksPage.schedule');
     const initialMode: ScheduleMode = task.isRecurring
         ? 'recurring'
@@ -82,7 +83,7 @@ export function TaskScheduleSection({ task }: { task: Task }) {
                                 'px-2.5 py-1.5 text-xs font-medium rounded border transition-colors',
                                 mode === value
                                     ? 'border-primary bg-primary/10 text-primary'
-                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:hover:text-text-dark',
+                                    : 'border-border/60 dark:border-border-dark/60 text-text-secondary hover:text-text dark:text-text-secondary-dark dark:hover:text-text-dark',
                             )}
                         >
                             {MODE_LABEL[value]}
@@ -101,13 +102,14 @@ export function TaskScheduleSection({ task }: { task: Task }) {
 
             {/* The recurring cadence keeps its own panel — the mode radio
                 only decides whether it is on screen. */}
-            {mode === 'recurring' && <TaskRecurringSection task={task} />}
+            {mode === 'recurring' && <TaskRecurringSection task={task} canEdit={canEdit} />}
         </div>
     );
 }
 
 function RunOncePanel({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.schedule');
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
@@ -120,7 +122,7 @@ function RunOncePanel({ task }: { task: Task }) {
                     await unscheduleTaskAction(task.id);
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('unscheduleError'));
+                    setError(readableErrorMessage(err, t('unscheduleError')));
                 }
             })();
         });
@@ -135,7 +137,7 @@ function RunOncePanel({ task }: { task: Task }) {
                 <div className="space-y-1">
                     <p className="text-[11px] text-warning">
                         {t('stillScheduled', {
-                            at: new Date(task.scheduledAt).toLocaleString(),
+                            at: dateTimeText(task.scheduledAt),
                         })}
                     </p>
                     <Button
@@ -162,8 +164,12 @@ function RunOncePanel({ task }: { task: Task }) {
 
 function ScheduledPanel({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.schedule');
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
-    const [runAt, setRunAt] = useState(toLocalInputValue(task.scheduledAt));
+    const timeZone = usePageTimeZone();
+    // What was typed; until then the field follows the Task and the zone of the page.
+    const [typedRunAt, setRunAt] = useState<string | null>(null);
+    const runAt = typedRunAt ?? dateTimeInputOf(task.scheduledAt, timeZone);
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
 
@@ -176,8 +182,8 @@ function ScheduledPanel({ task }: { task: Task }) {
     }
 
     const handleSave = () => {
-        const parsed = runAt ? new Date(runAt) : null;
-        if (!parsed || Number.isNaN(parsed.getTime())) {
+        const parsed = instantOfInput(runAt, timeZone);
+        if (!parsed) {
             setError(t('errorInvalidDate'));
             return;
         }
@@ -192,7 +198,7 @@ function ScheduledPanel({ task }: { task: Task }) {
                     await scheduleTaskAction(task.id, parsed.toISOString());
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('scheduleError'));
+                    setError(readableErrorMessage(err, t('scheduleError')));
                 }
             })();
         });
@@ -207,7 +213,7 @@ function ScheduledPanel({ task }: { task: Task }) {
                     setRunAt('');
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('unscheduleError'));
+                    setError(readableErrorMessage(err, t('unscheduleError')));
                 }
             })();
         });
@@ -215,6 +221,7 @@ function ScheduledPanel({ task }: { task: Task }) {
 
     return (
         <div className="space-y-2">
+            <AccountRequiredNote action="schedule" />
             <p className="text-xs text-text-muted dark:text-text-muted-dark">
                 {t('scheduledHint')}
             </p>
@@ -233,8 +240,8 @@ function ScheduledPanel({ task }: { task: Task }) {
             {task.scheduledAt && (
                 <p className="text-[11px] text-text-secondary dark:text-text-secondary-dark">
                     {task.scheduleClaimedAt
-                        ? t('firedAt', { at: new Date(task.scheduleClaimedAt).toLocaleString() })
-                        : t('armedFor', { at: new Date(task.scheduledAt).toLocaleString() })}
+                        ? t('firedAt', { at: dateTimeText(task.scheduleClaimedAt) })
+                        : t('armedFor', { at: dateTimeText(task.scheduledAt) })}
                 </p>
             )}
             <div className="flex items-center gap-2">

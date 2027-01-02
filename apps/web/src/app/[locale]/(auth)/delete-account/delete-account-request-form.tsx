@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { ROUTES } from '@/lib/constants';
 import { accountDeletionClient } from '@/lib/account-deletion-client';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
 
 /**
  * Step 1 of the email-link deletion: ask for the address. The answer is the
@@ -17,6 +18,7 @@ export function DeleteAccountRequestForm() {
     const t = useTranslations('auth.deleteAccount.request');
     const [isPending, startTransition] = useTransition();
     const [email, setEmail] = useState('');
+    const formRef = useEarlyInput((textOf) => setEmail(textOf('email')));
     const [error, setError] = useState('');
     const [sentTo, setSentTo] = useState<string | null>(null);
 
@@ -67,6 +69,7 @@ export function DeleteAccountRequestForm() {
         <AuthLayout title={t('title')} subtitle={t('subtitle')}>
             <ThemeToggle variant="fixed" />
             <form
+                ref={formRef}
                 onSubmit={handleSubmit}
                 className="space-y-6"
                 data-testid="delete-account-request-form"
@@ -84,7 +87,7 @@ export function DeleteAccountRequestForm() {
                     <p className="font-medium text-text dark:text-text-dark">
                         {t('whatHappensTitle')}
                     </p>
-                    <ul className="list-disc pl-5 space-y-1">
+                    <ul className="list-disc ps-5 space-y-1">
                         <li>{t('whatHappens.0')}</li>
                         <li>{t('whatHappens.1')}</li>
                         <li>{t('whatHappens.2')}</li>
@@ -109,6 +112,7 @@ export function DeleteAccountRequestForm() {
                     disabled={isPending || !email}
                     loading={isPending}
                     fullWidth
+                    className="h-auto min-h-9 whitespace-normal py-2"
                 >
                     {isPending ? t('form.submitting') : t('form.submit')}
                 </Button>

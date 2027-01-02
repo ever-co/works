@@ -10,19 +10,21 @@ description: The Desktop tab of a Fleet computer — watch the machine's whole d
 A computer's page in the [Fleet hub](./fleet-hub.md) has a **Desktop** tab: the machine's **whole desktop**, live —
 what a person sitting at its keyboard sees, one display at a time — and, when the machine's owner allows it, **control**
 of its mouse and keyboard from your browser. An Agent's **browser** on the same computer is still shown where it always
-was (Agent → Computer); the Desktop tab is the machine itself.
+was (Agent → Computer); the Desktop tab is the machine itself. The **Desktop** button in the computer's header opens the
+same tab. It is disabled while the computer was not started for live viewing, while its kind cannot show a desktop yet,
+and for a person who may not see the screen; its hint gives the reason.
 
 The tab needs:
 
 - the deployment switched it on — `FLEET_DESKTOP_ENABLED=true` (with the hub and the [node link](./fleet-node-link.md),
-  `FLEET_NODE_LINK_ENABLED`); off, the tab is not offered and its routes answer 404. **It is off by default.**
+  `FLEET_NODE_LINK_ENABLED`); off, the tab says it is switched off on this deployment and its routes answer 404. **It is off by default.**
 - the computer started for live viewing: `ever-works-node start --attend`;
 - you are in the computer's **desktop** audience — its owner, or the Organization members its owner allowed
   ("organization members: desktop");
 - the native **screen helper** installed **and approved on the machine** (below).
 
 When something is missing the tab names the one thing in the way and the command or setting that fixes it — for
-example _"The screen helper is not installed on build-01 — run `ever-works-node helper install`"_.
+example _"build-01 cannot show its desktop yet. The screen helper is not installed on it. Run this on build-01:"_, with `ever-works-node helper install` ready to copy.
 
 ## The screen helper
 
@@ -144,7 +146,7 @@ the retention sweep deletes them.
 ## Turning it on
 
 `FLEET_DESKTOP_ENABLED=true` on the API and web (default off). The helper is not part of the default build: it is a
-native program built by its own workflow (`Screen Helper`, run by hand) and published with the node release that
+native program built by its own workflow (`Screen Helper`, which runs on pull requests that change the helper and on demand) and published with the node release that
 names its fingerprints. Until then, build it from `apps/node/native/ever-works-screen/` and approve it with
 `ever-works-node helper admit --path <file> --allow-unpublished`.
 

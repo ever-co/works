@@ -41,7 +41,7 @@ The `campaign` kind is declared in the shared capability registry (`packages/con
 
 `Conversions` is provider-backed: it reads `not_configured` until an analytics provider is connected to the Work. The other three tiles are computed by the platform and work immediately.
 
-A campaign Work is also **never minted by the ordinary create path**. It is deliberately absent from `USER_SELECTABLE_WORK_KINDS`, so `POST /api/works` with `kind: "campaign"` is normalised to `default`. Campaign activation is the only door. See [Work Kinds & Capabilities](./work-kinds.md) for the full kind matrix.
+A campaign Work is also **never minted by the ordinary create path**. It is deliberately absent from `USER_SELECTABLE_WORK_KINDS`, so `POST /api/works` with `kind: "campaign"` is refused with a `400`. Campaign activation is the only door. See [Work Kinds & Capabilities](./work-kinds.md) for the full kind matrix.
 
 ## Before you start: enable the pipeline
 
@@ -66,6 +66,8 @@ Activation still succeeds — you get the Work, the Goal, the Agents and the Tas
 5. Optionally list **Channels**, comma-separated (e.g. `email, linkedin, newsletter`). They are trimmed to 40 characters each, de-duplicated case-insensitively, and capped at 10. They are recorded as labels on the seeded Tasks.
 6. Click **Start campaign**. The panel above the button (_"What this provisions"_) lists exactly what you are about to get.
 7. You land on the new Work at `/works/:id`, with a success toast. If the pipeline could not be pinned, a second warning toast says so.
+
+If the connection is lost while the campaign starts, the form stays open with everything you typed. The start may still have reached the server, so look under **Works** for the campaign before you click **Start campaign** again.
 
 The same flow is available to any API client — see [Starting a campaign over the API](#starting-a-campaign-over-the-api) below.
 
@@ -123,7 +125,7 @@ Because the campaign selects agents by the pipeline they declare, adding a new g
 
 ## The go-to-market Skills
 
-Sixteen first-party Skills back those templates. They are typed definitions in `@ever-works/contracts`, projected into ordinary catalog entries by the first-party skills provider — so they install, render and attach through exactly the same path as a `SKILL.md` from the public catalog repo, and a published Skill with the same slug wins over the built-in one. Browse them in the **Skills** block at the bottom of **Teams → Agents** (`/agents#skills`); see [Skills Catalog](./skills-catalog.md).
+Sixteen first-party Skills back those templates. They are typed definitions in `@ever-works/contracts`, projected into ordinary catalog entries by the first-party skills provider — so they install, render and attach through exactly the same path as a `SKILL.md` from the public catalog repo, and a published Skill with the same slug wins over the built-in one. Browse them on the **Skills** tab of the Agents hub (`/agents/skills`); see [Skills Catalog](./skills-catalog.md).
 
 | Stage       | Skill                    | Slug                       | What it produces                                                                                 |
 | ----------- | ------------------------ | -------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -210,14 +212,31 @@ Activation creates one [Goal](./goals.md) from your objective, and it is an ordi
 | ------------ | ------------------------------------------------------------------------------------ |
 | Title        | `"<campaign name> — <objective>"`, truncated to 200 characters                       |
 | Description  | `Campaign objective: <objective>`, plus a `Channels:` line when you listed any       |
-| Provider     | `work-metrics`, with `params: { workId }` so it reads this campaign's own numbers    |
+| Provider     | `work-metrics`, the platform's own numbers of one Work, with `params: { workId }`    |
 | Metric       | `conversions` by default; the API also accepts `agents`, `open-tasks`, `days-active` |
 | Direction    | _At least_ (`gte`)                                                                   |
 | Target value | Your target, or `10`                                                                 |
 | Unit         | Your unit, or `conversions`                                                          |
 | Window       | Monthly, unless the API caller sends another window                                  |
 
-**Nothing is evaluated until you activate it.** Open the Goal from `/goals` and press **Activate**; an active Goal then offers **Evaluate now** and **Pause**. Note that `conversions` is provider-backed — it reports `not_configured` until an analytics provider is connected to the Work — which is precisely why the Goal starts in draft rather than reporting a misleading zero.
+**Nothing is evaluated until you activate it.** Open the Goal from `/goals` and press **Activate**; an active Goal then offers **Evaluate now** and **Pause**. Campaign Goals created before `work-metrics` could be read work the same way: activate the one you have, there is nothing to create again.
+
+The Goal reads only the Work your campaign was created with, and only while you can open that Work.
+
+| Metric        | What is counted                                                                                       | Window                         |
+| ------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `agents`      | Agents made for the Work or lent to it, without archived ones                                         | Any: always the current number |
+| `open-tasks`  | Tasks on the Work's board that are neither done nor cancelled                                         | Any: always the current number |
+| `days-active` | Whole days since the Work was created                                                                 | Any: always the current number |
+| `conversions` | The number the analytics plugin of the Work gives for `conversions`. The platform doesn't count these | The windows of that plugin     |
+
+To measure conversions, open the Work's **Plugins** page, enable one of these and fill in its settings:
+
+- `google-analytics-metrics`: key events of your property, daily, weekly or monthly.
+- `posthog-metrics`: the event you name in the **Conversion event** setting, daily, weekly or monthly. On EU Cloud or a self-hosted PostHog, fill in **PostHog API host** in your own plugin settings, next to the key. A host set on the Work is used only when the Work has its own key.
+- `custom-http-metrics`: an endpoint of your own whose metric id is `conversions`. It answers with a point-in-time number, so it fits a Goal that uses the _Point in time_ window.
+
+Until one of them is enabled on the Work, the Goal's page says **Connect analytics to measure conversions**, **Evaluate now** says the same, and no sample is recorded. The page also says when the plugin can't count the Goal's window, and when the Work was deleted or is closed to you.
 
 An unsupported metric id is rejected at activation with a `400` naming the allowed set, and a target value that is not a positive number is rejected the same way.
 
@@ -250,7 +269,7 @@ curl -s -X POST https://api.ever.works/api/works/from-campaign-template \
 | ----------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`      | yes      | 1–100 characters                                                                                                                       |
 | `objective` | yes      | 1–500 characters                                                                                                                       |
-| `slug`      | no       | Lowercase letters, digits and hyphens; derived from `name` and de-duplicated when omitted                                              |
+| `slug`      | no       | Lowercase letters, digits and hyphens, up to 92 characters; derived from `name`, shortened and de-duplicated when omitted              |
 | `target`    | no       | `metricId` from the campaign metric set, positive `value`, `unit` ≤ 32 chars, `window` one of `day`, `week`, `month`, `total`, `point` |
 | `channels`  | no       | Up to 10 strings, each ≤ 40 characters                                                                                                 |
 

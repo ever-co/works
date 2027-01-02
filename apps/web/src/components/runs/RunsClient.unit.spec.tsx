@@ -7,11 +7,16 @@ import { RunsClient } from './RunsClient';
 import { formatWindowLabel } from './RunsCalendarBar';
 import { buildRunsSearch, requestedRunWindow, RUNS_GRANULARITY_STORAGE_KEY } from './runs.shared';
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
-        vars ? `${key}:${JSON.stringify(vars)}` : key,
-    useLocale: () => 'en-US',
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en-US' });
+    return {
+        useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
+            vars ? `${key}:${JSON.stringify(vars)}` : key,
+        useLocale: () => 'en-US',
+        useFormatter: () => format,
+    };
+});
 
 const replace = vi.fn();
 vi.mock('@/i18n/navigation', () => ({
@@ -215,6 +220,34 @@ describe('RunsClient', () => {
         });
         expect(getRunStatsAction.mock.calls[0][0]).toMatchObject({ granularity: 'week' });
         expect(addressBar()).toBe('/runs?g=week&d=2026-09-08');
+    });
+
+    it('shows the last 30 days, stays there on the arrow keys, and leaves them with Today', async () => {
+        renderClient();
+
+        fireEvent.click(screen.getByTestId('runs-last-days-30'));
+        fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
+
+        await waitFor(() => expect(getRunsAction).toHaveBeenCalledTimes(1));
+        expect(getRunsAction.mock.calls[0][0]).toMatchObject({ windowDays: 30, date: undefined });
+        expect(getRunStatsAction.mock.calls[0][0]).toMatchObject({ windowDays: 30 });
+        expect(addressBar()).toBe('/runs?g=day&days=30');
+
+        fireEvent.click(screen.getByTestId('runs-today'));
+
+        expect(addressBar()).toBe('/runs?g=day');
+    });
+
+    it('keeps the runs that used the chosen tool', async () => {
+        renderClient();
+
+        fireEvent.change(screen.getByTestId('runs-filter-tool'), {
+            target: { value: 'search.query' },
+        });
+
+        await waitFor(() => expect(getRunsAction).toHaveBeenCalled());
+        expect(getRunsAction.mock.calls[0][0]).toMatchObject({ filters: { tool: 'search.query' } });
+        expect(addressBar()).toBe('/runs?g=day&d=2026-09-08&tool=search.query');
     });
 
     // The e2e "keyboard shortcuts move the window and the URL follows" failed
@@ -487,6 +520,25 @@ describe('RunsClient', () => {
         expect(addressBar()).toBe('/runs?g=day&d=2026-09-08&status=failed');
     });
 
+    it('names the reason below a failed run, and filters the list and the rail by it', async () => {
+        const rows = [
+            row(RUN_A, { status: 'failed', failureCode: 'timeout' }),
+            row(RUN_B, { status: 'failed', failureCode: 'unknown' }),
+        ];
+        renderClient({ initialPage: page({ rows }) });
+        const labels = screen.getAllByTestId('run-failure-label');
+        expect(labels.map((label) => label.textContent)).toEqual(['timeout']);
+
+        fireEvent.change(screen.getByTestId('runs-filter-reason'), {
+            target: { value: 'timeout' },
+        });
+
+        await waitFor(() => expect(getRunsAction).toHaveBeenCalled());
+        expect(getRunsAction.mock.calls[0][0].filters).toEqual({ failureCodes: ['timeout'] });
+        expect(getRunStatsAction.mock.calls[0][0].filters).toEqual({ failureCodes: ['timeout'] });
+        expect(addressBar()).toContain('reason=timeout');
+    });
+
     it('keeps the rail when the list fails, and offers a retry', () => {
         renderClient({ initialPage: null });
 
@@ -540,6 +592,24 @@ describe('RunsClient', () => {
 
         await waitFor(() => expect(screen.getAllByTestId('runs-row')).toHaveLength(3));
         expect(getRunsAction.mock.calls[0][0]).toMatchObject({ cursor: '1789290000000_x' });
+    });
+
+    it('downloads the window and filters of the moment, not the ones it was opened with', async () => {
+        const fetchMock = vi.fn(async () => Response.json({}, { status: 400 }));
+        vi.stubGlobal('fetch', fetchMock);
+        renderClient();
+
+        fireEvent.change(screen.getByTestId('runs-filter-outcome'), {
+            target: { value: 'failed' },
+        });
+        await userEvent.click(screen.getByTestId('runs-granularity-month'));
+        await userEvent.click(screen.getByTestId('runs-export-csv'));
+        vi.unstubAllGlobals();
+
+        expect(fetchMock).toHaveBeenCalledWith(
+            '/api/runs/export?granularity=month&date=2026-09-08&timezone=UTC&status=failed',
+            expect.anything(),
+        );
     });
 
     it('refreshes every 5 seconds only while the window includes now and a run is open', async () => {

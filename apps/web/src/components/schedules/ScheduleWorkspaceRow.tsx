@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useMounted } from '@/lib/hooks/use-mounted';
@@ -8,8 +9,11 @@ import type { ScheduleEntry, ScheduleSourceType } from '@/lib/api/schedules';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
 import { SOURCE_META, STATUS_STYLES } from './SchedulesList';
 import { ScheduleCountdown } from './ScheduleCountdown';
+import { ScheduleFailureNote } from './ScheduleFailureNote';
 import { ScheduleHealthBadge } from './ScheduleHealthBadge';
 import { ScheduleRowMenu } from './ScheduleRowMenu';
+import { keepsFailing } from './schedule-failures';
+import { useCadenceText } from './use-cadence-text';
 
 /** Sources that record when they last fired; the others never populate it. */
 const TRACKS_LAST_RUN: ReadonlySet<ScheduleSourceType> = new Set([
@@ -44,16 +48,20 @@ export function ScheduleWorkspaceRow({
 }) {
     const t = useTranslations('dashboard.schedules');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const mounted = useMounted();
+    const cadenceText = useCadenceText();
     const meta = SOURCE_META[schedule.sourceType];
     const Icon = meta.icon;
     const statusStyle = STATUS_STYLES[schedule.status] ?? STATUS_STYLES.disabled;
 
     const localTime =
         mounted && schedule.nextRunAt && schedule.cadenceRaw
-            ? new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(
-                  new Date(schedule.nextRunAt),
-              )
+            ? new Intl.DateTimeFormat(locale, {
+                  timeZone,
+                  hour: '2-digit',
+                  minute: '2-digit',
+              }).format(new Date(schedule.nextRunAt))
             : null;
 
     return (
@@ -72,8 +80,10 @@ export function ScheduleWorkspaceRow({
                         href={schedule.ownerLink}
                         className="group inline-flex max-w-full items-center gap-1 text-sm font-medium text-text hover:text-primary dark:text-text-dark"
                     >
-                        <span className="truncate">{schedule.ownerName}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                        <span dir="auto" className="truncate">
+                            {schedule.ownerName}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 rtl:-scale-x-100" />
                     </Link>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
                         {t(`sourceTypes.${meta.labelKey}`)}
@@ -85,17 +95,17 @@ export function ScheduleWorkspaceRow({
                 role="cell"
                 className="truncate text-sm text-text-secondary dark:text-text-secondary-dark"
             >
-                <span className="mr-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
+                <span className="me-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.agent')}:
                 </span>
-                {schedule.agentName ?? t('agentNone')}
+                <bdi>{schedule.agentName ?? t('agentNone')}</bdi>
             </div>
 
             <div role="cell" className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                <span className="mr-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
+                <span className="me-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.cadence')}:
                 </span>
-                {schedule.cadenceHuman || schedule.cadenceRaw || '—'}
+                {cadenceText(schedule)}
                 {localTime && (
                     <p className="text-[11px] text-text-muted dark:text-text-muted-dark">
                         {t('timezoneNote', { local: localTime })}
@@ -104,7 +114,7 @@ export function ScheduleWorkspaceRow({
             </div>
 
             <div role="cell" className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                <span className="mr-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
+                <span className="me-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.next')}:
                 </span>
                 {schedule.nextRunAt ? (
@@ -122,7 +132,7 @@ export function ScheduleWorkspaceRow({
             </div>
 
             <div role="cell" className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                <span className="mr-1 text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
+                <span className="me-1 text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.last')}:
                 </span>
                 {schedule.lastRunAt && schedule.lastRunStatus === 'skipped' ? (
@@ -155,7 +165,10 @@ export function ScheduleWorkspaceRow({
             </div>
 
             <div role="cell">
-                <ScheduleHealthBadge health={schedule.health} />
+                <ScheduleHealthBadge
+                    health={schedule.health}
+                    isFailing={keepsFailing(schedule.failures)}
+                />
             </div>
 
             <div role="cell">
@@ -169,6 +182,8 @@ export function ScheduleWorkspaceRow({
             <div role="cell" className="justify-self-end">
                 <ScheduleRowMenu schedule={schedule} onChanged={onChanged} />
             </div>
+
+            <ScheduleFailureNote schedule={schedule} onChanged={onChanged} />
         </div>
     );
 }

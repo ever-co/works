@@ -82,6 +82,10 @@ export type {
     ProviderCategoryKey,
     ProviderSelectionState,
     SelectableProviderCategory,
+    BulkItemsChange,
+    BulkItemsAnswer,
+    BulkItemsFailure,
+    ScheduledRunSkipReason,
 } from './items-generator';
 
 export type {
@@ -98,6 +102,7 @@ export type {
 export type {
     // From types.ts
     MessageResponse,
+    TaxonomyEntryInput,
     Category,
     Badge,
     ItemBadges,

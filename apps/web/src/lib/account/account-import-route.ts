@@ -6,7 +6,12 @@ import type { AccountExportPayload, ConflictResolution } from '@/lib/api/account
 import { getAuthFromCookie } from '@/lib/auth';
 import { BROWSER_WORKSPACE_SCOPE_HEADER, parseWorkspaceSelector } from '@/lib/workspace-scope';
 import { accountExportPayloadSchema } from '@/app/actions/account-transfer-schemas';
-import { formatImportLimit, resolveAccountImportMaxBytes } from './account-import.shared';
+import {
+    formatImportLimit,
+    isGatewayStatus,
+    resolveAccountImportMaxBytes,
+    type AccountImportAnswer,
+} from './account-import.shared';
 
 /**
  * The account import's route handlers (`/api/account/import/{preview,apply}`).
@@ -28,8 +33,7 @@ import { formatImportLimit, resolveAccountImportMaxBytes } from './account-impor
  * at the limit instead of being buffered whole.
  */
 
-type ImportAnswer<T> =
-    { success: true; data: T; error: null } | { success: false; data: null; error: string };
+type ImportAnswer<T> = AccountImportAnswer<T>;
 
 function answer<T>(body: ImportAnswer<T>, status = 200) {
     return NextResponse.json(body, { status });
@@ -139,6 +143,14 @@ export async function handleAccountImport(request: Request, step: 'preview' | 'a
                 413,
             );
         }
+        if (step === 'apply' && cameBackWithoutAnswer(error)) {
+            return answer({
+                success: false,
+                data: null,
+                error: 'No answer from the API',
+                unanswered: true,
+            });
+        }
         return answer({
             success: false,
             data: null,
@@ -150,4 +162,16 @@ export async function handleAccountImport(request: Request, step: 'preview' | 'a
                       : 'Failed to apply import',
         });
     }
+}
+
+/**
+ * The API gave no answer: the call failed before one came (`fetch` threw, so no status), or a
+ * proxy in between gave up waiting. The import may have gone through all the same.
+ */
+function cameBackWithoutAnswer(error: unknown): boolean {
+    const status = (error as { statusCode?: unknown } | null)?.statusCode;
+    if (status === undefined) {
+        return true;
+    }
+    return isGatewayStatus(status);
 }

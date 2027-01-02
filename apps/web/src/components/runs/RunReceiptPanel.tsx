@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl';
 import { Loader2, X } from 'lucide-react';
 import type { RunReceipt } from '@ever-works/contracts';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { useDateTimeText } from '@/components/ui/show-datetime';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { getRunReceiptAction } from '@/app/actions/runs';
 import { RunOutcomeBadge, useRunTriggerLabel } from './RunOutcomeBadge';
 import { RunReceiptView } from './RunReceiptView';
@@ -31,6 +33,8 @@ export function RunReceiptPanel({
     onClose: () => void;
 }) {
     const t = useTranslations('dashboard.runsPage');
+    const dateTimeText = useDateTimeText();
+    const unitText = useDurationUnitText();
     const triggerLabel = useRunTriggerLabel();
     const [loaded, setLoaded] = useState<Loaded | null>(null);
 
@@ -57,7 +61,7 @@ export function RunReceiptPanel({
           ? ({ status: 'ready', receipt: current.receipt } as const)
           : ({ status: 'missing' } as const);
     const row = state.status === 'ready' ? state.receipt.row : null;
-    const elapsed = row ? formatRunDuration(runElapsedMs(row)) : null;
+    const elapsed = row ? formatRunDuration(runElapsedMs(row), unitText) : null;
     const started = row?.startedAt ?? row?.createdAt ?? null;
 
     return (
@@ -83,7 +87,7 @@ export function RunReceiptPanel({
                                     <>
                                         <span>·</span>
                                         <time dateTime={started} className="tabular-nums">
-                                            {new Date(started).toLocaleString(undefined, {
+                                            {dateTimeText(started, {
                                                 timeZone,
                                                 month: 'short',
                                                 day: 'numeric',

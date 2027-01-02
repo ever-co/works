@@ -11,6 +11,12 @@ import {
 import { DeleteWorkDto } from './delete-items-generator.dto';
 import { DeployWebsiteDto } from './deploy-website.dto';
 import { ExtractItemDetailsDto } from './extract-item-details.dto';
+import {
+    FillItemRelationsDto,
+    MAX_FILL_ITEM_LIMIT,
+    MAX_FILL_ITEM_SLUGS,
+    toRelationsFillSelection,
+} from './fill-item-relations.dto';
 import { RemoveItemDto } from './remove-item.dto';
 import { SubmitItemDto } from './submit-item.dto';
 import { UpdateItemDto } from './update-item.dto';
@@ -80,6 +86,54 @@ describe('items-generator/dto', () => {
         it('rejects a non-string item_slug', async () => {
             const { errors } = await validateDto(CheckItemHealthDto, { item_slug: 42 });
             expect(constraintNames(errors)).toContain('isString');
+        });
+    });
+
+    // ───────────────────────────────────────────────────────────────────
+    describe('FillItemRelationsDto', () => {
+        it('accepts an empty body: every item, missing mode', async () => {
+            const { instance, errors } = await validateDto(FillItemRelationsDto, {});
+            expect(errors).toEqual([]);
+            expect(toRelationsFillSelection(instance)).toEqual({
+                itemSlugs: undefined,
+                mode: 'missing',
+                limit: undefined,
+            });
+        });
+
+        it('accepts item slugs, a mode and a limit', async () => {
+            const plain = { item_slugs: ['flowpilot', 'task_loom-2'], mode: 'all', limit: 25 };
+            const { instance, errors } = await validateDto(FillItemRelationsDto, plain);
+            expect(errors).toEqual([]);
+            expect(toRelationsFillSelection(instance)).toEqual({
+                itemSlugs: ['flowpilot', 'task_loom-2'],
+                mode: 'all',
+                limit: 25,
+            });
+        });
+
+        it('rejects a slug that could name a path', async () => {
+            const { errors } = await validateDto(FillItemRelationsDto, {
+                item_slugs: ['../flowpilot'],
+            });
+            expect(constraintNames(errors)).toContain('matches');
+        });
+
+        it('rejects more slugs than one request may name', async () => {
+            const { errors } = await validateDto(FillItemRelationsDto, {
+                item_slugs: Array.from({ length: MAX_FILL_ITEM_SLUGS + 1 }, (_, i) => `tool-${i}`),
+            });
+            expect(constraintNames(errors)).toContain('arrayMaxSize');
+        });
+
+        it('rejects an unknown mode', async () => {
+            const { errors } = await validateDto(FillItemRelationsDto, { mode: 'everything' });
+            expect(constraintNames(errors)).toContain('isIn');
+        });
+
+        it.each([0, MAX_FILL_ITEM_LIMIT + 1, 2.5])('rejects a limit of %p', async (limit) => {
+            const { errors } = await validateDto(FillItemRelationsDto, { limit });
+            expect(constraintNames(errors).length).toBeGreaterThan(0);
         });
     });
 
@@ -200,6 +254,22 @@ describe('items-generator/dto', () => {
             expect(errors).toEqual([]);
         });
 
+        it('accepts tags, also an empty list that takes them all away', async () => {
+            for (const tags of [['Maps', 'Travel'], []]) {
+                const { errors } = await validateDto(UpdateItemDto, { item_slug: 'foo', tags });
+                expect(errors).toHaveLength(0);
+            }
+        });
+
+        it.each([
+            ['more than 50 tags', Array.from({ length: 51 }, (_, i) => `tag ${i}`)],
+            ['a tag longer than 50 characters', ['a'.repeat(51)]],
+            ['a tag that is no text', [{ name: 'Maps' }]],
+        ])('rejects %s', async (_case, tags) => {
+            const { errors } = await validateDto(UpdateItemDto, { item_slug: 'foo', tags });
+            expect(errors.map((error) => error.property)).toEqual(['tags']);
+        });
+
         it('rejects negative order values', async () => {
             const { errors } = await validateDto(UpdateItemDto, {
                 item_slug: 'foo',
@@ -316,6 +386,14 @@ describe('items-generator/dto', () => {
             expect(constraintNames(errors)).toContain('isNotEmpty');
         });
 
+        it('takes only true or false for replace_existing', async () => {
+            const on = await validateDto(SubmitItemDto, { ...valid, replace_existing: true });
+            expect(on.errors).toEqual([]);
+
+            const text = await validateDto(SubmitItemDto, { ...valid, replace_existing: 'yes' });
+            expect(constraintNames(text.errors)).toContain('isBoolean');
+        });
+
         it('requires either category OR a non-empty categories array (single-category branch)', async () => {
             // Single category provided → categories[] not required
             const { errors } = await validateDto(SubmitItemDto, valid);
@@ -346,6 +424,15 @@ describe('items-generator/dto', () => {
                 categories: [],
             });
             expect(constraintNames(errors)).toContain('arrayMinSize');
+        });
+
+        it('accepts an item without source_url; the service knows which kinds need one', async () => {
+            const { source_url: _link, ...withoutLink } = valid;
+            const { errors } = await validateDto(SubmitItemDto, withoutLink);
+            expect(errors).toEqual([]);
+
+            const empty = await validateDto(SubmitItemDto, { ...valid, source_url: '' });
+            expect(constraintNames(empty.errors)).toContain('isUrl');
         });
 
         it('accepts http:// and https:// source_url, rejects ftp', async () => {
@@ -743,6 +830,7 @@ describe('items-generator/dto', () => {
                 'WebsiteRepositoryCreationMethod',
                 'DeleteWorkDto',
                 'ExtractItemDetailsDto',
+                'FillItemRelationsDto',
                 'RemoveItemDto',
                 'SubmitItemDto',
                 'UpdateItemDto',

@@ -123,7 +123,7 @@ export function WorkSiDraft({
             {draft && (
                 <section className="space-y-2 break-words rounded-md border border-card-border p-3">
                     <strong>{draft.item.name}</strong>
-                    <p>{draft.item.description}</p>
+                    <p dir="auto">{draft.item.description}</p>
                     <p className="break-all text-xs text-text-muted">{draft.item.source_url}</p>
                     <div className="flex flex-wrap items-center gap-3">
                         <Button type="button" disabled={locked} onClick={() => decide('accepted')}>

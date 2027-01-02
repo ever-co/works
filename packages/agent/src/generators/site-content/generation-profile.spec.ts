@@ -1,3 +1,4 @@
+import { WORK_KIND_CAPABILITIES } from '@ever-works/contracts';
 import { getWebsiteTemplateIdWithoutSavedDefault } from '../website-generator/config/website-template.config';
 import { isSiteContentProfile, resolveGenerationProfile } from './generation-profile';
 
@@ -60,5 +61,16 @@ describe('generation profile (the kind switch)', () => {
         expect(isSiteContentProfile('knowledge-base')).toBe(true);
         expect(isSiteContentProfile('directory')).toBe(false);
         expect(isSiteContentProfile('store')).toBe(false);
+    });
+
+    it('offers the home page copy for exactly the kinds that have one', () => {
+        const kinds = Object.keys(
+            WORK_KIND_CAPABILITIES,
+        ) as (keyof typeof WORK_KIND_CAPABILITIES)[];
+        const offered = kinds.filter((kind) => WORK_KIND_CAPABILITIES[kind].homePageCopy);
+        const written = kinds.filter((kind) =>
+            isSiteContentProfile(resolveGenerationProfile(kind)),
+        );
+        expect(offered).toEqual(written);
     });
 });

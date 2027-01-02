@@ -11,6 +11,7 @@ import type {
 	WorkerHostHandle,
 	WorkerHostOptions
 } from '@ever-works/plugin';
+import { labeledChoices } from '@ever-works/plugin';
 import type { TriggerClient } from './trigger-types.js';
 
 /**
@@ -211,16 +212,21 @@ export class TriggerJobRuntimePlugin implements IJobRuntimeProvider {
 		properties: {
 			mode: {
 				type: 'string',
-				enum: ['inherit', 'byo', 'override'],
+				...labeledChoices([
+					{ value: 'inherit', label: 'Inherit (platform default)' },
+					{ value: 'byo', label: 'Bring your own credentials' },
+					{ value: 'override', label: 'Override provider and credentials' }
+				]),
 				default: 'inherit',
 				title: 'Tenant Mode',
 				description:
-					'Tenant overlay mode. `inherit` uses the platform default; `byo` / `override` use the tenant credentials below.'
+					'Tenant overlay mode. "Inherit (platform default)" uses the platform default; "Bring your own credentials" and "Override provider and credentials" use the tenant credentials below.'
 			},
 			accessToken: {
 				type: 'string',
 				title: 'Trigger.dev Personal Access Token (PAT)',
-				description: 'Tenant-supplied management PAT (tr_pat_*). Required when mode is `byo` or `override`.',
+				description:
+					'Tenant-supplied management PAT (tr_pat_*). Required unless the mode is "Inherit (platform default)".',
 				'x-secret': true,
 				'x-scope': 'tenant'
 			},
@@ -228,7 +234,7 @@ export class TriggerJobRuntimePlugin implements IJobRuntimeProvider {
 				type: 'string',
 				title: 'Trigger.dev Secret Key',
 				description:
-					'Project-scoped server secret (tr_dev_* or tr_prod_*). Used by the SDK to authenticate tasks.trigger calls. Required when mode is `byo` or `override`; in `inherit` mode the operator default (TRIGGER_SECRET_KEY) is used.',
+					'Project-scoped server secret (tr_dev_* or tr_prod_*). Used by the SDK to authenticate tasks.trigger calls. Required unless the mode is "Inherit (platform default)", which uses the operator default (TRIGGER_SECRET_KEY).',
 				'x-secret': true,
 				'x-scope': 'tenant',
 				'x-envVar': 'TRIGGER_SECRET_KEY'
@@ -237,7 +243,7 @@ export class TriggerJobRuntimePlugin implements IJobRuntimeProvider {
 				type: 'string',
 				title: 'Trigger.dev Project Ref',
 				description:
-					'Trigger.dev project reference (e.g. proj_abc123). Required when mode is `byo` or `override`.',
+					'Trigger.dev project reference (e.g. proj_abc123). Required unless the mode is "Inherit (platform default)".',
 				'x-scope': 'tenant',
 				'x-envVar': 'TRIGGER_PROJECT_REF'
 			},

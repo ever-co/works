@@ -6,7 +6,10 @@ import type { RunReceipt } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
+import { fixedText } from '@/lib/utils/number-text';
 import { formatCents, formatTokens } from './runs.shared';
+import { RunFailureReason, RunTimeLimitActions } from './RunReceiptFailure';
 import { RunReceiptFleetCostLine } from './RunReceiptFleetCostLine';
 
 /**
@@ -45,7 +48,7 @@ function Row({ label, value, muted }: { label: string; value: React.ReactNode; m
             <dt className="text-text-secondary dark:text-text-secondary-dark">{label}</dt>
             <dd
                 className={cn(
-                    'text-right tabular-nums',
+                    'text-end tabular-nums',
                     muted ? 'text-text-muted' : 'text-text dark:text-text-dark font-medium',
                 )}
             >
@@ -64,9 +67,11 @@ export function RunReceiptView({
     showSessionLink?: boolean;
 }) {
     const t = useTranslations('dashboard.runsPage.receipt');
+    const { usageName } = usePluginNames();
     const locale = useLocale();
     const { row, cost, counts, filesTouched, knowledge } = receipt;
     const failed = row.status === 'failed';
+    const failure = receipt.failure ?? null;
 
     const settled = formatCents(cost.settledCents, locale);
     const metered = formatCents(cost.meteredCents, locale);
@@ -81,7 +86,10 @@ export function RunReceiptView({
         <div className="space-y-5" data-testid="run-receipt">
             <Section title={t('summary')} testId="run-receipt-summary">
                 {row.summary ? (
-                    <p className="text-sm text-text dark:text-text-dark whitespace-pre-wrap break-words">
+                    <p
+                        dir="auto"
+                        className="text-sm text-text dark:text-text-dark whitespace-pre-wrap break-words"
+                    >
                         {row.summary}
                     </p>
                 ) : (
@@ -91,15 +99,22 @@ export function RunReceiptView({
 
             {failed && (
                 <Section title={t('error')} testId="run-receipt-error">
+                    {failure && <RunFailureReason failure={failure} />}
                     <div className="rounded-md border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-3 space-y-1">
                         <p className="flex items-center gap-1.5 text-[11px] font-medium text-red-700 dark:text-red-300">
                             <AlertTriangle className="w-3.5 h-3.5" aria-hidden />
                             {t('exactError')}
                         </p>
-                        <p className="text-xs font-mono text-red-800 dark:text-red-200 whitespace-pre-wrap break-words">
+                        <p
+                            dir="auto"
+                            className="text-xs font-mono text-red-800 dark:text-red-200 whitespace-pre-wrap break-words"
+                        >
                             {row.errorMessage ?? '—'}
                         </p>
                     </div>
+                    {failure?.code === 'timeout' && (
+                        <RunTimeLimitActions row={row} failure={failure} />
+                    )}
                 </Section>
             )}
 
@@ -148,9 +163,9 @@ export function RunReceiptView({
                                 >
                                     <span className="min-w-0 truncate">
                                         <span className="font-medium text-text dark:text-text-dark">
-                                            {line.capability}
+                                            {usageName(line.capability)}
                                         </span>
-                                        <span className="ml-2 font-mono text-text-muted">
+                                        <span className="ms-2 font-mono text-text-muted">
                                             {line.modelId ?? t('noModel')}
                                         </span>
                                     </span>
@@ -219,7 +234,7 @@ export function RunReceiptView({
                         </p>
                         <ul className="space-y-0.5 font-mono text-[11px] text-text-secondary dark:text-text-secondary-dark">
                             {filesTouched.map((path) => (
-                                <li key={path} className="truncate" title={path}>
+                                <li dir="auto" key={path} className="truncate" title={path}>
                                     {path}
                                 </li>
                             ))}
@@ -244,6 +259,7 @@ export function RunReceiptView({
                             >
                                 <FileText className="w-3.5 h-3.5 text-text-muted" aria-hidden />
                                 <Link
+                                    dir="auto"
                                     href={ROUTES.DASHBOARD_WORK_KB(citation.workId)}
                                     className="text-primary hover:underline font-mono truncate"
                                     title={t('openDocument')}
@@ -253,7 +269,7 @@ export function RunReceiptView({
                                 {citation.relevanceScore != null && (
                                     <span className="text-text-muted tabular-nums">
                                         {t('knowledgeRelevance', {
-                                            score: citation.relevanceScore.toFixed(2),
+                                            score: fixedText(citation.relevanceScore, 2, locale),
                                         })}
                                     </span>
                                 )}

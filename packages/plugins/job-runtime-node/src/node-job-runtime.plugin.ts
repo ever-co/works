@@ -11,6 +11,7 @@ import type {
 	WorkerHostHandle,
 	WorkerHostOptions
 } from '@ever-works/plugin';
+import { labeledChoices } from '@ever-works/plugin';
 import { FLEET_JOB_STATUS_TO_RUN_STATUS } from './node-types.js';
 import { NodeDispatcherFactory } from './node-dispatcher-factory.js';
 import { NodeWorkerHostFactory } from './node-worker-host-factory.js';
@@ -152,16 +153,22 @@ export class NodeJobRuntimePlugin implements IJobRuntimeProvider {
 				type: 'string',
 				title: 'Agent execution mode',
 				description:
-					'`command` (default) runs the agent task command template above. `model-cli` has the platform assemble the agent’s instructions and the node run a local Claude Code / Codex on them inside an isolated worktree, then grade the acceptance checks and push the task branch — the node’s own CLI login does the model work.',
-				enum: ['command', 'model-cli'],
+					'"Command template" (default) runs the agent task command template above. "Model CLI on the node" has the platform assemble the agent’s instructions and the node run a local Claude Code / Codex on them inside an isolated worktree, then grade the acceptance checks and push the task branch: the node’s own CLI login does the model work.',
+				...labeledChoices([
+					{ value: 'command', label: 'Command template' },
+					{ value: 'model-cli', label: 'Model CLI on the node' }
+				]),
 				'x-envVar': 'FLEET_NODE_AGENT_EXECUTION_MODE'
 			},
 			agentExecutionProvider: {
 				type: 'string',
 				title: 'Model CLI',
 				description:
-					'Which local CLI a node drives in model-cli mode. The node must advertise the matching capability tag.',
-				enum: ['claude-code', 'codex'],
+					'Which local CLI a node drives with "Model CLI on the node". The node must advertise the matching capability tag.',
+				...labeledChoices([
+					{ value: 'claude-code', label: 'Claude Code' },
+					{ value: 'codex', label: 'Codex' }
+				]),
 				'x-envVar': 'FLEET_NODE_AGENT_EXECUTION_PROVIDER'
 			},
 			agentExecutionModel: {
@@ -182,8 +189,13 @@ export class NodeJobRuntimePlugin implements IJobRuntimeProvider {
 				type: 'string',
 				title: 'Permission mode',
 				description:
-					'What the CLI may do without asking (`acceptEdits` by default). Mapped onto Codex’s sandbox (`plan` → read-only).',
-				enum: ['acceptEdits', 'dontAsk', 'plan', 'default'],
+					'What the CLI may do without asking ("Accept edits" by default). Mapped onto Codex’s sandbox ("Plan" → read-only).',
+				...labeledChoices([
+					{ value: 'acceptEdits', label: 'Accept edits' },
+					{ value: 'dontAsk', label: "Don't ask" },
+					{ value: 'plan', label: 'Plan' },
+					{ value: 'default', label: 'CLI default' }
+				]),
 				'x-envVar': 'FLEET_NODE_AGENT_EXECUTION_PERMISSION_MODE'
 			},
 			agentExecutionTimeoutSeconds: {

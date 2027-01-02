@@ -28,6 +28,9 @@ import type {
     InboundTriggerFireView,
     InboundTriggerView,
 } from '@/lib/api/inbound-triggers';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
 
 interface TriggerDetailClientProps {
@@ -60,6 +63,8 @@ export function TriggerDetailClient({
 }: TriggerDetailClientProps) {
     const t = useTranslations('dashboard.taskTriggers.detail');
     const tShared = useTranslations('dashboard.taskTriggers');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const [trigger, setTrigger] = useState<InboundTriggerView>(initialTrigger);
     const [fires, setFires] = useState<InboundTriggerFireView[]>(initialFires);
     const [busy, setBusy] = useState(false);
@@ -90,14 +95,14 @@ export function TriggerDetailClient({
     };
 
     const refreshFires = async () => {
-        const res = await listInboundTriggerFiresAction(trigger.id);
+        const res = await answerOf(listInboundTriggerFiresAction(trigger.id), { canRepeat: true });
         if (res.success) setFires(res.data);
     };
 
     const handleFireNow = async () => {
         if (busy) return;
         setBusy(true);
-        const res = await fireNowInboundTriggerAction(trigger.id);
+        const res = await answerOf(fireNowInboundTriggerAction(trigger.id));
         if (res.success) {
             setTrigger((prev) => ({
                 ...prev,
@@ -106,6 +111,8 @@ export function TriggerDetailClient({
             }));
             await refreshFires();
             toast.success(tShared('toast.fired', { title: res.data.taskTitle }));
+        } else if (isLostAnswer(res)) {
+            tellLostStart(res.error, () => void refreshFires());
         } else {
             toast.error(res.error || tShared('toast.fireFailed'));
         }
@@ -117,8 +124,8 @@ export function TriggerDetailClient({
         setBusy(true);
         const res =
             trigger.status === 'active'
-                ? await pauseInboundTriggerAction(trigger.id)
-                : await resumeInboundTriggerAction(trigger.id);
+                ? await answerOf(pauseInboundTriggerAction(trigger.id), { canRepeat: true })
+                : await answerOf(resumeInboundTriggerAction(trigger.id), { canRepeat: true });
         setBusy(false);
         if (res.success) {
             setTrigger(res.data);
@@ -131,7 +138,7 @@ export function TriggerDetailClient({
         if (busy) return;
         if (!window.confirm(t('rotateConfirm'))) return;
         setBusy(true);
-        const res = await rotateInboundTriggerSecretAction(trigger.id);
+        const res = await answerOf(rotateInboundTriggerSecretAction(trigger.id));
         setBusy(false);
         if (res.success) {
             setTrigger(res.data.trigger);
@@ -152,9 +159,9 @@ export function TriggerDetailClient({
                     data-testid="trigger-fire-now"
                 >
                     {busy ? (
-                        <Loader2 className="mr-1 h-4 w-4 animate-spin" />
+                        <Loader2 className="me-1 h-4 w-4 animate-spin" />
                     ) : (
-                        <Play className="mr-1 h-4 w-4" />
+                        <Play className="me-1 h-4 w-4" />
                     )}
                     {t('fireNow')}
                 </Button>
@@ -166,9 +173,9 @@ export function TriggerDetailClient({
                     data-testid="trigger-toggle"
                 >
                     {trigger.status === 'active' ? (
-                        <Pause className="mr-1 h-4 w-4" />
+                        <Pause className="me-1 h-4 w-4" />
                     ) : (
-                        <Play className="mr-1 h-4 w-4" />
+                        <Play className="me-1 h-4 w-4" />
                     )}
                     {trigger.status === 'active' ? t('pause') : t('resume')}
                 </Button>
@@ -223,7 +230,7 @@ export function TriggerDetailClient({
                         {curlOpen ? (
                             <ChevronDown className="h-3.5 w-3.5" />
                         ) : (
-                            <ChevronRight className="h-3.5 w-3.5" />
+                            <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" />
                         )}
                         {t('curlTitle')}
                     </button>
@@ -239,9 +246,9 @@ export function TriggerDetailClient({
                                     onClick={() => copy(curlExample, 'curl')}
                                 >
                                     {copied === 'curl' ? (
-                                        <Check className="mr-1 h-4 w-4 text-success" />
+                                        <Check className="me-1 h-4 w-4 text-success" />
                                     ) : (
-                                        <Copy className="mr-1 h-4 w-4" />
+                                        <Copy className="me-1 h-4 w-4" />
                                     )}
                                     {t('copyCurl')}
                                 </Button>
@@ -260,7 +267,7 @@ export function TriggerDetailClient({
                             disabled={busy}
                             data-testid="trigger-rotate-secret"
                         >
-                            <RefreshCw className="mr-1 h-4 w-4" />
+                            <RefreshCw className="me-1 h-4 w-4" />
                             {t('rotate')}
                         </Button>
                         <span className="text-xs text-text-muted dark:text-text-muted-dark">
@@ -338,7 +345,10 @@ export function TriggerDetailClient({
                                     </Link>
                                 ) : null}
                                 {fire.reason ? (
-                                    <span className="text-text-muted dark:text-text-muted-dark">
+                                    <span
+                                        dir="auto"
+                                        className="text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {fire.reason}
                                     </span>
                                 ) : null}

@@ -566,6 +566,12 @@
 						"from": { "type": "string", "minLength": 3, "maxLength": 254 },
 						"to": { "type": "array", "maxItems": 100, "items": { "type": "string", "maxLength": 254 } },
 						"cc": { "type": "array", "maxItems": 100, "items": { "type": "string", "maxLength": 254 } },
+						"replyTo": {
+							"description": "Reply-To mailboxes, bare: where the sender wants answers to go.",
+							"type": "array",
+							"maxItems": 100,
+							"items": { "type": "string", "maxLength": 254 }
+						},
 						"subject": { "type": "string", "maxLength": 998 },
 						"text": { "type": ["string", "null"], "maxLength": 2000000 },
 						"html": { "type": ["string", "null"], "maxLength": 2000000 },

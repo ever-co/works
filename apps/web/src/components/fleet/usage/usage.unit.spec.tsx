@@ -5,10 +5,18 @@ import { FLEET_USAGE_PAYER_NOTE, type FleetSessionUsage } from '@ever-works/cont
 import en from '../../../../messages/en.json';
 import { SessionCostChip } from '../sessions/SessionCostChip';
 import { RunReceiptFleetCostLine } from '../../runs/RunReceiptFleetCostLine';
-import { computerUsageLineState, sessionCostChipModel, usageAge, usageMoney } from './usage.shared';
+import {
+    computerUsageLineState,
+    sessionCostChipModel,
+    usageAge,
+    usageCount,
+    usageMoney,
+    usageTokens,
+} from './usage.shared';
 
 // The real English messages, so the payer sentence is asserted VERBATIM (FR-9, ACC-FL20-07).
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (namespace: string) => (key: string, vars?: Record<string, unknown>) => {
         let node: unknown = en;
         for (const part of `${namespace}.${key}`.split('.'))
@@ -104,22 +112,50 @@ describe('RunReceiptFleetCostLine', () => {
 
 describe('usage.shared', () => {
     it('never formats a missing figure as $0.00', () => {
-        expect(usageMoney(null)).toBeNull();
-        expect(usageMoney(0)).toBe('$0.00');
-        expect(usageMoney(0.4)).toBe('<$0.01');
-        expect(sessionCostChipModel({ costCents: null, tokens: null })).toBeNull();
+        expect(usageMoney(null, 'en')).toBeNull();
+        expect(usageMoney(0, 'en')).toBe('$0.00');
+        expect(usageMoney(0.4, 'en')).toBe('<$0.01');
+        expect(usageMoney(0.4, 'de')).toBe('<0,01\u00a0$');
+        expect(usageMoney(4_120, 'de')).toBe('41,20\u00a0$');
+        expect(sessionCostChipModel({ costCents: null, tokens: null }, 'en')).toBeNull();
+    });
+
+    it.each([
+        ['en', '61 k', '18.4 M', '12,120'],
+        ['de', '61.000', '18,4\u00a0Mio.', '12.120'],
+        ['ja', '6.1万', '1840万', '12,120'],
+    ])('writes the counts the way %s does it', (locale, thousands, millions, requests) => {
+        expect(usageTokens(61_000, locale)).toBe(thousands);
+        expect(usageTokens(18_400_000, locale)).toBe(millions);
+        expect(usageCount(12_120, locale)).toBe(requests);
+    });
+
+    it.each([
+        ['ja', 14_900, '1.49万'],
+        ['hi', 153_400, '1.53\u00a0लाख'],
+    ])('keeps three digits where %s counts in larger steps', (locale, tokens, expected) => {
+        expect(usageTokens(tokens, locale)).toBe(expected);
+    });
+
+    it.each([
+        ['de', 48_234, '48.234'],
+        ['de', 153_400, '153.400'],
+        ['ja', 1_234, '1234'],
+    ])('never rounds a count that %s does not shorten: %i', (locale, tokens, expected) => {
+        expect(usageTokens(tokens, locale)).toBe(expected);
     });
 
     it('reads the scan age and the three Overview states', () => {
         const now = Date.parse('2026-10-21T12:00:00.000Z');
-        expect(usageAge('2026-10-21T11:56:00.000Z', now)).toBe('4 min');
-        expect(usageAge('2026-10-19T12:00:00.000Z', now)).toBe('2 d');
-        expect(computerUsageLineState(null, null, now)).toEqual({ kind: 'unsupported' });
+        expect(usageAge('2026-10-21T11:56:00.000Z', now, 'en')).toBe('4 min');
+        expect(usageAge('2026-10-19T12:00:00.000Z', now, 'en')).toBe('2 d');
+        expect(computerUsageLineState(null, null, now, 'en')).toEqual({ kind: 'unsupported' });
         expect(
             computerUsageLineState(
                 { state: 'off', online: true, lastScanAt: null, backlogPct: null, hint: 'x' },
                 null,
                 now,
+                'en',
             ),
         ).toEqual({ kind: 'off' });
         expect(
@@ -133,6 +169,7 @@ describe('usage.shared', () => {
                 },
                 2210,
                 now,
+                'en',
             ),
         ).toEqual({ kind: 'on', cost: '$22.10', age: '4 min', online: false, scannedPct: 42 });
     });

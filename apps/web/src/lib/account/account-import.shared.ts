@@ -37,5 +37,22 @@ export function formatImportLimit(bytes: number): string {
 }
 
 /** What the import routes answer — the shape the `previewImport` / `applyImport` actions had. */
+/**
+ * `unanswered`: no answer came back from the API (a gateway error or a lost connection), so the
+ * import may have gone through, or may still be running.
+ */
 export type AccountImportAnswer<T> =
-    { success: true; data: T; error: null } | { success: false; data: null; error: string };
+    | { success: true; data: T; error: null }
+    | { success: false; data: null; error: string; unanswered?: true };
+
+/**
+ * The errors a proxy answers with when the server behind it gave no answer in time, or broke
+ * off: 502, 503 and 504, and the CDN's 520 and 524, which come after the request reached the
+ * server.
+ */
+const GATEWAY_STATUSES = new Set([502, 503, 504, 520, 524]);
+
+/** A status that says no answer came back from the server behind a proxy. */
+export function isGatewayStatus(status: unknown): boolean {
+    return typeof status === 'number' && GATEWAY_STATUSES.has(status);
+}

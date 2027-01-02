@@ -34,7 +34,11 @@ const config: Config = {
 				highlightSearchTermsOnTargetPage: true,
 				explicitSearchResultPath: true,
 				docsRouteBasePath: '/',
-				docsDir: '../../docs'
+				docsDir: '../../docs',
+				// The whole search file is downloaded on the first search. Feature specs and working
+				// notes were three quarters of its 95 MB and pushed the guides down the results.
+				// Their pages stay online. Matched against the route without the locale.
+				ignoreFiles: [/^(internal|specs)(\/|$)/]
 			}
 		],
 		'@docusaurus/theme-mermaid'
@@ -199,7 +203,7 @@ const config: Config = {
 						className: 'header-locale-link'
 					},
 					{
-						href: 'https://github.com/ever-works',
+						href: 'https://github.com/ever-co/works',
 						label: 'GitHub',
 						position: 'right',
 						className: 'header-github-link'
@@ -306,7 +310,7 @@ const config: Config = {
 			socialLinks: [
 				{
 					title: 'GitHub',
-					href: 'https://github.com/ever-works',
+					href: 'https://github.com/ever-co/works',
 					icon: 'github'
 				},
 				{

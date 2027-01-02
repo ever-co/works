@@ -40,6 +40,17 @@ describe('validateSettingsConstraints', () => {
 		expect(errors[0].message).toBe('Max Results must be at most 100');
 	});
 
+	it.each([
+		[0, 'Replicas must be at least 1'],
+		[50, 'Replicas must be at most 10']
+	])('should validate the limits of an integer for %s', (replicas, message) => {
+		const properties: Record<string, PluginSettingsSchemaProperty> = {
+			replicas: { type: 'integer', title: 'Replicas', minimum: 1, maximum: 10 }
+		};
+		const errors = validateSettingsConstraints({ replicas }, properties);
+		expect(errors).toEqual([{ field: 'replicas', message }]);
+	});
+
 	it('should validate string minLength', () => {
 		const properties: Record<string, PluginSettingsSchemaProperty> = {
 			apiKey: { type: 'string', title: 'API Key', minLength: 10 }
@@ -83,6 +94,33 @@ describe('validateSettingsConstraints', () => {
 		const errors = validateSettingsConstraints({ format: 'bmp' }, properties);
 		expect(errors).toHaveLength(1);
 		expect(errors[0].message).toBe('Format must be one of: png, jpg, webp');
+	});
+
+	it('names the allowed choices with the namer it is given', () => {
+		const properties: Record<string, PluginSettingsSchemaProperty> = {
+			authMode: { type: 'string', title: 'Billing Mode', enum: ['subscription', 'api-key'] }
+		};
+		const labels: Record<string, string> = { subscription: 'Claude subscription', 'api-key': 'Anthropic API key' };
+		const nameChoice = (_property: PluginSettingsSchemaProperty, choice: unknown): string => labels[String(choice)];
+
+		const errors = validateSettingsConstraints({ authMode: 'oauth' }, properties, { nameChoice });
+
+		expect(errors).toEqual([
+			{ field: 'authMode', message: 'Billing Mode must be one of: Claude subscription, Anthropic API key' }
+		]);
+	});
+
+	it('hands the namer the field whose choices it names', () => {
+		const format: PluginSettingsSchemaProperty = { type: 'string', title: 'Format', enum: ['png', 'jpg'] };
+		const seen: PluginSettingsSchemaProperty[] = [];
+		const nameChoice = (property: PluginSettingsSchemaProperty, choice: unknown): string => {
+			seen.push(property);
+			return String(choice);
+		};
+
+		validateSettingsConstraints({ format: 'bmp' }, { format }, { nameChoice });
+
+		expect(seen).toEqual([format, format]);
 	});
 
 	it('should collect multiple errors', () => {

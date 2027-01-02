@@ -2,7 +2,9 @@ import { Module } from '@nestjs/common';
 import {
     AnonymousUserCleanupService,
     DeployReadyPollerService,
+    GenerationAdvancedPromptsService,
     KnowledgeBaseReconcileService,
+    KnowledgeBaseService,
     MemoryConsolidationScheduleService,
     MemoryFactEmbedService,
     MemoryFactSweepService,
@@ -61,7 +63,11 @@ import {
 } from '@ever-works/agent/fleet';
 import { ModelAccountHealthService } from '@ever-works/agent/model-routing';
 import { DesktopRecordingService } from '@ever-works/agent/computer';
-import { SkillReadinessService } from '@ever-works/agent/skills';
+import {
+    GeneratorSkillsService,
+    SkillCaptureService,
+    SkillReadinessService,
+} from '@ever-works/agent/skills';
 import { TriggerInternalApiClient } from '../services/trigger-internal-api.client';
 import { createRemoteProxy } from '../remote-proxy';
 
@@ -600,6 +606,42 @@ export const WORK_UPSTREAM_STATE_REPOSITORY = 'WorkUpstreamStateRepository';
                 createRemoteProxy(apiClient, 'SkillReadinessService'),
             inject: [TriggerInternalApiClient],
         },
+        // Skills shelf: the skill-capture-from-run task calls `draftFromRun()` on
+        // this proxy, the only method the API answers for it. The AI provider
+        // plugins that write the draft are loaded in the API.
+        {
+            provide: SkillCaptureService,
+            useFactory: (apiClient: TriggerInternalApiClient) =>
+                createRemoteProxy(apiClient, 'SkillCaptureService'),
+            inject: [TriggerInternalApiClient],
+        },
+        // Skills feature: a Work generation this worker runs reads the skills
+        // bound for the generator through `resolveForGeneration()` on this
+        // proxy; the binding table lives API-side.
+        {
+            provide: GeneratorSkillsService,
+            useFactory: (apiClient: TriggerInternalApiClient) =>
+                createRemoteProxy(apiClient, 'GeneratorSkillsService'),
+            inject: [TriggerInternalApiClient],
+        },
+        // Advanced prompts feature: a Work generation this worker runs reads
+        // the Work's saved custom prompts through `resolveForGeneration()` on
+        // this proxy; the table lives API-side.
+        {
+            provide: GenerationAdvancedPromptsService,
+            useFactory: (apiClient: TriggerInternalApiClient) =>
+                createRemoteProxy(apiClient, 'GenerationAdvancedPromptsService'),
+            inject: [TriggerInternalApiClient],
+        },
+        // A Work generation this worker runs reads the Work's Knowledge Base through
+        // `resolveContext()` on this proxy; the tables live API-side. The API publishes
+        // that one method: any other call on this token is refused there.
+        {
+            provide: KnowledgeBaseService,
+            useFactory: (apiClient: TriggerInternalApiClient) =>
+                createRemoteProxy(apiClient, 'KnowledgeBaseService'),
+            inject: [TriggerInternalApiClient],
+        },
         // APW-02 T28 — the App upstream trio. Same shape as DATA_SYNC_DISPATCHER_SERVICE
         // above: string tokens, one remote proxy each, no service class imported into
         // worker scope. `AppUpstreamSyncService` (T33's worker provider) injects the
@@ -715,6 +757,10 @@ export const WORK_UPSTREAM_STATE_REPOSITORY = 'WorkUpstreamStateRepository';
         MemoryFactSweepService,
         ModelAccountHealthService,
         SkillReadinessService,
+        SkillCaptureService,
+        GeneratorSkillsService,
+        GenerationAdvancedPromptsService,
+        KnowledgeBaseService,
         // APW-02 T28 — the App upstream trio, exported so the App Works job modules
         // (T32/T33) and the dispatcher cron (T34) resolve them from here.
         APP_UPSTREAM_STATE_SERVICE,

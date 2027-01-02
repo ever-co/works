@@ -15,12 +15,16 @@ import { ActivityActionType, ActivityStatus } from '../entities/activity-log.typ
 import { config } from '../config';
 import { Mission, MissionStatus, MissionType } from '../entities/mission.entity';
 import { WorkProposal, WorkProposalSource } from '../entities/work-proposal.entity';
+import { IdeaBuildChoicesService } from '../work-agent/idea-build-choices.service';
 import { WorkAgentService } from '../work-agent/work-agent.service';
 import {
     IDEA_BUILD_EXECUTE_DISPATCHER,
     type IdeaBuildExecuteDispatcher,
 } from '../work-agent/idea-build-executor.dispatcher';
-import { WorkProposalRepository } from '../user-research/work-proposal.repository';
+import {
+    WorkProposalRepository,
+    type IdeaBuildChoiceColumns,
+} from '../user-research/work-proposal.repository';
 import { WorkProposalService } from '../user-research/work-proposal.service';
 import { MAX_MISSION_WORKS_IN_PROMPT, type MissionWorkContext } from '../user-research/prompts';
 import { WorkRepository } from '../database/repositories/work.repository';
@@ -46,6 +50,9 @@ import {
     type OwnershipScope,
 } from '../database/ownership-scope';
 import { Agent } from '../entities/agent.entity';
+import { PersonFilesService, type PersonFile } from '../agents/person-files.service';
+import { NotificationService } from '../notifications/notification.service';
+import { classifyGenerationError } from '../services/utils/error-classification.utils';
 import { AppChangeTelemetry } from '../app-works/app-change.telemetry';
 import { readAppWorkSwitches } from '../app-works/app-work-switches';
 import type { ListTasksFilter } from '../database/repositories/task.repository';
@@ -467,6 +474,13 @@ export class MissionTickService {
         // failing every Task on every Work. `Agent` is in MissionsModule's `forFeature`.
         // TRAILING + @Optional(): absent, the stored Agent is used as before.
         @Optional() @InjectRepository(Agent) private readonly agentRows?: Repository<Agent>,
+        // What an auto-built Idea is built into, with no person to ask. TRAILING + @Optional():
+        // absent, the Idea is queued with nothing recorded, as before.
+        @Optional() private readonly buildChoices?: IdeaBuildChoicesService,
+        // TRAILING + @Optional(): absent, Ideas are generated without the names of the files.
+        @Optional() private readonly personFiles?: PersonFilesService,
+        // Tells the owner when a failed tick stops the Mission. TRAILING + @Optional().
+        @Optional() private readonly notifications?: NotificationService,
     ) {}
 
     /**
@@ -681,6 +695,7 @@ export class MissionTickService {
                     // mounts the per-Mission KB; until then the
                     // generator just gets the Mission's prose Goal.
                     existingWorks: await this.loadExistingWorks(mission),
+                    files: await this.loadFiles(mission),
                 },
                 targetCount,
             });
@@ -705,9 +720,11 @@ export class MissionTickService {
                 // nothing executes.
                 const executorEnabled = config.ideaBuildExecutor.isEnabled();
                 for (const proposal of result.proposals) {
+                    const choices = await this.automaticBuildChoices(mission, proposal);
                     const queuedProposal = await this.workProposals.queueForBuild(
                         mission.userId,
                         proposal.id,
+                        choices,
                     );
                     if (!queuedProposal) continue;
                     queued += 1;
@@ -757,6 +774,7 @@ export class MissionTickService {
                         (message) => this.logger.warn(message),
                         `mission.status_changed for mission ${mission.id}`,
                     );
+                    await this.tellOwnerItStopped(mission, err);
                 }
                 await this.recordActivity(
                     mission,
@@ -774,6 +792,22 @@ export class MissionTickService {
                 );
             }
             return { outcome: 'failed', message };
+        }
+    }
+
+    /** Best-effort: the Mission is already Failed, and its activity still has to be written. */
+    private async tellOwnerItStopped(mission: Mission, error: unknown): Promise<void> {
+        try {
+            await this.notifications?.notifyMissionBlocked({
+                userId: mission.userId,
+                missionId: mission.id,
+                missionTitle: mission.title,
+                cause: classifyGenerationError(error).type,
+            });
+        } catch (notifyError) {
+            this.logger.warn(
+                `Mission ${mission.id}: failed to tell its owner that it stopped: ${String(notifyError)}`,
+            );
         }
     }
 
@@ -820,6 +854,39 @@ export class MissionTickService {
                 }`,
             );
             return [];
+        }
+    }
+
+    /** The files a person added to the Mission. Without them, Ideas are generated all the same. */
+    private async loadFiles(mission: Mission): Promise<PersonFile[]> {
+        if (!this.personFiles) return [];
+        try {
+            return await this.personFiles.ofMission(mission.userId, mission.id);
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Mission ${mission.id}: its files could not be read: ${reason}`);
+            return [];
+        }
+    }
+
+    /**
+     * The suggested type, and the recommended plugins that need no setup. An Idea
+     * whose plugins cannot be read is still built, with nothing recorded.
+     */
+    private async automaticBuildChoices(
+        mission: Mission,
+        proposal: WorkProposal,
+    ): Promise<IdeaBuildChoiceColumns> {
+        if (!this.buildChoices) return {};
+        try {
+            return await this.buildChoices.automatic(mission.userId, proposal);
+        } catch (error) {
+            this.logger.warn(
+                `Mission ${mission.id}: no build choices for idea ${proposal.id}: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+            return {};
         }
     }
 

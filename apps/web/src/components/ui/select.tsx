@@ -1,6 +1,7 @@
 ﻿import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDownIcon, CheckIcon } from 'lucide-react';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 
 /* ------------------------------------------------------------------ */
@@ -125,6 +126,17 @@ function flatOptions(items: FlatItem[]): OptionData[] {
 
 // ---- component ---------------------------------------------------- //
 
+const DROPDOWN_MAX_H = 240; // matches max-h-60
+const DROPDOWN_MIN_H = 96;
+const DROPDOWN_GAP = 4;
+const SCREEN_MARGIN = 8;
+
+/** As tall as the free side of the field allows: a phone held sideways has less than 240px on both. */
+function listHeight(space: number): number {
+    const room = space - DROPDOWN_GAP - SCREEN_MARGIN;
+    return Math.max(DROPDOWN_MIN_H, Math.min(DROPDOWN_MAX_H, room));
+}
+
 const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
     (
         {
@@ -152,23 +164,28 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
             bottom?: number;
             left: number;
             width: number;
+            maxHeight?: number;
         }>({ left: 0, width: 0 });
-
-        const DROPDOWN_MAX_H = 240; // matches max-h-60
 
         const updatePos = React.useCallback(() => {
             if (!containerRef.current) return;
             const rect = containerRef.current.getBoundingClientRect();
             const spaceBelow = window.innerHeight - rect.bottom;
             const spaceAbove = rect.top;
-            if (spaceBelow < DROPDOWN_MAX_H && spaceAbove > spaceBelow) {
+            const opensAbove = spaceBelow < DROPDOWN_MAX_H && spaceAbove > spaceBelow;
+            const place = { left: rect.left, width: rect.width };
+            if (opensAbove) {
                 setDropdownPos({
-                    bottom: window.innerHeight - rect.top + 4,
-                    left: rect.left,
-                    width: rect.width,
+                    ...place,
+                    bottom: window.innerHeight - rect.top + DROPDOWN_GAP,
+                    maxHeight: listHeight(spaceAbove),
                 });
             } else {
-                setDropdownPos({ top: rect.bottom + 4, left: rect.left, width: rect.width });
+                setDropdownPos({
+                    ...place,
+                    top: rect.bottom + DROPDOWN_GAP,
+                    maxHeight: listHeight(spaceBelow),
+                });
             }
         }, []);
 
@@ -194,7 +211,10 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
         React.useEffect(() => {
             if (!open) return;
             const handler = (e: KeyboardEvent) => {
-                if (e.key === 'Escape') setOpen(false);
+                if (e.key !== 'Escape') return;
+                // Inside a dialog the same key would also close the dialog with everything typed in it.
+                e.preventDefault();
+                setOpen(false);
             };
             document.addEventListener('keydown', handler);
             return () => document.removeEventListener('keydown', handler);
@@ -255,7 +275,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                     className={cn(
                         'w-full flex items-center justify-between rounded-lg border',
                         size === 'xs' ? 'text-xs' : 'text-sm',
-                        'transition-colors outline-none text-left cursor-pointer',
+                        'transition-colors outline-none text-start cursor-pointer',
                         'bg-card dark:bg-card-primary-dark',
                         'border-border dark:border-border-secondary-dark',
                         'hover:border-border-secondary dark:hover:border-white/40',
@@ -279,8 +299,9 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                             />
                         )}
                         <span
+                            dir={directionOfText(displayLabel)}
                             className={cn(
-                                'truncate leading-none',
+                                'truncate leading-normal',
                                 selected
                                     ? 'text-text dark:text-text-dark'
                                     : 'text-text-muted dark:text-text-muted-dark',
@@ -291,7 +312,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                     </span>
                     <ChevronDownIcon
                         className={cn(
-                            'ml-2 size-4 shrink-0 opacity-50',
+                            'ms-2 size-4 shrink-0 opacity-50',
                             'text-text-muted dark:text-text-muted-dark',
                             'transition-transform duration-200',
                             open && 'rotate-180',
@@ -310,6 +331,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                                 bottom: dropdownPos.bottom,
                                 left: dropdownPos.left,
                                 width: dropdownPos.width,
+                                maxHeight: dropdownPos.maxHeight,
                             }}
                             className={cn(
                                 'fixed z-[9999] min-w-[8rem]',
@@ -430,7 +452,7 @@ function OptionRow({
                     : size === 'xs'
                       ? 'px-2 py-1 mx-1 rounded-sm my-px text-xs'
                       : 'px-2 py-1.5 mx-1 rounded-sm my-px text-sm',
-                indent && 'pl-6',
+                indent && 'ps-6',
                 selected
                     ? 'bg-surface-secondary dark:bg-white/6 font-medium text-text dark:text-text-dark'
                     : 'text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-white/4',
@@ -449,7 +471,7 @@ function OptionRow({
                     className={cn('size-1.5 shrink-0 rounded-full', opt.dotClass)}
                 />
             )}
-            <span className="flex-1 truncate">{opt.label}</span>
+            <span className="min-w-0 flex-1 break-words">{opt.label}</span>
             {selected && <CheckIcon className="size-4 shrink-0 text-gray-800 dark:text-gray-100" />}
         </div>
     );

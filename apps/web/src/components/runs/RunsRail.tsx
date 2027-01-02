@@ -1,9 +1,15 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import type { RunLedgerGranularity, RunLedgerStatus, RunWindowStats } from '@ever-works/contracts';
+import type {
+    RunLedgerGranularity,
+    RunLedgerStatus,
+    RunLedgerWindowDays,
+    RunWindowStats,
+} from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { formatCents, formatRunDuration, formatTokens } from './runs.shared';
 
 /**
@@ -18,6 +24,7 @@ import { formatCents, formatRunDuration, formatTokens } from './runs.shared';
 export function RunsRail({
     stats,
     granularity,
+    windowDays,
     error,
     loading,
     onRetry,
@@ -25,6 +32,7 @@ export function RunsRail({
 }: {
     stats: RunWindowStats | null;
     granularity: RunLedgerGranularity;
+    windowDays?: RunLedgerWindowDays;
     error: boolean;
     loading: boolean;
     onRetry: () => void;
@@ -32,12 +40,17 @@ export function RunsRail({
 }) {
     const t = useTranslations('dashboard.runsPage');
     const locale = useLocale();
-    const heading =
-        granularity === 'week'
-            ? t('rail.headingWeek')
-            : granularity === 'month'
-              ? t('rail.headingMonth')
-              : t('rail.headingDay');
+    const unitText = useDurationUnitText();
+    const headingText = (): string => {
+        if (windowDays) return t('lastDays', { days: windowDays });
+        if (granularity === 'week') return t('rail.headingWeek');
+        if (granularity === 'month') return t('rail.headingMonth');
+        return t('rail.headingDay');
+    };
+    const loadingText = (): string => {
+        if (windowDays) return t('loading.lastDays', { days: windowDays });
+        return t(`loading.${granularity}`);
+    };
 
     return (
         <aside
@@ -49,7 +62,7 @@ export function RunsRail({
             data-testid="runs-rail"
         >
             <h2 className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">
-                {heading}
+                {headingText()}
             </h2>
             {error ? (
                 <div className="space-y-2" data-testid="runs-rail-error">
@@ -91,7 +104,7 @@ export function RunsRail({
                     />
                     <Metric
                         label={t('rail.agentTime')}
-                        value={formatRunDuration(stats.totalDurationMs) ?? '—'}
+                        value={formatRunDuration(stats.totalDurationMs, unitText) ?? '—'}
                         testId="runs-rail-agent-time"
                     />
                     <Metric
@@ -114,7 +127,7 @@ export function RunsRail({
                 </dl>
             ) : (
                 <p className="text-xs text-text-muted" role="status">
-                    {t(`loading.${granularity}`)}
+                    {loadingText()}
                 </p>
             )}
         </aside>

@@ -27,7 +27,12 @@ import type {
 	AiModel,
 	ConnectionValidationResult
 } from '@ever-works/plugin';
-import { buildSuccessPipelineResult, buildDefaultCodeEditSystemPrompt, substituteVariables } from '@ever-works/plugin';
+import {
+	buildSuccessPipelineResult,
+	buildDefaultCodeEditSystemPrompt,
+	substituteVariables,
+	withBackground
+} from '@ever-works/plugin';
 import { computeWorkspaceFileChanges } from '@ever-works/plugin/code-edit';
 import * as fs from 'fs/promises';
 import * as os from 'os';
@@ -320,7 +325,7 @@ export class GeminiPlugin implements IPlugin, IPipelinePlugin, IFormSchemaProvid
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: false,
 			visibility: 'public',
@@ -353,7 +358,7 @@ export class GeminiPlugin implements IPlugin, IPipelinePlugin, IFormSchemaProvid
 				'- Connect with a Google AI Studio Gemini API key.',
 				'',
 				'Authentication is configured from Ever Works user settings rather than shared host login state.',
-				'The runtime uses an isolated per-user Gemini home/config work instead of the machine user home.',
+				'The runtime uses an isolated per-user Gemini home/config folder instead of the machine user home.',
 				'## Usage',
 				'',
 				'1. Save your Gemini API key in plugin settings.',
@@ -513,7 +518,11 @@ export class GeminiPlugin implements IPlugin, IPipelinePlugin, IFormSchemaProvid
 					? await promptFacade.getPrompt(PROMPT_KEYS.SYSTEM, DEFAULT_SYSTEM_PROMPT, facadeOptions)
 					: DEFAULT_SYSTEM_PROMPT
 			) as typeof DEFAULT_SYSTEM_PROMPT;
-			const systemPrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptOptions));
+			const basePrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptOptions));
+			const systemPrompt = withBackground(basePrompt, {
+				skillsPrompt: execContext?.skillsPrompt,
+				kbPrompt: execContext?.kbPrompt
+			});
 
 			const userTemplate = (
 				promptFacade

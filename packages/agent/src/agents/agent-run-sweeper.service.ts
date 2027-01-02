@@ -19,6 +19,7 @@ import {
 } from './run-admission-chain';
 import { readAppWorkSwitches } from '../app-works/app-work-switches';
 import { AgentEscalationService } from './agent-escalation.service';
+import { isPastTimeLimit, isWithinTimeLimit } from './run-time-limit';
 import { NotificationService } from '../notifications/notification.service';
 import type { AgentRun } from '../entities/agent-run.entity';
 
@@ -160,6 +161,8 @@ export class AgentRunSweeperService {
             await this.releaseAppChangesWaits();
             // Work pause — runs held for a Work that has since been resumed.
             await this.releaseWorkPauseWaits();
+            // Runs still held for an Agent that has since been resumed.
+            await this.releaseAgentPauseWaits();
         }
     }
 
@@ -212,7 +215,8 @@ export class AgentRunSweeperService {
                 `AgentRun sweep: skipped ${skippedAwaiting} run(s) awaiting human input (never reaped).`,
             );
         }
-        const stuck = notAwaiting.filter(
+        const outOfTime = notAwaiting.filter((row) => !isWithinTimeLimit(row, now));
+        const stuck = outOfTime.filter(
             (row) =>
                 !(
                     row.status === 'queued' &&
@@ -224,7 +228,7 @@ export class AgentRunSweeperService {
                         row.queuedReason === QUEUED_REASON_WORK_PAUSED)
                 ),
         );
-        const skippedHeld = notAwaiting.length - stuck.length;
+        const skippedHeld = outOfTime.length - stuck.length;
         if (skippedHeld > 0) {
             this.logger.log(
                 `AgentRun sweep: skipped ${skippedHeld} run(s) held by a stop — the global flag or a paused agent (never reaped).`,
@@ -263,13 +267,7 @@ export class AgentRunSweeperService {
             );
         }
 
-        const reaped =
-            reapable.length > 0
-                ? await this.runs.markStuckFailed(
-                      reapable.map((r) => r.id),
-                      `${STUCK_SWEEP_PREFIX}: no worker checkpoint for ${cutoffMinutes}m`,
-                  )
-                : 0;
+        const reaped = await this.failStuck(reapable, cutoffMinutes, now);
         const swept = parked + reaped;
 
         // A parked run is a run nobody is driving any more. Record it so
@@ -329,6 +327,29 @@ export class AgentRunSweeperService {
     }
 
     /**
+     * Fail runs nobody drives any more. A run that had a time limit and is past
+     * it is recorded as stopped by that limit; for every other run all that is
+     * known is that it stopped answering.
+     */
+    private async failStuck(
+        rows: ReadonlyArray<Pick<AgentRun, 'id' | 'startedAt' | 'effectiveTimeoutSeconds'>>,
+        cutoffMinutes: number,
+        now: number,
+    ): Promise<number> {
+        const message = `${STUCK_SWEEP_PREFIX}: no worker checkpoint for ${cutoffMinutes}m`;
+        const pastLimit = rows.filter((row) => isPastTimeLimit(row, now)).map((row) => row.id);
+        const silent = rows.filter((row) => !isPastTimeLimit(row, now)).map((row) => row.id);
+        let failed = 0;
+        if (pastLimit.length > 0) {
+            failed += await this.runs.markStuckFailed(pastLimit, message, 'timeout');
+        }
+        if (silent.length > 0) {
+            failed += await this.runs.markStuckFailed(silent, message);
+        }
+        return failed;
+    }
+
+    /**
      * APW-08 T56 (XC-19, FR-66, FR-73) — release App Work runs parked
      * `work-budget` once their Work's budget allows them again.
      *
@@ -385,6 +406,28 @@ export class AgentRunSweeperService {
         } catch (error) {
             this.logger.warn(
                 `AgentRun sweep: releasing runs parked on a paused Work failed: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+        }
+    }
+
+    /**
+     * The backstop for an Agent's Resume that could not start everything it
+     * held: it starts a bounded number, and a full account or empty credits
+     * end it early. No event comes back for those runs, and the stuck scan
+     * leaves them alone, so without this they would wait for ever.
+     *
+     * Best-effort like every sweeper step: never throws, never fails the tick.
+     */
+    async releaseAgentPauseWaits(): Promise<void> {
+        const gate = this.dispatchGate;
+        if (!gate || typeof gate.promoteParkedForRunningAgents !== 'function') return;
+        try {
+            await gate.promoteParkedForRunningAgents();
+        } catch (error) {
+            this.logger.warn(
+                `AgentRun sweep: releasing runs held for resumed Agents failed: ${
                     error instanceof Error ? error.message : String(error)
                 }`,
             );

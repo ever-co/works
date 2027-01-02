@@ -11,6 +11,7 @@ import {
     type FleetVirtualState,
     type FleetVirtualSystem,
 } from '@ever-works/contracts';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Virtual computers (FL-16, plan §8, T-20) — the pure half of the web surface:
@@ -140,8 +141,9 @@ export function effectiveHost(
 }
 
 /** MiB → "23 GB" (one decimal under 10 GB). */
-export function formatGiB(mib: number | null | undefined): string | null {
+export function formatGiB(mib: number | null | undefined, locale: string): string | null {
     if (typeof mib !== 'number' || !Number.isFinite(mib)) return null;
     const gib = mib / 1024;
-    return gib < 10 ? `${Math.round(gib * 10) / 10} GB` : `${Math.round(gib)} GB`;
+    const rounded = gib < 10 ? Math.round(gib * 10) / 10 : Math.round(gib);
+    return sizeText(rounded, 'GB', locale);
 }

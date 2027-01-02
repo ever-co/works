@@ -60,6 +60,23 @@ describe('Trial-ending reminder email', () => {
         expect(sent.context.actionUrl).toBe('https://app.example.test/settings/billing');
     });
 
+    it('writes the reminder in the language stored for the account', async () => {
+        const users = {
+            findById: jest.fn().mockResolvedValue({
+                id: 'u1',
+                email: 'owner@example.com',
+                username: 'owner',
+                locale: 'de',
+            }),
+        };
+        await new TrialEndingMailHandler(users as any, mail).handle(event);
+
+        const sent = mailer.sendMail.mock.calls[0][0];
+        expect(sent.subject).toContain('Ihre kostenlose Testphase endet am 30. Dezember 2026');
+        expect(sent.context.message).toContain('Testphase für Pro plan endet am 30. Dezember 2026');
+        expect(sent.context.actionLabel).toBe('Abrechnung verwalten');
+    });
+
     it('sends nothing when the account has no email, and never throws on a mail failure', async () => {
         const noEmail = { findById: jest.fn().mockResolvedValue({ id: 'u1', email: null }) };
         await new TrialEndingMailHandler(noEmail as any, mail).handle(event);

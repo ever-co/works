@@ -12,7 +12,7 @@ Full pipeline plugin that delegates work generation to the [Gemini CLI](https://
 | Category     | `pipeline`                         |
 | Capabilities | `pipeline`, `form-schema-provider` |
 | Author       | Ever Works Team                    |
-| License      | AGPL-3.0                           |
+| License      | Apache-2.0                         |
 | Built-in     | yes                                |
 | Auto-enable  | no                                 |
 
@@ -37,7 +37,7 @@ Provide a Gemini API key from [Google AI Studio](https://aistudio.google.com/api
 
 This plugin does not reuse host machine Gemini CLI login state from `~/.gemini/`.
 Credentials must come from Ever Works user settings so each user keeps isolated auth.
-The runtime also uses an isolated per-user Gemini home/config work instead of the machine user's home.
+The runtime also uses an isolated per-user Gemini home/config folder instead of the machine user's home.
 
 ## Settings
 
@@ -174,4 +174,4 @@ pnpm test:coverage
 
 ## License
 
-AGPL-3.0
+Apache-2.0

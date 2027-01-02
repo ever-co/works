@@ -22,6 +22,7 @@ import { Link } from '@/i18n/navigation';
 import { getSchedules } from '@/app/actions/dashboard/schedules';
 import type { ScheduleEntry, ScheduleSourceType, ScheduleStatus } from '@/lib/api/schedules';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
+import { useCadenceText } from './use-cadence-text';
 
 type IconType = ComponentType<LucideProps>;
 
@@ -194,7 +195,7 @@ export function SchedulesList() {
                         count={countsByType[source] ?? 0}
                     />
                 ))}
-                <label className="ml-auto inline-flex items-center gap-2 text-xs font-medium text-text-secondary dark:text-text-secondary-dark cursor-pointer select-none">
+                <label className="ms-auto inline-flex items-center gap-2 text-xs font-medium text-text-secondary dark:text-text-secondary-dark cursor-pointer select-none">
                     <input
                         type="checkbox"
                         checked={activeOnly}
@@ -210,7 +211,7 @@ export function SchedulesList() {
                 <span>{t('columns.owner')}</span>
                 <span>{t('columns.cadence')}</span>
                 <span>{t('columns.nextRun')}</span>
-                <span className="text-right">{t('columns.status')}</span>
+                <span className="text-end">{t('columns.status')}</span>
             </div>
 
             <div className="space-y-2">
@@ -258,6 +259,7 @@ function FilterChip({
 
 function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
     const t = useTranslations('dashboard.schedules');
+    const cadenceText = useCadenceText();
     const meta = SOURCE_META[schedule.sourceType];
     const Icon = meta.icon;
     const statusStyle = STATUS_STYLES[schedule.status] ?? STATUS_STYLES.disabled;
@@ -277,8 +279,10 @@ function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
                         href={schedule.ownerLink}
                         className="group inline-flex items-center gap-1 text-sm font-medium text-text dark:text-text-dark hover:text-primary truncate"
                     >
-                        <span className="truncate">{schedule.ownerName}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                        <span dir="auto" className="truncate">
+                            {schedule.ownerName}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 rtl:-scale-x-100" />
                     </Link>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
                         {t(`sourceTypes.${meta.labelKey}`)}
@@ -288,15 +292,15 @@ function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
 
             {/* Cadence */}
             <div className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                <span className="@2xl/main:hidden text-xs text-text-muted dark:text-text-muted-dark mr-1">
+                <span className="@2xl/main:hidden text-xs text-text-muted dark:text-text-muted-dark me-1">
                     {t('columns.cadence')}:
                 </span>
-                {schedule.cadenceHuman || schedule.cadenceRaw || '—'}
+                {cadenceText(schedule)}
             </div>
 
             {/* Next run */}
             <div className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                <span className="@2xl/main:hidden text-xs text-text-muted dark:text-text-muted-dark mr-1">
+                <span className="@2xl/main:hidden text-xs text-text-muted dark:text-text-muted-dark me-1">
                     {t('columns.nextRun')}:
                 </span>
                 {schedule.nextRunAt ? (
@@ -307,7 +311,7 @@ function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
             </div>
 
             {/* Status */}
-            <div className="@2xl/main:text-right">
+            <div className="@2xl/main:text-end">
                 <span
                     className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${statusStyle}`}
                 >

@@ -30,7 +30,7 @@ export const MARKDOWN_BLOCK_CLASS = cn(
     'prose-td:px-2 prose-td:py-1 prose-td:border prose-td:border-border dark:prose-td:border-border-dark',
     'prose-a:text-primary prose-a:font-medium prose-a:no-underline hover:prose-a:underline',
     'prose-blockquote:my-2 prose-blockquote:font-normal prose-blockquote:not-italic',
-    'prose-blockquote:border-l-primary/30 prose-blockquote:text-text-muted dark:prose-blockquote:text-text-muted-dark',
+    'prose-blockquote:border-s-primary/30 prose-blockquote:text-text-muted dark:prose-blockquote:text-text-muted-dark',
     'prose-hr:my-3 prose-hr:border-border dark:prose-hr:border-border-dark',
     'prose-img:my-2 prose-img:rounded-md',
 );

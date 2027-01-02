@@ -82,6 +82,37 @@ describe('TerminalSessionHost (loopback, real processes)', () => {
         expect(published[published.length - 1]).toMatchObject({ kind: 'exit' });
     });
 
+    it('a secret in the worker environment never reaches a child started with env {}', async () => {
+        const { client, published } = makeLoopbackClient();
+        const host = new TerminalSessionHost(new PtyLocalPlugin(), client, 50);
+        const inventedSecret = 'invented-worker-secret-0042';
+        process.env.EW_TEST_WORKER_SECRET = inventedSecret;
+
+        try {
+            const result = await host.run({
+                runId: RUN,
+                command: [
+                    NODE,
+                    '-e',
+                    'process.stdout.write("secret=" + (process.env.EW_TEST_WORKER_SECRET ?? "absent"))',
+                ],
+                cwd: process.cwd(),
+                env: {},
+            });
+
+            expect(result.reason).toBe('completed');
+        } finally {
+            delete process.env.EW_TEST_WORKER_SECRET;
+        }
+
+        const stdout = published
+            .filter((f): f is Extract<TerminalFrame, { kind: 'stdout' }> => f.kind === 'stdout')
+            .map((f) => Buffer.from(f.data, 'base64').toString('utf8'))
+            .join('');
+        expect(stdout).toContain('secret=absent');
+        expect(stdout).not.toContain(inventedSecret);
+    });
+
     it('a crashing command still ends the lifecycle honestly (ended/crashed)', async () => {
         const { client, heartbeats } = makeLoopbackClient();
         const host = new TerminalSessionHost(new PtyLocalPlugin(), client, 50);

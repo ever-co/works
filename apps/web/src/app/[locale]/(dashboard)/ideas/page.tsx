@@ -11,6 +11,7 @@ import {
 import { IdeasPageClient } from '@/components/ideas/IdeasPageClient';
 import { matchIdeasToWorks } from '@/components/ideas/idea-work-match';
 import { workAPI, type Work } from '@/lib/api/work';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { ROUTES } from '@/lib/constants';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -114,7 +115,7 @@ export default async function IdeasPage({ searchParams }: { searchParams: IdeasS
                 .catch(() => []),
         ]);
     } catch (err) {
-        loadError = err instanceof Error ? err.message : 'Failed to load Ideas.';
+        loadError = await loadErrorText(err);
     }
 
     const hasNext = allIdeas.length > PAGE_SIZE;

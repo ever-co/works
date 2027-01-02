@@ -4,7 +4,9 @@ import { useCallback, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { deleteKbDocumentAction } from '@/app/actions/works/kb-document';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { KbDeleteConfirmDialog } from './KbDeleteConfirmDialog';
 
 interface KbTreeDocRowProps {
@@ -34,6 +36,7 @@ interface KbTreeDocRowProps {
  */
 export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps) {
     const t = useTranslations('dashboard.workDetail.kb.delete');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -42,12 +45,15 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
     const onDelete = useCallback(() => {
         setError(null);
         startTransition(async () => {
-            const result = await deleteKbDocumentAction({
-                workId,
-                docId: doc.id,
-                path: doc.path,
-            });
+            const result = await answerOf(
+                deleteKbDocumentAction({
+                    workId,
+                    docId: doc.id,
+                    path: doc.path,
+                }),
+            );
             if (result.success) {
+                noteLibraryChange();
                 setConfirmOpen(false);
                 // Refresh the server-rendered tree so the row disappears.
                 // `useRouter` from `@/i18n/navigation` keeps the locale
@@ -57,7 +63,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                 setError(result.error ?? t('errorFallback'));
             }
         });
-    }, [router, t, workId, doc.id, doc.path]);
+    }, [answerOf, router, t, workId, doc.id, doc.path]);
 
     const title = doc.title || doc.path;
 
@@ -70,17 +76,19 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                 data-locked={doc.locked ? 'true' : undefined}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                    'flex flex-1 items-center gap-2 rounded px-2 py-1.5 pr-8 text-sm transition-colors',
+                    'flex flex-1 items-center gap-2 rounded px-2 py-1.5 pe-8 text-sm transition-colors',
                     isActive
                         ? 'bg-primary/10 text-primary dark:bg-primary/20'
                         : 'text-text-secondary dark:text-text-secondary-dark/80 hover:bg-card-hover dark:hover:bg-card-primary-dark/40 hover:text-text dark:hover:text-text-dark',
                 )}
             >
-                <span className="truncate">{title}</span>
+                <span dir="auto" className="truncate">
+                    {title}
+                </span>
                 {doc.locked ? (
                     <span
                         aria-label="locked"
-                        className="ml-auto text-xs text-text-muted dark:text-text-muted-dark/60"
+                        className="ms-auto text-xs text-text-muted dark:text-text-muted-dark/60"
                     >
                         🔒
                     </span>
@@ -98,7 +106,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                     setConfirmOpen(true);
                 }}
                 className={cn(
-                    'absolute right-1 flex h-6 w-6 items-center justify-center rounded',
+                    'absolute end-1 flex h-6 w-6 items-center justify-center rounded',
                     'text-text-muted dark:text-text-muted-dark/70',
                     'hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400',
                     // Stay visible while the dialog is open so the user

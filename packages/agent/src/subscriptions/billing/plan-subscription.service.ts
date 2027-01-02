@@ -94,7 +94,7 @@ export class ActivePlanSubscriptionError extends Error {
 class LicenceAlreadyOwnedError extends ActivePlanSubscriptionError {
     constructor() {
         super();
-        this.message = 'This commercial licence is already owned.';
+        this.message = 'This membership is already owned.';
         this.name = 'LicenceAlreadyOwnedError';
     }
 }

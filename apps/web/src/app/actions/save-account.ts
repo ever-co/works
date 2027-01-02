@@ -1,13 +1,14 @@
 'use server';
 
 import { refresh } from 'next/cache';
+import { headers } from 'next/headers';
 import { z } from 'zod';
 import { ZOD3_ERROR_MESSAGES } from '@ever-works/plugin/helpers';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { authAPI, type TermsAcceptanceClaim } from '@/lib/api';
 import type { ClaimAccountResponse } from '@/lib/api/auth';
 import { ApiResponseError } from '@/lib/api/server-api';
-import { getAuthFromCookie, setAuthCookies } from '@/lib/auth';
+import { getAuthFromCookie, setAuthCookies, type AuthUser } from '@/lib/auth';
 import type { OAuthProvider } from '@/lib/api/enums';
 import { setOAuthSaveAccountCookie, setOAuthStateCookie } from '@/lib/auth/cookies';
 import { isSaveAccountOAuthProvider } from '@/lib/anonymous/save-account-oauth';
@@ -16,6 +17,7 @@ import { ROUTES, withAppUrl } from '@/lib/constants';
 import { isEmailUnconfirmed, withUnverifiedEmailNotice } from '@/lib/auth/unverified-email';
 import { ACCOUNT_SAVED_PARAM } from '@/lib/anonymous/account-saved';
 import { isUsableUsername, normalizeUsername, USERNAME_MIN_LENGTH } from '@/lib/anonymous/username';
+import { isForwardedAction } from '@/lib/forwarded-action';
 import { PASSWORD_RULES } from './validation';
 
 export type SaveAccountField = 'email' | 'password' | 'username' | 'terms';
@@ -36,8 +38,9 @@ export interface SaveAccountFailure {
     /**
      * `session_ended`: the temporary session is gone (expired or swept), so there is nothing
      * left to save here; the form offers "start again" and "sign in" instead of "try again".
+     * `left_page`: the person has gone to another page, where the form cannot show the error.
      */
-    reason?: 'session_ended';
+    reason?: 'session_ended' | 'left_page';
 }
 
 /** The legal documents as the form displayed them; the same shape `register` accepts. */
@@ -68,6 +71,13 @@ const USERNAME_TAKEN_CODE = 'username_taken';
 export async function saveAnonymousAccount(input: SaveAccountInput): Promise<SaveAccountFailure> {
     const t = await getTranslations('validation.auth');
     const tSave = await getTranslations('anonymousAccount.save.errors');
+
+    // Next drops the cookies of a call it hands to another page. The account would be saved and its
+    // old session over, and the person signed out without a word.
+    const wouldLoseNewSession = isForwardedAction(await headers());
+    if (wouldLoseNewSession) {
+        return { success: false, error: tSave('generic'), reason: 'left_page' };
+    }
 
     const schema = z.object({
         email: z.string().trim().email(t('email.invalid')),
@@ -221,10 +231,17 @@ export async function startSavingWithProvider(
     }
 
     // The account this save is for: the one signed in now.
-    // Any failure reads as "no session". That also swallows the demo-expiry redirect
-    // getAuthFromCookie() can throw (NEXT_REDIRECT): harmless here, since a demo sandbox never
-    // reaches this action (the page refuses it and the API blocks the route on a demo host).
-    const signedIn = await getAuthFromCookie().catch(() => null);
+    // A failure says nothing about the session, so the form keeps "try again". This also swallows
+    // the demo-expiry redirect getAuthFromCookie() can throw (NEXT_REDIRECT): harmless here, since
+    // a demo sandbox never reaches this action (the page refuses it and the API blocks the route
+    // on a demo host).
+    let signedIn: AuthUser | null;
+    try {
+        signedIn = await getAuthFromCookie();
+    } catch (error) {
+        console.error('Could not check whose anonymous account is saved', error);
+        return { success: false, error: tSave('providerFailed') };
+    }
     if (!signedIn?.id) {
         return { success: false, error: tSave('sessionEnded'), reason: 'session_ended' };
     }

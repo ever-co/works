@@ -11,6 +11,7 @@ const { workSelectProps } = vi.hoisted(() => ({ workSelectProps: vi.fn() }));
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
 }));
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
@@ -29,6 +30,10 @@ vi.mock('@/components/markdown/MarkdownField', () => ({ MarkdownField: () => nul
 vi.mock('@/components/skills/SlashCommandAutocomplete', () => ({
     SlashCommandPopup: () => null,
     useSlashCommands: () => ({ handleKeyDown: vi.fn() }),
+}));
+vi.mock('@/components/ai/conversations/MentionPicker', () => ({
+    MentionPicker: () => null,
+    useMentionPicker: () => ({ update: vi.fn(), handleKeyDown: () => false }),
 }));
 vi.mock('./TaskScheduleSection', () => ({ TaskScheduleSection: () => null }));
 vi.mock('./TaskChatMessageText', () => ({ TaskChatMessageText: () => null }));

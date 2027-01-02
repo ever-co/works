@@ -45,7 +45,10 @@ export function WorkspaceSection({ children, defaultExpanded = true }: Workspace
                 >
                     <ChevronDown
                         aria-hidden="true"
-                        className={cn('h-4 w-4 transition-transform', !expanded && '-rotate-90')}
+                        className={cn(
+                            'h-4 w-4 transition-transform',
+                            !expanded && '-rotate-90 rtl:rotate-90',
+                        )}
                     />
                     {t('title')}
                     <span className="sr-only">{expanded ? t('hide') : t('show')}</span>

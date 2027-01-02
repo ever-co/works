@@ -24,33 +24,20 @@ const OUTCOME_STYLES: Record<GoalOutcome, string> = {
 };
 
 /**
- * Format an ISO timestamp for display. Locale/timezone formatting
- * differs between the server and client render, so callers wrap the
- * output in an element with `suppressHydrationWarning`.
- */
-export function formatDateTime(iso: string | null | undefined): string {
-    if (!iso) return '—';
-    const ms = Date.parse(iso);
-    if (!Number.isFinite(ms)) return '—';
-    return new Date(ms).toLocaleString(undefined, {
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-    });
-}
-
-/**
  * Format a metric observation for display: compact thousands
  * grouping, at most two decimals with trailing zeros trimmed, unit
  * suffix. `null`/non-finite renders an em dash.
  */
-export function formatMetricValue(value: number | null | undefined, unit?: string): string {
+export function formatMetricValue(
+    value: number | null | undefined,
+    locale: string,
+    unit?: string,
+): string {
     if (value === null || value === undefined || !Number.isFinite(value)) {
         return '—';
     }
     const rounded = Math.round(value * 100) / 100;
-    const formatted = rounded.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const formatted = rounded.toLocaleString(locale, { maximumFractionDigits: 2 });
     return unit ? `${formatted} ${unit}` : formatted;
 }
 

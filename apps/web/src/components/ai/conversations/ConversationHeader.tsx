@@ -5,6 +5,7 @@ import { ChevronDown, ChevronLeft, Diamond, Pencil, X } from 'lucide-react';
 import type { ConversationContextType } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import type { ChatConversationContext } from '../ChatProvider';
 
@@ -77,7 +78,7 @@ export function ConversationHeader({
                         data-testid="conversation-panel-back"
                         className={headerButtonClass}
                     >
-                        <ChevronLeft className="h-4 w-4" />
+                        <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
                     </button>
                 )}
                 {onSwitch ? (
@@ -88,15 +89,20 @@ export function ConversationHeader({
                         data-testid="conversation-participant-trigger"
                         className="flex min-w-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 text-sm font-semibold text-text hover:bg-surface-secondary dark:text-white dark:hover:bg-white/5"
                     >
-                        <span className="truncate">{title}</span>
+                        <span dir={directionOfText(title)} className="truncate">
+                            {title}
+                        </span>
                         <ChevronDown className="h-3.5 w-3.5 shrink-0 text-text-muted" />
                     </button>
                 ) : (
-                    <span className="min-w-0 truncate px-1.5 text-sm font-semibold text-text dark:text-white">
+                    <span
+                        dir={directionOfText(title)}
+                        className="min-w-0 truncate px-1.5 text-sm font-semibold text-text dark:text-white"
+                    >
                         {title}
                     </span>
                 )}
-                <div className="ml-auto flex items-center gap-0.5">
+                <div className="ms-auto flex items-center gap-0.5">
                     {onRename && (
                         <button
                             type="button"
@@ -124,6 +130,7 @@ export function ConversationHeader({
             </div>
             {conversationName && (
                 <p
+                    dir="auto"
                     data-testid="conversation-name"
                     className="mt-0.5 truncate px-1.5 text-xs text-text-secondary dark:text-text-secondary-dark"
                 >
@@ -141,7 +148,7 @@ function ContextChip({ context }: { context: ChatConversationContext }) {
     const label = context.label ? t('contextChip', { type, name: context.label }) : type;
     const href = contextHref(context);
     const chipClass =
-        'mt-1 ml-1.5 inline-flex max-w-full items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[11px] text-text-secondary dark:border-white/10 dark:text-text-secondary-dark';
+        'mt-1 ms-1.5 inline-flex max-w-full items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[11px] text-text-secondary dark:border-white/10 dark:text-text-secondary-dark';
 
     const body = (
         <>

@@ -6,6 +6,7 @@ import {
     Not,
     Brackets,
     Raw,
+    LessThan,
     LessThanOrEqual,
     In,
     Like,
@@ -17,10 +18,21 @@ import { Work } from '../../entities/work.entity';
 import { Mission } from '../../entities/mission.entity';
 import { User } from '../../entities/user.entity';
 import { WorkProposal } from '../../entities/work-proposal.entity';
+import { WorkGenerationHistory } from '../../entities/work-generation-history.entity';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { config } from '../../config';
+import {
+    GenerateStatusType,
+    type CommunityPrState,
+    type StateBeforeStart,
+} from '../../entities/types';
 import { redactGenerationText } from '../../utils/error-text-redaction';
+import { GENERATION_START_LEASE_MS, stateBeforeStart } from '../../works/generation-start';
 import { hasRepositoryRole } from '../../works/repository-work-guard';
+import {
+    GITHUB_REPOSITORY_ID,
+    type OtherWebsiteWork,
+} from '../../works/website-repository-ownership';
 
 /**
  * Cross-database case-insensitive LIKE using LOWER() function.
@@ -412,6 +424,45 @@ export class WorkRepository {
     }
 
     /**
+     * Owner-claim (work-members spec §5.1) — compare-and-set of the Work's owner.
+     *
+     * Hands the Work to `next.userId` ONLY while it still stands where its caller read it: the
+     * same owner, Tenant and Organization. A Work whose owner or workspace changed in between
+     * writes nothing and answers `false`, so an invitation issued by a former owner can never
+     * hand the Work away. `next.tenantId` and `next.owner` are written only when given.
+     * Portable: one conditional UPDATE, the same on Postgres, SQLite, MySQL and MariaDB.
+     */
+    async casOwner(
+        id: string,
+        expected: { userId: string; tenantId: string | null; organizationId: string | null },
+        next: { userId: string; tenantId?: string | null; owner?: string },
+        manager?: EntityManager,
+    ): Promise<boolean> {
+        if (!id || !expected.userId || !next.userId) {
+            return false;
+        }
+        let works = this.repository;
+        if (manager) {
+            works = manager.getRepository(Work);
+        }
+        const where: FindOptionsWhere<Work> = {
+            id,
+            userId: expected.userId,
+            tenantId: expected.tenantId ?? IsNull(),
+            organizationId: expected.organizationId ?? IsNull(),
+        };
+        const patch: Partial<Work> = { userId: next.userId };
+        if (next.tenantId !== undefined) {
+            patch.tenantId = next.tenantId;
+        }
+        if (next.owner !== undefined) {
+            patch.owner = next.owner;
+        }
+        const result = await works.update(where, patch);
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * APW-08 T50 — one page of App Work ids whose Task base branch is still unset, in id order
      * after `afterId` (keyset paging, so a Work the backfill has to leave alone is never read
      * twice in one run). `kind = 'app'` is in the query, so no other kind is ever visited, and
@@ -650,6 +701,24 @@ export class WorkRepository {
     }
 
     /**
+     * Whether a generation run of this Work ever finished well, as its history records it; with
+     * `startedBefore`, only a run that started before that moment counts. The website create
+     * reads it for a Work from before the website record: such a Work had a website, so a
+     * repository it finds under that name is not taken for somebody else's.
+     */
+    async hasFinishedGeneration(workId: string, startedBefore?: Date): Promise<boolean> {
+        const where: FindOptionsWhere<WorkGenerationHistory> = {
+            workId,
+            status: GenerateStatusType.GENERATED,
+        };
+        if (startedBefore) {
+            where.createdAt = LessThan(startedBefore);
+        }
+        const finished = await this.repository.manager.count(WorkGenerationHistory, { where });
+        return finished > 0;
+    }
+
+    /**
      * Website repository ownership — the ids of every OTHER Work whose repositories include
      * `<owner>/<repo>`, whatever its kind or account, case-insensitively.
      *
@@ -678,16 +747,66 @@ export class WorkRepository {
         const targetOwner = owner.toLowerCase();
         const targetRepo = repo.toLowerCase();
 
-        const candidates = await this.repository
+        const candidates = await this.otherWorksThatMayName(targetOwner, targetRepo, excludeWorkId);
+
+        return candidates
+            .filter((work) => workNamesRepository(work, targetOwner, targetRepo))
+            .map((work) => work.id);
+    }
+
+    /**
+     * The OTHER Works whose WEBSITE `<owner>/<repo>` is, whatever their account,
+     * case-insensitively: the website repository they recorded making, their recorded website
+     * role, or the name their website role resolves to. A Work that only reads the repository as
+     * its source, or keeps it as its data or code repository, is not one of them. Each comes with
+     * its account and the GitHub id it recorded for that name, if any. `[]` for a blank
+     * `owner` / `repo`.
+     */
+    async findOtherWebsiteWorks(
+        owner: string,
+        repo: string,
+        excludeWorkId: string,
+    ): Promise<OtherWebsiteWork[]> {
+        if (!owner || !repo) {
+            return [];
+        }
+        const targetOwner = owner.toLowerCase();
+        const targetRepo = repo.toLowerCase();
+
+        const candidates = await this.otherWorksThatMayName(targetOwner, targetRepo, excludeWorkId);
+
+        return candidates
+            .filter((work) => workHasWebsite(work, targetOwner, targetRepo))
+            .map((work) => ({
+                id: work.id,
+                userId: work.userId,
+                recordedId: recordedWebsiteIdFor(work, targetOwner, targetRepo),
+            }));
+    }
+
+    /**
+     * The OTHER Works that may name `<owner>/<repo>` (both lower-cased): SQL narrows on the owner
+     * column, the account username for a Work with no owner, the recorded website full name, or
+     * the repository name appearing in the `simple-json` source record. Over-matches; the caller
+     * resolves each candidate's repositories in memory.
+     */
+    private otherWorksThatMayName(
+        targetOwner: string,
+        targetRepo: string,
+        excludeWorkId: string,
+    ): Promise<Work[]> {
+        return this.repository
             .createQueryBuilder('work')
             .leftJoin('work.user', 'user')
             .select([
                 'work.id',
+                'work.userId',
                 'work.slug',
                 'work.kind',
                 'work.owner',
                 'work.sourceRepository',
                 'work.websiteRepositoryFullName',
+                'work.websiteRepositoryId',
                 'user.id',
                 'user.username',
             ])
@@ -708,10 +827,6 @@ export class WorkRepository {
                 }),
             )
             .getMany();
-
-        return candidates
-            .filter((work) => workNamesRepository(work, targetOwner, targetRepo))
-            .map((work) => work.id);
     }
 
     /**
@@ -1080,6 +1195,51 @@ export class WorkRepository {
         return count > 0;
     }
 
+    /**
+     * The person's Works of this short name that an account import made from `importedFromOwner`
+     * and then moved to another Git login (`Work.importedFromOwner`).
+     */
+    async findMovedByImport({
+        userId,
+        importedFromOwner,
+        slug,
+    }: {
+        userId: string;
+        importedFromOwner: string;
+        slug: string;
+    }): Promise<Work[]> {
+        return this.repository.find({
+            where: { userId, slug, importedFromOwner, owner: Not(importedFromOwner) },
+            relations: ['user'],
+            order: { createdAt: 'ASC' },
+        });
+    }
+
+    /** `Work.importedFromOwner`, which no default read selects; `null` for an unknown id. */
+    async findImportedFromOwner(id: string): Promise<string | null> {
+        const row = await this.repository
+            .createQueryBuilder('work')
+            .select('work.id', 'id')
+            .addSelect('work.importedFromOwner', 'importedFromOwner')
+            .where('work.id = :id', { id })
+            .getRawOne<{ id: string; importedFromOwner: string | null }>();
+        return row?.importedFromOwner ?? null;
+    }
+
+    /** The person's Works of this short name, under any owner or none, the oldest first. */
+    async findAllByUserAndSlug(userId: string, slug: string): Promise<Work[]> {
+        return this.repository.find({
+            where: { userId, slug },
+            relations: ['user'],
+            order: { createdAt: 'ASC' },
+        });
+    }
+
+    /** How many of the person's Works have this short name, under any owner. */
+    async countByUserAndSlug(userId: string, slug: string): Promise<number> {
+        return this.repository.count({ where: { userId, slug } });
+    }
+
     async countByUserAndWebsiteTemplateId(
         userId: string,
         websiteTemplateId: string,
@@ -1242,6 +1402,16 @@ export class WorkRepository {
         return rows.map((w) => w.id);
     }
 
+    /** Those of `ids` this user created. */
+    async findIdsCreatedBy(userId: string, ids: string[]): Promise<string[]> {
+        if (ids.length === 0) return [];
+        const rows = await this.repository.find({
+            where: { id: In(ids), userId },
+            select: { id: true },
+        });
+        return rows.map((work) => work.id);
+    }
+
     /**
      * Org-wide Memory (Cortex P1) — sibling to
      * {@link findIdsByOrganization} that also returns each Work's display
@@ -1298,6 +1468,90 @@ export class WorkRepository {
         });
     }
 
+    /**
+     * Marks the work as generating, for one caller only. The UPDATE checks that no start happened or
+     * went on since the caller read `work`, so of two starts at the same moment one gets null.
+     */
+    async claimGenerationStart(work: Work): Promise<Date | null> {
+        const startedAt = new Date();
+        const result = await this.repository.update(
+            {
+                id: work.id,
+                generationStartedAt: work.generationStartedAt ?? IsNull(),
+                generationProgressedAt: work.generationProgressedAt ?? IsNull(),
+            },
+            {
+                generateStatus: {
+                    status: GenerateStatusType.GENERATING,
+                    preparing: stateBeforeStart(work),
+                },
+                generationStartedAt: startedAt,
+                generationProgressedAt: startedAt,
+                generationFinishedAt: null,
+            },
+        );
+        return (result.affected ?? 0) > 0 ? startedAt : null;
+    }
+
+    /** Says that the claimed start is still preparing. See `GENERATION_START_LEASE_MS`. */
+    async renewGenerationStart(id: string, startedAt: Date): Promise<void> {
+        await this.repository.update(
+            { id, generationStartedAt: startedAt, generationFinishedAt: IsNull() },
+            { generationProgressedAt: new Date() },
+        );
+    }
+
+    /**
+     * Ends the preparation of a claimed start: from here on it is a run. False once somebody
+     * cancelled the start, or another start took it over.
+     */
+    async confirmGenerationStart(id: string, startedAt: Date): Promise<boolean> {
+        const result = await this.repository.update(
+            { id, generationStartedAt: startedAt, generationFinishedAt: IsNull() },
+            {
+                generateStatus: { status: GenerateStatusType.GENERATING },
+                generationProgressedAt: new Date(),
+            },
+        );
+        return (result.affected ?? 0) > 0;
+    }
+
+    /** Puts back what `work` said before the claim, unless the claimed start has ended meanwhile. */
+    async releaseGenerationStart(work: Work, startedAt: Date): Promise<void> {
+        await this.repository.update(
+            { id: work.id, generationStartedAt: startedAt, generationFinishedAt: IsNull() },
+            this.columnsOf(stateBeforeStart(work)),
+        );
+    }
+
+    /** Undoes a start whose server stopped, unless another start took it over since `work` was read. */
+    async undoLostGenerationStart(work: Work): Promise<void> {
+        await this.repository.update(
+            {
+                id: work.id,
+                generationStartedAt: work.generationStartedAt,
+                generationProgressedAt: work.generationProgressedAt,
+                generationFinishedAt: IsNull(),
+            },
+            this.columnsOf(stateBeforeStart(work)),
+        );
+    }
+
+    private columnsOf(state: StateBeforeStart) {
+        const toDate = (time: number | null) => {
+            if (time === null) {
+                return null;
+            }
+            return new Date(time);
+        };
+        return {
+            generateStatus: state.generateStatus,
+            generationStartedAt: toDate(state.startedAt),
+            generationProgressedAt: toDate(state.progressedAt),
+            generationFinishedAt: toDate(state.finishedAt),
+        };
+    }
+
     async recordGenerationFinishTime(id: string, finishedAt: Date): Promise<void> {
         await this.repository.update(id, {
             generationFinishedAt: finishedAt,
@@ -1315,6 +1569,24 @@ export class WorkRepository {
             .getMany();
 
         return stalledWorks;
+    }
+
+    /** Starts whose server stopped while it prepared the run. */
+    async getLostGenerationStarts(): Promise<Work[]> {
+        return this.repository
+            .createQueryBuilder('work')
+            .select([
+                'work.id',
+                'work.generateStatus',
+                'work.generationStartedAt',
+                'work.generationProgressedAt',
+            ])
+            .where('work.generationProgressedAt < :silentSince', {
+                silentSince: Date.now() - GENERATION_START_LEASE_MS,
+            })
+            .andWhere('work.generationFinishedAt IS NULL')
+            .andWhere('work.generateStatus LIKE :preparing', { preparing: '%"preparing":{%' })
+            .getMany();
     }
 
     /**
@@ -1591,6 +1863,34 @@ export class WorkRepository {
     }
 
     /**
+     * Notes when the community pull requests of a Work were looked at and what stopped the look.
+     * It is written every hour for Works nobody edited, so it keeps `updatedAt`. The state is
+     * read again here: the caller may hold one from before another check.
+     */
+    async noteCommunityPrCheck(
+        id: string,
+        check: Pick<CommunityPrState, 'lastCheckedAt' | 'lastError'>,
+    ): Promise<void> {
+        const work = await this.repository.findOne({
+            where: { id },
+            select: { id: true, communityPrState: true },
+        });
+        if (!work) return;
+
+        const savedState = work.communityPrState ?? { processedPrNumbers: [], totalItemsAdded: 0 };
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        await this.repository
+            .createQueryBuilder()
+            .update(Work)
+            .set({
+                communityPrState: { ...savedState, ...check },
+                updatedAt: () => keepUpdatedAt,
+            })
+            .where('id = :id', { id })
+            .execute();
+    }
+
+    /**
      * Find all works with comparison generation enabled.
      */
     async findWithComparisonsEnabled(): Promise<Work[]> {
@@ -1805,10 +2105,7 @@ function applyWorkOrganizationPin(
  */
 function workNamesRepository(work: Work, owner: string, repo: string): boolean {
     const names = (candidateOwner: unknown, candidateRepo: unknown): boolean =>
-        typeof candidateOwner === 'string' &&
-        typeof candidateRepo === 'string' &&
-        candidateOwner.toLowerCase() === owner &&
-        candidateRepo.toLowerCase() === repo;
+        isRepository(candidateOwner, candidateRepo, owner, repo);
 
     const source = work.sourceRepository;
     if (source && names(source.owner, source.repo)) return true;
@@ -1836,4 +2133,59 @@ function workNamesRepository(work: Work, owner: string, repo: string): boolean {
         return true;
     }
     return hasRepositoryRole(work, 'work') && names(work.getRepoOwner('work'), work.getMainRepo());
+}
+
+/**
+ * Whether `<owner>/<repo>` (both already lower-cased) is `work`'s website: the repository it
+ * recorded making, its recorded website role, or the name its website role resolves to.
+ */
+function workHasWebsite(work: Work, owner: string, repo: string): boolean {
+    if (recordsWebsite(work, owner, repo)) {
+        return true;
+    }
+    const website = work.sourceRepository?.relatedRepositories?.website;
+    if (isRepository(website?.owner, website?.repo, owner, repo)) {
+        return true;
+    }
+    if (!hasRepositoryRole(work, 'website')) {
+        return false;
+    }
+    return isRepository(work.getRepoOwner('website'), work.getWebsiteRepo(), owner, repo);
+}
+
+/** Whether `work` recorded making `<owner>/<repo>` (both already lower-cased) as its website. */
+function recordsWebsite(work: Work, owner: string, repo: string): boolean {
+    const recorded = (work.websiteRepositoryFullName ?? '').trim();
+    const slash = recorded.lastIndexOf('/');
+    if (slash <= 0) {
+        return false;
+    }
+    return isRepository(recorded.slice(0, slash), recorded.slice(slash + 1), owner, repo);
+}
+
+/** The GitHub id `work` recorded when it made `<owner>/<repo>` as its website; null when none. */
+function recordedWebsiteIdFor(work: Work, owner: string, repo: string): string | null {
+    if (!recordsWebsite(work, owner, repo)) {
+        return null;
+    }
+    const id = (work.websiteRepositoryId ?? '').trim();
+    if (!GITHUB_REPOSITORY_ID.test(id)) {
+        return null;
+    }
+    return id;
+}
+
+/** Whether `candidateOwner/candidateRepo` is `<owner>/<repo>` (both already lower-cased). */
+function isRepository(
+    candidateOwner: unknown,
+    candidateRepo: unknown,
+    owner: string,
+    repo: string,
+): boolean {
+    return (
+        typeof candidateOwner === 'string' &&
+        typeof candidateRepo === 'string' &&
+        candidateOwner.toLowerCase() === owner &&
+        candidateRepo.toLowerCase() === repo
+    );
 }

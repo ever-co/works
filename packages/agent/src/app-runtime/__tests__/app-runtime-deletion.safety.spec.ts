@@ -611,6 +611,19 @@ describe('describeDeletion — what the delete dialog lists', () => {
         expect(description.deployInProgress).toBe(true);
         expect(description.deleting).toBe(true);
     });
+
+    it('says what a running removal does with the stored data, and nothing about it otherwise', async () => {
+        const deletionRequestedAt = new Date(NOW);
+        const deletes = rig({ state: row({ deletionRequestedAt, deletionDeleteData: true }) });
+        const keeps = rig({ state: row({ deletionRequestedAt, deletionDeleteData: false }) });
+        const idle = rig({ state: row({ deletionRequestedAt: null, deletionDeleteData: null }) });
+
+        expect((await deletes.service.describeDeletion('work-1')).deleteStoredData).toBe(true);
+        expect((await keeps.service.describeDeletion('work-1')).deleteStoredData).toBe(false);
+        expect(await idle.service.describeDeletion('work-1')).not.toHaveProperty(
+            'deleteStoredData',
+        );
+    });
 });
 
 describe('the not-started reasons are a closed list', () => {

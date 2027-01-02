@@ -12,8 +12,8 @@ import { TriggerWorkflowRunSweeperModule } from '../../trigger/worker/modules/tr
  * landing mid-walk, or `maxDuration` expiry. In each of those the process is
  * gone before `onFailure` can run, and because the task declares
  * `maxAttempts: 1` there is no redelivery either — so without this the row
- * reads `queued`/`running` forever, with `finishedAt` and `durationMs` NULL
- * and no cancel route to clear it.
+ * reads `queued`/`running` until its owner presses Stop, with `finishedAt` and
+ * `durationMs` NULL.
  *
  * `agent_runs` has had this pair (an `onFailure` write plus
  * `agent-run-sweeper`) since the sweeper was added for it, and

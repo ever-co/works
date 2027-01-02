@@ -13,36 +13,61 @@ This page is a tour of all three: what each block shows, when it appears, and wh
 
 ## The home page at `/`
 
-The page opens with **"Welcome back, {username}!"** and a strip of stat tiles, then a stack of blocks. Three of the blocks are _signal_ blocks — they render only when they have something to say, so a healthy, quiet account sees a shorter page, not empty shells.
+The page opens with a one-line prompt box and its kind chips (the same composer as the [+ New page](./new-page.md)), then the **Your workspace** card: the **Today** counters and, under **All**, the stat tiles. Then come **Needs you**, **Working now**, **Today** beside **This week**, and **Recent activity**. Everything else sits under a **More** heading you can collapse: Action approvals, Missions, Ideas, Works, Tasks and Agents. Action approvals render only when something waits for a decision. A brand-new account with nothing to report sees a **Nothing yet.** card with **Set up your first agent** in place of the morning blocks.
 
 ```mermaid
 flowchart TD
-    H[Welcome header + nine stat tiles] --> A
-    A{Pending agent proposals?} -- yes --> AQ[Action approvals]
-    A -- no --> B
-    AQ --> B
-    B{Anything errored, blocked or over budget?} -- yes --> AT[Needs attention]
-    B -- no --> C
-    AT --> C
-    C{Any scheduled run coming?} -- yes --> SO[Coming up]
-    C -- no --> M
-    SO --> M
+    P[Prompt box] --> WS[Your workspace: Today counters + stat tiles]
+    WS --> NY[Needs you, with Also broken]
+    NY --> WN[Working now] --> TD[Today beside This week] --> RA[Recent activity]
+    RA --> MO[More]
+    MO --> A{Pending agent proposals?}
+    A -- yes --> AQ[Action approvals]
+    A -- no --> M
+    AQ --> M
     M[Missions] --> I[Ideas] --> W[Works] --> T[Tasks] --> AG[Agents]
 ```
 
-| Block                | Always shown?                   | What it is for                                                    |
-| -------------------- | ------------------------------- | ----------------------------------------------------------------- |
-| **Stat tiles**       | Yes (Teams tile is conditional) | Counts and month spend, each a shortcut to its catalog            |
-| **Action approvals** | Only with pending proposals     | Approve or reject side-effectful actions your Agents want to take |
-| **Needs attention**  | Only with problems              | Errored Agents, failed builds, blocked Tasks, an exhausted budget |
-| **Coming up**        | Only with scheduled runs        | The next three scheduled Work or Mission runs                     |
-| **Missions**         | Yes                             | Three most recent Missions with Ideas / Works / Sites counters    |
-| **Ideas**            | Yes                             | Three Idea cards, quick-add, AI research ("Suggest more")         |
-| **Works**            | Yes                             | Six most recent Works                                             |
-| **Tasks**            | Yes                             | Five most recent in-flight Tasks, list or card view               |
-| **Agents**           | Yes                             | Three most recent Agents with status, scope and heartbeat         |
+| Block                | Always shown?                   | What it is for                                                                                                                                               |
+| -------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Prompt box**       | Yes                             | Start a Mission, an Idea, an Agent, a Task or a Work in one sentence, with the same chips as `/new`                                                          |
+| **Stat tiles**       | Yes (Teams tile is conditional) | Counts and month spend, each a shortcut to its catalog, under **All** in the **Your workspace** card                                                         |
+| **Needs you**        | Yes                             | Up to five decisions waiting on you and how long each has waited, answered right there when they come with choices; **Open all (N)** opens them in the Inbox |
+| **Working now**      | Yes                             | Up to five runs in progress with their elapsed time; **See all runs**                                                                                        |
+| **This week**        | Yes                             | Spend and runs over the last 7 days against your account-wide cap; **Manage spend**                                                                          |
+| **Recent activity**  | Yes                             | The latest eight Live Feed events; **Open the feed**                                                                                                         |
+| **Action approvals** | Only with pending proposals     | Approve or reject side-effectful actions your Agents want to take                                                                                            |
+| **Also broken**      | Only with problems              | Inside **Needs you**: errored Agents, failed builds, blocked Tasks, an exhausted budget                                                                      |
+| **Today**            | Yes                             | The schedules of your local day: up to three that already ran, then up to six still due                                                                      |
+| **Missions**         | Yes                             | Three most recent Missions with Ideas / Works / Sites counters                                                                                               |
+| **Ideas**            | Yes                             | Three Idea cards, quick-add, AI research ("Suggest more")                                                                                                    |
+| **Works**            | Yes                             | Six most recent Works                                                                                                                                        |
+| **Tasks**            | Yes                             | Five most recent in-flight Tasks, list or card view                                                                                                          |
+| **Agents**           | Yes                             | Three most recent Agents with status, scope and heartbeat                                                                                                    |
 
 Every number on the page is fetched in parallel when the page loads, and every fetch is caught individually: if one backend call fails you see a zero or a missing block, never a broken home page.
+
+### Get set up
+
+A new account sees a **Get set up** card above everything else, with five steps: connect your AI provider, meet your agents, ship your first task, answer your first decision and put one job on a schedule. The first open step has the filled button. Each step ticks itself off when the platform sees that it happened, see [Onboarding](./onboarding.md#first-hour-checklist-data).
+
+- **Not for me** takes a step out of the count, and **Undo** puts it back.
+- **Set up my agents** opens the team step of the guided setup right on the page. Without the permission to add Agents the row reads _Waiting on an admin_.
+- The **✕** hides the card. When every step that applies is done, it shrinks to one line with **Dismiss**, and leaves by itself after seven days.
+- **Set up Ever Works** in the [Help drawer](#the-help-drawer) brings the card back.
+
+The card looks again once a minute while the page is open. When the server cannot tell in time, the rest of the page is shown and the card fills in on its own. A step that could not be checked says _Couldn't check_ and stays open.
+
+### Hide the blocks you do not use
+
+**Needs you**, **Working now**, **Today**, **This week** and **Recent activity** each have a **⋯** menu in their heading with **Hide this**. A hidden block leaves the page and is no longer loaded.
+
+- At the end of the page, **Show hidden blocks (N)** lists what you have hidden. **Show** brings one block back, **Show all** brings back every one.
+- The prompt box and the **Your workspace** card cannot be hidden. Its **Today** counters keep counting the decisions that wait for you, also when **Needs you** is hidden, and anything broken then shows under **Needs attention**.
+- The choice belongs to your account: it is the same on every device and in every Organization, and nobody else sees it. It also works before you have saved an account.
+- When your choice cannot be read, the page shows every block and offers no **⋯** menu until it can.
+
+Over the API, `GET /api/home/preferences` answers `{ "hiddenBlocks": ["today"] }` for the signed-in person. `PUT /api/home/preferences` with the same body replaces the whole list. The names are `needsYou`, `workingNow`, `today`, `thisWeek` and `recentActivity`; an unknown name is left out, and an empty list shows everything.
 
 ### Which "today" the page uses
 
@@ -50,10 +75,16 @@ The morning read at the top of the page (**Today**, **Needs you**, **Working now
 
 1. an explicit `?tz=` on the API call (an override; an unknown zone is a `400`);
 2. your **profile time zone** (Settings → Profile → Time zone) — when you have set one, it always wins, on every device;
-3. your **browser's** time zone, when the profile has none. The dashboard keeps it in a small `ew-browser-tz` cookie, so the server-rendered page already uses it on the first paint, and sends it as `?browserTz=`. An unknown zone there is simply ignored;
+3. your **browser's** time zone, when the profile has none. The sign-in pages, the start without an account and the dashboard keep it in a small `ew-browser-tz` cookie, so the server-rendered page already uses it on the first paint, and sends it as `?browserTz=`. An unknown zone there is simply ignored;
 4. UTC, reported as `timezoneFallback: true`.
 
 Before the browser zone was sent, an account without a profile time zone saw UTC's day, so late in the UTC evening nothing was "today" and the panel said _Nothing scheduled today_ while schedules were active. The dashboard never writes your profile: set the profile time zone if you want one fixed zone everywhere.
+
+### Which time zone the times are in
+
+Every page writes its times in the same order: your profile time zone, then the zone of your browser, then UTC. That covers the lists, the details of a Task, the runs ledger, the logs of a computer and the fields where you type a date or a time, so the field and the text beside it always agree. A few times name their own zone instead, such as a cron expression in UTC or the clock of a computer.
+
+A change under **Settings → Profile → Time zone** shows at once on the page you are on and on every page you open next. The choice is kept with your account and copied into a small `ew-saved-tz` cookie, so the server can write the times without asking for it first. Another browser picks the choice up when it opens the dashboard, and signing out removes the cookie. Clearing or changing quiet hours keeps the zone you chose.
 
 ### The nine stat tiles
 
@@ -71,26 +102,34 @@ Each tile is two lines — the icon and count, then the label with an optional q
 | **Tasks in flight** | Tasks in `todo`, `in progress` or `in review`; **(n blocked)** appears only when something is blocked | `/tasks`                                                 |
 | **Teams**           | Teams across your Organizations                                                                       | `/teams`                                                 |
 
-The **Teams** tile only appears once you belong to at least one Organization; with none, the grid stays at eight tiles. The Works, Items and Active Websites numbers come from `GET /api/works/stats`, the same endpoint the `/works` page uses for its summary. Month Spend is the number [Budgets & Usage](./budgets-and-usage.md) caps; the tile is a shortcut to that cap.
+The **Teams** tile only appears once you belong to at least one Organization; with none, the grid stays at eight tiles. The Works, Items and Active Websites numbers come from `GET /api/works/stats`, the same endpoint the `/works` page uses for its summary. A total that could not be read shows a dash, never a 0. Month Spend is the number [Budgets & Usage](./budgets-and-usage.md) caps; the tile is a shortcut to that cap.
+
+### Answering a decision
+
+A decision that arrived with one to three choices shows them as buttons on its row. Press one and the row says _Answering…_, then leaves the list with a short message about what happened: the running Agent picked the answer up, a new Run is answering it, the proposal was approved or rejected, the escalation is resolved. If somebody answered it in the meantime, the message says so and nothing changes. If the answer could not be sent, the row stays with its choices so you can try again.
+
+A decision without choices, or with more than three, shows **Open** only: it is answered in the Inbox, under **My Decisions**. **Open** is on every row, because the full text of a decision is there. So is the place to write a reason: rejecting from the dashboard sends no reason.
 
 ### Needs attention
 
-The red-and-amber **Needs attention** block collects the things that will not fix themselves. Each card is a link straight to the entity, ordered danger first, then most recent first, and capped at six on the home page — the rest stay discoverable on their own catalog pages.
+The red-and-amber **Also broken** list, inside the **Needs you** block, collects the things that will not fix themselves. When the morning report cannot load, the same cards show under the **Needs attention** title instead. Each card is a link straight to the entity, ordered danger first, then most recent first, and capped at six on the home page — the rest stay discoverable on their own catalog pages.
 
-| Card title                 | Fires when                                                                                             | Severity                                                                                  | Opens                                  |
-| -------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | -------------------------------------- |
-| **Agent "{name}" errored** | An Agent's status is `error` — it auto-paused after repeated failures; the badge shows its error count | Danger                                                                                    | `/agents/:id`                          |
-| **Generation failed**      | An Idea's build failed ("{name}" could not be built)                                                   | Warning                                                                                   | `/ideas/:id`                           |
-| **Task blocked**           | A Task is in `blocked` and needs input to continue                                                     | Warning                                                                                   | `/tasks/:id`                           |
-| **Budget exceeded**        | Account-wide spend has reached its cap                                                                 | Danger when the cap hard-stops runs, warning when spend is over the cap but still allowed | `/settings/work-agent#account-budgets` |
+| Card title                 | Fires when                                                                                                                                                                                                                        | Severity                                                                                  | Opens                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------- |
+| **Agent "{name}" errored** | An Agent's status is `error` — it auto-paused after repeated failures; the badge shows its error count                                                                                                                            | Danger                                                                                    | `/agents/:id`                          |
+| **Schedule run failed**    | A schedule that is on, but its last run failed: a Work's scheduled update, an Agent's heartbeat, a schedule on one of your computers, or a scheduled Mission that stopped with an error                                           | Danger                                                                                    | The page of the schedule's owner       |
+| **Schedule paused**        | A Work's scheduled updates, a recurring Task or a schedule on one of your computers stopped without a person. The card says why: failures in a row, a plan that does not include the schedule, or settings that could not be read | Warning                                                                                   | The page of the schedule's owner       |
+| **Generation failed**      | An Idea's build failed ("{name}" could not be built)                                                                                                                                                                              | Warning                                                                                   | `/ideas/:id`                           |
+| **Task blocked**           | A Task is in `blocked` and needs input to continue                                                                                                                                                                                | Warning                                                                                   | `/tasks/:id`                           |
+| **Budget exceeded**        | Account-wide spend has reached its cap                                                                                                                                                                                            | Danger when the cap hard-stops runs, warning when spend is over the cap but still allowed | `/settings/work-agent#account-budgets` |
 
-Two more card kinds — **Schedule run failed** and **Schedule paused** — are designed into the block, but the home page does not yet compose them; today a failed or paused schedule is visible in the **Schedules** view of [Activity](./activity.md) (`/activity?view=schedules`) and on the Work's own **Schedule** tab (see [Scheduled Updates](./scheduled-updates.md)).
+A schedule somebody paused on purpose gets no card, also when its last run failed, and neither do the schedules of a Work that is paused as a whole. It carries a paused badge in the **Today** panel when it falls on the day, and is listed in the **Schedules** view of [Activity](./activity.md) (`/activity?view=schedules`). A schedule that was paused before the platform kept the reason gets the card only when its last run failed. When more schedules stopped than there are cards, **Show all paused schedules** opens that view with the paused ones. A card goes away when the schedule runs again or is cancelled. An errored Agent has one card, its own, even when it runs on a schedule. If the list of schedules cannot be read, the other cards still show.
 
-### Coming up
+### Today {#coming-up}
 
-**Coming up** lists the next three scheduled runs across your account — a **Work** schedule or a scheduled **Mission** tick — soonest first, each row showing the Work or Mission name, a `WORK` / `MISSION` chip, and the next run date and time. When more runs are queued, a **+N more** link opens the full Schedules view at `/activity?view=schedules`.
+**Today** lists the schedules of your local day, of every kind (Work schedules, Mission ticks, recurring Tasks, Agent heartbeats and the rest). Up to three runs that already ran today come first, dimmed, then up to six runs still due today, soonest first. Each row shows the time, the name and its kind. A run that worked has a green tick; one that failed, was skipped (for example because the Agent's spending cap refused it) or was cancelled has no tick and says so in a word. When more runs are due, a **+N more** link opens the full Schedules view at `/activity?view=schedules`.
 
-The rows come from `GET /api/schedules?enabledOnly=true`, the same aggregation the Schedules view reads, so the two never disagree. A schedule with no computable next run is not "coming up" and is left out; an account with nothing scheduled sees no block at all.
+The rows come from the `today` block of `GET /api/home/summary`, built from the same schedule aggregation the Schedules view reads, so the two never disagree. A schedule with no computable next run is never due and is left out. A day with nothing scheduled shows _Nothing scheduled today._ with a **Set something up** link.
 
 ### Action approvals
 
@@ -98,12 +137,12 @@ When an Agent wants to do something side-effectful that its permissions do not l
 
 Each row shows:
 
-- the **action type** — `Spawn agent`, `Schedule task`, `Send message`, `Budget override`, or a generic `Action`;
+- the **action type** — `Spawn agent`, `Schedule task`, `Send message`, `Budget override`, `Merge pull request`, or a generic `Action`;
 - any **risk flags** — `Budget override`, `Destructive`, `Cross-scope`, `High fan-out`;
 - the proposal's title;
-- **Reject** and **Approve** buttons. **Approve all** in the block header approves every pending row in one call; rows decided elsewhere in the meantime are skipped and reported ("Approved 3 actions, 1 already decided").
+- **Reject** and **Approve** buttons. **Approve all** in the block header approves the pending rows in one call; rows decided elsewhere in the meantime are skipped and reported ("Approved 3 actions, 1 already decided"). A pull request merge, an email draft, an Agent's change to its own files, a proposal to close an escalation and an Agent's held action on a computer are never approved in bulk: they stay in the list and need a decision one at a time.
 
-The block disappears as soon as the last row is decided. The same queue is available over the API — `GET /api/agent-approvals` (defaults to the pending queue; filter with `?status=`), `POST /api/agent-approvals/:id/approve`, `POST /api/agent-approvals/:id/reject`, and `POST /api/agent-approvals/approve-all` with an optional `ids` list. Deciding an already-decided proposal returns `409`.
+The block disappears as soon as the last row is decided. The same queue is available over the API — `GET /api/agent-approvals` (defaults to the pending queue; filter with `?status=`), `POST /api/agent-approvals/:id/approve`, `POST /api/agent-approvals/:id/reject`, and `POST /api/agent-approvals/approve-all` with an optional `ids` list. Deciding an already-decided proposal returns `409`. Approving and rejecting need a person signed in to Ever Works: a call made with an API key is refused with `403`.
 
 Approval requests also land in the operator **Inbox** at `/inbox` (the second sidebar entry), next to the blocking questions and escalations your Agents send you, so you can answer them from either place.
 
@@ -119,23 +158,23 @@ See [Missions](./missions.md).
 
 ### Ideas
 
-The **Ideas** block is the home-page window onto the Idea queue described in [Ideas](./ideas.md). It shows up to three Idea cards — each with **Build**, **View Work** (once built) and **Dismiss** — and a header row of controls:
+The **Ideas** block is the home-page window onto the Idea queue described in [Ideas](./ideas.md). It shows up to three Idea cards — each with **Build** (it opens the **Build this Idea** dialog: a new Work of the suggested type or another type, or an existing Work to improve, plus the plugins to turn on), **View Work** (once built) and **Dismiss** — and a header row of controls:
 
-| Control                                | What it does                                                                                                                                                                                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Show accepted** / **Show dismissed** | Toggles that filter the preview exactly like the `/ideas` page. On the home page both start **on**, so an Idea you created by hand is visible whatever its status.                                                                                     |
-| **+ Add**                              | Opens an inline text box. Describe the Idea (at least 10 characters) and press **Add** — the prompt is handed to the platform chat, which creates the Idea for you. **Create manually** beside it opens the deterministic form at `/ideas/new`.        |
-| **Settings** (gear)                    | Shortcuts into Settings → Work Agent: **Auto-generate Ideas…**, **Auto-build Works…**, **Auto-retry policy…**, **Account-wide budgets…**.                                                                                                              |
-| **Suggest more** (refresh icon)        | Asks the platform to research new Ideas for you. The block shows _"Generating ideas…"_ and polls every 2.5 seconds (for up to ten minutes) until the research run finishes. Hitting the daily limit shows _"Daily limit reached. Try again tomorrow."_ |
-| **View all (N) →**                     | Opens `/ideas`; `N` is the real total across every status, the same number as the Total Ideas tile.                                                                                                                                                    |
+| Control                                | What it does                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Show accepted** / **Show dismissed** | Toggles that filter the preview exactly like the `/ideas` page. On the home page both start **on**, so an Idea you created by hand is visible whatever its status.                                                                                                                                                                                                                 |
+| **+ Add**                              | Opens an inline text box. Describe the Idea (at least 10 characters) and press **Add** — the prompt is handed to the platform chat, which creates the Idea for you. **Create manually** beside it opens the deterministic form at `/ideas/new`.                                                                                                                                    |
+| **Settings** (gear)                    | Shortcuts into Settings → Work Agent: **Auto-generate Ideas…**, **Auto-build Works…**, **Auto-retry policy…**, **Account-wide budgets…**.                                                                                                                                                                                                                                          |
+| **Suggest more** (refresh icon)        | Asks the platform to research new Ideas for you. The block shows _"Generating ideas…"_ and polls every 2.5 seconds (for up to ten minutes) until the research run finishes. Hitting the daily limit shows _"Daily limit reached. Try again tomorrow."_ If you [turned off the research about you](./ideas.md#turn-off-the-research-about-you), it says so and links to the switch. |
+| **View all (N) →**                     | Opens `/ideas`; `N` is the real total across every status, the same number as the Total Ideas tile.                                                                                                                                                                                                                                                                                |
 
 Over the API, **Suggest more** is `POST /api/me/work-proposals/refresh`; `GET /api/me/work-proposals/status` reports whether research is running and whether another refresh is allowed, and `GET /api/me/work-proposals` lists the Ideas.
 
-Arriving at the Dashboard with `?newUser=true` and an empty Idea queue **starts a research run automatically** — this is what a brand-new account sees after the onboarding wizard hands it over.
+Arriving at the Dashboard with `?newUser=true` and an empty Idea queue **starts a research run automatically** — this is what a brand-new account sees right after sign-up.
 
 ### Works
 
-**Works** lists your six most recent Works as cards, with **+ Add** opening the picker at `/new?type=website`. Once you have more than five Works, **View all (N)** opens the `/works` catalog. An account with no Works sees _"No works yet"_ with a **Create Your First Work** button that opens the same picker. See [Creating a Work](./creating-a-work.md).
+**Works** lists your six most recent Works as cards, with **+ Add** opening the picker at `/new?type=website`. Once you have more than five Works, **View all (N)** opens the `/works` catalog. When the catalog cannot be loaded, it says so and offers **Try again**, keeps the Works it already shows, and puts a dash in place of each number it does not know. When Home itself cannot read your Works, the section says so in the same way and offers **Try again**. An account with no Works sees _"No Works yet"_ with a **Create Your First Work** button that opens the same picker. See [Creating a Work](./creating-a-work.md).
 
 ### Tasks
 
@@ -163,11 +202,11 @@ The sidebar is the same on every dashboard page. Top to bottom:
 
 ### Organization switcher
 
-The very first control is the **Organization switcher** — the avatar and name of the workspace the page is in (an Organization, or your own name on a personal page) with a chevron, or **Create organization** when you have no Organization yet. Click it to open **Switch Organization**: your personal workspace, every Organization you belong to, a check mark on the one you are in, and **Create Organization**, which opens the creation dialog. Picking another workspace saves the choice on your account and reloads the Dashboard scoped to it; it stays your workspace across pages and reloads, and opens when you start the app in a new tab, until you pick another. Organizations, invitations and roles are covered in [Teams & Organizations](../advanced/teams-and-organizations.md).
+The first control after the Ever mark is the **Organization switcher** — the avatar and name of the workspace the page is in (an Organization, or your own name on a personal page) with a chevron, or **Create organization** when you have no Organization yet. Click it to open the **Organizations** menu: your personal workspace, every Organization you belong to, a check mark on the one you are in, and **Add organization**, which opens the creation dialog. Picking another workspace saves the choice on your account and reloads the Dashboard scoped to it; it stays your workspace across pages and reloads, and opens when you start the app in a new tab, until you pick another. Organizations, invitations and roles are covered in [Teams & Organizations](../advanced/teams-and-organizations.md).
 
-### + New
+### Search and + {#-new}
 
-The primary **+ New** button opens the unified picker at `/new`, where you choose what you are starting — a Mission, an Idea, an Agent, a Task, or a Work of a given kind (Website, Landing Page, Blog, Directory, Awesome Repo, Company) — and describe it in one prompt. Every chip, and where each one leads, is described on the [+ New page](./new-page.md).
+Below the switcher sit a **Search…** field, which opens the search and command palette, and a round **+** button (**Create**). The **+** menu lists **Mission**, **Idea**, **Agent** and **Task**, each opening the unified picker at `/new` with that chip picked, and **More…**, which opens `/new` itself. There you choose what you are starting: a Mission, an Idea, an Agent, a Task, or a Work of a given kind (Website, Landing Page, Blog, Directory, Awesome Repo, Knowledge Base, Repository, App, Company, Store), and describe it in one prompt. Every chip, and where each one leads, is described on the [+ New page](./new-page.md).
 
 ### Navigation
 
@@ -181,10 +220,11 @@ The primary **+ New** button opens the unified picker at `/new`, where you choos
 | **Works**     | `/works`     | Shows a small amber **activity dot** while a Work is generating and you have not visited `/works` yet.                                                              |
 | **Tasks**     | `/tasks`     | See [Tasks](./tasks.md).                                                                                                                                            |
 | **Teams**     | `/teams`     | The hub for people _and_ Agents — tabs **Teams \| Agents \| Sessions \| Archived**. Stays highlighted on `/teams/*`, `/agents/*` and `/skills/*`.                   |
+| **Fleet**     | `/fleet`     | Only when the operator switches the Fleet hub on. Stays highlighted on `/fleet/*`. See [Fleet](./fleet.md).                                                         |
 | **Memory**    | `/memory`    | Organization-wide memory; also hosts the Meetings block, so `/meetings/*` keeps it highlighted. See [Decisions & Review](./memory-decisions.md).                    |
 | **Templates** | `/templates` | Website, Work and Mission template catalogs. See [Work Templates](./work-templates.md).                                                                             |
 | **Plugins**   | `/plugins`   | See [Plugins](./plugins.md).                                                                                                                                        |
-| **Activity**  | `/activity`  | The log and the Schedules view. See [Activity](./activity.md).                                                                                                      |
+| **Activity**  | `/activity`  | The **Log**, **Runs**, **Live Feed** and **Schedules** views, plus **Sessions** where that feature is on. See [Activity](./activity.md).                            |
 | **Settings**  | `/settings`  | See [The Settings Map](./settings-map.md).                                                                                                                          |
 
 ### Collapse toggle
@@ -204,9 +244,12 @@ Your avatar, username and email at the bottom open the profile menu:
 | Item                   | Goes to                                                                      |
 | ---------------------- | ---------------------------------------------------------------------------- |
 | **Account Settings**   | `/settings`                                                                  |
-| **Help & Docs**        | docs.ever.works (new tab)                                                    |
+| **Preferences**        | `/settings/preferences`: theme, App Launcher position and language           |
+| **Help & Docs**        | Opens the Help drawer on its **Manual** tab                                  |
+| **Documentation site** | docs.ever.works (new tab)                                                    |
 | **Support**            | The GitHub issue tracker (new tab)                                           |
-| **Keyboard Shortcuts** | Opens the Help drawer                                                        |
+| **Keyboard Shortcuts** | Opens the Help drawer on its **Shortcuts** tab                               |
+| **About Ever Works**   | `/about`: versions, environment and project links                            |
 | **Billing**            | `/settings/billing` — see [Credits & Billing](./credits-and-billing.md)      |
 | **Usage & Credits**    | `/settings/usage` — see [The Settings Map](./settings-map.md#usage--credits) |
 | **Sign Out**           | Ends the session                                                             |
@@ -219,57 +262,71 @@ When the platform chat is collapsed, a small expand button sits on the sidebar's
 
 Left to right, the header carries:
 
-| Control           | What it does                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Menu**          | On narrow screens only — opens the sidebar overlay.                                                                                                                                                                                                                                                                                                                                                                                |
-| **Work switcher** | Appears only while you are inside a Work (`/works/:id/…`). A search box that filters your Works by name or slug; pick another one and you land on the **same tab** of that Work, query string included. The badge beside the name shows the Work's generation status — it shimmers while generating and refreshes every five seconds; a warning icon means the last run finished with warnings, and hovering it shows the message. |
-| **Setup badge**   | **Onboarding n/N** — appears when you closed the [setup wizard](./onboarding.md) before finishing and have no Works yet. Click it to reopen the wizard where you left off; the **X** ("Hide onboarding shortcut") hides it in this browser without marking setup complete. `N` is 7 to 10 depending on which steps your choices require.                                                                                           |
-| **Notifications** | The bell, with an unread count (99+ when it overflows), refreshed every 30 seconds. The dropdown lists each notification with its type icon, message, relative time and, when it has one, an action link; clicking a notification marks it read and follows the link. **X** dismisses a notification that is not persistent, and **mark all as read** clears the count. Empty state: _"No new notifications"_.                     |
-| **Theme toggle**  | Switches between light and dark mode.                                                                                                                                                                                                                                                                                                                                                                                              |
-| **Help (?)**      | Opens the Help drawer described below.                                                                                                                                                                                                                                                                                                                                                                                             |
+| Control           | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Menu**          | On narrow screens only — opens the sidebar overlay.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Work switcher** | Appears only while you are inside a Work (`/works/:id/…`). A search box that filters your Works by name or slug; pick another one and you land on the **same tab** of that Work, query string included. The badge beside the name shows the Work's generation status — it shimmers while generating and refreshes every five seconds; a warning icon means the last run finished with warnings, and hovering it shows the message. A Work you left or deleted is gone from the list at once; one that somebody else took away from you is gone when you open the list a minute later. |
+| **Setup badge**   | **Onboarding n/N** — appears when you closed the [setup wizard](./onboarding.md) before finishing and have no Works yet. Click it to reopen the wizard where you left off; the **X** ("Hide onboarding shortcut") hides it in this browser without marking setup complete. `N` is 11 to 14 depending on which steps your choices require.                                                                                                                                                                                                                                             |
+| **Search**        | Only while the sidebar is hidden or shown as an overlay: an icon that opens the search and [command palette](./command-palette.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **What's new**    | Opens the [What's new](./whats-new.md) panel of product updates, with an unread count.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Notifications** | The bell, with an unread count (99+ when it overflows), refreshed every 30 seconds. The dropdown lists each notification with its type icon, message, relative time and, when it has one, an action link; clicking a notification marks it read and follows the link. **X** dismisses a notification that is not persistent, and **mark all as read** clears the count. Empty state: _"No new notifications"_.                                                                                                                                                                        |
+| **Theme toggle**  | Switches between light and dark mode.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Help (?)**      | Opens the Help drawer described below. When you put the App Launcher in the top bar (Settings → Preferences), its button sits right after this one.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 Directly beneath the header, a self-hosted install without a background job runtime shows the banner _"Background job runtime is not configured. Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up."_ with a **Setup guide** link and a **Dismiss** button. Configuring one is covered in [Workers](./workers.md).
 
 ## The Help drawer
 
-**Help & Resources** slides in from the right — from the **?** button in the header, the **Keyboard Shortcuts** entry in the profile menu, or by pressing `?` anywhere outside a text field. It has four tabs:
+**Help & Resources** slides in from the right — from the **?** button in the header, the **Help & Docs** and **Keyboard Shortcuts** entries in the profile menu, or by pressing `?` anywhere outside a text field. It has five tabs, **Manual** first:
 
 | Tab           | Contents                                                                                                                                                                                                                                                                                                                   |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Manual**    | The manual for the build you are running: _Search the manual…_, the articles for the screen you are on (**On this screen**) and every article by section (**Browse**). See [In-App Manual](./in-app-manual.md).                                                                                                            |
 | **Tips**      | An **Onboarding** card — **Open onboarding (n/N)** reopens the guided setup and continues where you left off — followed by four **Quick Tips** (create your first Work, use the AI generator, connect GitHub, press `?` to reopen this panel).                                                                             |
 | **Shortcuts** | The keyboard shortcut table below, with the hint _"Use Cmd on Mac or Ctrl on Windows/Linux"_.                                                                                                                                                                                                                              |
 | **FAQ**       | Three expandable answers — _How does AI generation work?_, _How do I connect GitHub?_, _Can I edit items after generating?_ — each with numbered steps and a **Learn more** link into the documentation.                                                                                                                   |
 | **Resources** | Links to **Documentation**, the **GitHub Repository**, **Report an Issue** and **Community Discussions**; a **Need more help?** card with **Join the discussion**; and a **System** card showing _All systems operational_ (with a status-page link when the operator has configured one) and the running **Environment**. |
 
+The **Manual** and **Tips** tabs also start with **Set up Ever Works**, which shows the [Get set up](#get-set-up) card on the home page again, also after you hid it.
+
 The drawer's footer shows the running version (_Ever Works v…_).
+
+## When a page cannot load
+
+- **Page not found** means that there is nothing at this address for you: the record does not exist, was deleted, or belongs to somebody else. The page never says which of these it is.
+- **Something went wrong**, with **Try again**, means that the server failed or did not answer. Your work is still there: the same page opens as soon as the server answers again. When only one tab of a Work fails, its header and its other tabs stay.
+- **We could not load your API keys** (or your Works, your teams, your email addresses), in the place of a list, means that this one list could not be read. The list is not empty: **Try again** reads it once more. In **Settings** you can still add a key, an email address or a connection meanwhile.
+- **The server did not answer**, in a message or under a form, means that the connection dropped. The page and what you typed stay. When the message asks you to check first, look whether your change is there before you press the button again.
+- **It may have started all the same**, with **Check now**, means that you started a deployment, a run or a build and the connection dropped before the answer came. Press **Check now** to see whether it runs before you start it again: every start counts.
 
 ## Keyboard shortcuts
 
-Exactly three shortcuts are bound, and they work on every dashboard page:
+Four shortcuts are bound, and they work on every dashboard page:
 
 | Keys                | Action                                                                                                                              | Works inside a text field? |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| `Ctrl` + `K` / `⌘K` | Go to `/works?focus=search` — the Works catalog with the search box focused                                                         | Yes                        |
+| `Ctrl` + `K` / `⌘K` | Open the search and command palette: find Missions, Tasks, Agents, Works, Ideas and more, or run a command                          | Yes                        |
+| `/`                 | Open the same palette                                                                                                               | No                         |
 | `C`                 | Start a new Work — opens `/works/new`, which forwards to the unified `/new` picker unless a mode or an Idea (`?proposal=`) is given | No                         |
 | `?`                 | Open the Help drawer                                                                                                                | No                         |
 
-`Ctrl`/`⌘` + `K` deliberately fires even while you are typing, so you can jump to search from anywhere; `C` and `?` are ignored inside inputs, text areas, selects and editable content so they never hijack what you are writing.
+`Ctrl`/`⌘` + `K` deliberately fires even while you are typing, so you can jump to search from anywhere; `/`, `C` and `?` are ignored inside inputs, text areas, selects and editable content so they never hijack what you are writing.
 
 ## How to
 
 ### Triage your account in two minutes
 
 1. Open `/`. If **Action approvals** is showing, read each proposal's action type and risk flags, then click **Approve** or **Reject** — or **Approve all** when the whole queue is routine.
-2. Work through **Needs attention** top to bottom; every card opens the Agent, Idea, Task or budget page where the fix happens. A danger card (an errored Agent, a hard-stopped budget) is worth opening first.
+2. Work through **Needs you** and its **Also broken** list top to bottom; every card opens the Agent, schedule, Idea, Task or budget page where the fix happens. A danger card (an errored Agent, a failed scheduled run, a hard-stopped budget) is worth opening first.
 3. Check the **Inbox** badge in the sidebar; an unread count means an Agent is parked waiting for your answer. Open `/inbox`, pick the recommended option or write a reply, and **Send Reply**.
-4. Glance at **Coming up** to see what will run next and when; **+N more** shows the whole schedule.
+4. Glance at **Today** to see what already ran and what will run next; **+N more** shows the whole schedule.
 5. Read the **Month Spend** tile against your cap; click it to adjust the account-wide budget.
 
 ### Get a fresh batch of Ideas
 
 1. In the **Ideas** block, click the refresh icon (**Suggest more**).
 2. Wait for _"Generating ideas…"_ to finish — the block polls on its own and fills in as soon as the research run completes.
-3. On each new card, click **Build** to turn it into a Work, or **Dismiss**. **Show dismissed** brings dismissed Ideas back if you change your mind.
+3. On each new card, click **Build**. In the **Build this Idea** dialog, choose a new Work (the type the Idea suggests is marked **Suggested**) or an existing Work to improve, pick the plugins, then confirm. Or click **Dismiss**. **Show dismissed** brings dismissed Ideas back if you change your mind.
 4. To make this recurring, open the gear menu and choose **Auto-generate Ideas…**, which takes you to the setting in Settings → Work Agent.
 
 From a terminal, the same run is one call with your [API key](./api-keys.md):
@@ -285,7 +342,7 @@ curl http://localhost:3100/api/me/work-proposals/status \
 ### Approve a proposal from the API
 
 1. List the pending queue: `GET /api/agent-approvals` (add `?status=approved` or `?status=rejected` to review past decisions).
-2. Decide one row with `POST /api/agent-approvals/:id/approve` or `POST /api/agent-approvals/:id/reject`. A `409` means someone already decided it.
+2. Decide one row with `POST /api/agent-approvals/:id/approve` or `POST /api/agent-approvals/:id/reject`. A `409` means someone already decided it. Deciding needs your signed-in session: a call made with an API key is refused with `403`.
 3. Or clear the queue in one call: `POST /api/agent-approvals/approve-all`, optionally with `{ "ids": [...] }` to approve a subset.
 
 ```bash
@@ -299,10 +356,10 @@ curl -X POST http://localhost:3100/api/agent-approvals/<proposal-id>/approve \
 ### Switch to another Organization
 
 1. Click the Organization switcher at the top of the sidebar.
-2. Pick an Organization from **Switch Organization** — the check mark shows which one is active now.
+2. Pick an Organization from the **Organizations** menu — the check mark shows which one is active now.
 3. The switcher shows the Organization you picked with a spinner while the Dashboard reloads scoped to it; the **Teams** tile, the Missions and Works you see, and the Memory page all follow it.
 4. It stays your workspace — while you click around, after a reload, when you open the app in a new tab and at your next sign-in — until you pick another. Your own name at the top of the menu takes you back to your personal workspace.
-5. Need a new one? Choose **Create Organization** from the same menu.
+5. Need a new one? Choose **Add organization** from the same menu.
 
 ### Pick up onboarding where you left off
 
@@ -312,12 +369,12 @@ curl -X POST http://localhost:3100/api/agent-approvals/<proposal-id>/approve \
 
 ## Related
 
-- [The + New page](./new-page.md) — the unified picker behind the sidebar's **+ New** button and every **+ Add** shortcut on the home page.
+- [The + New page](./new-page.md) — the unified picker behind the sidebar's **+** menu (**More…**), the prompt box at the top of the home page and every **+ Add** shortcut on the home page.
 - [Platform Chat](./platform-chat.md) — the chat panel that opens from the sidebar's edge and takes the Ideas block's quick-add prompts.
 - [Onboarding & Setup Wizard](./onboarding.md) — the guided setup the header badge and the Help drawer reopen.
 - [The Settings Map](./settings-map.md) — where each Settings entry the Dashboard links to lives.
 - [Missions](./missions.md) · [Ideas](./ideas.md) · [Creating a Work](./creating-a-work.md) · [Tasks](./tasks.md) · [Agents](./agents.md) — the catalogs the home blocks preview.
-- [Activity](./activity.md) — the log and the Schedules view behind **Coming up**.
+- [Activity](./activity.md) — the log and the Schedules view behind the **Today** panel.
 - [Budgets & Usage](./budgets-and-usage.md) — the caps behind the Month Spend tile and the budget-exceeded card.
 - [Fleet](./fleet.md) — the nodes the runner status pill reports on.
 - [Teams & Organizations](../advanced/teams-and-organizations.md) — what the Organization switcher switches between.

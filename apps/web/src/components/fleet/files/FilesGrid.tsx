@@ -2,9 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { CornerLeftUp, File, FileQuestion, Folder, Link2, Lock } from 'lucide-react';
 import type { FleetFileEntryView } from '@ever-works/contracts';
+import { dateInputOf } from '@/lib/zoned-input';
 import { formatFileBytes, opensAsFolder } from './files.shared';
+
+/** One row of the grid. On a narrow screen the grid scrolls sideways instead of squeezing the names. */
+const ROW_COLUMNS =
+    'grid min-w-[40rem] grid-cols-[2rem_minmax(0,1fr)_6rem_8rem_8rem] items-center gap-2 px-3';
 
 /**
  * Files on computers (FL-11, FR-41, T-11) — the folder's entries as a
@@ -37,6 +43,7 @@ export function FilesGrid({
 }) {
     const t = useTranslations('fleet.files.grid');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const offset = canGoUp ? 1 : 0;
     const rows = entries.length + offset;
     const [focus, setFocus] = useState(0);
@@ -96,12 +103,12 @@ export function FilesGrid({
 
     const formatWhen = (iso: string | null) => {
         if (!iso) return '';
-        const when = new Date(iso);
-        const sameDay = when.toDateString() === new Date().toDateString();
-        return new Intl.DateTimeFormat(
-            locale,
-            sameDay ? { timeStyle: 'short' } : { dateStyle: 'medium' },
-        ).format(when);
+        const today = dateInputOf(new Date().toISOString(), timeZone);
+        const isToday = dateInputOf(iso, timeZone) === today;
+        const style: Intl.DateTimeFormatOptions = isToday
+            ? { timeStyle: 'short' }
+            : { dateStyle: 'medium' };
+        return new Intl.DateTimeFormat(locale, { timeZone, ...style }).format(new Date(iso));
     };
 
     const allSelected = entries.length > 0 && entries.every((entry) => selected.has(entry.name));
@@ -112,12 +119,12 @@ export function FilesGrid({
             aria-label={t('label', { folder: folderLabel })}
             aria-multiselectable="true"
             aria-rowcount={rows + 1}
-            className="rounded-xl border border-border dark:border-border-dark overflow-hidden text-sm"
+            className="rounded-xl border border-border dark:border-border-dark overflow-x-auto text-sm"
             data-testid="fleet-files-grid"
         >
             <div
                 role="row"
-                className="grid grid-cols-[2rem_minmax(0,1fr)_6rem_8rem_8rem] items-center gap-2 px-3 py-2 bg-black/[0.03] dark:bg-white/[0.04] text-xs font-semibold text-text-muted dark:text-text-muted-dark"
+                className={`${ROW_COLUMNS} py-2 bg-black/[0.03] dark:bg-white/[0.04] text-xs font-semibold text-text-muted dark:text-text-muted-dark`}
             >
                 <div role="columnheader">
                     <input
@@ -129,7 +136,7 @@ export function FilesGrid({
                     />
                 </div>
                 <div role="columnheader">{t('name')}</div>
-                <div role="columnheader" className="text-right">
+                <div role="columnheader" className="text-end">
                     {t('size')}
                 </div>
                 <div role="columnheader">{t('modified')}</div>
@@ -145,7 +152,7 @@ export function FilesGrid({
                     onKeyDown={(event) => onKeyDown(event, 0)}
                     onFocus={() => setFocus(0)}
                     onDoubleClick={onUp}
-                    className="grid grid-cols-[2rem_minmax(0,1fr)_6rem_8rem_8rem] items-center gap-2 px-3 py-1.5 border-t border-border dark:border-border-dark focus:outline-none focus-visible:bg-primary/10 cursor-pointer"
+                    className={`${ROW_COLUMNS} py-1.5 border-t border-border dark:border-border-dark focus:outline-none focus-visible:bg-primary/10 cursor-pointer`}
                     data-testid="fleet-files-up"
                 >
                     <div role="gridcell" />
@@ -171,22 +178,22 @@ export function FilesGrid({
                 const isSelected = selected.has(entry.name);
                 const folder = opensAsFolder(entry);
                 const icon = entry.credentialShaped ? (
-                    <Lock className="w-4 h-4 text-warning" aria-hidden="true" />
+                    <Lock className="w-4 h-4 shrink-0 text-warning" aria-hidden="true" />
                 ) : entry.kind === 'folder' ? (
-                    <Folder className="w-4 h-4 text-primary" aria-hidden="true" />
+                    <Folder className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
                 ) : entry.kind === 'link' ? (
                     <Link2
-                        className="w-4 h-4 text-text-muted dark:text-text-muted-dark"
+                        className="w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark"
                         aria-hidden="true"
                     />
                 ) : entry.kind === 'other' ? (
                     <FileQuestion
-                        className="w-4 h-4 text-text-muted dark:text-text-muted-dark"
+                        className="w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark"
                         aria-hidden="true"
                     />
                 ) : (
                     <File
-                        className="w-4 h-4 text-text-muted dark:text-text-muted-dark"
+                        className="w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark"
                         aria-hidden="true"
                     />
                 );
@@ -210,7 +217,7 @@ export function FilesGrid({
                         onKeyDown={(event) => onKeyDown(event, index)}
                         onFocus={() => setFocus(index)}
                         onDoubleClick={() => folder && !disabled && onOpen(entry)}
-                        className={`grid grid-cols-[2rem_minmax(0,1fr)_6rem_8rem_8rem] items-center gap-2 px-3 py-1.5 border-t border-border dark:border-border-dark focus:outline-none focus-visible:bg-primary/10 ${
+                        className={`${ROW_COLUMNS} py-1.5 border-t border-border dark:border-border-dark focus:outline-none focus-visible:bg-primary/10 ${
                             isSelected ? 'bg-primary/5' : ''
                         }`}
                         data-testid="fleet-files-row"
@@ -233,24 +240,28 @@ export function FilesGrid({
                                     tabIndex={-1}
                                     disabled={disabled}
                                     onClick={() => onOpen(entry)}
-                                    className="inline-flex items-center gap-2 min-w-0 text-text dark:text-text-dark hover:underline"
+                                    className="inline-flex max-w-full items-center gap-2 min-w-0 text-text dark:text-text-dark hover:underline"
                                     aria-label={t('open', { name: entry.name })}
                                 >
                                     {icon}
-                                    <span className="truncate">{entry.name}</span>
+                                    <span dir="auto" className="truncate" title={entry.name}>
+                                        {entry.name}
+                                    </span>
                                 </button>
                             ) : (
-                                <span className="inline-flex items-center gap-2 min-w-0 text-text dark:text-text-dark">
+                                <span className="inline-flex max-w-full items-center gap-2 min-w-0 text-text dark:text-text-dark">
                                     {icon}
-                                    <span className="truncate">{entry.name}</span>
+                                    <span dir="auto" className="truncate" title={entry.name}>
+                                        {entry.name}
+                                    </span>
                                 </span>
                             )}
                         </div>
                         <div
                             role="gridcell"
-                            className="text-right tabular-nums text-text-muted dark:text-text-muted-dark"
+                            className="text-end tabular-nums text-text-muted dark:text-text-muted-dark"
                         >
-                            {entry.kind === 'file' ? formatFileBytes(entry.size) : ''}
+                            {entry.kind === 'file' ? formatFileBytes(entry.size, locale) : ''}
                         </div>
                         <div
                             role="gridcell"
@@ -260,7 +271,7 @@ export function FilesGrid({
                         </div>
                         <div
                             role="gridcell"
-                            className="text-text-muted dark:text-text-muted-dark truncate"
+                            className="text-text-muted dark:text-text-muted-dark break-words"
                         >
                             {kind}
                             {entry.credentialShaped ? ` · ${t('flags.credential')}` : ''}

@@ -350,12 +350,15 @@ export function AppSpecSections({ spec }: AppSpecSectionsProps) {
                             data-testid={`app-spec-section-toggle-${key}`}
                             aria-expanded={isOpen}
                             onClick={() => toggle(key)}
-                            className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm font-medium text-text hover:bg-surface-hover dark:text-text-dark dark:hover:bg-surface-hover-dark"
+                            className="flex w-full items-center gap-2 px-3 py-2 text-start text-sm font-medium text-text hover:bg-surface-hover dark:text-text-dark dark:hover:bg-surface-hover-dark"
                         >
                             {isOpen ? (
                                 <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0" />
                             ) : (
-                                <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                                <ChevronRight
+                                    aria-hidden="true"
+                                    className="h-4 w-4 shrink-0 rtl:rotate-180"
+                                />
                             )}
                             <span>{t(APP_SPEC_SECTION_LABEL_KEYS[key])}</span>
                             {count !== null && (

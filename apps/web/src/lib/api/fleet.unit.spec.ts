@@ -20,15 +20,6 @@ const { serverFetchMock, serverMutationMock } = vi.hoisted(() => ({
 vi.mock('./server-api', () => ({
     serverFetch: serverFetchMock,
     serverMutation: serverMutationMock,
-    // Fleet hub (FL-01): the needs-a-look reader throws the API tier's error type.
-    ApiResponseError: class ApiResponseError extends Error {
-        constructor(
-            message: string,
-            public readonly statusCode: number,
-        ) {
-            super(message);
-        }
-    },
 }));
 
 async function importApi() {
@@ -117,9 +108,9 @@ describe('fleetAPI agent affinity — endpoint shape', () => {
  * and the two owner-only PATCH writes.
  */
 describe('fleetAPI hub reads and writes — endpoint shape', () => {
-    const response = (body: unknown, init: { status?: number; partial?: boolean } = {}) =>
+    const response = (body: unknown, init: { partial?: boolean } = {}) =>
         new Response(JSON.stringify(body), {
-            status: init.status ?? 200,
+            status: 200,
             headers: init.partial ? { 'X-Fleet-Partial': 'true' } : {},
         });
 
@@ -140,7 +131,7 @@ describe('fleetAPI hub reads and writes — endpoint shape', () => {
             partial: true,
         });
         expect(serverFetchMock).toHaveBeenLastCalledWith('/fleet/needs-a-look', {
-            rawResponse: true,
+            rawResponse: 'when-ok',
             cache: 'no-store',
         });
 
@@ -158,8 +149,8 @@ describe('fleetAPI hub reads and writes — endpoint shape', () => {
 
     it('needsALook throws on a failed read so the block can say so (U11)', async () => {
         const { fleetAPI } = await importApi();
-        serverFetchMock.mockResolvedValueOnce(response({ message: 'boom' }, { status: 500 }));
-        await expect(fleetAPI.needsALook()).rejects.toThrow(/Could not load what needs a look/);
+        serverFetchMock.mockRejectedValueOnce(new Error('The server is busy.'));
+        await expect(fleetAPI.needsALook()).rejects.toThrow('The server is busy.');
     });
 
     it('nodeNeedsALook encodes the node id as one path segment', async () => {
@@ -168,7 +159,7 @@ describe('fleetAPI hub reads and writes — endpoint shape', () => {
         await fleetAPI.nodeNeedsALook('x/../../nodes');
         expect(serverFetchMock).toHaveBeenLastCalledWith(
             `/fleet/nodes/${encodeURIComponent('x/../../nodes')}/needs-a-look`,
-            { rawResponse: true, cache: 'no-store' },
+            { rawResponse: 'when-ok', cache: 'no-store' },
         );
     });
 

@@ -27,6 +27,7 @@ jest.mock('@ever-works/agent/entities', () => ({
 }));
 
 import { BulkItemsController } from './bulk-items.controller';
+import { readWorkThroughCache } from './work-read-cache';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 
 const mkAuth = (overrides: Partial<AuthenticatedUser> = {}): AuthenticatedUser =>
@@ -48,6 +49,7 @@ describe('BulkItemsController', () => {
     let workGenerationService: { removeItem: jest.Mock; updateItemMetadata: jest.Mock };
     let workOwnershipService: { ensureCanEdit: jest.Mock };
     let activityLogService: { log: jest.Mock };
+    let cache: { get: jest.Mock; set: jest.Mock; wrap: jest.Mock };
     let controller: BulkItemsController;
 
     beforeEach(() => {
@@ -58,11 +60,21 @@ describe('BulkItemsController', () => {
         };
         workOwnershipService = { ensureCanEdit: jest.fn().mockResolvedValue({ id: 'work-1' }) };
         activityLogService = { log: jest.fn().mockResolvedValue(undefined) };
+        const kept = new Map<string, unknown>();
+        cache = {
+            get: jest.fn(async (key: string) => kept.get(key)),
+            set: jest.fn(async (key: string, value: unknown) => void kept.set(key, value)),
+            wrap: jest.fn(async (key: string, read: () => Promise<unknown>) => {
+                if (!kept.has(key)) kept.set(key, await read());
+                return kept.get(key);
+            }),
+        };
         controller = new BulkItemsController(
             authService as any,
             workGenerationService as any,
             workOwnershipService as any,
             activityLogService as any,
+            cache as any,
         );
     });
 
@@ -196,6 +208,55 @@ describe('BulkItemsController', () => {
                 controller.bulkPublish(mkAuth(), 'work-1', { item_slugs: ['a'] }),
             ).rejects.toThrow('Forbidden');
             expect(workGenerationService.updateItemMetadata).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('the list of items afterwards', () => {
+        const readItems = (items: string[]) =>
+            readWorkThroughCache<{ items: string[] }>(cache as any, {
+                workId: 'work-1',
+                cacheKey: 'work-items-work-1-user-1',
+                read: async () => ({ items }),
+                ensureCanView: async () => undefined,
+            });
+
+        it.each([
+            ['bulkDelete', () => controller.bulkDelete(mkAuth(), 'work-1', { item_slugs: ['a'] })],
+            [
+                'bulkUpdate',
+                () =>
+                    controller.bulkUpdate(mkAuth(), 'work-1', {
+                        updates: [{ item_slug: 'a', featured: true }],
+                    }),
+            ],
+            [
+                'bulkPublish',
+                () => controller.bulkPublish(mkAuth(), 'work-1', { item_slugs: ['a'] }),
+            ],
+        ])('is read again after %s', async (_name, change) => {
+            await readItems(['before']);
+            await expect(readItems(['not read'])).resolves.toEqual({ items: ['before'] });
+
+            await change();
+
+            await expect(readItems(['after'])).resolves.toEqual({ items: ['after'] });
+        });
+
+        it('is read again when every item failed, because one may have been saved halfway', async () => {
+            await readItems(['before']);
+            workGenerationService.removeItem.mockRejectedValue(new Error('push refused'));
+
+            await controller.bulkDelete(mkAuth(), 'work-1', { item_slugs: ['a'] });
+
+            await expect(readItems(['after'])).resolves.toEqual({ items: ['after'] });
+        });
+
+        it('does not change the answer when the cache is away', async () => {
+            cache.set.mockRejectedValue(new Error('cache is away'));
+
+            await expect(
+                controller.bulkDelete(mkAuth(), 'work-1', { item_slugs: ['a'] }),
+            ).resolves.toMatchObject({ succeeded: 1, failed: 0 });
         });
     });
 

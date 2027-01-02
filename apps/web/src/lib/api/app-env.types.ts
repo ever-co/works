@@ -11,11 +11,13 @@
  * Neither answer ever carries a secret value — only whether one is `set` (FR-5).
  */
 
-import type {
-    AppEnvListResponse,
-    AppEnvPatchResponse,
-    AppEnvPatchResultItem,
-    AppEnvVariableView,
+import {
+    APP_ENV_DOTENV_MAX_BYTES,
+    APP_ENV_DOTENV_MAX_LINES,
+    type AppEnvListResponse,
+    type AppEnvPatchResponse,
+    type AppEnvPatchResultItem,
+    type AppEnvVariableView,
 } from '@ever-works/contracts';
 
 export type { AppEnvListResponse, AppEnvPatchResponse, AppEnvPatchResultItem, AppEnvVariableView };
@@ -53,8 +55,14 @@ export interface AppEnvRotateView {
     entries: AppEnvVariableView[];
 }
 
-/** The `.env` paste the browser may send (FR-28's 1 MiB ceiling, checked again by the API). */
-export const APP_ENV_IMPORT_MAX_BYTES = 1024 * 1024;
+/** The `.env` paste the browser may send: the same limit the API checks again (FR-28). */
+export const APP_ENV_IMPORT_MAX_BYTES = APP_ENV_DOTENV_MAX_BYTES;
+
+/** The limits as the refusal's sentence names them. */
+export const APP_ENV_IMPORT_LIMITS = {
+    size: APP_ENV_DOTENV_MAX_BYTES / 1024,
+    lines: APP_ENV_DOTENV_MAX_LINES,
+} as const;
 
 /** One action's answer. */
 export interface AppEnvActionResult<T> {
@@ -74,6 +82,7 @@ export const APP_ENV_PLAIN_ERROR_CODES = [
     'valueTooLarge',
     'controlCharacter',
     'patternMismatch',
+    'patternUnsupported',
     'generatedValueUseRotate',
     'neverRotateNotAcknowledged',
     'secureStorageUnavailable',

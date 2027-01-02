@@ -83,7 +83,7 @@ export function ComputerPicker({
                             tabIndex={selected || (!selectedId && row.selectable) ? 0 : -1}
                             onClick={() => row.selectable && onSelect(row.nodeId)}
                             className={cn(
-                                'w-full rounded-md border px-3 py-2 text-left text-sm',
+                                'w-full rounded-md border px-3 py-2 text-start text-sm',
                                 selected
                                     ? 'border-primary bg-primary/5'
                                     : 'border-border dark:border-border-dark',
@@ -116,7 +116,7 @@ export function ComputerPicker({
                                 )}
                                 {!row.selectable && row.reason && (
                                     <span
-                                        className="ml-auto text-xs text-warning"
+                                        className="ms-auto text-xs text-warning"
                                         data-testid="fleet-handoff-reason"
                                     >
                                         {t(

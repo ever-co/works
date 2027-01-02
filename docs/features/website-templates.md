@@ -37,6 +37,7 @@ the general-purpose `web` template while a **Directory** Work starts from
 | `website`                                          | `web`             | Kind default map                                    |
 | `landing-page` (and the `landing` alias)           | `web`             | Kind default map                                    |
 | `blog`                                             | `web`             | Kind default map                                    |
+| `knowledge-base`                                   | `web`             | Kind default map                                    |
 | `directory`                                        | `classic`         | No kind entry — falls through to the system default |
 | `awesome-repo`                                     | `classic`         | Same                                                |
 | `company`, `campaign`, `default`, anything unknown | `classic`         | Same                                                |
@@ -62,7 +63,7 @@ flowchart TD
     B -- yes --> U[Use it<br/>catalog first, then built-in registry]
     B -- no --> C{Saved default for the website kind?}
     C -- yes --> U
-    C -- no --> D{Work kind is website,<br/>landing-page or blog?}
+    C -- no --> D{Work kind is website,<br/>landing-page, blog<br/>or knowledge-base?}
     D -- yes --> W[Use the web template]
     D -- no --> S[System default<br/>WEBSITE_TEMPLATE_DEFAULT_ID = classic]
 ```
@@ -117,9 +118,9 @@ Templates the Works platform supports:
   analytics, related items). No auth, no database, no payments by default —
   add as plugins when needed.
 - **Status:** ✅ Available; opt-in by setting the `minimal` template id when
-  creating a Work, or via the website-template selector in Work settings.
-- **Enable in API:** set the `WEBSITE_TEMPLATE_MINIMAL_REPO` env var to
-  `directory-web-minimal-template` to register it in
+  creating a Work, or via the **Work template** selector on the Work's **Deploy** tab.
+- **Enable in API:** registered by default; `WEBSITE_TEMPLATE_MINIMAL_REPO` (default
+  `directory-web-minimal-template`) picks the repository behind it in
   [`website-template.config.ts`](https://github.com/ever-co/works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
 
 ### 3. `web` — web-template (Next.js, general-purpose)
@@ -229,7 +230,7 @@ yourself, and it wins over the [kind-aware defaults](#kind-aware-defaults).
 1. Open **Templates** in the dashboard sidebar and select the **Website
    Templates** pill (`/templates?kind=website`).
 2. The **Active default** stat at the top of the page names the current one
-   — "New works start from this template unless you override it per work."
+   — "New Works start from this template unless you override it per Work."
 3. Find the template you want. Every card carries a **Built-in** or
    **Custom** badge, an origin badge (**Standard**, **Forked**, **Custom
    URL**), and the branch, sync-branch count, and beta branch it is wired to.
@@ -298,6 +299,8 @@ separate `<slug>-data` repository (see
 | `repository_reset`         | The website repository exists                               | Its contents are replaced from the new template — the duplicate method first, falling back to the create-using-template method. |
 | `repository_recreated`     | The repository record exists but the repo is gone           | The website repository is recreated from the new template.                                                                      |
 
+A switch that finds the website repository is not this Work's (see [Ownership](./generated-site.md#ownership-it-is-your-repository)) stops before anything is written and keeps the previous template. So does a switch whose update failed with a "not found" error while GitHub cannot say whether the website repository still exists: the repository is then neither missing nor there, and the switch says to try again in a few minutes.
+
 Switching also clears the Work's template bookkeeping — last commit, last
 update, last check, last error — so the next update check starts clean
 against the new template.
@@ -323,6 +326,7 @@ improvements reach your website repository on their own.
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | **Work template**                                    | Selects the template for this Work; the inherited option hands the Work back to your account default. | `websiteTemplateId`                                                                          |
 | **Update automatically**                             | "Check for template updates every hour and apply automatically."                                      | `websiteTemplateAutoUpdate`                                                                  |
+| **Redeploy after template updates**                  | Redeploys the live site after each automatic template update. Off by default.                         | `websiteTemplateAutoRedeploy`                                                                |
 | **Use beta version of template**                     | "Use the stage branch instead of the stable main branch."                                             | `websiteTemplateUseBeta`                                                                     |
 | **Last updated** / **Last checked** / **Last error** | Read-only outcome of the most recent check, shown as relative times.                                  | `websiteTemplateLastUpdatedAt` / `websiteTemplateLastCheckedAt` / `websiteTemplateLastError` |
 
@@ -330,12 +334,36 @@ improvements reach your website repository on their own.
 
 1. Go to `/works/:id/deploy` → **Automatic Template Updates**.
 2. Switch **Update automatically** on. A connected Git provider is required
-   — without one the toggle reverts with "GitHub connection required. Please
-   connect your GitHub account in Settings to enable automatic updates."
+   — without one the toggle reverts with "OAuth connection required. Please
+   connect your github account first."
 3. Optionally switch **Use beta version of template** on to track the
    template's beta branch instead of its stable branch.
 4. Watch **Last checked** and **Last updated** on the same card. A failed run
    leaves its message in **Last error**.
+
+### Redeploy the live site after an update
+
+A template update changes the website repository. What happens to the live
+site depends on who builds it:
+
+- A site on a provider that builds from the repository (Vercel, or your own
+  cluster through a GitHub Actions deploy) rebuilds itself from the update.
+- A site the platform deploys itself (Ever Works hosting, or a shared `k8s`
+  cluster) keeps running its current build until it is deployed again.
+
+For the second kind, the card shows one more switch once **Update
+automatically** is on: **Redeploy after template updates**. It is off by
+default. Whoever may edit the Work can turn it on, or set
+`websiteTemplateAutoRedeploy` with `PUT /api/works/:id`.
+
+With it on, the platform waits until the update is built and then redeploys
+the site. Each of these redeploys makes dozens of GitHub calls, and they count
+toward the hourly limit of the Work owner's GitHub account. While it is off,
+the site gets the new template with its next deploy.
+
+After a template release the sites are redeployed one at a time, at least
+3 minutes apart, so a site can wait several hours for its turn. Turning the
+switch off also cancels a redeploy that is still waiting.
 
 ### What the hourly run does
 
@@ -379,7 +407,7 @@ Only templates that declare a `betaBranch` have a beta channel:
 | Environment variable                   | Default                          | Effect                                                                                               |
 | -------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | enabled                          | Set to `false` to stop the hourly pass for the whole deployment. Per-Work toggles keep their values. |
-| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | disabled                         | Set to `true` to redeploy a managed (k8s) site after the hourly pass changed it (once rebuilt).      |
+| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | disabled                         | `true` redeploys every managed site after an update; otherwise each Work's own switch decides.       |
 | `WEBSITE_TEMPLATE_DEFAULT_ID`          | `classic`                        | The system-wide fallback template id (step 4 of the resolution order).                               |
 | `WEBSITE_TEMPLATE_BETA_BRANCH`         | `stage`                          | The `classic` template's beta branch.                                                                |
 | `WEBSITE_TEMPLATE_CATALOG_ORG`         | `ever-works`                     | GitHub organization the catalog treats as the source of built-in templates.                          |

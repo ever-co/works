@@ -3,10 +3,7 @@
 import { useEffect, useId, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Building2, Lock, Users } from 'lucide-react';
-import {
-    getRecordVisibilityAction,
-    setRecordVisibilityResultAction,
-} from '@/app/actions/record-visibility';
+import { setRecordVisibilityResultAction } from '@/app/actions/record-visibility';
 import {
     VISIBILITY_CHOICES,
     currentChoice,
@@ -15,6 +12,8 @@ import {
     type RecordVisibilityView,
     type VisibilityChoice,
 } from '@/lib/record-visibility';
+import { loadRecordVisibility } from './load-record-visibility';
+import { VisibilityPlaceholder } from './RecordVisibilityPlaceholders';
 
 const VISIBILITY_ICON: Record<RecordVisibility, typeof Lock> = {
     private: Lock,
@@ -49,18 +48,12 @@ export function VisibilityControl({
     const [pending, startTransition] = useTransition();
 
     useEffect(() => {
-        if (initial !== undefined) return;
-        let cancelled = false;
-        getRecordVisibilityAction(aggregate, id)
-            .then((loaded) => {
-                if (!cancelled) setView(loaded);
-            })
-            .catch(() => {
-                if (!cancelled) setError(t('loadError'));
-            });
-        return () => {
-            cancelled = true;
+        if (initial) return;
+        const showLoaded = (loaded: RecordVisibilityView) => {
+            setError(null);
+            setView(loaded);
         };
+        return loadRecordVisibility(aggregate, id, showLoaded, () => setError(t('loadError')));
     }, [aggregate, id, initial, t]);
 
     if (!view) {
@@ -68,7 +61,9 @@ export function VisibilityControl({
             <p className="text-xs text-red-600 dark:text-red-400" role="alert">
                 {error}
             </p>
-        ) : null;
+        ) : (
+            <VisibilityPlaceholder />
+        );
     }
 
     const Icon = VISIBILITY_ICON[view.visibility];

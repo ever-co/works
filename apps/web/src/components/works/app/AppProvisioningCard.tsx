@@ -33,6 +33,7 @@ import {
     type AppProvisioningState,
     type AppProvisioningTaskView,
 } from '@/lib/works/app-provisioning.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * APW-04 T25/T27/T36 — the App Work's **Provisioning** card on the Overview.
@@ -58,6 +59,7 @@ type DialogKind = 'start' | 'restart' | 'cancel' | null;
 
 export function AppProvisioningCard({ workId, initialState }: AppProvisioningCardProps) {
     const t = useTranslations('dashboard.workDetail.appProvisioning');
+    const answerOf = useAnswerOf();
     const [state, setState] = useState<AppProvisioningState | null>(initialState);
     const [dialog, setDialog] = useState<DialogKind>(null);
     const [pending, setPending] = useState(false);
@@ -67,9 +69,9 @@ export function AppProvisioningCard({ workId, initialState }: AppProvisioningCar
     const polling = isProvisioningActive(active);
 
     const refresh = useCallback(async () => {
-        const result = await getAppProvisioningAction(workId);
+        const result = await answerOf(getAppProvisioningAction(workId), { canRepeat: true });
         if (result.success && result.data) setState(result.data);
-    }, [workId]);
+    }, [answerOf, workId]);
 
     // ACC-04-26 — poll only while a provisioning Task is open; a terminal state stops it.
     useEffect(() => {

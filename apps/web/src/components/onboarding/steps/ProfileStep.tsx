@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Check, Loader2, Plus, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { ROLE_OPTIONS, TEAM_SIZE_OPTIONS } from '@ever-works/contracts/api';
 import type { OnboardingSeedSuggestionsResponse } from '@ever-works/contracts/api';
@@ -66,7 +67,7 @@ export function ProfileStep({ roles, teamSize, onToggleRole, onSelectTeamSize }:
                                 data-testid={`onboarding-profile-role-${role.id}`}
                                 onClick={() => onToggleRole(role.id)}
                                 className={cn(
-                                    'group relative w-full text-left rounded-xl border bg-surface dark:bg-surface-dark p-3 transition-all',
+                                    'group relative w-full text-start rounded-xl border bg-surface dark:bg-surface-dark p-3 transition-all',
                                     'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                                     'cursor-pointer hover:border-primary/40 hover:bg-surface-secondary/40 dark:hover:bg-white/5',
                                     selected
@@ -148,6 +149,7 @@ export function ProfileStep({ roles, teamSize, onToggleRole, onSelectTeamSize }:
  */
 function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
     const t = useTranslations('onboarding.profileStep.suggestions');
+    const answerOf = useAnswerOf();
     const roleKey = [...roles].sort().join(',');
 
     const [kit, setKit] = useState<OnboardingSeedSuggestionsResponse | null>(null);
@@ -164,25 +166,27 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
             return;
         }
         let cancelled = false;
-        void getRoleSeedSuggestions(roleKey.split(',')).then((result) => {
-            if (cancelled) return;
-            if (result.success && result.data) {
-                setKit(result.data);
-            } else {
-                setFailed(true);
-            }
-        });
+        void answerOf(getRoleSeedSuggestions(roleKey.split(',')), { canRepeat: true }).then(
+            (result) => {
+                if (cancelled) return;
+                if (result.success && result.data) {
+                    setKit(result.data);
+                } else {
+                    setFailed(true);
+                }
+            },
+        );
         return () => {
             cancelled = true;
         };
-    }, [roleKey, failed]);
+    }, [answerOf, roleKey, failed]);
 
     if (failed || kit === null || kit.agents.length === 0) return null;
 
     const handleCreate = async (slug: string) => {
         setCreating(slug);
         try {
-            const result = await createAgentFromTemplateForOnboarding(slug);
+            const result = await answerOf(createAgentFromTemplateForOnboarding(slug));
             if (result.success) {
                 setCreated((prev) => (prev.includes(slug) ? prev : [...prev, slug]));
                 toast.success(t('createdToast'));
@@ -199,7 +203,7 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
     const handleSeedAll = async () => {
         setSeeding(true);
         try {
-            const result = await seedRoleStarterAgents(kit.roles);
+            const result = await answerOf(seedRoleStarterAgents(kit.roles), { canRepeat: true });
             if (!result.success || !result.data) {
                 toast.error(result.error ?? t('seedFailed'));
                 return;
@@ -246,13 +250,19 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
                         >
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-sm font-semibold text-text dark:text-text-dark truncate">
+                                    <p
+                                        dir="auto"
+                                        className="text-sm font-semibold text-text dark:text-text-dark truncate"
+                                    >
                                         {template.name}
-                                        <span className="ml-2 font-normal text-xs text-text-muted dark:text-text-muted-dark">
+                                        <span className="ms-2 font-normal text-xs text-text-muted dark:text-text-muted-dark">
                                             {template.title}
                                         </span>
                                     </p>
-                                    <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed line-clamp-2">
+                                    <p
+                                        dir="auto"
+                                        className="mt-1 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed line-clamp-2"
+                                    >
                                         {template.description}
                                     </p>
                                 </div>
@@ -265,17 +275,17 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
                                 >
                                     {isCreated ? (
                                         <>
-                                            <Check className="mr-1.5 h-3.5 w-3.5" />
+                                            <Check className="me-1.5 h-3.5 w-3.5" />
                                             {t('created')}
                                         </>
                                     ) : isCreating ? (
                                         <>
-                                            <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                                            <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />
                                             {t('creating')}
                                         </>
                                     ) : (
                                         <>
-                                            <Plus className="mr-1.5 h-3.5 w-3.5" />
+                                            <Plus className="me-1.5 h-3.5 w-3.5" />
                                             {t('create')}
                                         </>
                                     )}
@@ -317,12 +327,12 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
                 >
                     {seeding ? (
                         <>
-                            <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                            <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />
                             {t('seeding')}
                         </>
                     ) : (
                         <>
-                            <Sparkles className="mr-1.5 h-3.5 w-3.5" />
+                            <Sparkles className="me-1.5 h-3.5 w-3.5" />
                             {t('seedAll')}
                         </>
                     )}

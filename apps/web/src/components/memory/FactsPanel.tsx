@@ -32,6 +32,8 @@ interface FactsPanelProps {
      * placeholder: show the load error with Retry, never an empty workspace.
      */
     initialLoadFailed?: boolean;
+    /** The fact this page was opened on: it is marked and scrolled into view. */
+    linkedFactId?: string;
     /** Opens the existing consolidation review — the "Tidy up" action. */
     onTidyUp?: () => void;
 }
@@ -41,6 +43,16 @@ const UNDO_WINDOW_MS = 10_000;
 const SKELETON_ROWS = 6;
 
 type WriteResult = { ok: true; body: unknown } | { ok: false; message: string | null };
+
+/**
+ * The list with its next page below it. A fact the page was opened on sits on top out of its
+ * turn, so the page it belongs to brings it again: it keeps its place and is listed once.
+ */
+function withNextPage(list: MemoryFactListDto, page: MemoryFactListDto): MemoryFactListDto {
+    const listed = new Set(list.facts.map((row) => row.id));
+    const added = page.facts.filter((row) => !listed.has(row.id));
+    return { ...page, facts: [...list.facts, ...added] };
+}
 
 /** Where a row sat before an optimistic change took it out of the list. */
 interface RowPlace {
@@ -108,7 +120,12 @@ function reinsertRow(
  *
  * Keys: `/` focuses the search box; `G` then `F` jumps to the first fact.
  */
-export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelProps) {
+export function FactsPanel({
+    initial,
+    initialLoadFailed,
+    linkedFactId,
+    onTidyUp,
+}: FactsPanelProps) {
     const t = useTranslations('dashboard.memoryPage.facts');
     const tForgetAll = useTranslations('dashboard.memoryPage.forgetAllDialog');
 
@@ -129,6 +146,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
 
     const searchRef = useRef<HTMLInputElement>(null);
     const rowRefs = useRef<Array<HTMLDivElement | null>>([]);
+    const linkedRowRef = useRef<HTMLLIElement>(null);
     const inflightRef = useRef<AbortController | null>(null);
     const didMount = useRef(false);
     // The view and query the panel is showing NOW. A write that finishes after
@@ -187,9 +205,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
                 setLoadFailed(false);
                 setAnsweredQuery(next.query.trim());
                 if (!next.cursor) listEpochRef.current += 1;
-                setData((previous) =>
-                    next.cursor ? { ...body, facts: [...previous.facts, ...body.facts] } : body,
-                );
+                setData((previous) => (next.cursor ? withNextPage(previous, body) : body));
             } catch {
                 // An aborted request lands here too, and is intentionally a no-op.
                 if (inflightRef.current === controller && !controller.signal.aborted) {
@@ -209,6 +225,11 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
         () => runFetch({ view: viewRef.current, query: queryRef.current }),
         [runFetch, viewRef, queryRef],
     );
+
+    // Scrolled to, never focused: a focused row reads the next F as "forget".
+    useEffect(() => {
+        linkedRowRef.current?.scrollIntoView?.({ block: 'nearest' });
+    }, []);
 
     // Debounced refetch on typing; the server already rendered the first page.
     useEffect(() => {
@@ -602,7 +623,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
 
                 <div className="relative">
                     <Search
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark pointer-events-none"
+                        className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark pointer-events-none"
                         strokeWidth={1.5}
                         aria-hidden
                     />
@@ -618,7 +639,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
                         onChange={(event) => setQuery(event.target.value)}
                         placeholder={t('searchPlaceholder')}
                         className={cn(
-                            'w-full text-sm rounded-lg transition-colors outline-none pl-9 pr-9 py-2.5',
+                            'w-full text-sm rounded-lg transition-colors outline-none ps-9 pe-9 py-2.5',
                             'bg-card dark:bg-card-primary-dark border border-card-border dark:border-white/9',
                             'text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark',
                             'focus:border-primary dark:focus:border-white/20 focus:ring-2 focus:ring-primary-800/20',
@@ -626,7 +647,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
                     />
                     {loading && !skeleton && (
                         <Loader2
-                            className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark animate-spin"
+                            className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark animate-spin"
                             strokeWidth={1.5}
                             aria-hidden
                         />
@@ -704,7 +725,15 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
                     ) : facts.length > 0 ? (
                         <ul className="flex flex-col gap-2">
                             {facts.map((fact, index) => (
-                                <li key={fact.id}>
+                                <li
+                                    key={fact.id}
+                                    ref={fact.id === linkedFactId ? linkedRowRef : undefined}
+                                    aria-current={fact.id === linkedFactId || undefined}
+                                    className={cn(
+                                        fact.id === linkedFactId &&
+                                            'rounded-lg ring-2 ring-primary/40',
+                                    )}
+                                >
                                     <FactRow
                                         // A fresh callback each render: React detaches every
                                         // old one (null at its old index) before attaching the
@@ -781,7 +810,7 @@ export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelP
                                 <Plus className="w-4 h-4" strokeWidth={1.5} aria-hidden />
                                 {t('addFact')}
                             </button>
-                            <div className="w-full max-w-md text-left">
+                            <div className="w-full max-w-md text-start">
                                 <p className="text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('emptyStarterPromptLabel')}
                                 </p>

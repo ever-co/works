@@ -30,9 +30,10 @@
 // matching the convention in `apps/web/src/components/dashboard/*.unit.spec.tsx`.
 
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
 }));
@@ -169,6 +170,17 @@ describe('TenantRuntimeAllowlistManager — operator UI component (EW-742 P5.1 T
         // The restricted/empty-inherit banners must NOT also render.
         expect(container.textContent).not.toContain('restrictedBanner');
         expect(container.textContent).not.toContain('emptyInheritBanner');
+    });
+
+    it('breaks the long name of the setting in the "gating disabled" banner on a phone', () => {
+        const { container } = render(
+            <TenantRuntimeAllowlistManager
+                tenantId={TENANT_ID}
+                initial={buildInitial({ perTenantGatingEnabled: false })}
+            />,
+        );
+
+        expect(within(container).getByText('gatingDisabledBanner')).toHaveClass('wrap-anywhere');
     });
 
     it('shows the "inherit / empty" banner when gating is ON + the saved list is empty', () => {

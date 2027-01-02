@@ -15,6 +15,7 @@ import type {
     SaveRepoConnectionInput,
 } from '@/lib/api/repo-connections';
 import type { GitHubAppInstallationDto } from '@/lib/api/github-app';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     createRepoConnection,
     deleteRepoConnection,
@@ -23,6 +24,7 @@ import {
     saveRepoConnectionEnvFiles,
     updateRepoConnection,
 } from '@/app/actions/repo-connections';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 
 interface RepositoriesSettingsProps {
     repos: RepoConnectionDto[];
@@ -91,6 +93,8 @@ export function RepositoriesSettings({
     installations,
 }: RepositoriesSettingsProps) {
     const t = useTranslations('dashboard.settings.repositories');
+    const answerOf = useAnswerOf();
+    const dateTimeText = useDateTimeText();
     const [repos, setRepos] = useState(initialRepos);
     const [editing, setEditing] = useState<'new' | RepoConnectionDto | null>(null);
     const [tab, setTab] = useState<FormTab>('general');
@@ -157,7 +161,7 @@ export function RepositoriesSettings({
                 if (envFiles.length > 0) {
                     payload.envFiles = envFiles.filter((file) => file.path.trim());
                 }
-                const result = await createRepoConnection(payload);
+                const result = await answerOf(createRepoConnection(payload));
                 if (!result.success || !result.data) {
                     toast.error(result.error || t('saveError'));
                     return;
@@ -166,7 +170,9 @@ export function RepositoriesSettings({
                 toast.success(t('created'));
                 closeForm();
             } else if (editing) {
-                const result = await updateRepoConnection(editing.id, buildPayload());
+                const result = await answerOf(updateRepoConnection(editing.id, buildPayload()), {
+                    canRepeat: true,
+                });
                 if (!result.success || !result.data) {
                     toast.error(result.error || t('saveError'));
                     return;
@@ -185,7 +191,7 @@ export function RepositoriesSettings({
     const handleDelete = async (repo: RepoConnectionDto) => {
         setPending(true);
         try {
-            const result = await deleteRepoConnection(repo.id);
+            const result = await answerOf(deleteRepoConnection(repo.id));
             if (!result.success) {
                 toast.error(result.error || t('deleteError'));
                 return;
@@ -202,7 +208,9 @@ export function RepositoriesSettings({
         if (editing === 'new' || !editing) return;
         setPending(true);
         try {
-            const result = await revealRepoConnectionEnvFiles(editing.id);
+            const result = await answerOf(revealRepoConnectionEnvFiles(editing.id), {
+                canRepeat: true,
+            });
             if (!result.success || !result.data) {
                 toast.error(result.error || t('envFiles.revealError'));
                 return;
@@ -219,7 +227,9 @@ export function RepositoriesSettings({
         setPending(true);
         try {
             const files = envFiles.filter((file) => file.path.trim());
-            const result = await saveRepoConnectionEnvFiles(editing.id, files);
+            const result = await answerOf(saveRepoConnectionEnvFiles(editing.id, files), {
+                canRepeat: true,
+            });
             if (!result.success || !result.data) {
                 toast.error(result.error || t('envFiles.saveError'));
                 return;
@@ -238,7 +248,7 @@ export function RepositoriesSettings({
     const handleImport = async (installationRepoId: string) => {
         setPendingImportId(installationRepoId);
         try {
-            const result = await importRepoConnectionFromGithubApp(installationRepoId);
+            const result = await answerOf(importRepoConnectionFromGithubApp(installationRepoId));
             if (!result.success || !result.data) {
                 toast.error(result.error || t('importError'));
                 return;
@@ -254,8 +264,8 @@ export function RepositoriesSettings({
 
     return (
         <div className="space-y-6">
-            <div className="flex items-start justify-between gap-3">
-                <div>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1 basis-60">
                     <h2 className="text-xl font-semibold text-text dark:text-text-dark">
                         {t('title')}
                     </h2>
@@ -286,7 +296,7 @@ export function RepositoriesSettings({
                 <div className="overflow-x-auto rounded-xl border border-border/60 dark:border-border-dark/60">
                     <table className="w-full text-sm">
                         <thead>
-                            <tr className="border-b border-border/60 bg-surface/40 text-left text-xs uppercase tracking-wide text-text-muted dark:border-border-dark/60 dark:bg-surface-dark/20 dark:text-text-muted-dark">
+                            <tr className="border-b border-border/60 bg-surface/40 text-start text-xs uppercase tracking-wide text-text-muted dark:border-border-dark/60 dark:bg-surface-dark/20 dark:text-text-muted-dark">
                                 <th className="px-4 py-2.5 font-medium">{t('columns.name')}</th>
                                 <th className="px-4 py-2.5 font-medium">{t('columns.url')}</th>
                                 <th className="px-4 py-2.5 font-medium">
@@ -307,7 +317,10 @@ export function RepositoriesSettings({
                                     <td className="px-4 py-3 font-medium text-text dark:text-text-dark">
                                         {repo.name}
                                     </td>
-                                    <td className="max-w-[280px] truncate px-4 py-3 text-text-muted dark:text-text-muted-dark">
+                                    <td
+                                        dir="auto"
+                                        className="max-w-[280px] truncate px-4 py-3 text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {repo.url}
                                     </td>
                                     <td className="px-4 py-3 text-text-muted dark:text-text-muted-dark">
@@ -321,9 +334,7 @@ export function RepositoriesSettings({
                                         </span>
                                     </td>
                                     <td className="px-4 py-3 text-text-muted dark:text-text-muted-dark">
-                                        {repo.updatedAt
-                                            ? new Date(repo.updatedAt).toLocaleDateString()
-                                            : '—'}
+                                        {dateTimeText(repo.updatedAt, SHORT_DATE)}
                                     </td>
                                     <td className="px-4 py-3">
                                         {!repo.readonly && (
@@ -374,7 +385,10 @@ export function RepositoriesSettings({
                                 key={repo.id}
                                 className="flex items-center justify-between gap-3 rounded-lg border border-border/50 px-3 py-2 dark:border-border-dark/50"
                             >
-                                <span className="truncate text-sm text-text dark:text-text-dark">
+                                <span
+                                    dir="auto"
+                                    className="truncate text-sm text-text dark:text-text-dark"
+                                >
                                     {repo.fullName}
                                 </span>
                                 <Button

@@ -9,8 +9,13 @@ import React, { type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
+vi.mock('./company-documents/NewCompanyDocumentButton', () => ({
+    NewCompanyDocumentButton: () => <button type="button">new company document</button>,
+}));
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
+    useFormatter: () => ({ relativeTime: () => '2 hours ago' }),
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -53,6 +58,8 @@ vi.mock('./FactsPanel', () => ({
     ),
 }));
 
+vi.mock('@/components/knowledge/LibraryPanel', () => ({ LibraryPanel: () => null }));
+
 import { MemoryShell } from './MemoryShell';
 import type { MemoryResponse } from '@/lib/api/memory-types';
 import type { MemoryFactListDto } from '@/lib/api/memory-facts-types';
@@ -74,12 +81,36 @@ describe('MemoryShell — Facts block', () => {
     afterEach(() => {
         cleanup();
         vi.unstubAllGlobals();
+        window.localStorage.clear();
+        window.history.replaceState({}, '', '/');
     });
 
     it('omits the Facts block when the page passes no facts payload', () => {
         render(<MemoryShell initial={initial} />);
         expect(screen.queryByTestId('memory-facts-panel')).toBeNull();
         expect(screen.getByTestId('memory-review-panel')).not.toBeNull();
+    });
+
+    it('leaves the Library for the overview when a link opens a fact', () => {
+        const { rerender } = render(
+            <MemoryShell initial={initial} facts={facts} initialView="library" />,
+        );
+        expect(screen.queryByTestId('memory-facts-panel')).toBeNull();
+        rerender(<MemoryShell initial={initial} facts={facts} linkedFactId="fact-1" />);
+        expect(screen.getByTestId('memory-facts-panel')).toBeTruthy();
+    });
+
+    it('stays in the Library once chosen, and opens the same fact again when it is picked again', () => {
+        window.history.replaceState({}, '', '/org/ever/memory?fact=fact-1');
+        const { rerender } = render(
+            <MemoryShell initial={initial} facts={facts} linkedFactId="fact-1" />,
+        );
+        fireEvent.click(screen.getByTestId('memory-view-library'));
+        expect(screen.queryByTestId('memory-facts-panel')).toBeNull();
+        expect(window.location.search).toBe('?view=library');
+
+        rerender(<MemoryShell initial={initial} facts={{ ...facts }} linkedFactId="fact-1" />);
+        expect(screen.getByTestId('memory-facts-panel')).toBeTruthy();
     });
 
     it('renders the Facts block after the header and before the review queue', () => {

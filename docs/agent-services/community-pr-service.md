@@ -85,12 +85,16 @@ The service tracks processing state in the `communityPrState` field on the work 
 
 ```typescript
 interface CommunityPrState {
+	repository?: string; // 'owner/name' the numbers are from; absent in older states
 	processedPrNumbers: number[]; // PR numbers already processed
 	totalItemsAdded: number; // running total of items added
-	lastProcessedAt?: string; // ISO timestamp of last processing run
+	lastProcessedAt?: string; // when a new or changed PR was last handled
+	lastCheckedAt?: string; // when the repository was last looked at, also when nothing was new
 	lastError?: string; // error message from last failure
 }
 ```
+
+A check that handles no PR (nothing is new, or it fails before the first PR) still saves `lastCheckedAt` and `lastError`, without changing the work's `updatedAt`. `statusOf(work)` turns the state into what the owner can read on the Settings page.
 
 ### Bounded State Growth
 
@@ -131,7 +135,7 @@ z.object({
 
 ### Data Repository Updates
 
-Extracted items are written to the data repository using slugified names as work paths. Each item gets:
+Extracted items are written to the data repository using slugified names as folder paths. Each item gets:
 
 - A JSON data file with structured metadata
 - A markdown file with formatted content

@@ -6,11 +6,12 @@ import { GenerateStatusType } from '@ever-works/agent/entities';
 import { WorkQueryService } from '@ever-works/agent/services';
 import {
     getWorkCategoriesTagsCacheKey,
-    WORK_CACHE_TTL_MS,
     getWorkConfigCacheKey,
     getWorkCountCacheKey,
     getWorkItemsCacheKey,
 } from '../work-cache.constants';
+import { keepWorkAnswer } from '../work-read-cache';
+
 const CACHE_WARMUP_BATCH_SIZE = 25;
 const CACHE_WARMUP_CURSOR_KEY = 'work-cache-warmup-offset';
 const CACHE_WARMUP_CURSOR_TTL_MS = 1000 * 60 * 60 * 24 * 30;
@@ -75,25 +76,25 @@ export class WorkCacheWarmupService {
                             ]);
 
                             await Promise.all([
-                                this.cacheManager.set(
+                                keepWorkAnswer(
+                                    this.cacheManager,
                                     getWorkItemsCacheKey(work.id, owner.id),
                                     items,
-                                    WORK_CACHE_TTL_MS,
                                 ),
-                                this.cacheManager.set(
+                                keepWorkAnswer(
+                                    this.cacheManager,
                                     getWorkConfigCacheKey(work.id, owner.id),
                                     config,
-                                    WORK_CACHE_TTL_MS,
                                 ),
-                                this.cacheManager.set(
+                                keepWorkAnswer(
+                                    this.cacheManager,
                                     getWorkCountCacheKey(work.id, owner.id),
                                     count,
-                                    WORK_CACHE_TTL_MS,
                                 ),
-                                this.cacheManager.set(
+                                keepWorkAnswer(
+                                    this.cacheManager,
                                     getWorkCategoriesTagsCacheKey(work.id, owner.id),
                                     categoriesTags,
-                                    WORK_CACHE_TTL_MS,
                                 ),
                             ]);
 

@@ -67,10 +67,10 @@ Each generation run creates a `WorkGenerationHistory` record with timestamps, st
 
 The lower-level orchestration service that manages pipeline execution for data generation:
 
-- **`initialize(work, user)`** -- set up a new data repository with config and work structure.
+- **`initialize(work, user)`** -- set up a new data repository with config and folder structure.
 - **`initializeWithImportedData(work, user, importData)`** -- initialize from imported data (used by the import system).
 - **`generate(work, user, options)`** -- run the generation pipeline, writing results to the data repository.
-- **`saveCategories(...)` / `saveTags(...)` / `saveCollections(...)`** -- persist taxonomy data to the data repository.
+- **`changeCategories(...)` / `changeTags(...)` / `changeCollections(...)`** -- change a taxonomy list as the data repository holds it, and push it.
 
 **Types:**
 
@@ -92,7 +92,7 @@ interface GenerationStats {
 
 ### `DataRepository`
 
-A file-system abstraction over a Git-cloned data repository. Provides methods to read/write items, categories, tags, collections, and configuration in the standard Ever Works data format (YAML config, item works with `data.json` and `content.md`).
+A file-system abstraction over a Git-cloned data repository. Provides methods to read/write items, categories, tags, collections, and configuration in the standard Ever Works data format (YAML config, item folders with `data.json` and `content.md`).
 
 ### `MarkdownGeneratorService`
 
@@ -154,9 +154,9 @@ initializeWithImportedData(
     data: ImportedData
 ): Promise<InitializeResult>
 generate(work: Work, user: User, options?: GenerateOptions): Promise<GenerationStats>
-saveCategories(work: Work, user: User, categories: Category[]): Promise<void>
-saveTags(work: Work, user: User, tags: Tag[]): Promise<void>
-saveCollections(work: Work, user: User, collections: Collection[]): Promise<void>
+changeCategories<R>(work: Work, user: User, change: DataListChange<Category, R>): Promise<R>
+changeTags<R>(work: Work, user: User, change: DataListChange<Tag, R>): Promise<R>
+changeCollections<R>(work: Work, user: User, change: DataListChange<Collection, R>): Promise<R>
 ```
 
 ## Configuration

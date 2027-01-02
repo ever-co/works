@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { getWork, getAuthFromCookieOrThrow } = vi.hoisted(() => ({
+const { getWork, getAuthFromCookie } = vi.hoisted(() => ({
     getWork: vi.fn(),
-    getAuthFromCookieOrThrow: vi.fn(),
+    getAuthFromCookie: vi.fn(),
 }));
 
 vi.mock('@/lib/api/work', () => ({ workAPI: { get: getWork } }));
-vi.mock('@/lib/auth', () => ({ getAuthFromCookieOrThrow }));
+vi.mock('@/lib/auth', () => ({ getAuthFromCookie }));
 // The real `ApiResponseError` is `server-only`; same stand-in as the sibling action specs.
 vi.mock('@/lib/api/server-api', () => ({
     ApiResponseError: class ApiResponseError extends Error {
@@ -28,8 +28,8 @@ import { ApiResponseError } from '@/lib/api/server-api';
 describe('getWorkGenerationStatusAction — what the onboarding console polls', () => {
     beforeEach(() => {
         getWork.mockReset();
-        getAuthFromCookieOrThrow.mockReset();
-        getAuthFromCookieOrThrow.mockResolvedValue({ id: 'u-1' });
+        getAuthFromCookie.mockReset();
+        getAuthFromCookie.mockResolvedValue({ id: 'u-1' });
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
 
@@ -59,7 +59,7 @@ describe('getWorkGenerationStatusAction — what the onboarding console polls', 
     });
 
     it('says the session is gone, without calling the API, when there is no session', async () => {
-        getAuthFromCookieOrThrow.mockResolvedValue(null);
+        getAuthFromCookie.mockResolvedValue(null);
 
         await expect(getWorkGenerationStatusAction('w-1')).resolves.toEqual({
             ok: false,
@@ -83,15 +83,6 @@ describe('getWorkGenerationStatusAction — what the onboarding console polls', 
         await expect(getWorkGenerationStatusAction('w-1')).resolves.toEqual({
             ok: false,
             reason: 'not-found',
-        });
-    });
-
-    it('goes on following the run when the API does not answer the session check', async () => {
-        getAuthFromCookieOrThrow.mockRejectedValue(new TypeError('fetch failed'));
-
-        await expect(getWorkGenerationStatusAction('w-1')).resolves.toEqual({
-            ok: false,
-            reason: 'error',
         });
     });
 

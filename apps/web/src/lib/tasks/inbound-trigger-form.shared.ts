@@ -1,3 +1,5 @@
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+
 /**
  * The Task trigger form's limits — the rules of `CreateInboundTriggerDto` /
  * `UpdateInboundTriggerDto` (`apps/api/src/triggers/dto/inbound-trigger.dto.ts`,
@@ -70,8 +72,9 @@ export function triggerVariablesProblem(
 }
 
 /** Does the API take this replay window: a whole number of seconds from 10 to 86400? */
-export function isValidTriggerReplayWindow(seconds: number): boolean {
+export function isValidTriggerReplayWindow(seconds: FieldNumber): seconds is number {
     return (
+        typeof seconds === 'number' &&
         Number.isInteger(seconds) &&
         seconds >= MIN_TRIGGER_REPLAY_WINDOW_SEC &&
         seconds <= MAX_TRIGGER_REPLAY_WINDOW_SEC

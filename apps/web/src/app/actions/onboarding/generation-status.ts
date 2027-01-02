@@ -1,7 +1,6 @@
 'use server';
 
-import { unstable_rethrow } from 'next/navigation';
-import { getAuthFromCookieOrThrow } from '@/lib/auth';
+import { getAuthFromCookie } from '@/lib/auth';
 import { workAPI } from '@/lib/api/work';
 import { ApiResponseError } from '@/lib/api/server-api';
 import type { WorkStatusResult } from '@/components/onboarding/generation-console';
@@ -17,16 +16,15 @@ import type { WorkStatusResult } from '@/components/onboarding/generation-consol
  * stops on the first two and says what to do, and backs off on the third.
  */
 export async function getWorkGenerationStatusAction(workId: string): Promise<WorkStatusResult> {
-    try {
-        const user = await getAuthFromCookieOrThrow();
-        if (!user) {
-            return { ok: false, reason: 'unauthenticated' };
-        }
+    const user = await getAuthFromCookie();
+    if (!user) {
+        return { ok: false, reason: 'unauthenticated' };
+    }
 
+    try {
         const { work } = await workAPI.get(workId);
         return { ok: true, status: work.generateStatus ?? {} };
     } catch (error) {
-        unstable_rethrow(error);
         const statusCode = error instanceof ApiResponseError ? error.statusCode : undefined;
         if (statusCode === 401) {
             return { ok: false, reason: 'unauthenticated' };

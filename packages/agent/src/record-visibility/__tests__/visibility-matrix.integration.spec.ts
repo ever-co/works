@@ -100,6 +100,7 @@ describe('record visibility matrix (visibleTo, better-sqlite3)', () => {
             } as Partial<Tenant>),
         );
         ids.tenant = tenant.id;
+        await repo(User).createQueryBuilder().update().set({ tenantId: tenant.id }).execute();
         const org = await repo(Organization).save(
             repo(Organization).create({
                 tenantId: tenant.id,
@@ -350,6 +351,88 @@ describe('record visibility matrix (visibleTo, better-sqlite3)', () => {
             { tenantId: ids.tenant, organizationId: ids.org },
         );
 
+    describe('the readers of a Task to pick from', () => {
+        const everyone = () => [
+            ids.owner,
+            ids.participant,
+            ids.teamMember,
+            ids.workMember,
+            ids.orgMember,
+            ids.tenantOwner,
+            ids.outsider,
+        ];
+        const taskWith = (visibility: RecordVisibility) =>
+            repo(Task).findOneByOrFail({ id: records.get(key('task', visibility)) });
+
+        it.each(VISIBILITIES)('are the people the rule lets read a %s Task', async (visibility) => {
+            const readable: string[] = [];
+            for (const userId of everyone()) {
+                const seen = await visibleVisibilities('task', await userContext(userId));
+                if (seen.includes(visibility)) readable.push(userId);
+            }
+
+            const readers = await policy.findTaskReaders(await taskWith(visibility), { limit: 50 });
+
+            expect(readers.map((person) => person.id).sort()).toEqual(readable.sort());
+        });
+
+        it('are only its owner without an Organization', async () => {
+            const task = await taskWith('organization');
+
+            const readers = await policy.findTaskReaders(
+                { ...task, organizationId: null },
+                { limit: 50 },
+            );
+
+            expect(readers.map((person) => person.id)).toEqual([ids.owner]);
+        });
+
+        it('are found by a part of a name, without the person asking', async () => {
+            const task = await taskWith('organization');
+            const search = async (options: { search?: string; exceptUserId?: string }) => {
+                const readers = await policy.findTaskReaders(task, { ...options, limit: 50 });
+                return readers.map((person) => person.id).sort();
+            };
+
+            expect(await search({ search: 'MEMBER' })).toEqual(
+                [ids.teamMember, ids.workMember, ids.orgMember].sort(),
+            );
+            expect(await search({ search: 'member', exceptUserId: ids.orgMember })).toEqual(
+                [ids.teamMember, ids.workMember].sort(),
+            );
+            expect(await search({ search: '%' })).toEqual([]);
+        });
+
+        it('leave out somebody of another Tenant who works on the same Work', async () => {
+            const guest = await makeUser('guest');
+            await repo(WorkMember).save(
+                repo(WorkMember).create({ workId: ids.work, userId: guest } as Partial<WorkMember>),
+            );
+
+            const readers = await policy.findTaskReaders(await taskWith('team'), { limit: 50 });
+
+            const readerIds = readers.map((person) => person.id);
+            expect(readerIds).not.toContain(guest);
+            expect(readerIds).toContain(ids.workMember);
+        });
+
+        it('leave out a closed account and one named by its e-mail address', async () => {
+            const task = await taskWith('organization');
+            await repo(User).update(ids.teamMember, { isActive: false });
+            const before = await repo(User).findOneByOrFail({ id: ids.workMember });
+            await repo(User).update(ids.workMember, { username: 'work@example.com' });
+
+            const readers = await policy.findTaskReaders(task, { limit: 50 });
+
+            await repo(User).update(ids.teamMember, { isActive: true });
+            await repo(User).update(ids.workMember, { username: before.username });
+            const readerIds = readers.map((person) => person.id);
+            expect(readerIds).not.toContain(ids.teamMember);
+            expect(readerIds).not.toContain(ids.workMember);
+            expect(readerIds).toContain(ids.orgMember);
+        });
+    });
+
     const ALL: RecordVisibility[] = ['private', 'team', 'organization'];
     const CONNECTED: RecordVisibility[] = ['team', 'organization'];
     const ORG_ONLY: RecordVisibility[] = ['organization'];
@@ -430,6 +513,18 @@ describe('record visibility matrix (visibleTo, better-sqlite3)', () => {
         it.each(WHO)('%s reads exactly the expected visibilities', async (who) => {
             const context = await userContext(ids[who]);
             expect(await visibleVisibilities(aggregate, context)).toEqual(EXPECTED[aggregate][who]);
+        });
+
+        it.each(WHO)('%s finds the same rows among several ids, own ones aside', async (who) => {
+            const idOf = (visibility: RecordVisibility) => records.get(key(aggregate, visibility))!;
+            const found = await policy.visibleNotOwnedAmong({
+                aggregate,
+                userId: ids[who],
+                ids: [...VISIBILITIES.map(idOf), randomUUID()],
+                scope: { tenantId: ids.tenant, organizationId: ids.org },
+            });
+            const expected = who === 'owner' ? [] : EXPECTED[aggregate][who];
+            expect(found).toEqual(new Set(expected.map(idOf)));
         });
 
         it('integration principal pinned to the org reads team + organization, never private', async () => {

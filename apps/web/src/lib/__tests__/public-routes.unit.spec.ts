@@ -59,6 +59,12 @@ describe('PUBLIC_ROUTES', () => {
         expect(isPublic('/org-invite/abc/extra')).toBe(false);
     });
 
+    it('serves a published view to anyone with its link, and only that page', () => {
+        expect(isPublic(ROUTES.shareView('tok-123'))).toBe(true);
+        expect(isPublic('/share')).toBe(false);
+        expect(isPublic('/share/tok-123/settings')).toBe(false);
+    });
+
     it('keeps the sibling token-landing pages public', () => {
         // Regression net: these three have each been broken before, and the
         // symptom every time was a cleared cookie rather than an error.

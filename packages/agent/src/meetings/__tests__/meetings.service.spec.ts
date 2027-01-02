@@ -329,6 +329,17 @@ describe('MeetingsService', () => {
             );
         });
 
+        it('passes on that a recording was brought in later, so its transcript starts no trigger', async () => {
+            const transcript = [expect.objectContaining({ kind: 'meeting.transcript' })];
+
+            await build().processRecordingEvent(recordingEvent({ isHistory: true }));
+            await build().processRecordingEvent(recordingEvent());
+
+            const [older, recent] = eventIngest.ingest.mock.calls;
+            expect(older).toEqual(['user-1', transcript, { historyBefore: expect.any(Date) }]);
+            expect(recent).toEqual(['user-1', transcript]);
+        });
+
         it('skips transcript ingest when the envelope carries none or the same text', async () => {
             const { transcriptText: _dropped, ...payload } = recordingEvent().payload as Record<
                 string,

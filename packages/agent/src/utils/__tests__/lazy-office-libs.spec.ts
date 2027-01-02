@@ -1,5 +1,7 @@
+import type { EventEmitter } from 'node:events';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { Readable } from 'node:stream';
 import { loadExcelJs, loadMammoth, loadPdfParse } from '../lazy-office-libs';
 
 /**
@@ -13,12 +15,55 @@ import { loadExcelJs, loadMammoth, loadPdfParse } from '../lazy-office-libs';
  * at module init, which the internal CLI bundle does not ship.
  */
 describe('lazy-office-libs', () => {
+    /**
+     * The files of a zip, and its directory only once `filesRead` settles. The streaming reader of exceljs loses the
+     * last file, the list of sheets, when the end of the zip arrives together with it.
+     */
+    async function* filesThenDirectory(zip: Buffer, filesRead: Promise<void>) {
+        const directoryStart = zip.readUInt32LE(zip.length - 6);
+        yield zip.subarray(0, directoryStart);
+        await filesRead;
+        yield zip.subarray(directoryStart);
+    }
+
     it('loads exceljs on demand and hands back a usable Workbook', async () => {
         const { Workbook } = await loadExcelJs();
         const workbook = new Workbook();
         workbook.addWorksheet('Items').addRow(['a', 'b']);
         const buffer = await workbook.xlsx.writeBuffer();
         expect(buffer.byteLength).toBeGreaterThan(0);
+    });
+
+    // The only part of exceljs that runs on `unzipper`, which the root `exceljs>unzipper` override moves to a newer line.
+    it('reads a workbook with the exceljs streaming reader', async () => {
+        const { Workbook, stream } = await loadExcelJs();
+        const workbook = new Workbook();
+        workbook.addWorksheet('Items').addRows([
+            ['first', 1],
+            ['second', 2],
+        ]);
+        const written = Buffer.from(await workbook.xlsx.writeBuffer());
+
+        let reachSheetList: () => void = () => undefined;
+        const sheetListReached = new Promise<void>((resolve) => {
+            reachSheetList = resolve;
+        });
+        const reader = new stream.xlsx.WorkbookReader(
+            Readable.from(filesThenDirectory(written, sheetListReached)),
+            { entries: 'emit' },
+        );
+        (reader as unknown as EventEmitter).on('entry', (entry: { type: string }) => {
+            if (entry.type === 'workbook') reachSheetList();
+        });
+
+        const names: unknown[] = [];
+        for await (const worksheet of reader) {
+            for await (const row of worksheet) {
+                names.push(row.getCell(1).value);
+            }
+        }
+
+        expect(names).toEqual(['first', 'second']);
     });
 
     it('loads mammoth on demand and exposes convertToHtml', async () => {

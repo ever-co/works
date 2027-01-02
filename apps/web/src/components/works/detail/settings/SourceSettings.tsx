@@ -12,6 +12,9 @@ import { toast } from 'sonner';
 import { formatWorksConfigProviders } from '../../shared/works-config';
 import type { RepositoryTarget } from '@/lib/api/types-only';
 import { workSupportsSourceSync } from '@/lib/works/work-settings-update.shared';
+import { workAccount } from '@/lib/works/work-account.shared';
+import { canEdit } from '@/lib/permissions';
+import { RepositoryNameCheck } from '@/components/works/RepositoryNameCheck';
 
 export function SourceSettings() {
     const t = useTranslations('dashboard.workDetail.settings');
@@ -30,7 +33,7 @@ export function SourceSettings() {
 
     const sourceTypeLabel = getSourceTypeLabel(sourceRepository.type, t);
     const supportsSourceSync = workSupportsSourceSync(work, sourceRepository.type);
-    const fallbackOwner = work.owner || sourceRepository.owner;
+    const fallbackOwner = workAccount(work) || sourceRepository.owner;
 
     const websiteTarget = getConfiguredWebsiteTarget(
         relatedWebsiteRepository,
@@ -49,6 +52,21 @@ export function SourceSettings() {
     const importedProviders = formatWorksConfigProviders(worksConfig?.providers);
     const appliedProviderOverrides =
         work.scheduledUpdatesEnabled && worksConfig?.providers ? importedProviders : null;
+
+    const canFollowRepository = work.gitProvider === 'github' && canEdit(work.userRole);
+    const repositoryLink = (
+        <a
+            href={sourceRepository.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-w-0 items-center gap-1 text-sm text-primary hover:underline"
+        >
+            <span className="min-w-0 break-words">
+                {sourceRepository.owner}/{sourceRepository.repo}
+            </span>
+            <ExternalLink className="h-3 w-3 shrink-0" />
+        </a>
+    );
 
     const metadataRows = [
         { label: t('worksConfig.fields.sourceType'), value: sourceTypeLabel },
@@ -139,15 +157,11 @@ export function SourceSettings() {
                     <span className="text-xs font-medium text-text-muted dark:text-text-muted-dark">
                         {t('originalSource')}
                     </span>
-                    <a
-                        href={work.sourceRepository.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1 text-sm text-primary hover:underline"
-                    >
-                        {work.sourceRepository.owner}/{work.sourceRepository.repo}
-                        <ExternalLink className="h-3 w-3" />
-                    </a>
+                    {canFollowRepository ? (
+                        <RepositoryNameCheck workId={work.id}>{repositoryLink}</RepositoryNameCheck>
+                    ) : (
+                        repositoryLink
+                    )}
                 </div>
 
                 {metadataRows.length > 0 && (

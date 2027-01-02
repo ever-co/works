@@ -27,44 +27,57 @@ Memory is **additive**: it removes and renames nothing. The per-Work workbench a
 
 ## Finding it
 
-**Sidebar → Memory**, below Agents. The retired `/meetings` index redirects to `/memory#meetings`, filters and all.
+**Sidebar → Memory**, below Teams (and below Fleet when Fleet is on). The retired `/meetings` index redirects to `/memory#meetings`, filters and all.
 
 The page is a single column of blocks, in this order:
 
-1. **Header** — the title, and the **Consolidate** action.
-2. **Awaiting review** — proposed documents needing a human. Absent when the queue is empty.
-3. **Files** — every file you can see, in folders.
-4. **Originals** — upload files into org-wide Memory.
-5. **Agent Memory** — what the agents remember from their runs.
-6. **Meetings** (`#meetings`) — the meetings catalog.
-7. **Search, counts, facet chips and the document list.**
-8. **Scheduled consolidation** — the settings form, deliberately last: you came here to read documents, not to meet a form.
+1. **Header** — the title, the **Overview** / **Library** view switch, and the **Consolidate** action.
+2. **Facts**: short facts kept for the workspace, which you can search, edit and forget one at a time. The [command palette](./command-palette.md) finds active facts too and opens this page on the one you pick.
+3. **Awaiting review** — proposed documents needing a human. Absent when the queue is empty.
+4. **Files** — every file you can see, in folders.
+5. **Originals** — upload files into org-wide Memory.
+6. **Agent Memory** — what the agents remember from their runs.
+7. **Meetings** (`#meetings`) — the meetings catalog.
+8. **Search, counts, facet chips and the document list.**
+9. **Scheduled consolidation** — the settings form, deliberately last: you came here to read documents, not to meet a form.
+
+## Facts in the runs of your Agents
+
+A fact you save, for example "Our invoices are always in euros", goes with every run of your Agents: a scheduled run, **Run now**, a Task and a chat reply. A Task that an Agent does on one of your own computers gets them too. A run gets your pinned facts first, then up to 8 more whose meaning is close to what the run is about, 1,200 tokens in all. When they don't all fit, whole facts are left out, the weakest match first, and the run is told how many. Without an AI provider or a vector store there is no matching by meaning: a run then gets the pinned facts and the ones that hold its exact words.
+
+An Agent only gets your own facts of its workspace, never those of another person or Organization. A fact limited to one Agent goes to that Agent alone. Proposed and forgotten facts stay out. The row of a fact says in how many runs it was used, and the log of each run says how many facts it got, in its `memory-recall` step. If the facts can't be read within 2 seconds, the run goes on without them.
+
+An Agent can also propose a fact itself, with the `remember_fact` tool. It waits under **Proposed** until you accept or discard it. Turning the Agent's `memoryRecallEnabled` off stops the facts too.
 
 ## Searching and filtering
 
 The search box ("Search across everything the organization knows…") runs a lexical search over document **title and description**, debounced so a fast typist issues one query rather than ten. The header then reads, for example, `428 documents indexed · 12 Works`.
 
-Four chip groups filter the feed. Each chip carries its own count, toggles on click, and **Clear all** resets the search and every chip at once.
+Six chip groups filter the feed. Each chip carries its own count, toggles on click, and **Clear all** resets the search and every chip at once.
 
-| Chip       | Values                                                                                                                                         |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Type**   | The KB document classes: `brand`, `legal`, `seo`, `style`, `glossary`, `competitors`, `personas`, `research`, `output`, `freeform`, `decision` |
-| **Work**   | Every Work in the Organization that has documents. Organization-level documents show an **Organization** badge instead of a Work link          |
-| **Source** | `user`, `agent`, `imported`, `seeded` — who or what wrote the document                                                                         |
-| **Status** | `draft`, `active`, `archived`                                                                                                                  |
+| Chip        | Values                                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Type**    | The KB document classes: Brand, Legal, SEO, Style, Glossary, Competitors, Personas, Research, Outputs, Freeform and Decision          |
+| **Work**    | Every Work in the Organization that has documents. Organization-level documents show an **Organization** badge instead of a Work link |
+| **Mission** | Every Mission you can read that has a Work with documents. It stands for the documents of all its Works                               |
+| **Team**    | Every Team of the Organization that has a Work with documents. It stands for the documents of all its Works                           |
+| **Source**  | User, Agent, Imported or Seeded: who or what wrote the document                                                                       |
+| **Status**  | Draft, Active or Archived                                                                                                             |
 
-Each row shows the title, a class chip, the description excerpt, the source Work (a link straight into that Work's workbench) or the **Organization** badge, and the last-updated date. Rows also carry the **Promoted** and **Superseded** badges left by the last consolidation pass; a superseded document stays fully readable and simply recedes visually.
+Each row shows the title (for a company document, a link to its page), a class chip, the description excerpt, the source Work (a link straight into that Work's workbench) or the **Organization** badge, and the last-updated date. Rows also carry the **Promoted** and **Superseded** badges left by the last consolidation pass; a superseded document stays fully readable and simply recedes visually.
 
 A page returns at most 200 documents.
 
-> Mission and Team facets, and the graph view of the same data, are deliberately deferred — they depend on cross-feature prerequisites that are not in place yet. Today Memory is a list.
+Chips of one group add up, and groups narrow each other: with the Mission "Spring launch" and the Team "Growth" chosen, you see the documents of the Works that belong to both. Choosing a Work, a Mission or a Team hides the Organization-level documents, because they belong to no Work. The Mission and Team rows are not drawn when there is nothing to choose, and a private Mission of a colleague never appears.
+
+> The graph view of the same data is deliberately deferred: it depends on cross-feature prerequisites that are not in place yet. Today Memory is a list.
 
 ### How to find something across every Work
 
 1. **Sidebar → Memory**.
 2. Type into the search box — results refresh as you type.
 3. Narrow with the chips: **Type** for a class, **Work** to stay inside one Work, **Source** to see only what agents wrote, **Status** to include archived material.
-4. Click the Work name on a row to open that document's home at `/works/:id/kb`.
+4. Click a title to open the document. The Work name on a row opens that Work's Knowledge Base at `/works/:id/kb`. A document of a Work you are not a member of is listed without a link.
 5. **Clear all** to start over.
 
 ## Adding to Memory
@@ -90,23 +103,33 @@ Files you already attached to a platform chat message can be pulled in without r
 
 ### Organization-level documents
 
-There is **no `/orgs/:id/kb` screen**. Documents that belong to the Organization rather than to a single Work are created in one of two ways today:
+A company document belongs to the Organization rather than to a single Work: a privacy text, a tone of voice, an SEO rule. There are three ways to make one:
 
-- **Upload into Memory** (above) — the resulting document is organization-scoped.
-- **Over the API** — `POST /api/organizations/:orgId/kb/documents`, which takes the same body as a per-Work document.
+- **Write it in Memory.** Press **New company document** in the Memory header, choose Legal, Style or SEO, and give it a title. It starts as a draft in its editor, and no Work reads it until you press **Publish**. The button is there for people who may change the Organization's documents.
+- **Upload into Memory** (above): the resulting document is organization-scoped.
+- **Over the API**: `POST /api/organizations/:orgId/kb/documents`, which takes the same body as a per-Work document.
 
-The Memory header's **New** document action is intentionally hidden until a dedicated org-memory authoring flow exists; it previously linked to the Works list, which is not where you create a document. Uploading and the API are the two supported paths.
+Click a company document in the list or in the Library to open it at `/memory/documents/:id`. Every member reads it there, and the page says whether the Works read it too. Those who may change it get the editor:
+
+| Action                    | What happens                                                                                                                                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Save**                  | Every Work that inherits the document reads the new text. Nothing is sent while you type; an unsaved text is still there when you come back. |
+| **Publish**               | A draft becomes active, and every Work inherits it.                                                                                          |
+| **Archive** / **Restore** | The document leaves every Work and stays in Memory, until you restore it. A draft comes back as a draft.                                     |
+| **Delete**                | The document is gone for good, in every Work that inherits it.                                                                               |
+
+If somebody else changed the text while you were writing, your save waits: you see their text or save yours, as you choose. A locked document opens for reading only.
 
 **Inheritance.** Three classes are inheritable at the organization level: `legal`, `style` and `seo`. Brand identity always stays per-Work. When an inheritable organization document is accepted it is overlaid into every Work in the Organization, and any Work can override it with its own document at the same path.
 
-| Endpoint                                      | What it answers                                          |
-| --------------------------------------------- | -------------------------------------------------------- |
-| `GET /api/works/:id/kb/inheritable`           | Which organization documents this Work actually inherits |
-| `GET /api/works/:id/kb/inheritable/*idOrPath` | The body of one inherited document                       |
+| Endpoint                                      | What it answers                                                                                 |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `GET /api/works/:id/kb/inheritable`           | Which organization documents this Work actually inherits. `q` and `searchBody=true` search them |
+| `GET /api/works/:id/kb/inheritable/*idOrPath` | The body of one inherited document                                                              |
 
 ## The review queue
 
-Anything an agent writes or synthesizes lands as `reviewState: proposed` and is **withheld from context injection** until a human accepts it — an agent cannot bootstrap its own claims into its own future prompts. The **Awaiting review (N)** panel at the top of `/memory` is where the organization-level backlog is cleared. It hides itself when there is nothing waiting.
+Anything an agent writes or synthesizes lands as `reviewState: proposed` and is **withheld from context injection** until a human accepts it — an agent cannot bootstrap its own claims into its own future prompts. The **Awaiting review (N)** panel at the top of `/memory` is where the organization-level backlog is cleared. It hides itself when there is nothing waiting. If the queue cannot be loaded, the page says so and offers **Try again**.
 
 | Action     | Endpoint                                | Effect                                                                                                                                                                            |
 | ---------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -117,8 +140,8 @@ Both are idempotent, and a document belonging to another Organization is indisti
 
 ### How to clear the queue
 
-1. Open `/memory`. If the **Awaiting review** panel is absent, there is nothing to do.
-2. Read the row — title, class and description say where the text came from.
+1. Open `/memory`. If neither the **Awaiting review** panel nor a notice that it could not load is there, there is nothing to do.
+2. Click the title to read the whole document. The browser's Back returns to the queue.
 3. **Accept** to let it start feeding agent context, or **Reject** to archive it.
 4. A failed action names the verb that failed and leaves the row in place, so a refusal never reads as a no-op.
 
@@ -238,6 +261,7 @@ The knowledge library is the organization's shelf over the Knowledge Base: every
 - **Archive and restore.** An archived document leaves the default shelf and the context agents always receive, but stays readable; a direct search hit can still bring it to an agent as historical context. Restoring returns it to the folder it was archived from, or to Unfiled when that folder is gone — and says which. A decision gets back the decision status it had before it was archived.
 - **Recently changed** means the last _substantive_ change: title, description, tags, class, or the body ignoring whitespace. Background writes (Git mirroring, re-embedding) and reformatting never move a document up the shelf.
 - **Export** any document you can view as a single `<slug>.md` file with its metadata as YAML front matter.
+- **Download** up to 25 selected documents, or a folder with its subfolders, as one `.zip`.
 
 Filing, archiving, restoring, folder create / rename / delete and exports each leave an activity entry.
 
@@ -249,18 +273,18 @@ This is the half of Memory that is **not** a knowledge base: what the agents the
 
 It is **read-only by design**. Sessions are opened, written and closed by agents during runs; someone browsing the page should be able to see that history without mutating it as a side effect of looking.
 
-Agent memory lives in an external agent-memory backend rather than in Postgres — the only Postgres surface is the `memorySessionId` recorded on an agent run, which correlates the run with its session. Because the capability is plugin-backed and often not configured, the panel does not hide itself when unavailable; it says **"No agent-memory provider is enabled."** That absence is the answer to the question you came with.
+Agent memory lives in an external agent-memory backend rather than in Postgres — the only Postgres surface is the `memorySessionId` recorded on an agent run, which correlates the run with its session. Because the capability is plugin-backed and often not configured, the panel does not hide itself when unavailable; it says **"No agent-memory provider is enabled."**, or that none is set up yet when a plugin is on without its settings. That absence is the answer to the question you came with. A list that could not be loaded is shown as an error, never as an empty list.
 
-| Endpoint                                    | What it does                         |
-| ------------------------------------------- | ------------------------------------ |
-| `GET /api/agent-memory/check-availability`  | Is a provider loaded, and which one? |
-| `POST /api/agent-memory/sessions`           | Open a session                       |
-| `GET /api/agent-memory/sessions`            | List recent sessions                 |
-| `POST /api/agent-memory/sessions/:id/close` | Close an open session                |
-| `POST /api/agent-memory/save`               | Persist an observation               |
-| `POST /api/agent-memory/search`             | Search persisted memories            |
-| `POST /api/agent-memory/context`            | Build a context payload for a prompt |
-| `DELETE /api/agent-memory/entries/:id`      | Forget a single record               |
+| Endpoint                                    | What it does                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
+| `GET /api/agent-memory/check-availability`  | Is a provider loaded, and which one? With `workId`: which one serves that Work? |
+| `POST /api/agent-memory/sessions`           | Open a session                                                                  |
+| `GET /api/agent-memory/sessions`            | List recent sessions                                                            |
+| `POST /api/agent-memory/sessions/:id/close` | Close an open session                                                           |
+| `POST /api/agent-memory/save`               | Persist an observation                                                          |
+| `POST /api/agent-memory/search`             | Search persisted memories                                                       |
+| `POST /api/agent-memory/context`            | Build a context payload for a prompt                                            |
+| `DELETE /api/agent-memory/entries/:id`      | Forget a single record                                                          |
 
 Two first-party providers ship; enable one from [Plugins](./plugins.md):
 
@@ -269,7 +293,7 @@ Two first-party providers ship; enable one from [Plugins](./plugins.md):
 | `memanto`     | A [Memanto](https://github.com/moorcheh-ai/memanto) server on Moorcheh | **The default, and auto-enabled wherever a Memanto server is configured** (`MEMANTO_BASE_URL` on the API turns it on for everyone). Semantic, typed memory (fact, decision, preference, …) with no LLM call per write. Needs a Moorcheh key or on-prem licence. |
 | `agentmemory` | An [`agentmemory`](https://github.com/rohitg00/agentmemory) server     | Zero-config and fully offline (keyless BM25 search). Agents use it when it is the only provider enabled.                                                                                                                                                        |
 
-Memanto has no list of work sessions, so with it the panel above stays empty; the memories themselves are reachable through search, recall and the agents' `memory_search` tool. The comparison behind the default is in the [Memanto plugin](../plugin-system/built-in-plugins.md#memanto-memory) section.
+Memanto has no list of work sessions, so with it the panel above says that there is no list; the memories themselves are reachable through search, recall and the agents' `memory_search` tool. The comparison behind the default is in the [Memanto plugin](../plugin-system/built-in-plugins.md#memanto-memory) section.
 
 ## Meetings
 
@@ -301,60 +325,78 @@ Neither touches the write path: sessions still open, save and close, so turning 
 
 The per-Work Knowledge Base — the substrate Memory aggregates — is available over the [MCP server](./mcp-server.md) and the CLI, so an external session or a script can read and write it under the same access controls.
 
-| Operation      | MCP tool    | CLI                                                                |
-| -------------- | ----------- | ------------------------------------------------------------------ |
-| List documents | `kb.list`   | `ever works kb list <workId> [--class --tag --q --limit --offset]` |
-| Read one       | `kb.get`    | `ever works kb get <workId> <idOrPath> [--json]`                   |
-| Create         | `kb.create` | —                                                                  |
-| Update         | `kb.update` | —                                                                  |
-| Upload a file  | —           | `ever works kb upload <workId> <filePath> [--title --class]`       |
-| Lock           | `kb.lock`   | `ever works kb lock <workId> <idOrPath> --mode <full\|content>`    |
-| Unlock         | —           | `ever works kb unlock <workId> <idOrPath>`                         |
+| Operation      | MCP tool    | CLI                                                                    |
+| -------------- | ----------- | ---------------------------------------------------------------------- |
+| List documents | `kb.list`   | `ever-works kb list <workId> [--class --tag --q --limit --offset]`     |
+| Read one       | `kb.get`    | `ever-works kb get <workId> <idOrPath> [--json]`                       |
+| Create         | `kb.create` | —                                                                      |
+| Update         | `kb.update` | —                                                                      |
+| Upload a file  | —           | `ever-works kb upload <workId> <filePath> [--title --class]`           |
+| Lock           | `kb.lock`   | `ever-works kb lock <workId> <idOrPath> --mode <full\|additions-only>` |
+| Unlock         | —           | `ever-works kb unlock <workId> <idOrPath>`                             |
 
 The org-wide surfaces — the aggregation, the review queue, consolidation and Files — are REST-only today. Full argument reference: [KB over MCP & CLI](../kb/mcp-cli-reference.md).
 
 ## Coming soon
 
 - **External memory and RAG plugins.** The plugin manifest carries `memory` and `rag` categories with capability contracts (`IMemoryPlugin`, `IRagPlugin`) for pluggable organization memory frameworks and composed retrieval pipelines. **No plugin ships under either category yet** — they are contracts only, sitting beside the existing `vector-store` and `content-extractor` seams rather than replacing them. Built-in retrieval is unchanged and remains the default.
-- **Mission and Team facets, and the graph view** of the Memory feed, are deferred behind cross-feature prerequisites.
-- **Unread badges, pins and `#` references** for the [Knowledge Library](./knowledge-library.md) follow its shelf.
+- **The graph view** of the Memory feed is deferred behind cross-feature prerequisites.
+- **`#` references** for the [Knowledge Library](./knowledge-library.md) follow its shelf.
 
 Everything else on this page is shipped and reachable today.
 
 ## API reference
 
-| Method  | Endpoint                                       | What it does                                                                     |
-| ------- | ---------------------------------------------- | -------------------------------------------------------------------------------- |
-| `GET`   | `/api/memory`                                  | Faceted aggregation — `q`, `type`, `work`, `status`, `source`, `limit`, `offset` |
-| `GET`   | `/api/memory/health`                           | Health metrics — `windowDays`, `staleAfterDays`                                  |
-| `POST`  | `/api/memory/consolidate`                      | Dry-run report, or `{"apply": true}` to persist markers                          |
-| `GET`   | `/api/memory/consolidation/settings`           | Scheduled-pass settings plus `lastRunAt`                                         |
-| `PUT`   | `/api/memory/consolidation/settings`           | Enable, set cadence and mode                                                     |
-| `GET`   | `/api/memory/review`                           | The proposed-document queue                                                      |
-| `POST`  | `/api/memory/review/:docId/accept`             | Accept a proposal                                                                |
-| `POST`  | `/api/memory/review/:docId/reject`             | Archive a proposal                                                               |
-| `GET`   | `/api/memory/uploads`                          | Organization-scoped originals with extraction status                             |
-| `POST`  | `/api/memory/uploads`                          | Multipart upload into Memory                                                     |
-| `POST`  | `/api/memory/uploads/from-attachments`         | Ingest chat attachments you already uploaded                                     |
-| `GET`   | `/api/memory/files` · `/api/memory/files/tree` | Unified file list, and the folder tree with counts                               |
-| `POST`  | `/api/memory/files/upload`                     | Upload into a folder                                                             |
-| `POST`  | `/api/memory/files/folders`                    | Create a folder (Global or agent-private)                                        |
-| `PATCH` | `/api/memory/files/folders/:id`                | Rename, move, or set the git-sync target                                         |
-| `POST`  | `/api/memory/files/folders/:id/sync`           | "Sync now" — commit the folder to its repository                                 |
-| `PATCH` | `/api/memory/files/move`                       | File or unfile documents                                                         |
-| `GET`   | `/api/memory/files/:id/download`               | Download a file's bytes                                                          |
-| `GET`   | `/api/memory/files/tree?scope=organization`    | The Organization's shared library folders                                        |
-| `POST`  | `/api/memory/files/folders` (`scope`)          | `"scope": "organization"` creates a shared library folder                        |
-| `GET`   | `/api/knowledge/library`                       | The shelf — `folderId`, `archived`, `q`, `class`, `workId`, `sort`, `cursor`     |
-| `GET`   | `/api/knowledge/tree`                          | Shared folder tree with document counts, Unfiled and Archived totals             |
-| `PATCH` | `/api/knowledge/documents/file`                | File up to 100 documents into a shared folder, or `folderId: null` to unfile     |
-| `POST`  | `/api/knowledge/documents/:docId/archive`      | Archive a document from the shelf                                                |
-| `POST`  | `/api/knowledge/documents/:docId/unarchive`    | Restore an archived document to its folder                                       |
-| `GET`   | `/api/knowledge/documents/:docId`              | One document as a shelf row — its folder, Work and whether you can edit it       |
-| `GET`   | `/api/knowledge/documents/:docId/export`       | Download one document as Markdown with YAML front matter                         |
-| `POST`  | `/api/works/:id/kb/documents/:docId/unarchive` | Restore an archived Work document (the inverse of `/archive`)                    |
-| `GET`   | `/api/organizations/:orgId/kb/documents`       | List organization-level documents                                                |
-| `POST`  | `/api/organizations/:orgId/kb/documents`       | Create an organization-level document                                            |
+| Method   | Endpoint                                           | What it does                                                                                        |
+| -------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/memory`                                      | Faceted aggregation — `q`, `type`, `work`, `mission`, `team`, `status`, `source`, `limit`, `offset` |
+| `GET`    | `/api/memory/health`                               | Health metrics — `windowDays`, `staleAfterDays`                                                     |
+| `POST`   | `/api/memory/consolidate`                          | Dry-run report, or `{"apply": true}` to persist markers                                             |
+| `GET`    | `/api/memory/consolidation/settings`               | Scheduled-pass settings plus `lastRunAt`                                                            |
+| `PUT`    | `/api/memory/consolidation/settings`               | Enable, set cadence and mode                                                                        |
+| `GET`    | `/api/memory/review`                               | The proposed-document queue                                                                         |
+| `POST`   | `/api/memory/review/:docId/accept`                 | Accept a proposal                                                                                   |
+| `POST`   | `/api/memory/review/:docId/reject`                 | Archive a proposal                                                                                  |
+| `GET`    | `/api/memory/uploads`                              | Organization-scoped originals with extraction status                                                |
+| `POST`   | `/api/memory/uploads`                              | Multipart upload into Memory                                                                        |
+| `POST`   | `/api/memory/uploads/from-attachments`             | Ingest chat attachments you already uploaded                                                        |
+| `GET`    | `/api/memory/files` · `/api/memory/files/tree`     | Unified file list, and the folder tree with counts                                                  |
+| `POST`   | `/api/memory/files/upload`                         | Upload into a folder                                                                                |
+| `POST`   | `/api/memory/files/folders`                        | Create a folder (Global or agent-private)                                                           |
+| `PATCH`  | `/api/memory/files/folders/:id`                    | Rename, move, or set the git-sync target                                                            |
+| `POST`   | `/api/memory/files/folders/:id/sync`               | "Sync now" — commit the folder to its repository                                                    |
+| `PATCH`  | `/api/memory/files/move`                           | File or unfile documents                                                                            |
+| `GET`    | `/api/memory/files/:id/download`                   | Download a file's bytes                                                                             |
+| `GET`    | `/api/memory/files/tree?scope=organization`        | The Organization's shared library folders                                                           |
+| `POST`   | `/api/memory/files/folders` (`scope`)              | `"scope": "organization"` creates a shared library folder                                           |
+| `GET`    | `/api/knowledge/library`                           | The shelf — `folderId`, `archived`, `q`, `class`, `workId`, `sort`, `cursor`                        |
+| `GET`    | `/api/knowledge/tree`                              | Shared folder tree with document counts, Unfiled and Archived totals                                |
+| `PATCH`  | `/api/knowledge/documents/file`                    | File up to 100 documents into a shared folder, or `folderId: null` to unfile                        |
+| `POST`   | `/api/knowledge/documents/:docId/archive`          | Archive a document from the shelf                                                                   |
+| `POST`   | `/api/knowledge/documents/:docId/unarchive`        | Restore an archived document to its folder                                                          |
+| `GET`    | `/api/knowledge/documents/:docId`                  | One document as a shelf row — its folder, Work and whether you can edit it                          |
+| `GET`    | `/api/knowledge/documents/:docId/export`           | Download one document as Markdown with YAML front matter                                            |
+| `POST`   | `/api/knowledge/documents/:docId/read`             | Mark a document as read for yourself (`/unread` takes it back)                                      |
+| `POST`   | `/api/knowledge/documents/:docId/pin`              | Pin a document to the top of your own shelf (`DELETE` unpins it)                                    |
+| `POST`   | `/api/knowledge/read-all`                          | Mark a folder or the whole library as read (`/read-all/undo` takes it back)                         |
+| `POST`   | `/api/works/:id/kb/documents/:docId/unarchive`     | Restore an archived Work document (the inverse of `/archive`)                                       |
+| `GET`    | `/api/organizations/:orgId/kb/documents`           | List organization-level documents                                                                   |
+| `POST`   | `/api/organizations/:orgId/kb/documents`           | Create an organization-level document                                                               |
+| `GET`    | `/api/organizations/:orgId/kb/documents/:idOrPath` | One organization-level document with its text                                                       |
+| `PATCH`  | `/api/organizations/:orgId/kb/documents/:docId`    | Change one; `status` archives it or brings it back                                                  |
+| `DELETE` | `/api/organizations/:orgId/kb/documents/:docId`    | Delete one for good, in every Work that inherits it                                                 |
+| `GET`    | `/api/memory/facts`                                | List or search your facts: `q`, `status`, `scope`, `agentId`, `pinnedOnly`                          |
+| `GET`    | `/api/memory/facts/stats`                          | Counts per status, the caps, and whether search by meaning is available                             |
+| `POST`   | `/api/memory/facts`                                | Remember a fact (`body`, 1 to 500 characters); it is active at once                                 |
+| `POST`   | `/api/memory/facts/forget-all`                     | Forget every active and proposed fact; needs `{"confirm": "FORGET ALL"}`                            |
+| `GET`    | `/api/memory/facts/:id`                            | Read one fact                                                                                       |
+| `PATCH`  | `/api/memory/facts/:id`                            | Edit the text, pin or unpin it, or limit it to one agent (`scope`, `agentId`)                       |
+| `POST`   | `/api/memory/facts/:id/forget`                     | Forget one fact; it can be restored for 30 days                                                     |
+| `POST`   | `/api/memory/facts/:id/restore`                    | Restore a forgotten fact                                                                            |
+| `POST`   | `/api/memory/facts/:id/accept`                     | Accept a proposed fact so agents use it                                                             |
+| `POST`   | `/api/memory/facts/:id/discard`                    | Discard a proposed fact                                                                             |
+
+The `/api/memory/facts` routes work on your own facts in the active workspace. The list is newest first, up to 50 a page (`limit`, `cursor`). A fact from another workspace answers `404`. You can keep at most 2,000 active facts in a workspace, 200 proposed and 20 pinned: past a cap, or for a fact you already have, the answer is `409`. A fact forgotten more than 30 days ago answers `410` to a restore. Forget all leaves documents, uploads, meetings, context files and agent files alone.
 
 ## Related
 

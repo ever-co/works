@@ -2,6 +2,7 @@
 
 import { useId, useMemo, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     CartesianGrid,
     Line,
@@ -45,16 +46,28 @@ export interface HealthHistoryChartProps {
     onRetry?: () => void;
 }
 
-function formatTick(at: string, range: FleetNodeHealthRange, locale: string): string {
+function formatTick(
+    at: string,
+    range: FleetNodeHealthRange,
+    locale: string,
+    timeZone: string | undefined,
+): string {
     const date = new Date(at);
     if (range === '1h' || range === '24h') {
-        return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(date);
+        return new Intl.DateTimeFormat(locale, {
+            timeZone,
+            hour: '2-digit',
+            minute: '2-digit',
+        }).format(date);
     }
-    return new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(date);
+    return new Intl.DateTimeFormat(locale, { timeZone, month: 'short', day: 'numeric' }).format(
+        date,
+    );
 }
 
-function formatFull(at: string, locale: string): string {
+function formatFull(at: string, locale: string, timeZone: string | undefined): string {
     return new Intl.DateTimeFormat(locale, {
+        timeZone,
         month: 'short',
         day: 'numeric',
         hour: '2-digit',
@@ -87,6 +100,7 @@ export function HealthHistoryChart({
 }: HealthHistoryChartProps) {
     const t = useTranslations('fleet.history');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const headingId = useId();
     const summaryId = useId();
 
@@ -110,7 +124,7 @@ export function HealthHistoryChart({
             metric: label,
             mean: Math.round(mean),
             peak: Math.round(peak),
-            time: formatFull(peakAt, locale),
+            time: formatFull(peakAt, locale, timeZone),
             range: rangeWord,
         });
     });
@@ -161,10 +175,7 @@ export function HealthHistoryChart({
             <>
                 <div className="h-48 w-full" aria-hidden="true" data-testid="fleet-history-plot">
                     <ResponsiveContainer width="100%" height="100%">
-                        <LineChart
-                            data={points}
-                            margin={{ top: 4, right: 8, left: -16, bottom: 0 }}
-                        >
+                        <LineChart data={points} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                             <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
                             <XAxis
                                 dataKey="at"
@@ -172,19 +183,22 @@ export function HealthHistoryChart({
                                 interval="preserveStartEnd"
                                 axisLine={false}
                                 tickLine={false}
-                                tickFormatter={(at: string) => formatTick(at, range, locale)}
+                                tickFormatter={(at: string) =>
+                                    formatTick(at, range, locale, timeZone)
+                                }
                             />
                             <YAxis
                                 domain={[0, 100]}
-                                tick={{ fontSize: 10 }}
-                                width={36}
+                                // The chart measures a label by its style: without it "100 %" breaks in two lines.
+                                tick={{ style: { fontSize: 10 } }}
+                                width={40}
                                 axisLine={false}
                                 tickLine={false}
                                 tickFormatter={(value: number) => t('valuePercent', { value })}
                             />
                             <Tooltip
                                 labelFormatter={(at) =>
-                                    typeof at === 'string' ? formatFull(at, locale) : ''
+                                    typeof at === 'string' ? formatFull(at, locale, timeZone) : ''
                                 }
                                 formatter={(value, name) => [
                                     t('valuePercent', { value: Math.round(Number(value)) }),

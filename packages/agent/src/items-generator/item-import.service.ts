@@ -1,26 +1,27 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type * as ExcelJS from 'exceljs';
 import Papa from 'papaparse';
-import type { ItemData } from '@ever-works/contracts';
 import {
-    ALL_IMPORT_FIELDS,
     ARRAY_IMPORT_FIELDS,
     BOOLEAN_IMPORT_FIELDS,
+    EMPTIED_IMPORT_FIELDS,
     INTEGER_IMPORT_FIELDS,
     REQUIRED_IMPORT_FIELDS,
     URL_IMPORT_FIELDS,
     type ImportFieldName,
+    importFieldsOf,
     inferColumnMapping,
     parseArrayCell,
     parseBooleanCell,
     parseIntegerCell,
 } from './column-mapping';
-import { slugifyText } from '../utils/text.utils';
 // `exceljs` loads lazily — see `lazy-office-libs.ts` for why.
 import { loadExcelJs } from '../utils/lazy-office-libs';
+import { ImportIdentities } from './item-import-identity';
+import { isPriceWithoutCurrency, PRICE_NOT_VALID, priceOf } from './item-price';
+import type { ImportExistingItem } from './item-import-identity';
 import type {
     ColumnMapping,
-    ImportDuplicateMatch,
     ImportRowData,
     ImportRowValidation,
     ImportValidationResponse,
@@ -132,51 +133,38 @@ export class ItemImportService {
      *                     Pass an empty object to fall back to the auto-mapper.
      * @param existingItems Already-loaded items from the work's data repo
      *                     (used to compute the `duplicate` field on each row)
+     * @param kind         Kind of the Work, which decides the columns it has
      */
     validateRows(
         parsed: ParsedFile,
         mapping: ColumnMapping,
-        existingItems: ReadonlyArray<Pick<ItemData, 'slug' | 'source_url'>>,
+        existingItems: ReadonlyArray<ImportExistingItem>,
+        kind?: string | null,
     ): ImportValidationResponse {
-        const suggestedMapping = inferColumnMapping(parsed.headers);
+        const fields = importFieldsOf(kind);
+        const suggestedMapping = inferColumnMapping(parsed.headers, fields);
         const effectiveMapping = Object.keys(mapping).length > 0 ? mapping : suggestedMapping;
-        const reverseMapping = invertMapping(effectiveMapping);
+        const reverseMapping = invertMapping(effectiveMapping, fields);
 
-        const existingSlugs = new Set<string>();
-        const existingUrls = new Set<string>();
-        for (const item of existingItems) {
-            if (item.slug) existingSlugs.add(item.slug);
-            if (item.source_url) existingUrls.add(item.source_url);
-        }
+        const parsedRows = parsed.rows.map((row, index) =>
+            this.validateSingleRow(row, index, reverseMapping, fields),
+        );
+        const identities = new ImportIdentities(
+            existingItems,
+            parsedRows.flatMap((row) => row.data ?? []),
+        );
 
-        const seenSlugs = new Set<string>();
-        const seenUrls = new Set<string>();
         const validationResults: ImportRowValidation[] = [];
         let validCount = 0;
         let duplicateCount = 0;
 
-        for (let i = 0; i < parsed.rows.length; i += 1) {
-            const rowResult = this.validateSingleRow(parsed.rows[i], i, reverseMapping);
+        for (const rowResult of parsedRows) {
             if (rowResult.data) {
-                // Compute the EFFECTIVE slug — what the executor will actually
-                // write — so two rows with the same name and no explicit slug
-                // are detected as duplicates here, before any git work
-                // happens. Mirrors `ItemImportExecutorService.buildItemData`.
-                const effectiveSlug = effectiveSlugFor(rowResult.data);
-                const dup = detectDuplicate(
-                    rowResult.data,
-                    effectiveSlug,
-                    existingSlugs,
-                    existingUrls,
-                    seenSlugs,
-                    seenUrls,
-                );
-                if (dup) {
-                    rowResult.duplicate = dup;
+                const { duplicate } = identities.identify(rowResult.data);
+                if (duplicate) {
+                    rowResult.duplicate = duplicate;
                     duplicateCount += 1;
                 }
-                if (effectiveSlug) seenSlugs.add(effectiveSlug);
-                if (rowResult.data.source_url) seenUrls.add(rowResult.data.source_url);
             }
             if (rowResult.valid) {
                 validCount += 1;
@@ -206,7 +194,7 @@ export class ItemImportService {
      * `validateRows`, this method does not consult a column mapping — the
      * input is already in canonical shape — but it still:
      *
-     *   - whitelists fields to `ALL_IMPORT_FIELDS` (drops anything extra),
+     *   - whitelists fields to the columns of the Work's kind (drops anything extra),
      *   - re-parses array/boolean/integer cells through the same coercers,
      *   - re-checks required fields, URL fields, and the slug pattern.
      *
@@ -215,17 +203,22 @@ export class ItemImportService {
      * Defense against tampered `/import-items` payloads bypassing the
      * Phase 2 validate endpoint.
      */
-    revalidateImportRowData(input: unknown, rowIndex: number): ImportRowValidation {
+    revalidateImportRowData(
+        input: unknown,
+        rowIndex: number,
+        kind?: string | null,
+    ): ImportRowValidation {
         const raw = input && typeof input === 'object' ? (input as Record<string, unknown>) : {};
-        return this.buildValidatedRow(rowIndex, (field) => raw[field]);
+        return this.buildValidatedRow(rowIndex, importFieldsOf(kind), (field) => raw[field]);
     }
 
     private validateSingleRow(
         raw: Record<string, unknown>,
         rowIndex: number,
         reverseMapping: Record<ImportFieldName, string>,
+        fields: readonly ImportFieldName[],
     ): ImportRowValidation {
-        return this.buildValidatedRow(rowIndex, (field) => {
+        return this.buildValidatedRow(rowIndex, fields, (field) => {
             const sourceHeader = reverseMapping[field];
             return sourceHeader ? raw[sourceHeader] : undefined;
         });
@@ -233,14 +226,21 @@ export class ItemImportService {
 
     private buildValidatedRow(
         rowIndex: number,
+        fields: readonly ImportFieldName[],
         getField: (field: ImportFieldName) => unknown,
     ): ImportRowValidation {
         const errors: string[] = [];
         const warnings: string[] = [];
         const data: Partial<ImportRowData> = {};
 
-        for (const field of ALL_IMPORT_FIELDS) {
-            this.applyField(field, getField(field), data, errors, warnings);
+        const emptied: string[] = [];
+
+        for (const field of fields) {
+            const cell = getField(field);
+            this.applyField(field, cell, data, errors, warnings);
+            if (EMPTIED_IMPORT_FIELDS.includes(field) && isEmptyCell(cell)) {
+                emptied.push(field);
+            }
         }
 
         for (const required of REQUIRED_IMPORT_FIELDS) {
@@ -265,13 +265,17 @@ export class ItemImportService {
         }
 
         const valid = errors.length === 0;
-        return {
+        const validation: ImportRowValidation = {
             rowIndex,
             valid,
             errors,
             warnings,
             data: valid ? (data as ImportRowData) : undefined,
         };
+        if (emptied.length > 0) {
+            validation.emptied = emptied;
+        }
+        return validation;
     }
 
     private applyField(
@@ -333,52 +337,60 @@ export class ItemImportService {
             errors.push(`Field '${field}' must be a valid http(s) URL (got '${text}')`);
             return;
         }
+        if (field === 'price') {
+            this.applyPrice(text, data, errors, warnings);
+            return;
+        }
         (data as Record<string, unknown>)[field] = text;
+    }
+
+    private applyPrice(
+        text: string,
+        data: Partial<ImportRowData>,
+        errors: string[],
+        warnings: string[],
+    ): void {
+        const price = priceOf(text);
+        if (!price) {
+            errors.push(`Field 'price' ${PRICE_NOT_VALID} (got '${text}')`);
+            return;
+        }
+        if (isPriceWithoutCurrency(price)) {
+            warnings.push(`Field 'price' has no currency; the store shows '${price}'`);
+        }
+        data.price = price;
     }
 }
 
-function invertMapping(mapping: ColumnMapping): Record<ImportFieldName, string> {
+function invertMapping(
+    mapping: ColumnMapping,
+    fields: readonly ImportFieldName[],
+): Record<ImportFieldName, string> {
     const reversed: Partial<Record<ImportFieldName, string>> = {};
     for (const [source, target] of Object.entries(mapping)) {
-        if (isImportFieldName(target)) {
+        if (isImportFieldName(target, fields)) {
             reversed[target] = source;
         }
     }
     return reversed as Record<ImportFieldName, string>;
 }
 
-function isImportFieldName(value: string): value is ImportFieldName {
-    return (ALL_IMPORT_FIELDS as readonly string[]).includes(value);
+/** A cell that is there and holds nothing. Without its column, or in a row cut short, it is absent. */
+function isEmptyCell(cell: unknown): boolean {
+    if (cell === undefined) {
+        return false;
+    }
+    if (Array.isArray(cell)) {
+        return cell.length === 0;
+    }
+    return String(cell ?? '').trim() === '';
 }
 
-/**
- * Returns the slug the executor will actually write for `row`, mirroring
- * `ItemImportExecutorService.buildItemData`'s `slugifyText(row.slug || row.name)`
- * call. Validating against this — not the raw `row.slug` — catches collisions
- * driven by name-derived slugs, accent normalization, and casing differences
- * that would otherwise only surface (silently) at execute time.
- */
-function effectiveSlugFor(row: ImportRowData): string {
-    const source = row.slug && row.slug.length > 0 ? row.slug : row.name;
-    return source ? slugifyText(source) : '';
-}
-
-function detectDuplicate(
-    row: ImportRowData,
-    effectiveSlug: string,
-    existingSlugs: ReadonlySet<string>,
-    existingUrls: ReadonlySet<string>,
-    seenSlugs: ReadonlySet<string>,
-    seenUrls: ReadonlySet<string>,
-): ImportDuplicateMatch | undefined {
-    const match: ImportDuplicateMatch = {};
-    if (effectiveSlug && (existingSlugs.has(effectiveSlug) || seenSlugs.has(effectiveSlug))) {
-        match.slug = effectiveSlug;
-    }
-    if (row.source_url && (existingUrls.has(row.source_url) || seenUrls.has(row.source_url))) {
-        match.source_url = row.source_url;
-    }
-    return match.slug || match.source_url ? match : undefined;
+function isImportFieldName(
+    value: string,
+    fields: readonly ImportFieldName[],
+): value is ImportFieldName {
+    return (fields as readonly string[]).includes(value);
 }
 
 function isValidHttpUrl(value: string): boolean {

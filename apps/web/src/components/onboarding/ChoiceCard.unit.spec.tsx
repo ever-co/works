@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderInEnglish as render } from '@/lib/__tests__/english-texts';
 import userEvent from '@testing-library/user-event';
 import { ChoiceCard } from './ChoiceCard';
 
@@ -18,6 +19,20 @@ describe('ChoiceCard', () => {
         expect(screen.getByText('OpenRouter')).toBeInTheDocument();
         expect(screen.getByText('Route AI calls with your own key')).toBeInTheDocument();
         expect(screen.getByText('BYOK')).toBeInTheDocument();
+    });
+
+    it('shows the whole name, also in a narrow card', () => {
+        render(
+            <ChoiceCard
+                title="Ever Works AI"
+                description="d"
+                selected
+                available
+                badges={[]}
+                onSelect={() => undefined}
+            />,
+        );
+        expect(screen.getByText('Ever Works AI')).not.toHaveClass('truncate');
     });
 
     it('calls onSelect when clicked and available', async () => {
@@ -69,5 +84,22 @@ describe('ChoiceCard', () => {
         const btn = screen.getByRole('button', { name: /openrouter/i });
         expect(btn).toHaveAttribute('aria-pressed', 'true');
         expect(screen.getByText('Default')).toBeInTheDocument();
+    });
+
+    it('keeps the default badge readable in dark mode', () => {
+        render(
+            <ChoiceCard
+                title="OpenRouter"
+                description="d"
+                selected
+                available
+                badges={['default']}
+                onSelect={() => undefined}
+            />,
+        );
+        const badge = screen.getByText('Default');
+
+        expect(badge).toHaveClass('text-primary');
+        expect(badge).not.toHaveClass('dark:text-primary-foreground');
     });
 });

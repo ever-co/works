@@ -10,6 +10,10 @@ vi.mock('next-intl', () => ({
     useLocale: () => 'en-US',
 }));
 
+vi.mock('@/components/kb/use-kb-value-label', () => ({
+    useKbValueLabel: () => (_kind: string, value: string) => value,
+}));
+
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) =>
         React.createElement('a', { href, ...rest }, children),
@@ -17,7 +21,7 @@ vi.mock('@/i18n/navigation', () => ({
 
 const { scopeMock, toastMock, client } = vi.hoisted(() => ({
     scopeMock: vi.fn(() => ({ kind: 'organization', slug: 'ever' }) as unknown),
-    toastMock: { success: vi.fn(), error: vi.fn() },
+    toastMock: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
     client: {
         list: vi.fn(),
         tree: vi.fn(),
@@ -29,6 +33,7 @@ const { scopeMock, toastMock, client } = vi.hoisted(() => ({
         renameFolder: vi.fn(),
         deleteFolder: vi.fn(),
         exportMarkdown: vi.fn(),
+        exportArchive: vi.fn(),
     },
 }));
 
@@ -53,6 +58,7 @@ beforeEach(() => {
     scopeMock.mockReturnValue({ kind: 'organization', slug: 'ever' });
     toastMock.success.mockReset();
     toastMock.error.mockReset();
+    toastMock.warning.mockReset();
     try {
         window.localStorage.clear();
     } catch {
@@ -143,6 +149,41 @@ describe('LibraryPanel', () => {
             { sort: 'recent', folderId: 'support' },
             expect.anything(),
         );
+    });
+
+    it('downloads the selected documents and says when one is missing from the file', async () => {
+        client.exportArchive.mockResolvedValue({ missingCount: 1 });
+        client.list.mockResolvedValue(page([libraryDoc(), libraryDoc({ id: 'doc-2' })]));
+        render(<LibraryPanel />);
+        await screen.findByTestId('library-doc-doc-1');
+
+        fireEvent.click(screen.getByTestId('library-doc-select-doc-1'));
+        fireEvent.click(screen.getByTestId('library-doc-select-doc-2'));
+        fireEvent.click(screen.getByTestId('library-selection-download'));
+
+        await waitFor(() =>
+            expect(toastMock.warning).toHaveBeenCalledWith('downloadMissing:{"count":1}'),
+        );
+        expect(client.exportArchive).toHaveBeenCalledWith({ documentIds: ['doc-1', 'doc-2'] });
+        // The selection stays, so the same documents can be filed next.
+        expect(screen.getByTestId('library-selection-bar')).toBeTruthy();
+    });
+
+    it('downloads a folder and tells what to do when the API refuses', async () => {
+        client.exportArchive.mockRejectedValue(
+            new LibraryRequestError(422, 'ExportTooManyDocuments', 'refused'),
+        );
+        render(<LibraryPanel />);
+
+        fireEvent.click(await screen.findByTestId('library-folder-menu-playbooks'));
+        fireEvent.click(screen.getByTestId('library-folder-download-playbooks'));
+
+        await waitFor(() =>
+            expect(toastMock.error).toHaveBeenCalledWith(
+                'downloadTooMany:{"max":25,"megabytes":200}',
+            ),
+        );
+        expect(client.exportArchive).toHaveBeenCalledWith({ folderId: 'playbooks' });
     });
 
     it('drops a Load more page that arrives after the shelf changed', async () => {

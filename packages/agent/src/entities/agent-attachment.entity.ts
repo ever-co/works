@@ -36,6 +36,13 @@ export class AgentAttachment {
     @Column({ type: 'varchar', length: 64 })
     uploadId: string;
 
+    /**
+     * The name the file was attached under. The upload keeps the name its content first came
+     * with. Null on rows from before this column.
+     */
+    @Column({ type: 'varchar', length: 512, nullable: true })
+    filename?: string | null;
+
     @CreateDateColumn()
     createdAt: Date;
 }

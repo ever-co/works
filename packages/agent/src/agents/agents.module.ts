@@ -16,6 +16,7 @@ import { AgentRunLog } from '../entities/agent-run-log.entity';
 import { AgentBudget } from '../entities/agent-budget.entity';
 import { AgentMembership } from '../entities/agent-membership.entity';
 import { AgentCollaborator } from '../entities/agent-collaborator.entity';
+import { ContextFileRevision } from '../entities/context-file-revision.entity';
 import { AgentEscalation } from '../entities/agent-escalation.entity';
 import { TaskReviewRejection } from '../entities/task-review-rejection.entity';
 import { OnboardingChecklist } from '../entities/onboarding-checklist.entity';
@@ -25,6 +26,7 @@ import { AgentRunLogRepository } from '../database/repositories/agent-run-log.re
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { AgentCollaboratorRepository } from '../database/repositories/agent-collaborator.repository';
+import { ContextFileRevisionRepository } from '../database/repositories/context-file-revision.repository';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { AgentEscalationRepository } from '../database/repositories/agent-escalation.repository';
 import { TaskReviewRejectionRepository } from '../database/repositories/task-review-rejection.repository';
@@ -39,11 +41,16 @@ import { AgentTemplatesService } from './agent-templates.service';
 import { OnboardingRoleSeedingService } from './role-seeding.service';
 import { RosterProvisioningService } from './roster-provisioning.service';
 import { AgentFileService } from './agent-file.service';
+import { ContextFileHistoryService } from './context-file-history.service';
 import { AgentScheduleDispatcherService } from './agent-schedule-dispatcher.service';
 import { AgentRunSweeperService } from './agent-run-sweeper.service';
 import { AgentExportService } from './agent-export.service';
+import { ContextBudgetService } from './context-budget.service';
 import { PromptAssemblerService } from './prompt-assembler.service';
+import { AgentRunActivityListener } from './agent-run-activity.listener';
 import { AgentRunService } from './agent-run.service';
+import { AgentPromptPreviewService } from './agent-prompt-preview.service';
+import { RunScopeDescriptionService } from './run-scope-description.service';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
 import { RunSteeringService } from './run-steering.service';
 import { TerminalSessionLauncher } from './terminal-session-launcher.service';
@@ -51,6 +58,9 @@ import { AgentToolService } from './agent-tool.service';
 import { AgentEscalationService } from './agent-escalation.service';
 import { AgentProposalExecutionListener } from './agent-proposal-execution.listener';
 import { FleetHeldCallListener } from './fleet-held-call.listener';
+import { HeldActionExecutor } from './held-action.executor';
+import { AgentApprovalsModule } from '../agent-approvals/agent-approvals.module';
+import { AgentRunFinishedListener } from './agent-run-finished.listener';
 import { AgentRunTerminalEscalationListener } from './agent-run-terminal-escalation.listener';
 import { EscalationConfidenceService } from './escalation-confidence';
 import { WorkflowGraphExecutorService } from './workflow-graph-executor.service';
@@ -60,10 +70,13 @@ import { SubAgentDelegationService } from './sub-agent-delegation.service';
 import { VisionContextService } from '../services/vision-context.service';
 import { ActivityLogModule } from '../activity-log/activity-log.module';
 import { SkillsModule } from '../skills/skills.module';
+import { MemoryFactsModule } from '../services/memory-facts.module';
 import { PolicyModule } from '../policy/policy.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { FacadesModule } from '../facades/facades.module';
 import { BudgetsModule } from '../budgets/budgets.module';
+import { PersonFilesModule } from './person-files.module';
+import { AgentLiveBlockModule } from './agent-live-block.module';
 import {
     AppWorkBudgetAdmissionInstaller,
     AppWorkBudgetService,
@@ -94,6 +107,8 @@ import {
             AgentMembership,
             // Agent Collaborators — per-agent sub-agent delegation allow-list.
             AgentCollaborator,
+            // AW-07 — earlier versions of the instruction files.
+            ContextFileRevision,
             // Judgment layer G3 - structured escalation records.
             AgentEscalation,
             // Orchestration M9 - durable reviewer rejections replayed by
@@ -132,6 +147,8 @@ import {
         // Phase 10 — AgentRunService resolves active skills via
         // SkillBindingRepository before assembling the prompt.
         SkillsModule,
+        // AW-07 FR-19: a run carries the facts of the Memory page.
+        MemoryFactsModule,
         // Audit items G4 + G12 + G14 — binds TOOL_GRANT_ENFORCER (the
         // tool-grant matrix consumed by AgentToolService and by
         // AgentRunService's skill activation) and CREDENTIAL_RESOLVER
@@ -152,6 +169,13 @@ import {
         // second guard would hold its own alert wiring). A leaf: it imports only DatabaseModule,
         // and FacadesModule above already imports it.
         BudgetsModule,
+        // The files of a Mission, an Idea and an Agent. A leaf: it imports only DatabaseModule.
+        PersonFilesModule,
+        // What stops an Agent that nobody paused, read by the API's identity service.
+        AgentLiveBlockModule,
+        // Safety rails (AW-24): what the trust ladder stopped is kept as a decision and done after
+        // the approval. A leaf: it imports only SafetyModule.
+        AgentApprovalsModule,
     ],
     providers: [
         AgentRepository,
@@ -160,6 +184,7 @@ import {
         AgentBudgetRepository,
         AgentMembershipRepository,
         AgentCollaboratorRepository,
+        ContextFileRevisionRepository,
         AgentAttachmentRepository,
         AgentEscalationRepository,
         TaskReviewRejectionRepository,
@@ -189,15 +214,21 @@ import {
         // lane-owning specialists) for the onboarding step. Lives with the
         // templates it activates, exactly as the role-seeding service does.
         RosterProvisioningService,
+        ContextFileHistoryService,
         AgentFileService,
         AgentScheduleDispatcherService,
         AgentRunSweeperService,
         AgentExportService,
         PromptAssemblerService,
+        ContextBudgetService,
         // PR-6 — company-vision prompt context for AgentRunService's
         // appended COMPANY VISION segment (@Optional() injection).
         VisionContextService,
+        RunScopeDescriptionService,
         AgentRunService,
+        AgentPromptPreviewService,
+        // Writes how a run ended into the activity list, wherever it ran.
+        AgentRunActivityListener,
         // Wave 4 M2 — concurrency choke point for run dispatch. The
         // AGENT_TASK_EXECUTE_DISPATCHER it drains through is @Optional()
         // and bound by the api-side @Global() TasksModule.
@@ -226,10 +257,14 @@ import {
         // FL-19 P2 - runs a held fleet act (`fleet-tool-call` Decision) once a person
         // approves it, through the Agent's own assembled tools. Nothing else runs them.
         FleetHeldCallListener,
+        // AW-24: the same for a stopped message, commit or pull request.
+        HeldActionExecutor,
         // A `queued-too-long` escalation closes itself when its run ends
         // (the AgentRunRepository terminal event). Nothing else closes them
         // without a person, except the sweeper's backstop pass.
         AgentRunTerminalEscalationListener,
+        // Tells a person that an Agent finished a run, when they switched that on.
+        AgentRunFinishedListener,
         // Judgment layer G3 - scores the confidence column on every
         // escalation (AI judge through the AI facade, deterministic
         // table otherwise). FacadesModule is already imported above, so
@@ -250,6 +285,8 @@ import {
         SubAgentDelegationService,
     ],
     exports: [
+        PersonFilesModule,
+        AgentLiveBlockModule,
         AgentRepository,
         AgentRunRepository,
         AgentRunLogRepository,
@@ -274,7 +311,9 @@ import {
         AgentRunSweeperService,
         AgentExportService,
         PromptAssemblerService,
+        ContextBudgetService,
         AgentRunService,
+        AgentPromptPreviewService,
         RunDispatchGateService,
         AppWorkBudgetService,
         RunSteeringService,
@@ -286,6 +325,7 @@ import {
         WorkflowAiDecisionAdapter,
         WORKFLOW_DECISION_PORT,
         SubAgentDelegationService,
+        HeldActionExecutor,
     ],
 })
 export class AgentsModule {}

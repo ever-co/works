@@ -1,0 +1,431 @@
+import type { DataSource } from 'typeorm';
+import { DISPLAY_ONLY_CONTEXT } from '@ever-works/contracts';
+import type { PluginSecretEncService } from '@ever-works/agent/plugins';
+import {
+    type ChatAuthority,
+    type ChatMember,
+    type ChatMessage,
+    type ProtectedAnswer,
+    type Removal,
+    authority,
+    denied,
+    identifier,
+    project,
+    removalNotice,
+    removalReason,
+    validMessage,
+} from './result-policy';
+
+const TABLE = 'ever_si_chat_results';
+function stamp(value: number) {
+    if (!Number.isSafeInteger(value) || value < 0) throw denied();
+    return String(value).padStart(16, '0');
+}
+const purpose = 'ever-si-chat-answer-v1';
+const fields = [
+    'tenant_id',
+    'organization_id',
+    'user_id',
+    'conversation_id',
+    'message_id',
+] as const;
+type Coordinates = Record<(typeof fields)[number], string>;
+type Organization = Pick<ChatMember, 'tenantId' | 'organizationId'> & { userId?: string };
+type SweepMode = 'changed' | 'due';
+const pageSize = 50;
+const maxPages = 2;
+
+/** Private scheduler checkpoint. Never accept this from a request or event payload. */
+export type SweepCursor = Organization & { mode: SweepMode; after: string };
+export interface SweepResult {
+    checked: number;
+    removed: number;
+    pending: number;
+    next?: SweepCursor;
+}
+
+export class ProtectedResultStorageError extends Error {
+    constructor() {
+        super('Protected answer storage unavailable');
+        this.name = 'ProtectedResultStorageError';
+    }
+}
+
+// Expected duplicate or missing-parent conflicts are denials. Other write failures
+// need a distinct operational signal, with no bound query arguments or driver details.
+function insertFailure(error: unknown): never {
+    const code = (error as { code?: unknown })?.code;
+    if (
+        typeof code === 'string' &&
+        [
+            '23505',
+            '23503',
+            'SQLITE_CONSTRAINT_PRIMARYKEY',
+            'SQLITE_CONSTRAINT_UNIQUE',
+            'SQLITE_CONSTRAINT_FOREIGNKEY',
+            'ER_DUP_ENTRY',
+            'ER_NO_REFERENCED_ROW_2',
+        ].includes(code)
+    )
+        throw denied();
+    throw new ProtectedResultStorageError();
+}
+
+type Row = Coordinates & {
+    created: string;
+    due: string | null;
+    lineage: string | null;
+    payload: string | null;
+    notice: string | null;
+};
+type SweepRow = Coordinates & Pick<Row, 'due' | 'lineage'>;
+type Secrets = Pick<PluginSecretEncService, 'isEnabled' | 'encryptValue' | 'decryptValue'>;
+export type CurrentAuthority = (member: ChatMember) => Promise<ChatAuthority | null>;
+
+function coordinates(ref: ChatMessage): Coordinates {
+    if (!validMessage(ref)) throw denied();
+    return {
+        tenant_id: ref.tenantId,
+        organization_id: ref.organizationId,
+        user_id: ref.userId,
+        conversation_id: ref.conversationId,
+        message_id: ref.messageId,
+    };
+}
+function reference(row: Coordinates): ChatMessage {
+    return {
+        tenantId: row.tenant_id,
+        organizationId: row.organization_id,
+        userId: row.user_id,
+        conversationId: row.conversation_id,
+        messageId: row.message_id,
+    };
+}
+
+/** Stored policy is a canonical projection. Missing, malformed or empty provenance cannot
+ * justify keeping an answer. Do not treat an unavailable live authority as corrupted data. */
+function storedAuthority(ref: ChatMessage, lineage: string | null) {
+    if (!lineage) return;
+    try {
+        const used = authority(ref, JSON.parse(lineage));
+        if (Object.keys(used.grants).length && JSON.stringify(used) === lineage) return used;
+    } catch {
+        // Do not surface the original JSON or parser diagnostic.
+        return;
+    }
+}
+
+function targetScope({ tenantId, organizationId, userId }: Organization) {
+    if (
+        !identifier(tenantId) ||
+        !identifier(organizationId) ||
+        (userId !== undefined && !identifier(userId))
+    )
+        throw denied();
+    return { tenantId, organizationId, userId };
+}
+
+function resume(scope: Organization, mode: SweepMode, next?: SweepCursor) {
+    if (next === undefined) return;
+    if (
+        !next ||
+        next.mode !== mode ||
+        next.tenantId !== scope.tenantId ||
+        next.organizationId !== scope.organizationId ||
+        next.userId !== scope.userId ||
+        !identifier(next.after)
+    )
+        throw denied();
+    return next.after;
+}
+
+function sameScope(row: Coordinates, scope: Organization) {
+    return (
+        row.tenant_id === scope.tenantId &&
+        row.organization_id === scope.organizationId &&
+        (scope.userId === undefined || row.user_id === scope.userId)
+    );
+}
+
+function content(secrets: Secrets, value: string) {
+    if (!secrets.isEnabled() || !value.startsWith('enc::v1::') || Buffer.byteLength(value) > 64000)
+        throw denied();
+    return value;
+}
+
+/** Never register a timer or open storage on import. The host supplies current, server-side rights.
+ * A null authority means verified withdrawal. Unreachable or inconclusive authorities must throw. */
+export class ProtectedResults {
+    private constructor(
+        private readonly db: DataSource,
+        private readonly secrets: Secrets,
+        private readonly resolve: CurrentAuthority,
+        private readonly clock: () => number,
+        private readonly checkMs: number,
+    ) {}
+
+    static create(
+        db: DataSource,
+        secrets: Secrets,
+        resolve: CurrentAuthority,
+        env: Pick<NodeJS.ProcessEnv, string> = process.env,
+        clock: () => number = Date.now,
+    ) {
+        if (env.EVER_WORKS_SI_CHAT_ENABLED !== 'true') return;
+        const raw = env.EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN ?? '60';
+        if (!/^[1-9][0-9]?$/.test(raw) || +raw < 5 || +raw > 60) return;
+        return new ProtectedResults(db, secrets, resolve, clock, Math.floor((+raw * 60000) / 2));
+    }
+
+    private async current(ref: ChatMessage) {
+        const { tenantId, organizationId, userId } = ref;
+        const value = await this.resolve({ tenantId, organizationId, userId });
+        return value === null ? null : authority(ref, value);
+    }
+
+    /** The ordinary row must be an empty protected placeholder in this member's private thread. */
+    private async anchored(ref: ChatMessage) {
+        const column = (name: string) => this.db.driver.escape(name);
+        const row = await this.db
+            .createQueryBuilder()
+            .select('m.id', 'message_id')
+            .addSelect('c.id', 'conversation_id')
+            .addSelect('c.' + column('tenantId'), 'tenant_id')
+            .addSelect('c.' + column('organizationId'), 'organization_id')
+            .addSelect('c.' + column('userId'), 'user_id')
+            .addSelect('m.' + column('tenantId'), 'message_tenant_id')
+            .addSelect('m.' + column('organizationId'), 'message_organization_id')
+            .addSelect('m.content', 'marker')
+            .from('conversation_messages', 'm')
+            .innerJoin('conversations', 'c', 'c.id = m.' + column('conversationId'))
+            .where('m.id = :messageId AND c.id = :conversationId')
+            .andWhere('c.' + column('tenantId') + ' = :tenantId')
+            .andWhere('c.' + column('organizationId') + ' = :organizationId')
+            .andWhere('c.' + column('userId') + ' = :userId')
+            .andWhere('m.' + column('tenantId') + ' = :tenantId')
+            .andWhere('m.' + column('organizationId') + ' = :organizationId')
+            .andWhere('m.' + column('replyToMessageId') + ' IS NULL')
+            .andWhere("m.role = 'assistant' AND m.parts IS NULL AND c.kind = 'direct'")
+            .andWhere("m.status = 'sent' AND m.mentions IS NULL AND m.attachments IS NULL")
+            .andWhere(
+                'm.' +
+                    column('authorType') +
+                    " = 'system' AND m." +
+                    column('authorId') +
+                    ' IS NULL',
+            )
+            .andWhere('c.' + column('agentId') + ' IS NULL')
+            .andWhere(
+                'c.' + column('contextType') + ' IS NULL AND c.' + column('contextId') + ' IS NULL',
+            )
+            // An unaddressed thread has no participants, or only its active owner. Agent IDs
+            // on a conversation can become null independently when the agent is deleted.
+            .andWhere(
+                `NOT EXISTS (SELECT 1 FROM conversation_participants p
+                WHERE p.${column('conversationId')} = c.id
+                AND (p.${column('participantType')} <> 'user'
+                    OR p.${column('participantId')} <> :owner
+                    OR p.${column('leftAt')} IS NOT NULL))`,
+            )
+            .setParameters({ ...ref, owner: ref.userId })
+            .getRawOne<
+                Coordinates & {
+                    marker: string;
+                    message_tenant_id: string;
+                    message_organization_id: string;
+                }
+            >();
+        const keys = coordinates(ref);
+        return (
+            row?.marker === DISPLAY_ONLY_CONTEXT &&
+            row.message_tenant_id === ref.tenantId &&
+            row.message_organization_id === ref.organizationId &&
+            fields.every((key) => row[key] === keys[key])
+        );
+    }
+
+    private async find(ref: ChatMessage) {
+        const keys = coordinates(ref);
+        const row = await this.db
+            .createQueryBuilder()
+            .select('r.*')
+            .from(TABLE, 'r')
+            .where(keys)
+            .getRawOne<Row>();
+        if (!row || !fields.every((key) => row[key] === keys[key])) throw denied();
+        return row;
+    }
+
+    /** Capture authority before requesting an answer. The caller cannot supply grant epochs. */
+    async begin(message: ChatMessage) {
+        const keys = coordinates(message);
+        const ref = reference(keys);
+        if (!this.secrets.isEnabled() || !(await this.anchored(ref))) throw denied();
+        const allowed = await this.current(ref);
+        if (!allowed) throw denied();
+        return async (input: ProtectedAnswer) => {
+            const { answer, used } = project(allowed, input);
+            const lineage = JSON.stringify(used);
+            const created = stamp(this.clock());
+            const plaintext = JSON.stringify({ purpose, keys, lineage, created, answer });
+            if (Buffer.byteLength(plaintext) > 46000 || !this.secrets.isEnabled()) throw denied();
+            const payload = content(this.secrets, this.secrets.encryptValue(plaintext));
+            if (!(await this.anchored(ref)) || removalReason(used, await this.current(ref)))
+                throw denied();
+            // The message key is consumed even after removal. Never upsert a retired value.
+            await this.db
+                .createQueryBuilder()
+                .insert()
+                .into(TABLE)
+                .values({
+                    ...keys,
+                    created,
+                    lineage,
+                    payload,
+                    notice: null,
+                    due: stamp(this.clock() + this.checkMs),
+                })
+                .execute()
+                .catch(insertFailure);
+            const row = await this.find(ref);
+            if (row.notice || 'reason' in (await this.review(row))) throw denied();
+        };
+    }
+
+    private async remove(row: Coordinates, reason: Removal) {
+        const result = await this.db
+            .createQueryBuilder()
+            .update(TABLE)
+            .set({ payload: null, lineage: null, due: null, notice: reason })
+            .where(coordinates(reference(row)))
+            .andWhere('notice IS NULL')
+            .execute();
+        if (result.affected !== 1) {
+            const saved = await this.find(reference(row));
+            if (saved.payload !== null || !saved.notice) throw denied();
+            // A concurrent sweep already won. Readers still see the fixed notice, but
+            // only the transaction that cleared the bundle reports a removal.
+            return { reason: removalNotice(saved.notice), changed: false };
+        }
+        return { reason, changed: true };
+    }
+
+    private async review(row: SweepRow) {
+        const ref = reference(row);
+        const used = storedAuthority(ref, row.lineage);
+        if (!used) return this.remove(row, 'access');
+        let live: ChatAuthority | null;
+        try {
+            live = await this.current(ref);
+        } catch {
+            // Deleting an organization clears the parent scope columns. This independent
+            // proof of detachment survives even when the former authority cannot respond.
+            if (!(await this.anchored(ref))) return this.remove(row, 'access');
+            throw denied();
+        }
+        const reason = removalReason(used, live);
+        if (!(await this.anchored(ref))) return this.remove(row, 'access');
+        if (reason) return this.remove(row, reason);
+        return { used };
+    }
+
+    private open(payload: string) {
+        try {
+            return JSON.parse(this.secrets.decryptValue(content(this.secrets, payload)));
+        } catch {
+            // Neither the encrypted envelope nor malformed plaintext belongs in an error.
+            throw denied();
+        }
+    }
+
+    /** May retire a stale answer. A returned view is for immediate display only. */
+    async read(message: ChatMessage) {
+        const ref = reference(coordinates(message));
+        const row = await this.find(ref);
+        if (!(await this.anchored(ref))) throw denied();
+        const removed = (reason: Removal) => ({ handling: DISPLAY_ONLY_CONTEXT, removed: reason });
+        if (row.notice) return removed(removalNotice(row.notice));
+        const review = await this.review(row);
+        if ('reason' in review) return removed(review.reason);
+        const live = await this.find(ref);
+        if (live.notice) return removed(removalNotice(live.notice));
+        if (live.lineage !== row.lineage || live.created !== row.created) throw denied();
+        return this.reveal(live, review.used);
+    }
+
+    private reveal(live: Row, used: ChatAuthority) {
+        if (!live.payload) throw denied();
+        const body = this.open(live.payload);
+        if (
+            body.purpose !== purpose ||
+            body.lineage !== live.lineage ||
+            body.created !== live.created ||
+            !fields.every((key) => body.keys[key] === live[key])
+        )
+            throw denied();
+        return {
+            handling: DISPLAY_ONLY_CONTEXT,
+            ...project(used, body.answer).answer,
+        };
+    }
+
+    private page(scope: Organization, cutoff?: string, cursor?: string) {
+        const { tenantId, organizationId, userId } = scope;
+        const query = this.db
+            .createQueryBuilder()
+            // The recheck never needs the encrypted result body.
+            .select([...fields, 'lineage', 'due'].map((field) => 'r.' + field))
+            .from(TABLE, 'r')
+            .where('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
+                tenantId,
+                organizationId,
+            })
+            .andWhere('r.notice IS NULL');
+        if (userId) query.andWhere('r.user_id = :userId', { userId });
+        if (cutoff) query.andWhere('r.due <= :cutoff', { cutoff });
+        if (cursor) query.andWhere('r.message_id > :cursor', { cursor });
+        return query
+            .orderBy('message_id', 'ASC')
+            .limit(pageSize + 1)
+            .getRawMany<SweepRow>();
+    }
+
+    private async recheck(row: SweepRow) {
+        const reviewed = await this.review(row);
+        if ('reason' in reviewed) return reviewed.changed;
+        await this.db
+            .createQueryBuilder()
+            .update(TABLE)
+            .set({ due: stamp(this.clock() + this.checkMs) })
+            .where(coordinates(reference(row)))
+            .andWhere('notice IS NULL AND due = :due', { due: row.due })
+            .execute();
+        return false;
+    }
+
+    /** At most two pages per call. Continue only from the same host's durable job state. */
+    async sweep(scope: Organization, mode: SweepMode, next?: SweepCursor): Promise<SweepResult> {
+        const target = targetScope(scope);
+        let after = resume(target, mode, next);
+        const cutoff = mode === 'due' ? stamp(this.clock()) : undefined;
+        const counts: SweepResult = { checked: 0, removed: 0, pending: 0 };
+        for (let page = 0; page < maxPages; page++) {
+            const rows = await this.page(target, cutoff, after);
+            for (const row of rows.slice(0, pageSize)) {
+                if (!sameScope(row, target)) continue;
+                counts.checked++;
+                try {
+                    if (await this.recheck(row)) counts.removed++;
+                } catch {
+                    counts.pending++;
+                }
+            }
+            if (rows.length <= pageSize) return counts;
+            // The query resumes strictly after this key. Advancing past the lookahead
+            // row itself would skip the first unchecked message on the following page.
+            after = rows[pageSize - 1].message_id;
+        }
+        if (!after) throw denied();
+        return { ...counts, next: { ...target, mode, after } };
+    }
+}

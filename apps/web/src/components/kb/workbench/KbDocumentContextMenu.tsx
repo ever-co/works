@@ -4,6 +4,7 @@ import {
     useCallback,
     useEffect,
     useId,
+    useLayoutEffect,
     useMemo,
     useRef,
     useState,
@@ -30,14 +31,17 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { updateKbDocumentAction, deleteKbDocumentAction } from '@/app/actions/works/kb-document';
 import { lockKbDocumentAction, unlockKbDocumentAction } from '@/app/actions/works/kb-lock';
 import { unarchiveKbDocumentAction } from '@/app/actions/works/kb-review';
 import { DocumentFilePicker } from '@/components/knowledge/DocumentFilePicker';
 import { knowledgeLibraryClient } from '@/components/knowledge/library-client';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { shelfBlockReason } from '@/components/knowledge/shelf-block-reason';
 import { useLibraryDocument } from '@/components/knowledge/use-library-document';
+import { menuStart } from './menu-position';
 import type {
     KbDocumentDto,
     KbDocumentMoveResult,
@@ -175,6 +179,26 @@ export function KbDocumentContextMenu({
         [openAt],
     );
 
+    // The menu grows after it opened, when the library entries arrive.
+    useLayoutEffect(() => {
+        const menu = menuRef.current;
+        if (!menu || !position) return;
+        const keepInWindow = () => {
+            const top = menuStart(position.y, menu.offsetHeight, window.innerHeight);
+            const left = menuStart(position.x, menu.offsetWidth, window.innerWidth);
+            menu.style.top = `${top}px`;
+            menu.style.left = `${left}px`;
+        };
+        keepInWindow();
+        const observer = new ResizeObserver(keepInWindow);
+        observer.observe(menu);
+        window.addEventListener('resize', keepInWindow);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('resize', keepInWindow);
+        };
+    }, [position]);
+
     // Close on outside click + ESC while menu is open.
     useEffect(() => {
         if (!position) return;
@@ -208,6 +232,7 @@ export function KbDocumentContextMenu({
                     body,
                 });
                 if (result.success && result.data) {
+                    noteLibraryChange();
                     onPatched?.(result.data);
                     router.refresh();
                     return { ok: true as const, data: result.data };
@@ -323,6 +348,7 @@ export function KbDocumentContextMenu({
                     setError(tMenu(renameErrorKey(res.status, payload?.code)));
                     return;
                 }
+                noteLibraryChange();
                 const { linkRewrite, ...moved } = (await res.json()) as KbDocumentMoveResult;
                 setRenameOpen(false);
                 onPatched?.(moved);
@@ -372,18 +398,20 @@ export function KbDocumentContextMenu({
             );
             setPending(false);
             if (!res.ok) {
-                setError(`HTTP ${res.status}`);
+                console.error(`Failed to duplicate the document: HTTP ${res.status}`);
+                setError(tMenu('duplicateFailed'));
                 return;
             }
             const data = (await res.json()) as { id: string; path: string };
             router.refresh();
-            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${data.path}`);
+            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(data.path)}`);
             closeMenu();
         } catch (err) {
+            console.error('Failed to duplicate the document:', err);
             setPending(false);
-            setError(err instanceof Error ? err.message : 'Duplicate failed');
+            setError(tMenu('duplicateFailed'));
         }
-    }, [workId, document.id, document.path, router, closeMenu]);
+    }, [workId, document.id, document.path, router, closeMenu, tMenu]);
 
     const onDelete = useCallback(async () => {
         setPending(true);
@@ -395,6 +423,7 @@ export function KbDocumentContextMenu({
                 path: document.path,
             });
             if (result.success) {
+                noteLibraryChange();
                 setDeleteOpen(false);
                 closeMenu();
                 router.refresh();
@@ -422,6 +451,7 @@ export function KbDocumentContextMenu({
                 path: document.path,
             });
             if (result.success && result.data) {
+                noteLibraryChange();
                 onPatched?.(result.data.document);
                 router.refresh();
                 closeMenu();
@@ -467,11 +497,11 @@ export function KbDocumentContextMenu({
                     await navigator.clipboard.writeText(text);
                 }
                 closeMenu();
-            } catch (err) {
-                setError(err instanceof Error ? err.message : 'Clipboard failed');
+            } catch {
+                setError(tMenu('copyFailed'));
             }
         },
-        [clipboardWrite, closeMenu],
+        [clipboardWrite, closeMenu, tMenu],
     );
 
     const onCopyPath = useCallback(() => {
@@ -501,6 +531,9 @@ export function KbDocumentContextMenu({
                     fullyLocked={fullyLocked}
                     error={error}
                     labels={{
+                        menu: tLibrary('moreActions', {
+                            title: document.title || document.path,
+                        }),
                         rename: tMenu('rename'),
                         duplicate: tMenu('duplicate'),
                         lock: tMenu('lock'),
@@ -579,7 +612,9 @@ export function KbDocumentContextMenu({
                     error={error}
                     labels={{
                         title: tMenu('deleteConfirmTitle'),
-                        instruction: tMenu('deleteConfirmInstruction'),
+                        instruction: tMenu('deleteConfirmInstruction', {
+                            name: documentName(document),
+                        }),
                         inputLabel: tMenu('deleteConfirmInput'),
                         cancel: tMenu('deleteCancel'),
                         confirm: tMenu('deleteConfirm'),
@@ -603,6 +638,7 @@ interface ContextMenuPanelProps {
     fullyLocked: boolean;
     error: string | null;
     labels: {
+        menu: string;
         rename: string;
         duplicate: string;
         lock: string;
@@ -661,10 +697,20 @@ const ContextMenuPanel = function ContextMenuPanel({
     library,
 }: ContextMenuPanelProps & { ref: React.Ref<HTMLDivElement> }) {
     const [lockSubmenuOpen, setLockSubmenuOpen] = useState(false);
+    const [lockSubmenuBelow, setLockSubmenuBelow] = useState(false);
+    const lockSubmenuRef = useRef<HTMLDivElement | null>(null);
     const menuId = useId();
     // Restore replaces Archive only where it exists: without the library
     // entries an archived document keeps the Archive item it has today.
     const restorable = document.status === 'archived' && Boolean(library);
+
+    useLayoutEffect(() => {
+        const submenu = lockSubmenuRef.current;
+        if (!lockSubmenuOpen || !submenu) return;
+        const box = submenu.getBoundingClientRect();
+        const leavesWindow = box.left < 0 || box.right > window.innerWidth;
+        if (leavesWindow) setLockSubmenuBelow(true);
+    }, [lockSubmenuOpen]);
 
     return (
         <div
@@ -672,10 +718,11 @@ const ContextMenuPanel = function ContextMenuPanel({
             data-testid={`kb-workbench-context-menu-${document.id}`}
             role="menu"
             id={menuId}
-            aria-label={`KB document actions for ${document.path}`}
+            aria-label={labels.menu}
             style={{ top: position.y, left: position.x }}
             className={cn(
-                'fixed z-50 min-w-[14rem] rounded-md border shadow-lg',
+                // Without a width of its own the menu is as narrow as the room beside the pointer.
+                'fixed z-50 w-max min-w-[14rem] max-w-[calc(100vw-1rem)] rounded-md border shadow-lg',
                 'border-border dark:border-border-dark',
                 'bg-surface dark:bg-surface-dark',
                 'p-1 text-sm',
@@ -728,15 +775,19 @@ const ContextMenuPanel = function ContextMenuPanel({
                         className={menuItemClasses(false)}
                     >
                         <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span className="flex-1 text-left">{labels.lock}</span>
+                        <span className="flex-1 text-start">{labels.lock}</span>
                         <span aria-hidden="true">›</span>
                     </button>
                     {lockSubmenuOpen ? (
                         <div
+                            ref={lockSubmenuRef}
                             role="menu"
                             aria-label={labels.lock}
                             className={cn(
-                                'absolute left-full top-0 ml-1 min-w-[12rem] rounded-md border shadow-lg',
+                                'absolute min-w-[12rem] rounded-md border shadow-lg',
+                                lockSubmenuBelow
+                                    ? 'inset-x-0 top-full z-10'
+                                    : 'start-full top-0 ms-1',
                                 'border-border dark:border-border-dark',
                                 'bg-surface dark:bg-surface-dark',
                                 'p-1',
@@ -887,7 +938,7 @@ function MenuItem({
             className={menuItemClasses(disabled, tone)}
         >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="flex-1 text-left">
+            <span className="flex-1 text-start">
                 {label}
                 {disabled && disabledHint ? (
                     <span
@@ -904,7 +955,7 @@ function MenuItem({
 
 function menuItemClasses(disabled: boolean | undefined, tone: 'default' | 'danger' = 'default') {
     return cn(
-        'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm',
+        'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm',
         'transition-colors outline-none',
         'hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
         'focus-visible:bg-surface-hover dark:focus-visible:bg-surface-hover-dark',
@@ -1066,6 +1117,11 @@ function InlineRenameDialog({
 // Delete confirm dialog (type-the-name)
 // ---------------------------------------------------------------------------
 
+/** What a person types to confirm that the document may go. */
+function documentName(document: KbDocumentDto): string {
+    return document.title || document.path;
+}
+
 interface DeleteConfirmDialogProps {
     document: KbDocumentDto;
     pending: boolean;
@@ -1090,7 +1146,7 @@ function DeleteConfirmDialog({
     onConfirm,
 }: DeleteConfirmDialogProps) {
     const [typed, setTyped] = useState('');
-    const expected = document.title || document.path;
+    const expected = documentName(document);
     const matches = typed.trim() === expected;
 
     return (
@@ -1111,8 +1167,8 @@ function DeleteConfirmDialog({
                     <h2 className="text-base font-semibold text-text dark:text-text-dark">
                         {labels.title}
                     </h2>
-                    <p className="text-sm text-text-muted dark:text-text-muted-dark/70">
-                        {labels.instruction.replace('{name}', expected)}
+                    <p className="text-sm wrap-anywhere text-text-muted dark:text-text-muted-dark/70">
+                        {labels.instruction}
                     </p>
                 </header>
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
     fleetCloudPriceSentence,
@@ -15,6 +15,8 @@ import {
 import { Link } from '@/i18n/navigation';
 import { connectOAuthProvider } from '@/app/actions/dashboard/oauth';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import {
     createFleetCloudAction,
     fleetCloudOptionsAction,
@@ -29,6 +31,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import {
     CLOUD_SOFTWARE_KEYS,
     changedPriceOf,
@@ -70,6 +73,7 @@ export function NewCloudComputerDialog({
     onCreated?: (created: FleetCloudCreateResponse) => void;
 }) {
     const t = useTranslations('fleet.cloud');
+    const locale = useLocale();
     const [providers, setProviders] = useState<FleetCloudProviderView[] | null>(null);
     const [form, setForm] = useState<CloudForm>(() => initialCloudForm());
     const [options, setOptions] = useState<FleetCloudOptionsView | null>(null);
@@ -83,6 +87,8 @@ export function NewCloudComputerDialog({
     const [vpnAuthKey, setVpnAuthKey] = useState('');
     const [signingIn, setSigningIn] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
+    const signInAnswerOf = useAnswerOf();
 
     // The providers, once per opening.
     useEffect(() => {
@@ -94,7 +100,8 @@ export function NewCloudComputerDialog({
         setPriceChanged(null);
         setProviders(null);
         setVpnAuthKey('');
-        void listFleetCloudProvidersAction().then((result) => {
+        const load = answerOf(listFleetCloudProvidersAction(), { canRepeat: true });
+        void load.then((result) => {
             if (!live) return;
             const list = result.ok ? result.data.providers : [];
             setProviders(list);
@@ -105,7 +112,7 @@ export function NewCloudComputerDialog({
         return () => {
             live = false;
         };
-    }, [open]);
+    }, [open, answerOf]);
 
     // The chosen provider's regions, sizes and current prices.
     useEffect(() => {
@@ -113,7 +120,8 @@ export function NewCloudComputerDialog({
         let live = true;
         setLoading(true);
         setLoadError(null);
-        void fleetCloudOptionsAction(form.pluginId).then((result) => {
+        const load = answerOf(fleetCloudOptionsAction(form.pluginId), { canRepeat: true });
+        void load.then((result) => {
             if (!live) return;
             setLoading(false);
             if (result.ok) {
@@ -127,7 +135,7 @@ export function NewCloudComputerDialog({
         return () => {
             live = false;
         };
-    }, [open, form.pluginId, reloadKey]);
+    }, [open, form.pluginId, reloadKey, answerOf]);
 
     const configured = (providers ?? []).filter((provider) => provider.configured);
     const provider = configured.find((entry) => entry.pluginId === form.pluginId) ?? null;
@@ -165,7 +173,7 @@ export function NewCloudComputerDialog({
         if (!canCreate || !size || !options) return;
         setError(null);
         startTransition(async () => {
-            const result = await createFleetCloudAction({
+            const answer = createFleetCloudAction({
                 providerPluginId: form.pluginId,
                 name: form.name,
                 regionId: form.regionId,
@@ -180,6 +188,7 @@ export function NewCloudComputerDialog({
                     ? { vpnAuthKey: vpnAuthKey.trim() }
                     : {}),
             });
+            const result = await answerOf(answer);
             if (result.ok) {
                 setVpnAuthKey('');
                 toast.success(
@@ -208,16 +217,22 @@ export function NewCloudComputerDialog({
 
     const signIn = (pluginId: string) => {
         setSigningIn(pluginId);
-        void connectOAuthProvider(pluginId, `${ROUTES.DASHBOARD_FLEET_COMPUTERS}?add=cloud`).then(
-            (result) => {
-                if (result.success && 'url' in result && typeof result.url === 'string') {
-                    window.location.assign(result.url);
-                    return;
-                }
-                setSigningIn(null);
-                toast.error(t('create.signInFailed'));
-            },
+        const answer = connectOAuthProvider(
+            pluginId,
+            `${ROUTES.DASHBOARD_FLEET_COMPUTERS}?add=cloud`,
         );
+        void signInAnswerOf(answer, { canRepeat: true }).then((result) => {
+            if (result.success && 'url' in result && typeof result.url === 'string') {
+                window.location.assign(result.url);
+                return;
+            }
+            setSigningIn(null);
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
+            toast.error(t('create.signInFailed'));
+        });
     };
 
     const signInButtons =
@@ -352,7 +367,7 @@ export function NewCloudComputerDialog({
                                         <span className="flex-1">
                                             {t('create.sizeSpec', {
                                                 vcpus: entry.vcpus,
-                                                memory: formatMemory(entry.memoryMiB),
+                                                memory: formatMemory(entry.memoryMiB, locale),
                                                 disk: entry.diskGiB,
                                             })}
                                         </span>
@@ -361,10 +376,12 @@ export function NewCloudComputerDialog({
                                                 month: money(
                                                     entry.priceMonthlyCents,
                                                     options?.currency,
+                                                    locale,
                                                 ),
                                                 hour: hourly(
                                                     entry.priceHourlyCents,
                                                     options?.currency,
+                                                    locale,
                                                 ),
                                             })}
                                         </span>
@@ -425,7 +442,7 @@ export function NewCloudComputerDialog({
                                 data-testid="fleet-cloud-price-changed"
                             >
                                 {t('create.priceChanged', {
-                                    price: money(priceChanged, options?.currency),
+                                    price: money(priceChanged, options?.currency, locale),
                                 })}
                             </p>
                         ) : null}
@@ -474,9 +491,10 @@ export function NewCloudComputerDialog({
                             disabled={!canCreate}
                             data-testid="fleet-cloud-create"
                         >
-                            {createLabelPrice(size, options?.currency)
+                            {createLabelPrice(size, options?.currency, locale)
                                 ? t('create.createWithPrice', {
-                                      price: createLabelPrice(size, options?.currency) ?? '',
+                                      price:
+                                          createLabelPrice(size, options?.currency, locale) ?? '',
                                   })
                                 : t('create.create')}
                         </Button>

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { MakePlugin } from '../make.plugin.js';
 import type { WorkReference, GenerationRequest, ExistingItems, PluginContext } from '@ever-works/plugin';
+import { createLayeredSettingsContext, type SettingsLevels } from '@ever-works/plugin/testing';
 
 interface MockResponseInit {
 	status?: number;
@@ -571,6 +572,48 @@ describe('MakePlugin', () => {
 			expect(result.success).toBe(false);
 			const errorMessage = result.error instanceof Error ? result.error.message : String(result.error);
 			expect(errorMessage).toMatch(/not active/);
+		});
+	});
+
+	describe('which API key a generation runs with', () => {
+		const INSTALLATION: SettingsLevels = {
+			admin: { apiKey: 'admin-key' },
+			env: { apiKey: 'env-key' },
+			platform: { apiKey: 'platform-key' }
+		};
+
+		it.each<[string, SettingsLevels, string]>([
+			[
+				"the Work's key over the member's",
+				{ ...INSTALLATION, work: { apiKey: 'work-key' }, user: { apiKey: 'member-key' } },
+				'work-key'
+			],
+			[
+				"the member's own key over the installation's",
+				{ ...INSTALLATION, user: { apiKey: 'member-key' } },
+				'member-key'
+			],
+			["the admin's key over the environment's", INSTALLATION, 'admin-key'],
+			[
+				"the environment's key over Ever Platform's",
+				{ env: INSTALLATION.env, platform: INSTALLATION.platform },
+				'env-key'
+			],
+			["Ever Platform's key when no one else set one", { platform: INSTALLATION.platform }, 'platform-key'],
+			[
+				"the installation's key when the member set none",
+				{ user: { teamId: 'team-7' }, admin: { apiKey: 'installation-key' } },
+				'installation-key'
+			]
+		])('runs with %s', async (_name, levels, apiKey) => {
+			await plugin.onLoad(createLayeredSettingsContext(levels, { pluginId: 'make' }));
+			mockSuccessfulScenarioRun(fetchMock);
+
+			const result = await plugin.execute(createWork(), createRequest(), createExisting());
+
+			expect(result.success).toBe(true);
+			const [, init] = fetchMock.mock.calls[0] as [string, { headers: Record<string, string> }];
+			expect(init.headers.Authorization).toBe(`Token ${apiKey}`);
 		});
 	});
 

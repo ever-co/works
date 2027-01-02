@@ -29,6 +29,7 @@ import {
 } from '@ever-works/contracts';
 import { formatBytes, type RunnerRowState } from '@/components/dashboard/runner-status.shared';
 import { ROUTES } from '@/lib/constants';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Agent computers — every decision the computer page makes, as pure
@@ -293,8 +294,8 @@ export function isQualityLowered(
 }
 
 /** Bandwidth readout; a dash-free zero before anything was sent. */
-export function formatBandwidth(bytes: number | null | undefined): string {
-    return formatBytes(bytes ?? 0) ?? '0 B';
+export function formatBandwidth(bytes: number | null | undefined, locale: string): string {
+    return formatBytes(bytes ?? 0, locale) ?? sizeText(0, 'B', locale);
 }
 
 /** `09:41:07` from the machine's own ISO clock (its offset already applied), or null. */
@@ -666,17 +667,5 @@ export function controlRefusalKey(
             return 'noRequest';
         case 'already-extended':
             return 'alreadyExtended';
-    }
-}
-
-/** `09:12` in the viewer's locale, for "since …" sentences; empty for an unknown instant. */
-export function formatClockTime(iso: string | null | undefined): string {
-    if (!iso) return '';
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return '';
-    try {
-        return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-    } catch {
-        return date.toISOString().slice(11, 16);
     }
 }

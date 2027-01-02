@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { enablePlugin, disablePlugin } from '@/app/actions/plugins';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 interface UsePluginToggleOptions {
     pluginId: string;
@@ -47,9 +48,7 @@ export function usePluginToggle({ pluginId, enabled, visibility }: UsePluginTogg
                     // A failed enable used to roll the switch back with NO message —
                     // to the user, indistinguishable from the switch never moving.
                     setOptimisticEnabled(false);
-                    toast.error(
-                        error instanceof Error && error.message ? error.message : t('enableFailed'),
-                    );
+                    toast.error(readableErrorMessage(error, t('enableFailed')));
                 }
             });
             return;
@@ -75,9 +74,7 @@ export function usePluginToggle({ pluginId, enabled, visibility }: UsePluginTogg
             } catch (error) {
                 // Same silent rollback on the disable path.
                 setOptimisticEnabled(true);
-                toast.error(
-                    error instanceof Error && error.message ? error.message : t('disableFailed'),
-                );
+                toast.error(readableErrorMessage(error, t('disableFailed')));
             }
         });
     };

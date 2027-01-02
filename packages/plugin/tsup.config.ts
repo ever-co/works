@@ -25,6 +25,7 @@ export default defineConfig({
 		'src/api/index.ts',
 		'src/git/index.ts',
 		'src/ai/index.ts',
+		'src/names/index.ts',
 		'src/keywords/index.ts',
 		'src/cli-pipeline/index.ts',
 		'src/code-edit/index.ts'

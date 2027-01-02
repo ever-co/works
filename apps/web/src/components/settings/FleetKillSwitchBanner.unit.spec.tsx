@@ -17,6 +17,7 @@ const getFleetKillSwitchAction = vi.fn();
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${Object.values(values).join(',')}` : key,
+    useLocale: () => 'en',
 }));
 vi.mock('@/app/actions/settings/fleet', () => ({
     getFleetKillSwitchAction: (...args: unknown[]) => getFleetKillSwitchAction(...args),
@@ -126,5 +127,12 @@ describe('FleetKillSwitchBanner', () => {
         const banner = screen.getByTestId('fleet-kill-switch-banner');
         expect(banner).toHaveAttribute('data-variant', 'unknown');
         expect(screen.getByText('unknownBody:api unreachable')).toBeInTheDocument();
+    });
+
+    it('says that the server did not answer when a poll gets no answer itself', async () => {
+        getFleetKillSwitchAction.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(<FleetKillSwitchBanner initial={null} initialError="api unreachable" />);
+
+        expect(await screen.findByText('unknownBody:noAnswer')).toBeInTheDocument();
     });
 });

@@ -8,11 +8,14 @@ import {
     PUBLISHED_CONFORMANCE_VERSION,
     serializeManifest,
     serializeSkillMd,
+    toSpecPluginName,
     toSpecSkillName,
     type Finding,
     type NameNarrowing,
     type SerializeManifestInput,
+    type SkillSidecarKind,
 } from '@ever-works/agent-plugins';
+import type { SkillFileKind } from '../entities/skill-file.entity';
 
 /**
  * Exports skills as a conforming Agent Plugins package (T35, AP-22/AP-23).
@@ -35,6 +38,24 @@ import {
 /** A file in the exported package, keyed by its package-relative path. */
 export type PackageFiles = ReadonlyMap<string, string>;
 
+/** A stored companion file's bytes, keyed by its package-relative path. */
+export type PackageAttachments = ReadonlyMap<string, Uint8Array>;
+
+/** A companion file of one skill. `filename` is a plain name, never a path. */
+export interface ExportSkillFileInput {
+    readonly filename: string;
+    readonly kind: SkillFileKind;
+    readonly content: Uint8Array;
+}
+
+/** The standard knows three directories, so a configuration file travels with the assets. */
+const SIDECAR_DIR_BY_KIND: Readonly<Record<SkillFileKind, SkillSidecarKind>> = {
+    script: 'scripts',
+    reference: 'references',
+    asset: 'assets',
+    config: 'assets',
+};
+
 export interface ExportSkillInput {
     /** Platform slug. Narrowed to the spec's name rule, or reported. */
     readonly slug: string;
@@ -43,6 +64,7 @@ export interface ExportSkillInput {
     readonly license?: string;
     readonly allowedTools?: readonly string[];
     readonly metadata?: Readonly<Record<string, string>>;
+    readonly files?: readonly ExportSkillFileInput[];
 }
 
 export interface ExportInput {
@@ -52,6 +74,7 @@ export interface ExportInput {
 
 export interface ExportResult {
     readonly files: PackageFiles;
+    readonly attachments: PackageAttachments;
     /**
      * Skills whose slug could not be narrowed to a legal name.
      *
@@ -91,6 +114,24 @@ function narrowingFailure(value: NameNarrowing): { reason: string; suggestion?: 
         reason: failed.finding.message,
         ...(failed.suggestion ? { suggestion: failed.suggestion } : {}),
     };
+}
+
+/** Why the standard refuses a name, and the closest name it accepts. */
+export interface NameRefusal {
+    readonly reason: string;
+    readonly suggestion?: string;
+}
+
+export function refusedPackageName(name: string): NameRefusal | null {
+    const narrowed = toSpecPluginName(name);
+    if (narrowed.ok) return null;
+    return narrowingFailure(narrowed);
+}
+
+export function refusedSkillName(slug: string): NameRefusal | null {
+    const narrowed = toSpecSkillName(slug);
+    if (narrowed.ok) return null;
+    return narrowingFailure(narrowed);
 }
 
 /** The hosted Ever Works MCP endpoint the descriptor points at. */
@@ -134,7 +175,7 @@ export function everWorksMcpDescriptorFiles(
             description: 'Manage Ever Works works, items and deployments over MCP.',
             homepage: 'https://ever.works',
             repository: 'https://github.com/ever-co/works',
-            license: 'AGPL-3.0',
+            license: 'Apache-2.0',
             keywords: ['ever-works', 'mcp', 'works'],
         }),
     );
@@ -175,6 +216,7 @@ export class AgentPluginExportService {
      */
     async buildPackage(input: ExportInput): Promise<ExportResult> {
         const files = new Map<string, string>();
+        const attachments = new Map<string, Uint8Array>();
         const rejected: { slug: string; reason: string; suggestion?: string }[] = [];
 
         files.set('plugin.json', serializeManifest(input.manifest));
@@ -213,11 +255,18 @@ export class AgentPluginExportService {
                     ...(skill.metadata ? { metadata: skill.metadata } : {}),
                 }),
             );
+            for (const file of skill.files ?? []) {
+                const directory = SIDECAR_DIR_BY_KIND[file.kind];
+                attachments.set(
+                    `skills/${narrowed.name}/${directory}/${file.filename}`,
+                    file.content,
+                );
+            }
         }
 
         const findings = await this.proveItImports(files);
 
-        return { files, rejected, findings };
+        return { files, attachments, rejected, findings };
     }
 
     /**
@@ -292,10 +341,13 @@ export class AgentPluginExportService {
      * the FILES, not against an archive — an importer reads a directory, so
      * validating the archive would validate something no consumer sees.
      */
-    async toZip(files: PackageFiles): Promise<Buffer> {
+    async toZip(files: PackageFiles, attachments?: PackageAttachments): Promise<Buffer> {
         const { default: JSZip } = await import('jszip');
         const zip = new JSZip();
         for (const [relative, content] of files) {
+            zip.file(relative, content);
+        }
+        for (const [relative, content] of attachments ?? []) {
             zip.file(relative, content);
         }
         return zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });

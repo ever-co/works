@@ -1,5 +1,5 @@
 import type { Repository, SelectQueryBuilder, Brackets } from 'typeorm';
-import { In, IsNull, LessThanOrEqual, Like } from 'typeorm';
+import { In, IsNull, LessThanOrEqual, Like, Not } from 'typeorm';
 import { WorkRepository } from '../work.repository';
 import { Work } from '../../../entities/work.entity';
 import { Mission } from '../../../entities/mission.entity';
@@ -261,6 +261,35 @@ describe('WorkRepository', () => {
                 'user.committerEmail',
             ]);
             expect(fns.where).toHaveBeenCalledWith({ id: 'w1' });
+        });
+    });
+
+    describe('findImportedFromOwner', () => {
+        it('selects the column no default read loads, for one Work', async () => {
+            const { chain, fns } = buildChain('getRawOne', {
+                id: 'w1',
+                importedFromOwner: 'nadia-old',
+            });
+            repository.createQueryBuilder.mockReturnValueOnce(
+                chain as unknown as SelectQueryBuilder<Work>,
+            );
+
+            await expect(service.findImportedFromOwner('w1')).resolves.toBe('nadia-old');
+
+            expect(fns.addSelect).toHaveBeenCalledWith(
+                'work.importedFromOwner',
+                'importedFromOwner',
+            );
+            expect(fns.where).toHaveBeenCalledWith('work.id = :id', { id: 'w1' });
+        });
+
+        it('answers null for a Work that is gone', async () => {
+            const { chain } = buildChain('getRawOne', undefined);
+            repository.createQueryBuilder.mockReturnValueOnce(
+                chain as unknown as SelectQueryBuilder<Work>,
+            );
+
+            await expect(service.findImportedFromOwner('w1')).resolves.toBeNull();
         });
     });
 
@@ -601,6 +630,35 @@ describe('WorkRepository', () => {
         it('existsByUserAndSlug uses the same composite (just argument order swapped at the call site — the WHERE shape is identical to exists)', async () => {
             repository.count.mockResolvedValueOnce(1);
             await expect(service.existsByUserAndSlug('u1', 'site')).resolves.toBe(true);
+
+            expect(repository.count).toHaveBeenCalledWith({
+                where: { userId: 'u1', slug: 'site' },
+            });
+        });
+
+        it("findMovedByImport reads only the person's Works an import moved from that owner", async () => {
+            repository.find.mockResolvedValueOnce([]);
+            await service.findMovedByImport({
+                userId: 'u1',
+                importedFromOwner: 'nadia-old',
+                slug: 'site',
+            });
+
+            expect(repository.find).toHaveBeenCalledWith({
+                where: {
+                    userId: 'u1',
+                    slug: 'site',
+                    importedFromOwner: 'nadia-old',
+                    owner: Not('nadia-old'),
+                },
+                relations: ['user'],
+                order: { createdAt: 'ASC' },
+            });
+        });
+
+        it('countByUserAndSlug counts the Works of that short name under every owner', async () => {
+            repository.count.mockResolvedValueOnce(2);
+            await expect(service.countByUserAndSlug('u1', 'site')).resolves.toBe(2);
 
             expect(repository.count).toHaveBeenCalledWith({
                 where: { userId: 'u1', slug: 'site' },

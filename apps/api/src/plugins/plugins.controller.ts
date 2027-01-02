@@ -50,6 +50,9 @@ import { ReadPackagesTokenScopeService } from '../plugins-capabilities/oauth/rea
 import { ActivityLogService } from '@ever-works/agent/activity-log';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
 import { demoModelChoices, demoPipelineId, isDemoOfferedPipeline } from '@ever-works/agent/demo';
+import { config } from '../config/constants';
+
+const CATALOG_OFF_REASON = 'FEATURE_DYNAMIC_PLUGINS=false';
 
 @ApiTags('Plugins')
 @ApiBearerAuth('JWT-auth')
@@ -90,6 +93,14 @@ export class PluginsController {
     })
     @ApiResponse({ status: 200, type: PluginCatalogResponseDto })
     async getCatalog(): Promise<PluginCatalogResponseDto> {
+        if (!config.features.dynamicPlugins()) {
+            return {
+                entries: [],
+                fetchedAt: new Date().toISOString(),
+                degraded: true,
+                degradedReason: CATALOG_OFF_REASON,
+            };
+        }
         if (!this.catalogService) {
             // Bundled-mode deployment without the catalog wired up — surface an empty
             // catalog rather than 500ing, so the UI degrades gracefully.
@@ -113,6 +124,7 @@ export class PluginsController {
     async getInstallStatus(
         @Param('pluginId') pluginId: string,
     ): Promise<PluginInstallStateResponseDto> {
+        this.assertCatalogOn();
         if (!this.catalogService) {
             throw new NotFoundException(
                 `Plugin "${pluginId}" install status unavailable — dynamic mode not wired.`,
@@ -134,12 +146,14 @@ export class PluginsController {
         summary: 'Install a distributable plugin (EW-693)',
         description:
             'Allow-list + integrity-verified install (FR-10, FR-11), then registered on this ' +
-            'replica. Refuses with: 409 (non-allowlisted), 424 (integrity mismatch), 422 (the ' +
+            'replica. Refuses with: 400 (the plugin ID or the version is not valid), 409 ' +
+            '(non-allowlisted), 424 (integrity mismatch), 422 (the ' +
             'package is not the plugin requested), 502/504 (registry unreachable). ' +
             'Idempotent — repeating after a successful install is a no-op.',
     })
     @ApiParam({ name: 'pluginId', description: 'Plugin ID' })
     @ApiResponse({ status: 200, type: PluginInstallResultDto })
+    @ApiResponse({ status: 400, description: 'The plugin ID or the version is not valid' })
     @ApiResponse({ status: 409, description: 'Plugin not permitted by the allowlist' })
     @ApiResponse({ status: 422, description: 'The installed package could not be registered' })
     @ApiResponse({ status: 424, description: 'Integrity mismatch' })
@@ -148,6 +162,7 @@ export class PluginsController {
         @Param('pluginId') pluginId: string,
         @Body() body: PluginInstallRequestBodyDto,
     ): Promise<PluginInstallResultDto> {
+        this.assertCatalogOn();
         if (!this.installer || !this.catalogService) {
             throw new NotFoundException(
                 `Plugin install unavailable — PLUGIN_DISTRIBUTION_MODE=dynamic not configured.`,
@@ -184,6 +199,7 @@ export class PluginsController {
     async uninstallPlugin(
         @Param('pluginId') pluginId: string,
     ): Promise<PluginInstallStateResponseDto> {
+        this.assertCatalogOn();
         if (!this.installer || !this.catalogService) {
             throw new NotFoundException(
                 `Plugin uninstall unavailable — PLUGIN_DISTRIBUTION_MODE=dynamic not configured.`,
@@ -193,6 +209,12 @@ export class PluginsController {
         const install = await this.catalogService.getInstallState(pluginId);
         if (!install) throw new NotFoundException(`Plugin "${pluginId}" not found`);
         return install;
+    }
+
+    private assertCatalogOn(): void {
+        if (!config.features.dynamicPlugins()) {
+            throw new NotFoundException(`Plugin install routes are off (${CATALOG_OFF_REASON}).`);
+        }
     }
 
     // ============================================

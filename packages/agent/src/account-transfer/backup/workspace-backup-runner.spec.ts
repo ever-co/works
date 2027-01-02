@@ -1,4 +1,6 @@
-import { Readable } from 'node:stream';
+import { randomBytes } from 'node:crypto';
+import { Readable, Writable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import JSZip from 'jszip';
 import type { DataSource } from 'typeorm';
 import { BACKUP_DOMAINS } from '@ever-works/contracts';
@@ -946,6 +948,221 @@ describe('WorkspaceBackupRunner', () => {
                 expect(close).not.toHaveBeenCalled();
                 expect(upload.finished()).toBe(false);
             });
+        });
+    });
+
+    describe('attachments whose storage breaks', () => {
+        const PART = Buffer.alloc(20_000, 'a');
+
+        function uploads(count: number): Record<string, Record<string, unknown>[]> {
+            const rows = Object.fromEntries(
+                referencedEntities().map((entity) => [entity, [] as Record<string, unknown>[]]),
+            );
+            rows.UserUpload = Array.from({ length: count }, (_, i) => ({
+                id: `up${i + 1}`,
+                userId: 'u1',
+                organizationId: 'org-1',
+                storagePath: `u1/${i + 1}.pdf`,
+                originalFilename: `${i + 1}.pdf`,
+                fileSize: 60_000,
+            }));
+            return rows;
+        }
+
+        const served = (stream: Readable) => ({ stream, mimeType: 'application/pdf' });
+        const whole = () => served(Readable.from([PART, PART, PART]));
+        const breakingAfter = (parts: number) =>
+            served(
+                Readable.from(
+                    (async function* () {
+                        for (let i = 0; i < parts; i += 1) yield PART;
+                        throw new Error('storage went away');
+                    })(),
+                ),
+            );
+
+        /** Runs a backup of `count` files and opens the archive it uploaded. */
+        async function backUp(count: number, read: (file: number) => unknown) {
+            const chunks: Buffer[] = [];
+            const h = harness({
+                rows: uploads(count),
+                putArchive: jest.fn().mockImplementation(async (source: Readable) => {
+                    for await (const chunk of source) chunks.push(chunk as Buffer);
+                    return { key: 'u1/archive.zip', backend: 'fixture-backend' };
+                }) as unknown as BackupStorage['putArchive'],
+            });
+            (h.storage.readObject as jest.Mock).mockImplementation(async (key: string) =>
+                read(Number(/(\d+)\.pdf$/.exec(key)![1])),
+            );
+            const result = await h.runner.run('b1', OPTIONS);
+
+            const open = async () => {
+                const zip = await JSZip.loadAsync(Buffer.concat(chunks));
+                const manifest = JSON.parse(await zip.file('manifest.json')!.async('string'));
+                return {
+                    files: manifest.files,
+                    readme: await zip.file('README.md')!.async('string'),
+                    sizeOf: async (name: string) =>
+                        (await zip.file(name)?.async('nodebuffer'))?.length,
+                };
+            };
+            return { h, result, open };
+        }
+
+        it.each([
+            ['half way', 2, 40_000],
+            ['before its first byte', 0, undefined],
+        ])(
+            'finishes without a file that breaks %s, and names it',
+            async (_when, parts, sizeInArchive) => {
+                const { h, result, open } = await backUp(3, (file) =>
+                    file === 2 ? breakingAfter(parts) : whole(),
+                );
+                expect(result.status).toBe('ready_with_gaps');
+
+                const { files, readme, sizeOf } = await open();
+                expect(files).toEqual({
+                    included: 2,
+                    bytes: 120_000,
+                    omitted: [
+                        { id: 'up2', name: '2.pdf', sizeBytes: 60_000, reason: 'unreadable' },
+                    ],
+                });
+                expect(readme).toContain('Missing files: 1 not fully read');
+                expect(await sizeOf('files/up1/1.pdf')).toBe(60_000);
+                expect(await sizeOf('files/up2/2.pdf')).toBe(sizeInArchive);
+                expect(await sizeOf('files/up3/3.pdf')).toBe(60_000);
+                expect(h.terminal()).toMatchObject({ fileCount: 2, omittedFileCount: 1 });
+            },
+        );
+
+        it.each([
+            ['the local disk', new Error('Upload not found: u1/1.pdf'), 'file_missing'],
+            ['a disk read', Object.assign(new Error('open'), { code: 'ENOENT' }), 'file_missing'],
+            [
+                'object storage',
+                Object.assign(new Error('The specified key does not exist.'), {
+                    $metadata: { httpStatusCode: 404 },
+                }),
+                'file_missing',
+            ],
+            [
+                'a repository',
+                Object.assign(new Error('Not Found'), { status: 404 }),
+                'file_missing',
+            ],
+            [
+                'large file storage',
+                new Error('LFS object download failed: HTTP 404: gone'),
+                'file_missing',
+            ],
+            [
+                'object storage that may not list',
+                Object.assign(new Error('Access Denied'), { $metadata: { httpStatusCode: 403 } }),
+                'unreadable',
+            ],
+            ['a broken connection', new Error('read ECONNRESET'), 'unreadable'],
+        ])('tells a missing file from an unreadable one: %s', async (_from, error, reason) => {
+            const { open } = await backUp(1, () => {
+                throw error;
+            });
+
+            expect((await open()).files.omitted).toEqual([
+                { id: 'up1', name: '1.pdf', sizeBytes: 60_000, reason },
+            ]);
+        });
+
+        it('never calls a file gone when its beginning is in the archive', async () => {
+            const { open } = await backUp(1, () =>
+                served(
+                    Readable.from(
+                        (async function* () {
+                            yield PART;
+                            throw new Error('part not found');
+                        })(),
+                    ),
+                ),
+            );
+
+            const { files, sizeOf } = await open();
+            expect(files.omitted[0].reason).toBe('unreadable');
+            expect(await sizeOf('files/up1/1.pdf')).toBe(PART.length);
+        });
+
+        it('goes on when twelve files in a row break between whole ones', async () => {
+            const { result, open } = await backUp(20, (file) =>
+                file >= 5 && file <= 16 ? breakingAfter(0) : whole(),
+            );
+            expect(result.status).toBe('ready_with_gaps');
+
+            const { files } = await open();
+            expect(files.included).toBe(8);
+            expect(files.omitted).toHaveLength(12);
+        });
+
+        it.each([
+            ['breaks off', () => breakingAfter(0)],
+            [
+                'answers an error',
+                () => {
+                    throw Object.assign(new Error('Service Unavailable'), { status: 503 });
+                },
+            ],
+        ])('finishes and lists all files when the storage %s for each', async (_what, read) => {
+            const { result, open } = await backUp(25, read);
+            expect(result.status).toBe('ready_with_gaps');
+
+            const { files } = await open();
+            expect(files.included).toBe(0);
+            expect(files.omitted).toHaveLength(25);
+        });
+
+        it('fails at once when the storage refuses the archive half way', async () => {
+            const h = harness({
+                rows: uploads(25),
+                putArchive: jest.fn().mockImplementation(async (source: Readable) => {
+                    let taken = 0;
+                    for await (const chunk of source) {
+                        taken += (chunk as Buffer).length;
+                        if (taken > 200_000) throw new Error('no space left');
+                    }
+                }) as unknown as BackupStorage['putArchive'],
+            });
+            (h.storage.readObject as jest.Mock).mockImplementation(async () =>
+                served(Readable.from([randomBytes(60_000)])),
+            );
+
+            // Without the abort only the hour of the run would end it.
+            const result = await h.runner.run('b1', OPTIONS);
+
+            expect(result).toEqual({
+                status: 'failed',
+                reason: 'storage_unavailable',
+                backupId: 'b1',
+            });
+            expect(h.terminal()?.failureDetail).toBe('no space left');
+            expect((h.storage.readObject as jest.Mock).mock.calls.length).toBeLessThan(25);
+        }, 120_000);
+
+        it('gives the same reason when the storage refuses the end of the archive', async () => {
+            const DIRECTORY_OF_THE_ZIP = Buffer.from([0x50, 0x4b, 0x01, 0x02]);
+            const h = harness({
+                rows: uploads(2),
+                putArchive: jest.fn().mockImplementation(async (source: Readable) => {
+                    const disk = new Writable({
+                        write(chunk: Buffer, _encoding, done) {
+                            const isEnd = chunk.includes(DIRECTORY_OF_THE_ZIP);
+                            done(isEnd ? new Error('no space left') : null);
+                        },
+                    });
+                    await pipeline(source, disk);
+                }) as unknown as BackupStorage['putArchive'],
+            });
+
+            const result = await h.runner.run('b1', OPTIONS);
+
+            expect(result.reason).toBe('storage_unavailable');
+            expect(h.terminal()?.failureDetail).toBe('no space left');
         });
     });
 

@@ -3,6 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
+    useFormatter: () => ({ relativeTime: () => '2 hours ago' }),
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ href, children, ...rest }: any) => (

@@ -45,6 +45,20 @@ describe('ComparisonGeneratorPlugin', () => {
 			expect(props.cadence_override.default).toBe('use_work');
 		});
 
+		it('labels the cadence and limit choices', () => {
+			const props = plugin.settingsSchema.properties as Record<string, Record<string, unknown>>;
+			expect(props.cadence_override.oneOf).toEqual([
+				{ const: 'use_work', title: 'Same as the Work' },
+				{ const: 'daily', title: 'Daily' },
+				{ const: 'weekly', title: 'Weekly' },
+				{ const: 'monthly', title: 'Monthly' }
+			]);
+			expect(props.max_comparisons_mode.oneOf).toEqual([
+				{ const: 'custom', title: 'Custom' },
+				{ const: 'unlimited', title: 'Unlimited' }
+			]);
+		});
+
 		it('exposes max_comparisons_mode and conditional max_comparisons bounds', () => {
 			const props = plugin.settingsSchema.properties as Record<string, Record<string, unknown>>;
 			expect(props.max_comparisons_mode.enum).toEqual(['custom', 'unlimited']);

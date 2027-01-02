@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, useTransition, type KeyboardEvent } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AppWindow } from 'lucide-react';
 import type {
@@ -12,6 +12,7 @@ import type {
 } from '@ever-works/contracts';
 import { createWork, inspectAppSourceAction } from '@/app/actions/dashboard/works';
 import type { AppSourceErrorDetails } from '@/app/actions/dashboard/works';
+import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
@@ -37,6 +38,8 @@ import { AppDeployTargetPicker } from './AppDeployTargetPicker';
 import { AppBlueprintPrompts, hasMissingRequiredPrompt } from './AppBlueprintPrompts';
 import { AppsCatalogBrowser } from './AppsCatalogBrowser';
 import type { AppBlueprintHandoff } from '@/lib/works/blueprint-handoff.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 export interface AppWorkFormProps {
     /** Git provider plugin id selected in the sidebar (inspect + connection gate). */
@@ -80,14 +83,6 @@ function firstAvailableOwner(preview: AppSourceInspectResponse): string {
     );
 }
 
-/** Format an ISO `retryAfter` as a local time for the `rate_limited` copy. */
-function formatRetryAt(value: string | undefined): string | undefined {
-    if (!value) return undefined;
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return undefined;
-    return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-}
-
 /**
  * APW-01 T22 — the create form for an App Work (spec §6.1–§6.3).
  *
@@ -114,6 +109,9 @@ export function AppWorkForm({
     handoff = null,
 }: AppWorkFormProps) {
     const t = useTranslations('dashboard.workCreation.app');
+    const answerOf = useAnswerOf();
+    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
     const tReason = useTranslations('dashboard.workCreation.app.reasons');
     const router = useRouter();
     const [inspecting, startInspect] = useTransition();
@@ -179,17 +177,24 @@ export function AppWorkForm({
     const selectedOwner = preview?.targetOwners.find((entry) => entry.login === owner) ?? null;
     const ownerNeeded = mode === 'fork' || mode === 'private-copy';
 
+    /** The `{time}` of the `rate_limited` copy; the API does not always say when to retry. */
+    const retryTime = (retryAfter: string | undefined): string | undefined => {
+        if (!retryAfter) return undefined;
+        return dateTimeText(retryAfter, CLOCK_TIME);
+    };
+    const previewRetryTime = retryTime(preview?.retryAfter);
+
     const reasonParams: AppSourceReasonParams = useMemo(
         () =>
             appSourceReasonParams({
                 owner: (ownerNeeded ? owner : '') || preview?.repository.owner,
-                size: formatRepositorySizeKb(preview?.repository.sizeKb),
+                size: formatRepositorySizeKb(preview?.repository.sizeKb, locale),
                 name: preview?.repository.repo,
                 fullName: preview?.repository.fullName,
                 workName: preview?.existingAppWork?.name,
-                time: formatRetryAt(preview?.retryAfter),
+                time: previewRetryTime,
             }),
-        [preview, owner, ownerNeeded],
+        [preview, owner, ownerNeeded, previewRetryTime, locale],
     );
 
     const refusalParams = (refusal: FormRefusal): AppSourceReasonParams =>
@@ -198,9 +203,7 @@ export function AppWorkForm({
             ...(refusal.details?.owner ? { owner: refusal.details.owner } : {}),
             ...(refusal.details?.fullName ? { fullName: refusal.details.fullName } : {}),
             ...(refusal.details?.workName ? { workName: refusal.details.workName } : {}),
-            ...(refusal.details?.retryAfter
-                ? { time: formatRetryAt(refusal.details.retryAfter) }
-                : {}),
+            ...(refusal.details?.retryAfter ? { time: retryTime(refusal.details.retryAfter) } : {}),
         });
 
     const refusalText = (refusal: FormRefusal | null): string | null => {
@@ -242,14 +245,22 @@ export function AppWorkForm({
         setInspectRefusal(null);
         setCreateRefusal(null);
         startInspect(async () => {
-            const result = await inspectAppSourceAction({
-                repositoryUrl: canonicalRepositoryUrl(target) ?? target.trim(),
-                ...(gitProvider ? { gitProvider } : {}),
-                ...((blueprintOverride ?? chosenBlueprintId)
-                    ? { blueprintId: blueprintOverride ?? chosenBlueprintId }
-                    : {}),
-            });
+            const result = await answerOf(
+                inspectAppSourceAction({
+                    repositoryUrl: canonicalRepositoryUrl(target) ?? target.trim(),
+                    ...(gitProvider ? { gitProvider } : {}),
+                    ...((blueprintOverride ?? chosenBlueprintId)
+                        ? { blueprintId: blueprintOverride ?? chosenBlueprintId }
+                        : {}),
+                }),
+                { canRepeat: true },
+            );
             if (ticket !== inspectTicket.current) return;
+            if (isLostAnswer(result)) {
+                setPreview(null);
+                setInspectRefusal({ message: result.error });
+                return;
+            }
             if (!result.success) {
                 setPreview(null);
                 setInspectRefusal({
@@ -320,30 +331,37 @@ export function AppWorkForm({
                 deployTarget === 'none'
                     ? undefined
                     : preview.deployTargets[deployTarget]?.providerId;
-            const result = await createWork({
-                name: name.trim(),
-                slug: slug.trim(),
-                description: description.trim() || preview.repository.fullName,
-                organization: false,
-                gitProvider,
-                kind: 'app',
-                repositoryUrl: preview.repository.url,
-                repositoryMode: mode,
-                ...(ownerNeeded ? { targetOwner: owner } : {}),
-                ...(blueprintId ? { blueprintId } : {}),
-                // The install the App is for, with the Ever organization it belongs
-                // to: only with the Blueprint it was for, and never one without the
-                // other (the API checks the Organization against the Ever organization).
-                ...(handoffInstall && blueprintId === handoff?.blueprintId
-                    ? { installId: handoffInstall.installId, everOrg: handoffInstall.everOrg }
-                    : {}),
-                ...(providerId ? { deployProvider: providerId } : {}),
-                ...(showAutoProvision && !autoProvision ? { autoProvision: false } : {}),
-                ...(prompts.length > 0 ? { appEnv } : {}),
-            });
+            const result = await answerOf(
+                createWork({
+                    name: name.trim(),
+                    slug: slug.trim(),
+                    description: description.trim() || preview.repository.fullName,
+                    organization: false,
+                    gitProvider,
+                    kind: 'app',
+                    repositoryUrl: preview.repository.url,
+                    repositoryMode: mode,
+                    ...(ownerNeeded ? { targetOwner: owner } : {}),
+                    ...(blueprintId ? { blueprintId } : {}),
+                    // The install the App is for, with the Ever organization it belongs
+                    // to: only with the Blueprint it was for, and never one without the
+                    // other (the API checks the Organization against the Ever organization).
+                    ...(handoffInstall && blueprintId === handoff?.blueprintId
+                        ? { installId: handoffInstall.installId, everOrg: handoffInstall.everOrg }
+                        : {}),
+                    ...(providerId ? { deployProvider: providerId } : {}),
+                    ...(showAutoProvision && !autoProvision ? { autoProvision: false } : {}),
+                    ...(prompts.length > 0 ? { appEnv } : {}),
+                }),
+            );
             if (result.success && result.work) {
                 toast.success(t(`success.${mode}`));
                 router.push(ROUTES.DASHBOARD_WORK(result.work.id));
+                return;
+            }
+            if (isLostAnswer(result)) {
+                setCreateRefusal({ message: result.error });
+                toast.error(result.error);
                 return;
             }
             const refusal: FormRefusal = {

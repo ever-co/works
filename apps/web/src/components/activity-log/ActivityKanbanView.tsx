@@ -16,7 +16,9 @@ import {
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
+import { ActivitySummaryText } from './ActivitySummaryText';
 import { ActivityDetailModal } from './ActivityDetailModal';
+import { formatActivitySummary } from './activity-summary';
 
 const MAX_VISIBLE = 15;
 
@@ -97,8 +99,9 @@ const COLUMNS: ColumnDef[] = [
 
 // ─── Date formatter ────────────────────────────────────────────────────────
 
-const formatDate = (date: string, locale: string) =>
+const formatDate = (date: string, locale: string, timeZone: string | undefined) =>
     new Intl.DateTimeFormat(locale, {
+        timeZone,
         month: 'short',
         day: 'numeric',
         hour: 'numeric',
@@ -115,6 +118,8 @@ interface ActivityCardProps {
 
 function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
     const t = useTranslations('dashboard.activity.kanban');
+    const tSummary = useTranslations('dashboard.activity.summary');
+    const summary = formatActivitySummary(entry, tSummary);
     const isInProgress = entry.status === 'in_progress';
     const Icon = col.icon;
 
@@ -150,7 +155,10 @@ function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
 
             {/* Work name */}
             {entry.work?.name ? (
-                <p className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-1">
+                <p
+                    dir="auto"
+                    className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-1"
+                >
                     {entry.work.name}
                 </p>
             ) : (
@@ -162,14 +170,14 @@ function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
             {/* Summary */}
             {entry.summary && (
                 <p className="text-[11px] leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-2">
-                    {entry.summary}
+                    <ActivitySummaryText activity={entry} fallback={summary} />
                 </p>
             )}
 
             {/* Footer */}
             <div className="flex items-center justify-between pt-2 border-t border-border dark:border-border-dark mt-auto">
                 <ActivityStatusBadge status={entry.status} />
-                <span className="text-[10px] text-text-muted dark:text-text-muted-dark shrink-0 ml-2">
+                <span className="text-[10px] text-text-muted dark:text-text-muted-dark shrink-0 ms-2">
                     <ShowDateTime value={entry.createdAt} customFormatter={formatDate} />
                 </span>
             </div>
@@ -180,7 +188,7 @@ function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
         <button
             type="button"
             onClick={() => onSelect(entry)}
-            className="block w-full text-left cursor-pointer"
+            className="block w-full text-start cursor-pointer"
         >
             {cardContent}
         </button>

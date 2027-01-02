@@ -14,6 +14,7 @@ COPY . .
 RUN turbo prune --scope=ever-works-api --docker
 
 # Collect ALL package.json files (turbo prune misses plugins since they're not API deps)
+# and the patches the lockfile names: the install stops when one is missing.
 RUN mkdir -p /app/pkg-jsons && \
     find . -name "package.json" \
       -not -path "*/node_modules/*" \
@@ -21,7 +22,8 @@ RUN mkdir -p /app/pkg-jsons && \
       -not -path "./out/*" \
       -not -path "./pkg-jsons/*" \
       -exec sh -c 'for f; do d=$(dirname "$f"); mkdir -p "/app/pkg-jsons/$d"; cp "$f" "/app/pkg-jsons/$d/"; done' _ {} + && \
-    cp pnpm-workspace.yaml pnpm-lock.yaml /app/pkg-jsons/
+    cp pnpm-workspace.yaml pnpm-lock.yaml /app/pkg-jsons/ && \
+    cp -r patches /app/pkg-jsons/
 
 #-- Installer
 FROM base AS installer
@@ -65,6 +67,9 @@ COPY scripts/strip-non-core-plugins.js scripts/strip-non-core-plugins.js
 # Use turbo directly to bypass the root `pnpm build` script's
 # `--filter=!./apps/docs` which fails in the pruned workspace where
 # apps/docs is not present.
+# Building the type declarations of packages/plugin needs about 4 GB, Node's default heap limit, and
+# crashes at it on fast CI nodes (ERR_WORKER_OUT_OF_MEMORY). Build stage only, not the final image.
+ENV NODE_OPTIONS=--max-old-space-size=6144
 RUN pnpm exec turbo build --filter=ever-works-api...
 RUN pnpm exec turbo build --filter="./packages/plugins/*"
 RUN pnpm deploy --filter=ever-works-api --prod --legacy /app/deploy

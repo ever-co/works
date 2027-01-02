@@ -26,7 +26,8 @@ export function recurrenceEndsAtFor(date: string, timeZone: string): string | un
     return new Date(guess).toISOString();
 }
 
-function validZone(timeZone: string): string | null {
+/** `null` for a zone the browser does not know: Intl throws on it. */
+export function validZone(timeZone: string): string | null {
     if (!timeZone) return null;
     try {
         new Intl.DateTimeFormat('en-US', { timeZone });
@@ -36,8 +37,11 @@ function validZone(timeZone: string): string | null {
     }
 }
 
-/** `instant`'s wall-clock time in `timeZone`, as epoch ms of the same UTC fields. */
-function wallClock(instant: Date, timeZone: string): number {
+/**
+ * `instant`'s wall-clock time in `timeZone` (without one, the browser's own), as epoch ms of the
+ * same UTC fields.
+ */
+export function wallClock(instant: Date, timeZone: string | undefined): number {
     const parts = new Intl.DateTimeFormat('en-US', {
         timeZone,
         hourCycle: 'h23',

@@ -6,6 +6,7 @@ import type { Skill } from '@/lib/api/skills';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, params?: Record<string, string | number>) =>
         params ? `${key}(${Object.values(params).join(',')})` : key,
+    useFormatter: () => ({ relativeTime: () => '4 minutes ago' }),
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -64,6 +65,18 @@ describe('SkillShelfCard', () => {
     });
     afterEach(() => vi.clearAllMocks());
 
+    it('leads to the Skill when its catalog has a newer version', () => {
+        const { rerender } = render(<SkillShelfCard skill={makeSkill()} />);
+        expect(screen.queryByTestId('skill-card-update')).toBeNull();
+
+        const skill = makeSkill({ updateAvailable: true, latestCatalogVersion: '1.1.0' });
+        rerender(<SkillShelfCard skill={skill} />);
+
+        const badge = screen.getByTestId('skill-card-update');
+        expect(badge.textContent).toBe('update.badge');
+        expect(badge.getAttribute('href')).toBe('/skills/sk-1');
+    });
+
     it('renders title, tags, provenance, version, reach and test ids for the grid', () => {
         render(<SkillShelfCard skill={makeSkill()} />);
         const card = screen.getByTestId('skill-shelf-card');
@@ -80,7 +93,7 @@ describe('SkillShelfCard', () => {
     });
 
     it.each([
-        ['needs_setup', 'skill-card-attach'],
+        ['needs_setup', 'skill-repair-here'],
         ['disabled', 'skill-card-switch-on'],
         ['unknown', 'skill-card-recheck'],
     ] as const)('a %s card shows its badge and repair action', (state, actionId) => {
@@ -115,15 +128,29 @@ describe('SkillShelfCard', () => {
         expect(screen.getByTestId('skill-card-recheck')).toBeTruthy();
     });
 
-    it('the attach action links to the bindings section of the Skill', () => {
+    it('a card an Agent repairs links to the Task instead of its repair buttons', () => {
         render(
             <SkillShelfCard
-                skill={makeSkill({ cardState: 'needs_setup', readiness: 'needs_setup' })}
+                skill={makeSkill({
+                    cardState: 'needs_setup',
+                    readiness: 'needs_setup',
+                    openRepair: {
+                        taskId: 'task-1',
+                        taskSlug: 'T-1',
+                        agentId: 'agent-1',
+                        agentName: 'Wren',
+                        openedAt: '2026-12-28T11:00:00.000Z',
+                        openedById: 'u1',
+                    },
+                })}
             />,
         );
-        expect(screen.getByTestId('skill-card-attach').getAttribute('href')).toBe(
-            '/skills/sk-1#skill-bindings',
+        expect(screen.getByTestId('skill-open-repair').textContent).toContain('fixing(Wren)');
+        expect(screen.getByRole('link', { name: 'openTask' }).getAttribute('href')).toBe(
+            '/tasks/task-1',
         );
+        expect(screen.queryByTestId('skill-repair-here')).toBeNull();
+        expect(screen.queryByTestId('skill-repair-ask')).toBeNull();
     });
 
     it('toggles off optimistically and keeps the server result', async () => {
@@ -203,5 +230,21 @@ describe('SkillShelfCard', () => {
     it('pluralises reach through the message, not string concatenation', () => {
         render(<SkillShelfCard skill={makeSkill({ boundTargetCount: 0 })} />);
         expect(screen.getByTestId('skill-card-reach').textContent).toBe('reach(0)');
+    });
+
+    it('slides the toggle knob leftward when on in a right-to-left page', () => {
+        render(<SkillShelfCard skill={makeSkill()} />);
+        const knob = screen.getByTestId('skill-card-toggle').firstElementChild;
+        expect(knob).toHaveClass('translate-x-4', 'rtl:-translate-x-4');
+    });
+
+    it('keeps the toggle knob inside the track when off in a right-to-left page', () => {
+        render(
+            <SkillShelfCard
+                skill={makeSkill({ cardState: 'disabled', disabledAt: '2026-09-14T00:00:00.000Z' })}
+            />,
+        );
+        const knob = screen.getByTestId('skill-card-toggle').firstElementChild;
+        expect(knob).toHaveClass('translate-x-0.5', 'rtl:-translate-x-0.5');
     });
 });

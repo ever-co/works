@@ -57,6 +57,29 @@ vi.mock('@/app/actions/agents', () => ({
     listAssignableIdeaAgentsAction: (...a: unknown[]) => listAssignableAgentsMock(...a),
 }));
 
+// Its own spec covers what the dialog offers; here only that the page opens it.
+vi.mock('./BuildIdeaDialog', () => ({
+    BuildIdeaDialog: ({
+        idea,
+        open,
+        onQueued,
+    }: {
+        idea: WorkProposal;
+        open: boolean;
+        onQueued?: (queued: WorkProposal) => void;
+    }) =>
+        open ? (
+            <button
+                data-testid="build-idea-dialog"
+                onClick={() => onQueued?.({ ...idea, status: 'queued' })}
+            >
+                {idea.id}
+            </button>
+        ) : null,
+}));
+
+import { lostConnection } from '@/lib/__tests__/lost-connection';
+import { getProposalAction } from '@/app/actions/dashboard/work-proposals';
 import { IdeaDetailClient } from './IdeaDetailClient';
 import type { IdeaWorkLink, WorkProposal } from '@/lib/api/work-proposals';
 import type { Agent } from '@/lib/api/agents';
@@ -137,17 +160,25 @@ describe('IdeaDetailClient', () => {
         expect(screen.queryByTestId('idea-not-built-badge')).not.toBeInTheDocument();
     });
 
-    it('Build opens the same /works/new flow the Idea card uses', () => {
+    it('Build opens the same dialog the Idea card uses', () => {
         // The card and the page it opens must build an Idea the same way.
-        // Queueing through the build endpoint from here errored for
-        // un-configured accounts; only the /works/new form collects the
-        // git/provider config a build needs.
         render(<IdeaDetailClient idea={baseIdea} />);
 
         fireEvent.click(screen.getByTestId('idea-build-button'));
 
-        expect(routerPushMock).toHaveBeenCalledWith('/works/new?proposal=idea-1');
+        expect(screen.getByTestId('build-idea-dialog')).toHaveTextContent('idea-1');
+        expect(routerPushMock).not.toHaveBeenCalled();
         expect(buildIdeaMock).not.toHaveBeenCalled();
+    });
+
+    it('follows a build the dialog queued', () => {
+        render(<IdeaDetailClient idea={baseIdea} />);
+
+        fireEvent.click(screen.getByTestId('idea-build-button'));
+        fireEvent.click(screen.getByTestId('build-idea-dialog'));
+
+        expect(screen.getByTestId('idea-status-badge')).toHaveTextContent('filters.queued');
+        expect(routerRefreshMock).toHaveBeenCalled();
     });
 
     it('reads as built off the idea_works link, and swaps Build for Rebuild', () => {
@@ -271,6 +302,22 @@ describe('IdeaDetailClient', () => {
         expect(screen.getByTestId('idea-retry-button')).toBeInTheDocument();
         expect(screen.queryByTestId('idea-build-button')).not.toBeInTheDocument();
         expect(screen.getByTestId('idea-failure')).toHaveTextContent('Upstream 429');
+    });
+
+    it('offers to look, not to build again, when a retry gets no answer', async () => {
+        retryIdeaMock.mockRejectedValue(lostConnection());
+        vi.mocked(getProposalAction).mockResolvedValue({ ...baseIdea, status: 'building' });
+        render(<IdeaDetailClient idea={{ ...baseIdea, status: 'failed' }} />);
+        fireEvent.click(screen.getByTestId('idea-retry-button'));
+
+        await waitFor(() => expect(toastErrorMock).toHaveBeenCalled());
+        const [text, options] = toastErrorMock.mock.calls[0];
+        expect(text).toBe('noAnswerToChange');
+        expect(options.description).toBe('mayHaveStarted');
+
+        options.action.onClick();
+        expect(await screen.findByTestId('idea-live-cta')).toBeInTheDocument();
+        expect(retryIdeaMock).toHaveBeenCalledTimes(1);
     });
 
     it('hides build actions while a build is in flight', () => {

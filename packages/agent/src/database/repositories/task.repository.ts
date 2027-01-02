@@ -4,14 +4,20 @@ import { InjectRepository } from '@nestjs/typeorm';
 import {
     Brackets,
     type EntityManager,
+    In,
     LessThanOrEqual,
+    Not,
     Repository,
     type SelectQueryBuilder,
 } from 'typeorm';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import { AgentRun } from '../../entities/agent-run.entity';
 import { ExternalRecordLink } from '../../entities/external-record-link.entity';
+import { InboxItem } from '../../entities/inbox-item.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
+import { TaskApprover } from '../../entities/task-approver.entity';
+import { TaskAssignee } from '../../entities/task-assignee.entity';
+import { TaskReviewer } from '../../entities/task-reviewer.entity';
 import {
     buildCaseInsensitiveLikeClause,
     prepareCaseInsensitiveContainsPattern,
@@ -36,6 +42,12 @@ import {
 } from '../../tasks-domain/task-open-work';
 import { TASK_PR_READ_RETRY_CAP_MS } from '../../tasks-domain/task-pr-read-retry';
 import { visibleToPredicate } from '../../record-visibility/visible-to';
+import { withoutNulCharacters } from '../../utils/sanitize.util';
+import {
+    OPEN_TASK_DECISION_ALIAS,
+    OPEN_TASK_DECISION_TASK_ID,
+    withOpenTaskDecisions,
+} from './open-task-decisions.query';
 
 export interface ListTasksFilter {
     /**
@@ -52,6 +64,12 @@ export interface ListTasksFilter {
     workId?: string;
     teamId?: string;
     agentId?: string;
+    /**
+     * Tasks this Agent takes part in: it is an assignee, a reviewer or an
+     * approver of the Task, or the Task's own `agentId`. Applied after the
+     * owner / visibility predicate, so it only ever narrows.
+     */
+    involvedAgentId?: string;
     goalId?: string;
     /**
      * A parent Task id returns that parent's sub-tasks. The literal `'none'`
@@ -60,6 +78,12 @@ export interface ListTasksFilter {
      * predicate, today's behaviour.
      */
     parentTaskId?: string | 'none';
+    /**
+     * Task board: leave out every sub-task whose parent this same read would return in one of
+     * these statuses, because the card of the parent counts it. A sub-task whose parent is
+     * filtered away, or that the reader may not see, stays. Omitted or empty = no predicate.
+     */
+    rolledUpUnder?: TaskStatus[];
     label?: string;
     search?: string;
     /**
@@ -91,6 +115,12 @@ export interface ListTasksFilter {
      */
     terminalUpdatedSince?: Date;
     /**
+     * Task board: only Tasks with at least one open decision of this user (My Decisions).
+     * Applied after the owner / visibility predicate like every other filter, so it only
+     * ever narrows. Omitted = no predicate.
+     */
+    waitingOnUserId?: string;
+    /**
      * Row order. Omitted and `'updatedAt'` both emit today's
      * `updatedAt DESC`, so every existing caller is unchanged. Every order
      * then breaks remaining ties on `id ASC`, so offset pages never overlap.
@@ -101,8 +131,14 @@ export interface ListTasksFilter {
      *   - `'createdAt'` — newest first (`createdAt DESC`): a list whose rows agents keep
      *     updating, so `updatedAt` paging would skip or repeat rows (APW-08 FR-55, the
      *     Mission's "Tasks on attached Works").
+     *   - `'nextOccurrence'`: recurring templates by their next run, those without one last.
      */
-    orderBy?: 'updatedAt' | 'priorityThenUpdated' | 'stalledThenPriority' | 'createdAt';
+    orderBy?:
+        | 'updatedAt'
+        | 'priorityThenUpdated'
+        | 'stalledThenPriority'
+        | 'createdAt'
+        | 'nextOccurrence';
     /**
      * Only read with `orderBy: 'stalledThenPriority'`: an `in_progress` Task
      * with nothing running whose `updatedAt` is before this instant sorts
@@ -112,6 +148,20 @@ export interface ListTasksFilter {
     limit?: number;
     offset?: number;
 }
+
+/** Who reads: the owner their own Tasks, or anyone what `visibleTo(principal)` admits in a view. */
+export type TaskReader = { scope?: OwnershipScope } & (
+    { userId: string } | { context: RecordAccessContext; view: RecordListView }
+);
+
+/** The direct sub-tasks of one Task. */
+export interface TaskSubtaskCount {
+    done: number;
+    total: number;
+}
+
+/** What it takes to name a Task and link to it. */
+export type TaskName = Pick<Task, 'id' | 'slug' | 'title'>;
 
 /**
  * One Task with a pull request, as {@link TaskRepository.findPullRequestsByWork}
@@ -148,6 +198,21 @@ const TERMINAL_TASK_STATUSES: TaskStatus[] = [TaskStatus.DONE, TaskStatus.CANCEL
 /** Run statuses after which nothing is running for a Task (stall ordering). */
 const FINISHED_RUN_STATUSES = ['completed', 'failed', 'cancelled'];
 
+/** How long a kept branch waits for its next look. An hour under a week, so a cron a little early still counts. */
+const BRANCH_CLEANUP_RECHECK_MS = (7 * 24 - 1) * 60 * 60 * 1000;
+
+/** A Task's title and description as PostgreSQL stores them: without the NUL character. */
+function withStorableTexts(data: Partial<Task>): Partial<Task> {
+    const storable = { ...data };
+    if (typeof data.title === 'string') {
+        storable.title = withoutNulCharacters(data.title);
+    }
+    if (typeof data.description === 'string') {
+        storable.description = withoutNulCharacters(data.description);
+    }
+    return storable;
+}
+
 /**
  * Tasks feature — Phase 11.5.
  *
@@ -175,6 +240,17 @@ export class TaskRepository {
         return this.repository.findOne({
             where: ownershipWhereWith<Task>(userId, scope, { id }),
         });
+    }
+
+    /** The titles of a user's own Tasks, by id; an id that is not theirs is absent. */
+    async findTitlesByIds(userId: string, ids: readonly string[]): Promise<Map<string, string>> {
+        const unique = [...new Set(ids)];
+        if (unique.length === 0) return new Map();
+        const tasks = await this.repository.find({
+            select: { id: true, title: true },
+            where: { userId, id: In(unique) },
+        });
+        return new Map(tasks.map((task) => [task.id, task.title]));
     }
 
     async findBySlug(slug: string): Promise<Task | null> {
@@ -366,16 +442,38 @@ export class TaskRepository {
         filter: ListTasksFilter = {},
         scope?: OwnershipScope,
     ): Promise<{ rows: Task[]; total: number }> {
+        return this.readFilteredPage({ userId, scope }, filter);
+    }
+
+    /**
+     * The caller's unfinished Tasks with a label that starts with `prefix`,
+     * newest first. The label is matched inside the stored list, so the caller
+     * reads the exact one from `labels`.
+     */
+    async findOpenByLabelPrefix(
+        userId: string,
+        prefix: string,
+        scope?: OwnershipScope,
+        limit = 500,
+    ): Promise<Task[]> {
         const qb = this.repository
             .createQueryBuilder('task')
-            .where('task.userId = :userId', { userId });
-
+            .where('task.userId = :userId', { userId })
+            .andWhere('task.status NOT IN (:...terminalStatuses)', {
+                terminalStatuses: TERMINAL_TASK_STATUSES,
+            })
+            .andWhere(buildCaseInsensitiveLikeClause('task.labels', 'labelPrefix'), {
+                labelPrefix: `%"${sanitizeLikePattern(prefix).toLowerCase()}%`,
+            });
         const scopePredicate = ownershipSqlPredicate('task', scope, 'taskScope');
         if (scopePredicate) {
             qb.andWhere(scopePredicate.clause, scopePredicate.parameters);
         }
-
-        return this.readFilteredPage(qb, filter);
+        return qb
+            .orderBy('task.createdAt', 'DESC')
+            .addOrderBy('task.id', 'ASC')
+            .take(limit)
+            .getMany();
     }
 
     /**
@@ -391,22 +489,96 @@ export class TaskRepository {
         filter: ListTasksFilter = {},
         scope?: OwnershipScope,
     ): Promise<{ rows: Task[]; total: number }> {
-        const qb = this.repository.createQueryBuilder('task');
-        const predicate = visibleToPredicate({
-            alias: 'task',
-            aggregate: 'task',
-            context,
-            view,
-            escape: (identifier) => qb.connection.driver.escape(identifier),
-        });
-        qb.where(predicate.clause, predicate.parameters);
+        return this.readFilteredPage({ context, view, scope }, filter);
+    }
 
-        const scopePredicate = ownershipSqlPredicate('task', scope, 'taskScope');
+    /** Which rows of `alias` the reader may see, in the active scope. Starts the WHERE clause. */
+    private whereReadable(
+        qb: SelectQueryBuilder<Task>,
+        alias: 'task' | 'parent',
+        reader: TaskReader,
+    ): void {
+        if ('userId' in reader) {
+            qb.where(`${alias}.userId = :userId`, { userId: reader.userId });
+        } else {
+            const predicate = visibleToPredicate({
+                alias,
+                aggregate: 'task',
+                context: reader.context,
+                view: reader.view,
+                escape: (identifier) => qb.connection.driver.escape(identifier),
+                parameterPrefix: alias === 'task' ? undefined : 'parentVis',
+            });
+            qb.where(predicate.clause, predicate.parameters);
+        }
+        const scopePredicate = ownershipSqlPredicate(alias, reader.scope, `${alias}Scope`);
         if (scopePredicate) {
             qb.andWhere(scopePredicate.clause, scopePredicate.parameters);
         }
+    }
 
-        return this.readFilteredPage(qb, filter);
+    /**
+     * How many direct sub-tasks each of these Tasks has and how many of them are done, in one
+     * read. Only sub-tasks the reader may see count, and a Task without any is absent.
+     */
+    async countSubtasks(
+        reader: TaskReader,
+        parentIds: string[],
+        opts: { includeHidden?: boolean } = {},
+    ): Promise<Map<string, TaskSubtaskCount>> {
+        if (parentIds.length === 0) return new Map();
+        const qb = this.repository.createQueryBuilder('task');
+        this.whereReadable(qb, 'task', reader);
+        qb.andWhere('task.parentTaskId IN (:...parentIds)', { parentIds });
+        if (!opts.includeHidden) {
+            qb.andWhere('task.hiddenFromBoard = :hiddenFromBoard', { hiddenFromBoard: false });
+        }
+        const rows = await qb
+            .select('task.parentTaskId', 'parentTaskId')
+            .addSelect('COUNT(*)', 'total')
+            .addSelect('SUM(CASE WHEN task.status = :doneStatus THEN 1 ELSE 0 END)', 'done')
+            .setParameter('doneStatus', TaskStatus.DONE)
+            .groupBy('task.parentTaskId')
+            .getRawMany<{ parentTaskId: string; total: string; done: string }>();
+        return new Map(
+            rows.map((row) => [
+                row.parentTaskId,
+                { done: Number(row.done), total: Number(row.total) },
+            ]),
+        );
+    }
+
+    /** The names of these Tasks, without the ones the reader may not see. */
+    async findNames(reader: TaskReader, ids: string[]): Promise<TaskName[]> {
+        if (ids.length === 0) return [];
+        const qb = this.repository.createQueryBuilder('task');
+        this.whereReadable(qb, 'task', reader);
+        return qb
+            .andWhere('task.id IN (:...ids)', { ids })
+            .select(['task.id', 'task.slug', 'task.title'])
+            .getMany();
+    }
+
+    /**
+     * When each of these recurring templates last made a Task. One that never did is absent.
+     *
+     * @internal Unscoped: the caller has read the templates under the reader's own rule.
+     */
+    async findLastOccurrences(templateIds: string[]): Promise<Map<string, Date>> {
+        if (templateIds.length === 0) return new Map();
+        const qb = this.repository.createQueryBuilder('task');
+        const newest = qb
+            .subQuery()
+            .select('MAX(newer.createdAt)')
+            .from(Task, 'newer')
+            .where('newer.parentRecurringTaskId = task.parentRecurringTaskId')
+            .getQuery();
+        const rows = await qb
+            .select(['task.id', 'task.parentRecurringTaskId', 'task.createdAt'])
+            .where('task.parentRecurringTaskId IN (:...templateIds)', { templateIds })
+            .andWhere(`task.createdAt = ${newest}`)
+            .getMany();
+        return new Map(rows.map((row) => [row.parentRecurringTaskId ?? '', row.createdAt]));
     }
 
     /**
@@ -418,8 +590,19 @@ export class TaskRepository {
         context: RecordAccessContext,
         scope?: OwnershipScope,
     ): Promise<Task | null> {
-        const qb = this.repository.createQueryBuilder('task').where('task.id = :taskId', {
-            taskId: id,
+        const [task] = await this.findVisibleByIds([id], context, scope);
+        return task ?? null;
+    }
+
+    /** {@link findVisibleById} for several Tasks: the ones the reader may not see are left out. */
+    async findVisibleByIds(
+        ids: readonly string[],
+        context: RecordAccessContext,
+        scope?: OwnershipScope,
+    ): Promise<Task[]> {
+        if (ids.length === 0) return [];
+        const qb = this.repository.createQueryBuilder('task').where('task.id IN (:...taskIds)', {
+            taskIds: ids,
         });
         const predicate = visibleToPredicate({
             alias: 'task',
@@ -433,45 +616,134 @@ export class TaskRepository {
         if (scopePredicate) {
             qb.andWhere(scopePredicate.clause, scopePredicate.parameters);
         }
-        return qb.getOne();
+        return qb.getMany();
+    }
+
+    /** Those of the Tasks that are neither done nor cancelled. */
+    async findUnfinishedIds(ids: readonly string[]): Promise<string[]> {
+        if (ids.length === 0) return [];
+        const rows = await this.repository.find({
+            select: { id: true },
+            where: { id: In([...ids]), status: Not(In(TERMINAL_TASK_STATUSES)) },
+        });
+        return rows.map((row) => row.id);
+    }
+
+    private whereAgentTakesPart(
+        qb: SelectQueryBuilder<Task>,
+        alias: string,
+        involvedAgentId: string,
+    ): void {
+        const assigned = qb
+            .subQuery()
+            .select('1')
+            .from(TaskAssignee, 'involvedAssignee')
+            .where(`involvedAssignee.taskId = ${alias}.id`)
+            .andWhere('involvedAssignee.assigneeType = :involvedActorType')
+            .andWhere('involvedAssignee.assigneeId = :involvedAgentId')
+            .getQuery();
+        const reviewing = qb
+            .subQuery()
+            .select('1')
+            .from(TaskReviewer, 'involvedReviewer')
+            .where(`involvedReviewer.taskId = ${alias}.id`)
+            .andWhere('involvedReviewer.reviewerType = :involvedActorType')
+            .andWhere('involvedReviewer.reviewerId = :involvedAgentId')
+            .getQuery();
+        const approving = qb
+            .subQuery()
+            .select('1')
+            .from(TaskApprover, 'involvedApprover')
+            .where(`involvedApprover.taskId = ${alias}.id`)
+            .andWhere('involvedApprover.approverType = :involvedActorType')
+            .andWhere('involvedApprover.approverId = :involvedAgentId')
+            .getQuery();
+        const takesPart = [
+            `${alias}.agentId = :involvedAgentId`,
+            `EXISTS ${assigned}`,
+            `EXISTS ${reviewing}`,
+            `EXISTS ${approving}`,
+        ];
+        qb.andWhere(`(${takesPart.join(' OR ')})`, { involvedActorType: 'agent', involvedAgentId });
     }
 
     /** The shared filter / count / order / page tail of the two list reads. */
     private async readFilteredPage(
-        qb: SelectQueryBuilder<Task>,
+        reader: TaskReader,
         filter: ListTasksFilter,
     ): Promise<{ rows: Task[]; total: number }> {
+        const qb = this.repository.createQueryBuilder('task');
+        this.whereReadable(qb, 'task', reader);
+        this.applyListFilter(qb, 'task', filter);
+        this.leaveOutRolledUp(qb, reader, filter);
+
+        const total = await qb.getCount();
+        this.applyListOrder(qb, filter);
+        qb.take(filter.limit ?? 50).skip(filter.offset ?? 0);
+        const rows = await qb.getMany();
+        return { rows, total };
+    }
+
+    /** `filter.rolledUpUnder`: the parent is looked up with the reader and filter of this read. */
+    private leaveOutRolledUp(
+        qb: SelectQueryBuilder<Task>,
+        reader: TaskReader,
+        filter: ListTasksFilter,
+    ): void {
+        const parentStatuses = filter.rolledUpUnder;
+        if (!parentStatuses?.length) return;
+        const parent = qb.subQuery().select('1').from(Task, 'parent');
+        this.whereReadable(parent, 'parent', reader);
+        this.applyListFilter(parent, 'parent', { ...filter, status: undefined });
+        const isRolledUp = parent
+            .andWhere('parent.id = task.parentTaskId')
+            .andWhere('parent.status IN (:...parentStatuses)', { parentStatuses })
+            .getQuery();
+        qb.andWhere(`(task.parentTaskId IS NULL OR NOT EXISTS ${isRolledUp})`);
+    }
+
+    /** Every filter of a list read except `rolledUpUnder`, on the rows of `alias`. */
+    private applyListFilter(
+        qb: SelectQueryBuilder<Task>,
+        alias: 'task' | 'parent',
+        filter: ListTasksFilter,
+    ): void {
         if (filter.status) {
             if (Array.isArray(filter.status)) {
-                qb.andWhere('task.status IN (:...statuses)', { statuses: filter.status });
+                qb.andWhere(`${alias}.status IN (:...statuses)`, { statuses: filter.status });
             } else {
-                qb.andWhere('task.status = :status', { status: filter.status });
+                qb.andWhere(`${alias}.status = :status`, { status: filter.status });
             }
         }
         if (filter.priority) {
             if (Array.isArray(filter.priority)) {
-                qb.andWhere('task.priority IN (:...priorities)', { priorities: filter.priority });
+                qb.andWhere(`${alias}.priority IN (:...priorities)`, {
+                    priorities: filter.priority,
+                });
             } else {
-                qb.andWhere('task.priority = :priority', { priority: filter.priority });
+                qb.andWhere(`${alias}.priority = :priority`, { priority: filter.priority });
             }
         }
         if (filter.missionId)
-            qb.andWhere('task.missionId = :missionId', { missionId: filter.missionId });
-        if (filter.ideaId) qb.andWhere('task.ideaId = :ideaId', { ideaId: filter.ideaId });
-        if (filter.workId) qb.andWhere('task.workId = :workId', { workId: filter.workId });
+            qb.andWhere(`${alias}.missionId = :missionId`, { missionId: filter.missionId });
+        if (filter.ideaId) qb.andWhere(`${alias}.ideaId = :ideaId`, { ideaId: filter.ideaId });
+        if (filter.workId) qb.andWhere(`${alias}.workId = :workId`, { workId: filter.workId });
         // Owner filters combine with AND: passing both workId and teamId
         // means "tasks that belong to this Work AND this Team", which is
         // what the scoped list views on each owner's tab need.
-        if (filter.teamId) qb.andWhere('task.teamId = :teamId', { teamId: filter.teamId });
-        if (filter.agentId) qb.andWhere('task.agentId = :agentId', { agentId: filter.agentId });
-        if (filter.goalId) qb.andWhere('task.goalId = :goalId', { goalId: filter.goalId });
+        if (filter.teamId) qb.andWhere(`${alias}.teamId = :teamId`, { teamId: filter.teamId });
+        if (filter.agentId) qb.andWhere(`${alias}.agentId = :agentId`, { agentId: filter.agentId });
+        if (filter.involvedAgentId) this.whereAgentTakesPart(qb, alias, filter.involvedAgentId);
+        if (filter.goalId) qb.andWhere(`${alias}.goalId = :goalId`, { goalId: filter.goalId });
         if (filter.parentTaskId === 'none') {
-            qb.andWhere('task.parentTaskId IS NULL');
+            qb.andWhere(`${alias}.parentTaskId IS NULL`);
         } else if (filter.parentTaskId) {
-            qb.andWhere('task.parentTaskId = :parentTaskId', { parentTaskId: filter.parentTaskId });
+            qb.andWhere(`${alias}.parentTaskId = :parentTaskId`, {
+                parentTaskId: filter.parentTaskId,
+            });
         }
         if (filter.isRecurring !== undefined) {
-            qb.andWhere('task.isRecurring = :isRecurring', { isRecurring: filter.isRecurring });
+            qb.andWhere(`${alias}.isRecurring = :isRecurring`, { isRecurring: filter.isRecurring });
         }
         if (filter.deliveryState && filter.deliveryState.length > 0) {
             const states = filter.deliveryState.filter(
@@ -483,12 +755,12 @@ export class TaskRepository {
             const branches: string[] = [];
             const params: Record<string, unknown> = {};
             if (states.length > 0) {
-                branches.push('task.deliveryState IN (:...deliveryStates)');
+                branches.push(`${alias}.deliveryState IN (:...deliveryStates)`);
                 params.deliveryStates = states;
             }
             if (waiting) {
                 branches.push(
-                    '(task.deliveryState IS NULL AND task.prState IN (:...waitingPrStates))',
+                    `(${alias}.deliveryState IS NULL AND ${alias}.prState IN (:...waitingPrStates))`,
                 );
                 params.waitingPrStates = ['open', 'draft'];
             }
@@ -498,14 +770,22 @@ export class TaskRepository {
             qb.andWhere(
                 new Brackets((windowQb) => {
                     windowQb
-                        .where('task.status NOT IN (:...terminalStatuses)', {
+                        .where(`${alias}.status NOT IN (:...terminalStatuses)`, {
                             terminalStatuses: TERMINAL_TASK_STATUSES,
                         })
-                        .orWhere('task.updatedAt >= :terminalUpdatedSince', {
+                        .orWhere(`${alias}.updatedAt >= :terminalUpdatedSince`, {
                             terminalUpdatedSince: filter.terminalUpdatedSince,
                         });
                 }),
             );
+        }
+
+        if (filter.waitingOnUserId) {
+            const waiting = qb.subQuery().from(InboxItem, OPEN_TASK_DECISION_ALIAS);
+            const waitingTaskIds = withOpenTaskDecisions(waiting, filter.waitingOnUserId)
+                .select(OPEN_TASK_DECISION_TASK_ID)
+                .getQuery();
+            qb.andWhere(`${alias}.id IN ${waitingTaskIds}`);
         }
 
         // Board visibility: trigger-spawned Tasks whose trigger opted out
@@ -513,7 +793,7 @@ export class TaskRepository {
         // them. `= false` (not `!= true`) is correct because the column is
         // NOT NULL DEFAULT false on every row.
         if (!filter.includeHidden) {
-            qb.andWhere('task.hiddenFromBoard = :hiddenFromBoard', { hiddenFromBoard: false });
+            qb.andWhere(`${alias}.hiddenFromBoard = :hiddenFromBoard`, { hiddenFromBoard: false });
         }
 
         if (filter.search) {
@@ -534,13 +814,13 @@ export class TaskRepository {
                 qb.andWhere(
                     new Brackets((searchQb) => {
                         searchQb
-                            .where(buildCaseInsensitiveLikeClause('task.title', 'q'), {
+                            .where(buildCaseInsensitiveLikeClause(`${alias}.title`, 'q'), {
                                 q: searchPattern,
                             })
-                            .orWhere(buildCaseInsensitiveLikeClause('task.slug', 'q'), {
+                            .orWhere(buildCaseInsensitiveLikeClause(`${alias}.slug`, 'q'), {
                                 q: searchPattern,
                             })
-                            .orWhere(buildCaseInsensitiveLikeClause('task.description', 'q'), {
+                            .orWhere(buildCaseInsensitiveLikeClause(`${alias}.description`, 'q'), {
                                 q: searchPattern,
                             });
                     }),
@@ -563,16 +843,10 @@ export class TaskRepository {
             // stored label `Bug` in stage or production, while matching fine
             // in CI. The surrounding `"` quotes are preserved, so folding case
             // does not widen the match from a whole JSON token to a substring.
-            qb.andWhere(buildCaseInsensitiveLikeClause('task.labels', 'label'), {
+            qb.andWhere(buildCaseInsensitiveLikeClause(`${alias}.labels`, 'label'), {
                 label: `%"${sanitizeLikePattern(filter.label).toLowerCase()}"%`,
             });
         }
-
-        const total = await qb.getCount();
-        this.applyListOrder(qb, filter);
-        qb.take(filter.limit ?? 50).skip(filter.offset ?? 0);
-        const rows = await qb.getMany();
-        return { rows, total };
     }
 
     /**
@@ -623,6 +897,11 @@ export class TaskRepository {
             case 'createdAt':
                 qb.orderBy('task.createdAt', 'DESC');
                 return;
+            case 'nextOccurrence':
+                // PostgreSQL sorts NULL last and SQLite first: say it.
+                qb.orderBy('CASE WHEN task.nextOccurrenceAt IS NULL THEN 1 ELSE 0 END', 'ASC');
+                qb.addOrderBy('task.nextOccurrenceAt', 'ASC');
+                return;
             case 'updatedAt':
             case undefined:
             default:
@@ -634,13 +913,22 @@ export class TaskRepository {
     // write inside it, so the change and its outbox row commit together.
     async create(data: Partial<Task>, manager?: EntityManager): Promise<Task> {
         const repository = manager ? manager.getRepository(Task) : this.repository;
-        const entity = repository.create(data);
+        const entity = repository.create(withStorableTexts(data));
         return repository.save(entity);
     }
 
     async updateById(id: string, data: Partial<Task>, manager?: EntityManager): Promise<void> {
         const repository = manager ? manager.getRepository(Task) : this.repository;
-        await repository.update(id, data);
+        await repository.update(id, withStorableTexts(data));
+    }
+
+    /**
+     * An imported Task's finish time, written as its last change too: it has not changed
+     * since, so nothing that reads recent changes counts it as finished at the import.
+     */
+    async restoreFinishTime(id: string, finishedAt: Date, manager?: EntityManager): Promise<void> {
+        const repository = manager ? manager.getRepository(Task) : this.repository;
+        await repository.update(id, { completedAt: finishedAt, updatedAt: finishedAt });
     }
 
     /**
@@ -664,9 +952,22 @@ export class TaskRepository {
      * be open behind it. The branch GC never collected one before
      * `not_found` existed (every read moved `updatedAt`), and it still
      * does not.
+     *
+     * Ordered by the clean-up's own last look, never looked at first: it
+     * keeps every branch that holds unmerged commits, and without an order
+     * the same kept ones could take all the places every night.
+     *
+     * A Task it has looked at comes back the next night only when it was
+     * changed since, or when that look failed. Otherwise a week is soon
+     * enough: every look costs several provider calls. `startedAt` is when
+     * tonight's clean-up began, so none comes back within the same night.
      */
-    async findBranchCleanupCandidates(staleDays: number): Promise<Task[]> {
+    async findBranchCleanupCandidates(
+        staleDays: number,
+        { startedAt = new Date(), limit = 200 }: { startedAt?: Date; limit?: number } = {},
+    ): Promise<Task[]> {
         const cutoff = new Date(Date.now() - staleDays * 24 * 60 * 60 * 1000);
+        const recheckBefore = new Date(startedAt.getTime() - BRANCH_CLEANUP_RECHECK_MS);
         return this.repository
             .createQueryBuilder('task')
             .where('task.branchRef IS NOT NULL')
@@ -684,8 +985,38 @@ export class TaskRepository {
                     prNotFound: TASK_PR_NOT_FOUND_STATE,
                 },
             )
-            .take(200)
+            .andWhere(
+                '(task.branchCleanupCheckedAt IS NULL OR (task.branchCleanupCheckedAt < :startedAt' +
+                    ' AND (task.branchCleanupCheckedAt < :recheckBefore' +
+                    ' OR task.branchCleanupFailedAt IS NOT NULL' +
+                    ' OR task.updatedAt > task.branchCleanupCheckedAt)))',
+                { startedAt, recheckBefore },
+            )
+            .orderBy('CASE WHEN task.branchCleanupCheckedAt IS NULL THEN 0 ELSE 1 END', 'ASC')
+            .addOrderBy('task.branchCleanupCheckedAt', 'ASC')
+            .addOrderBy('task.id', 'ASC')
+            .take(limit)
             .getMany();
+    }
+
+    /**
+     * The branch clean-up looked at this Task and left a branch in place.
+     * Keeps `updatedAt` (a sweep write, as `updatePrStatusCache`): the look
+     * is no sign of life, and moving it would hide an abandoned Task from
+     * the clean-up for as long as a change made by a person does.
+     */
+    async recordBranchCleanupCheck(
+        taskId: string,
+        patch: Pick<Task, 'branchCleanupCheckedAt' | 'branchCleanupFailedAt'> &
+            Partial<Pick<Task, 'linkedPullRequests'>>,
+    ): Promise<void> {
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({ ...patch, updatedAt: () => keepUpdatedAt })
+            .where('id = :taskId', { taskId })
+            .execute();
     }
 
     /**
@@ -1168,6 +1499,95 @@ export class TaskRepository {
     }
 
     /**
+     * Failing schedules — count one failed fire of a recurring template. Only a fire spawned after
+     * the last counted one raises the streak, so a second run of the same fire (another assignee,
+     * a retry) and a repeated event count once. Returns the template as it stands after the write,
+     * or null when nothing was counted. `updatedAt` is kept: this is bookkeeping, not an edit.
+     *
+     * @internal Unscoped — for the run listener, which reads the template id from the instance.
+     */
+    async recordRecurrenceFailure(
+        templateId: string,
+        failure: { firedAt: Date; error: string | null },
+    ): Promise<Task | null> {
+        const escape = (name: string) => this.repository.manager.connection.driver.escape(name);
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({
+                recurrenceFailureStreak: () => `${escape('recurrenceFailureStreak')} + 1`,
+                recurrenceLastError: failure.error,
+                recurrenceLastFailedFireAt: failure.firedAt,
+                updatedAt: () => escape('updatedAt'),
+            })
+            .where('id = :id', { id: templateId })
+            .andWhere('isRecurring = :rec', { rec: true })
+            .andWhere(
+                '(recurrenceLastFailedFireAt IS NULL OR recurrenceLastFailedFireAt < :firedAt)',
+                { firedAt: failure.firedAt },
+            )
+            .execute();
+        if ((result.affected ?? 0) === 0) return null;
+        return this.findById(templateId);
+    }
+
+    /**
+     * Failing schedules — a fire worked: the failures in a row before it end. `remaining` is what
+     * newer fires added since. Writes only while the streak is still `judgedStreak`, the one the
+     * caller decided by, so a failure counted in the meantime is never wiped. A template the
+     * platform paused keeps its failures: they are the reason the pages show for the pause, until
+     * somebody resumes it.
+     */
+    async endRecurrenceFailures(
+        templateId: string,
+        judgedStreak: number,
+        remaining: number,
+    ): Promise<boolean> {
+        const patch: QueryDeepPartialEntity<Task> = {
+            recurrenceFailureStreak: remaining,
+            updatedAt: () => this.repository.manager.connection.driver.escape('updatedAt'),
+        };
+        if (remaining === 0) patch.recurrenceLastError = null;
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set(patch)
+            .where('id = :id', { id: templateId })
+            .andWhere('recurrenceFailureStreak = :judgedStreak', { judgedStreak })
+            .andWhere('recurrenceAutoPausedAt IS NULL')
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
+     * Failing schedules — pause a template that reached `minStreak` failures in a row. Leaves a
+     * template alone that is already paused, or that has no fire left to stop. Returns true iff
+     * this caller paused it.
+     */
+    async casAutoPauseRecurrence(
+        templateId: string,
+        minStreak: number,
+        now: Date,
+    ): Promise<boolean> {
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({
+                recurrencePausedAt: now,
+                recurrenceAutoPausedAt: now,
+                updatedAt: () => keepUpdatedAt,
+            })
+            .where('id = :id', { id: templateId })
+            .andWhere('isRecurring = :rec', { rec: true })
+            .andWhere('recurrencePausedAt IS NULL')
+            .andWhere('nextOccurrenceAt IS NOT NULL')
+            .andWhere('recurrenceFailureStreak >= :minStreak', { minStreak })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * Recurring Tasks overlap limit — how many instances of `template` are still OPEN by
      * `recurrenceOpenInstancesWhere` (a run in flight that started in the last week, an open pull
      * request the PR-status sweep still reads on the template's Work or that changed in the last
@@ -1393,6 +1813,34 @@ export class TaskRepository {
             .andWhere('task.status NOT IN (:...closed)', { closed: ['done', 'cancelled'] })
             .andWhere('task.isRecurring = :recurring', { recurring: false })
             .orderBy('task.dueAt', 'ASC')
+            .take(limit)
+            .getMany();
+    }
+
+    /**
+     * Tasks that stopped moving: `in_progress`, nothing running, last changed inside
+     * `[since, cutoff)`. The same rule as `isTaskStalled` in contracts, which flags the
+     * card. The Task that stalled last comes first, so a capped read never misses a new
+     * standstill behind old ones already noticed. Left out: recurring templates, Tasks a
+     * trigger keeps off the board, and Tasks of a paused Work (its owner stopped them).
+     *
+     * @internal CRON-ONLY — reads across all tenants by design.
+     */
+    async findStalledTasks(limit: number, since: Date, cutoff: Date): Promise<Task[]> {
+        return this.repository
+            .createQueryBuilder('task')
+            .where('task.status = :stalledStatus', { stalledStatus: TaskStatus.IN_PROGRESS })
+            .andWhere(
+                '(task.latestRunStatus IS NULL OR task.latestRunStatus IN (:...finishedRuns))',
+                { finishedRuns: FINISHED_RUN_STATUSES },
+            )
+            .andWhere('task.updatedAt >= :since', { since })
+            .andWhere('task.updatedAt < :cutoff', { cutoff })
+            .andWhere('task.isRecurring = :recurring', { recurring: false })
+            .andWhere('task.hiddenFromBoard = :hidden', { hidden: false })
+            .andWhere(notInPausedWorkSql('task.workId'))
+            .orderBy('task.updatedAt', 'DESC')
+            .addOrderBy('task.id', 'ASC')
             .take(limit)
             .getMany();
     }

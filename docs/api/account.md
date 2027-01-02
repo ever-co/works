@@ -15,13 +15,14 @@ their account in version control.
 The exported payload covers the full user surface: profile, every work
 they own (with items, categories, tags, collections, comparisons,
 schedules, advanced prompts, custom domains, and per-work plugin
-configuration) and their account-level plugin settings.
+configuration) and their account-level plugin settings. It also carries
+their agents, skills and tasks when the caller asks for them.
 
 ## Architecture
 
 ```
 apps/api/src/account/
-  account.controller.ts   # 8 endpoints under /api/account/*
+  account.controller.ts   # 9 endpoints under /api/account/*
   account.module.ts       # Wires the three agent services
 
 packages/agent/src/account-transfer/
@@ -32,9 +33,14 @@ packages/agent/src/account-transfer/
   ...
 ```
 
-`AccountExportPayload` is a versioned JSON document. The current version is
-`1`; all importers MUST check `payload.version` and refuse anything they
-don't recognise.
+`AccountExportPayload` is a versioned JSON document. An export is version
+`2` when it carries agents, skills or tasks, and version `1` otherwise.
+`POST /api/account/import/preview` and `POST /api/account/import/apply`
+accept both, and apply restores the agents, skills and tasks of a version
+`2` payload. Any other version answers `200` with the error
+`Unsupported export version`: the preview says `valid: false`, apply says
+`success: false`. All importers MUST check `payload.version` and refuse
+anything they don't recognise.
 
 ## REST endpoints
 
@@ -47,11 +53,22 @@ they're operator-driven account-level actions, not per-work events.
 Snapshot the current user's data into an `AccountExportPayload`.
 
 **Query:** `?includeSecrets=true|false` (default: `false`).
+`includeAgents`, `includeSkills` and `includeTasks` (each `true|false`,
+default `false`) add the account's agents, skills and tasks to the payload,
+the 1,000 most recently changed of each; `includeTaskChat=true` adds the
+newest 500 chat messages of each task when `includeTasks=true`. A task with
+more messages carries `chatMessagesLeftOut`, the number of older ones that
+are not in the payload. A message carries `authorName` when the app shows a
+name beside it: a person's display name, else their username, or an agent's
+name, never an e-mail address. When a part could not be read, the payload's
+`notRead` names it in one line, as in `Task T-5: exported without its chat
+messages, which could not be read`; it is absent when every read worked.
 
-When `includeSecrets=false` (default), every value in `secretSettings`
+When `includeSecrets=false` (default), `secretSettings` is left out of every
+plugin record. When `includeSecrets=true`, every value in `secretSettings`
 records is replaced with a masked placeholder of the form
 `MASKED:abc***1234` (first 3 + last 4 characters, short values fully
-masked). Real secret values are NEVER exported in this mode.
+masked). Real secret values are NEVER exported in either mode.
 
 **Response 200:** An `AccountExportPayload`:
 
@@ -69,8 +86,7 @@ masked). Real secret values are NEVER exported in this mode.
 ```
 
 **Security:** the `includesSecrets` flag in the payload echoes the request
-mode. Treat any `includesSecrets: true` payload as a credentials-bearing
-artefact — store it encrypted, ship it through E2EE channels only, and never
+mode. Treat an `includesSecrets: true` payload as sensitive: store it encrypted, ship it through E2EE channels only, and never
 commit it to a public repository.
 
 ### `POST /api/account/import/preview`
@@ -85,17 +101,23 @@ Validate a payload and surface conflicts BEFORE applying anything.
 {
 	"valid": true,
 	"errors": [],
-	"version": 1,
+	"version": 2,
 	"includesSecrets": false,
 	"hasMaskedSecrets": true,
 	"profile": {/* ExportedProfile */},
 	"workCount": 3,
 	"totalItemCount": 142,
 	"userPluginCount": 7,
+	"agentCount": 2,
+	"skillCount": 4,
+	"taskCount": 31,
 	"conflicts": [{ "slug": "my-work", "existingName": "My Work (current)", "incomingName": "My Work (incoming)" }],
 	"missingPlugins": ["serpapi"]
 }
 ```
+
+`agentCount`, `skillCount` and `taskCount` are present only for a version `2`
+payload that carries agents, skills or tasks.
 
 The `conflicts` array lists works whose `slug` is already owned by the
 user. The `missingPlugins` array lists plugin ids referenced by the payload
@@ -144,10 +166,26 @@ are imported normally.
 	"worksUpdated": 1,
 	"worksSkipped": 1,
 	"userPluginsImported": 7,
+	"agentsImported": 1,
+	"agentsSkipped": 1,
+	"skillsImported": 3,
+	"skillsSkipped": 1,
+	"tasksImported": 31,
+	"tasksSkipped": 0,
 	"errors": [],
-	"warnings": ["Plugin serpapi is not installed; configuration skipped."]
+	"warnings": [
+		"Plugin \"serpapi\" is not installed on this instance, skipping",
+		"Skill release-notes: not imported, it belonged to an Agent and only account Skills are imported",
+		"Task T-12: imported as T-40 without its 2 assignees and its Work"
+	]
 }
 ```
+
+The six counts of agents, skills and tasks are present only for a version `2`
+payload that carries some. What was left out of a restored agent, skill or task
+is listed in `warnings`; see
+[Agents, Skills and Tasks](../features/data-management.md#agents-skills-and-tasks)
+for what comes back and what does not.
 
 ### `GET /api/account/sync/status`
 
@@ -162,11 +200,12 @@ Return the current GitHub-sync configuration for the user.
 	"repoOwner": "my-user",
 	"repoName": "ever-works-account",
 	"lastPushAt": "2026-05-08T12:00:00.000Z",
-	"lastPullAt": "2026-05-07T18:30:00.000Z",
-	"lastSyncError": null
+	"lastPullAt": "2026-05-07T18:30:00.000Z"
 }
 ```
 
+`lastPushAt`, `lastPullAt` and `lastSyncError` are left out when they have
+no value.
 `configured: false` means the user hasn't selected a sync repo yet.
 `hasOAuth: false` means the user has no GitHub OAuth connection — they need
 to connect one via `/api/oauth` before sync can run.
@@ -187,11 +226,15 @@ Select an existing GitHub repository for sync, OR create a new one.
 ### `POST /api/account/sync/push`
 
 Export the user's current account state and push it to the configured sync
-repo as JSON files. A push is rejected (with an error in `lastSyncError`)
-if `configured: false` or `hasOAuth: false`.
+repo as JSON files. A push answers `409` (`Sync not configured. Please
+configure a repository first.`) if `configured: false`. Any other failure,
+a missing GitHub connection included, is saved in `lastSyncError` and
+returned as an error.
 
 **Request body:** `{ "includeSecrets": true | false }` (default: `false`,
-same masking rules as `GET /api/account/export`).
+same masking rules as `GET /api/account/export`). The body also takes
+`includeAgents` and `includeSkills` (default `true`) and `includeTasks` and
+`includeTaskChat` (default `false`).
 
 **Response 200:** `{ "status": "success" }`.
 
@@ -234,8 +277,8 @@ Account export distinguishes settings (`settings`) from secret settings
 
 | Mode (`includeSecrets`) | Behaviour                                                                                            |
 | ----------------------- | ---------------------------------------------------------------------------------------------------- |
-| `false` (default)       | Every `secretSettings` value is replaced via `maskSecretValue` (`MASKED:abc***1234` for length > 8). |
-| `true`                  | `secretSettings` is exported verbatim. The payload is then a credentials artefact.                   |
+| `false` (default)       | `secretSettings` is left out of the export.                                                          |
+| `true`                  | Every `secretSettings` value is replaced via `maskSecretValue` (`MASKED:abc***1234` for length > 8). |
 
 On import, `containsMaskedSecrets(secretSettings)` flags any plugin whose
 secrets are still placeholders, and the preview / result includes a
@@ -244,9 +287,11 @@ secrets are still placeholders, and the preview / result includes a
 ## Module registration
 
 ```typescript
+@Global()
 @Module({
-	imports: [AuthModule, AccountTransferModule],
-	controllers: [AccountController]
+	imports: [AccountTransferModule, TenantJobRuntimeModule, ScopeModule, ActivityLogModule, NotificationsModule],
+	controllers: [AccountController, WorkspaceBackupController]
+	// providers and exports: BACKUP_STORAGE, BACKUP_ACTIVITY_RECORDER, BACKUP_NOTIFIER
 })
 export class AccountModule {}
 ```

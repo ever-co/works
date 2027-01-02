@@ -132,7 +132,7 @@ function createInMemoryQdrant(distance: 'Cosine' | 'Dot' | 'Euclid' = 'Cosine'):
 				else list.push(stored);
 			}
 		},
-		async search(collectionName, params) {
+		async query(collectionName, params) {
 			const list = collections.get(collectionName);
 			if (!list) {
 				const err = new Error('Collection not found') as Error & { status: number };
@@ -143,14 +143,14 @@ function createInMemoryQdrant(distance: 'Cosine' | 'Dot' | 'Euclid' = 'Cosine'):
 				.filter((p) => passesFilter(p, params.filter))
 				.map((p) => ({
 					id: p.id,
-					score: score(p.vector, params.vector),
+					score: score(p.vector, params.query),
 					payload: params.with_payload ? p.payload : null
 				}));
 			// Best-first: cosine/dot → higher is better; euclid → lower is
 			// better. Mirror Qdrant's behaviour.
 			if (distance === 'Euclid') scored.sort((a, b) => a.score - b.score);
 			else scored.sort((a, b) => b.score - a.score);
-			return scored.slice(0, params.limit);
+			return { points: scored.slice(0, params.limit) };
 		},
 		async delete(collectionName, params) {
 			const list = collections.get(collectionName);

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, waitFor } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
 }));
 
@@ -54,10 +55,8 @@ function getTextarea(container: HTMLElement): HTMLTextAreaElement {
  * ourselves, and never touches words the user wrote.
  */
 describe('WorksCreateComposer chip seeding', () => {
-    const DIRECTORY_SEED =
-        'Directory of AI coding assistants with reviews, pricing tiers, and editor compatibility';
-    const BLOG_SEED =
-        'Personal blog about indie game development with postmortems and tooling tags';
+    const DIRECTORY_SEED = 'dashboard.newPage.examples.directory.codingAssistants';
+    const BLOG_SEED = 'dashboard.newPage.examples.blog.indieGames';
 
     function clickChip(container: HTMLElement, value: string) {
         // `testIdPrefix="works-quick-add"` on this surface's PromptChipsRow.
@@ -72,8 +71,7 @@ describe('WorksCreateComposer chip seeding', () => {
 
         clickChip(container, 'directory');
 
-        // The `e.g. "…"` wrapper is stripped — what lands in the box is a
-        // prompt the user can send as-is.
+        // The bare sentence without the `e.g. "…"` around it, so the user can send it as it is.
         expect(getTextarea(container).value).toBe(DIRECTORY_SEED);
     });
 
@@ -301,5 +299,16 @@ describe('WorksCreateComposer never submits a kind that is switched off', () => 
         const href = routerPushMock.mock.calls[0][0] as string;
         expect(href).toContain('kind=landing-page');
         expect(href).not.toContain('kind=website');
+    });
+});
+
+describe('WorksCreateComposer and Projects', () => {
+    it('leads to the Project form only where the installation creates Projects', () => {
+        const { queryByText, rerender } = render(<WorksCreateComposer />);
+        expect(queryByText('dashboard.workCreation.project.open')).toBeNull();
+
+        rerender(<WorksCreateComposer projectWorksEnabled />);
+        const link = queryByText('dashboard.workCreation.project.open');
+        expect(link?.closest('a')).toHaveAttribute('href', '/works/new/project');
     });
 });

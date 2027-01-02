@@ -139,14 +139,17 @@ describe('the body', () => {
 
 describe('elapsed, unread, status source', () => {
     it('measures from when the state moved', () => {
-        expect(sessionElapsedSlot(session(), NOW)).toEqual({ key: 'workingFor', span: '4 min' });
+        expect(sessionElapsedSlot(session(), NOW, 'en')).toEqual({
+            key: 'workingFor',
+            span: '4 min',
+        });
         expect(
-            sessionElapsedSlot(session({ state: 'needs_you', attention: permission }), NOW),
+            sessionElapsedSlot(session({ state: 'needs_you', attention: permission }), NOW, 'en'),
         ).toEqual({
             key: 'waiting',
             span: '3 min',
         });
-        expect(sessionElapsedSlot(session({ state: 'done' }), NOW)?.key).toBe('doneAgo');
+        expect(sessionElapsedSlot(session({ state: 'done' }), NOW, 'en')?.key).toBe('doneAgo');
     });
 
     it('unread = raised and not acknowledged since', () => {

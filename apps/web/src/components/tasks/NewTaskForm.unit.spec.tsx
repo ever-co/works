@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { TaskAcceptanceCheck } from '@ever-works/contracts';
+import type { EditedAcceptanceCheck } from '@/lib/tasks/acceptance-checks-for-save.shared';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 /**
  * Review of #3164 — the New Task form:
@@ -11,12 +14,13 @@ import type { TaskAcceptanceCheck } from '@ever-works/contracts';
 
 const { editor, workSelectProps, push } = vi.hoisted(() => ({
     // What the stubbed checks editor hands the form when its "fill" button is clicked.
-    editor: { rows: [] as TaskAcceptanceCheck[] },
+    editor: { rows: [] as EditedAcceptanceCheck[] },
     workSelectProps: vi.fn(),
     push: vi.fn(),
 }));
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'de',
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
 }));
@@ -53,6 +57,7 @@ vi.mock('@/components/ui/select', () => ({
         </select>
     ),
 }));
+vi.mock('./TaskStepAgents', () => ({ TaskStepAgents: () => null }));
 vi.mock('./WorkSelect', () => ({
     WorkSelect: (props: { testId?: string; ownedOnly?: boolean }) => {
         workSelectProps(props);
@@ -61,7 +66,7 @@ vi.mock('./WorkSelect', () => ({
 }));
 vi.mock('./TaskExtraReposPicker', () => ({ TaskExtraReposPicker: () => null }));
 vi.mock('./ChecksEditor', () => ({
-    ChecksEditor: ({ onChange }: { onChange: (rows: TaskAcceptanceCheck[]) => void }) => (
+    ChecksEditor: ({ onChange }: { onChange: (rows: EditedAcceptanceCheck[]) => void }) => (
         <button type="button" data-testid="editor-fill" onClick={() => onChange(editor.rows)}>
             fill
         </button>
@@ -86,7 +91,7 @@ beforeEach(() => {
     createTask.mockResolvedValue({ id: 't-new' });
 });
 
-function createWithChecks(rows: TaskAcceptanceCheck[]) {
+function createWithChecks(rows: EditedAcceptanceCheck[]) {
     editor.rows = rows;
     render(<NewTaskForm createTask={createTask} />);
     fireEvent.change(screen.getByPlaceholderText('namePlaceholder'), {
@@ -131,5 +136,65 @@ describe('NewTaskForm — acceptance-check limits', () => {
         expect(createTask.mock.calls[0]![0].acceptanceChecks).toHaveLength(20);
         expect(push).toHaveBeenCalled();
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+});
+
+describe('NewTaskForm — the timeout of a check', () => {
+    it('asks for a whole number instead of dropping "1,5", and creates nothing', async () => {
+        createWithChecks([row(1), { ...row(2), timeoutSec: new UnreadableNumber('1,5') }]);
+        const alert = await screen.findByRole('alert');
+        expect(alert).toHaveTextContent('wholeNumbersNeeded:{"fields":"timeout"}');
+        expect(createTask).not.toHaveBeenCalled();
+    });
+});
+
+describe('NewTaskForm — the estimate', () => {
+    function createWithEstimate(typed: string) {
+        render(<NewTaskForm createTask={createTask} />);
+        fireEvent.change(screen.getByPlaceholderText('namePlaceholder'), {
+            target: { value: 'Ship the release' },
+        });
+        fireEvent.change(screen.getByTestId('new-task-estimate'), { target: { value: typed } });
+        fireEvent.click(screen.getByRole('button', { name: 'create' }));
+    }
+
+    it.each([
+        ['1.000', 1000],
+        ['', undefined],
+    ])('creates the Task for "%s" on a German page with %s', async (typed, estimateMinutes) => {
+        createWithEstimate(typed);
+        await waitFor(() => expect(createTask).toHaveBeenCalledTimes(1));
+        expect(createTask.mock.calls[0]![0].estimateMinutes).toBe(estimateMinutes);
+    });
+
+    it('creates nothing for "1,5"', async () => {
+        createWithEstimate('1,5');
+        expect(await screen.findByRole('alert')).toHaveTextContent('errorEstimate');
+        expect(createTask).not.toHaveBeenCalled();
+    });
+});
+
+describe('NewTaskForm — a refused create', () => {
+    it("shows the form's own text when a production build hides the reason", async () => {
+        createTask.mockRejectedValueOnce(hiddenServerError());
+        createWithChecks([row(1)]);
+        const alert = await screen.findByRole('alert');
+        expect(alert.textContent).toBe('createError');
+        expect(push).not.toHaveBeenCalled();
+    });
+
+    it('shows a real reason as it is', async () => {
+        createTask.mockRejectedValueOnce(new Error('Task title is too long'));
+        createWithChecks([row(1)]);
+        const alert = await screen.findByRole('alert');
+        expect(alert.textContent).toBe('Task title is too long');
+    });
+});
+
+describe('NewTaskForm: the planning fields', () => {
+    it('gives each field the width a date needs, and wraps when there is no room', () => {
+        render(<NewTaskForm createTask={createTask} />);
+        const fields = screen.getByTestId('new-task-due').parentElement?.parentElement;
+        expect(fields).toHaveClass('grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))]');
     });
 });

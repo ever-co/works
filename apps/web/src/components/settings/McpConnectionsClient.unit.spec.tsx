@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { createMcpConnectionAction, listMcpConnectionsAction } from '@/app/actions/mcp-connections';
+import { toast } from 'sonner';
+import {
+    createMcpConnectionAction,
+    deleteMcpConnectionAction,
+    listMcpConnectionsAction,
+} from '@/app/actions/mcp-connections';
 import type { McpConnection } from '@/lib/api/mcp-connections';
 import { McpConnectionsClient } from './McpConnectionsClient';
 
@@ -14,6 +19,7 @@ import { McpConnectionsClient } from './McpConnectionsClient';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${Object.values(values).join(',')}` : key,
+    useLocale: () => 'en',
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
@@ -76,6 +82,72 @@ describe('research provider setup', () => {
             );
         },
     );
+});
+
+describe('a connection that could not be added', () => {
+    function fillInAndSave() {
+        render(<McpConnectionsClient initial={[]} />);
+        fireEvent.click(screen.getByRole('button', { name: 'addConnection' }));
+        fireEvent.change(screen.getByLabelText('form.provider'), {
+            target: { value: 'ever-pinler' },
+        });
+        fireEvent.change(screen.getByLabelText('form.url'), {
+            target: { value: 'https://research.example/mcp' },
+        });
+        fireEvent.change(screen.getByLabelText('form.accessToken'), {
+            target: { value: 'account-test' },
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'form.save' }));
+    }
+
+    function addAndFail(error: Error) {
+        vi.mocked(createMcpConnectionAction).mockRejectedValueOnce(error);
+        fillInAndSave();
+    }
+
+    it('says what to check when a production build hid the reason', async () => {
+        addAndFail(
+            new Error('An error occurred in the Server Components render. The message is hidden.'),
+        );
+        expect(await screen.findByText('addFailed')).toBeInTheDocument();
+    });
+
+    it('keeps a reason that can be read', async () => {
+        addAndFail(new Error('This address is not allowed.'));
+        expect(await screen.findByText('This address is not allowed.')).toBeInTheDocument();
+    });
+
+    it('lists an added connection even when the list could not be read again', async () => {
+        vi.mocked(createMcpConnectionAction).mockResolvedValueOnce(connection());
+        vi.mocked(listMcpConnectionsAction).mockRejectedValueOnce(new Error('Failed to fetch'));
+        fillInAndSave();
+        expect(await screen.findByText('docs')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'addConnection' }));
+        expect(screen.queryByText('addFailed')).not.toBeInTheDocument();
+    });
+});
+
+describe('a connection whose change got no answer', () => {
+    it('stays in the list, with the reason', async () => {
+        const failed = vi.spyOn(toast, 'error');
+        vi.mocked(deleteMcpConnectionAction).mockRejectedValueOnce(new Error('Failed to fetch'));
+        render(<McpConnectionsClient initial={[connection()]} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'delete' }));
+
+        await waitFor(() => expect(failed).toHaveBeenCalledWith('noAnswerToChange'));
+        expect(screen.getByText('docs')).toBeInTheDocument();
+    });
+
+    it('leaves the list once it is deleted, even when the list could not be read again', async () => {
+        vi.mocked(deleteMcpConnectionAction).mockResolvedValueOnce({ deleted: true });
+        vi.mocked(listMcpConnectionsAction).mockRejectedValueOnce(new Error('Failed to fetch'));
+        render(<McpConnectionsClient initial={[connection()]} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'delete' }));
+
+        await waitFor(() => expect(screen.queryByText('docs')).not.toBeInTheDocument());
+    });
 });
 
 describe('McpConnectionsClient — health', () => {
@@ -204,5 +276,14 @@ describe('McpConnectionsClient — health', () => {
         expect(screen.getByTestId('mcp-connections-attention-banner')).toHaveTextContent(
             'banner.needsAttention:1',
         );
+    });
+});
+
+describe('McpConnectionsClient: the head on a phone', () => {
+    it('moves the button under the text instead of squeezing the text', () => {
+        render(<McpConnectionsClient initial={[]} />);
+        const text = screen.getByRole('heading', { level: 2, name: 'title' }).parentElement;
+        expect(text).toHaveClass('min-w-0', 'flex-1', 'basis-60');
+        expect(text?.parentElement).toHaveClass('flex-wrap');
     });
 });

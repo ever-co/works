@@ -13,6 +13,7 @@ import {
     FolderGit2,
     Bot,
     Boxes,
+    BrainCircuit,
     Cpu,
     Plug,
     Package,
@@ -27,12 +28,16 @@ import {
     LayoutGrid,
     Globe,
     Webhook,
+    ShieldCheck,
+    Share2,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import type { SettingsMenuResponse, SettingsMenuCategory } from '@/lib/api/plugins';
 import { ROUTES } from '@/lib/constants';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { getCategoryIcon } from '@/lib/utils/plugin-category-icons';
+import { pluginCategoryName } from '@/components/settings/plugin-category-name';
 
 interface SettingsLayoutClientProps {
     children: React.ReactNode;
@@ -96,7 +101,7 @@ export const SETTINGS_GROUPS: ReadonlyArray<{ id: SettingsGroupId; tabs: readonl
             'data',
         ],
     },
-    { id: 'organization', tabs: ['organization', 'billing', 'usage'] },
+    { id: 'organization', tabs: ['organization', 'sharing', 'billing', 'usage'] },
     {
         id: 'product',
         tabs: [
@@ -108,6 +113,7 @@ export const SETTINGS_GROUPS: ReadonlyArray<{ id: SettingsGroupId; tabs: readonl
             'environments',
             'connections',
             'agent-plugins',
+            'models',
             'digest',
             'ever-platform',
         ],
@@ -142,7 +148,7 @@ export function SettingsLayoutClient({
     // Default true: the tab is hidden only when the API answered 404.
     everPlatformEnabled = true,
 }: SettingsLayoutClientProps) {
-    const pathname = usePathname();
+    const pathname = withoutWorkspacePrefix(usePathname());
     const t = useTranslations('dashboard.settings');
 
     const baseSettingsPath = '/settings';
@@ -166,6 +172,12 @@ export function SettingsLayoutClient({
                     label: t('tabs.organization'),
                     icon: Building2,
                     href: `${baseSettingsPath}/organization`,
+                },
+                {
+                    id: 'sharing',
+                    label: t('tabs.sharing'),
+                    icon: Share2,
+                    href: ROUTES.DASHBOARD_SETTINGS_SHARING,
                 },
                 {
                     id: 'security',
@@ -244,6 +256,13 @@ export function SettingsLayoutClient({
                     label: t('tabs.agentPlugins'),
                     icon: Package,
                     href: `${baseSettingsPath}/agent-plugins`,
+                },
+                // Models (AW-16): the workspace's accounts per AI provider.
+                {
+                    id: 'models',
+                    label: t('tabs.models'),
+                    icon: BrainCircuit,
+                    href: ROUTES.DASHBOARD_SETTINGS_MODELS,
                 },
                 // Digest briefings — the personal cadence AND the org-scoped
                 // one live on one page, since they are two records of the
@@ -346,6 +365,17 @@ export function SettingsLayoutClient({
         [t, fleetEnabled, appLauncherEnabled, everPlatformEnabled],
     );
 
+    // What agents may do on their own: right above the Danger Zone, at the bottom.
+    const safetyTab: StaticTab = useMemo(
+        () => ({
+            id: 'safety',
+            label: t('tabs.safety'),
+            icon: ShieldCheck,
+            href: ROUTES.DASHBOARD_SETTINGS_SAFETY,
+        }),
+        [t],
+    );
+
     // Danger zone tab (always at bottom)
     const dangerTab: StaticTab = useMemo(
         () => ({
@@ -376,7 +406,7 @@ export function SettingsLayoutClient({
                 key={tab.id}
                 href={tab.href}
                 className={cn(
-                    'w-full flex items-center gap-3 px-4 text-sm py-2 rounded-lg text-left transition-colors',
+                    'w-full flex items-center gap-3 px-4 text-sm py-2 rounded-lg text-start transition-colors',
                     isActive(tab.href)
                         ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark font-medium'
                         : 'text-text-muted dark:text-text-muted-dark hover:bg-surface dark:hover:bg-surface-dark hover:text-text dark:hover:text-text-dark',
@@ -398,14 +428,16 @@ export function SettingsLayoutClient({
                 key={category.category}
                 href={categoryHref}
                 className={cn(
-                    'w-full flex items-center gap-3 px-4 text-sm py-2 rounded-lg text-left transition-colors',
+                    'w-full flex items-center gap-3 px-4 text-sm py-2 rounded-lg text-start transition-colors',
                     isCategoryActive(category)
                         ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark font-medium'
                         : 'text-text-muted dark:text-text-muted-dark hover:bg-surface dark:hover:bg-surface-dark hover:text-text dark:hover:text-text-dark',
                 )}
             >
                 <Icon className="w-4 h-4" />
-                <span className="flex-1">{category.label}</span>
+                <span className="flex-1">
+                    {pluginCategoryName(category.category, t, category.label)}
+                </span>
                 {hasUnconfigured && (
                     <span
                         className="w-2 h-2 rounded-full bg-warning"
@@ -464,13 +496,16 @@ export function SettingsLayoutClient({
                             </div>
                         )}
 
-                        {/* Danger zone at bottom */}
-                        <div className="pt-4">{renderStaticTab(dangerTab)}</div>
+                        {/* Safety and the danger zone at bottom */}
+                        <div className="space-y-1 pt-4">
+                            {renderStaticTab(safetyTab)}
+                            {renderStaticTab(dangerTab)}
+                        </div>
                     </nav>
                 </div>
 
                 {/* Content Area */}
-                <div className="flex-1 rounded-lg border border-border dark:border-border-dark">
+                <div className="min-w-0 flex-1 rounded-lg border border-border dark:border-border-dark">
                     <div className="p-6">{children}</div>
                 </div>
             </div>

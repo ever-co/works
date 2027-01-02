@@ -1,12 +1,13 @@
 'use client';
 
-import { CalendarClock, Check, CircleAlert, PauseCircle } from 'lucide-react';
+import { CalendarClock, Check, CircleAlert, CircleSlash, PauseCircle } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { HomeScheduleKind, HomeScheduleRow, HomeToday } from '@ever-works/contracts';
-import { HomeBlockShell } from '@/components/home/HomeBlockShell';
+import { HomeBlockShell, type HomeBlockState } from '@/components/home/HomeBlockShell';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import type { SoonRunItem } from './dashboard-signals.types';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 /**
  * Dashboard blocks (spec §4.4, change 4) — the Soon block. The next 3
@@ -41,6 +42,8 @@ interface SoonSectionProps {
     today?: HomeToday | null;
     /** The Today panel's schedule read failed; renders its error card. */
     failed?: boolean;
+    /** The Today panel was not read yet; renders its skeleton. */
+    loading?: boolean;
     /** The timezone the day was computed in; times render on that wall clock. */
     timeZone?: string;
     onRetry?: () => void;
@@ -51,14 +54,16 @@ export function SoonSection({
     total = 0,
     today,
     failed = false,
+    loading = false,
     timeZone,
     onRetry,
 }: SoonSectionProps) {
-    if (today !== undefined || failed) {
+    if (today !== undefined || failed || loading) {
         return (
             <SoonToday
                 today={today ?? null}
                 failed={failed}
+                loading={loading}
                 timeZone={timeZone}
                 onRetry={onRetry}
             />
@@ -129,7 +134,10 @@ function SoonUpcoming({ items, total }: { items: SoonRunItem[]; total: number })
                                 className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-card-hover dark:hover:bg-white/3 transition-colors no-underline"
                             >
                                 <div className="min-w-0 flex-1 flex items-center gap-2.5">
-                                    <span className="text-xs text-text dark:text-text-dark truncate">
+                                    <span
+                                        dir="auto"
+                                        className="text-xs text-text dark:text-text-dark truncate"
+                                    >
                                         {run.title}
                                     </span>
                                     <span
@@ -168,32 +176,38 @@ const TODAY_KIND_KEY: Record<HomeScheduleKind, string> = {
     app_upstream_sync: 'appUpstreamSync',
 };
 
+function todayState(today: HomeToday | null, failed: boolean, loading: boolean): HomeBlockState {
+    if (loading) return 'loading';
+    if (failed || !today) return 'failed';
+    const nothingToday = today.ran.length === 0 && today.dueTotal === 0;
+    if (nothingToday) return 'empty';
+    return 'ready';
+}
+
 /**
  * Home (AW-19) — the Today panel: the rows that already fired today, dimmed
- * with a tick, above a rule; then the rows still due before the end of the
- * local day, soonest first, with a link to the full schedules view when more
- * are due than the panel previews.
+ * with a tick (or a mark and a word when the run did not do its work), above a
+ * rule; then the rows still due before the end of the local day, soonest
+ * first, with a link to the full schedules view when more are due than the
+ * panel previews.
  */
 function SoonToday({
     today,
     failed,
+    loading,
     timeZone,
     onRetry,
 }: {
     today: HomeToday | null;
     failed: boolean;
+    loading: boolean;
     timeZone?: string;
     onRetry?: () => void;
 }) {
     const t = useTranslations('dashboard.soon');
     const tBlock = useTranslations('dashboard.home.block');
     const remaining = today ? Math.max(0, today.dueTotal - today.due.length) : 0;
-    const state =
-        failed || !today
-            ? 'failed'
-            : today.ran.length === 0 && today.dueTotal === 0
-              ? 'empty'
-              : 'ready';
+    const state = todayState(today, failed, loading);
 
     return (
         <HomeBlockShell
@@ -210,7 +224,7 @@ function SoonToday({
                         className="font-medium text-primary hover:underline"
                         data-testid="dashboard-soon-today-more"
                     >
-                        {t('more', { n: remaining })} →
+                        {t('more', { n: remaining })} <TextArrow />
                     </Link>
                 ) : null
             }
@@ -221,7 +235,7 @@ function SoonToday({
                         href={SCHEDULES_ACTIVITY_HREF}
                         className="font-medium text-primary hover:underline"
                     >
-                        {t('emptyAction')} →
+                        {t('emptyAction')} <TextArrow />
                     </Link>
                 </p>
             }
@@ -255,6 +269,32 @@ function SoonToday({
     );
 }
 
+type HomeRunOutcome = NonNullable<HomeScheduleRow['outcome']>;
+
+const QUIET_OUTCOME_CLASS =
+    'bg-surface-secondary text-text-secondary dark:bg-white/6 dark:text-text-secondary-dark';
+
+const OUTCOME_CLASS: Record<HomeRunOutcome, string> = {
+    failed: 'bg-danger/10 text-danger',
+    skipped: QUIET_OUTCOME_CLASS,
+    cancelled: QUIET_OUTCOME_CLASS,
+};
+
+function RanIcon({ outcome }: { outcome?: HomeRunOutcome }) {
+    if (outcome === 'failed') {
+        return <CircleAlert aria-hidden="true" className="h-3.5 w-3.5 text-danger" />;
+    }
+    if (outcome) {
+        return (
+            <CircleSlash
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-text-muted dark:text-text-muted-dark"
+            />
+        );
+    }
+    return <Check aria-hidden="true" className="h-3.5 w-3.5 text-success" />;
+}
+
 function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }) {
     const t = useTranslations('dashboard.soon');
     // The kind key is chosen at runtime from a closed map, so relax the
@@ -276,18 +316,25 @@ function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }
         }
     }
     const ran = row.state === 'ran';
+    const outcomeLabel: Record<HomeRunOutcome, string> = {
+        failed: t('outcomeFailed'),
+        skipped: t('outcomeSkipped'),
+        cancelled: t('outcomeCancelled'),
+    };
+    const happened = ran && row.outcome !== 'skipped';
+    const statusSaysIt = row.status === 'error' && row.outcome === 'failed';
 
     return (
         <li data-testid="dashboard-soon-today-row" data-state={row.state} data-kind={row.kind}>
             <Link
                 href={row.href}
-                className="flex items-center gap-2 rounded-md px-1 py-1 text-sm no-underline hover:bg-card-hover dark:hover:bg-white/3"
+                className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 rounded-md px-1 py-1 text-sm no-underline hover:bg-card-hover dark:hover:bg-white/3"
             >
                 <span className="flex w-4 shrink-0 justify-center">
-                    {ran ? <Check aria-hidden="true" className="h-3.5 w-3.5 text-success" /> : null}
+                    {ran ? <RanIcon outcome={row.outcome} /> : null}
                 </span>
                 <span className="w-12 shrink-0 tabular-nums text-text-secondary dark:text-text-secondary-dark">
-                    {ran ? (
+                    {happened ? (
                         <>
                             <span className="sr-only">{t('ranAt', { time })}</span>
                             <span aria-hidden="true">{time}</span>
@@ -296,7 +343,10 @@ function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }
                         time
                     )}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-text dark:text-text-dark">
+                <span
+                    dir="auto"
+                    className="min-w-0 grow basis-24 truncate text-text dark:text-text-dark"
+                >
                     {row.name}
                 </span>
                 {row.status !== 'active' ? (
@@ -314,6 +364,17 @@ function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }
                             <PauseCircle aria-hidden="true" className="h-3 w-3" />
                         )}
                         {row.status === 'error' ? t('statusError') : t('statusPaused')}
+                    </span>
+                ) : null}
+                {row.outcome && !statusSaysIt ? (
+                    <span
+                        data-testid="dashboard-soon-today-outcome"
+                        className={cn(
+                            'shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-medium',
+                            OUTCOME_CLASS[row.outcome],
+                        )}
+                    >
+                        {outcomeLabel[row.outcome]}
                     </span>
                 ) : null}
                 <span className="shrink-0 rounded-md bg-surface-secondary px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-text-secondary dark:bg-white/6 dark:text-text-secondary-dark">

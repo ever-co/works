@@ -3,16 +3,20 @@
 import { useMemo, useState } from 'react';
 import { Check, Loader2, ShieldAlert, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { HELD_TOOL_CALL_PROPOSAL_KIND } from '@ever-works/contracts';
 import { toast } from 'sonner';
 import type { AgentActionProposal, AgentActionRiskFlag } from '@/lib/api/agent-approvals';
 import {
     approveAllProposalsAction,
+    approveHeldActionAction,
     approveProposalAction,
     rejectProposalAction,
 } from '@/app/actions/dashboard/agent-approvals';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { FleetActionDecisionCard } from './FleetActionDecisionCard';
+import { HeldActionCard, useHeldActionApproveLabel } from './HeldActionCard';
+import { isHeldActionOver, isHeldActionProposal } from './held-action.shared';
 import { FLEET_TOOL_CALL_KIND, isFleetActionDecisionPayload } from './fleet-action-decision.shared';
 
 interface ApprovalsQueueProps {
@@ -38,6 +42,8 @@ const INDIVIDUAL_OTHER_KINDS: ReadonlySet<string> = new Set([
 function requiresIndividualDecision(p: AgentActionProposal): boolean {
     if (p.actionType === 'merge_pull_request') return true;
     if (p.actionType === 'send_message' && p.payload?.kind === 'email-draft') return true;
+    // AW-24 — approving a stopped action sends or publishes it.
+    if (p.payload?.kind === HELD_TOOL_CALL_PROPOSAL_KIND) return true;
     return p.actionType === 'other' && INDIVIDUAL_OTHER_KINDS.has(String(p.payload?.kind ?? ''));
 }
 
@@ -50,6 +56,7 @@ function ProposalDetail({
     t: ReturnType<typeof useTranslations>;
 }) {
     const payload = proposal.payload ?? {};
+    if (isHeldActionProposal(proposal)) return <HeldActionCard proposal={proposal} />;
     if (proposal.actionType !== 'other') return null;
     // FL-19 P2 / FL-09 — an Agent's act on a computer waiting for a person (spec §5.2).
     if (isFleetActionDecisionPayload(payload))
@@ -66,6 +73,7 @@ function ProposalDetail({
                 </summary>
                 {/* Rendered as text, never as markup: the body is model-written. */}
                 <pre
+                    dir="auto"
                     data-testid={`approval-body-${proposal.id}`}
                     className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-md border border-border/60 dark:border-border-dark/60 bg-surface-secondary dark:bg-white/5 p-3 font-mono text-xs text-text dark:text-text-dark"
                 >
@@ -84,6 +92,7 @@ function ProposalDetail({
                 <p>{t('proposal.escalation', { id: String(payload.escalationId ?? '') })}</p>
                 {note ? (
                     <pre
+                        dir="auto"
                         data-testid={`approval-body-${proposal.id}`}
                         className="mt-1 whitespace-pre-wrap break-words rounded-md border border-border/60 dark:border-border-dark/60 p-2 font-mono"
                     >
@@ -109,6 +118,7 @@ const RISK_FLAG_CLASSES: Record<AgentActionRiskFlag, string> = {
 
 export function ApprovalsQueue({ initialApprovals }: ApprovalsQueueProps) {
     const t = useTranslations('dashboard.approvals');
+    const heldApproveLabel = useHeldActionApproveLabel();
     const [proposals, setProposals] = useState(initialApprovals);
     // Explicit per-row submitting state (not useTransition) so each row's
     // buttons disable independently while its decision is in flight.
@@ -156,10 +166,29 @@ export function ApprovalsQueue({ initialApprovals }: ApprovalsQueueProps) {
 
     const removeRow = (id: string) => setProposals((prev) => prev.filter((p) => p.id !== id));
 
+    const approveLabelOf = (p: AgentActionProposal): string => {
+        if (isHeldActionProposal(p)) return heldApproveLabel(p);
+        return t('actions.approve');
+    };
+
+    const markChanged = (id: string, staleReason: string) =>
+        setProposals((prev) => prev.map((p) => (p.id === id ? { ...p, staleReason } : p)));
+
     const handleApprove = async (id: string) => {
         if (submittingActions[id] || isApprovingAll) return;
         setSubmitting(id, 'approve');
         try {
+            const row = proposals.find((p) => p.id === id);
+            if (row && isHeldActionProposal(row)) {
+                const approval = await approveHeldActionAction(id, row.staleReason);
+                if (!approval.ok) {
+                    markChanged(id, approval.staleReason);
+                    return;
+                }
+                removeRow(id);
+                toast.success(t('held.approved'));
+                return;
+            }
             await approveProposalAction(id);
             removeRow(id);
             toast.success(t('toast.approved'));
@@ -311,7 +340,7 @@ export function ApprovalsQueue({ initialApprovals }: ApprovalsQueueProps) {
                                         type="button"
                                         size="sm"
                                         onClick={() => handleApprove(p.id)}
-                                        disabled={busy}
+                                        disabled={busy || isHeldActionOver(p)}
                                         data-testid={`approval-approve-${p.id}`}
                                         className="gap-1.5"
                                     >
@@ -320,7 +349,7 @@ export function ApprovalsQueue({ initialApprovals }: ApprovalsQueueProps) {
                                         ) : (
                                             <Check className="w-3.5 h-3.5" />
                                         )}
-                                        {t('actions.approve')}
+                                        {approveLabelOf(p)}
                                     </Button>
                                 </div>
                             </div>

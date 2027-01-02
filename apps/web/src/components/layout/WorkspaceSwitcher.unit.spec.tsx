@@ -282,6 +282,25 @@ describe('WorkspaceSwitcher — EW-660 Phase 8', () => {
         }
     });
 
+    it('reads the name of an Organization from its own side, in the trigger and in the list', () => {
+        pathnameMock.mockReturnValue('/org/balcony-gardens/dashboard');
+        const org = makeOrg({ displayName: 'حدائق الشرفات', slug: 'balcony-gardens' });
+        __seedOrganizationsStoreForTests({
+            data: [org],
+            isLoading: false,
+            error: null,
+        });
+
+        render(<WorkspaceSwitcher />);
+        fireEvent.click(screen.getByRole('button', { name: /حدائق الشرفات/ }));
+
+        const names = screen.getAllByText('حدائق الشرفات');
+        expect(names).toHaveLength(2);
+        for (const name of names) {
+            expect(name).toHaveAttribute('dir', 'rtl');
+        }
+    });
+
     it('uses the org slug as the trigger label when displayName is null', () => {
         pathnameMock.mockReturnValue('/org/fallback-org/dashboard');
         const org = makeOrg({ displayName: null, slug: 'fallback-org' });

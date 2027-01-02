@@ -5,7 +5,14 @@ jest.mock('../generators/data-generator/data-repository', () => ({
 }));
 
 import { DataSource } from 'typeorm';
+import type { AccountImportSkipCounter } from './account-import-skips';
 import { AccountImportService } from './account-import.service';
+import {
+    agentRow,
+    makeTailImporter,
+    skillRow,
+    taskRow,
+} from './__tests__/agents-skills-tasks.fixture';
 import { ENTITIES } from '../database/_entities-inventory';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { WorkPluginEntity } from '../plugins/entities/work-plugin.entity';
@@ -42,10 +49,18 @@ describe('AccountImportService', () => {
             writeCategories: jest.fn().mockResolvedValue(undefined),
             writeTags: jest.fn().mockResolvedValue(undefined),
             writeCollections: jest.fn().mockResolvedValue(undefined),
+            createItemDir: jest.fn().mockResolvedValue(undefined),
             writeItem: jest.fn().mockResolvedValue(undefined),
             writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
             writeComparison: jest.fn().mockResolvedValue(undefined),
             writeComparisonMarkdown: jest.fn().mockResolvedValue(undefined),
+            getConfigFile: jest.fn().mockReturnValue('.works/works.yml'),
+            getMarkdownTemplateFiles: jest
+                .fn()
+                .mockReturnValue(['markdown/header.md', 'markdown/footer.md']),
+            getListFile: jest.fn((list: string) => `${list}.yml`),
+            getItemFolder: jest.fn((slug: string) => `data/${slug}`),
+            getComparisonFolder: jest.fn((slug: string) => `comparisons/${slug}`),
             ...overrides,
         };
     }
@@ -61,7 +76,12 @@ describe('AccountImportService', () => {
     }
 
     function makeService(
-        overrides: { workPluginRepository?: unknown; pluginRegistry?: unknown } = {},
+        overrides: {
+            workPluginRepository?: unknown;
+            pluginRegistry?: unknown;
+            agentsSkillsTasksImport?: unknown;
+            importSkipCounter?: Pick<AccountImportSkipCounter, 'countSkippedOnImport'>;
+        } = {},
     ) {
         const queryRunner = makeQueryRunner();
         const dataSource = {
@@ -78,6 +98,9 @@ describe('AccountImportService', () => {
         const workRepository = {
             findByUser: jest.fn().mockResolvedValue([]),
             findByOwnerAndSlug: jest.fn().mockResolvedValue(null),
+            findAllByUserAndSlug: jest.fn().mockResolvedValue([]),
+            findMovedByImport: jest.fn().mockResolvedValue([]),
+            findImportedFromOwner: jest.fn().mockResolvedValue(null),
             existsByUserAndSlug: jest.fn().mockResolvedValue(false),
             create: jest.fn(),
             update: jest.fn(),
@@ -111,6 +134,10 @@ describe('AccountImportService', () => {
             getStatus: jest.fn().mockResolvedValue([]),
             commit: jest.fn().mockResolvedValue(undefined),
             push: jest.fn().mockResolvedValue(undefined),
+            // The checkout holds no commit its remote lacks unless a case says otherwise.
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
+            resolveRef: jest.fn().mockResolvedValue('tip-of-main'),
+            resetBranchTo: jest.fn().mockResolvedValue(undefined),
         };
         // Every plugin is registered, loaded and NOT supplementary unless a case says
         // otherwise (C-1), so the cases below keep restoring their capabilities.
@@ -135,6 +162,8 @@ describe('AccountImportService', () => {
             scheduleRepository as any,
             gitFacade as any,
             (overrides.pluginRegistry ?? pluginRegistry) as any,
+            overrides.agentsSkillsTasksImport as any,
+            overrides.importSkipCounter as AccountImportSkipCounter | undefined,
         );
         if (overrides.workPluginRepository) {
             // A real repository: assert what is ACTIVE afterwards, not an argument list.
@@ -213,12 +242,106 @@ describe('AccountImportService', () => {
 
         it('rejects unsupported version with a versioned error message', async () => {
             const { service } = makeService();
-            const result = await service.previewImport('user-1', { version: 2 } as any);
+            const result = await service.previewImport('user-1', { version: 99 } as any);
             expect(result.valid).toBe(false);
             expect(result.errors).toEqual([
-                'Unsupported export version: 2. Only version 1 is supported.',
+                'Unsupported export version: 99. Only versions 1 and 2 are supported.',
             ]);
+            expect(result.version).toBe(99);
+        });
+
+        it('accepts a version 2 export, the one written when it carries agents or skills', async () => {
+            const { service, mocks } = makeService();
+            mocks.workRepository.findByUser.mockResolvedValue([]);
+            const payload = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            payload.data.agents = [];
+            payload.data.skills = [];
+
+            const result = await service.previewImport('user-1', payload);
+
+            expect(result.valid).toBe(true);
+            expect(result.errors).toEqual([]);
             expect(result.version).toBe(2);
+            expect(result.workCount).toBe(1);
+        });
+
+        it('counts the Agents, Skills and Tasks a version 2 file restores', async () => {
+            const { service, mocks } = makeService();
+            mocks.workRepository.findByUser.mockResolvedValue([]);
+            const payload = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            payload.data.agents = [agentRow('ceo'), agentRow('devops')];
+            payload.data.skills = [skillRow('release-notes')];
+
+            const result = await service.previewImport('user-1', payload);
+
+            expect(result.valid).toBe(true);
+            expect(result).toMatchObject({ agentCount: 2, skillCount: 1, taskCount: 0 });
+        });
+
+        it('says how many of the Agents and Skills the import will skip', async () => {
+            const countSkippedOnImport = jest.fn().mockResolvedValue({ agents: 1, skills: 2 });
+            const { service, mocks } = makeService({ importSkipCounter: { countSkippedOnImport } });
+            mocks.workRepository.findByUser.mockResolvedValue([]);
+            const payload = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            payload.data.agents = [agentRow('ceo'), agentRow('devops')];
+            payload.data.skills = [skillRow('release-notes')];
+
+            const result = await service.previewImport('user-1', payload);
+
+            expect(result).toMatchObject({ agentCount: 2, agentsSkipped: 1, skillsSkipped: 2 });
+            expect(countSkippedOnImport).toHaveBeenCalledWith(
+                'user-1',
+                expect.objectContaining({ agents: payload.data.agents }),
+            );
+        });
+
+        it('keeps the preview without the skipped counts when counting them fails', async () => {
+            const countSkippedOnImport = jest.fn().mockRejectedValue(new Error('database gone'));
+            const { service, mocks } = makeService({ importSkipCounter: { countSkippedOnImport } });
+            mocks.workRepository.findByUser.mockResolvedValue([]);
+            const payload = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            payload.data.agents = [agentRow('ceo')];
+
+            const result = await service.previewImport('user-1', payload);
+
+            expect(result.valid).toBe(true);
+            expect(result.agentCount).toBe(1);
+            expect(result).not.toHaveProperty('agentsSkipped');
+            expect(result).not.toHaveProperty('skillsSkipped');
+        });
+
+        it('adds no Agents, Skills or Tasks count to a preview whose file restores none', async () => {
+            const { service, mocks } = makeService();
+            mocks.workRepository.findByUser.mockResolvedValue([]);
+            const v1 = makePayload([makeWork({ slug: 'a' })]);
+            const emptyV2 = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            emptyV2.data.agents = [];
+            emptyV2.data.tasks = [];
+
+            for (const payload of [v1, emptyV2]) {
+                const result = await service.previewImport('user-1', payload);
+                expect(result.valid).toBe(true);
+                expect(result).not.toHaveProperty('agentCount');
+                expect(result).not.toHaveProperty('skillCount');
+                expect(result).not.toHaveProperty('taskCount');
+                expect(result).not.toHaveProperty('agentsSkipped');
+                expect(result).not.toHaveProperty('skillsSkipped');
+            }
         });
 
         it('reports version=0 in the envelope when payload.version is missing', async () => {
@@ -268,10 +391,12 @@ describe('AccountImportService', () => {
 
         it('detects per-slug conflicts and emits {slug, existingName, incomingName}', async () => {
             const { service, mocks } = makeService();
-            mocks.workRepository.findByUser.mockResolvedValue([
-                { slug: 'a', name: 'Existing A' },
-                { slug: 'c', name: 'Existing C' },
-            ]);
+            const existing = [
+                { slug: 'a', name: 'Existing A', owner: 'octocat' },
+                { slug: 'c', name: 'Existing C', owner: 'octocat' },
+            ];
+            mocks.workRepository.findByUser.mockResolvedValue(existing);
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(existing[0]);
 
             const payload = makePayload([
                 makeWork({ slug: 'a', name: 'Incoming A' }),
@@ -468,6 +593,220 @@ describe('AccountImportService', () => {
 
             const result = await service.applyImport('user-1', makePayload([], []), []);
             expect(result.errors[0]).toBe('Transaction failed: plain-string');
+        });
+    });
+
+    describe('applyImport — the Agents, Skills and Tasks of a version 2 file', () => {
+        const TAIL_RESULT_KEYS = [
+            'agentsImported',
+            'agentsSkipped',
+            'skillsImported',
+            'skillsSkipped',
+            'tasksImported',
+            'tasksSkipped',
+        ];
+
+        function v2Payload(tail: Record<string, unknown>): AccountExportPayload {
+            const payload = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            Object.assign(payload.data, tail);
+            return payload;
+        }
+
+        function makeServiceWithWork(agentsSkillsTasksImport: unknown) {
+            const made = makeService({ agentsSkillsTasksImport });
+            made.mocks.userRepository.findById.mockResolvedValue({
+                id: 'user-1',
+                username: 'octocat',
+            });
+            made.mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            made.mocks.workRepository.create.mockResolvedValue({ id: 'w-new', slug: 'a' });
+            return made;
+        }
+
+        it('creates the Agents, Skills and Tasks the file carries once its Works are committed', async () => {
+            const tail = makeTailImporter();
+            const { service, queryRunner } = makeServiceWithWork(tail.importer);
+
+            const result = await service.applyImport(
+                'user-1',
+                v2Payload({
+                    agents: [agentRow('ceo')],
+                    skills: [skillRow('release-notes')],
+                    tasks: [taskRow('T-4', 'Write the launch post')],
+                }),
+                [],
+            );
+
+            expect(result.success).toBe(true);
+            expect(result.worksCreated).toBe(1);
+            expect(tail.agentExport.importOne).toHaveBeenCalledWith(
+                'user-1',
+                expect.objectContaining({ identity: expect.objectContaining({ slug: 'ceo' }) }),
+                { onConflict: 'skip' },
+            );
+            expect(tail.skillsService.create).toHaveBeenCalledWith(
+                'user-1',
+                expect.objectContaining({ ownerType: 'tenant', slug: 'release-notes' }),
+            );
+            expect(tail.tasksService.create).toHaveBeenCalledWith(
+                'user-1',
+                expect.objectContaining({ title: 'Write the launch post' }),
+            );
+            expect(result).toMatchObject({
+                agentsImported: 1,
+                agentsSkipped: 0,
+                skillsImported: 1,
+                skillsSkipped: 0,
+                tasksImported: 1,
+                tasksSkipped: 0,
+            });
+            expect(result.warnings).toEqual([]);
+            const committedAt = queryRunner.commitTransaction.mock.invocationCallOrder[0];
+            const agentImportedAt = tail.agentExport.importOne.mock.invocationCallOrder[0];
+            expect(committedAt).toBeLessThan(agentImportedAt);
+        });
+
+        it('skips an Agent or a Skill whose slug the account already uses, and never overwrites or renames it', async () => {
+            const tail = makeTailImporter({ agents: ['ceo'], skills: ['release-notes'] });
+            const { service } = makeServiceWithWork(tail.importer);
+
+            const result = await service.applyImport(
+                'user-1',
+                v2Payload({
+                    agents: [agentRow('ceo'), agentRow('devops')],
+                    skills: [skillRow('release-notes')],
+                }),
+                [],
+            );
+
+            expect(result).toMatchObject({
+                agentsImported: 1,
+                agentsSkipped: 1,
+                skillsImported: 0,
+                skillsSkipped: 1,
+            });
+            expect(tail.overwritten).toEqual([]);
+            expect(tail.agentSlugs.has('ceo-2')).toBe(false);
+            expect(tail.skillsService.update).not.toHaveBeenCalled();
+            expect(result.warnings).toEqual([]);
+        });
+
+        it('lists each row it could not import as a warning and keeps the rest', async () => {
+            const tail = makeTailImporter();
+            tail.tasksService.create.mockRejectedValueOnce(new Error('title is required'));
+            const { service } = makeServiceWithWork(tail.importer);
+
+            const result = await service.applyImport(
+                'user-1',
+                v2Payload({ tasks: [taskRow('T-1', ''), taskRow('T-2', 'Plan the sprint')] }),
+                [],
+            );
+
+            expect(result.success).toBe(true);
+            expect(result.tasksImported).toBe(1);
+            expect(result.warnings).toEqual(['Task T-1: title is required']);
+            expect(result.errors).toEqual([]);
+        });
+
+        it('keeps the Works applied and reported when the replay itself fails', async () => {
+            const importer = { importTail: jest.fn().mockRejectedValue(new Error('db down')) };
+            const { service, queryRunner } = makeServiceWithWork(importer);
+
+            const result = await service.applyImport(
+                'user-1',
+                v2Payload({ agents: [agentRow('ceo')] }),
+                [],
+            );
+
+            expect(importer.importTail).toHaveBeenCalledTimes(1);
+            expect(result.success).toBe(true);
+            expect(result.worksCreated).toBe(1);
+            expect(result.errors).toEqual([]);
+            expect(result.warnings).toEqual([
+                'Importing the Agents, Skills and Tasks of this file stopped: db down',
+            ]);
+            expect(queryRunner.commitTransaction).toHaveBeenCalledTimes(1);
+            expect(queryRunner.rollbackTransaction).not.toHaveBeenCalled();
+        });
+
+        it('does not replay them when the Works transaction rolls back', async () => {
+            const importer = { importTail: jest.fn() };
+            const { service, queryRunner } = makeServiceWithWork(importer);
+            queryRunner.commitTransaction.mockRejectedValue(new Error('commit-fail'));
+
+            const result = await service.applyImport(
+                'user-1',
+                v2Payload({ agents: [agentRow('ceo')] }),
+                [],
+            );
+
+            expect(result.success).toBe(false);
+            expect(importer.importTail).not.toHaveBeenCalled();
+            for (const key of TAIL_RESULT_KEYS) {
+                expect(result).not.toHaveProperty(key);
+            }
+        });
+
+        it('leaves a version 1 import exactly as it was, even when the file lists Agents', async () => {
+            const importer = { importTail: jest.fn() };
+            const { service } = makeServiceWithWork(importer);
+            const payload = makePayload([makeWork({ slug: 'a' })]);
+            payload.data.agents = [agentRow('ceo')];
+
+            const result = await service.applyImport('user-1', payload, []);
+
+            expect(importer.importTail).not.toHaveBeenCalled();
+            expect(result.success).toBe(true);
+            expect(result.worksCreated).toBe(1);
+            expect(result.warnings).toEqual([]);
+            for (const key of TAIL_RESULT_KEYS) {
+                expect(result).not.toHaveProperty(key);
+            }
+        });
+
+        it('leaves a version 2 file with empty Agents, Skills and Tasks exactly as it was', async () => {
+            const importer = { importTail: jest.fn() };
+            const { service } = makeServiceWithWork(importer);
+
+            const result = await service.applyImport(
+                'user-1',
+                v2Payload({ agents: [], skills: [], tasks: [] }),
+                [],
+            );
+
+            expect(importer.importTail).not.toHaveBeenCalled();
+            expect(result.worksCreated).toBe(1);
+            expect(result.warnings).toEqual([]);
+            for (const key of TAIL_RESULT_KEYS) {
+                expect(result).not.toHaveProperty(key);
+            }
+        });
+
+        it('replays only the object entries of the sections that are lists', async () => {
+            const importer = {
+                importTail: jest.fn().mockResolvedValue({
+                    agents: { imported: 0, skipped: 0, errors: [] },
+                    skills: { imported: 1, skipped: 0, errors: [] },
+                    tasks: { imported: 0, skipped: 0, errors: [] },
+                }),
+            };
+            const { service } = makeServiceWithWork(importer);
+            const skill = skillRow('release-notes');
+
+            await service.applyImport(
+                'user-1',
+                v2Payload({ agents: 'ceo', skills: [null, 'x', [], skill] }),
+                [],
+            );
+
+            expect(importer.importTail).toHaveBeenCalledWith(
+                'user-1',
+                { agents: [], skills: [skill], tasks: [] },
+                expect.objectContaining({ importAgents: true, onConflictAgent: 'skip' }),
+            );
         });
     });
 
@@ -669,6 +1008,100 @@ describe('AccountImportService', () => {
             expect(payload.userId).toBe('user-1');
             expect(user.username).toBe('octocat');
             expect(result.worksCreated).toBe(1);
+        });
+
+        it('leaves out a new Work whose slug cannot name a repository and imports the rest', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            mocks.workRepository.create.mockResolvedValue({ id: 'w-new', slug: 'recipes' });
+
+            const result = await service.applyImport(
+                'user-1',
+                makePayload([
+                    makeWork({ slug: '../garden-notes', name: 'Garden Notes' }),
+                    makeWork({ slug: 'recipes', name: 'Recipes' }),
+                ]),
+                [],
+            );
+
+            expect(mocks.workRepository.create).toHaveBeenCalledTimes(1);
+            expect(mocks.workRepository.create.mock.calls[0][0].slug).toBe('recipes');
+            expect(result.worksCreated).toBe(1);
+            expect(result.worksSkipped).toBe(1);
+            expect(result.warnings).toContain(
+                'The Work "Garden Notes" was not imported: its slug "../garden-notes" can\'t name its ' +
+                    'repositories. Change the slug in the file to letters, digits, dots, hyphens or ' +
+                    'underscores, then import the file again.',
+            );
+        });
+
+        it.each(['', 'garden notes', 'garden/notes', '.', '..'])(
+            'creates no Work for the slug %p',
+            async (slug) => {
+                const { service, mocks } = makeService();
+                mocks.userRepository.findById.mockResolvedValue({
+                    id: 'user-1',
+                    username: 'octocat',
+                });
+                mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+
+                const result = await service.applyImport(
+                    'user-1',
+                    makePayload([makeWork({ slug, name: 'Garden Notes' })]),
+                    [],
+                );
+
+                expect(mocks.workRepository.create).not.toHaveBeenCalled();
+                expect(result.worksSkipped).toBe(1);
+                expect(result.warnings.join(' ')).toContain('"Garden Notes" was not imported');
+            },
+        );
+
+        it('still creates Works whose slug has capitals, dots or underscores', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            mocks.workRepository.create.mockResolvedValue({ id: 'w-new', slug: 'any' });
+
+            const result = await service.applyImport(
+                'user-1',
+                makePayload([
+                    makeWork({ slug: 'Recipes' }),
+                    makeWork({ slug: 'socket.io' }),
+                    makeWork({ slug: 'awesome_python' }),
+                ]),
+                [],
+            );
+
+            const createdSlugs = mocks.workRepository.create.mock.calls.map(([data]) => data.slug);
+            expect(createdSlugs).toEqual(['Recipes', 'socket.io', 'awesome_python']);
+            expect(result.worksCreated).toBe(3);
+            expect(result.worksSkipped).toBe(0);
+        });
+
+        it('still overwrites an existing Work whose slug has a space', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            const existing = {
+                id: 'w-existing',
+                slug: 'garden notes',
+                getRepoOwner: () => 'octocat',
+            };
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(existing);
+
+            const result = await service.applyImport(
+                'user-1',
+                makePayload([makeWork({ slug: 'garden notes', name: 'Garden Notes' })]),
+                [{ slug: 'garden notes', strategy: 'overwrite' }],
+            );
+
+            expect(mocks.workRepository.update).toHaveBeenCalledWith(
+                'w-existing',
+                expect.objectContaining({ name: 'Garden Notes' }),
+            );
+            expect(result.worksUpdated).toBe(1);
+            expect(result.warnings.join(' ')).not.toContain('was not imported');
         });
 
         it('round-trips kind and an explicit providerRepositoryEnabled:false on create', async () => {
@@ -1611,7 +2044,7 @@ describe('AccountImportService', () => {
                 userId: 'user-1',
                 getRepoOwner: () => 'octocat',
             });
-            mocks.gitFacade.getStatus.mockResolvedValue([{ file: 'config.json' }]);
+            mocks.gitFacade.getStatus.mockResolvedValue([{ path: '.works/works.yml' }]);
 
             const work = makeWork({
                 slug: 'a',
@@ -1647,10 +2080,10 @@ describe('AccountImportService', () => {
             expect(data.writeTags).toHaveBeenCalledWith([{ id: 't1', name: 'T' }]);
             expect(data.writeCollections).toHaveBeenCalledWith([{ id: 'col1', name: 'Col' }]);
 
-            // Item: markdown is stripped from the data write and re-written separately
-            expect(data.writeItem).toHaveBeenCalledWith(expect.objectContaining({ name: 'A' }));
-            const itemCallArg = data.writeItem.mock.calls[0][0];
-            expect(itemCallArg.markdown).toBeUndefined();
+            // Item: the article goes to the yml and to its own file, as the generator writes it
+            expect(data.writeItem).toHaveBeenCalledWith(
+                expect.objectContaining({ name: 'A', markdown: '# md' }),
+            );
             expect(data.writeItemMarkdown).toHaveBeenCalledWith(expect.anything(), '# md');
 
             // Comparison: same markdown-strip pattern
@@ -1687,6 +2120,40 @@ describe('AccountImportService', () => {
             expect(mocks.gitFacade.push).not.toHaveBeenCalled();
         });
 
+        it('pushes the commit an earlier import made but could not push', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            mocks.workRepository.create.mockResolvedValue({
+                id: 'w-1',
+                slug: 'a',
+                userId: 'user-1',
+                getRepoOwner: () => 'octocat',
+            });
+            mocks.gitFacade.getStatus.mockResolvedValue([]);
+            mocks.gitFacade.resolveRef.mockImplementation(
+                async (_provider: string, _dir: string, ref: string) => {
+                    if (ref === 'refs/heads/main') {
+                        return 'sha-of-the-earlier-import';
+                    }
+                    return 'sha-on-the-server';
+                },
+            );
+
+            const work = makeWork({
+                slug: 'a',
+                siteConfig: { siteName: 'x' },
+            });
+            const result = await service.applyImport('user-1', makePayload([work]), []);
+
+            expect(mocks.gitFacade.commit).not.toHaveBeenCalled();
+            expect(mocks.gitFacade.push).toHaveBeenCalledWith(
+                { dir: '/tmp/clone' },
+                { userId: 'user-1', providerId: 'github' },
+            );
+            expect(result.worksWithoutContent).toBeUndefined();
+        });
+
         it('builds the "import: restore …" commit message from the present sections', async () => {
             const { service, mocks } = makeService();
             mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
@@ -1697,7 +2164,7 @@ describe('AccountImportService', () => {
                 userId: 'user-1',
                 getRepoOwner: () => 'octocat',
             });
-            mocks.gitFacade.getStatus.mockResolvedValue([{ file: 'x' }]);
+            mocks.gitFacade.getStatus.mockResolvedValue([{ path: '.works/works.yml' }]);
 
             const work = makeWork({
                 slug: 'a',

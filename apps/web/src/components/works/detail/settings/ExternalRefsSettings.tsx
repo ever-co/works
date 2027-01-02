@@ -12,6 +12,7 @@ import {
     type WorkExternalRefs,
 } from '@ever-works/contracts';
 import { cn } from '@/lib/utils';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useRouter } from '@/i18n/navigation';
@@ -66,6 +67,7 @@ export function rowsToExternalRefs(rows: RefRows): WorkExternalRefs | null {
  */
 export function ExternalRefsSettings() {
     const t = useTranslations('dashboard.workDetail.settings.externalRefs');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const { context } = useSettings();
     const { work } = context;
@@ -103,7 +105,10 @@ export function ExternalRefsSettings() {
 
     const handleSave = () => {
         startTransition(async () => {
-            const result = await updateWorkExternalRefs(work.id, rowsToExternalRefs(rows));
+            const result = await answerOf(
+                updateWorkExternalRefs(work.id, rowsToExternalRefs(rows)),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('saved'));
                 router.refresh();
@@ -156,7 +161,10 @@ export function ExternalRefsSettings() {
                                                 'border-border dark:border-border-dark',
                                             )}
                                         >
-                                            <span className="truncate font-mono text-xs text-text dark:text-text-dark">
+                                            <span
+                                                dir="auto"
+                                                className="truncate font-mono text-xs text-text dark:text-text-dark"
+                                            >
                                                 {entry}
                                             </span>
                                             <button
@@ -164,7 +172,7 @@ export function ExternalRefsSettings() {
                                                 onClick={() => removeRow(kind, index)}
                                                 disabled={pending}
                                                 aria-label={t('remove', { id: entry })}
-                                                className="shrink-0 rounded p-1 text-text-muted hover:text-error disabled:opacity-50"
+                                                className="shrink-0 rounded p-1 text-text-muted hover:text-danger disabled:opacity-50"
                                             >
                                                 <X className="h-3.5 w-3.5" />
                                             </button>
@@ -220,7 +228,7 @@ export function ExternalRefsSettings() {
                         disabled={pending || !dirty}
                         data-testid="external-refs-save"
                     >
-                        {pending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+                        {pending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
                         {t('save')}
                     </Button>
                 </div>

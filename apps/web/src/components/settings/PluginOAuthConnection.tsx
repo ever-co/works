@@ -8,6 +8,7 @@ import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import Image from 'next/image';
 import { Check, Link as LinkIcon, Unlink, RefreshCw, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -30,6 +31,7 @@ export function PluginOAuthConnection({
 }: PluginOAuthConnectionProps) {
     const [isPending, startTransition] = useTransition();
     const t = useTranslations('dashboard.plugins.oauth');
+    const answerOf = useAnswerOf();
     const pathname = usePathname();
 
     const isConnected = connection?.connected ?? false;
@@ -47,7 +49,9 @@ export function PluginOAuthConnection({
     const handleConnect = () => {
         startTransition(() => {
             void (async () => {
-                const result = await connectOAuthProvider(pluginId, getReturnPath());
+                const result = await answerOf(connectOAuthProvider(pluginId, getReturnPath()), {
+                    canRepeat: true,
+                });
 
                 if (result.success && result.url) {
                     window.location.href = result.url;
@@ -61,7 +65,10 @@ export function PluginOAuthConnection({
     const handleReconnect = () => {
         startTransition(() => {
             void (async () => {
-                const result = await connectOAuthProvider(pluginId, getReturnPath(), true);
+                const result = await answerOf(
+                    connectOAuthProvider(pluginId, getReturnPath(), true),
+                    { canRepeat: true },
+                );
 
                 if (result.success && result.url) {
                     window.location.href = result.url;
@@ -79,7 +86,7 @@ export function PluginOAuthConnection({
 
         startTransition(() => {
             void (async () => {
-                const result = await disconnectOAuthProvider(pluginId);
+                const result = await answerOf(disconnectOAuthProvider(pluginId));
 
                 if (result.success) {
                     toast.success(t('disconnected', { plugin: pluginName }));
@@ -149,13 +156,17 @@ export function PluginOAuthConnection({
                         </div>
                         {isConnected && username && (
                             <div className="flex items-center gap-2 text-xs text-text-secondary dark:text-text-secondary-dark">
-                                <span className="truncate">@{username}</span>
+                                <span dir="auto" className="truncate">
+                                    @{username}
+                                </span>
                                 {email && (
                                     <>
                                         <span className="text-text-muted dark:text-text-muted-dark">
                                             •
                                         </span>
-                                        <span className="truncate">{email}</span>
+                                        <span dir="auto" className="truncate">
+                                            {email}
+                                        </span>
                                     </>
                                 )}
                             </div>

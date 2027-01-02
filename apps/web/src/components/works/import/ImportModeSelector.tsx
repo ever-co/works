@@ -52,7 +52,7 @@ function ModeOption({ title, description, icon, selected, onClick, disabled }: M
             <div className="flex-1 flex flex-col items-center">
                 <div className="flex items-center gap-2 mb-2">
                     <h4 className="font-medium text-foreground">{title}</h4>
-                    <ArrowRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark" />
+                    <ArrowRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark rtl:rotate-180" />
                 </div>
                 <p className="text-sm text-text-muted dark:text-text-muted-dark">{description}</p>
             </div>

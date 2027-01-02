@@ -2,6 +2,7 @@ import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { mkdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { AgentPluginAllowlistService } from './allowlist.service';
+import { redactUrl } from '../utils/url-credentials';
 
 /**
  * Git acquirer for Agent Plugins packages.
@@ -55,26 +56,11 @@ export interface GitLike {
 }
 
 /**
- * Strip `user:password@` from a URL before it is shown, stored or logged.
- *
- * Applied with a regex rather than via `URL`, deliberately: a value that fails
- * to parse can still contain a credential, and that is exactly the value most
- * likely to be echoed verbatim into an error message. Redaction has to work on
- * the string, not on the parse.
- *
- * This exists because the credential check itself was the leak — the first
- * version of the refusal interpolated the whole URL into a message that is
- * returned by the API, written to the package row and printed to the log. A
- * check that reports the secret it is protecting is worse than no check.
+ * `redactUrl` lives in `utils/url-credentials.ts` so that code outside the plugin
+ * sources (the `.works/works.yml` write-back summaries, APW-18) applies the same rule;
+ * it is exported from here as before.
  */
-export function redactUrl(value: string): string {
-    // Matches ALL userinfo before `@`, not only `user:password`. A
-    // token-only credential — `https://ghp_xxxx@host/repo.git`, which is how
-    // GitHub PATs are normally embedded — has no colon, so a pattern
-    // requiring one left it in the message, the response body and the log.
-    // The `@` is what makes something userinfo; the colon is optional.
-    return value.replace(/(\/\/)[^/@\s]+@/gu, '$1<redacted>@');
-}
+export { redactUrl };
 
 /**
  * Result of {@link validateGitUrl}.
@@ -175,6 +161,8 @@ export class AgentPluginGitSource {
     private readonly logger = new Logger(AgentPluginGitSource.name);
     private git: GitLike | null = null;
     private httpClient: unknown = null;
+    /** Waits minutes for the server. A lookup keeps the short limit, so one silent server can't hold up the rest. */
+    private cloneHttpClient: unknown = null;
 
     constructor(private readonly allowlist: AgentPluginAllowlistService) {}
 
@@ -185,6 +173,7 @@ export class AgentPluginGitSource {
     setGitImplementation(impl: GitLike, http: unknown): void {
         this.git = impl;
         this.httpClient = http;
+        this.cloneHttpClient = http;
     }
 
     /**
@@ -255,7 +244,7 @@ export class AgentPluginGitSource {
             );
         }
 
-        const { git, http } = await this.load(input.url);
+        const { git, cloneHttp } = await this.load(input.url);
         const fs = await nodeFs();
 
         // Wipe first: an aborted earlier clone leaves a partial tree that
@@ -266,7 +255,7 @@ export class AgentPluginGitSource {
         try {
             await git.clone({
                 fs,
-                http,
+                http: cloneHttp,
                 dir: input.destDir,
                 url: input.url,
                 depth: CLONE_DEPTH,
@@ -356,23 +345,25 @@ export class AgentPluginGitSource {
         return this.acquire(input);
     }
 
-    private async load(url: string): Promise<{ git: GitLike; http: unknown }> {
-        if (this.git && this.httpClient) {
-            return { git: this.git, http: this.httpClient };
+    private async load(url: string): Promise<{ git: GitLike; http: unknown; cloneHttp: unknown }> {
+        if (this.git && this.httpClient && this.cloneHttpClient) {
+            return { git: this.git, http: this.httpClient, cloneHttp: this.cloneHttpClient };
         }
         try {
             // Lazy, mirroring the pacote import in the code-plugin installer,
             // so packages/agent still builds and boots where the git source is
             // never used.
-            const [mod, httpMod] = await Promise.all([
+            const [mod, httpMod, { gitHttpClient }] = await Promise.all([
                 import('isomorphic-git'),
                 import('isomorphic-git/http/node'),
+                import('@ever-works/plugin/git'),
             ]);
             const git = ((mod as { default?: unknown }).default ?? mod) as GitLike;
             const http = (httpMod as { default?: unknown }).default ?? httpMod;
             this.git = git;
             this.httpClient = http;
-            return { git, http };
+            this.cloneHttpClient = gitHttpClient;
+            return { git, http, cloneHttp: gitHttpClient };
         } catch {
             throw new HttpException(
                 {

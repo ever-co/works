@@ -36,7 +36,10 @@ const routerRefresh = vi.fn();
 const toastError = vi.fn();
 const toastSuccess = vi.fn();
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
+    useLocale: () => page.locale,
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${Object.values(values).join(',')}` : key,
 }));
@@ -430,7 +433,9 @@ describe('AgentCapabilitiesClient — tools section', () => {
         });
 
         expect(screen.getByTestId('capabilities-tool-switch-searchWeb')).toBeDisabled();
-        expect(screen.getByText('tools.inheritedDeny:organization')).toBeInTheDocument();
+        expect(
+            screen.getByText('tools.inheritedDeny:accessLevels.scopes.organization'),
+        ).toBeInTheDocument();
     });
 
     it('locks the switch and points at Settings when the permission flag is off', () => {
@@ -507,6 +512,16 @@ describe('AgentCapabilitiesClient — init script', () => {
         );
     });
 
+    it.each([
+        ['en', '1.5'],
+        ['de', '1,5'],
+    ])('writes the size of the init script in %s', (locale, size) => {
+        page.locale = locale;
+        renderTab({ initScript: 'x'.repeat(1536) });
+        page.locale = 'en';
+        expect(screen.getByText(`initScript.bytes:${size},16`)).toBeInTheDocument();
+    });
+
     it('clears the column with null when the editor is emptied', async () => {
         const user = userEvent.setup();
         updateAgentInitScriptAction.mockResolvedValue({
@@ -580,6 +595,30 @@ describe('AgentCapabilitiesClient — skills section', () => {
         await waitFor(() =>
             expect(screen.queryByTestId('capabilities-skill-code-review')).toBeNull(),
         );
+    });
+
+    it('says that the change is saved when only the list cannot be read again', async () => {
+        const user = userEvent.setup();
+        unbindSkillFromAgentAction.mockResolvedValue({ deleted: true });
+        listAgentSkillsAction.mockRejectedValue(new Error('Failed to fetch'));
+        renderTab({}, bound);
+
+        await user.click(screen.getByTestId('capabilities-skill-switch-code-review'));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith('savedNotShown'));
+        expect(toastError).toHaveBeenCalledTimes(1);
+        expect(listAgentSkillsAction).toHaveBeenCalledWith(AGENT_ID);
+    });
+
+    it('still says why a change was not saved', async () => {
+        const user = userEvent.setup();
+        unbindSkillFromAgentAction.mockRejectedValue(new Error('This Agent is archived.'));
+        renderTab({}, bound);
+
+        await user.click(screen.getByTestId('capabilities-skill-switch-code-review'));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith('This Agent is archived.'));
+        expect(listAgentSkillsAction).not.toHaveBeenCalled();
     });
 });
 
@@ -659,6 +698,19 @@ describe('AgentCapabilitiesClient — MCP connections section', () => {
                 'false',
             ),
         );
+    });
+
+    it('says that an override is saved when only the list cannot be read again', async () => {
+        const user = userEvent.setup();
+        setAgentMcpBindingAction.mockResolvedValue({});
+        listAgentMcpServersAction.mockRejectedValue(new Error('Failed to fetch'));
+        renderTab({}, [], { initialMcpServers: [mcpRow()] });
+
+        await user.click(screen.getByTestId('capabilities-mcp-switch-linear'));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith('savedNotShown'));
+        expect(toastError).toHaveBeenCalledTimes(1);
+        expect(listAgentMcpServersAction).toHaveBeenCalledWith(AGENT_ID);
     });
 
     it('reverting clears the agent override so the tenant binding decides again', async () => {

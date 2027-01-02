@@ -14,13 +14,15 @@ function toInternalPathname(pathname: string): string {
  * Performs interval refresh of the current page.
  * @param router - useRouter() instance
  * @param intervalInMs - interval in milliseconds (default 10s)
+ * @param run - decides whether a due refresh happens (default: always)
  * @returns
  */
 export function pageIntervalRefresh(
     router: Pick<AppRouterInstance, 'replace'>,
     intervalInMs: number = 10 * 1000,
+    run: (refresh: () => void) => void = (refresh) => refresh(),
 ) {
-    const interval = setInterval(() => {
+    const refresh = () => {
         // Save current scroll position
         const scrollY = window.scrollY;
         const scrollX = window.scrollX;
@@ -35,7 +37,8 @@ export function pageIntervalRefresh(
         requestAnimationFrame(() => {
             window.scrollTo(scrollX, scrollY);
         });
-    }, intervalInMs);
+    };
+    const interval = setInterval(() => run(refresh), intervalInMs);
 
     return () => clearInterval(interval);
 }

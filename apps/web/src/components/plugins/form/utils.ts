@@ -1,4 +1,5 @@
 import { JsonSchemaType } from '@ever-works/plugin';
+import type { PluginSettingsSchemaProperty } from '@/lib/api/plugins';
 
 export function isType(schemaType: unknown, target: JsonSchemaType): boolean {
     if (!schemaType) return false;
@@ -16,4 +17,13 @@ export function getPrimaryType(schemaType: unknown): JsonSchemaType | null {
         return nonNull || 'null';
     }
     return schemaType as JsonSchemaType;
+}
+
+export function choiceLabel(schema: PluginSettingsSchemaProperty, choice: unknown): string {
+    const branch = schema.oneOf?.find((candidate) => candidate.const === choice);
+    const title = branch?.title;
+    if (title) {
+        return title;
+    }
+    return String(choice);
 }

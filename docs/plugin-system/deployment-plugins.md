@@ -90,7 +90,7 @@ These operations use `isomorphic-git` and are the same for all git providers -- 
 | `getMainBranch(dir)`                 | Detect the main/master branch          |
 | `switchBranch(dir, branch, create?)` | Switch or create a branch              |
 | `getStatus(dir)`                     | Get file change status                 |
-| `getLocalDir(owner, repo)`           | Get local clone work path              |
+| `getLocalDir(owner, repo)`           | Get local clone folder path            |
 | `removeLocalDir(owner, repo)`        | Clean up local clone                   |
 
 ### OAuth Integration
@@ -129,6 +129,10 @@ The `GitHubActionsService` handles:
 | `clientSecret` | user (admin, secret) | GitHub OAuth App Client Secret              |
 | `apiBaseUrl`   | global               | GitHub API base URL (for GitHub Enterprise) |
 | `webBaseUrl`   | global               | GitHub web base URL (for GitHub Enterprise) |
+
+## Other deployment plugins
+
+Vercel is described below. The other deploy providers have their own pages: [Kubernetes Deployment](../features/k8s-deployment.md) (`k8s`) for a cluster you control, [Cloudflare Workers Deployment](../features/cloudflare-deployment.md) (`cloudflare`) for static sites, and [App Works managed target](../features/app-works-managed-target.md) (`k8s-apps-tier`) for App Works on the platform's own cluster.
 
 ## Vercel Plugin
 
@@ -175,9 +179,9 @@ The Vercel plugin works with the GitHub plugin for a git-based deployment workfl
 ```typescript
 interface DeploymentConfig {
 	projectName: string; // Vercel project name
-	sourceDir: string; // Work containing the code
+	sourceDir: string; // Folder containing the code
 	buildCommand?: string; // Custom build command
-	outputDir?: string; // Build output work
+	outputDir?: string; // Build output folder
 	env?: Record<string, string>; // Environment variables
 	domain?: string; // Custom domain
 	options?: Record<string, unknown>;

@@ -12,6 +12,7 @@ import { AppLauncherButton } from '@/components/app-launcher/AppLauncherButton';
 import { useShowsHeaderAppLauncher } from '@/components/app-launcher/SidebarAppLauncher';
 import { Tooltip } from '@/components/ui/tooltip';
 import { Menu, HelpCircle, Sparkles, X } from 'lucide-react';
+import { menuButtonHiddenFrom, searchIconHiddenFrom, type SidebarOpenState } from './sidebar-open';
 
 interface DashboardHeaderOnboardingBadge {
     currentStep: number;
@@ -32,7 +33,7 @@ interface DashboardHeaderWhatsNew {
 interface DashboardHeaderProps {
     user: AuthUser;
     onMenuClick: () => void;
-    isSidebarOpen?: boolean;
+    isSidebarOpen?: SidebarOpenState;
     onHelpClick?: () => void;
     onboardingBadge?: DashboardHeaderOnboardingBadge;
     whatsNew?: DashboardHeaderWhatsNew;
@@ -73,17 +74,20 @@ export function DashboardHeader({
                 'border-b',
                 'bg-white dark:bg-surface-dark',
                 'border-border dark:border-border-dark',
+                onboardingBadge && 'relative pb-10 @3xl/main:pb-0',
             )}
         >
             <div className="px-4 @sm/main:px-6 @3xl/main:px-8">
                 <div className="flex items-center justify-between h-16">
-                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="flex min-w-0 flex-1 items-center gap-1 @lg/main:gap-3">
                         {!isSidebarOpen && (
                             <Tooltip content={t('tooltips.openSidebar')} position="bottom">
                                 <button
                                     onClick={onMenuClick}
+                                    aria-label={t('tooltips.openSidebar')}
                                     className={cn(
-                                        'p-2 rounded-md xl:hidden',
+                                        'p-2 rounded-md',
+                                        menuButtonHiddenFrom(isSidebarOpen),
                                         'text-text-secondary dark:text-text-secondary-dark',
                                         'hover:text-text dark:hover:text-text-dark',
                                         'hover:bg-surface dark:hover:bg-surface-secondary-dark',
@@ -96,8 +100,12 @@ export function DashboardHeader({
 
                         <WorkSwitcher />
 
+                        {/* A narrow page has no room beside the buttons, so it gets a line below them. */}
                         {onboardingBadge && (
-                            <div className="flex max-w-[170px] items-center overflow-hidden rounded-full border border-border bg-surface-secondary/70 text-xs text-text-secondary shadow-sm dark:border-border-dark dark:bg-surface-secondary-dark/60 dark:text-text-secondary-dark sm:max-w-none">
+                            <div
+                                data-testid="header-onboarding-badge"
+                                className="absolute bottom-2 start-4 flex max-w-[calc(100%-2rem)] items-center overflow-hidden rounded-full border border-border bg-surface-secondary/70 text-xs text-text-secondary shadow-sm @sm/main:start-6 @3xl/main:static @3xl/main:max-w-none dark:border-border-dark dark:bg-surface-secondary-dark/60 dark:text-text-secondary-dark"
+                            >
                                 <button
                                     type="button"
                                     onClick={onboardingBadge.onOpen}
@@ -114,7 +122,7 @@ export function DashboardHeader({
                                 <button
                                     type="button"
                                     onClick={onboardingBadge.onDismiss}
-                                    className="border-l border-border px-2 py-1.5 text-text-muted transition-colors hover:bg-surface hover:text-text dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-surface-dark dark:hover:text-text-dark"
+                                    className="border-s border-border px-2 py-1.5 text-text-muted transition-colors hover:bg-surface hover:text-text dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-surface-dark dark:hover:text-text-dark"
                                     aria-label={t('onboarding.dismiss')}
                                 >
                                     <X className="h-3.5 w-3.5" />
@@ -132,10 +140,10 @@ export function DashboardHeader({
                     */}
                     <CommandPaletteTrigger
                         variant="icon"
-                        className={cn('mx-1', isSidebarOpen ? 'lg:hidden' : 'xl:hidden')}
+                        className={cn('@lg/main:mx-1', searchIconHiddenFrom(isSidebarOpen))}
                     />
 
-                    <div className="flex shrink-0 items-center gap-4">
+                    <div className="flex shrink-0 items-center gap-2 @lg/main:gap-4">
                         {whatsNew && (
                             // Before the bell: "about the product" reads left of
                             // "about your workspace".
@@ -152,7 +160,7 @@ export function DashboardHeader({
                             <NotificationDropdown />
                         </div>
 
-                        <Tooltip content={tTheme('toggle')} position="bottom">
+                        <Tooltip content={tTheme('toggle')} position="bottom" align="end">
                             <div>
                                 <ThemeToggle
                                     variant="inline"
@@ -161,7 +169,7 @@ export function DashboardHeader({
                             </div>
                         </Tooltip>
 
-                        <Tooltip content={tHelpCenter('openTooltip')} position="bottom">
+                        <Tooltip content={tHelpCenter('openTooltip')} position="bottom" align="end">
                             <button
                                 onClick={onHelpClick}
                                 aria-label={tHelpCenter('openTooltip')}

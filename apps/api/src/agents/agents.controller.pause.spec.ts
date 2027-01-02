@@ -72,8 +72,6 @@ jest.mock('@ever-works/agent/activity-log', () => ({
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { AgentsController } from './agents.controller';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 /**
  * AW-23 — `POST :id/pause` and `POST :id/resume`, the two controls this
  * epic makes honest.
@@ -134,7 +132,10 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
             {} as any,
             {} as any,
             {} as any,
-            { getOne: jest.fn().mockResolvedValue({ id: taskId }) } as any,
+            {
+                getOne: jest.fn().mockResolvedValue({ id: taskId }),
+                addAssignee: jest.fn().mockResolvedValue({ id: 'assignee-1' }),
+            } as any,
             activityLog,
             { enqueue: jest.fn() } as any,
             { enqueue: jest.fn().mockResolvedValue({ runId: 'trd-1' }) } as any,
@@ -157,7 +158,7 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
         agentRuns = {
             countInFlightForAgent: jest.fn().mockResolvedValue(0),
             listQueuedForAgent: jest.fn().mockResolvedValue({ total: 0, items: [] }),
-            findNewestInFlightForAgent: jest.fn().mockResolvedValue(null),
+            listInFlightForAgent: jest.fn().mockResolvedValue([]),
             findInFlightForTaskAgent: jest.fn().mockResolvedValue(null),
             createQueued: jest.fn().mockResolvedValue({ id: 'run-1' }),
             markDispatchFailed: jest.fn().mockResolvedValue(undefined),
@@ -227,6 +228,32 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
             expect(activityLog.log).not.toHaveBeenCalled();
         });
 
+        it('answers a pause of a paused Agent as a pause and keeps the reason it was paused for', async () => {
+            service.pause.mockResolvedValue({
+                ...AGENT_DTO,
+                haltReason: 'failures',
+                alreadyPaused: true,
+            });
+
+            const result = await makeController().pause(auth, agentId, {
+                note: 'from a stale tab',
+            });
+
+            expect(result.status).toBe('paused');
+            expect(result.alreadyPaused).toBe(true);
+            expect(halt.halt).not.toHaveBeenCalled();
+            expect(activityLog.log).not.toHaveBeenCalled();
+        });
+
+        it('still stops the run in flight when a pause of a paused Agent asks for it', async () => {
+            service.pause.mockResolvedValue({ ...AGENT_DTO, alreadyPaused: true });
+            agentRuns.listInFlightForAgent.mockResolvedValue([{ id: 'run-live' }]);
+
+            await makeController().pause(auth, agentId, { stopInFlight: true });
+
+            expect(steering.interrupt).toHaveBeenCalledWith('run-live', 'u1');
+        });
+
         it('writes ONE activity row carrying whether a note was given, never the note itself', async () => {
             await makeController().pause(auth, agentId, { note: 'holding until Friday' });
             expect(activityLog.log).toHaveBeenCalledTimes(1);
@@ -239,15 +266,25 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
         });
 
         it('leaves a run in flight ALONE unless the caller explicitly asks', async () => {
-            agentRuns.findNewestInFlightForAgent.mockResolvedValue({ id: 'run-live' });
+            agentRuns.listInFlightForAgent.mockResolvedValue([{ id: 'run-live' }]);
             await makeController().pause(auth, agentId);
             expect(steering.interrupt).not.toHaveBeenCalled();
         });
 
         it('requests the EXISTING cooperative stop when asked to', async () => {
-            agentRuns.findNewestInFlightForAgent.mockResolvedValue({ id: 'run-live' });
+            agentRuns.listInFlightForAgent.mockResolvedValue([{ id: 'run-live' }]);
             await makeController().pause(auth, agentId, { stopInFlight: true });
             expect(steering.interrupt).toHaveBeenCalledWith('run-live', 'u1');
+        });
+
+        it('asks EVERY run in flight to stop, also after one of them has just ended', async () => {
+            agentRuns.listInFlightForAgent.mockResolvedValue([{ id: 'run-2' }, { id: 'run-1' }]);
+            steering.interrupt.mockRejectedValueOnce(new Error('finished before the interrupt'));
+
+            await makeController().pause(auth, agentId, { stopInFlight: true });
+
+            expect(steering.interrupt).toHaveBeenCalledWith('run-2', 'u1');
+            expect(steering.interrupt).toHaveBeenCalledWith('run-1', 'u1');
         });
 
         it('still pauses when the halt record cannot be written', async () => {
@@ -370,6 +407,8 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
             const result = await makeController().assignTask(auth, agentId, { taskId });
             expect(result).toEqual({
                 runId: 'run-1',
+                // The Agent is on the Task although its run waits.
+                assigned: true,
                 queued: true,
                 queuedReason: 'agent-paused',
             });

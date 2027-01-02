@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { GitOrganization } from '@/lib/api';
+import { toast } from 'sonner';
 import { getGitProviderOrganizations } from '@/app/actions/dashboard/organizations';
 import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { useTranslations } from 'next-intl';
 import { Loader2, Building2, User } from 'lucide-react';
 
@@ -26,6 +29,7 @@ export function OrganizationSelector({
     suggestedOwner,
 }: OrganizationSelectorProps) {
     const t = useTranslations('dashboard.workCreation');
+    const answerOf = useAnswerOf();
     const cacheKey = providerId;
     // Security: do not pre-populate state from the module-level cache — keying
     // only by providerId means a second user logging in on the same tab would
@@ -39,7 +43,13 @@ export function OrganizationSelector({
 
     useEffect(() => {
         startTransition(async () => {
-            const result = await getGitProviderOrganizations(providerId);
+            const result = await answerOf(getGitProviderOrganizations(providerId), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             setOrganizations(result.organizations || []);
 
             if (result.success) {
@@ -50,7 +60,7 @@ export function OrganizationSelector({
                 console.error('Failed to fetch organizations:', result.error);
             }
         });
-    }, [cacheKey, providerId]);
+    }, [answerOf, cacheKey, providerId]);
 
     // Reconcile suggestedOwner against the loaded organizations list
     useEffect(() => {
@@ -94,7 +104,7 @@ export function OrganizationSelector({
                     )}
                 >
                     <Loader2 className="animate-spin h-4 w-4 text-text-muted dark:text-text-muted-dark" />
-                    <span className="ml-2 text-xs text-text-muted dark:text-text-muted-dark">
+                    <span className="ms-2 text-xs text-text-muted dark:text-text-muted-dark">
                         {t('organizationSelector.loading')}
                     </span>
                 </div>

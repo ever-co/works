@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render } from '@testing-library/react';
+import { useState, type ReactNode } from 'react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
 import { LiveRun } from './live-run';
 import { LogList } from './log-list';
 import { Metric } from './metric';
@@ -9,6 +11,40 @@ import { NumberField } from './number-field';
 import { StatusPill, STATUS_STYLES } from './status-pill';
 import { ToggleRow } from './toggle-row';
 import type { WorkAgentRun, WorkAgentRunLog } from '@/lib/api/work-agent';
+import { capInputToCents } from '@/components/agents/agent-budget-cap';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { shortMoneyText, type TypedMoney } from '@/lib/utils/typed-money';
+
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
+
+function EnglishPage({ children }: { children: ReactNode }) {
+    return (
+        <NextIntlClientProvider locale="en" messages={localeMessages('en')} timeZone="UTC">
+            {children}
+        </NextIntlClientProvider>
+    );
+}
+
+function Limit({ onChange }: { onChange: (value: FieldNumber) => void }) {
+    const [value, setValue] = useState<FieldNumber>(5);
+    const change = (next: FieldNumber) => {
+        onChange(next);
+        setValue(next);
+    };
+    return <NumberField label="Max works" value={value} min={1} max={25} onChange={change} />;
+}
+
+function Budget({ cents, onRead }: { cents: number; onRead?: (typed: TypedMoney) => void }) {
+    const draft = useMoneyDraft(capInputToCents, { initialCents: cents, textOf: shortMoneyText });
+    return (
+        <>
+            <MoneyField label="Budget" draft={draft} />
+            <button onClick={() => onRead?.(draft.readDraft())}>Read</button>
+        </>
+    );
+}
 
 /**
  * Phase 4 PR K — first snapshot tests for apps/web (Decision A10).
@@ -59,51 +95,35 @@ describe('work-agent primitives — snapshot lock', () => {
         expect(onChange).toHaveBeenCalledWith(true);
     });
 
-    it('NumberField renders min/max bounds + the current value', () => {
-        const { container } = render(
-            <NumberField label="Max works" value={5} min={1} max={25} onChange={() => undefined} />,
-        );
-        expect(container.firstChild).toMatchInlineSnapshot(`
-          <label
-            class="space-y-1.5"
-          >
-            <span
-              class="text-xs text-text-muted dark:text-text-muted-dark"
-            >
-              Max works
-            </span>
-            <input
-              class="w-full h-9 rounded-lg border border-border dark:border-border-dark bg-background dark:bg-background-dark px-3 text-sm text-text dark:text-text-dark outline-none focus:ring-2 focus:ring-primary/25"
-              max="25"
-              min="1"
-              type="number"
-              value="5"
-            />
-          </label>
-        `);
+    it.each([
+        ['30', '25', 25],
+        ['0', '1', 1],
+        ['12', '12', 12],
+    ])('NumberField stays within its bounds for %s', (typed, shown, value) => {
+        const onChange = vi.fn();
+        render(<Limit onChange={onChange} />, { wrapper: EnglishPage });
+        const field = screen.getByLabelText('Max works');
+        expect(field).toHaveDisplayValue('5');
+
+        fireEvent.change(field, { target: { value: typed } });
+        fireEvent.blur(field);
+
+        expect(field).toHaveDisplayValue(shown);
+        expect(onChange).toHaveBeenLastCalledWith(value);
     });
 
     it('MoneyField converts cents → dollars on render', () => {
-        const { container } = render(
-            <MoneyField label="Budget" cents={2500} onChange={() => undefined} />,
-        );
-        const input = container.querySelector('input[type="number"]') as HTMLInputElement;
+        render(<Budget cents={2500} />, { wrapper: EnglishPage });
         // 2500 cents → 25 dollars.
-        expect(input.value).toBe('25');
+        expect(screen.getByLabelText('Budget')).toHaveDisplayValue('25');
     });
 
     it('MoneyField converts dollars → cents on change', () => {
-        // The component is controlled; the input's displayed value only
-        // updates when the parent re-renders with new `cents`. So we
-        // verify the conversion formula by firing one programmatic
-        // change event (the formula is what we care about — userEvent
-        // char-by-char typing would interact with the controlled value
-        // reset and obscure the unit-conversion contract).
-        const onChange = vi.fn();
-        const { container } = render(<MoneyField label="x" cents={0} onChange={onChange} />);
-        const input = container.querySelector('input[type="number"]') as HTMLInputElement;
-        fireEvent.change(input, { target: { value: '50' } });
-        expect(onChange).toHaveBeenCalledWith(5000);
+        const onRead = vi.fn();
+        render(<Budget cents={0} onRead={onRead} />, { wrapper: EnglishPage });
+        fireEvent.change(screen.getByLabelText('Budget'), { target: { value: '50' } });
+        fireEvent.click(screen.getByText('Read'));
+        expect(onRead).toHaveBeenCalledWith({ kind: 'amount', cents: 5000 });
     });
 
     it('StatusPill renders a colored pill for the given status', () => {
@@ -220,19 +240,21 @@ describe('work-agent primitives — snapshot lock', () => {
             summary: { worksCreated: 2, itemsCreated: 11 },
         } as unknown as WorkAgentRun;
         const { container } = render(
-            <LiveRun
-                activeRun={activeRun}
-                logs={[]}
-                labels={{
-                    worksMetric: 'Works',
-                    itemsMetric: 'Items',
-                    emptyWaitingForUpdate: 'Waiting for update.',
-                    emptyNoActiveRun: 'No active run.',
-                }}
-            />,
+            <NextIntlClientProvider locale="en" messages={localeMessages('en')}>
+                <LiveRun
+                    activeRun={activeRun}
+                    logs={[]}
+                    labels={{
+                        worksMetric: 'Works',
+                        itemsMetric: 'Items',
+                        emptyWaitingForUpdate: 'Waiting for update.',
+                        emptyNoActiveRun: 'No active run.',
+                    }}
+                />
+            </NextIntlClientProvider>,
         );
         // Status pill rendered.
-        expect(container.querySelector('span.rounded-full')?.textContent).toBe('running');
+        expect(container.querySelector('span.rounded-full')?.textContent).toBe('Running');
         // Progress percent text rendered.
         expect(container.textContent).toContain('40%');
         // Progress bar width style set from progressPercent.

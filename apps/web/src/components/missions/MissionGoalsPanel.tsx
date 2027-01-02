@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from 'react';
 import { ArrowRight, Gauge, Star, Trash2, TriangleAlertIcon } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
@@ -18,7 +18,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Select } from '@/components/ui/select';
-import { StatusPill } from '@/components/work-agent';
+import { GoalStatusPill } from '@/components/goals/GoalStatusPill';
 // Direct module path (not the `@/components/goals` barrel) so this
 // client panel pulls in only the presentational helpers.
 import { COMPARATOR_GLYPH, formatMetricValue } from '@/components/goals/goal-ui';
@@ -30,6 +30,7 @@ import {
 import type { MissionGoalLinkDto } from '@/lib/api/missions';
 // `goals.shared` (not `goals`) — the latter is `server-only`.
 import type { GoalStatus } from '@/lib/api/goals.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Goals & Metrics PR-8 (web) — the "Goals" panel on the Mission
@@ -92,6 +93,7 @@ export function MissionGoalsPanel({
     attachableGoals,
 }: MissionGoalsPanelProps) {
     const t = useTranslations('dashboard.missionDetail.goals');
+    const locale = useLocale();
 
     const [links, setLinks] = useState<ReadonlyArray<MissionGoalLinkDto>>(initialLinks);
     const [pending, startTransition] = useTransition();
@@ -121,7 +123,7 @@ export function MissionGoalsPanel({
                 setPrimaryDraft(false);
                 toast.success(t('toasts.attached'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.attachError'));
+                toast.error(readableErrorMessage(err, t('toasts.attachError')));
             }
         });
     };
@@ -154,8 +156,8 @@ export function MissionGoalsPanel({
             } catch (err) {
                 // Surfaced inside the dialog (not just a toast) so the
                 // failure sits next to the button that caused it.
-                setDetachError(err instanceof Error ? err.message : t('detachDialog.error'));
-                toast.error(err instanceof Error ? err.message : t('toasts.detachError'));
+                setDetachError(readableErrorMessage(err, t('detachDialog.error')));
+                toast.error(readableErrorMessage(err, t('toasts.detachError')));
             }
         });
     };
@@ -190,12 +192,12 @@ export function MissionGoalsPanel({
                     {links.map((l) => (
                         <li
                             key={l.id}
-                            className="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface/30 dark:bg-surface-dark/30 hover:border-border dark:hover:border-border-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50 transition-colors group"
+                            className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface/30 dark:bg-surface-dark/30 hover:border-border dark:hover:border-border-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50 transition-colors group"
                             data-testid={`mission-goals-row-${l.goalId}`}
                         >
                             <Link
                                 href={`/goals/${l.goalId}`}
-                                className="flex items-center gap-2.5 min-w-0 flex-1"
+                                className="flex items-center gap-2.5 min-w-0 flex-1 basis-full @lg/main:basis-0"
                             >
                                 {/* Leading tile, mirroring the Attached Works
                                     rows. Neutral like the section headers —
@@ -209,10 +211,13 @@ export function MissionGoalsPanel({
                                     hierarchy. */}
                                 <span className="min-w-0 flex-1">
                                     <span className="flex items-center gap-1.5">
-                                        <span className="truncate text-sm text-text dark:text-text-dark group-hover:text-primary transition-colors">
+                                        <span
+                                            dir="auto"
+                                            className="truncate text-sm text-text dark:text-text-dark group-hover:text-primary transition-colors"
+                                        >
                                             {l.goal?.title ?? l.goalId}
                                         </span>
-                                        <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                        <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
                                     </span>
                                     {/* The current/target readout used to be a
                                         right-hand column that `sm:` hid — on a
@@ -231,6 +236,7 @@ export function MissionGoalsPanel({
                                         <span className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark tabular-nums">
                                             {formatMetricValue(
                                                 l.goal.currentValue,
+                                                locale,
                                                 l.goal.unit ?? undefined,
                                             )}
                                             {' / '}
@@ -239,6 +245,7 @@ export function MissionGoalsPanel({
                                                 : '—'}{' '}
                                             {formatMetricValue(
                                                 l.goal.targetValue,
+                                                locale,
                                                 l.goal.unit ?? undefined,
                                             )}
                                         </span>
@@ -255,7 +262,7 @@ export function MissionGoalsPanel({
                                     {t('primaryBadge')}
                                 </span>
                             )}
-                            {l.goal && <StatusPill status={l.goal.status} />}
+                            {l.goal && <GoalStatusPill status={l.goal.status} />}
                             <button
                                 type="button"
                                 onClick={() => {
@@ -266,7 +273,7 @@ export function MissionGoalsPanel({
                                 title={t('detach')}
                                 aria-label={t('detach')}
                                 data-testid={`mission-goals-detach-${l.goalId}`}
-                                className="shrink-0 grid h-7 w-7 place-items-center rounded-md text-text-muted hover:text-danger hover:bg-danger/5 dark:hover:bg-danger/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="ms-auto @lg/main:ms-0 shrink-0 grid h-7 w-7 place-items-center rounded-md text-text-muted hover:text-danger hover:bg-danger/5 dark:hover:bg-danger/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -318,7 +325,7 @@ export function MissionGoalsPanel({
                                     ))}
                                 </Select>
                             </label>
-                            <div className="flex h-8 items-center gap-3">
+                            <div className="flex min-h-8 items-center gap-3">
                                 <Checkbox
                                     label={t('primaryLabel')}
                                     checked={primaryDraft}

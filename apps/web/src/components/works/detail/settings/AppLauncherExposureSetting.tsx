@@ -196,7 +196,7 @@ export function AppLauncherExposureSetting({
                     className={cn(
                         'text-xs',
                         saveState === 'error'
-                            ? 'text-error'
+                            ? 'text-danger'
                             : 'text-text-muted dark:text-text-muted-dark',
                     )}
                 >

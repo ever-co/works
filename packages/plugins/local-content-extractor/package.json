@@ -7,7 +7,7 @@
 		"email": "ever@ever.co",
 		"url": "https://ever.co"
 	},
-	"license": "AGPL-3.0",
+	"license": "Apache-2.0",
 	"private": true,
 	"type": "module",
 	"main": "./dist/index.cjs",
@@ -31,7 +31,7 @@
 	},
 	"dependencies": {
 		"@mozilla/readability": "^0.6.0",
-		"axios": "^1.22.0",
+		"axios": "^1.23.0",
 		"linkedom": "^0.18.15",
 		"turndown": "^7.2.5"
 	},
@@ -59,7 +59,7 @@
 			"author": {
 				"name": "Ever Works Team"
 			},
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"autoEnable": true,
 			"systemPlugin": true,
 			"builtIn": true,

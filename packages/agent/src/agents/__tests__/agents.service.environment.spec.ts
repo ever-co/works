@@ -43,6 +43,7 @@ function makeService(environmentRow: { id: string; userId: string; status: strin
         findByIdAndUser: jest.fn().mockResolvedValue(row),
         findById: jest.fn().mockResolvedValue(row),
         findByUserIdAndSlug: jest.fn().mockResolvedValue(null),
+        findNamesInScope: jest.fn(async () => []),
         updateById: jest.fn().mockResolvedValue(undefined),
     };
     const memberships = { replaceForAgent: jest.fn() };

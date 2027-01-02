@@ -10,12 +10,12 @@ description: How an App Work is built and run — the four build strategies, bui
 An [App Work](./app-works.md) is built from its own repository and run on a **deploy target** you choose. This page covers the three pieces in order: how the image is produced, where it runs, and which address it answers on.
 
 :::warning Preview — off by default
-App Works are a **preview**, switched off on every installation until an operator turns them on — see the switches below. **In this preview an App Work cannot be built or deployed end to end:** nothing in the product starts a Build yet, and the worker that applies an App to a cluster refuses every Deployment it receives. This page describes the rules the platform already enforces, so you know what to expect, and says for each part what runs today.
+App Works are a **preview**, switched off on every installation until an operator turns them on — see the switches below. **Start build** on an App Work's **Builds** tab runs a Build, and **Deploy now** on its **Deploy** tab runs a Deployment where the isolated worker is attested. This page describes the rules the platform enforces and says for each part what runs today.
 
 | Switch                            | Read by                                                             | Default          | What it does                                                                                                        |
 | --------------------------------- | ------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `EVER_WORKS_APP_WORKS_ENABLED`    | API and Trigger.dev worker (and the web app when it has no PostHog) | `false`          | Only the exact value `true` turns App Works on.                                                                     |
-| `works-app` (PostHog flag)        | Web app                                                             | Off when missing | Gates the dashboard's **App** chip (not shipped yet). Fails closed: only a strict `true` shows it.                  |
+| `works-app` (PostHog flag)        | Web app                                                             | Off when missing | Gates the dashboard's **App** chip and its **New App Work** form. Fails closed: only a strict `true` shows it.      |
 | `EVER_WORKS_APP_LAUNCHER_ENABLED` | API                                                                 | `false`          | Turns on the [App Launcher](./app-launcher.md), where live App Works appear.                                        |
 | `APP_WORKS_CLOUD_PUSH_ENABLED`    | API                                                                 | `false`          | Lets cloud agent runs push App Work branches — see [Evolving the app](./app-works.md#evolving-the-app-with-agents). |
 
@@ -53,17 +53,23 @@ A Build runs on GitHub's runners in the repository that holds the App Work, so i
 
 On a fork or a private copy, the workflows inherited from the original project are switched off so they do not run on your account; the Ever Works build workflow is the one exception. See [What happens next](./app-works.md#what-happens-next).
 
-**Today:** the build pipeline — preparing the repository, dispatching the workflow, watching the run, confirming the digest — is implemented, but **nothing in the product starts a Build**: there is no Builds tab, no Builds API route and no automatic trigger yet. An App spec with `strategy: image` does not need a Build.
+How to read the **Builds** tab, its settings and the reasons a Build is not deployable are on [Builds](./app-builds.md).
+
+**Today:** a Build starts from **Start build** on the App Work's **Builds** tab, or with `POST /api/works/:id/builds` (edit access, at most 10 an hour). A second request for the same commit within 10 seconds answers the same Build. An App spec with `strategy: image` does not need a Build.
+
+### When a Build fails
+
+Open the Build on the **Builds** tab. It says what went wrong, what to do about it, and shows the last lines of the log. **Ask an agent to fix this** opens **Request a change** already filled in with all of that, the commit and the link to the logs. Edit the text as you like and send it: the agent works on a branch and opens a pull request, as described in [Evolving the app](./app-works.md#evolving-the-app-with-agents). The button is there for members with edit access, and not while the operator has paused changes.
 
 ## Deploy targets
 
-Every App Work has one deploy target, chosen when it is created (the `deployProvider` field of the create request). There is no route to change it yet.
+Every App Work has one deploy target, chosen when it is created (the `deployProvider` field of the create request). You can change it later under **Where should it run?** on the App Work's **Deploy** tab (**Use this target**), or with `PUT /api/works/:id/app-target`.
 
-| Target                      | How you choose it                                                                       | What it means                                                                                                                                                                                                                                                                                             |
-| --------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **None — don't deploy yet** | Leave `deployProvider` out. This is the default.                                        | Nothing runs anywhere. You can still let agents change the code. A deploy request is refused with `target_none`, and no license can refuse this target, because it runs nothing.                                                                                                                          |
-| **Your cluster**            | Name the Kubernetes deployment plugin (`k8s`), configured with **your own** kubeconfig. | The App runs in a Kubernetes cluster you control, reached only with that Work's own kubeconfig. The platform's managed cluster sources are refused for an App Work. A passing cluster connection check must be on record before a Deployment starts; the route that runs that check is not available yet. |
-| **Ever Works Apps**         | `deployProvider: "ever-works"`.                                                         | Hosting managed by Ever Works. **Not available:** creating with it is refused with `managed_hosting_unavailable`.                                                                                                                                                                                         |
+| Target                      | How you choose it                                                                       | What it means                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **None — don't deploy yet** | Leave `deployProvider` out. This is the default.                                        | Nothing runs anywhere. You can still let agents change the code. A deploy request is refused with `target_none`, and no license can refuse this target, because it runs nothing.                                                                                                                                                                                                    |
+| **Your cluster**            | Name the Kubernetes deployment plugin (`k8s`), configured with **your own** kubeconfig. | The App runs in a Kubernetes cluster you control, reached only with that Work's own kubeconfig. The platform's managed cluster sources are refused for an App Work. A passing cluster connection check must be on record before a Deployment starts; **Connect your cluster** on the **Deploy** tab (**Check connection**) runs it, as does `POST /api/works/:id/app-target/check`. |
+| **Ever Works Apps**         | `deployProvider: "ever-works"`.                                                         | Hosting managed by Ever Works, labelled **Ever Works (managed)** on the Deploy tab. Off by default: until an operator sets `EVER_WORKS_APPS_MANAGED_ENABLED=true`, creating with it is refused with `managed_hosting_unavailable`. See [Ever Works (managed)](./app-works-managed-target.md).                                                                                       |
 
 See [Kubernetes Deployment](./k8s-deployment.md) for configuring the Kubernetes plugin itself.
 
@@ -86,7 +92,7 @@ Whoever chooses the cluster receives everything the App renders into it — ever
 
 Editors keep everything else: ordinary deploys and rollbacks, a cluster re-check without a new kubeconfig, other target settings, environment values, Builds, pause, resume, remove without data, and cancel. A deploy nobody pressed (a Build-triggered auto-deploy) with an unconfirmed credential is refused `cluster_changed_unconfirmed` (named `owner_confirmation_required`) until the owner deploys once. A switch is off only when set to exactly `false`, which restores the previous behaviour; see `apps/api/.env.example`.
 
-**The image pull credential.** A private Build image is pulled with the App's stored **read-only pull token** (saved on the Builds tab). On **Your cluster**, when no pull token is stored, the Deployment is refused `pull_credential_unavailable` ("store a read-only pull token for this App") rather than placing the owner's GitHub token in the cluster: that token reaches every repository the owner can. An operator can set `APP_PULL_OWNER_TOKEN_FALLBACK=true` (worker environment; default off) to allow the owner's token again, and even then only for a Deployment the owner requested from a signed-in session — never an editor's, an API key's or a Build-triggered one. Where the GitHub App can mint one, the fallback uses an installation token limited to `packages: read`.
+**The image pull credential.** A private Build image is pulled with the App's stored **read-only pull token** (saved on the Builds tab). On **Your cluster**, when no pull token is stored, the Deployment is refused `pull_credential_unavailable` ("store a read-only pull token for this App") rather than placing the owner's GitHub token in the cluster: that token reaches every repository the owner can. An operator can set `APP_PULL_OWNER_TOKEN_FALLBACK=true` (worker environment; default off) to allow the owner's token again, and even then only for a Deployment the owner requested from a signed-in session — never an editor's, an API key's or a Build-triggered one. Where the GitHub App can mint one, the fallback uses an installation token limited to `packages: read`. The **Builds** tab warns from 14 days before the token expires and says so in red once it has. An expired token is never used: add a new one in the same place.
 
 A pasted kubeconfig is also checked when it is saved: one that runs a credential plugin (`exec`, `auth-provider`), reads a token or certificate **file**, sets a proxy or skips TLS verification is refused `422 kubeconfig_unsupported` before it is stored. The same check, plus pinning the cluster address to a public one, now runs before every **dependency** operation (provision, outputs, release, backup status) on your cluster. Both follow `EVER_WORKS_APPS_GUARD_DEPENDENCY_KUBECONFIG` (default on).
 
@@ -110,7 +116,7 @@ curl -X POST https://api.ever.works/api/works/<id>/deploy \
 | `422 notAnAppWork`             | The Work is not an App Work. Other Works deploy through their own [deploy route](../api/deployment.md).                         |
 | `404`                          | The Work does not exist, is not visible to you, or belongs to another account — one answer for all three.                       |
 
-The preconditions you are most likely to see:
+The preconditions you are most likely to see (the messages on the screen, and what to do about each, are on [When something goes wrong with an app](./app-works-trouble.md#deploying-is-refused)):
 
 | Code                                                               | Meaning                                                                                                                                                                                                                                                                            |
 | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -129,7 +135,13 @@ The preconditions you are most likely to see:
 
 A Deployment is carried out by a worker that talks to the cluster, never by the API process. In production that worker must be **attested** as isolated — an operator sets `EVER_WORKS_APPS_CLUSTER_WORKER_ISOLATED=true` (default `false`) to state that it has no route to internal networks. Until then every deploy request answers `422 worker_not_isolated` and creates nothing. Outside production the worker is always treated as attested. A job runtime that can run the App deploy job is also required.
 
-**Today:** the deploy route evaluates the preconditions above and, when they pass, dispatches the Deployment — but the worker re-checks them when it picks the Deployment up, and that re-check still stops at the isolated-worker step for every Deployment. The worker's runtime environment, image-pull credentials and cluster target are also not connected yet. So **no Deployment completes** in this preview.
+**Today:** the deploy route evaluates the preconditions above and, when they pass, dispatches the Deployment. The worker re-checks them when it picks the Deployment up, skipping the isolated-worker step only for the Deployment that holds the App Work's deploy lock, and then applies it to the cluster.
+
+## Is the app up?
+
+The App Work's **Overview** answers this at the top, in the **App status** card: the state (Live, Degraded, Down, Can't reach your cluster, Paused), the app's address, when the cluster was last checked, how many copies of each component are ready, and the **Source** link when the license asks for one. The card turns red when the app is down, and names a component that ran out of memory in the last 24 hours. An app that was never deployed shows one line and the way to the **Deploy** tab, where the full picture and every action are.
+
+The card is read when the page loads. Everyone who can open the App Work sees it; the link to the Deploy tab is shown to members who can deploy.
 
 ## Addresses
 
@@ -141,7 +153,7 @@ A running App Work publishes one **primary** address, chosen in this order:
 
 The **apps domain** is `EVER_WORKS_APPS_DOMAIN`. When it is unset, it is the platform's own domain (`EVER_WORKS_DOMAIN`, default `ever.works`), so an App is served as `<label>.ever.works` out of the box. An operator who sets a dedicated apps domain must pick one that is not equal to, under, or a parent of the platform's own domain or the hosts of its API and web URLs; an unusable value logs an error and turns the managed subdomain off rather than guessing.
 
-**Today:** the platform does not yet allocate a managed label or write its DNS record for an App Work, and a Deployment is what publishes an address — so no App Work has an address yet. See [Managed Hosting](./managed-hosting.md) and [Custom Domains](./custom-domains.md) for how other Works get theirs.
+**Today:** when a Deployment on **Your cluster** goes live, the platform allocates the Work's managed label if it has none and points `<label>.<apps domain>` at the address the cluster's ingress reported. It skips this when the apps domain or its DNS is not configured, when the owner turned the managed subdomain off, or when that address is not public. See [Managed Hosting](./managed-hosting.md) and [Custom Domains](./custom-domains.md) for how other Works get theirs.
 
 ## Related
 

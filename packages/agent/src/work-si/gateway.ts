@@ -149,14 +149,14 @@ export class HostedModelGateway implements ModelGateway {
             },
             { 'X-Ever-Deployment': id, 'Idempotency-Key': operation },
         );
-        const text = result?.choices?.[0]?.message?.content;
         if (
-            (result?.model && result.model !== WORK_SI_MODEL) ||
-            typeof text !== 'string' ||
-            !text.trim() ||
-            text.length > 12000
+            result?.model !== WORK_SI_MODEL ||
+            !Array.isArray(result.choices) ||
+            result.choices.length !== 1
         )
             throw unavailable();
+        const text = result.choices[0]?.message?.content;
+        if (typeof text !== 'string' || !text.trim() || text.length > 12000) throw unavailable();
         return text.trim();
     }
 }

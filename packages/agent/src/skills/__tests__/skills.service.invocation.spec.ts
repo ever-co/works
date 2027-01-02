@@ -29,6 +29,7 @@ describe('SkillsService — invocation slugs', () => {
             findById: jest.fn(),
             findByIdAndUser: jest.fn(),
             findByOwnerSlug: jest.fn().mockResolvedValue(null),
+            findTitlesOfOwner: jest.fn(async () => []),
             findByUserIdFiltered: jest.fn(),
             findByUserAndInvocationSlug: jest.fn().mockResolvedValue(null),
             findInvocableByUser: jest.fn().mockResolvedValue([]),
@@ -77,6 +78,34 @@ describe('SkillsService — invocation slugs', () => {
                     BadRequestException,
                 );
             }
+        });
+
+        it('answers a malformed command with a code, next to the usual fields', async () => {
+            const refused = await svc.create('u1', createInput('has space')).catch((e) => e);
+
+            expect(refused.getStatus()).toBe(400);
+            expect(refused.getResponse()).toEqual({
+                statusCode: 400,
+                error: 'Bad Request',
+                message: refused.message,
+                code: 'skill_command_invalid',
+            });
+        });
+
+        it('answers a command that is taken with a code, next to the usual fields', async () => {
+            skills.findByUserAndInvocationSlug.mockResolvedValue(
+                makeSkill({ id: 'other', title: 'Planning Guide', invocationSlug: 'plan' }),
+            );
+
+            const refused = await svc.create('u1', createInput('plan')).catch((e) => e);
+
+            expect(refused.getStatus()).toBe(409);
+            expect(refused.getResponse()).toEqual({
+                statusCode: 409,
+                error: 'Conflict',
+                message: refused.message,
+                code: 'skill_command_taken',
+            });
         });
 
         it('409s on a per-user conflict, naming the conflicting skill', async () => {

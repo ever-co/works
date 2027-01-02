@@ -1,5 +1,6 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { WorkflowsService } from '../workflows.service';
+import { WorkflowStepAgentService } from '../../agents/workflow-step-agent.service';
 import { WorkflowStatus } from '../../entities/workflow.entity';
 import type { WorkflowRepository } from '../../database/repositories/workflow.repository';
 
@@ -24,6 +25,8 @@ const validGraph = () => ({
     nodes: [{ id: 'a', kind: 'noop' }],
     edges: [],
 });
+
+const AGENT_ID = '7c1f5a34-2f0e-4c58-9d5e-0a6f6d1b2c3d';
 
 describe('WorkflowsService', () => {
     let repo: {
@@ -125,6 +128,7 @@ describe('WorkflowsService', () => {
             const nodes = Array.from({ length: 50 }, (_, i) => ({
                 id: `n${i}`,
                 kind: 'agent.delegate',
+                config: { agentId: AGENT_ID },
             }));
             const edges = nodes.slice(0, -1).map((n, i) => ({
                 id: `e${i}`,
@@ -170,10 +174,87 @@ describe('WorkflowsService', () => {
             await expect(
                 service.create('u1', {
                     name: kind,
-                    graph: { id: 'g', entryNodeId: 'a', nodes: [{ id: 'a', kind }], edges: [] },
+                    graph: {
+                        id: 'g',
+                        entryNodeId: 'a',
+                        nodes: [{ id: 'a', kind, config: { agentId: AGENT_ID } }],
+                        edges: [],
+                    },
                 }),
             ).resolves.toBeDefined();
         }
+    });
+
+    describe('a step that gives work to an Agent', () => {
+        const agents = { findByIdAndUser: jest.fn() };
+        const graphWith = (config?: Record<string, unknown>) => ({
+            id: 'g',
+            entryNodeId: 'a',
+            nodes: [
+                { id: 'a', kind: 'noop' },
+                { id: 'b', name: 'Write the summary', kind: 'agent.delegate', config },
+            ],
+            edges: [{ id: 'e', kind: 'sequential', from: 'a', to: 'b' }],
+        });
+
+        beforeEach(() => {
+            agents.findByIdAndUser
+                .mockReset()
+                .mockResolvedValue({ id: AGENT_ID, status: 'active', workId: null });
+            service = new WorkflowsService(
+                repo as unknown as WorkflowRepository,
+                new WorkflowStepAgentService(agents as never),
+            );
+        });
+
+        it('is refused on save, with its name, while no Agent is chosen', async () => {
+            await expect(
+                service.create('u1', { name: 'Weekly', graph: graphWith({ objective: 'x' }) }),
+            ).rejects.toMatchObject({
+                status: 400,
+                response: {
+                    code: 'agent-not-chosen',
+                    stepId: 'b',
+                    message: 'Step “Write the summary” gives work to an Agent. Choose which one.',
+                },
+            });
+            expect(repo.create).not.toHaveBeenCalled();
+        });
+
+        it('is saved with an Agent of the person in the same Organization', async () => {
+            const scope = { tenantId: 't1', organizationId: 'o1' };
+            await service.create(
+                'u1',
+                { name: 'Weekly', graph: graphWith({ agentId: AGENT_ID }) },
+                scope,
+            );
+
+            expect(agents.findByIdAndUser).toHaveBeenCalledWith(AGENT_ID, 'u1', scope);
+            expect(repo.create).toHaveBeenCalled();
+        });
+
+        it('is refused with an Agent the person cannot use', async () => {
+            agents.findByIdAndUser.mockResolvedValue(null);
+
+            await expect(
+                service.update('u1', 'w1', { graph: graphWith({ agentId: AGENT_ID }) }),
+            ).rejects.toMatchObject({ response: { code: 'agent-not-found', stepId: 'b' } });
+            expect(repo.update).not.toHaveBeenCalled();
+        });
+
+        it('may name a paused Agent, which can work again before the workflow runs', async () => {
+            agents.findByIdAndUser.mockResolvedValue({ id: AGENT_ID, status: 'paused' });
+
+            await service.update('u1', 'w1', { graph: graphWith({ agentId: AGENT_ID }) });
+
+            expect(repo.update).toHaveBeenCalled();
+        });
+
+        it('leaves a stored workflow without an Agent alone when only its name changes', async () => {
+            await service.update('u1', 'w1', { name: 'Weekly summary' });
+
+            expect(repo.update).toHaveBeenCalledWith('w1', 'u1', { name: 'Weekly summary' });
+        });
     });
 
     describe('get', () => {

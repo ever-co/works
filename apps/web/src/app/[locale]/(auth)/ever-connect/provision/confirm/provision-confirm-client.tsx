@@ -13,6 +13,10 @@ import { Button } from '@/components/ui/button';
 import { MarkdownField, isOverMarkdownLimit } from '@/components/markdown/MarkdownField';
 import type { ProvisionSummary } from '@/lib/api/ever-connect-provision';
 import { ROUTES } from '@/lib/constants';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useMounted } from '@/lib/hooks/use-mounted';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { everConnectProvisionFailureKey } from '../provision-fragment';
 
 /** The Mission description's API limit (`@MaxLength(10000)`). */
@@ -45,8 +49,10 @@ export function ProvisionConfirmClient({
     failure,
 }: ProvisionConfirmClientProps) {
     const t = useTranslations('everConnect.provision');
+    const answerOf = useAnswerOf();
     const key = useRef<string | null>(null);
     const [error, setError] = useState<ProvisionFailure | null>(failure ?? null);
+    const [noAnswerText, setNoAnswerText] = useState<string | null>(null);
     const [isSending, startSend] = useTransition();
 
     const display = summary?.display;
@@ -59,6 +65,14 @@ export function ProvisionConfirmClient({
     );
     const [missionTitle, setMissionTitle] = useState(display?.firstMission?.title ?? '');
     const [missionGoal, setMissionGoal] = useState(display?.firstMission?.goal ?? '');
+    const isPageReady = useMounted();
+    // Not the goal: its text can only be read until the page is ready.
+    const formRef = useEarlyInput((textOf) => {
+        setName(textOf('name'));
+        setLegalName(textOf('legalName'));
+        setTemplate(textOf('template'));
+        setMissionTitle(textOf('missionTitle'));
+    });
 
     if (!summary || !display) {
         return (
@@ -86,6 +100,7 @@ export function ProvisionConfirmClient({
     const create = () => {
         if (isSending) return;
         setError(null);
+        setNoAnswerText(null);
         key.current ??= crypto.randomUUID();
         const idempotencyKey = key.current;
         const title = missionTitle.trim();
@@ -93,17 +108,24 @@ export function ProvisionConfirmClient({
         // The field shows its own "too long" message.
         if (staffs && isOverMarkdownLimit(goal, MISSION_GOAL_MAX_LENGTH)) return;
         startSend(async () => {
-            const result = await confirmProvisionCompany(
-                {
-                    name: name.trim(),
-                    legalName: legalName.trim(),
-                    staffTemplateSlug: staffs && template ? template : null,
-                    firstMission: staffs && title && goal ? { title, goal } : null,
-                },
-                idempotencyKey,
+            const result = await answerOf(
+                confirmProvisionCompany(
+                    {
+                        name: name.trim(),
+                        legalName: legalName.trim(),
+                        staffTemplateSlug: staffs && template ? template : null,
+                        firstMission: staffs && title && goal ? { title, goal } : null,
+                    },
+                    idempotencyKey,
+                ),
+                { canRepeat: true },
             );
             if (result.success) {
                 window.location.assign(result.returnTo);
+                return;
+            }
+            if (isLostAnswer(result)) {
+                setNoAnswerText(result.error);
                 return;
             }
             setError(result.failure);
@@ -113,23 +135,30 @@ export function ProvisionConfirmClient({
     const decline = () => {
         if (isSending) return;
         setError(null);
+        setNoAnswerText(null);
         startSend(async () => {
-            const result = await declineProvision();
+            const result = await answerOf(declineProvision(), { canRepeat: true });
             if (result.success) {
                 window.location.assign(result.returnTo);
+                return;
+            }
+            if (isLostAnswer(result)) {
+                setNoAnswerText(result.error);
                 return;
             }
             setError(result.failure);
         });
     };
 
-    const alert = error ? (
+    const failureText = error ? t(everConnectProvisionFailureKey(error)) : null;
+    const alertText = noAnswerText ?? failureText;
+    const alert = alertText ? (
         <p
             role="alert"
             data-testid="ever-connect-provision-confirm-error"
             className="bg-warning/10 border border-warning/20 px-4 py-3 rounded-lg text-sm text-text dark:text-text-dark"
         >
-            {t(everConnectProvisionFailureKey(error))}
+            {alertText}
         </p>
     ) : null;
 
@@ -157,6 +186,8 @@ export function ProvisionConfirmClient({
         >
             <ThemeToggle variant="fixed" />
             <form
+                ref={formRef}
+                method="post"
                 className="space-y-4"
                 data-testid="ever-connect-provision-confirm-form"
                 onSubmit={(event) => {
@@ -171,6 +202,7 @@ export function ProvisionConfirmClient({
                     </label>
                     <input
                         id="provision-name"
+                        name="name"
                         className={INPUT_CLASS}
                         value={name}
                         maxLength={200}
@@ -184,6 +216,7 @@ export function ProvisionConfirmClient({
                     </label>
                     <input
                         id="provision-legal-name"
+                        name="legalName"
                         className={INPUT_CLASS}
                         value={legalName}
                         maxLength={200}
@@ -199,6 +232,7 @@ export function ProvisionConfirmClient({
                             </label>
                             <select
                                 id="provision-template"
+                                name="template"
                                 className={INPUT_CLASS}
                                 value={template}
                                 onChange={(event) => setTemplate(event.target.value)}
@@ -220,6 +254,7 @@ export function ProvisionConfirmClient({
                             </label>
                             <input
                                 id="provision-mission-title"
+                                name="missionTitle"
                                 className={INPUT_CLASS}
                                 value={missionTitle}
                                 maxLength={200}
@@ -238,7 +273,11 @@ export function ProvisionConfirmClient({
                         />
                     </>
                 ) : null}
-                <Button type="submit" disabled={isSending || !name.trim()} fullWidth>
+                <Button
+                    type="submit"
+                    disabled={!isPageReady || isSending || !name.trim()}
+                    fullWidth
+                >
                     {t('create')}
                 </Button>
                 <Button

@@ -78,6 +78,11 @@ export enum AgentHaltReason {
     CAP = 'cap',
     /** An operator stopped agents platform-wide. */
     PLATFORM = 'platform',
+    /**
+     * Its heartbeat cadence has no upcoming time: it does not parse, or it
+     * never matches again (a 29 February cron after its last leap day).
+     */
+    SCHEDULE = 'schedule',
 }
 
 /**
@@ -159,33 +164,40 @@ export interface AgentTarget {
  */
 export type AgentScorecardPeriod = 'weekly' | 'monthly' | 'quarterly';
 
+/** What the platform can count for one scorecard metric by itself. */
+export type AgentScorecardSource = 'runs-completed' | 'tasks-done' | 'prs-merged';
+
 /**
- * One quantified goal on an Agent's scorecard (Agent Scorecards
- * increment 1 — data model + manual editing + display). Stored as a
+ * One quantified goal on an Agent's scorecard. Stored as a
  * `simple-json` array on `agents.scorecard`.
  *
  * - `key`     — kebab-case identifier, unique within the scorecard
  *               (stable handle for testids / future automation).
  * - `label`   — human-readable metric name (<= 80 chars).
  * - `target`  — the goal value for the period.
- * - `current` — the latest measured value (manually edited in this
- *               increment; auto-updating from run output is a follow-up).
+ * - `current` — the latest measured value. Typed by a person, unless
+ *               `countedFrom` is set: then it is stored as `null` and
+ *               counted on every read, and `null` in an answer means the
+ *               count could not be read.
  * - `floor`   — optional minimum acceptable value; below it the metric
  *               reads as critical.
  * - `stretch` — optional stretch goal; at/above it the metric reads as
  *               exceeded.
  * - `unit`    — optional display unit ("PRs", "%", "$"...).
  * - `period`  — weekly | monthly | quarterly.
+ * - `countedFrom` — optional; what the platform counts for this metric.
+ *               Absent or null = a person types `current`.
  */
 export interface AgentScorecardMetric {
     key: string;
     label: string;
     target: number;
-    current: number;
+    current: number | null;
     floor?: number | null;
     stretch?: number | null;
     unit?: string | null;
     period: AgentScorecardPeriod;
+    countedFrom?: AgentScorecardSource | null;
 }
 
 /**
@@ -193,7 +205,14 @@ export interface AgentScorecardMetric {
  *
  * - `propose`  — ask the AI for the next action (default; delivers visible work).
  * - `noop`     — exit cheaply without an AI call.
- * - `observe`  — read scope state + emit an activity row; no AI call.
+ * - `observe`  — read scope state + emit an activity row; nothing written.
+ *
+ * An idle tick is a scheduled heartbeat with no open Task assigned to the
+ * Agent (`AgentRepository.hasOpenAssignedTasks`). The dispatcher skips the
+ * idle tick of a `noop` Agent before any run exists. The idle tick of an
+ * `observe` Agent runs with only its reading tools and a read-only prompt
+ * (`AgentRunService`). Run now, a heartbeat with assigned work, and Task or
+ * chat runs behave as `propose` whatever the value.
  */
 export enum AgentIdleBehavior {
     PROPOSE = 'propose',
@@ -316,6 +335,14 @@ export class Agent {
     lane?: string | null;
 
     /**
+     * The ready-made Agent this one was made from (`starter-planner`, ...), stamped by
+     * `AgentTemplatesService`. `null` for every other Agent and for the ones made before the
+     * column existed: their origin is unknown and is not guessed from the name.
+     */
+    @Column({ type: 'varchar', length: 100, nullable: true })
+    templateSlug?: string | null;
+
+    /**
      * Direct manager for the Org Chart + `AGENTS.md reportsTo:` on company
      * import (teams-and-companies spec §1.2). Raw self-reference column —
      * FK ON DELETE SET NULL by migration; same-org + acyclicity are
@@ -424,6 +451,15 @@ export class Agent {
 
     @Column({ type: 'int', default: 3 })
     pauseAfterFailures: number;
+
+    /**
+     * How long a run of this Agent may take, in seconds (AW-09 FR-40 to
+     * FR-42), 60 to 14,400. NULL uses the deployment's limit, see
+     * `run-time-limit.ts`. Migration
+     * `1799290000000-AddAgentRunFailureAndTimeLimit`.
+     */
+    @Column({ type: 'int', nullable: true })
+    maxRunDurationSeconds?: number | null;
 
     // ── Halt reason (AW-23) ──
     // Eight columns that turn "this agent is paused" into an answer.

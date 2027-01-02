@@ -417,11 +417,11 @@ describe('Upstream messages — the whole block, in all 21 bundles (APW-02 T35)'
                     translated,
                     `${locale}: ${NAMESPACE}.${leaf} is no longer a plural`,
                 ).toContain('plural');
-                // `=1` and `other` are the categories the source uses, and the
-                // repo's translator is told to keep categories intact.
+                // The source writes one as `=1`. A translation may write it as `one`, the
+                // form of its language, which in Russian or Ukrainian also covers 21 and 31.
                 expect(english, `en: ${leaf}`).toContain('=1 {');
-                expect(translated, `${locale}: ${NAMESPACE}.${leaf} lost a category`).toContain(
-                    '=1 {',
+                expect(translated, `${locale}: ${NAMESPACE}.${leaf} lost a category`).toMatch(
+                    /(?:=1|\bone) \{/,
                 );
                 expect(translated, `${locale}: ${NAMESPACE}.${leaf} lost a category`).toContain(
                     'other {',

@@ -1,11 +1,14 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import messages from '../../../messages/en.json';
 
-const mocks = vi.hoisted(() => ({ save: vi.fn() }));
+const mocks = vi.hoisted(() => ({ save: vi.fn(), toastError: vi.fn() }));
 
+vi.mock('sonner', () => ({ toast: { error: mocks.toastError } }));
 vi.mock('@/app/actions/save-account', () => ({ saveAnonymousAccount: mocks.save }));
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
@@ -26,17 +29,19 @@ const TERMS = [
     },
 ];
 
+const FORM = (
+    <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+        <SaveAccountForm
+            expiresAt={null}
+            termsDocuments={TERMS}
+            workNames={['Coffee shops in Lisbon']}
+            totalWorks={1}
+        />
+    </NextIntlClientProvider>
+);
+
 function renderForm() {
-    render(
-        <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
-            <SaveAccountForm
-                expiresAt={null}
-                termsDocuments={TERMS}
-                workNames={['Coffee shops in Lisbon']}
-                totalWorks={1}
-            />
-        </NextIntlClientProvider>,
-    );
+    render(FORM);
 }
 
 async function fillAndSubmit(username = '') {
@@ -65,6 +70,30 @@ describe('SaveAccountForm', () => {
                 username: 'jane-doe',
             }),
         );
+    });
+
+    it('saves what was typed before the page was ready, and not earlier', async () => {
+        const container = document.body.appendChild(document.createElement('div'));
+        container.innerHTML = renderToString(FORM);
+        expect(screen.getByTestId('save-account-submit')).toBeDisabled();
+        const typed = {
+            'Email address': 'jane@example.com',
+            Password: 'MySecure123!',
+            'Confirm password': 'MySecure123!',
+        };
+        for (const [label, text] of Object.entries(typed)) {
+            screen.getByLabelText<HTMLInputElement>(label).value = text;
+        }
+        screen.getByRole<HTMLInputElement>('checkbox').checked = true;
+
+        const root = await act(async () => hydrateRoot(container, FORM));
+        await userEvent.click(screen.getByTestId('save-account-submit'));
+
+        expect(mocks.save).toHaveBeenCalledWith(
+            expect.objectContaining({ email: 'jane@example.com', password: 'MySecure123!' }),
+        );
+        await act(async () => root.unmount());
+        container.remove();
     });
 
     it('says what a typed username will be saved as', async () => {
@@ -101,6 +130,16 @@ describe('SaveAccountForm', () => {
         expect(
             await screen.findByText('This username is taken. Try jane-doe-2, or leave it empty.'),
         ).toBeInTheDocument();
+        expect(mocks.toastError).not.toHaveBeenCalled();
+    });
+
+    it('says it in a notice, which stays on the next page, when the person has left', async () => {
+        const error = 'The account could not be saved. Try again.';
+        mocks.save.mockResolvedValue({ success: false, error, reason: 'left_page' });
+        renderForm();
+        await fillAndSubmit();
+
+        await waitFor(() => expect(mocks.toastError).toHaveBeenCalledWith(error));
     });
 
     it('swaps the form for "start again / sign in" once the temporary session has ended', async () => {
@@ -121,5 +160,26 @@ describe('SaveAccountForm', () => {
         );
         expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login');
         expect(screen.queryByTestId('save-account-submit')).toBeNull();
+    });
+
+    it('keeps what was typed when the connection is lost', async () => {
+        mocks.save.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderForm();
+        await fillAndSubmit();
+
+        expect(await screen.findByText(messages.api.errors.noAnswer)).toBeInTheDocument();
+        expect(screen.getByTestId('save-account-submit')).toBeEnabled();
+        expect(screen.getByLabelText('Email address')).toHaveValue('jane@example.com');
+    });
+
+    it('brings the sentence above the fields into view', async () => {
+        const scrolled = vi.fn();
+        Element.prototype.scrollIntoView = scrolled;
+        mocks.save.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderForm();
+        await fillAndSubmit();
+
+        const sentence = await screen.findByText(messages.api.errors.noAnswer);
+        expect(scrolled.mock.contexts).toEqual([sentence]);
     });
 });

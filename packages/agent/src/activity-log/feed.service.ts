@@ -18,6 +18,7 @@ import {
 import { AgentRepository } from '../database/repositories/agent.repository';
 import type { OwnershipScope } from '../database/ownership-scope';
 import type { ActivityLog } from '../entities/activity-log.entity';
+import type { ActivityFeedPosition, ActivityFeedWindow } from '../entities/activity-log.types';
 import type { Agent } from '../entities/agent.entity';
 import {
     FEED_USER_ACTION_TYPES,
@@ -39,6 +40,8 @@ export interface FeedPageQuery {
     /** Opaque cursor from a previous page's `nextCursor`. */
     cursor?: string | null;
     limit?: number;
+    /** Opaque `window` of an away summary: only the entries it counted. */
+    window?: string | null;
 }
 
 /** A cursor that does not decode. The client drops it and reloads page one. */
@@ -76,7 +79,8 @@ const ROSTER_PAGE_SIZE = 200;
  * actor agent. Only counts are kept between reads, so memory stays bounded.
  */
 const LEGACY_ACTOR_PAGE_SIZE = 500;
-const PERSON_ACTION_TYPES = [...FEED_USER_ACTION_TYPES];
+/** Actions the signed-in person takes, as a list a query can bind. */
+export const PERSON_ACTION_TYPES: readonly string[] = [...FEED_USER_ACTION_TYPES];
 
 /**
  * Sum two sets of per-agent counts, keeping the newest activity time. The
@@ -113,22 +117,52 @@ export function encodeFeedCursor(position: { createdAt: string; id: string }): s
 
 /** Opaque cursor → `{ createdAt, id }`, or {@link FeedInvalidCursorError}. */
 export function decodeFeedCursor(cursor: string): { createdAt: string; id: string } {
-    if (typeof cursor !== 'string' || cursor.length === 0 || cursor.length > CURSOR_MAX_LENGTH) {
+    return readFeedPosition(decodeOpaque(cursor));
+}
+
+/** The entries between two places, both included → opaque base64url token. */
+export function encodeFeedWindow({ oldest, newest }: ActivityFeedWindow): string {
+    const token = {
+        o: { t: oldest.createdAt, i: oldest.id },
+        n: { t: newest.createdAt, i: newest.id },
+    };
+    return Buffer.from(JSON.stringify(token), 'utf8').toString('base64url');
+}
+
+/** Opaque token → the two places, or {@link FeedInvalidCursorError}. */
+export function decodeFeedWindow(token: string): ActivityFeedWindow {
+    const { o, n } = decodeOpaque(token);
+    return { oldest: readFeedPosition(o), newest: readFeedPosition(n) };
+}
+
+function decodeOpaque(token: string): Record<string, unknown> {
+    if (typeof token !== 'string' || token.length === 0 || token.length > CURSOR_MAX_LENGTH) {
         throw new FeedInvalidCursorError();
     }
-    if (!/^[A-Za-z0-9_-]+$/.test(cursor)) {
+    if (!/^[A-Za-z0-9_-]+$/.test(token)) {
         throw new FeedInvalidCursorError();
     }
     let parsed: unknown;
     try {
-        parsed = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8'));
+        parsed = JSON.parse(Buffer.from(token, 'base64url').toString('utf8'));
     } catch {
         throw new FeedInvalidCursorError();
     }
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    if (!isRecord(parsed)) {
         throw new FeedInvalidCursorError();
     }
-    const { t, i } = parsed as { t?: unknown; i?: unknown };
+    return parsed;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function readFeedPosition(value: unknown): ActivityFeedPosition {
+    if (!isRecord(value)) {
+        throw new FeedInvalidCursorError();
+    }
+    const { t, i } = value;
     if (typeof t !== 'string' || !CURSOR_TIMESTAMP.test(t) || !isUuid(i)) {
         throw new FeedInvalidCursorError();
     }
@@ -177,6 +211,7 @@ export class FeedService {
         }
 
         const cursor = query.cursor ? decodeFeedCursor(query.cursor) : undefined;
+        const window = query.window ? decodeFeedWindow(query.window) : undefined;
         const limit = clamp(query.limit, FEED_PAGE_SIZE_DEFAULT, 1, FEED_PAGE_SIZE_MAX);
         const since = new Date(now.getTime() - FEED_HISTORY_DAYS * DAY_MS);
         const kinds = normalizeFeedKinds(query.kinds, query.failedOnly === true);
@@ -187,6 +222,9 @@ export class FeedService {
                 agentIds: validAgentIds.length > 0 ? validAgentIds : undefined,
                 kindFilter: kinds ? { kinds, sets: KIND_SETS } : undefined,
                 cursor,
+                window,
+                // The summary the window comes from left these out as well.
+                exceptPersonActionTypes: window ? PERSON_ACTION_TYPES : undefined,
                 since,
                 limit,
             },
@@ -207,6 +245,7 @@ export class FeedService {
             nextCursor,
             hasMore: nextCursor !== null,
             historyFloor: since.toISOString(),
+            asOf: now.toISOString(),
         };
     }
 
@@ -280,6 +319,7 @@ export class FeedService {
             nextCursor: null,
             hasMore: false,
             historyFloor: new Date(now.getTime() - FEED_HISTORY_DAYS * DAY_MS).toISOString(),
+            asOf: now.toISOString(),
         };
     }
 

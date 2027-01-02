@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     FLEET_AGENT_SESSION_PROVIDERS,
     FLEET_SCHEDULE_NAME_MAX_LENGTH,
@@ -14,6 +15,8 @@ import {
 } from '@ever-works/contracts';
 import { listNodeCheckoutsAction } from '@/app/actions/fleet-checkouts';
 import { Button } from '@/components/ui/button';
+import { NumberInput } from '@/components/ui/number-input';
+import { typedTextDirection } from '../typed-text-direction';
 import { schedulesClient } from './schedules.client';
 import {
     cadenceFromDraft,
@@ -24,6 +27,7 @@ import {
     viewerTimeZone,
     type CadenceDraft,
 } from './schedules.shared';
+import { useNodeCadenceText } from './use-node-cadence-text';
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 const FORMS: CadenceDraft['form'][] = ['every', 'hourly', 'daily', 'weekdays', 'days', 'cron'];
@@ -82,12 +86,14 @@ export function NewNodeScheduleDialog({
     const [agentConfirmation, setAgentConfirmation] =
         useState<FleetAgentSessionScheduleConfirmation | null>(null);
     const tn = useTranslations('fleet.schedules');
+    const locale = useLocale();
+    const nodeCadenceText = useNodeCadenceText();
 
     const target = nodes.find((candidate) => candidate.id === nodeId) ?? node;
-    const viewerZone = useMemo(() => viewerTimeZone(), []);
+    const viewerZone = usePageTimeZone() ?? viewerTimeZone();
     const computerZone = target.timeZone ?? null;
     const built = cadenceFromDraft(draft);
-    const preview = previewFires(built.cadence, computerZone, viewerZone, Date.now());
+    const preview = previewFires(built.cadence, computerZone, viewerZone, Date.now(), locale);
     useEffect(() => {
         if (kind !== 'agent' || agents !== null) return;
         let cancelled = false;
@@ -153,6 +159,9 @@ export function NewNodeScheduleDialog({
         }
         setError(result.error.hint ?? t('failed'));
     };
+    /** The draft cannot change while a confirmation is shown, so it is what the platform describes. */
+    const confirmedCadence = (cadenceHuman: string): string =>
+        built.cadence ? nodeCadenceText(built.cadence, cadenceHuman) : cadenceHuman;
     const patch = (next: Partial<CadenceDraft>) => setDraft((current) => ({ ...current, ...next }));
 
     const save = async (confirm: boolean) => {
@@ -216,7 +225,8 @@ export function NewNodeScheduleDialog({
                         })}
                     </p>
                     <p className="text-xs">
-                        {agentConfirmation.agentName} · {agentConfirmation.cadenceHuman}
+                        {agentConfirmation.agentName} ·{' '}
+                        {confirmedCadence(agentConfirmation.cadenceHuman)}
                     </p>
                     <p className="text-xs" data-testid="fleet-schedule-credential-note">
                         {tn('unattendedCredentialNote', { computer: agentConfirmation.nodeName })}
@@ -250,7 +260,10 @@ export function NewNodeScheduleDialog({
                             computer: confirmation.nodeName,
                         })}
                     </p>
-                    <pre className="whitespace-pre-wrap rounded bg-surface-secondary px-2 py-1 font-mono text-xs dark:bg-surface-secondary-dark">
+                    <pre
+                        dir="ltr"
+                        className="whitespace-pre-wrap rounded bg-surface-secondary px-2 py-1 font-mono text-xs dark:bg-surface-secondary-dark"
+                    >
                         {confirmation.command}
                     </pre>
                     <p className="text-xs">
@@ -260,7 +273,7 @@ export function NewNodeScheduleDialog({
                         })}
                     </p>
                     <p className="text-xs">
-                        {t('confirmWhen', { cadence: confirmation.cadenceHuman })}
+                        {t('confirmWhen', { cadence: confirmedCadence(confirmation.cadenceHuman) })}
                     </p>
                     <p className="text-xs font-medium text-warning">⚠ {t('sandbox')}</p>
                     <div className="flex justify-end gap-2">
@@ -424,6 +437,7 @@ export function NewNodeScheduleDialog({
                     <label className={kind === 'agent' ? 'hidden' : 'flex flex-col gap-1'}>
                         <span className="text-xs">{t('command')}</span>
                         <textarea
+                            dir="ltr"
                             className="min-h-[3rem] rounded border border-border bg-transparent px-2 py-1 font-mono text-xs dark:border-border-dark"
                             value={command}
                             onChange={(event) => setCommand(event.target.value)}
@@ -438,6 +452,7 @@ export function NewNodeScheduleDialog({
                             value={cwd}
                             onChange={(event) => setCwd(event.target.value)}
                             placeholder={t('folderPlaceholder')}
+                            dir={typedTextDirection(cwd)}
                             data-testid="fleet-schedule-folder"
                         />
                     </label>
@@ -460,17 +475,17 @@ export function NewNodeScheduleDialog({
                             </select>
                             {draft.form === 'every' ? (
                                 <label className="inline-flex items-center gap-1">
-                                    <input
-                                        type="number"
-                                        min={1}
-                                        max={59}
-                                        className="w-16 rounded border border-border bg-transparent px-2 py-1 dark:border-border-dark"
-                                        value={draft.minutes}
-                                        onChange={(event) =>
-                                            patch({ minutes: Number(event.target.value) })
-                                        }
-                                        data-testid="fleet-schedule-minutes"
-                                    />
+                                    <span className="block w-16">
+                                        <NumberInput
+                                            min={1}
+                                            max={59}
+                                            isWhole
+                                            className="rounded border-border bg-transparent px-2 py-1 pe-8 rtl:pr-2 dark:border-border-dark dark:bg-transparent"
+                                            value={draft.minutes}
+                                            onChange={(minutes) => patch({ minutes })}
+                                            data-testid="fleet-schedule-minutes"
+                                        />
+                                    </span>
                                     {tc('minutes')}
                                 </label>
                             ) : null}
@@ -490,6 +505,7 @@ export function NewNodeScheduleDialog({
                             ) : null}
                             {draft.form === 'cron' ? (
                                 <input
+                                    dir="ltr"
                                     className="rounded border border-border bg-transparent px-2 py-1 font-mono text-xs dark:border-border-dark"
                                     value={draft.expr}
                                     onChange={(event) => patch({ expr: event.target.value })}

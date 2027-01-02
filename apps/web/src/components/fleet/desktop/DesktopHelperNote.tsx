@@ -40,7 +40,7 @@ export function DesktopHelperNote({
                         {' '}
                         <span data-testid="desktop-signed-available">
                             {t('signedAvailable')}{' '}
-                            <code className="rounded bg-muted px-1 font-mono text-xs">
+                            <code dir="ltr" className="rounded bg-muted px-1 font-mono text-xs">
                                 ever-works-node helper admit --signed
                             </code>
                         </span>

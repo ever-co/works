@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { LineCounter, isMap, isScalar, isSeq, parse as parseYaml, parseDocument } from 'yaml';
 import type { AppSpec, AppSpecIssueCode, AppSpecSeverity } from '@ever-works/contracts';
 import {
@@ -901,6 +902,51 @@ describe('schema.md §22 — a failing and a passing fixture per rule', () => {
 // R19 in blueprint mode (§22:473), the §12 invalid examples (ACC-03-49)
 // ---------------------------------------------------------------------------
 
+describe('R9 — generated samples against `validate.pattern`', () => {
+    function evaluatePattern(pattern: string): readonly AppSpecRuleFinding[] {
+        const document = fixture(
+            '    env:',
+            `        - { name: APP_SECRET, secret: true, generate: { kind: hex, bytes: 32 }, validate: { pattern: '${pattern}' } }`,
+        );
+        return runInNewContext('judge()', { judge: () => evaluate(document) }, { timeout: 5_000 });
+    }
+
+    it.each(['^[0-9a-f]{64}$', '^(?:[0-9a-f]{8}){8}$', '[0-9]', '^\\S+$', '^(?<key>\\w+)$'])(
+        'accepts %s, which finds a match in every sample',
+        (pattern) => {
+            expect(evaluatePattern(pattern)).toEqual([]);
+        },
+    );
+
+    it.each(['^[0-9a-f]{32}$', '^[A-Z]', '[g-z]', '\\s'])(
+        'reports %s, which finds none',
+        (pattern) => {
+            const findings = evaluatePattern(pattern);
+            expect(codesOf(findings)).toEqual(['generate_validate_conflict']);
+            expect(findings[0].path).toBe('spec.env[0].validate.pattern');
+        },
+    );
+
+    it('judges a pattern with a repeat inside a repeat', () => {
+        const findings = evaluatePattern('^(([0-9a-f])+)+[!]$');
+        expect(codesOf(findings)).toEqual(['generate_validate_conflict']);
+    });
+
+    it.each([
+        ['has a repeat the engine does not take', '^.{0,2000}[!]$'],
+        ['an editor may read in another way', '^[^\\p{L}]+$'],
+    ])('leaves out a pattern that %s', (_, pattern) => {
+        expect(evaluatePattern(pattern)).toEqual([]);
+    });
+
+    it('only warns about a pattern that is too large to check a value with', () => {
+        const findings = evaluatePattern(`^${'\\w{0,1000}'.repeat(40)}[!]$`);
+        expect(findings.map(({ code, severity }) => [code, severity])).toEqual([
+            ['pattern_unsupported', 'warning'],
+        ]);
+    });
+});
+
 describe('R19 — severity depends on where it runs', () => {
     const tagOnly = fixture(
         "    build: { strategy: image, image: 'ghcr.io/example/app:1.2.3' }",
@@ -1306,6 +1352,16 @@ describe('companion checks', () => {
         expect(findings[0].displayPath).toBe('upstreamSync › schedule');
     });
 
+    it('a schedule whose first fire is more than 31 days away stays accepted (R21)', () => {
+        const findings = evaluate(
+            fixture(
+                '    source: { relation: fork, upstream: { repo: calcom/cal.diy } }',
+                "    upstreamSync: { schedule: '*/5 * 1 1 *' }",
+            ),
+        );
+        expect(findings).toEqual([]);
+    });
+
     it('a five-field schedule that fires at most hourly is accepted (R21 boundary)', () => {
         const findings = evaluate(
             fixture(
@@ -1325,6 +1381,18 @@ describe('companion checks', () => {
         );
         expect(codesOf(unsupported)).toEqual(['pattern_unsupported']);
         expect(unsupported[0].displayPath).toBe('env › APP_SECRET › validate › pattern');
+    });
+
+    it('a pattern that is too large for the value check is a pattern_unsupported warning', () => {
+        const findings = evaluate(
+            fixture(
+                '    env:',
+                `        - { name: APP_LABEL, prompt: { description: Label }, validate: { pattern: '^${'\\w{0,1000}'.repeat(6)}$' } }`,
+            ),
+        );
+        expect(codesOf(findings)).toEqual(['pattern_unsupported']);
+        expect(findings[0].severity).toBe('warning');
+        expect(findings[0].params).toEqual({ entry: 'APP_LABEL', maxSize: 10_000 });
     });
 
     it('isRe2Pattern separates RE2 syntax from ECMAScript extensions', () => {

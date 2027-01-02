@@ -17,11 +17,13 @@ import {
     AgentScope,
     AgentStatus,
     type AgentHaltDetail,
+    type AgentScorecardSource,
     type AgentTarget,
 } from '../../entities/agent.entity';
 import { AgentMembership } from '../../entities/agent-membership.entity';
-import { Task } from '../../entities/task.entity';
+import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
+import { countForScorecards } from './agent-scorecard-counts.query';
 import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
 import { recurringTaskDriverIds, whereActiveRecurringTemplate } from './recurring-task-drivers';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
@@ -120,6 +122,21 @@ export class AgentRepository {
     }
 
     /**
+     * The name and the owner of each of these Agents, whoever owns them: for rows that belong to the
+     * person who asks. An Agent that was deleted is left out.
+     */
+    async findNamesByIds(
+        ids: readonly string[],
+    ): Promise<Array<Pick<Agent, 'id' | 'name' | 'userId'>>> {
+        const unique = [...new Set(ids)];
+        if (unique.length === 0) return [];
+        return this.repository.find({
+            select: { id: true, name: true, userId: true },
+            where: { id: In(unique) },
+        });
+    }
+
+    /**
      * Live Feed actor roster — one keyset page of the agents in an ownership
      * scope, in id order, with only the columns the roster shows. Archived
      * agents are left out, as on every catalog surface.
@@ -179,6 +196,27 @@ export class AgentRepository {
     }
 
     /**
+     * The names in the place `findByUserIdAndSlug` looks in, for the same check: whether a name is
+     * there already. They must not be shown to anybody.
+     */
+    async findNamesInScope(
+        userId: string,
+        scope: AgentScope,
+        opts: { missionId?: string | null; ideaId?: string | null; workId?: string | null } = {},
+    ): Promise<Array<Pick<Agent, 'id' | 'name'>>> {
+        return this.repository.find({
+            select: { id: true, name: true },
+            where: {
+                userId,
+                scope,
+                missionId: opts.missionId ?? IsNull(),
+                ideaId: opts.ideaId ?? IsNull(),
+                workId: opts.workId ?? IsNull(),
+            },
+        });
+    }
+
+    /**
      * AW-20 — the Agents of this user that already hold a lane.
      *
      * Roster provisioning asks this before it creates anything: a lane
@@ -205,6 +243,38 @@ export class AgentRepository {
             })),
             order: { createdAt: 'ASC' },
         });
+    }
+
+    /**
+     * The person's own Agents in this workspace that were made from one of these ready-made ones,
+     * oldest first. Archived ones are left out: they take no new Tasks.
+     */
+    async findByUserAndTemplateSlugs(
+        userId: string,
+        templateSlugs: readonly string[],
+        ownershipScope?: OwnershipScope,
+    ): Promise<Agent[]> {
+        if (templateSlugs.length === 0) return [];
+        const branches = ownershipWhere<Agent>(userId, ownershipScope);
+        return this.repository.find({
+            where: branches.map((branch) => ({
+                ...branch,
+                templateSlug: In([...templateSlugs]),
+                status: Not(AgentStatus.ARCHIVED),
+            })),
+            order: { createdAt: 'ASC' },
+        });
+    }
+
+    /**
+     * AW-20 — the person's Agent on `lane`, in any of their workspaces,
+     * archived or not. `uq_agents_user_lane` lets a person hold one such
+     * row, and while it exists no other Agent of theirs can take the lane.
+     * Roster provisioning asks this when that index refuses a lane, to name
+     * the Agent that holds it.
+     */
+    async findLaneHolder(userId: string, lane: string): Promise<Agent | null> {
+        return this.repository.findOne({ where: { userId, lane } });
     }
 
     async findByUserIdScoped(
@@ -395,7 +465,9 @@ export class AgentRepository {
         }
 
         const total = await qb.getCount();
-        qb.orderBy('agent.updatedAt', 'DESC')
+        // Agents saved in the same moment need the id as well: without it one of them can
+        // be on two pages of "Load more" and another on none.
+        qb.orderBy({ 'agent.updatedAt': 'DESC', 'agent.id': 'DESC' })
             .take(filter.limit ?? 50)
             .skip(filter.offset ?? 0);
         const rows = await qb.getMany();
@@ -481,6 +553,54 @@ export class AgentRepository {
     }
 
     /**
+     * Does the Agent have work waiting: an open Task (anything but Done or
+     * Cancelled) that it is an agent assignee of, or whose own `agentId` it
+     * is when the Task has no agent assignee? The same assignee-first rule
+     * {@link findRecurringTaskDrivers} resolves a Task's Agent with.
+     *
+     * Not owner-scoped on purpose: it answers one yes or no about one Agent
+     * and returns nothing of the Tasks it reads.
+     */
+    async hasOpenAssignedTasks(agentId: string): Promise<boolean> {
+        const tasksQb = this.repository.manager.createQueryBuilder(Task, 'task');
+        const assignedSql = tasksQb
+            .subQuery()
+            .select('1')
+            .from(TaskAssignee, 'assignee')
+            .where('assignee.taskId = task.id')
+            .andWhere('assignee.assigneeType = :assigneeType')
+            .andWhere('assignee.assigneeId = :agentId')
+            .getQuery();
+        const anyAgentAssigneeSql = tasksQb
+            .subQuery()
+            .select('1')
+            .from(TaskAssignee, 'anyAssignee')
+            .where('anyAssignee.taskId = task.id')
+            .andWhere('anyAssignee.assigneeType = :assigneeType')
+            .getQuery();
+        const row = await tasksQb
+            .select('task.id', 'id')
+            .where('task.status NOT IN (:...closedStatuses)', {
+                closedStatuses: [TaskStatus.DONE, TaskStatus.CANCELLED],
+            })
+            .andWhere(
+                new Brackets((assigned) => {
+                    assigned.where(`EXISTS ${assignedSql}`).orWhere(
+                        new Brackets((owned) => {
+                            owned
+                                .where('task.agentId = :agentId')
+                                .andWhere(`NOT EXISTS ${anyAgentAssigneeSql}`);
+                        }),
+                    );
+                }),
+            )
+            .setParameters({ assigneeType: 'agent', agentId })
+            .limit(1)
+            .getRawOne();
+        return row !== undefined;
+    }
+
+    /**
      * Per Agent, its most recent ENDED run of any kind (Task, fleet,
      * heartbeat, chat) — the Agents card's "Last run" — in one statement for
      * a list page. See {@link findLatestEndedRunsByAgent}; `agents.lastRunAt`
@@ -490,6 +610,15 @@ export class AgentRepository {
         agentIds: readonly string[],
     ): Promise<Map<string, LatestEndedAgentRun>> {
         return findLatestEndedRunsByAgent(this.repository.manager, agentIds);
+    }
+
+    /** The numbers behind the counted metrics of Agent scorecards. See {@link countForScorecards}. */
+    async countForScorecards(
+        source: AgentScorecardSource,
+        agentIds: readonly string[],
+        window: { from: Date; to: Date },
+    ): Promise<Map<string, number>> {
+        return countForScorecards(this.repository.manager, source, agentIds, window);
     }
 
     async save(agent: Agent): Promise<Agent> {
@@ -630,6 +759,58 @@ export class AgentRepository {
     }
 
     /**
+     * Move a due heartbeat to its next slot WITHOUT running it: the idle tick
+     * of a `noop` Agent. Only the schedule moves. `lastRunAt`, `lastRunStatus`
+     * and `errorCount` keep describing the last heartbeat that ran, and the
+     * status stays `active`, so a skipped tick reads neither as a run nor as
+     * a stuck or failed Agent.
+     *
+     * The same guards as {@link tryClaimForRun}, so it loses cleanly to a
+     * concurrent claim, a pause or a cadence change. `false` when it lost.
+     */
+    async skipDueHeartbeat(
+        agentId: string,
+        dueAt: Date,
+        nextHeartbeatAt: Date | null,
+    ): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({ nextHeartbeatAt, updatedAt: new Date() })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('nextHeartbeatAt = :dueAt', { dueAt })
+            .andWhere('heartbeatPausedAt IS NULL')
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
+     * Bring an Agent whose last heartbeat its budget refused back to its next
+     * normal slot, once its cap was saved. A refused heartbeat waits about an
+     * hour before the next try (`nextHeartbeatAfterBudgetRefusal`); a raised
+     * or removed cap should not wait that long.
+     *
+     * Only an active Agent with a live heartbeat whose next slot lies later
+     * than `nextHeartbeatAt` moves: a paused heartbeat, an Agent that is
+     * paused, archived, in error or running, and one whose last heartbeat was
+     * not refused all stay as they are. `false` when nothing moved.
+     */
+    async resumeBudgetRefusedHeartbeat(agentId: string, nextHeartbeatAt: Date): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({ nextHeartbeatAt, updatedAt: new Date() })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('lastRunStatus = :refused', { refused: 'budget-blocked' })
+            .andWhere('nextHeartbeatAt > :nextHeartbeatAt', { nextHeartbeatAt })
+            .andWhere('heartbeatPausedAt IS NULL')
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * FU-2 (post-review) — manual run-now variant. Permissive about
      * `nextHeartbeatAt` (manual agents may have no scheduled heartbeat)
      * and accepts ACTIVE *or* ERROR (operator hitting "Run now" on a
@@ -677,6 +858,10 @@ export class AgentRepository {
      * Release the Agent back to `active` after a successful run, with
      * the computed `nextHeartbeatAt`. Resets errorCount + sets
      * lastRunStatus.
+     *
+     * The bookkeeping is always written; the status moves only while it is
+     * still the `running` the claim set, so an Agent archived or paused
+     * while its run was going stays archived or paused.
      */
     async releaseAfterRun(
         agentId: string,
@@ -684,11 +869,52 @@ export class AgentRepository {
         lastRunStatus: string,
     ): Promise<void> {
         await this.repository.update(agentId, {
-            status: AgentStatus.ACTIVE,
             nextHeartbeatAt,
             lastRunStatus,
             errorCount: 0,
         });
+        await this.releaseClaimedStatus(agentId, AgentStatus.ACTIVE);
+    }
+
+    /**
+     * Move the Agent out of the `running` its run claim set. `false` when the
+     * status changed meanwhile (archived, or paused by a halt), which is then
+     * left as it is.
+     */
+    private async releaseClaimedStatus(agentId: string, to: AgentStatus): Promise<boolean> {
+        return this.transitionStatus(agentId, AgentStatus.RUNNING, to);
+    }
+
+    /**
+     * Release the Agent after a heartbeat that neither succeeded nor failed:
+     * its spending cap refused it, a person interrupted it, or it could not
+     * be enqueued. `errorCount` is left as it is, so the run neither hides
+     * earlier failures nor adds one, and `lastRunStatus` says why it did not
+     * run.
+     *
+     * The Agent goes back where its failure count puts it: `active` with its
+     * next slot, or `error` when the count already stopped it (a "Run now" on
+     * an Agent in `error` that its cap refused). The status only moves while
+     * it is still the `running` the claim set.
+     */
+    async releaseAfterUncountedRun(
+        agentId: string,
+        nextHeartbeatAt: Date | null,
+        lastRunStatus: string,
+    ): Promise<void> {
+        const agent = await this.repository.findOne({
+            where: { id: agentId },
+            select: ['id', 'errorCount', 'pauseAfterFailures'],
+        });
+        if (!agent) return;
+        const stoppedByFailures = agent.errorCount >= agent.pauseAfterFailures;
+        if (stoppedByFailures) {
+            await this.repository.update(agentId, { nextHeartbeatAt: null, lastRunStatus });
+            await this.transitionStatus(agentId, AgentStatus.RUNNING, AgentStatus.ERROR);
+            return;
+        }
+        await this.repository.update(agentId, { nextHeartbeatAt, lastRunStatus });
+        await this.transitionStatus(agentId, AgentStatus.RUNNING, AgentStatus.ACTIVE);
     }
 
     /**
@@ -696,7 +922,8 @@ export class AgentRepository {
      * Restores the Agent to the priorStatus + priorNextHeartbeatAt
      * captured at claim time so an ERROR-status Agent doesn't get
      * silently promoted to ACTIVE just because the user clicked
-     * "Run now" and the trigger failed.
+     * "Run now" and the trigger failed. Like {@link releaseAfterRun}, the
+     * status moves only while it is still `running`.
      */
     async releaseAfterManualRunFailure(
         agentId: string,
@@ -704,16 +931,18 @@ export class AgentRepository {
         lastRunStatus: string,
     ): Promise<void> {
         await this.repository.update(agentId, {
-            status: prior.priorStatus,
             nextHeartbeatAt: prior.priorNextHeartbeatAt,
             lastRunStatus,
         });
+        await this.releaseClaimedStatus(agentId, prior.priorStatus);
     }
 
     /**
      * Increment the errorCount after a failed run. If the new value
      * crosses `pauseAfterFailures`, transition to `error`. Otherwise
-     * leave at `active` so the dispatcher will retry.
+     * leave at `active` so the dispatcher will retry. Like
+     * {@link releaseAfterRun}, the status moves only while it is still
+     * `running`; `paused` says whether this call moved it to `error`.
      */
     async incrementErrorCount(
         agentId: string,
@@ -726,17 +955,17 @@ export class AgentRepository {
         });
         if (agent && agent.errorCount >= agent.pauseAfterFailures) {
             await this.repository.update(agentId, {
-                status: AgentStatus.ERROR,
                 nextHeartbeatAt: null,
                 lastRunStatus: 'failed',
             });
-            return { paused: true };
+            const paused = await this.releaseClaimedStatus(agentId, AgentStatus.ERROR);
+            return { paused };
         }
         await this.repository.update(agentId, {
-            status: AgentStatus.ACTIVE,
             nextHeartbeatAt,
             lastRunStatus: 'failed',
         });
+        await this.releaseClaimedStatus(agentId, AgentStatus.ACTIVE);
         return { paused: false };
     }
 
@@ -875,6 +1104,7 @@ export class AgentRepository {
                 'agent.errorCount',
                 'agent.lastRunAt',
                 'agent.nextHeartbeatAt',
+                'agent.heartbeatPausedAt',
             ])
             .where('agent.userId = :userId', { userId })
             .andWhere('agent.id IN (:...ids)', { ids: unique });
@@ -956,6 +1186,79 @@ export class AgentRepository {
                 lastRunAt: LessThanOrEqual(olderThan),
             },
         });
+    }
+
+    /**
+     * Active Agents with a scheduled heartbeat and no next slot. Only an
+     * active Agent gets a slot when its cadence is saved, so a schedule saved
+     * while the Agent ran, and missed by its release, left it scheduled with
+     * nothing due: the due scan needs a slot, and the Agent never ran again.
+     * A halted Agent, a paused heartbeat and a manual cadence are not listed.
+     */
+    async findScheduledWithoutSlot(limit: number): Promise<Agent[]> {
+        return this.repository
+            .createQueryBuilder('agent')
+            .where('agent.status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('agent.heartbeatPausedAt IS NULL')
+            .andWhere('agent.haltReason IS NULL')
+            .andWhere('agent.heartbeatCadence IS NOT NULL')
+            .andWhere("agent.heartbeatCadence != 'manual'")
+            .andWhere('agent.nextHeartbeatAt IS NULL')
+            .orderBy('agent.id', 'ASC')
+            .take(limit)
+            .getMany();
+    }
+
+    /**
+     * Give an Agent listed by {@link findScheduledWithoutSlot} its slot back.
+     * The same guards, plus the cadence it was listed with, so it loses
+     * cleanly to a claim, a pause, a halt, a saved cadence or a sweep that
+     * got there first. `false` when it lost.
+     */
+    async restoreLostSlot(
+        agentId: string,
+        cadence: string,
+        nextHeartbeatAt: Date,
+    ): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({ nextHeartbeatAt, updatedAt: new Date() })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('nextHeartbeatAt IS NULL')
+            .andWhere('heartbeatPausedAt IS NULL')
+            .andWhere('haltReason IS NULL')
+            .andWhere('heartbeatCadence = :cadence', { cadence })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
+     * Put an Agent found by {@link findStuckRunning} back to `active` with its
+     * next slot, in one write that applies only while it is still stuck: an
+     * Agent archived meanwhile, released by its late worker, or claimed again
+     * since is left as it is. `true` when this call recovered it.
+     */
+    async recoverStuckRun(
+        agentId: string,
+        olderThan: Date,
+        nextHeartbeatAt: Date | null,
+    ): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({
+                status: AgentStatus.ACTIVE,
+                nextHeartbeatAt,
+                lastRunStatus: 'recovered-stuck',
+                updatedAt: new Date(),
+            })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :running', { running: AgentStatus.RUNNING })
+            .andWhere('lastRunAt <= :olderThan', { olderThan })
+            .execute();
+        return (result.affected ?? 0) > 0;
     }
 
     /**

@@ -11,6 +11,8 @@
  * server-side pack table; the client only ever sends a pack ID.
  */
 
+import { isolateLeftToRight } from '@/lib/utils/bidi';
+
 export interface CreditPackSummary {
     id: string;
     priceCents: number;
@@ -272,14 +274,17 @@ export function formatPaymentMethod(
     return `${brand} •••• ${method.last4}`;
 }
 
-/** `04 / 2031`, or null when the provider gave us no expiry. */
+/**
+ * `04 / 2031`, or null when the provider gave us no expiry. Isolated so a
+ * right-to-left sentence keeps month and year in order.
+ */
 export function formatCardExpiry(
     method: Pick<PaymentMethodSummary, 'expMonth' | 'expYear'> | null,
 ): string | null {
     if (!method?.expMonth || !method?.expYear) {
         return null;
     }
-    return `${String(method.expMonth).padStart(2, '0')} / ${method.expYear}`;
+    return isolateLeftToRight(`${String(method.expMonth).padStart(2, '0')} / ${method.expYear}`);
 }
 
 /**
@@ -381,11 +386,15 @@ export function estimatePaygCents(credits: number, tiers: readonly PaygTier[]): 
     return Math.round(total);
 }
 
-/** `1.00¢`, `0.91¢` — a tier rate for display. */
-export function formatCentsPerCredit(centsPerCredit: string): string {
+/** `1.00¢`, in German `1,00¢` — a tier rate for display. */
+export function formatCentsPerCredit(centsPerCredit: string, locale: string): string {
     const value = Number(centsPerCredit);
     if (!Number.isFinite(value)) return `${centsPerCredit}¢`;
-    return `${value.toFixed(2)}¢`;
+    const rate = value.toLocaleString(locale, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
+    return `${rate}¢`;
 }
 
 /**

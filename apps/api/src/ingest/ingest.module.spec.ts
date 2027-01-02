@@ -23,8 +23,12 @@ jest.mock('@ever-works/agent/database', () => ({
     // Issue + incident intake (§6): the triage filer's Work lookup.
     WorkRepository: class WorkRepository {},
 }));
+jest.mock('@ever-works/agent/cache', () => ({
+    DistributedTaskLockService: class DistributedTaskLockService {},
+}));
 jest.mock('@ever-works/agent/ingest', () => ({
     EventIngestModule: class EventIngestModule {},
+    EventSourcePullService: class EventSourcePullService {},
     EventIngestService: class EventIngestService {},
     IngestedEventRepository: class IngestedEventRepository {},
     IngestInstallBindingRepository: class IngestInstallBindingRepository {},
@@ -297,7 +301,6 @@ describe('GitHubAppModule (no second GitHub webhook receiver)', () => {
         // split is really gone.
         jest.isolateModules(() => {
             jest.unmock('../integrations/github-app/github-app.module');
-            // eslint-disable-next-line @typescript-eslint/no-var-requires
             const source = require('node:fs').readFileSync(
                 require('node:path').join(
                     __dirname,

@@ -175,7 +175,7 @@ export function SessionWhereStep({
 
     const radio = (selected: boolean, disabled = false) =>
         cn(
-            'flex items-center gap-2 rounded-md border px-3 py-2 text-sm text-left',
+            'flex items-center gap-2 rounded-md border px-3 py-2 text-sm text-start',
             selected ? 'border-primary bg-primary/5' : 'border-border dark:border-border-dark',
             disabled && 'opacity-50 cursor-not-allowed',
         );
@@ -218,7 +218,7 @@ export function SessionWhereStep({
             {checkout ? (
                 <>
                     <div
-                        className="grid gap-2 sm:grid-cols-3"
+                        className="grid grid-cols-1 gap-2 sm:grid-cols-3"
                         role="radiogroup"
                         aria-label={t('modeLabel')}
                     >

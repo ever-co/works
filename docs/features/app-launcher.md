@@ -7,12 +7,12 @@ description: The top-bar row of tiles that opens the Ever apps and your live Wor
 
 # App Launcher
 
-The App Launcher is the row of tiles in the top bar that opens the Ever apps and the Works you have deployed.
+The App Launcher is the panel of tiles that opens the Ever apps and the Works you have deployed.
 It is a launcher, not a dashboard: every tile is a link out, and nothing on the surface holds state of its own
 beyond your own arrangement of it.
 
 :::note Where to find it
-The **App Launcher** control in the top bar opens the panel. Your pins, hides and order are also under
+The **App Launcher** control opens the panel. By default it is the Ever mark at the top of the sidebar; under **Position** in **Settings → Preferences** you can move it to the **Top bar** or a **Left rail** of app icons (this browser only). Your pins, hides and order are also under
 **Settings → App Launcher** (`/settings/app-launcher`), and a Work's **Show in App Launcher** switch is in that
 Work's **Settings → General** and on a card on its Overview. All of them appear only while the launcher is switched
 on — see [Turning it off](#turning-it-off). The launcher ships with [App Works](./app-works.md), which are a preview.
@@ -49,7 +49,8 @@ Your arrangement is yours. It is stored per person, and the launcher offers thre
   message telling you the budget is spent.
 - **Hide** takes a tile out of the panel without touching the Work or the app. A hidden tile is still there in
   **Manage apps**, and the Ever app you are currently looking at stays visible while you are looking at it — you
-  cannot hide the surface you are standing on.
+  cannot hide the surface you are standing on. When you have hidden every app of your own, the panel says
+  **You've hidden all your apps.** and **Manage apps** right under it brings you to the list where you show them again.
 - **Order** sets the position of a tile inside its section.
 
 Pins and order for **Works** are per Organization: the same person in two Organizations can arrange the same Work
@@ -74,13 +75,13 @@ read your apps (`apps:read`). That read:
   need your own Ever Works session.
 
 The contract such an app builds against is published as an OpenAPI document,
-[`apw-11.openapi.yaml`](../specs/features/app-works/contracts/openapi/apw-11.openapi.yaml).
+[`apw-11.openapi.yaml`](https://github.com/ever-co/works/blob/develop/docs/specs/features/app-works/contracts/openapi/apw-11.openapi.yaml).
 
 ## What the launcher does not do
 
-- **It never signs you in.** A tile opens an address in a new tab. You may need to sign in to that app, and the
+- **It never signs you in.** A tile opens its address in the same tab (Ctrl, Cmd or a middle click opens a new one). You may need to sign in to that app, and the
   address may ask for its own credentials; the launcher has no shared session, no shared account and no token for
-  another app. The footer says exactly that: _Opens in a new tab. You may need to sign in._
+  another app. The footer says so: _You may need to sign in._
 - **It does not host anything.** Tiles point at addresses that the platform's hosting or your own cluster
   already publishes; nothing starts, stops or scales because you opened the panel.
 - **It does not collect Work content.** A preference row holds an item key, a scope, a visibility flag, a pin

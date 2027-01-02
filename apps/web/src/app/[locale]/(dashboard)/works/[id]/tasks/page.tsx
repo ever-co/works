@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { TASK_DELIVERY_FILTER_GROUPS } from '@ever-works/contracts';
-import { tasksAPI } from '@/lib/api/tasks';
+import { readScopedTasks, type ScopedTasksAddress } from '@/lib/api/scoped-tasks';
 import { workAPI } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
@@ -9,7 +9,10 @@ import { TasksFilterSelects } from '@/components/tasks/TasksFilterSelects';
 import { parseTaskDeliveryFilter } from '@/lib/task-delivery-filter';
 import { RequestChangeDialog } from '@/components/works/app/RequestChangeDialog';
 
-export const metadata: Metadata = { title: 'Tasks' };
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.tasksPage');
+    return { title: t('title') };
+}
 
 /**
  * Tasks feature — Phase 14.3. Tasks tab under /works/[id]/tasks.
@@ -35,7 +38,7 @@ export default async function WorkTasksTabPage({
     searchParams,
 }: {
     params: Promise<{ id: string }>;
-    searchParams?: Promise<{ delivery?: string | string[] }>;
+    searchParams?: Promise<ScopedTasksAddress & { delivery?: string | string[] }>;
 }) {
     const { id } = await params;
     const query = (await searchParams) ?? {};
@@ -47,13 +50,14 @@ export default async function WorkTasksTabPage({
     // Best-effort: a summary miss must never break the Tasks tab, and a Work read miss only
     // withholds the Delivery filter (the layout owns the not-found answer).
     const [result, runsSummary, work] = await Promise.all([
-        tasksAPI.list({
-            workId: id,
-            limit: 100,
-            includeRun: true,
-            includeDelivery: true,
-            ...(delivery ? { deliveryState: TASK_DELIVERY_FILTER_GROUPS[delivery] } : {}),
-        }),
+        readScopedTasks(
+            {
+                workId: id,
+                ...(delivery ? { deliveryState: TASK_DELIVERY_FILTER_GROUPS[delivery] } : {}),
+            },
+            { includeRun: true, includeDecisions: true, includeDelivery: true },
+            query,
+        ),
         workAPI.getRunsSummary(id).catch(() => null),
         workAPI
             .get(id)
@@ -88,7 +92,7 @@ export default async function WorkTasksTabPage({
                 </div>
             )}
             <TasksScopedSection
-                tasks={result.data}
+                {...result}
                 scopeLabel="Work"
                 scopeId={id}
                 runsSummary={runsSummary}

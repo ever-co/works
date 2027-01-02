@@ -11,7 +11,7 @@ import type {
 	IPromptFacade,
 	PipelineExecutionOptions
 } from '@ever-works/plugin';
-import { substituteVariables } from '@ever-works/plugin';
+import { substituteVariables, withBackground } from '@ever-works/plugin';
 
 import { chunkContent } from './content-chunker.js';
 import { loadExistingItems, filterChunk } from './chunk-prefilter.js';
@@ -53,6 +53,7 @@ export interface UrlWorkerContext {
 	tokenAccumulator?: TokenUsageAccumulator;
 	signal?: AbortSignal;
 	promptFacade?: IPromptFacade;
+	skillsPrompt?: string;
 	onLogEntry?: PipelineExecutionOptions['onLogEntry'];
 }
 
@@ -149,10 +150,9 @@ export async function processUrlWorker(url: string, ctx: UrlWorkerContext): Prom
 		logger.log(`Worker: extracted ${extracted.rawContent.length} chars from ${url}`);
 
 		const contentRatio = getWorkerContentBudgetRatio(maxContextTokens);
-		const modelBudgetChars = Math.max(
-			Math.floor((maxContextTokens * contentRatio - WORKER_PROMPT_OVERHEAD_TOKENS) * 4),
-			MIN_CHUNK_CHARS
-		);
+		const skillsChars = ctx.skillsPrompt?.length ?? 0;
+		const contentTokens = maxContextTokens * contentRatio - WORKER_PROMPT_OVERHEAD_TOKENS;
+		const modelBudgetChars = Math.max(Math.floor(contentTokens * 4) - skillsChars, MIN_CHUNK_CHARS);
 		const maxChunkChars = Math.min(modelBudgetChars, MAX_CHUNK_CHARS);
 
 		const { chunks, wasSplit } = await chunkContent(extracted.rawContent, maxChunkChars);
@@ -210,7 +210,8 @@ export async function processUrlWorker(url: string, ctx: UrlWorkerContext): Prom
 					)
 				: DEFAULT_WORKER_SYSTEM_PROMPT
 		) as typeof DEFAULT_WORKER_SYSTEM_PROMPT;
-		const systemPrompt = substituteVariables(sysTemplate, buildWorkerSystemPromptVariables(workContext));
+		const basePrompt = substituteVariables(sysTemplate, buildWorkerSystemPromptVariables(workContext));
+		const systemPrompt = withBackground(basePrompt, { skillsPrompt: ctx.skillsPrompt });
 
 		const chunkTemplate = (
 			ctx.promptFacade && ctx.facadeOptions

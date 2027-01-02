@@ -1,10 +1,13 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import {
     formatElapsed,
     formatStep,
@@ -13,6 +16,7 @@ import {
     type ConsoleLine,
     type ConsolePhase,
     type ConsoleState,
+    type ConsoleTexts,
     type ConsoleTone,
 } from './generation-console';
 
@@ -24,17 +28,6 @@ export interface GenerationConsoleProps {
     readonly onRetry?: () => void;
     readonly className?: string;
 }
-
-const STATUS_TEXT: Record<ConsolePhase, string> = {
-    idle: 'Ready',
-    starting: 'Creating your Work…',
-    'start-failed': 'Could not start',
-    generating: 'Generating…',
-    generated: 'Done',
-    failed: 'Generation failed',
-    cancelled: 'Cancelled',
-    lost: 'Stopped following',
-};
 
 const STATUS_DOT: Record<ConsolePhase, string> = {
     idle: 'bg-text-muted',
@@ -65,16 +58,17 @@ const TONE_GLYPH: Record<ConsoleTone, string> = {
     muted: '·',
 };
 
-const timeFormatter = new Intl.DateTimeFormat(undefined, {
+const CLOCK: Intl.DateTimeFormatOptions = {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
     hour12: false,
-});
+};
 
-function formatTime(iso: string): string {
+function formatTime(iso: string, timeZone: string | undefined): string {
     const date = new Date(iso);
-    return Number.isNaN(date.getTime()) ? '' : timeFormatter.format(date);
+    if (Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat(undefined, { ...CLOCK, timeZone }).format(date);
 }
 
 /**
@@ -93,6 +87,8 @@ export function GenerationConsole({
     onRetry,
     className,
 }: GenerationConsoleProps) {
+    const t = useTranslations('onboarding.setup.console');
+    const locale = useLocale();
     const logRef = useRef<HTMLDivElement>(null);
     const lineCount = state.lines.length;
 
@@ -108,7 +104,9 @@ export function GenerationConsole({
         state.phase === 'failed' ||
         state.phase === 'cancelled' ||
         state.phase === 'lost';
-    const next = failed ? nextStepsFor(state.error, state.phase, state.stopReason) : null;
+    const next = failed
+        ? nextStepsFor(state.error, state.phase, t, state.stopReason, state.errorCode)
+        : null;
     const running = state.phase === 'starting' || state.phase === 'generating';
     const showProgress = state.phase === 'generating' || isTerminalPhase(state.phase);
     const progress = state.progress ?? 0;
@@ -116,7 +114,7 @@ export function GenerationConsole({
     return (
         <section
             data-testid="onboarding-console"
-            aria-label="Generation console"
+            aria-label={t('label')}
             className={cn(
                 'overflow-hidden rounded-xl border border-card-border dark:border-white/9 bg-white dark:bg-card-primary-dark',
                 className,
@@ -130,15 +128,15 @@ export function GenerationConsole({
                     />
                     <span
                         data-testid="onboarding-console-status"
-                        className="truncate text-sm font-medium text-text dark:text-text-dark"
+                        className="min-w-0 break-words text-sm font-medium text-text dark:text-text-dark"
                     >
-                        {STATUS_TEXT[state.phase]}
+                        {t(`phases.${state.phase}`)}
                     </span>
                 </div>
                 <span
                     data-testid="onboarding-console-elapsed"
                     role="timer"
-                    aria-label="Elapsed time"
+                    aria-label={t('elapsed')}
                     className="shrink-0 font-mono text-xs tabular-nums text-text-muted dark:text-text-muted-dark"
                 >
                     {formatElapsed(elapsedMs)}
@@ -152,15 +150,15 @@ export function GenerationConsole({
                             data-testid="onboarding-console-step"
                             className="truncate text-text-secondary dark:text-text-secondary-dark"
                         >
-                            {state.step ? formatStep(state.step) : noStepText(state.phase)}
+                            {state.step ? formatStep(state.step, t) : noStepText(state.phase, t)}
                         </span>
                         <span className="shrink-0 font-semibold tabular-nums text-text dark:text-text-dark">
-                            {progress}%
+                            {percentText(progress, locale)}
                         </span>
                     </div>
                     <div
                         role="progressbar"
-                        aria-label="Generation progress"
+                        aria-label={t('progress')}
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-valuenow={progress}
@@ -168,7 +166,7 @@ export function GenerationConsole({
                     >
                         <div
                             className={cn(
-                                'h-full w-full origin-left rounded-full transition-transform duration-700 ease-out',
+                                'h-full w-full origin-left rtl:origin-right rounded-full transition-transform duration-700 ease-out',
                                 state.phase === 'failed'
                                     ? 'bg-red-500'
                                     : 'bg-text dark:bg-white/80',
@@ -178,7 +176,7 @@ export function GenerationConsole({
                     </div>
                     {state.itemsProcessed ? (
                         <p className="text-xs tabular-nums text-text-muted dark:text-text-muted-dark">
-                            {`${state.itemsProcessed} items generated`}
+                            {t('items', { count: state.itemsProcessed })}
                         </p>
                     ) : null}
                 </div>
@@ -188,7 +186,7 @@ export function GenerationConsole({
                 ref={logRef}
                 role="log"
                 aria-live="polite"
-                aria-label="Generation log"
+                aria-label={t('log')}
                 className="mt-3 max-h-56 overflow-y-auto border-t border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-black/20 px-4 py-3 font-mono text-[11px] leading-5"
             >
                 {state.lines.map((entry) => (
@@ -213,7 +211,7 @@ export function GenerationConsole({
                                 : 'text-red-600 dark:text-red-400',
                         )}
                     >
-                        {state.error}
+                        <bdi>{state.error}</bdi>
                     </p>
                     {next ? (
                         <p
@@ -237,18 +235,19 @@ export function GenerationConsole({
 }
 
 /** The step line before any step was reported. */
-function noStepText(phase: ConsolePhase): string {
-    if (phase === 'generated') return 'All steps done';
-    if (phase === 'failed' || phase === 'cancelled') return 'Stopped before the first step';
-    if (phase === 'lost') return 'No step reported yet';
-    return 'Waiting for the first step…';
+function noStepText(phase: ConsolePhase, t: ConsoleTexts): string {
+    if (phase === 'generated') return t('noStep.done');
+    if (phase === 'failed' || phase === 'cancelled') return t('noStep.stopped');
+    if (phase === 'lost') return t('noStep.lost');
+    return t('noStep.waiting');
 }
 
 function ConsoleRow({ entry }: { entry: ConsoleLine }) {
+    const timeZone = usePageTimeZone();
     return (
         <div className="flex gap-2">
             <span className="w-16 shrink-0 tabular-nums text-text-muted dark:text-text-muted-dark">
-                {formatTime(entry.at)}
+                {formatTime(entry.at, timeZone)}
             </span>
             <span aria-hidden className={cn('w-3 shrink-0 text-center', TONE_TEXT[entry.tone])}>
                 {TONE_GLYPH[entry.tone]}
@@ -259,7 +258,7 @@ function ConsoleRow({ entry }: { entry: ConsoleLine }) {
                     TONE_TEXT[entry.tone],
                 )}
             >
-                {entry.text}
+                <bdi>{entry.text}</bdi>
             </span>
         </div>
     );
@@ -276,6 +275,7 @@ function ConsoleActions({
     onOpenWork?: () => void;
     onRetry?: () => void;
 }) {
+    const t = useTranslations('onboarding.setup.console');
     // An ended session or a Work that is gone cannot be opened from here.
     const workUnreachable =
         state.phase === 'lost' &&
@@ -303,8 +303,8 @@ function ConsoleActions({
                     onClick={onOpenWork}
                     className={openIsPrimary ? primary : secondary}
                 >
-                    Open your Work
-                    <ArrowRight className="h-4 w-4" aria-hidden />
+                    {t('openWork')}
+                    <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
                 </button>
             ) : null}
             {canRetry ? (
@@ -315,28 +315,27 @@ function ConsoleActions({
                     className={canOpenWork ? secondary : primary}
                 >
                     <RotateCcw className="h-4 w-4" aria-hidden />
-                    Try again
+                    {t('retry')}
                 </button>
             ) : null}
             {showPlugins ? (
                 <Link href={ROUTES.DASHBOARD_PLUGINS} className={secondary}>
-                    Open Plugins settings
+                    {t('openPlugins')}
                 </Link>
             ) : null}
             {showSignIn ? (
                 <Link href={ROUTES.AUTH_LOGIN} className={primary}>
-                    Sign in
+                    {t('signIn')}
                 </Link>
             ) : null}
             {showDashboard ? (
                 <Link href={ROUTES.DASHBOARD} className={secondary}>
-                    Go to the dashboard
+                    {t('openDashboard')}
                 </Link>
             ) : null}
             {state.phase === 'generating' ? (
                 <p className="basis-full text-xs text-text-muted dark:text-text-muted-dark">
-                    You can open your Work now — the generation keeps running there and in the
-                    background.
+                    {t('openHint')}
                 </p>
             ) : null}
         </div>

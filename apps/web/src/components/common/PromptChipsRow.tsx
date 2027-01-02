@@ -2,7 +2,16 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
+import {
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+    type CSSProperties,
+    type ReactNode,
+} from 'react';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -17,8 +26,9 @@ import { cn } from '@/lib/utils/cn';
  *   - Edge gradient fades make the hidden chips appear to slide under
  *     the buttons.
  *   - There is **no native scrolling** — the container uses
- *     `overflow-hidden` and the inner track is panned via
- *     `transform: translateX(...)` controlled by React state. Trackpad
+ *     `overflow-hidden` and the inner track is panned via `translate`
+ *     by the `--pan` that React state holds, towards the start of the
+ *     row: left, or right in Arabic and Hebrew. Trackpad
  *     swipes, touch gestures, and mousewheel cannot move the chips;
  *     only the arrow buttons do. Keyboard arrow keys on a focused chip
  *     fall back to the browser's default behavior.
@@ -57,8 +67,8 @@ const STEP = 220;
 
 /**
  * Total horizontal padding in the container when the row is panned to
- * either boundary (atStart: `pl-1 pr-10` = 4 + 40 = 44; atEnd:
- * `pl-10 pr-1` = 40 + 4 = 44). Used to compute `maxOffset` so the
+ * either boundary (atStart: `ps-1 pe-10` = 4 + 40 = 44; atEnd:
+ * `ps-10 pe-1` = 40 + 4 = 44). Used to compute `maxOffset` so the
  * last chip's right edge can fully reach the visible area when the
  * user clicks ▶ all the way — without this, `maxOffset` underestimates
  * by `PADDING_AT_BOUNDARY` and `atEnd` triggers ~40px early (Codex P2
@@ -67,18 +77,40 @@ const STEP = 220;
 const PADDING_AT_BOUNDARY = 44;
 
 /** Padding values that match the Tailwind classes below. Pixel-perfect
- *  mirrors of `pl-1 = 4`, `pl-10 = 40`, etc. */
-const PADDING_LARGE = 40; // pl-10 / pr-10
-const PADDING_SMALL = 4; // pl-1 / pr-1
+ *  mirrors of `ps-1 = 4`, `ps-10 = 40`, etc. */
+const PADDING_LARGE = 40; // ps-10 / pe-10
+const PADDING_SMALL = 4; // ps-1 / pe-1
+
+type PanStyle = CSSProperties & { '--pan': string };
+
+interface Gutters {
+    start: number;
+    end: number;
+}
+
+/** How far a chip reaches past the visible window, at its start and at its end. */
+function hiddenParts(chip: DOMRect, container: DOMRect, gutters: Gutters, isRightToLeft: boolean) {
+    if (isRightToLeft) {
+        return {
+            atStart: chip.right - (container.right - gutters.start),
+            atEnd: container.left + gutters.end - chip.left,
+        };
+    }
+    return {
+        atStart: container.left + gutters.start - chip.left,
+        atEnd: chip.right - (container.right - gutters.end),
+    };
+}
 
 export function PromptChipsRow<TValue extends string = string>({
     chips,
     value,
     onChange,
-    ariaLabel = 'Pick a kind',
+    ariaLabel,
     testIdPrefix,
     className,
 }: PromptChipsRowProps<TValue>) {
+    const t = useTranslations('common');
     const containerRef = useRef<HTMLDivElement | null>(null);
     const trackRef = useRef<HTMLDivElement | null>(null);
 
@@ -108,8 +140,8 @@ export function PromptChipsRow<TValue extends string = string>({
     }, [chips]);
 
     // `clientWidth` includes the container's padding. When the user has
-    // panned away from the start, that padding is `pl-10 pr-10` (80px
-    // total); at the boundaries it's `pl-1 pr-10` or `pl-10 pr-1`
+    // panned away from the start, that padding is `ps-10 pe-10` (80px
+    // total); at the boundaries it's `ps-1 pe-10` or `ps-10 pe-1`
     // (44px total). The chip area visible to the user is therefore
     // `clientWidth - totalPadding`. The largest valid `offset` keeps
     // the last chip's right edge aligned with the inner right padding
@@ -159,23 +191,23 @@ export function PromptChipsRow<TValue extends string = string>({
             // Visible chip window: container interior minus arrow
             // gutters. The gutter is `PADDING_LARGE` on the side that
             // has a button and `PADDING_SMALL` on the side that doesn't.
-            const leftGutter = atStart ? PADDING_SMALL : PADDING_LARGE;
-            const rightGutter = atEnd ? PADDING_SMALL : PADDING_LARGE;
-            const visibleStart = containerRect.left + leftGutter;
-            const visibleEnd = containerRect.right - rightGutter;
+            const gutters = {
+                start: atStart ? PADDING_SMALL : PADDING_LARGE,
+                end: atEnd ? PADDING_SMALL : PADDING_LARGE,
+            };
+            const isRightToLeft = getComputedStyle(container).direction === 'rtl';
+            const hidden = hiddenParts(buttonRect, containerRect, gutters, isRightToLeft);
 
-            if (buttonRect.left < visibleStart) {
-                const delta = buttonRect.left - visibleStart; // negative
-                setOffset((prev) => Math.max(0, prev + delta));
-            } else if (buttonRect.right > visibleEnd) {
-                const delta = buttonRect.right - visibleEnd; // positive
-                setOffset((prev) => Math.min(maxOffset, prev + delta));
+            if (hidden.atStart > 0) {
+                setOffset((prev) => Math.max(0, prev - hidden.atStart));
+            } else if (hidden.atEnd > 0) {
+                setOffset((prev) => Math.min(maxOffset, prev + hidden.atEnd));
             }
         },
         [atStart, atEnd, maxOffset],
     );
 
-    const trackStyle = useMemo(() => ({ transform: `translate3d(${-offset}px, 0, 0)` }), [offset]);
+    const trackStyle = useMemo<PanStyle>(() => ({ '--pan': `${offset}px` }), [offset]);
 
     return (
         <div className={cn('relative w-full', className)}>
@@ -183,16 +215,16 @@ export function PromptChipsRow<TValue extends string = string>({
                 <>
                     <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-12 bg-gradient-to-r from-background to-transparent dark:from-surface-dark"
+                        className="pointer-events-none absolute start-0 top-0 bottom-0 z-10 w-12 bg-gradient-to-r rtl:bg-gradient-to-l from-background to-transparent dark:from-surface-dark"
                     />
                     <button
                         type="button"
                         onClick={() => panBy(-STEP)}
-                        aria-label="Show previous chips"
-                        className="absolute left-0 top-1/2 z-20 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-border/60 bg-background/90 text-text-secondary shadow-md transition-colors hover:bg-foreground/5 hover:text-text dark:border-white/10 dark:bg-surface-dark/90 dark:text-text-secondary-dark dark:hover:bg-white/6 dark:hover:text-text-dark"
+                        aria-label={t('promptChips.previous')}
+                        className="absolute start-0 top-1/2 z-20 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-border/60 bg-background/90 text-text-secondary shadow-md transition-colors hover:bg-foreground/5 hover:text-text dark:border-white/10 dark:bg-surface-dark/90 dark:text-text-secondary-dark dark:hover:bg-white/6 dark:hover:text-text-dark"
                         data-testid={testIdPrefix ? `${testIdPrefix}-scroll-left` : undefined}
                     >
-                        <ChevronLeft className="size-4" aria-hidden="true" />
+                        <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
                     </button>
                 </>
             ) : null}
@@ -204,19 +236,19 @@ export function PromptChipsRow<TValue extends string = string>({
                     // Asymmetric padding — only reserve room for an arrow
                     // button on the side that's currently showing one.
                     !overflowing && 'px-1',
-                    overflowing && !atStart && 'pl-10',
-                    overflowing && atStart && 'pl-1',
-                    overflowing && !atEnd && 'pr-10',
-                    overflowing && atEnd && 'pr-1',
+                    overflowing && !atStart && 'ps-10',
+                    overflowing && atStart && 'ps-1',
+                    overflowing && !atEnd && 'pe-10',
+                    overflowing && atEnd && 'pe-1',
                 )}
             >
                 <div
                     ref={trackRef}
                     role="listbox"
-                    aria-label={ariaLabel}
+                    aria-label={ariaLabel ?? t('promptChips.pick')}
                     data-testid={testIdPrefix ? `${testIdPrefix}-chips` : undefined}
                     style={trackStyle}
-                    className="flex w-max gap-2 transition-transform duration-200 ease-out will-change-transform"
+                    className="flex w-max -translate-x-(--pan) gap-2 transition-transform duration-200 ease-out will-change-transform rtl:translate-x-(--pan)"
                 >
                     {chips.map((c) => {
                         const { Icon } = c;
@@ -227,7 +259,7 @@ export function PromptChipsRow<TValue extends string = string>({
                                     role="option"
                                     aria-disabled="true"
                                     aria-selected="false"
-                                    title="Coming soon"
+                                    title={t('comingSoon')}
                                     className="inline-flex shrink-0 cursor-not-allowed select-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs border-border/40 dark:border-white/5 bg-foreground/[0.03] text-text-muted dark:text-text-muted-dark"
                                     data-testid={
                                         testIdPrefix ? `${testIdPrefix}-${c.value}` : undefined
@@ -236,10 +268,10 @@ export function PromptChipsRow<TValue extends string = string>({
                                     <Icon className="size-3.5 opacity-70" aria-hidden="true" />
                                     <span className="whitespace-nowrap">{c.label}</span>
                                     <span
-                                        aria-label="Coming soon"
-                                        className="ml-1 rounded-full bg-foreground/10 px-1.5 text-[11px] leading-4 font-medium text-text-muted dark:bg-white/10 dark:text-text-muted-dark"
+                                        aria-label={t('comingSoon')}
+                                        className="ms-1 rounded-full bg-foreground/10 px-1.5 text-[11px] leading-4 font-medium text-text-muted dark:bg-white/10 dark:text-text-muted-dark"
                                     >
-                                        Soon
+                                        {t('soon')}
                                     </span>
                                 </span>
                             );
@@ -284,16 +316,16 @@ export function PromptChipsRow<TValue extends string = string>({
                 <>
                     <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-12 bg-gradient-to-l from-background to-transparent dark:from-surface-dark"
+                        className="pointer-events-none absolute end-0 top-0 bottom-0 z-10 w-12 bg-gradient-to-l rtl:bg-gradient-to-r from-background to-transparent dark:from-surface-dark"
                     />
                     <button
                         type="button"
                         onClick={() => panBy(STEP)}
-                        aria-label="Show next chips"
-                        className="absolute right-0 top-1/2 z-20 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-border/60 bg-background/90 text-text-secondary shadow-md transition-colors hover:bg-foreground/5 hover:text-text dark:border-white/10 dark:bg-surface-dark/90 dark:text-text-secondary-dark dark:hover:bg-white/6 dark:hover:text-text-dark"
+                        aria-label={t('promptChips.next')}
+                        className="absolute end-0 top-1/2 z-20 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-border/60 bg-background/90 text-text-secondary shadow-md transition-colors hover:bg-foreground/5 hover:text-text dark:border-white/10 dark:bg-surface-dark/90 dark:text-text-secondary-dark dark:hover:bg-white/6 dark:hover:text-text-dark"
                         data-testid={testIdPrefix ? `${testIdPrefix}-scroll-right` : undefined}
                     >
-                        <ChevronRight className="size-4" aria-hidden="true" />
+                        <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />
                     </button>
                 </>
             ) : null}

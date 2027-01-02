@@ -24,6 +24,7 @@ import {
     MessageCircle,
     LifeBuoy,
     ChevronDown,
+    ListChecks,
     Server,
     Lightbulb,
     type LucideIcon,
@@ -37,6 +38,8 @@ interface HelpDrawerProps {
         totalSteps: number;
         onOpen: () => void;
     };
+    /** Shows the "Get set up" card on Home again (AW-20). Omitted: no entry for it. */
+    onShowChecklist?: () => void;
     /**
      * Tab to show each time the drawer opens. Omitted keeps the drawer on the
      * tab the operator last chose (the Manual on first open).
@@ -48,6 +51,11 @@ interface HelpDrawerProps {
      * Manual tab at that article; it wins over `initialTab`.
      */
     initialTarget?: string | null;
+    /**
+     * Counts the articles asked for from the command palette, which opens over an open drawer: a
+     * new number shows `initialTarget` in place of what the manual showed.
+     */
+    articleRequest?: number;
 }
 
 export type HelpDrawerTab = 'manual' | 'tips' | 'shortcuts' | 'faq' | 'resources';
@@ -84,7 +92,7 @@ function SectionHeading({
         >
             {Icon && <Icon className="h-3.5 w-3.5" aria-hidden="true" />}
             <span>{children}</span>
-            {trailing && <span className="ml-auto">{trailing}</span>}
+            {trailing && <span className="ms-auto">{trailing}</span>}
         </h3>
     );
 }
@@ -113,7 +121,7 @@ function OnboardingEntry({
                 }}
                 className={cn(
                     CARD,
-                    'w-full p-4 text-left transition-colors',
+                    'w-full p-4 text-start transition-colors',
                     'bg-surface dark:bg-surface-secondary-dark',
                     'hover:border-primary/50',
                 )}
@@ -137,12 +145,49 @@ function OnboardingEntry({
     );
 }
 
+/**
+ * "Set up Ever Works": brings the first-hour checklist back to Home, also
+ * after it was hidden. Sits right under the guided setup's entry.
+ */
+function ChecklistEntry({ onShow, onClose }: { onShow: () => void; onClose: () => void }) {
+    const t = useTranslations('dashboard.header.help');
+    return (
+        <button
+            type="button"
+            onClick={() => {
+                onShow();
+                onClose();
+            }}
+            className={cn(
+                CARD,
+                'w-full p-4 text-start transition-colors',
+                'bg-surface dark:bg-surface-secondary-dark',
+                'hover:border-primary/50',
+            )}
+        >
+            <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                    <p className="text-xs font-medium text-text dark:text-text-dark">
+                        {t('setUp.action')}
+                    </p>
+                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                        {t('setUp.description')}
+                    </p>
+                </div>
+                <ListChecks className="h-5 w-5 flex-shrink-0 text-text-secondary dark:text-text-secondary-dark" />
+            </div>
+        </button>
+    );
+}
+
 export function HelpDrawer({
     open,
     onClose,
     onboarding,
+    onShowChecklist,
     initialTab,
     initialTarget,
+    articleRequest = 0,
 }: HelpDrawerProps) {
     const t = useTranslations('dashboard.header.help');
     const tCommon = useTranslations('common.ui');
@@ -153,7 +198,7 @@ export function HelpDrawer({
     useEffect(() => {
         if (open && initialTarget) setActiveTab('manual');
         else if (open && initialTab) setActiveTab(initialTab);
-    }, [open, initialTab, initialTarget]);
+    }, [open, initialTab, initialTarget, articleRequest]);
 
     const quickTips = [
         { icon: '1', text: t('quickTips.tip1') },
@@ -199,6 +244,14 @@ export function HelpDrawer({
         { label: t('links.community'), href: DISCUSSIONS_URL, icon: MessageCircle },
     ];
 
+    const hasSetupEntries = Boolean(onboarding || onShowChecklist);
+    const setupEntries = hasSetupEntries ? (
+        <div className="space-y-3">
+            {onboarding && <OnboardingEntry onboarding={onboarding} onClose={onClose} />}
+            {onShowChecklist && <ChecklistEntry onShow={onShowChecklist} onClose={onClose} />}
+        </div>
+    ) : null;
+
     const tabs = [
         { id: 'manual' as const, label: tManual('tabLabel') },
         { id: 'tips' as const, label: t('tabs.tips') },
@@ -225,16 +278,16 @@ export function HelpDrawer({
                 {/* Drawer */}
                 <div className="fixed inset-0 overflow-hidden">
                     <div className="absolute inset-0 overflow-hidden">
-                        <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+                        <div className="pointer-events-none fixed inset-y-0 end-0 flex max-w-full ps-10">
                             <TransitionChild
                                 enter="transform transition ease-in-out duration-300"
-                                enterFrom="translate-x-full"
+                                enterFrom="translate-x-full rtl:-translate-x-full"
                                 enterTo="translate-x-0"
                                 leave="transform transition ease-in-out duration-200"
                                 leaveFrom="translate-x-0"
-                                leaveTo="translate-x-full"
+                                leaveTo="translate-x-full rtl:-translate-x-full"
                             >
-                                <DialogPanel className="pointer-events-auto w-screen max-w-md">
+                                <DialogPanel className="pointer-events-auto w-screen min-w-0 max-w-md">
                                     <div
                                         className={cn(
                                             'flex h-full flex-col overflow-y-auto',
@@ -246,6 +299,7 @@ export function HelpDrawer({
                                         <div
                                             className={cn(
                                                 'sticky top-0 z-10 px-6 pt-4',
+                                                'border-b border-border dark:border-border-dark',
                                                 'bg-white/90 dark:bg-surface-dark/90 backdrop-blur',
                                             )}
                                         >
@@ -281,10 +335,7 @@ export function HelpDrawer({
                                             <div
                                                 role="tablist"
                                                 aria-label={t('title')}
-                                                className={cn(
-                                                    '-mx-6 mt-4 flex items-center gap-6 px-6',
-                                                    'border-b border-border dark:border-border-dark',
-                                                )}
+                                                className="-mx-6 -mb-px mt-4 flex items-center gap-6 overflow-x-auto px-6"
                                             >
                                                 {tabs.map((tab) => {
                                                     const active = activeTab === tab.id;
@@ -296,7 +347,7 @@ export function HelpDrawer({
                                                             aria-selected={active}
                                                             onClick={() => setActiveTab(tab.id)}
                                                             className={cn(
-                                                                'relative -mb-px whitespace-nowrap border-b-2 pb-2.5 pt-1',
+                                                                'relative whitespace-nowrap border-b-2 pb-2.5 pt-1',
                                                                 'text-xs font-medium transition-colors',
                                                                 active
                                                                     ? 'border-primary text-text dark:text-text-dark'
@@ -314,27 +365,16 @@ export function HelpDrawer({
                                         <div className="flex-1 px-6 py-6 space-y-7">
                                             {activeTab === 'manual' && (
                                                 <HelpCenterPanel
+                                                    key={articleRequest}
                                                     initialTarget={initialTarget}
                                                     onClose={onClose}
-                                                    lead={
-                                                        onboarding ? (
-                                                            <OnboardingEntry
-                                                                onboarding={onboarding}
-                                                                onClose={onClose}
-                                                            />
-                                                        ) : null
-                                                    }
+                                                    lead={setupEntries}
                                                 />
                                             )}
 
                                             {activeTab === 'tips' && (
                                                 <>
-                                                    {onboarding && (
-                                                        <OnboardingEntry
-                                                            onboarding={onboarding}
-                                                            onClose={onClose}
-                                                        />
-                                                    )}
+                                                    {setupEntries}
 
                                                     {/* Quick Tips */}
                                                     <section>
@@ -449,7 +489,7 @@ export function HelpDrawer({
                                                                     <div className={CARD}>
                                                                         <DisclosureButton
                                                                             className={cn(
-                                                                                'flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left',
+                                                                                'flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start',
                                                                                 'transition-colors',
                                                                                 'hover:bg-surface dark:hover:bg-surface-secondary-dark',
                                                                             )}

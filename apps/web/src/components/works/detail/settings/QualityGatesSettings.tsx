@@ -4,17 +4,17 @@ import { useState, useTransition } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import {
-    isAppWorkKind,
-    type TaskAcceptanceCheck,
-    type WorkChecksPolicy,
-} from '@ever-works/contracts';
+import { isAppWorkKind, type WorkChecksPolicy } from '@ever-works/contracts';
 import { Select } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useRouter } from '@/i18n/navigation';
 import { updateQualityGatesSettings } from '@/app/actions/dashboard/works';
 import { ChecksEditor } from '@/components/tasks/ChecksEditor';
+import {
+    readableChecks,
+    type EditedAcceptanceCheck,
+} from '@/lib/tasks/acceptance-checks-for-save.shared';
 import { AppChecksAdmissionCard } from '../AppChecksAdmissionCard';
 import { useSettings } from './SettingsContext';
 
@@ -34,6 +34,8 @@ import { useSettings } from './SettingsContext';
  */
 export function QualityGatesSettings() {
     const t = useTranslations('dashboard.workDetail.settings.qualityGates');
+    const tEditor = useTranslations('dashboard.tasksPage.checksEditor');
+    const tNumbers = useTranslations('dashboard.plugins');
     const { context } = useSettings();
     const { work } = context;
     const router = useRouter();
@@ -41,7 +43,7 @@ export function QualityGatesSettings() {
     const policy: WorkChecksPolicy = work.checksPolicy ?? 'off';
     const maxAttempts = work.maxGateAttempts ?? 2;
 
-    const [defaults, setDefaults] = useState<TaskAcceptanceCheck[]>(
+    const [defaults, setDefaults] = useState<EditedAcceptanceCheck[]>(
         (work.checkDefaults ?? []).map((c) => ({ ...c })),
     );
     const [pendingField, setPendingField] = useState<'policy' | 'maxAttempts' | 'defaults' | null>(
@@ -68,6 +70,18 @@ export function QualityGatesSettings() {
             } finally {
                 setPendingField(null);
             }
+        });
+    };
+
+    const saveDefaults = () => {
+        const checks = readableChecks(defaults);
+        if (!checks) {
+            toast.error(tNumbers('wholeNumbersNeeded', { fields: tEditor('timeout') }));
+            return;
+        }
+        const rows = checks.filter((c) => c.command.trim().length > 0 || c.disabled);
+        save('defaults', {
+            checkDefaults: rows.length > 0 ? rows : null,
         });
     };
 
@@ -169,14 +183,7 @@ export function QualityGatesSettings() {
                             type="button"
                             size="sm"
                             disabled={busy}
-                            onClick={() => {
-                                const rows = defaults.filter(
-                                    (c) => c.command.trim().length > 0 || c.disabled,
-                                );
-                                save('defaults', {
-                                    checkDefaults: rows.length > 0 ? rows : null,
-                                });
-                            }}
+                            onClick={saveDefaults}
                             data-testid="quality-gates-defaults-save"
                         >
                             {pendingField === 'defaults' ? '…' : t('defaultsSave')}

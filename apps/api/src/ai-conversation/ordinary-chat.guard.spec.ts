@@ -2,7 +2,13 @@ import 'reflect-metadata';
 import { Test } from '@nestjs/testing';
 import { OpenAiCompatController } from './openai-compat.controller';
 import { OpenAiCompatService } from './openai-compat.service';
-import { OrdinaryChatGuard } from './ordinary-chat.guard';
+import { ordinaryChatError, OrdinaryChatGuard } from './ordinary-chat.guard';
+
+it('preserves ordinary errors with a cycle in their cause chain', () => {
+    const error = new Error('ordinary synthetic provider failure');
+    error.cause = new Error('another failure', { cause: error });
+    expect(ordinaryChatError(error)).toBe(error);
+});
 
 it('rejects a top-level transport mark before whitelisting, regardless of provider or role', () => {
     const guard = new OrdinaryChatGuard();

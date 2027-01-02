@@ -18,6 +18,13 @@ describe('describeCron', () => {
         expect(describeCron('0 0 1 * *')).toBe('Monthly on day 1 at 00:00');
     });
 
+    it('names the minute of an hourly cron that does not run on the full hour', () => {
+        expect(describeCron('17 * * * *')).toBe('Every hour at minute 17');
+        expect(describeCron('17 */2 * * *')).toBe('Every 2 hours at minute 17');
+        expect(describeCron('05 */1 * * *')).toBe('Every hour at minute 5');
+        expect(describeCron('00 */2 * * *')).toBe('Every 2 hours');
+    });
+
     it('maps the literal "manual" cadence', () => {
         expect(describeCron('manual')).toBe('Manual');
     });
@@ -83,5 +90,14 @@ describe('computeNextCronFire', () => {
     it('returns null for an invalid cron', () => {
         expect(computeNextCronFire('bogus', new Date())).toBeNull();
         expect(computeNextCronFire(null, new Date())).toBeNull();
+    });
+
+    it('finds the next run of a yearly schedule', () => {
+        const from = new Date('2026-12-23T03:00:00.000Z');
+        expect(computeNextCronFire('0 9 1 6 *', from)).toBe('2027-06-01T09:00:00.000Z');
+    });
+
+    it('returns null for a schedule that never comes', () => {
+        expect(computeNextCronFire('0 9 30 2 *', new Date('2026-12-23T03:00:00.000Z'))).toBeNull();
     });
 });

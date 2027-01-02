@@ -13,6 +13,8 @@ vi.mock('sonner', () => ({ toast: toastMock }));
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
+    useFormatter: () => ({ relativeTime: () => '2 hours ago' }),
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -89,6 +91,30 @@ describe('FactsPanel', () => {
             init: init as RequestInit,
         }));
     }
+
+    it('marks the fact a link opened, and takes no keyboard focus for it', () => {
+        render(<FactsPanel initial={list([fact('a'), fact('b')])} linkedFactId="a" />);
+        const row = screen.getByTestId('fact-row-a');
+        expect(row.closest('li')).toHaveAttribute('aria-current', 'true');
+        expect(row).not.toHaveFocus();
+        expect(screen.getByTestId('fact-row-b').closest('li')).not.toHaveAttribute('aria-current');
+    });
+
+    it('lists the fact a link opened once when a further page brings it again', async () => {
+        const first = list([fact('old'), fact('a')], { total: 3, nextCursor: 'page-2' });
+        fetchMock.mockResolvedValueOnce(json(list([fact('b'), fact('old')], { total: 3 })));
+        render(<FactsPanel initial={first} linkedFactId="old" />);
+
+        fireEvent.click(screen.getByTestId('memory-facts-load-more'));
+
+        await waitFor(() => expect(screen.getByTestId('fact-row-b')).toBeInTheDocument());
+        const rows = screen.getAllByTestId(/^fact-row-(old|a|b)$/);
+        expect(rows.map((row) => row.getAttribute('data-testid'))).toEqual([
+            'fact-row-old',
+            'fact-row-a',
+            'fact-row-b',
+        ]);
+    });
 
     describe('states', () => {
         it('shows the empty state with Add a fact and a copyable starter prompt', () => {

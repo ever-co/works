@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../../messages/en.json';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 
 /**
  * APW-08 T27 — **Request a change** on the App Work overview. Before this lane the web reached
@@ -98,6 +99,16 @@ describe('RequestChangeDialog (APW-08 T27)', () => {
         expect(screen.getByRole('alert').textContent).toBe(
             messages.dashboard.workDetail.appChange.errors.switchOff,
         );
+    });
+
+    it('keeps the request and says it may have been filed when no answer came', async () => {
+        requestMock.mockRejectedValue(lostConnection());
+        renderWithIntl(<RequestChangeDialog workId="w1" />);
+        await openAndSubmit('Add a dark mode toggle.');
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(noAnswerToChange);
+        expect(screen.getByRole('link', { name: 'Check now' })).toHaveAttribute('href', '/tasks');
+        expect(screen.getByTestId('app-change-text')).toHaveValue('Add a dark mode toggle.');
     });
 
     it('cannot submit an empty request', () => {

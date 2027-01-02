@@ -4,9 +4,10 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Lock } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
-import { updateKbDocumentAction } from '@/app/actions/works/kb-document';
 import type { KbDocumentDto } from '@ever-works/contracts';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { DocumentShelfControls } from '@/components/knowledge/DocumentShelfControls';
+import { useNotSavedText, useSaveDocument } from './use-save-document';
 
 /**
  * EW-641 slice A — slim title row above the workbench editor.
@@ -17,7 +18,7 @@ import { DocumentShelfControls } from '@/components/knowledge/DocumentShelfContr
  * shared `updateKbDocumentAction` server action used by the editor body.
  * Local state is optimistic — the input mirrors what the user typed,
  * and the upstream server-confirmed title only overrides when the
- * action succeeds.
+ * action succeeds. A refused title stays in the input, with "Try again".
  *
  * Out of scope (deliberately): tags editor, description editor, lock
  * toggle. Those land in the slice-B metadata side panel.
@@ -38,6 +39,8 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
     const [error, setError] = useState<string | null>(null);
     const [, startTransition] = useTransition();
     const lastDocIdRef = useRef(document.id);
+    const saveDocument = useSaveDocument(workId, document.id);
+    const notSavedText = useNotSavedText();
 
     // When the parent swaps to a different document (route change), reset
     // the local optimistic state so the input doesn't carry stale text
@@ -51,7 +54,8 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
         setError(null);
     }, [document.id, document.title, document.path]);
 
-    const onBlur = () => {
+    const saveTitle = () => {
+        setError(null);
         const trimmed = title.trim();
         if (trimmed.length === 0) {
             // Don't persist an empty title — revert to the last saved
@@ -61,20 +65,15 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
             return;
         }
         if (trimmed === savedTitle) return;
-        setError(null);
         startTransition(async () => {
-            const result = await updateKbDocumentAction({
-                workId,
-                docId: document.id,
-                body: { title: trimmed },
-            });
+            const result = await saveDocument({ title: trimmed });
             if (result.success) {
                 const next = result.data?.title ?? trimmed;
                 setTitle(next);
                 setSavedTitle(next);
+                noteLibraryChange();
             } else {
-                setError(result.error ?? 'Failed to save title');
-                setTitle(savedTitle);
+                setError(notSavedText(result, t('workbench.contextMenu.updateFailed')));
             }
         });
     };
@@ -91,10 +90,11 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
         >
             <input
                 type="text"
+                dir="auto"
                 data-testid="kb-workbench-document-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                onBlur={onBlur}
+                onBlur={saveTitle}
                 onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                         e.preventDefault();
@@ -103,7 +103,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 }}
                 aria-label={t('panes.editor.title')}
                 className={cn(
-                    'min-w-0 flex-1 bg-transparent text-base font-semibold outline-none',
+                    'min-w-0 flex-1 bg-transparent text-base font-semibold outline-none rtl:text-right',
                     'text-text dark:text-text-dark',
                     'focus:ring-2 focus:ring-primary/40 focus:rounded',
                     'px-1 py-0.5',
@@ -164,12 +164,18 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
             <DocumentShelfControls workId={workId} document={document} />
 
             {error ? (
-                <span
-                    data-testid="kb-workbench-header-error"
-                    role="status"
-                    className="w-full text-[11px] text-red-600 dark:text-red-400"
-                >
-                    {error}
+                <span className="flex w-full flex-wrap items-center gap-2 text-[11px] text-red-600 dark:text-red-400">
+                    <span data-testid="kb-workbench-header-error" role="status">
+                        {error}
+                    </span>
+                    <button
+                        type="button"
+                        data-testid="kb-workbench-header-retry"
+                        onClick={saveTitle}
+                        className="font-medium underline underline-offset-2"
+                    >
+                        {t('workbench.notSaved.retry')}
+                    </button>
                 </span>
             ) : null}
         </header>

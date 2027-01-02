@@ -20,6 +20,9 @@ import {
     resumeAgentRunAction,
     steerAgentRunAction,
 } from '@/app/actions/agents';
+import { lostAnswerTextKey } from '@/lib/lost-answer';
+import { isLostConnection } from '@/lib/no-answer-error';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Run steering (Wave 4 M5) + attach-session action (Wave 4 M8) — the run
@@ -81,6 +84,7 @@ export function TaskRunControls({
     openQuestion?: TaskRunOpenQuestion | null;
 }) {
     const t = useTranslations('dashboard.tasksPage.detail.runControls');
+    const tErrors = useTranslations('api.errors');
     const [draft, setDraft] = useState('');
     const [notice, setNotice] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -100,6 +104,11 @@ export function TaskRunControls({
     // Slice AU — a live fleet run cannot take a mid-run message.
     const canSteer = isLive && !isFleetRun(run);
 
+    const errorText = (err: unknown) => {
+        if (isLostConnection(err)) return tErrors(lostAnswerTextKey(err, false));
+        return readableErrorMessage(err, t('genericError'));
+    };
+
     const act = (fn: () => Promise<string | null>) => {
         setError(null);
         setNotice(null);
@@ -108,7 +117,7 @@ export function TaskRunControls({
                 try {
                     setNotice(await fn());
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('genericError'));
+                    setError(errorText(err));
                 }
             })();
         });
@@ -207,7 +216,7 @@ export function TaskRunControls({
                     {run.taskId && (
                         <Link
                             href={buildDecisionsHref({ tab: 'open', taskId: run.taskId })}
-                            className="mt-2 ml-4 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                            className="mt-2 ms-4 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                             data-testid="task-run-all-decisions-link"
                         >
                             {t('allDecisions')}
@@ -300,7 +309,7 @@ export function TaskRunControls({
                                     disabled={pending || !draft.trim()}
                                     data-testid="task-run-steer-submit"
                                 >
-                                    <SendHorizontal className="w-3.5 h-3.5" />
+                                    <SendHorizontal className="w-3.5 h-3.5 rtl:rotate-180" />
                                     {t('steer')}
                                 </Button>
                             )}

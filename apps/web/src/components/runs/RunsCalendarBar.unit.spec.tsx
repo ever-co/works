@@ -40,6 +40,7 @@ function renderBar(over: Partial<React.ComponentProps<typeof RunsCalendarBar>> =
         window: window(),
         granularity: 'day' as const,
         onGranularityChange: vi.fn(),
+        onWindowDaysChange: vi.fn(),
         onStep: vi.fn(),
         onToday: vi.fn(),
         onShowShortcuts: vi.fn(),
@@ -78,6 +79,18 @@ describe('RunsCalendarBar', () => {
         expect(props.onGranularityChange).toHaveBeenCalledWith('month');
     });
 
+    it('offers the last 7, 30 and 90 days, which have no next or previous window', async () => {
+        const props = renderBar({ windowDays: 30, window: window({ windowDays: 30 }) });
+        const pressed = screen.getAllByRole('button', { pressed: true });
+
+        expect(pressed.map((button) => button.textContent)).toEqual(['lastDays:{"days":30}']);
+        expect(screen.getByRole('button', { name: 'previousWindow' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: 'nextWindow' })).toBeDisabled();
+        await userEvent.setup().click(screen.getByTestId('runs-last-days-90'));
+
+        expect(props.onWindowDaysChange).toHaveBeenCalledWith(90);
+    });
+
     it('states the timezone every time on the page is shown in', () => {
         renderBar();
         expect(screen.getByTestId('runs-timezone').textContent).toBe(
@@ -114,6 +127,18 @@ describe('RunsCalendarBar', () => {
             expect(formatWindowLabel(window({ granularity: 'month' }), 'en-GB')).toBe(
                 'September 2026',
             );
+            expect(formatWindowLabel(window({ windowDays: 7 }), 'en-GB')).toMatch(
+                /^2\s?[–-]\s?8 September 2026$/,
+            );
+        });
+
+        it('writes a week with normal spaces, as a browser does, where the server has thin ones', () => {
+            const range = vi
+                .spyOn(Intl.DateTimeFormat.prototype, 'formatRange')
+                .mockReturnValue('7\u2009–\u200913 September 2026');
+            const week = window({ granularity: 'week', anchorDate: '2026-09-10' });
+            expect(formatWindowLabel(week, 'en-GB')).toBe('7 – 13 September 2026');
+            range.mockRestore();
         });
     });
 });

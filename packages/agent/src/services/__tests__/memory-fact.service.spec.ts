@@ -97,6 +97,13 @@ describe('MemoryFactService', () => {
     });
 
     describe('body bounds', () => {
+        it('drops a NUL character from the body', () => {
+            expect(validateBody('Releases go out on\u0000 Tuesdays')).toBe(
+                'Releases go out on Tuesdays',
+            );
+            expect(() => validateBody(' \u0000 ')).toThrow(BadRequestException);
+        });
+
         it('trims and accepts 1–500 characters', () => {
             expect(validateBody('  hello  ')).toBe('hello');
             expect(validateBody('x'.repeat(500))).toHaveLength(500);

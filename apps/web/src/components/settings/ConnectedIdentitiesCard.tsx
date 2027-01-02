@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useTransition } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { toast } from 'sonner';
 import { AlertTriangle, Diamond, ExternalLink, Fingerprint } from 'lucide-react';
 import {
@@ -26,6 +27,8 @@ import {
     type EverIdSecurityNotice,
 } from '@/lib/auth/ever-id';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 export interface ConnectedIdentitiesCardProps {
     /** `GET /auth/ever-id/identities`, or `null` when it could not be read. */
@@ -102,7 +105,9 @@ export function ConnectedIdentitiesCard({
     const t = useTranslations('dashboard.settings.security.connectedIdentities');
     const tEverId = useTranslations('auth.everId');
     const tError = useTranslations('auth.error.everId');
+    const answerOf = useAnswerOf();
     const format = useFormatter();
+    const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const headingId = useId();
     const blockedId = useId();
@@ -165,14 +170,18 @@ export function ConnectedIdentitiesCard({
 
     const formatAgo = (value: string): string => {
         const date = toDate(value);
-        return date ? format.relativeTime(date) : value;
+        return date ? relativeTimeText(date) : value;
     };
 
     const connect = () => {
         setConnectError(null);
         startConnect(async () => {
             // Only a failure comes back: success navigates away to Ever ID.
-            const result = await startEverIdConnect();
+            const result = await answerOf(startEverIdConnect(), { canRepeat: true });
+            if (isLostAnswer(result)) {
+                setConnectError({ message: result.error, code: 'no_answer' });
+                return;
+            }
             if (result && !result.success) {
                 setConnectError({ message: result.error, code: result.code });
             }
@@ -181,7 +190,8 @@ export function ConnectedIdentitiesCard({
 
     const signInAgain = () => {
         startSignInAgain(async () => {
-            await signInAgainToConnectEverId();
+            const result = await answerOf(signInAgainToConnectEverId(), { canRepeat: true });
+            if (isLostAnswer(result)) toast.error(result.error);
         });
     };
 
@@ -196,7 +206,7 @@ export function ConnectedIdentitiesCard({
         const target = disconnectTarget;
         setDisconnectError(null);
         startDisconnect(async () => {
-            const result = await disconnectEverId(target.id);
+            const result = await answerOf(disconnectEverId(target.id));
             if (result.success) {
                 setDisconnectedIds((previous) => new Set(previous).add(target.id));
                 setDisconnectTarget(null);
@@ -224,7 +234,7 @@ export function ConnectedIdentitiesCard({
                 </h3>
             </div>
 
-            <div className="space-y-4 pl-7">
+            <div className="space-y-4 ps-7">
                 <p className="text-sm text-text-muted dark:text-text-muted-dark">{t('subtitle')}</p>
 
                 {items.length === 0 ? (

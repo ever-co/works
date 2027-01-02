@@ -35,21 +35,29 @@ packages/agent/src/notifications/
 | `generation`   | Work generation successes and failures   |
 | `system`       | Platform-level system notifications      |
 | `security`     | Authentication and access-related alerts |
+| `agent`        | Agent runs, goals and escalations        |
+| `task`         | Tasks and App Work changes               |
+| `digest`       | Scheduled activity digests               |
 
 ## REST Endpoints
 
-All endpoints require JWT authentication.
+All endpoints require [authentication](./authentication.md).
 
 ### GET `/api/notifications`
 
 Retrieve notifications for the current user with optional filters.
 
-| Query Parameter | Type    | Default | Description                                                                          |
-| --------------- | ------- | ------- | ------------------------------------------------------------------------------------ |
-| `unreadOnly`    | boolean | `false` | Return only unread notifications                                                     |
-| `limit`         | number  | `50`    | Maximum results (capped at 100)                                                      |
-| `offset`        | number  | `0`     | Pagination offset                                                                    |
-| `category`      | string  | --      | Filter by category: `ai_credits`, `subscription`, `generation`, `system`, `security` |
+| Query Parameter | Type    | Default | Description                                                                           |
+| --------------- | ------- | ------- | ------------------------------------------------------------------------------------- |
+| `unreadOnly`    | boolean | `false` | Return only unread notifications                                                      |
+| `limit`         | number  | `50`    | Maximum results (clamped to 1-100)                                                    |
+| `offset`        | number  | `0`     | Pagination offset (clamped to 0-1,000,000)                                            |
+| `category`      | string  | --      | Filter by one of the categories above. An unknown value is ignored                    |
+| `includeSilent` | boolean | `false` | Also return notifications written silently because in-app is off for their event type |
+| `silentOnly`    | boolean | `false` | Return only those silent notifications, whatever `includeSilent` says                 |
+
+The response is `{ "notifications": [...] }`. A `limit`, `offset`, `unreadOnly`, `includeSilent` or `silentOnly` value that
+does not parse returns `400`.
 
 ### GET `/api/notifications/unread-count`
 
@@ -101,14 +109,24 @@ Notifications support a `deduplicationKey` field. When set, the service checks f
 
 ### Built-in Notification Helpers
 
-| Method                           | Category     | Persistent | Description                             |
-| -------------------------------- | ------------ | ---------- | --------------------------------------- |
-| `notifyAiCreditsDepleted()`      | `ai_credits` | Yes        | AI provider credits exhausted           |
-| `notifyAiProviderError()`        | `ai_credits` | No         | AI provider returned an error           |
-| `notifyGenerationAccountError()` | `generation` | No         | Work generation failed                  |
-| `notifySchedulePaused()`         | `generation` | No         | Scheduled updates paused                |
-| `notifyGitAuthExpired()`         | `security`   | Yes        | Git provider token expired              |
-| `clearByDeduplicationKey()`      | --           | --         | Remove notification when issue resolves |
+| Method                           | Category     | Persistent | Description                                    |
+| -------------------------------- | ------------ | ---------- | ---------------------------------------------- |
+| `notifyAiCreditsDepleted()`      | `ai_credits` | Yes        | AI provider credits exhausted                  |
+| `notifyAiProviderError()`        | `ai_credits` | No         | AI provider returned an error                  |
+| `notifyGenerationAccountError()` | `generation` | No         | Generation stopped by an account problem       |
+| `notifyGenerationFailed()`       | `generation` | No         | Generation, import or source update failed     |
+| `settleGenerationFailure()`      | --           | --         | The next failure of the Work is told as new    |
+| `notifyWorkGenerationFinished()` | `generation` | No         | A run succeeded. Off until switched on         |
+| `notifyAgentRunFinished()`       | `agent`      | No         | An Agent finished a run. Off until switched on |
+| `notifyMissionBlocked()`         | `system`     | No         | A failed run stopped a Mission                 |
+| `notifyMissionCompleted()`       | `system`     | No         | An integration completed a Mission             |
+| `notifyWorkPublished()`          | `generation` | No         | The site of a Work is live                     |
+| `notifyAgentTaskCompleted()`     | `agent`      | No         | An Agent moved a Task to review or to done     |
+| `notifyAgentTaskFailed()`        | `agent`      | No         | The last attempt of an Agent on a Task failed  |
+| `notifyAgentInboundEmail()`      | `agent`      | No         | An email arrived for an Agent                  |
+| `notifySchedulePaused()`         | `generation` | No         | Scheduled updates paused                       |
+| `notifyGitAuthExpired()`         | `security`   | Yes        | Git provider token expired                     |
+| `clearByDeduplicationKey()`      | --           | --         | Dismiss the notifications once resolved        |
 
 ## Cleanup Service
 
@@ -126,10 +144,17 @@ The cleanup returns counts: `{ expired: number, dismissed: number, old: number }
 
 ```typescript
 @Module({
-	imports: [AgentNotificationsModule, DatabaseModule],
-	controllers: [NotificationsController],
-	providers: [NotificationCleanupService],
-	exports: [AgentNotificationsModule]
+	imports: [AgentNotificationsModule, DatabaseModule, FacadesModule, AuthModule],
+	controllers: [NotificationsController, NotificationPreferencesController, NotificationMatrixController],
+	providers: [
+		NotificationCleanupService,
+		DistributedTaskLockService,
+		NotificationPreferencesService,
+		NotificationFanoutListener,
+		NotificationEventTypeBootstrap,
+		NotificationMatrixService
+	],
+	exports: [AgentNotificationsModule, NotificationPreferencesService]
 })
 export class NotificationsModule {}
 ```

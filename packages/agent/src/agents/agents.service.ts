@@ -27,6 +27,11 @@ import {
     type AgentTarget,
 } from '../entities/agent.entity';
 import { AgentAttachment } from '../entities/agent-attachment.entity';
+import {
+    AgentRun,
+    type AgentRunStatus,
+    type AgentRunTriggerKind,
+} from '../entities/agent-run.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { Work } from '../entities/work.entity';
@@ -35,20 +40,29 @@ import { WorkProposal } from '../entities/work-proposal.entity';
 import { UserUpload } from '../entities/user-upload.entity';
 import { Environment } from '../entities/environment.entity';
 import { AgentRepository, type ListAgentsFilter } from '../database/repositories/agent.repository';
+import { membershipRowsOf } from './agent-target-memberships';
 import { AgentMembershipRepository } from '../database/repositories/agent-membership.repository';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
+import { addInsertionOrderTieBreak } from '../database/insertion-order';
+import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
-import { slugifyText } from '../utils/text.utils';
+import { findFreeSlug, isSameEntryName } from '../utils/free-slug';
+import { AGENT_SLUG_PREFIX } from './agent-slug';
+import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { toAgentDto, type AgentDto } from './types';
 import { computeNextHeartbeat } from './heartbeat-cron';
-import { validateScorecard } from './scorecard';
+import { agentStuckAfterMs } from './run-time-limit';
+import { toStoredScorecard, validateScorecard } from './scorecard';
 import { validateGuardrails, type AgentGuardrails } from './guardrails';
 // Merge-policy matrix (Wave 3, D4). The sanitizer is a pure contracts
 // helper (no Nest graph, no DB), so the agents module gains no runtime
 // dependency on the policy module.
 import {
+    AGENT_BUDGET_CAP_CENTS_MAX,
     AGENT_INIT_SCRIPT_MAX_BYTES,
+    AGENT_RUN_TIME_LIMIT_MAX_SECONDS,
+    AGENT_RUN_TIME_LIMIT_MIN_SECONDS,
     sanitizeMergePolicyOverride,
     type MergePolicyOverride,
 } from '@ever-works/contracts';
@@ -56,17 +70,38 @@ import {
 // five canonical Agent files), so a secret-like value is hard-rejected
 // rather than redacted.
 import { assertNoSecrets } from '../utils/secret-scan';
+import { attachmentName } from '../utils/attachment-name';
 import {
+    ownershipScopeOf,
     ownershipStamp,
     ownershipWhereWith,
     type OwnershipScope,
 } from '../database/ownership-scope';
+import { ActivityLogService } from '../activity-log/activity-log.service';
+import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 
 // Upload IDs are SHA-256 hex strings (the `id` field returned by
 // POST /api/uploads/file). 64 lowercase hex chars — NOT UUID-shaped
 // (Codex + Greptile P1 on PR #1044).
 const SHA256_RE = /^[0-9a-f]{64}$/i;
 const SUPPORTED_AGENT_TARGET_TYPES = new Set(['mission', 'idea', 'work', 'wildcard']);
+
+/** What a pause answers: the Agent, marked when it was paused already. */
+export type AgentPauseResult = AgentDto & { alreadyPaused?: boolean };
+
+/** The slug a name gives, in any alphabet. A name of signs alone gives none and is refused. */
+function agentSlugOf(name: string): string {
+    if (!hasLetterOrDigit(name)) {
+        throw new BadRequestException(
+            'Agent name must contain at least one alphanumeric character.',
+        );
+    }
+    return slugifyOrHash(name, AGENT_SLUG_PREFIX);
+}
+
+function alreadyPausedResult(agent: Agent): AgentPauseResult {
+    return { ...toAgentDto(agent), alreadyPaused: true };
+}
 
 /**
  * Create-Agent input — writable subset of the entity. Validation
@@ -88,6 +123,8 @@ export interface CreateAgentInput {
      * Agent, exactly as before.
      */
     lane?: string | null;
+    /** The ready-made Agent it is made from. Set by `AgentTemplatesService`, never by a request. */
+    templateSlug?: string | null;
     aiProviderId?: string | null;
     modelId?: string | null;
     maxSkillContextTokens?: number;
@@ -129,6 +166,12 @@ export interface AgentAttachmentListRow extends AgentAttachment {
      * object key can't provide the served filename.
      */
     url?: string | null;
+}
+
+/** What {@link AgentsService.getBudget} reads: the Agent, and its budget row or `null` when no cap was ever set. */
+export interface AgentBudgetRead {
+    agent: AgentDto;
+    budget: AgentBudget | null;
 }
 
 export interface UpdateAgentInput {
@@ -188,12 +231,16 @@ export interface UpdateAgentInput {
      * (hard-reject) on write.
      */
     initScript?: string | null;
+    /** How long a run of this Agent may take, in seconds; `null` uses the deployment's limit. */
+    maxRunDurationSeconds?: number | null;
 }
 
 /**
  * Allowed status transitions (agents/spec.md §3.1 FR-5).
  * draft   → active
  * active ⇄ paused
+ * running ⇄ paused              (the run finishes; back to running only
+ *                                while that run still works)
  * active ⇄ running              (running set by dispatcher CAS-claim)
  * active  → error               (set by dispatcher after threshold)
  * error   → paused
@@ -207,11 +254,20 @@ export interface UpdateAgentInput {
 const USER_TRANSITIONS: Record<AgentStatus, AgentStatus[]> = {
     [AgentStatus.DRAFT]: [AgentStatus.ACTIVE, AgentStatus.ARCHIVED],
     [AgentStatus.ACTIVE]: [AgentStatus.PAUSED, AgentStatus.ARCHIVED],
-    [AgentStatus.RUNNING]: [AgentStatus.ARCHIVED],
+    [AgentStatus.RUNNING]: [AgentStatus.PAUSED, AgentStatus.ARCHIVED],
     [AgentStatus.PAUSED]: [AgentStatus.ACTIVE, AgentStatus.ARCHIVED],
     [AgentStatus.ERROR]: [AgentStatus.PAUSED, AgentStatus.ACTIVE, AgentStatus.ARCHIVED],
     [AgentStatus.ARCHIVED]: [],
 };
+
+/**
+ * The runs that claim the Agent when they start (`active → running`) and
+ * release it when they end: the scheduled heartbeat and "Run now". Task, chat
+ * and session runs never touch the Agent's status.
+ */
+const CLAIMING_RUN_KINDS: AgentRunTriggerKind[] = ['heartbeat', 'manual'];
+
+const UNFINISHED_RUN_STATUSES: AgentRunStatus[] = ['queued', 'running'];
 
 /**
  * Core service for the Agents feature (agents/plan.md §2 services
@@ -291,7 +347,68 @@ export class AgentsService {
         // Record visibility (EW-P1-3) — the shared / org tabs and the readable get.
         // Appended LAST + @Optional(): absent means reads stay owner-only.
         @Optional() private readonly accessPolicy?: RecordAccessPolicy,
+        // Activity log: the created / archived / deleted rows. Written here
+        // rather than in the controller because every create path (the
+        // routes, templates, roster seeding, company import, the agent tool)
+        // converges on this service. Appended LAST + @Optional(): absent,
+        // nothing is written.
+        @Optional() private readonly activityLog?: ActivityLogService,
+        // Resume asks it whether the run the Agent was paused in still works.
+        // Appended LAST + @Optional(), raw repo like the ones above.
+        @Optional()
+        @InjectRepository(AgentRun)
+        private readonly agentRunRepo?: Repository<AgentRun>,
     ) {}
+
+    /**
+     * One lifecycle row for the person who acted, in the shape the
+     * controller's pause / resume rows have, so `GET /agents/:id/events`
+     * lists it. The Agent's own tenant / organization are written, nulls
+     * included, so a create made outside a request lands in the same scope
+     * as the Agent. The name is captured because a deleted Agent can no
+     * longer be looked up. Best-effort: a failed write never fails the action.
+     */
+    private async logLifecycle(
+        userId: string,
+        agent: Agent,
+        actionType: ActivityActionType,
+        details: Record<string, unknown>,
+    ): Promise<void> {
+        if (!this.activityLog) return;
+        const scope = ownershipScopeOf(agent);
+        try {
+            await this.activityLog.log({
+                userId,
+                tenantId: scope.tenantId,
+                organizationId: scope.organizationId,
+                action: actionType,
+                actionType,
+                status: ActivityStatus.COMPLETED,
+                summary: `agent ${agent.id} — ${actionType}`,
+                actorLabel: agent.name,
+                details: { ...details, resourceType: 'agent', resourceId: agent.id },
+            });
+        } catch (err) {
+            this.logger.warn(`Could not log ${actionType} for agent ${agent.id}: ${err}`);
+        }
+    }
+
+    /** FR-44: a changed time limit is an Agent settings change in the activity log. */
+    private async logTimeLimitChange(
+        userId: string,
+        before: Agent,
+        patch: Partial<Agent>,
+    ): Promise<void> {
+        if (patch.maxRunDurationSeconds === undefined) return;
+        const from = before.maxRunDurationSeconds ?? null;
+        const to = patch.maxRunDurationSeconds;
+        if (from === to) return;
+        await this.logLifecycle(userId, before, ActivityActionType.AGENT_UPDATED, {
+            changedFields: ['maxRunDurationSeconds'],
+            from,
+            to,
+        });
+    }
 
     /**
      * Record an `agent.*` event in its own transaction after the write
@@ -388,11 +505,7 @@ export class AgentsService {
                     ? this.agents.findRecurringTaskDrivers(userId, ids, ownershipScope)
                     : undefined,
             ),
-            this.readListFact('latest-run', () =>
-                typeof this.agents.findLatestEndedRuns === 'function'
-                    ? this.agents.findLatestEndedRuns(ids)
-                    : undefined,
-            ),
+            this.readLatestRuns(ids),
         ]);
         return rows.map((row) => {
             const next: AgentDto = { ...row };
@@ -409,6 +522,23 @@ export class AgentsService {
             }
             return next;
         });
+    }
+
+    private readLatestRuns(ids: string[]) {
+        return this.readListFact('latest-run', () => {
+            const canRead = typeof this.agents.findLatestEndedRuns === 'function';
+            if (!canRead) return undefined;
+            return this.agents.findLatestEndedRuns(ids);
+        });
+    }
+
+    /** One Agent with the last run its card in the list shows. A failed read leaves it out. */
+    private async withLatestRun(agent: AgentDto): Promise<AgentDto> {
+        const latest = await this.readLatestRuns([agent.id]);
+        if (!latest) return agent;
+        const run = latest.get(agent.id);
+        if (!run) return { ...agent, latestRun: null };
+        return { ...agent, latestRun: { status: run.status, finishedAt: run.finishedAt } };
     }
 
     private async readListFact<T>(
@@ -444,7 +574,8 @@ export class AgentsService {
         ownershipScope?: OwnershipScope,
     ): Promise<AgentDto> {
         try {
-            return await this.getOne(userId, id, ownershipScope);
+            const own = await this.getOne(userId, id, ownershipScope);
+            return await this.withLatestRun({ ...own, viewerCanManage: true });
         } catch (error) {
             if (
                 !(error instanceof NotFoundException) ||
@@ -464,7 +595,7 @@ export class AgentsService {
                 ownershipScope,
             );
             if (!shared) throw error;
-            return toAgentDto(shared);
+            return this.withLatestRun({ ...toAgentDto(shared), viewerCanManage: false });
         }
     }
 
@@ -485,33 +616,17 @@ export class AgentsService {
             await this.seatGuard.assertSeatAvailable(owner);
         }
 
-        const slug = slugifyText(input.name);
-        // `slugifyText('---')` returns `-` (dash), not the empty string,
-        // because slug preservation keeps dashes. We need at least one
-        // alphanumeric character in the resulting slug — a slug that's
-        // pure punctuation is useless for routing / DB lookup.
-        if (!slug || !/[a-z0-9]/i.test(slug)) {
-            throw new BadRequestException(
-                'Agent name must contain at least one alphanumeric character.',
-            );
-        }
-
-        const conflict = await this.agents.findByUserIdAndSlug(
+        const slug = await this.requireFreeSlug(
             userId,
-            input.scope,
-            slug,
+            input.name,
             {
+                scope: input.scope,
                 missionId: input.scope === AgentScope.MISSION ? (input.missionId ?? null) : null,
                 ideaId: input.scope === AgentScope.IDEA ? (input.ideaId ?? null) : null,
                 workId: input.scope === AgentScope.WORK ? (input.workId ?? null) : null,
             },
             ownershipScope,
         );
-        if (conflict) {
-            throw new ConflictException(
-                `An Agent named "${input.name}" already exists in this scope.`,
-            );
-        }
 
         const permissions: AgentPermissions = {
             ...AGENT_PERMISSIONS_DEFAULT,
@@ -550,6 +665,7 @@ export class AgentsService {
                 // and provisioning treats that rejection as "this lane is
                 // already filled" rather than as an error.
                 lane: input.lane ?? null,
+                templateSlug: input.templateSlug ?? null,
                 aiProviderId: input.aiProviderId ?? null,
                 modelId: input.modelId ?? null,
                 maxSkillContextTokens: input.maxSkillContextTokens ?? 4000,
@@ -593,19 +709,49 @@ export class AgentsService {
         // Agent pinned to one Work can be lent to another (see
         // `addTarget`), and the index is what those surfaces read.
         if (input.targets && input.targets.length > 0) {
-            await this.memberships.replaceForAgent(
-                created.id,
-                input.targets
-                    .filter((t) => t.type !== 'wildcard')
-                    .map((t) => ({
-                        targetType: t.type,
-                        targetId: t.id ?? null,
-                    })),
-            );
+            await this.memberships.replaceForAgent(created.id, membershipRowsOf(input.targets));
         }
 
         await this.recordAgentEvent(created.id, 'agent.created');
+        await this.logLifecycle(userId, created, ActivityActionType.AGENT_CREATED, {
+            status: created.status,
+            scope: created.scope,
+        });
         return toAgentDto(created);
+    }
+
+    /** The slug a name takes in its place. A name that an Agent there has already is refused. */
+    private async requireFreeSlug(
+        userId: string,
+        name: string,
+        place: Pick<Agent, 'scope'> & Partial<Pick<Agent, 'missionId' | 'ideaId' | 'workId'>>,
+        ownershipScope?: OwnershipScope,
+        ownId?: string,
+    ): Promise<string> {
+        const target = {
+            missionId: place.missionId ?? null,
+            ideaId: place.ideaId ?? null,
+            workId: place.workId ?? null,
+        };
+        const slug = await findFreeSlug({
+            name,
+            slug: agentSlugOf(name),
+            prefix: AGENT_SLUG_PREFIX,
+            ownId,
+            findEntries: () => this.agents.findNamesInScope(userId, place.scope, target),
+            findHolder: (candidate) =>
+                this.agents.findByUserIdAndSlug(
+                    userId,
+                    place.scope,
+                    candidate,
+                    target,
+                    ownershipScope,
+                ),
+        });
+        if (slug === null) {
+            throw new ConflictException(`An Agent named "${name}" already exists in this scope.`);
+        }
+        return slug;
     }
 
     async update(
@@ -618,31 +764,17 @@ export class AgentsService {
 
         const patch: Partial<Agent> = {};
 
-        if (input.name !== undefined) {
-            const slug = slugifyText(input.name);
-            if (!slug || !/[a-z0-9]/i.test(slug)) {
-                throw new BadRequestException(
-                    'Agent name must contain at least one alphanumeric character.',
-                );
-            }
-            if (slug !== agent.slug) {
-                const conflict = await this.agents.findByUserIdAndSlug(
+        // The settings page sends the name with every save. An imported Agent can have a slug that its
+        // name does not give, so only a new name may change it.
+        if (input.name !== undefined && input.name !== agent.name) {
+            if (!isSameEntryName(input.name, agent.name)) {
+                patch.slug = await this.requireFreeSlug(
                     userId,
-                    agent.scope,
-                    slug,
-                    {
-                        missionId: agent.missionId ?? null,
-                        ideaId: agent.ideaId ?? null,
-                        workId: agent.workId ?? null,
-                    },
+                    input.name,
+                    agent,
                     ownershipScope,
+                    agent.id,
                 );
-                if (conflict && conflict.id !== agent.id) {
-                    throw new ConflictException(
-                        `An Agent named "${input.name}" already exists in this scope.`,
-                    );
-                }
-                patch.slug = slug;
             }
             patch.name = input.name;
         }
@@ -748,8 +880,9 @@ export class AgentsService {
                 const problem = validateScorecard(input.scorecard);
                 if (problem) throw new BadRequestException(problem);
             }
-            patch.scorecard =
-                input.scorecard && input.scorecard.length > 0 ? input.scorecard : null;
+            const scorecard = input.scorecard;
+            const hasMetrics = scorecard !== null && scorecard.length > 0;
+            patch.scorecard = hasMetrics ? toStoredScorecard(scorecard) : null;
         }
 
         // Merge-policy matrix (Wave 3, D4) — whole-object replace at THIS
@@ -789,20 +922,21 @@ export class AgentsService {
             }
         }
 
+        if (input.maxRunDurationSeconds !== undefined) {
+            assertValidTimeLimit(input.maxRunDurationSeconds);
+            patch.maxRunDurationSeconds = input.maxRunDurationSeconds;
+        }
+
         await this.agents.updateById(id, patch);
         await this.recordAgentEvent(id, 'agent.updated', {
             changedFields: agentDtoFieldsOf(patch),
         });
+        await this.logTimeLimitChange(userId, agent, patch);
 
         // Reconcile memberships if targets changed — every scope, for the
         // same reason `create` materializes them for every scope.
         if (input.targets !== undefined) {
-            await this.memberships.replaceForAgent(
-                id,
-                (input.targets ?? [])
-                    .filter((t) => t.type !== 'wildcard')
-                    .map((t) => ({ targetType: t.type, targetId: t.id ?? null })),
-            );
+            await this.memberships.replaceForAgent(id, membershipRowsOf(input.targets));
         }
 
         const refreshed = await this.agents.findById(id);
@@ -1081,6 +1215,66 @@ export class AgentsService {
         return toAgentDto(refreshed);
     }
 
+    /** The Agent's budget row, or `null` when no cap was ever set. Same owner gate as {@link getOne}. */
+    async getBudget(
+        userId: string,
+        id: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentBudgetRead> {
+        const agent = await this.requireOwned(userId, id, ownershipScope);
+        const budget = await this.budgets.findByAgentId(id);
+        return { agent: toAgentDto(agent), budget };
+    }
+
+    /**
+     * Set the Agent's spending cap, or remove it with `null`. The row keeps
+     * its interval, currency and overage flag; a first cap (or one replacing
+     * an `unlimited` row, which the run precheck never enforces) is monthly
+     * in USD, like the Work caps.
+     */
+    async setBudgetCap(
+        userId: string,
+        id: string,
+        capCents: number | null,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentBudget | null> {
+        const agent = await this.requireOwned(userId, id, ownershipScope);
+        if (capCents === null) {
+            await this.budgets.deleteByAgentId(id);
+            await this.resumeAfterBudgetChange(agent);
+            return null;
+        }
+        assertValidBudgetCap(capCents);
+        const existing = await this.budgets.findByAgentId(id);
+        const saved = await this.budgets.upsert(id, {
+            capCents,
+            intervalUnit: enforcedIntervalUnit(existing),
+            currency: existing?.currency ?? 'usd',
+            tenantId: agent.tenantId ?? null,
+            organizationId: agent.organizationId ?? null,
+        });
+        await this.resumeAfterBudgetChange(agent);
+        return saved;
+    }
+
+    /**
+     * A heartbeat its budget refused waits about an hour before the next try.
+     * Saving the cap brings the Agent back to its next normal slot, so a raised
+     * or removed cap counts from that slot on. The cap is saved either way: a
+     * failure here only leaves the Agent to try again within the hour.
+     */
+    private async resumeAfterBudgetChange(agent: Agent): Promise<void> {
+        const nextSlot = computeNextHeartbeat(agent.heartbeatCadence ?? null);
+        if (!nextSlot) return;
+        try {
+            await this.agents.resumeBudgetRefusedHeartbeat(agent.id, nextSlot);
+        } catch (err) {
+            this.logger.warn(
+                `Could not bring agent ${agent.id} back to its schedule after a budget change: ${err}`,
+            );
+        }
+    }
+
     async transition(
         userId: string,
         id: string,
@@ -1092,7 +1286,8 @@ export class AgentsService {
         if (!allowed.includes(to)) {
             throw new BadRequestException(`Cannot transition Agent from ${agent.status} to ${to}.`);
         }
-        const ok = await this.agents.transitionStatus(id, agent.status, to);
+        const landing = await this.landingStatus(agent, to);
+        const ok = await this.agents.transitionStatus(id, agent.status, landing);
         if (!ok) {
             throw new ConflictException('Agent status changed between read and write — retry.');
         }
@@ -1100,6 +1295,11 @@ export class AgentsService {
             changedFields: ['status'],
             previous: { status: agent.status },
         });
+        // A resumed Agent starts a new failure streak: left at the count that
+        // stopped it, its next failed run stopped it again at once.
+        if (to === AgentStatus.ACTIVE) {
+            await this.agents.updateById(id, { errorCount: 0 });
+        }
         // Activating from draft schedules first heartbeat.
         // Review-fix I17: compute the FIRST cadence slot via
         // `computeNextHeartbeat` instead of setting it to `now`. The
@@ -1118,9 +1318,69 @@ export class AgentsService {
             const next = computeNextHeartbeat(agent.heartbeatCadence, new Date()) ?? new Date();
             await this.agents.updateById(id, { nextHeartbeatAt: next });
         }
+        if (landing === AgentStatus.RUNNING) {
+            await this.releaseIfRunEnded(agent);
+        }
         const refreshed = await this.agents.findById(id);
         if (!refreshed) throw new NotFoundException('Agent vanished after transition');
         return toAgentDto(refreshed);
+    }
+
+    /**
+     * The status a transition writes. A pause lets the run in progress finish,
+     * so an Agent resumed before that run ends goes back to `running`: as
+     * `active`, its next slot or "Run now" would start a second run beside it.
+     * The run releases the Agent when it ends, as it does without a pause.
+     */
+    private async landingStatus(agent: Agent, to: AgentStatus): Promise<AgentStatus> {
+        const isResumeAfterPause = agent.status === AgentStatus.PAUSED && to === AgentStatus.ACTIVE;
+        if (!isResumeAfterPause) return to;
+        const runHoldsAgent = await this.isHeldByRun(agent);
+        if (runHoldsAgent) return AgentStatus.RUNNING;
+        return to;
+    }
+
+    /**
+     * Whether a run that claimed this Agent is still going. A claim older than
+     * the stuck timeout does not count, by the rule of the dispatcher's stuck
+     * sweep: its worker is gone and would never release the Agent.
+     */
+    private async isHeldByRun(agent: Agent): Promise<boolean> {
+        if (!this.agentRunRepo || !agent.lastRunAt) return false;
+        const claimAgeMs = Date.now() - agent.lastRunAt.getTime();
+        if (claimAgeMs >= agentStuckAfterMs(agent)) return false;
+        const latestRun = await this.findLatestClaimingRun(this.agentRunRepo, agent.id);
+        if (!latestRun) return false;
+        const isUnfinished = UNFINISHED_RUN_STATUSES.includes(latestRun.status);
+        const isParked = Boolean(latestRun.queuedReason);
+        return isUnfinished && !isParked;
+    }
+
+    /**
+     * Only the latest claim counts: the row of a run whose worker died stays
+     * unfinished for hours after the stuck sweep gave the Agent back.
+     */
+    private findLatestClaimingRun(
+        runs: Repository<AgentRun>,
+        agentId: string,
+    ): Promise<AgentRun | null> {
+        const newestFirst = runs.createQueryBuilder('run').setFindOptions({
+            where: { agentId, triggerKind: In(CLAIMING_RUN_KINDS) },
+            order: { createdAt: 'DESC' },
+            take: 1,
+        });
+        return addInsertionOrderTieBreak(newestFirst, 'DESC').getOne();
+    }
+
+    /**
+     * The run can end between the check and the write of `running`: its own
+     * release then found a paused Agent and left it alone, so nothing else
+     * would move this one back to `active`.
+     */
+    private async releaseIfRunEnded(agent: Agent): Promise<void> {
+        const runHoldsAgent = await this.isHeldByRun(agent);
+        if (runHoldsAgent) return;
+        await this.agents.transitionStatus(agent.id, AgentStatus.RUNNING, AgentStatus.ACTIVE);
     }
 
     /**
@@ -1144,8 +1404,31 @@ export class AgentsService {
         return this.agents.findStatusRows(userId, ids, ownershipScope);
     }
 
-    async pause(userId: string, id: string, ownershipScope?: OwnershipScope): Promise<AgentDto> {
-        return this.transition(userId, id, AgentStatus.PAUSED, ownershipScope);
+    /**
+     * Pausing an Agent that is already paused, from a stale tab or a double
+     * click, changes nothing and is no error: the Agent comes back as it is,
+     * marked `alreadyPaused`, with the first pause's reason and note.
+     */
+    async pause(
+        userId: string,
+        id: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentPauseResult> {
+        const agent = await this.requireOwned(userId, id, ownershipScope);
+        if (agent.status === AgentStatus.PAUSED) {
+            return alreadyPausedResult(agent);
+        }
+        try {
+            return await this.transition(userId, id, AgentStatus.PAUSED, ownershipScope);
+        } catch (err) {
+            // Another pause landed between this one's read and its write.
+            const lostTheRace =
+                err instanceof BadRequestException || err instanceof ConflictException;
+            if (!lostTheRace) throw err;
+            const current = await this.requireOwned(userId, id, ownershipScope);
+            if (current.status !== AgentStatus.PAUSED) throw err;
+            return alreadyPausedResult(current);
+        }
     }
 
     async resume(userId: string, id: string, ownershipScope?: OwnershipScope): Promise<AgentDto> {
@@ -1245,6 +1528,15 @@ export class AgentsService {
             changedFields: ['status'],
             previous: { status: agent.status },
         });
+        // Archiving an Agent that is already archived changes nothing, so it
+        // writes no second row (the same rule as a repeated pause).
+        const wasArchived = agent.status === AgentStatus.ARCHIVED;
+        if (!wasArchived) {
+            await this.logLifecycle(userId, agent, ActivityActionType.AGENT_ARCHIVED, {
+                status: AgentStatus.ARCHIVED,
+                previousStatus: agent.status,
+            });
+        }
         return { archived: true };
     }
 
@@ -1253,7 +1545,7 @@ export class AgentsService {
         id: string,
         ownershipScope?: OwnershipScope,
     ): Promise<{ deleted: true }> {
-        await this.requireOwned(userId, id, ownershipScope);
+        const agent = await this.requireOwned(userId, id, ownershipScope);
         const publisher = this.domainEvents;
         const tombstone = publisher
             ? await publisher
@@ -1270,6 +1562,10 @@ export class AgentsService {
                     this.logger.warn(`Could not record agent.deleted for ${id}: ${err}`),
                 );
         }
+        await this.logLifecycle(userId, agent, ActivityActionType.AGENT_DELETED, {
+            previousStatus: agent.status,
+            contentHash: agent.contentHash ?? null,
+        });
         return { deleted: true };
     }
 
@@ -1327,7 +1623,7 @@ export class AgentsService {
             }
             return {
                 ...r,
-                filename: u.originalFilename ?? null,
+                filename: attachmentName(r.filename, u.originalFilename),
                 mimeType: u.mimeType ?? null,
                 // bigint columns come back as strings from the pg driver.
                 sizeBytes: u.fileSize == null ? null : Number(u.fileSize),
@@ -1336,12 +1632,16 @@ export class AgentsService {
         });
     }
 
-    /** Attach an uploaded file to an Agent. Idempotent. */
+    /**
+     * Attach an uploaded file to an Agent, under `sentName` or else the name of the upload.
+     * Idempotent: a file that is already attached keeps its row and its name.
+     */
     async addAttachment(
         userId: string,
         id: string,
         uploadId: string,
         ownershipScope?: OwnershipScope,
+        sentName?: string | null,
     ): Promise<AgentAttachment> {
         await this.requireOwned(userId, id, ownershipScope);
         if (!uploadId || !SHA256_RE.test(uploadId)) {
@@ -1352,6 +1652,7 @@ export class AgentsService {
         // caller — without this a ghost/foreign id persisted a dangling
         // attachment edge. `user_uploads` records every upload by (userId,
         // sha256). 404 (not 403) — don't leak whether the upload exists.
+        let uploadName: string | null | undefined;
         if (this.uploadsRepo) {
             // sha256 is a case-insensitive content hash stored lowercase; the DTO
             // accepts /i, so normalize before the ownership lookup.
@@ -1361,6 +1662,7 @@ export class AgentsService {
                 }),
             });
             if (!owned) throw new NotFoundException(`Upload ${uploadId} not found.`);
+            uploadName = owned.originalFilename;
         }
         if (!this.agentAttachments) {
             throw new BadRequestException(
@@ -1368,7 +1670,11 @@ export class AgentsService {
             );
         }
         try {
-            return await this.agentAttachments.add(id, canonicalUploadId);
+            return await this.agentAttachments.add(
+                id,
+                canonicalUploadId,
+                attachmentName(sentName, uploadName),
+            );
         } catch (err) {
             if (err instanceof Error && /duplicate key|unique constraint/i.test(err.message)) {
                 const existing = (await this.agentAttachments.findByAgentId(id)).find(
@@ -1660,4 +1966,36 @@ function agentDtoFieldsOf(patch: object): string[] {
                 .filter((field): field is string => Boolean(field)),
         ),
     ];
+}
+
+/** Defense in depth for non-HTTP callers: the API DTO already refuses these. */
+function assertValidTimeLimit(seconds: number | null): void {
+    if (seconds === null) return;
+    const isLongEnough = seconds >= AGENT_RUN_TIME_LIMIT_MIN_SECONDS;
+    const isShortEnough = seconds <= AGENT_RUN_TIME_LIMIT_MAX_SECONDS;
+    const isInRange = isLongEnough && isShortEnough;
+    if (!Number.isInteger(seconds) || !isInRange) {
+        throw new BadRequestException(
+            `maxRunDurationSeconds must be a whole number from ${AGENT_RUN_TIME_LIMIT_MIN_SECONDS} to ${AGENT_RUN_TIME_LIMIT_MAX_SECONDS}, or null for the default.`,
+        );
+    }
+}
+
+/** Defense in depth for non-HTTP callers: the API DTO already refuses these. */
+function assertValidBudgetCap(capCents: number): void {
+    const isWholeCents = Number.isInteger(capCents);
+    const isInRange = capCents >= 0 && capCents <= AGENT_BUDGET_CAP_CENTS_MAX;
+    if (!isWholeCents || !isInRange) {
+        throw new BadRequestException(
+            `capCents must be a whole number of cents between 0 and ${AGENT_BUDGET_CAP_CENTS_MAX}.`,
+        );
+    }
+}
+
+/** The interval a cap is enforced over: the row's own, unless it is `unlimited` or new. */
+function enforcedIntervalUnit(existing: AgentBudget | null): AgentBudgetIntervalUnit {
+    if (!existing || existing.intervalUnit === 'unlimited') {
+        return 'month';
+    }
+    return existing.intervalUnit;
 }

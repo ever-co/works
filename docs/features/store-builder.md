@@ -24,12 +24,18 @@ flowchart LR
 
 You can start a Store directly when you know exactly what you want, or let a [Mission](./missions.md) propose it as one of several Works needed for a bigger commerce goal.
 
+## Prices
+
+Each product carries its price as the text the store shows, for example `$24.00` or `Price on request`. You can enter it in the **Price** field when you add a product by hand, read it on the product's card in the **Items** tab, and change it or take it away with **Edit price** in the row menu. To change many prices at once, use the `price` column of the [spreadsheet export and import](./item-import-export.md#the-price-column-of-a-store). The platform does not calculate with prices or convert currencies.
+
+A price needs a number or a currency sign, has at most 40 characters and holds no link. Anything else is refused: the page says so in your language, shows an example, and keeps what you typed.
+
 ## Storefront templates and backends
 
 A Store is a **Work of type "Store"** — you choose how it's built:
 
 - **Many storefront templates** — pick from a catalog of eCommerce [templates](./website-templates.md), or bring your own **Custom** template.
-- **The backend you choose** — a self-hostable **open-source commerce backend** deployed for you, a **hosted commerce platform**, or one you already run — connected through deployment plugins, so you're never locked to one commerce stack. None of those commerce deployment plugins ships yet; the two `deployment` plugins in `packages/plugins/` today are Kubernetes and Vercel.
+- **The backend you choose** — a self-hostable **open-source commerce backend** deployed for you, a **hosted commerce platform**, or one you already run — connected through deployment plugins, so you're never locked to one commerce stack. None of those commerce deployment plugins ships yet; the four `deployment` plugins in `packages/plugins/` today are Kubernetes, Vercel, Cloudflare Workers and the managed host for App Works.
 - **Grow it over time** — start small and let the Store expand its catalog, content, and experiments as it runs, the same way any [Work](./creating-a-work.md) keeps improving.
 
 ## What the Store builder is planned to do

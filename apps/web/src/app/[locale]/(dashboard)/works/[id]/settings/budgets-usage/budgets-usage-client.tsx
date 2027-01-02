@@ -10,10 +10,20 @@ import {
     ComboboxOptions,
 } from '@headlessui/react';
 import { toast } from 'sonner';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
+import { formatMoneyCents } from '@/lib/utils/money';
+import { moneyDraftText } from '@/lib/utils/typed-money';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
+import { AmountChoice } from '@/components/ui/amount-choice';
 import { createBudget, updateBudget, deleteBudget } from '@/app/actions/dashboard/budgets';
+import { formatPeriodMonth } from '@/lib/api/credits.shared';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import type { UsageSummary, WorkBudget, PerPluginSpend } from '@/lib/api/types-only';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 export interface BudgetEligiblePlugin {
     pluginId: string;
@@ -25,14 +35,6 @@ interface BudgetsUsageClientProps {
     initialSummary: UsageSummary | null;
     initialBudgets: WorkBudget[];
     availablePlugins: BudgetEligiblePlugin[];
-}
-
-function formatCents(cents: number, currency: string): string {
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: currency.toUpperCase(),
-        maximumFractionDigits: 2,
-    }).format(cents / 100);
 }
 
 function dollarsToCents(input: string): number | null {
@@ -54,6 +56,10 @@ export function BudgetsUsageClient({
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
     const tBreakdown = useTranslations('dashboard.workDetail.settings.budgets.spendByPlugin');
     const tExport = useTranslations('dashboard.workDetail.settings.budgets.export');
+    const answerOf = useAnswerOf();
+    const failedAnswerText = useFailedAnswerText();
+    const { usageName } = usePluginNames();
+    const locale = useLocale();
     const [isPending, startTransition] = useTransition();
     const [isExporting, setIsExporting] = useState(false);
 
@@ -68,7 +74,9 @@ export function BudgetsUsageClient({
 
     const currency = globalBudget?.currency ?? initialSummary?.currency ?? 'usd';
     const totalSpendCents = initialSummary?.totalSpendCents ?? 0;
-    const periodLabel = initialSummary?.periodLabel ?? 'this period';
+    const periodLabel = initialSummary
+        ? formatPeriodMonth(initialSummary.periodStart, locale)
+        : 'this period';
     // EW-602 review fix (lint): wrap perPlugin in useMemo so the
     // pluginSpendById useMemo below has stable deps. Otherwise the
     // `?? []` fallback creates a new array reference each render and
@@ -93,7 +101,7 @@ export function BudgetsUsageClient({
     ) => {
         const tForScope = scope === 'globalCap' ? tGlobal : tPlugin;
         startTransition(async () => {
-            const result = await fn();
+            const result = await answerOf(fn());
             if (result.success) {
                 toast.success(tForScope(successKey));
             } else {
@@ -111,7 +119,14 @@ export function BudgetsUsageClient({
                 cache: 'no-store',
             });
             if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
+                const body: unknown = await response.json().catch(() => null);
+                toast.error(
+                    failedAnswerText(
+                        { status: response.status, body },
+                        { fallback: tExport('csvFailed'), changesNothing: true },
+                    ),
+                );
+                return;
             }
             const blob = await response.blob();
             const filename = (() => {
@@ -128,7 +143,7 @@ export function BudgetsUsageClient({
             link.remove();
             URL.revokeObjectURL(url);
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : tExport('csvFailed'));
+            toast.error(readableErrorMessage(error, tExport('csvFailed')));
         } finally {
             setIsExporting(false);
         }
@@ -167,7 +182,7 @@ export function BudgetsUsageClient({
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {t('periodLabel', {
                                 period: periodLabel,
-                                spent: formatCents(totalSpendCents, currency),
+                                spent: formatMoneyCents(totalSpendCents, currency, locale),
                             })}
                         </p>
                     </div>
@@ -282,13 +297,13 @@ export function BudgetsUsageClient({
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="text-left text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
+                                    <tr className="text-start text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                                         <th className="pb-2">{tBreakdown('columnPlugin')}</th>
                                         <th className="pb-2">{tBreakdown('columnCapability')}</th>
-                                        <th className="pb-2 text-right">
+                                        <th className="pb-2 text-end">
                                             {tBreakdown('columnUnits')}
                                         </th>
-                                        <th className="pb-2 text-right">
+                                        <th className="pb-2 text-end">
                                             {tBreakdown('columnCost')}
                                         </th>
                                     </tr>
@@ -300,13 +315,13 @@ export function BudgetsUsageClient({
                                                 {row.pluginId}
                                             </td>
                                             <td className="py-2 text-text-muted dark:text-text-muted-dark uppercase text-xs">
-                                                {row.capability}
+                                                {usageName(row.capability)}
                                             </td>
-                                            <td className="py-2 text-right text-text dark:text-text-dark">
-                                                {row.units.toLocaleString()}
+                                            <td className="py-2 text-end text-text dark:text-text-dark">
+                                                {row.units.toLocaleString(locale)}
                                             </td>
-                                            <td className="py-2 text-right text-text dark:text-text-dark">
-                                                {formatCents(row.costCents, currency)}
+                                            <td className="py-2 text-end text-text dark:text-text-dark">
+                                                {formatMoneyCents(row.costCents, currency, locale)}
                                             </td>
                                         </tr>
                                     ))}
@@ -345,27 +360,23 @@ function GlobalCapForm({
     onDelete,
 }: GlobalCapFormProps) {
     const tGlobal = useTranslations('dashboard.workDetail.settings.budgets.globalCap');
-    const [capInput, setCapInput] = useState(
-        existing ? (existing.monthlyCapCents / 100).toFixed(2) : '',
-    );
+    const locale = useLocale();
+    const cap = useMoneyDraft(dollarsToCents, {
+        currency,
+        initialCents: existing?.monthlyCapCents ?? null,
+    });
     const [allowOverage, setAllowOverage] = useState(existing?.allowOverage ?? false);
     const [error, setError] = useState<string | null>(null);
 
-    const percent =
-        existing && existing.monthlyCapCents > 0
-            ? Math.min(150, Math.round((spendCents / existing.monthlyCapCents) * 100))
-            : 0;
+    let percent = 0;
+    if (existing) {
+        percent = shownShareOfCap(spendCents, existing.monthlyCapCents);
+    }
     // Derive isOver from raw cents — `percent` is rounded, so 99.6%
     // would flip the bar red one tick before the cap is actually hit.
     const isOver = existing != null && spendCents >= existing.monthlyCapCents;
 
-    const handleSave = () => {
-        setError(null);
-        const cents = dollarsToCents(capInput);
-        if (cents === null) {
-            setError(tGlobal('errorPositive'));
-            return;
-        }
+    const save = (cents: number) => {
         if (existing) {
             const patch: { monthlyCapCents?: number; allowOverage?: boolean } = {};
             if (cents !== existing.monthlyCapCents) patch.monthlyCapCents = cents;
@@ -377,20 +388,32 @@ function GlobalCapForm({
         }
     };
 
+    const handleSave = () => {
+        setError(null);
+        const typed = cap.readDraft();
+        if (typed.kind === 'unclear') return;
+        if (typed.kind !== 'amount') {
+            setError(tGlobal('errorPositive'));
+            return;
+        }
+        save(typed.cents);
+    };
+
+    const chooseAmount = (cents: number) => {
+        cap.changeCents(cents);
+        save(cents);
+    };
+
     return (
         <div className="mt-4 space-y-3">
             <div className="flex flex-wrap items-end gap-3">
                 <label className="flex flex-col text-xs text-text-muted dark:text-text-muted-dark">
                     {tGlobal('capLabel', { currency: currency.toUpperCase() })}
                     <input
-                        type="number"
-                        min="0.01"
-                        step="0.01"
-                        value={capInput}
-                        onChange={(e) => setCapInput(e.target.value)}
+                        {...cap.field}
                         disabled={disabled}
-                        placeholder="50.00"
-                        className="mt-1 w-32 rounded-md border border-input-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                        placeholder={moneyDraftText(5000, locale)}
+                        className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm rtl:text-right text-text dark:text-text-dark"
                     />
                 </label>
 
@@ -408,7 +431,7 @@ function GlobalCapForm({
                     type="button"
                     onClick={handleSave}
                     disabled={disabled}
-                    className="ml-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
+                    className="ms-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
                 >
                     {existing ? tGlobal('saveButton') : tGlobal('createButton')}
                 </button>
@@ -425,13 +448,20 @@ function GlobalCapForm({
                 )}
             </div>
 
+            <AmountChoice
+                choices={cap.choices}
+                currency={currency}
+                disabled={disabled}
+                onChoose={chooseAmount}
+            />
+
             {existing && (
                 <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
                         <span className="text-text-muted dark:text-text-muted-dark">
                             {tGlobal('rowSpend', {
-                                spent: formatCents(spendCents, currency),
-                                cap: formatCents(existing.monthlyCapCents, currency),
+                                spent: formatMoneyCents(spendCents, currency, locale),
+                                cap: formatMoneyCents(existing.monthlyCapCents, currency, locale),
                                 percent,
                             })}
                             {existing.allowOverage ? tGlobal('overageSuffix') : ''}
@@ -481,22 +511,17 @@ function PluginBudgetRow({
     onDelete,
 }: PluginBudgetRowProps) {
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
-    const [capInput, setCapInput] = useState((budget.monthlyCapCents / 100).toFixed(2));
+    const locale = useLocale();
+    const cap = useMoneyDraft(dollarsToCents, {
+        currency,
+        initialCents: budget.monthlyCapCents,
+    });
     const [allowOverage, setAllowOverage] = useState(budget.allowOverage);
     const [error, setError] = useState<string | null>(null);
 
-    const percent =
-        budget.monthlyCapCents > 0
-            ? Math.min(150, Math.round((spendCents / budget.monthlyCapCents) * 100))
-            : 0;
+    const percent = shownShareOfCap(spendCents, budget.monthlyCapCents);
 
-    const handleSave = () => {
-        setError(null);
-        const cents = dollarsToCents(capInput);
-        if (cents === null) {
-            setError(tPlugin('errorPositive'));
-            return;
-        }
+    const save = (cents: number) => {
         const patch: { monthlyCapCents?: number; allowOverage?: boolean } = {};
         if (cents !== budget.monthlyCapCents) patch.monthlyCapCents = cents;
         if (allowOverage !== budget.allowOverage) patch.allowOverage = allowOverage;
@@ -504,14 +529,32 @@ function PluginBudgetRow({
         onUpdate(budget.id, patch);
     };
 
+    const handleSave = () => {
+        setError(null);
+        const typed = cap.readDraft();
+        if (typed.kind === 'unclear') return;
+        if (typed.kind !== 'amount') {
+            setError(tPlugin('errorPositive'));
+            return;
+        }
+        save(typed.cents);
+    };
+
+    const chooseAmount = (cents: number) => {
+        cap.changeCents(cents);
+        save(cents);
+    };
+
     return (
         <li className="py-3 flex flex-wrap items-center gap-3">
-            <div className="flex-1 min-w-0">
-                <p className="text-sm text-text dark:text-text-dark truncate">{budget.pluginId}</p>
+            <div className="flex-1 min-w-48">
+                <p dir="auto" className="text-sm text-text dark:text-text-dark truncate">
+                    {budget.pluginId}
+                </p>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
                     {tPlugin('rowSpend', {
-                        spent: formatCents(spendCents, currency),
-                        cap: formatCents(budget.monthlyCapCents, currency),
+                        spent: formatMoneyCents(spendCents, currency, locale),
+                        cap: formatMoneyCents(budget.monthlyCapCents, currency, locale),
                         percent,
                     })}
                     {budget.allowOverage ? tPlugin('overageSuffix') : ''}
@@ -519,13 +562,9 @@ function PluginBudgetRow({
             </div>
 
             <input
-                type="number"
-                min="0.01"
-                step="0.01"
-                value={capInput}
-                onChange={(e) => setCapInput(e.target.value)}
+                {...cap.field}
                 disabled={disabled}
-                className="w-28 rounded-md border border-input-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                className="w-28 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm rtl:text-right text-text dark:text-text-dark"
             />
 
             <label className="flex items-center gap-2 text-xs text-text dark:text-text-dark">
@@ -538,23 +577,34 @@ function PluginBudgetRow({
                 {tPlugin('allowOverageLabel')}
             </label>
 
-            <button
-                type="button"
-                onClick={handleSave}
-                disabled={disabled}
-                className="rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
-            >
-                {tPlugin('saveButton')}
-            </button>
-            <button
-                type="button"
-                onClick={() => onDelete(budget.id)}
-                disabled={disabled}
-                className="rounded-md border border-red-500/40 text-red-500 px-2 py-1.5 hover:bg-red-500/10 disabled:opacity-60"
-                aria-label={tPlugin('deleteAria')}
-            >
-                <Trash2 className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-3">
+                <button
+                    type="button"
+                    onClick={handleSave}
+                    disabled={disabled}
+                    className="rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
+                >
+                    {tPlugin('saveButton')}
+                </button>
+                <button
+                    type="button"
+                    onClick={() => onDelete(budget.id)}
+                    disabled={disabled}
+                    className="rounded-md border border-red-500/40 text-red-500 px-2 py-1.5 hover:bg-red-500/10 disabled:opacity-60"
+                    aria-label={tPlugin('deleteAria')}
+                >
+                    <Trash2 className="w-4 h-4" />
+                </button>
+            </div>
+
+            <div className="basis-full empty:hidden">
+                <AmountChoice
+                    choices={cap.choices}
+                    currency={currency}
+                    disabled={disabled}
+                    onChoose={chooseAmount}
+                />
+            </div>
 
             {error && (
                 <p className="basis-full flex items-center gap-1 text-xs text-red-500">
@@ -588,9 +638,10 @@ function PluginBudgetForm({
     onCreate,
 }: PluginBudgetFormProps) {
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
+    const locale = useLocale();
     const [pluginId, setPluginId] = useState('');
     const [pluginQuery, setPluginQuery] = useState('');
-    const [capInput, setCapInput] = useState('');
+    const cap = useMoneyDraft(dollarsToCents, { currency });
     const [allowOverage, setAllowOverage] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -611,24 +662,12 @@ function PluginBudgetForm({
         );
     }, [selectablePlugins, pluginQuery]);
 
-    const handleAdd = () => {
-        setError(null);
-        if (!pluginId) {
-            setError(tPlugin('errorPluginRequired'));
-            return;
-        }
-        // A non-empty pluginQuery means the user typed after the last
-        // selection event (Combobox onChange resets it to ''). Reject
-        // so a typed-but-not-picked query can't submit the prior pick.
-        if (pluginQuery) {
-            setError(tPlugin('errorPluginRequired'));
-            return;
-        }
-        const cents = dollarsToCents(capInput);
-        if (cents === null) {
-            setError(tPlugin('errorPositive'));
-            return;
-        }
+    // A non-empty pluginQuery means the user typed after the last
+    // selection event (Combobox onChange resets it to ''). Reject
+    // so a typed-but-not-picked query can't submit the prior pick.
+    const isPluginMissing = !pluginId || pluginQuery !== '';
+
+    const add = (cents: number) => {
         onCreate({
             scope: 'plugin',
             pluginId,
@@ -637,8 +676,33 @@ function PluginBudgetForm({
         });
         setPluginId('');
         setPluginQuery('');
-        setCapInput('');
+        cap.changeDraft('');
         setAllowOverage(false);
+    };
+
+    const handleAdd = () => {
+        setError(null);
+        if (isPluginMissing) {
+            setError(tPlugin('errorPluginRequired'));
+            return;
+        }
+        const typed = cap.readDraft();
+        if (typed.kind === 'unclear') return;
+        if (typed.kind !== 'amount') {
+            setError(tPlugin('errorPositive'));
+            return;
+        }
+        add(typed.cents);
+    };
+
+    const chooseAmount = (cents: number) => {
+        setError(null);
+        cap.changeCents(cents);
+        if (isPluginMissing) {
+            setError(tPlugin('errorPluginRequired'));
+            return;
+        }
+        add(cents);
     };
 
     return (
@@ -670,7 +734,7 @@ function PluginBudgetForm({
                                 <div
                                     className={cn(
                                         'flex min-h-9 items-center gap-2 rounded-md border px-2 py-1.5',
-                                        'border-input-border dark:border-border-dark',
+                                        'border-card-border dark:border-border-dark',
                                         'bg-input dark:bg-surface-secondary-dark',
                                         'focus-within:border-primary dark:focus-within:border-primary-dark',
                                         'focus-within:ring-2 focus-within:ring-primary/15',
@@ -711,7 +775,7 @@ function PluginBudgetForm({
                                 </div>
                                 <ComboboxOptions
                                     className={cn(
-                                        'absolute left-0 top-full z-50 mt-1 w-full overflow-hidden rounded-lg border shadow-lg',
+                                        'absolute start-0 top-full z-50 mt-1 w-full overflow-hidden rounded-lg border shadow-lg',
                                         'border-border dark:border-border-dark',
                                         'bg-surface dark:bg-surface-dark',
                                         'max-h-60 p-1',
@@ -740,10 +804,16 @@ function PluginBudgetForm({
                                                     {({ selected }) => (
                                                         <>
                                                             <div className="min-w-0 flex-1">
-                                                                <div className="truncate font-medium">
+                                                                <div
+                                                                    dir="auto"
+                                                                    className="truncate font-medium"
+                                                                >
                                                                     {p.name}
                                                                 </div>
-                                                                <div className="truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                                                <div
+                                                                    dir="auto"
+                                                                    className="truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                                                >
                                                                     {p.pluginId}
                                                                 </div>
                                                             </div>
@@ -763,14 +833,10 @@ function PluginBudgetForm({
                     <label className="flex flex-col text-xs text-text-muted dark:text-text-muted-dark">
                         {tPlugin('capLabel', { currency: currency.toUpperCase() })}
                         <input
-                            type="number"
-                            min="0.01"
-                            step="0.01"
-                            value={capInput}
-                            onChange={(e) => setCapInput(e.target.value)}
+                            {...cap.field}
                             disabled={disabled}
-                            placeholder="20.00"
-                            className="mt-1 w-32 rounded-md border border-input-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                            placeholder={moneyDraftText(2000, locale)}
+                            className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm rtl:text-right text-text dark:text-text-dark"
                         />
                     </label>
                     <label className="flex items-center gap-2 text-sm text-text dark:text-text-dark mb-1.5">
@@ -786,12 +852,18 @@ function PluginBudgetForm({
                         type="button"
                         onClick={handleAdd}
                         disabled={disabled}
-                        className="ml-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
+                        className="ms-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
                     >
                         <Plus className="w-4 h-4" /> {tPlugin('addButton')}
                     </button>
                 </div>
             )}
+            <AmountChoice
+                choices={cap.choices}
+                currency={currency}
+                disabled={disabled}
+                onChoose={chooseAmount}
+            />
             {error && (
                 <p className="flex items-center gap-1 text-xs text-red-500">
                     <AlertCircle className="w-3.5 h-3.5" /> {error}

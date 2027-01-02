@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { ChevronLeft, Folder, Video } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Input } from '@/components/ui/input';
@@ -19,6 +20,7 @@ import {
     MEETING_TRANSCRIPT_MAX_CHARS,
     type MeetingSource,
 } from '@/lib/api/meetings.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { MeetingWorkOption } from './MeetingsList';
 import { localInputToIso, sourceIconMap } from './meeting-ui';
 import {
@@ -64,6 +66,7 @@ const dateInput = cn(
  */
 export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
     const t = useTranslations('dashboard.meetingNew');
+    const timeZone = usePageTimeZone();
     const router = useRouter();
     const [pending, startSubmit] = useTransition();
 
@@ -87,7 +90,9 @@ export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
         // `startedAt` is REQUIRED by the API. An empty field means "now",
         // which is the honest default for a meeting you are capturing as
         // it happens — the field is pre-fillable for anything historical.
-        const startedIso = startedAt ? localInputToIso(startedAt) : new Date().toISOString();
+        const startedIso = startedAt
+            ? localInputToIso(startedAt, timeZone)
+            : new Date().toISOString();
         if (!startedIso) {
             toast.error(t('errors.startedAtInvalid'));
             return;
@@ -95,7 +100,7 @@ export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
 
         let endedIso: string | undefined;
         if (endedAt) {
-            const parsed = localInputToIso(endedAt);
+            const parsed = localInputToIso(endedAt, timeZone);
             if (!parsed) {
                 toast.error(t('errors.endedAtInvalid'));
                 return;
@@ -145,7 +150,7 @@ export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
                 toast.success(t('created'));
                 router.push(`/meetings/${meeting.id}`);
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('errors.createFailed'));
+                toast.error(readableErrorMessage(err, t('errors.createFailed')));
             }
         });
     };
@@ -159,7 +164,7 @@ export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
                     href={ROUTES.DASHBOARD_MEMORY_MEETINGS}
                     className="inline-flex items-center gap-1 text-xs text-text-muted transition-colors hover:text-text dark:text-text-muted-dark dark:hover:text-text-dark"
                 >
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-3.5 w-3.5 rtl:rotate-180" />
                     {t('backToMeetings')}
                 </Link>
                 <div className="mt-3 flex items-start gap-3">

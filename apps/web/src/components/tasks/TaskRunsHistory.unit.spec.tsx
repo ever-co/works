@@ -1,8 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createFormatter } from 'next-intl';
+import {
+    FLEET_PUSH_CREDENTIAL_UNRESOLVED_REASON,
+    describeFleetPushCredentialRefusal,
+} from '@ever-works/contracts';
+import { durationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { TaskRunsHistory, formatDuration, formatTokens, latestRunId } from './TaskRunsHistory';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
+
+const english = durationUnitText(createFormatter({ locale: 'en' }));
+const german = durationUnitText(createFormatter({ locale: 'de' }));
 
 /**
  * Run-driven lifecycle (kanban run cockpit M7) — the Runs history on
@@ -10,13 +19,29 @@ import type { AgentRunSession } from '@/lib/api/agents.shared';
  * "did this ever work?" answerable without leaving the Task page.
  */
 
-vi.mock('next-intl', () => ({
-    useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+vi.mock('next-intl', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('next-intl')>();
+    const format = actual.createFormatter({ locale: 'en' });
+    return {
+        ...actual,
+        useTranslations: (ns: string) => (key: string, values?: { count?: string }) =>
+            values?.count ? `${values.count} ${ns}.${key}` : `${ns}.${key}`,
+        useLocale: () => 'en',
+        useFormatter: () => format,
+    };
+});
+
+const listAgentOptionsAction = vi.fn(async () => [] as Array<{ id: string; name: string }>);
+vi.mock('@/app/actions/agents', () => ({
+    listAgentOptionsAction: () => listAgentOptionsAction(),
 }));
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, ...props }: { children: React.ReactNode }) => <a {...props}>{children}</a>,
+    useRouter: () => ({ refresh: vi.fn() }),
 }));
+
+vi.mock('@/app/actions/work-source-repository', () => ({ checkRepositoryName: vi.fn() }));
 
 const run = (overrides: Partial<AgentRunSession> = {}): AgentRunSession =>
     ({
@@ -96,6 +121,30 @@ describe('TaskRunsHistory', () => {
         expect(screen.getByTestId('task-run-history-logs-link')).toBeTruthy();
     });
 
+    it('offers to look for a moved repository on the latest run that no installation covers', () => {
+        const errorMessage = `dispatch-failed: Task T-1 would push to acme/recipes, but ${describeFleetPushCredentialRefusal(
+            FLEET_PUSH_CREDENTIAL_UNRESOLVED_REASON,
+        )}.`;
+        const refused = { status: 'failed', errorMessage } as const;
+        render(
+            <TaskRunsHistory
+                runs={[
+                    run({ ...refused, id: 'run-2', createdAt: '2026-07-26T09:59:00.000Z' }),
+                    run(refused),
+                ]}
+            />,
+        );
+        const [latest] = screen.getAllByTestId('task-run-history-row');
+        const checks = screen.getAllByTestId('repository-name-check');
+        expect(checks).toHaveLength(1);
+        expect(latest).toContainElement(checks[0]);
+    });
+
+    it('does not offer it for any other failure', () => {
+        render(<TaskRunsHistory runs={[run({ status: 'failed', errorMessage: 'boom' })]} />);
+        expect(screen.queryByTestId('repository-name-check')).toBeNull();
+    });
+
     it('does not offer a logs link on a run that did not fail', () => {
         render(<TaskRunsHistory runs={[run()]} />);
         expect(screen.queryByTestId('task-run-history-logs-link')).toBeNull();
@@ -110,9 +159,9 @@ describe('TaskRunsHistory', () => {
         render(<TaskRunsHistory runs={[run()]} />);
         const row = screen.getByTestId('task-run-history-row');
         expect(row.textContent).toContain('1m 12s');
-        expect(row.textContent).toContain('48.2k tok');
+        expect(row.textContent).toContain('48.2k dashboard.tasksPage.runChip.tokens');
         expect(row.textContent).toContain('±3');
-        expect(row.textContent).toContain('gate: green');
+        expect(row.textContent).toContain('dashboard.tasksPage.gateChip.green');
     });
 
     it('omits telemetry a run never produced instead of printing zeros', () => {
@@ -129,9 +178,38 @@ describe('TaskRunsHistory', () => {
             />,
         );
         const row = screen.getByTestId('task-run-history-row');
-        expect(row.textContent).not.toContain('tok');
-        expect(row.textContent).not.toContain('gate:');
+        expect(row.textContent).not.toContain('runChip.tokens');
+        expect(row.textContent).not.toContain('gateChip');
         expect(row.textContent).not.toContain('±');
+    });
+});
+
+describe("TaskRunsHistory: the run's Agent", () => {
+    it('names the Agent the person has, and links it to its page', async () => {
+        listAgentOptionsAction.mockResolvedValueOnce([{ id: 'agent-abcdef12', name: 'Scout' }]);
+
+        render(<TaskRunsHistory runs={[run()]} />);
+
+        const agent = await screen.findByRole('link', { name: 'Scout' });
+        expect(agent.getAttribute('href')).toBe('/agents/agent-abcdef12');
+    });
+
+    it('shows the start of the id for an Agent the person does not have', async () => {
+        listAgentOptionsAction.mockResolvedValueOnce([{ id: 'agent-other', name: 'Other' }]);
+
+        render(<TaskRunsHistory runs={[run()]} />);
+
+        await waitFor(() => expect(listAgentOptionsAction).toHaveBeenCalled());
+        expect(screen.getByRole('link', { name: 'agent-ab…' })).toBeInTheDocument();
+        expect(screen.queryByText('Other')).toBeNull();
+    });
+
+    it('reads no Agents for a Task without runs', () => {
+        listAgentOptionsAction.mockClear();
+
+        render(<TaskRunsHistory runs={[]} />);
+
+        expect(listAgentOptionsAction).not.toHaveBeenCalled();
     });
 });
 
@@ -191,28 +269,38 @@ describe('TaskRunsHistory paging', () => {
 
 describe('formatTokens', () => {
     it('formats thousands and millions to 3 significant figures', () => {
-        expect(formatTokens(48_200)).toBe('48.2k');
-        expect(formatTokens(3_100_000)).toBe('3.1M');
-        expect(formatTokens(940)).toBe('940');
+        expect(formatTokens(48_200, 'en')).toBe('48.2k');
+        expect(formatTokens(3_100_000, 'en')).toBe('3.1M');
+        expect(formatTokens(940, 'en')).toBe('940');
+    });
+
+    it('shortens them the way the language of the page does', () => {
+        expect(formatTokens(48_200, 'de')).toBe('48.200');
+        expect(formatTokens(3_100_000, 'de')).toBe('3,1\u00a0Mio.');
     });
 
     it('returns null rather than "0" for absent telemetry', () => {
-        expect(formatTokens(null)).toBeNull();
-        expect(formatTokens(undefined)).toBeNull();
-        expect(formatTokens(0)).toBeNull();
+        expect(formatTokens(null, 'en')).toBeNull();
+        expect(formatTokens(undefined, 'en')).toBeNull();
+        expect(formatTokens(0, 'en')).toBeNull();
     });
 });
 
 describe('formatDuration', () => {
     it('formats sub-second, seconds and minutes', () => {
-        expect(formatDuration(820)).toBe('820ms');
-        expect(formatDuration(45_000)).toBe('45s');
-        expect(formatDuration(72_000)).toBe('1m 12s');
+        expect(formatDuration(820, english)).toBe('820ms');
+        expect(formatDuration(45_000, english)).toBe('45s');
+        expect(formatDuration(72_000, english)).toBe('1m 12s');
     });
 
     it('returns null for absent or negative durations', () => {
-        expect(formatDuration(null)).toBeNull();
-        expect(formatDuration(-1)).toBeNull();
+        expect(formatDuration(null, english)).toBeNull();
+        expect(formatDuration(-1, english)).toBeNull();
+    });
+
+    it('uses the units of the page', () => {
+        expect(formatDuration(45_000, german)).toBe('45 Sek.');
+        expect(formatDuration(72_000, german)).toBe('1 Min. 12 Sek.');
     });
 });
 

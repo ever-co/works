@@ -1,13 +1,16 @@
 import { createHash } from 'crypto';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { replyToAddresses } from '@ever-works/plugin';
 import {
     TenantEmailAddressRepository,
     AgentEmailAssignmentRepository,
     EmailMessageRepository,
     EmailConversationRepository,
     UserRepository,
+    AgentRepository,
 } from '@src/database';
 import { isTrustedSender } from './inbound-email-trust';
+import { optionalTextWithNulMarked, optionalTextWithoutNul } from '@src/utils/sanitize.util';
 import type {
     EmailMessage,
     EmailMessageAttachmentRecord,
@@ -23,9 +26,42 @@ import {
     type AgentInboundEmailDispatchPayload,
     type AgentInboundEmailDispatchResult,
     type InboundEmailAttachmentStore,
+    type InboundEmailTaskResult,
     type InboundEmailTaskSpawner,
     type InboundEmailTaskSpawnerInput,
 } from './agent-inbound-email-dispatcher';
+import { NotificationService } from './notification.service';
+
+/**
+ * The sender's texts as PostgreSQL can store and query them: the subject and
+ * bodies without the NUL character, the sender address, the provider's message
+ * id and the threading ids with U+FFFD in its place, and of `Reply-To` only the
+ * plain addresses. The checks, the lookups, the stored message and the Task all
+ * read this copy.
+ */
+function withStorableTexts(
+    payload: AgentInboundEmailDispatchPayload,
+): AgentInboundEmailDispatchPayload {
+    return {
+        ...payload,
+        from: optionalTextWithNulMarked(payload.from),
+        replyTo: replyToAddresses(payload.replyTo),
+        subject: optionalTextWithoutNul(payload.subject),
+        bodyText: optionalTextWithoutNul(payload.bodyText),
+        bodyHtml: optionalTextWithoutNul(payload.bodyHtml),
+        providerMessageId: optionalTextWithNulMarked(payload.providerMessageId),
+        messageIdHeader: optionalTextWithNulMarked(payload.messageIdHeader),
+        inReplyTo: optionalTextWithNulMarked(payload.inReplyTo),
+        references: withMarkedThreadIds(payload.references),
+    };
+}
+
+function withMarkedThreadIds(ids: readonly string[] | undefined): readonly string[] | undefined {
+    if (!Array.isArray(ids)) {
+        return ids;
+    }
+    return ids.map((id) => optionalTextWithNulMarked(id));
+}
 
 /** Address directions that receive inbound mail. */
 const INBOUND_DIRECTIONS: readonly string[] = ['inbound', 'both'];
@@ -264,7 +300,35 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         // appended LAST; unbound, only their own mailboxes and the configured
         // list are trusted (more mail waits for the owner, never less).
         @Optional() private readonly users?: UserRepository,
+        // Tell the owner that their Agent received an email, naming the Agent.
+        // @Optional() and appended LAST.
+        @Optional() private readonly notifications?: NotificationService,
+        @Optional() private readonly agents?: AgentRepository,
     ) {}
+
+    /** Best-effort: the message is stored and handed to the Agent already. */
+    private async tellOwner(
+        userId: string,
+        agentId: string,
+        emailMessageId: string,
+        from: string,
+    ): Promise<void> {
+        if (!this.notifications) return;
+        try {
+            const agent = await this.agents?.findById(agentId);
+            await this.notifications.notifyAgentInboundEmail({
+                userId,
+                agentId,
+                agentName: agent?.name ?? '',
+                emailMessageId,
+                from: normalizeEmailAddress(from),
+            });
+        } catch (error) {
+            this.logger.warn(
+                `Could not tell the owner about inbound message ${emailMessageId}: ${String(error)}`,
+            );
+        }
+    }
 
     /**
      * Prompt-injection hardening — whether this email's sender is trusted
@@ -358,8 +422,9 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
     }
 
     async dispatch(
-        payload: AgentInboundEmailDispatchPayload,
+        received: AgentInboundEmailDispatchPayload,
     ): Promise<AgentInboundEmailDispatchResult> {
+        const payload = withStorableTexts(received);
         // 1. The address the webhook was authenticated for — and no other.
         const address = await this.resolveAuthenticatedAddress(payload);
         if (!address) {
@@ -455,6 +520,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         const message = await this.persistMessage(payload, address, agentId, null, attachments);
 
         let taskId: string | undefined;
+        let ownerTold = false;
         if (this.taskSpawner) {
             const input: InboundEmailTaskSpawnerInput = {
                 agentId,
@@ -463,6 +529,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
                 subject: payload.subject,
                 bodyText: payload.bodyText,
                 from: payload.from,
+                ...(payload.replyTo?.length ? { replyTo: payload.replyTo } : {}),
                 // One trusted-sender rule for new emails and replies alike.
                 senderTrusted: await this.senderTrusted(payload, address, message.id),
                 // EW-P4-3 — the Task lives where the receiving address does.
@@ -485,19 +552,23 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
             // that Task instead of spawning another one.
             const joined = await this.joinThreadTask(payload, userId, agentId, input);
             if (joined) {
-                await this.linkTask(message.id, joined);
+                await this.linkTask(message.id, joined.taskId);
+                if (!joined.ownerTold) {
+                    await this.tellOwner(userId, agentId, message.id, payload.from);
+                }
                 return {
                     handled: true,
                     agentId,
                     mode: 'task-spawn',
                     emailMessageId: message.id,
-                    taskId: joined,
+                    taskId: joined.taskId,
                     threaded: true,
                 };
             }
 
             const spawned = await this.taskSpawner.spawnTaskForInboundEmail(input);
             taskId = spawned?.taskId;
+            ownerTold = spawned?.ownerTold ?? false;
             if (taskId) {
                 // EW-P4-3 — the message and the Task it created are linked, so
                 // a later reply can thread onto the Task.
@@ -510,6 +581,9 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
             );
         }
 
+        if (!ownerTold) {
+            await this.tellOwner(userId, agentId, message.id, payload.from);
+        }
         return { handled: true, agentId, mode: 'task-spawn', emailMessageId: message.id, taskId };
     }
 
@@ -577,6 +651,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         await this.conversations
             .touchLastMessageAt(conversation.id, payload.receivedAt)
             .catch(() => {});
+        await this.tellOwner(userId, agentId, message.id, payload.from);
 
         return {
             handled: true,
@@ -649,7 +724,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
     }
 
     /**
-     * EW-P4-3 — deliver a threaded reply to its Task: the Task id when the
+     * EW-P4-3 — deliver a threaded reply to its Task: that Task when the
      * spawner took it, `null` when there is no Task to join, the adapter cannot
      * append, or appending failed (the caller then spawns a new Task, so the
      * reply is never lost).
@@ -659,7 +734,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         userId: string,
         agentId: string,
         input: InboundEmailTaskSpawnerInput,
-    ): Promise<string | null> {
+    ): Promise<InboundEmailTaskResult | null> {
         const append = this.taskSpawner?.appendInboundEmailToTask;
         if (typeof append !== 'function') return null;
         const parent = await this.findThreadParent(
@@ -671,7 +746,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         if (!parent?.taskId) return null;
         try {
             const joined = await append.call(this.taskSpawner, { ...input, taskId: parent.taskId });
-            return joined?.taskId ?? null;
+            return joined?.taskId ? joined : null;
         } catch (error) {
             this.logger.warn(
                 `Could not append inbound message ${input.emailMessageId} to task ${parent.taskId}; spawning a new task — ${
@@ -723,10 +798,16 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
             } catch {
                 content = Buffer.alloc(0);
             }
-            const base = { filename, mimeType, size: content.length, cid };
+            const leftOut = attachment?.leftOut;
+            const size = leftOut ? leftOut.size : content.length;
+            const base = { filename, mimeType, size, cid };
             const refuse = (reason: string): void => {
                 records.push({ ...base, stored: false, uploadId: null, reason });
             };
+            if (leftOut) {
+                refuse(leftOut.reason.slice(0, 200));
+                continue;
+            }
             if (content.length === 0) {
                 refuse('empty');
                 continue;
@@ -789,6 +870,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
             // row is stamped with the receiving address's tenant / organization
             // (a public webhook has no request scope to stamp it from).
             ccAddresses: payload.cc?.length ? payload.cc.slice(0, MAX_INBOUND_CC) : null,
+            replyToAddresses: payload.replyTo?.length ? [...payload.replyTo] : null,
             metadata: boundInboundMetadata(payload.metadata),
             attachments,
             tenantId: address.tenantId ?? null,

@@ -10,15 +10,17 @@ import {
     type ReactNode,
 } from 'react';
 import { useTranslations } from 'next-intl';
-import { Info, Library, Loader2, Search, X } from 'lucide-react';
+import { Info, Library, Loader2, MailOpen, Search, X } from 'lucide-react';
 import { toast } from 'sonner';
 import {
     KB_DOCUMENT_CLASSES,
     KB_LIBRARY_FILE_BATCH_MAX,
+    KB_LIBRARY_UNFILED,
     type KbDocumentClass,
     type KbLibrarySort,
 } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
+import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
@@ -35,6 +37,10 @@ import { LibraryArchivedPanel } from './LibraryArchivedPanel';
 import { LibraryDocumentList } from './LibraryDocumentList';
 import { LibraryFolderRail, type LibrarySelection } from './LibraryFolderRail';
 import { LibraryRequestError, knowledgeLibraryClient } from './library-client';
+import { pinnedFirst, shelfHasUnread } from './library-read-state';
+import { takeReaderStateChange } from './reader-state-signal';
+import { useLibraryDownload } from './use-library-download';
+import { useLibraryReaderActions } from './use-library-reader-actions';
 
 /** A Work the shelf can be narrowed to. */
 export interface LibraryWorkOption {
@@ -47,6 +53,8 @@ export interface LibraryPanelProps {
     initial?: KnowledgeLibraryInitialData;
     /** Work filter options — the Works the Memory aggregation already covers. */
     works?: LibraryWorkOption[];
+    /** Called with every fresh answer to "is anything in the library unread?". */
+    onUnreadChange?: (hasUnread: boolean) => void;
 }
 
 type LoadState = 'loading' | 'ready' | 'error';
@@ -75,11 +83,12 @@ function readStoredSort(): KbLibrarySort {
  * page.
  *
  * Search is the list's own `q` filter (title, description, slug). The sort
- * choice persists per browser. Read state and pins are not part of this
- * view yet, so there are no unread badges or pinned group.
+ * choice persists per browser. Badges, dots, the unread count and the pinned
+ * group on top are the signed-in person's own.
  */
-export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
+export function LibraryPanel({ initial, works = [], onUnreadChange }: LibraryPanelProps) {
     const t = useTranslations('dashboard.memoryPage.library');
+    const valueLabel = useKbValueLabel();
     const workspace = useWorkspaceScope();
     const inOrganization = workspace?.kind === 'organization';
 
@@ -97,6 +106,7 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
     const [documents, setDocuments] = useState<KbLibraryDocumentDto[]>(
         initial?.list.documents ?? [],
     );
+    const [pinned, setPinned] = useState<KbLibraryDocumentDto[]>(initial?.list.pinned ?? []);
     const [nextCursor, setNextCursor] = useState<string | null>(initial?.list.nextCursor ?? null);
     const [total, setTotal] = useState(initial?.list.total ?? 0);
     const [listState, setListState] = useState<LoadState>(
@@ -118,7 +128,10 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
     // Folders created from the picker, so the confirmation can name one the
     // rail has not re-read yet.
     const createdFolders = useRef(new Map<string, string>());
-    const skipFirstFetch = useRef(Boolean(initial) && !initial?.loadFailed);
+    const serverData = useRef(initial);
+    const hasServerData = Boolean(initial) && !initial?.loadFailed;
+    const skipFirstFetch = useRef(hasServerData);
+    const latestTreeRequest = useRef(0);
 
     // Restore the persisted sort after mount (localStorage is unavailable
     // during SSR); the server render always starts on the default.
@@ -148,12 +161,18 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
     }, [selection, includeArchived, appliedQuery, sort, classFilter, workFilter]);
 
     const loadTree = useCallback(async () => {
+        // Marks follow each other quickly; an older answer must not bring back
+        // a dot the newer one cleared.
+        latestTreeRequest.current += 1;
+        const request = latestTreeRequest.current;
         setTreeState((prev) => (prev === 'ready' ? prev : 'loading'));
         try {
-            setTree(await knowledgeLibraryClient.tree());
+            const next = await knowledgeLibraryClient.tree();
+            if (request !== latestTreeRequest.current) return;
+            setTree(next);
             setTreeState('ready');
         } catch {
-            setTreeState('error');
+            if (request === latestTreeRequest.current) setTreeState('error');
         }
     }, []);
 
@@ -175,6 +194,7 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                 const page = await knowledgeLibraryClient.list(q, controller.signal);
                 if (inflight.current !== controller) return;
                 setDocuments(page.documents);
+                setPinned(page.pinned ?? []);
                 setNextCursor(page.nextCursor);
                 setTotal(page.total);
                 setListState('ready');
@@ -187,8 +207,14 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
     );
 
     useEffect(() => {
-        if (!initial || initial.loadFailed) void loadTree();
-    }, [initial, loadTree]);
+        const isStale = takeReaderStateChange(serverData.current);
+        if (isStale) skipFirstFetch.current = false;
+        if (isStale || !hasServerData) void loadTree();
+    }, [hasServerData, loadTree]);
+
+    useEffect(() => {
+        if (tree) onUnreadChange?.(tree.hasUnread);
+    }, [tree, onUnreadChange]);
 
     // Cancel a Load more the moment the query changes — in the same commit,
     // before a response still on its way can be applied to the new list.
@@ -246,6 +272,10 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
             }
         }
     }, [nextCursor, isLoadingMore, listQuery, t]);
+
+    const shelfRows = useMemo(() => pinnedFirst(pinned, documents), [pinned, documents]);
+    const reader = useLibraryReaderActions({ setDocuments, setPinned, reloadTree: loadTree });
+    const archives = useLibraryDownload();
 
     const refresh = useCallback(async () => {
         await Promise.all([loadTree(), loadFirstPage(listQuery)]);
@@ -333,12 +363,14 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
             setBusyDocId(doc.id);
             try {
                 const result = await knowledgeLibraryClient.unarchive(doc.id);
-                const message = result.restoredToUnfiled
+                let message = result.restoredToUnfiled
                     ? t('restoredToUnfiledToast', { title: doc.title })
                     : t('restoredToast', {
                           title: doc.title,
                           folder: folderName(result.document.folderPath),
                       });
+                const isDraft = result.document.status === 'draft';
+                if (isDraft) message = `${message} ${t('restoredAsDraft')}`;
                 toast.success(message, {
                     action: {
                         label: t('undo'),
@@ -431,6 +463,7 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
     const selectShelf = useCallback((next: LibrarySelection) => {
         setSelection(next);
         setDocuments([]);
+        setPinned([]);
         setNextCursor(null);
     }, []);
 
@@ -458,6 +491,11 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
             : selection.kind === 'unfiled'
               ? t('unfiled')
               : t('allDocuments');
+    // Search and filters narrow what is on screen, never what a mark covers,
+    // so the count and the button step back while one is on.
+    const canMarkShelf = !hasFilters && shelfHasUnread(tree, selection);
+    const showsUnreadCount = !hasFilters && selection.kind === 'all';
+    const unreadCount = tree?.unreadCount ?? 0;
 
     let body: ReactNode;
     if (selection.kind === 'archived') {
@@ -472,6 +510,7 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                 onRetry={() => void loadFirstPage(listQuery)}
                 onRestore={(doc) => void restore(doc)}
                 onExport={(doc) => void exportDoc(doc)}
+                onUnpin={(doc) => void reader.togglePin(doc)}
                 busyDocId={busyDocId}
             />
         );
@@ -578,16 +617,21 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
     } else {
         body = (
             <LibraryDocumentList
-                documents={documents}
+                documents={shelfRows}
                 selectedIds={selectedIds}
                 onToggleSelect={toggleSelect}
                 onClearSelection={() => setSelectedIds(new Set())}
                 onFileSelected={() =>
-                    openPicker(documents.filter((doc) => selectedIds.has(doc.id)))
+                    openPicker(shelfRows.filter((doc) => selectedIds.has(doc.id)))
                 }
+                onDownloadSelected={() => void archives.downloadDocuments([...selectedIds])}
+                isDownloading={archives.isDownloading}
                 onFile={(doc) => openPicker([doc])}
                 onArchive={(doc) => void archive(doc)}
                 onExport={(doc) => void exportDoc(doc)}
+                onTogglePin={(doc) => void reader.togglePin(doc)}
+                onMarkRead={(doc) => void reader.markRead(doc)}
+                onMarkUnread={(doc) => void reader.markUnread(doc)}
                 hasMore={Boolean(nextCursor)}
                 isLoadingMore={isLoadingMore}
                 onLoadMore={() => void loadMore()}
@@ -619,6 +663,10 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                         onCreateFolder={createFolder}
                         onRenameFolder={renameFolder}
                         onDeleteFolder={deleteFolder}
+                        onMarkFolderRead={(folderId) => void reader.markFolderRead(folderId)}
+                        onDownloadFolder={(folderId) => void archives.downloadFolder(folderId)}
+                        isDownloading={archives.isDownloading}
+                        downloadingFolderId={archives.downloadingFolderId}
                         createRequest={createRequest}
                     />
                 </aside>
@@ -635,17 +683,35 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                                     />
                                     <span data-testid="library-heading">{heading}</span>
                                 </h2>
-                                <span
-                                    data-testid="library-total"
-                                    className="text-xs text-text-muted dark:text-text-muted-dark"
-                                >
-                                    {t('documentCount', { count: total })}
-                                </span>
+                                <div className="flex flex-wrap items-center gap-3 text-xs text-text-muted dark:text-text-muted-dark">
+                                    {canMarkShelf ? (
+                                        <button
+                                            type="button"
+                                            data-testid="library-mark-shelf-read"
+                                            disabled={reader.isMarkingFolder}
+                                            onClick={() =>
+                                                void reader.markFolderRead(shelfId(selection))
+                                            }
+                                            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-text hover:bg-surface-secondary disabled:opacity-60 dark:text-text-dark dark:hover:bg-white/5"
+                                        >
+                                            <MailOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                                            {t(MARK_SHELF_LABEL[selection.kind])}
+                                        </button>
+                                    ) : null}
+                                    {showsUnreadCount && unreadCount > 0 ? (
+                                        <span data-testid="library-unread-count">
+                                            {t('unreadCount', { count: unreadCount })}
+                                        </span>
+                                    ) : null}
+                                    <span data-testid="library-total">
+                                        {t('documentCount', { count: total })}
+                                    </span>
+                                </div>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
                                 <div className="relative min-w-[12rem] flex-1">
                                     <Search
-                                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                                        className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                                         strokeWidth={1.5}
                                         aria-hidden="true"
                                     />
@@ -658,7 +724,7 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                                         aria-label={t('searchPlaceholder')}
                                         maxLength={128}
                                         className={cn(
-                                            'w-full rounded-lg border py-2 pl-9 pr-9 text-sm outline-none transition-colors',
+                                            'w-full rounded-lg border py-2 ps-9 pe-9 text-sm outline-none transition-colors',
                                             'border-card-border bg-card dark:border-white/9 dark:bg-card-primary-dark',
                                             'text-text placeholder-text-muted dark:text-text-dark dark:placeholder-text-muted-dark',
                                             'focus:border-primary dark:focus:border-white/20',
@@ -669,13 +735,13 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                                             type="button"
                                             onClick={clearSearch}
                                             aria-label={t('clearSearch')}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                                            className="absolute end-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                                         >
                                             <X className="h-4 w-4" aria-hidden="true" />
                                         </button>
                                     ) : listState === 'loading' ? (
                                         <Loader2
-                                            className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-text-muted dark:text-text-muted-dark"
+                                            className="absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-text-muted dark:text-text-muted-dark"
                                             aria-hidden="true"
                                         />
                                     ) : null}
@@ -706,7 +772,7 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                                     <option value="">{t('filterClassAll')}</option>
                                     {KB_DOCUMENT_CLASSES.map((cls) => (
                                         <option key={cls} value={cls}>
-                                            {cls}
+                                            {valueLabel('type', cls)}
                                         </option>
                                     ))}
                                 </select>
@@ -747,6 +813,21 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
             />
         </section>
     );
+}
+
+/** What the header's button marks, by the shelf on screen. */
+const MARK_SHELF_LABEL = {
+    all: 'markAllRead',
+    archived: 'markAllRead',
+    unfiled: 'markUnfiledRead',
+    folder: 'markFolderRead',
+} as const;
+
+/** The shelf as the API names it; `null` is the whole library. */
+function shelfId(selection: LibrarySelection): string | null {
+    if (selection.kind === 'folder') return selection.id;
+    if (selection.kind === 'unfiled') return KB_LIBRARY_UNFILED;
+    return null;
 }
 
 const secondaryButton =

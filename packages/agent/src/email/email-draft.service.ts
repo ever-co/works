@@ -14,6 +14,7 @@ import { EmailFacadeService } from '../facades/email.facade';
 import { threadingFieldsOf } from '../facades/email-threading';
 import { EmailSendCapExceededException } from './email-send-cap-exceeded.exception';
 import { EmailSendPolicyService } from './email-send-policy.service';
+import { withoutNulCharacters } from '../utils/sanitize.util';
 
 /** Proposal payload discriminator for a held email draft. */
 export const EMAIL_DRAFT_PROPOSAL_KIND = 'email-draft' as const;
@@ -402,7 +403,7 @@ function alreadyDecided(row: EmailMessage): ConflictException {
 function draftTitle(to: readonly string[], subject: string): string {
     const first = to[0] ?? '';
     const more = to.length > 1 ? ` (+${to.length - 1})` : '';
-    return `Send email to ${first}${more}: ${subject}`.slice(0, 200);
+    return `Send email to ${first}${more}: ${withoutNulCharacters(subject)}`.slice(0, 200);
 }
 
 function describe(error: unknown): string {

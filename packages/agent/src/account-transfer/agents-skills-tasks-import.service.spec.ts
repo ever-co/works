@@ -1,5 +1,8 @@
+import { SCHEDULE_NOT_IMPORTED_WARNING } from '../agents/agent-export.service';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
 import type { ExportedTask } from './agents-skills-tasks-types';
+import { recordTailSummary } from './account-import-tail';
+import type { ImportResult } from './types';
 
 /**
  * Account-transfer whitelist sweep — the v2 payload tail's Task side.
@@ -123,13 +126,33 @@ describe('AgentsSkillsTasksImportService — Task settings round-trip', () => {
 
             const summary = await svc.importTail(
                 'u-1',
-                { tasks: [makeTask({ extraRepos: EXTRA })] } as any,
+                { tasks: [makeTask({ status: 'backlog', extraRepos: EXTRA })] } as any,
                 { importTasks: true } as any,
             );
 
             expect(summary.tasks.imported).toBe(1);
             expect(summary.tasks.errors).toEqual([]);
             expect('extraRepos' in tasksService.create.mock.calls[0][1]).toBe(false);
+        });
+
+        it('names the extra repositories it dropped in the lines of the Task', async () => {
+            const { svc } = makeSvcWithRepos({ 'conn-1': { enabled: true } });
+            const twoRepos = [...EXTRA, { repoConnectionId: 'conn-gone', mountDir: 'site' }];
+
+            const summary = await svc.importTail(
+                'u-1',
+                {
+                    tasks: [
+                        makeTask({ slug: 'T-1', status: 'backlog', extraRepos: EXTRA }),
+                        makeTask({ slug: 'T-2', status: 'backlog', extraRepos: twoRepos }),
+                    ],
+                } as any,
+                { importTasks: true } as any,
+            );
+
+            expect(summary.tasks.leftBehind).toEqual([
+                expect.stringMatching(/^Task T-2: .*without 1 of its 2 extra repositories$/),
+            ]);
         });
 
         it('drops a disabled connection', async () => {
@@ -249,6 +272,93 @@ describe('AgentsSkillsTasksImportService — Task settings round-trip', () => {
         expect('maxGateAttempts' in tasksService.create.mock.calls[0][1]).toBe(false);
     });
 
+    it('lists a Task imported without its status, chat and assignee, with its new number', async () => {
+        const { svc, tasksService } = makeSvc();
+        tasksService.create.mockResolvedValue({ id: 't-new', slug: 'T-2' });
+        const task = makeTask({
+            chat: [
+                {
+                    authorType: 'user',
+                    authorIdentifier: 'lena.hart',
+                    body: 'January pick?',
+                    createdAt: '2026-12-02T09:00:00.000Z',
+                },
+            ],
+            assignees: [{ type: 'agent', identifier: 'reading-coach' }],
+        });
+
+        const summary = await svc.importTail('u1', { tasks: [task] }, { importTasks: true });
+
+        expect(summary.tasks).toEqual({
+            imported: 1,
+            skipped: 0,
+            errors: [],
+            leftBehind: [
+                'Task T-1: imported as T-2 without its status "todo", its chat message and its assignee',
+            ],
+        });
+    });
+
+    it('adds nothing for a backlog Task imported whole', async () => {
+        const { svc } = makeSvc();
+
+        const summary = await svc.importTail(
+            'u1',
+            { tasks: [makeTask({ status: 'backlog' })] },
+            { importTasks: true },
+        );
+
+        expect(summary.tasks).toEqual({ imported: 1, skipped: 0, errors: [], leftBehind: [] });
+    });
+
+    it('shows a Task it could not import first, among a few hundred imported without their status', async () => {
+        const { svc, tasksService } = makeSvc();
+        tasksService.create.mockImplementation(
+            async (_userId: string, input: { title: string }) => {
+                if (input.title === 'Task 150') {
+                    throw new Error('title is too long');
+                }
+                return { id: `id-${input.title}` };
+            },
+        );
+        const doneTask = (number: number) =>
+            makeTask({ slug: `T-${number}`, title: `Task ${number}`, status: 'done' });
+        const chattedTask = (number: number) =>
+            makeTask({
+                slug: `T-${number}`,
+                title: `Task ${number}`,
+                status: 'backlog',
+                chat: [
+                    {
+                        authorType: 'user',
+                        authorIdentifier: 'lena.hart',
+                        body: 'Done.',
+                        createdAt: '2026-12-02T09:00:00.000Z',
+                    },
+                ],
+            });
+        // Every thirtieth Task has a chat message; Task 150 is one of them and fails.
+        const tasks = Array.from({ length: 300 }, (_, index) => {
+            const number = index + 1;
+            if (number % 30 === 0) {
+                return chattedTask(number);
+            }
+            return doneTask(number);
+        });
+        const result = { warnings: [] as string[] } as ImportResult;
+
+        recordTailSummary(result, await svc.importTail('u1', { tasks }, { importTasks: true }));
+
+        expect(result.tasksImported).toBe(299);
+        expect(result.warnings).toEqual([
+            'Task T-150: title is too long',
+            '290 Tasks start in the backlog: an import does not carry their status',
+            ...[30, 60, 90, 120, 180, 210, 240, 270, 300].map(
+                (number) => `Task T-${number}: imported without its chat message`,
+            ),
+        ]);
+    });
+
     it('omits all three for a pre-sweep payload that never carried them', async () => {
         const { svc, tasksService } = makeSvc();
 
@@ -301,6 +411,18 @@ describe('AgentsSkillsTasksImportService — skill invocationSlug + files round-
         version: '1.0.0',
         bindings: [],
         ...over,
+    });
+
+    it('restores a Skill nobody accepted yet as one that still waits for a review', async () => {
+        const { svc, skillsService } = makeSvc();
+        await svc.importTail(
+            'u1',
+            { skills: [skillEntry({ awaitsReview: true }), skillEntry({ slug: 'accepted' })] },
+            { importSkills: true },
+        );
+        const [waiting, accepted] = skillsService.create.mock.calls.map(([, input]) => input);
+        expect(waiting.awaitsReview).toBe(true);
+        expect(accepted).not.toHaveProperty('awaitsReview');
     });
 
     it('re-applies invocationSlug AFTER create so a conflict degrades to a warning', async () => {
@@ -360,7 +482,9 @@ describe('AgentsSkillsTasksImportService — skill invocationSlug + files round-
             'u1',
             expect.objectContaining({ skillId: 'sk-new', filename: 'owned.md' }),
         );
-        expect(summary.skills.errors[0]).toContain('"foreign.md" not restored');
+        expect(summary.skills.errors).toEqual([
+            'cron: file "foreign.md" not restored, an export carries the file\'s name but not its content. Upload the file to the Skill again.',
+        ]);
     });
 
     it('reports (not throws) when file restore is unavailable in this runtime', async () => {
@@ -388,6 +512,40 @@ describe('AgentsSkillsTasksImportService — skill invocationSlug + files round-
         expect(summary.skills.errors[0]).toContain('file import is unavailable');
     });
 
+    it.each([
+        ['mission', 'a Mission'],
+        ['idea', 'an Idea'],
+        ['work', 'a Work'],
+        ['agent', 'an Agent'],
+    ])('skips a Skill that belonged to a %s and says why', async (ownerType, owner) => {
+        const { svc, skillsService } = makeSvc();
+        const summary = await svc.importTail(
+            'u1',
+            { skills: [skillEntry({ ownerType })] },
+            { importSkills: true },
+        );
+        expect(skillsService.create).not.toHaveBeenCalled();
+        expect(summary.skills).toEqual({
+            imported: 0,
+            skipped: 1,
+            errors: [
+                `cron: not imported, it belonged to ${owner} and only account Skills are imported`,
+            ],
+        });
+    });
+
+    it('skips a Skill of an unknown scope and says why', async () => {
+        const { svc } = makeSvc();
+        const summary = await svc.importTail(
+            'u1',
+            { skills: [skillEntry({ ownerType: 'constructor' })] },
+            { importSkills: true },
+        );
+        expect(summary.skills.errors).toEqual([
+            'cron: not imported, only account Skills are imported',
+        ]);
+    });
+
     it('pre-feature payloads (no invocationSlug, no files) import untouched', async () => {
         const { svc, skillsService, skillFilesService } = makeSvc();
         const summary = await svc.importTail(
@@ -398,5 +556,33 @@ describe('AgentsSkillsTasksImportService — skill invocationSlug + files round-
         expect(summary.skills.imported).toBe(1);
         expect(skillsService.update).not.toHaveBeenCalled();
         expect(skillFilesService.add).not.toHaveBeenCalled();
+    });
+});
+
+describe('AgentsSkillsTasksImportService — Agents', () => {
+    it('counts an Agent imported without its schedule as imported, and lists the schedule', async () => {
+        const agentExport = {
+            importOne: jest.fn().mockResolvedValue({ warnings: [SCHEDULE_NOT_IMPORTED_WARNING] }),
+        };
+        const svc = new AgentsSkillsTasksImportService(agentExport as any, {} as any, {} as any);
+        const tail = { agents: [{ identity: { slug: 'ceo' } }] };
+
+        const summary = await svc.importTail('u1', tail as any, { importAgents: true });
+
+        expect(summary.agents).toEqual({
+            imported: 1,
+            skipped: 0,
+            errors: [`ceo: ${SCHEDULE_NOT_IMPORTED_WARNING}`],
+        });
+    });
+
+    it('adds nothing for an Agent imported whole', async () => {
+        const agentExport = { importOne: jest.fn().mockResolvedValue({ warnings: [] }) };
+        const svc = new AgentsSkillsTasksImportService(agentExport as any, {} as any, {} as any);
+        const tail = { agents: [{ identity: { slug: 'ceo' } }] };
+
+        const summary = await svc.importTail('u1', tail as any, { importAgents: true });
+
+        expect(summary.agents).toEqual({ imported: 1, skipped: 0, errors: [] });
     });
 });

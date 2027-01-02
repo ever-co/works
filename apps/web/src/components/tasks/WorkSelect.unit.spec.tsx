@@ -1,5 +1,9 @@
+import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 /**
  * The Work picker's `ownedOnly` mode (review of #3164): the Task and Goal APIs file only on a
@@ -62,22 +66,37 @@ function sharedRows(count: number, from = 0): Row[] {
     }));
 }
 
-function renderPicker(props: Partial<React.ComponentProps<typeof WorkSelect>> = {}) {
-    return render(
-        <WorkSelect
-            value=""
-            onValueChange={vi.fn()}
-            noneLabel="No Work"
-            testId="picker"
-            {...props}
-        />,
+/** The picker inside the texts of a language, English unless another one is named. */
+function withTexts(children: ReactNode, locale = 'en') {
+    return (
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
+            {children}
+        </NextIntlClientProvider>
     );
 }
 
-/** Option values once the picker has loaded (it is disabled while loading). */
+function renderPicker(props: Partial<React.ComponentProps<typeof WorkSelect>> = {}, locale = 'en') {
+    return render(
+        withTexts(
+            <WorkSelect
+                value=""
+                onValueChange={vi.fn()}
+                noneLabel="No Work"
+                testId="picker"
+                {...props}
+            />,
+            locale,
+        ),
+    );
+}
+
+/**
+ * Option values once the picker has loaded (it is disabled while loading). Looked up again each
+ * time: with more than one page of Works, a field with a search takes the place of the `Select`.
+ */
 async function offered(): Promise<string[]> {
+    await waitFor(() => expect(screen.getByTestId('picker')).not.toBeDisabled());
     const select = screen.getByTestId('picker');
-    await waitFor(() => expect(select).not.toBeDisabled());
     return Array.from(select.querySelectorAll('option')).map((o) => o.getAttribute('value') ?? '');
 }
 
@@ -164,5 +183,23 @@ describe('WorkSelect — ownedOnly', () => {
         renderPicker({ ownedOnly: true });
         expect(await offered()).toEqual(['', 'w-own']);
         expect(screen.getByRole('alert')).toHaveTextContent('down');
+    });
+
+    it("shows the picker's own text when a production build hides why the load failed", async () => {
+        getWorks.mockRejectedValueOnce(hiddenServerError());
+        renderPicker();
+        await offered();
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            /^This list could not be loaded\. Please try again\.$/,
+        );
+    });
+
+    it('says in German that the list could not be loaded', async () => {
+        getWorks.mockResolvedValueOnce({ success: false, works: [], total: 0 });
+        renderPicker({}, 'de');
+        await offered();
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            /^Diese Liste konnte nicht geladen werden\. Bitte versuchen Sie es erneut\.$/,
+        );
     });
 });

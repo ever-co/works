@@ -39,6 +39,7 @@ export const searchAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 };

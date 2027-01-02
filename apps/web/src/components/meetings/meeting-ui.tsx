@@ -3,6 +3,8 @@
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { dateTimeInputOf, instantOfInput } from '@/lib/zoned-input';
+import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import type { MeetingSource } from '@/lib/api/meetings.shared';
 import { MeetingSourceIcon } from './meeting-source-icons';
 
@@ -47,24 +49,6 @@ export function sourceIconMap(sources: readonly string[]): Record<string, ReactN
 }
 
 /**
- * Format an ISO timestamp for display. Locale/timezone formatting
- * differs between the server and client render, so callers wrap the
- * output in an element with `suppressHydrationWarning`.
- */
-export function formatDateTime(iso: string | null | undefined): string {
-    if (!iso) return '—';
-    const ms = Date.parse(iso);
-    if (!Number.isFinite(ms)) return '—';
-    return new Date(ms).toLocaleString(undefined, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-    });
-}
-
-/**
  * Meeting length in whole minutes, or `null` when the meeting has no
  * end (still running / never closed) or the pair does not parse.
  */
@@ -81,12 +65,13 @@ export function durationMinutes(
 }
 
 /** `95` → `1h 35m`, `35` → `35m`, `0` → `0m`. */
-export function formatDuration(minutes: number | null): string {
+export function formatDuration(minutes: number | null, unitText: DurationUnitText): string {
     if (minutes === null) return '—';
-    if (minutes < 60) return `${minutes}m`;
+    if (minutes < 60) return unitText(minutes, 'minute');
     const hours = Math.floor(minutes / 60);
     const rest = minutes % 60;
-    return rest === 0 ? `${hours}h` : `${hours}h ${rest}m`;
+    if (rest === 0) return unitText(hours, 'hour');
+    return `${unitText(hours, 'hour')} ${unitText(rest, 'minute')}`;
 }
 
 /**
@@ -94,26 +79,19 @@ export function formatDuration(minutes: number | null): string {
  * when the field is empty / unparseable. The API validates
  * `@IsDateString()`, so the form never posts a raw local string.
  */
-export function localInputToIso(value: string): string | null {
-    if (!value) return null;
-    const ms = Date.parse(value);
-    if (!Number.isFinite(ms)) return null;
-    return new Date(ms).toISOString();
+export function localInputToIso(value: string, timeZone?: string): string | null {
+    const instant = instantOfInput(value, timeZone);
+    return instant ? instant.toISOString() : null;
 }
 
 /**
  * Inverse of {@link localInputToIso} — an ISO instant rendered as the
  * `YYYY-MM-DDTHH:mm` string a `datetime-local` input expects, in the
- * viewer's own timezone. Returns '' for missing/unparseable input so
+ * time zone of the page. Returns '' for missing/unparseable input so
  * the control stays empty rather than showing `Invalid Date`.
  */
-export function isoToLocalInput(iso: string | null | undefined): string {
-    if (!iso) return '';
-    const ms = Date.parse(iso);
-    if (!Number.isFinite(ms)) return '';
-    const d = new Date(ms);
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+export function isoToLocalInput(iso: string | null | undefined, timeZone?: string): string {
+    return dateTimeInputOf(iso, timeZone);
 }
 
 /**
@@ -129,7 +107,7 @@ export function SourceBadge({ source, className }: { source: string; className?:
         <span
             data-testid="meeting-source-badge"
             className={cn(
-                'inline-flex shrink-0 items-center gap-1 rounded-full border py-0.5 pl-1.5 pr-2 text-[11px] font-medium',
+                'inline-flex shrink-0 items-center gap-1 rounded-full border py-0.5 ps-1.5 pe-2 text-[11px] font-medium',
                 SOURCE_STYLES[source] ?? UNKNOWN_SOURCE_STYLE,
                 className,
             )}

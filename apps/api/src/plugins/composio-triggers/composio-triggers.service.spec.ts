@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { ComposioTriggerSubscription } from '@ever-works/agent/entities';
 import { ComposioTriggersService } from './composio-triggers.service';
@@ -46,6 +46,34 @@ describe('ComposioTriggersService', () => {
             expect(saved.triggerSlug).toBe('GMAIL_NEW_EMAIL');
             expect(saved.composioTriggerId).toBe('tg_abc');
             expect(saved.webhookSecret).toMatch(/^[0-9a-f]{64}$/);
+        });
+    });
+
+    describe('assertEventIsFree', () => {
+        const body = {
+            toolkitSlug: 'gmail',
+            triggerSlug: 'gmail_new_email',
+            composioConnectedAccountId: 'ca_1',
+        };
+
+        it('refuses a second trigger of the same person for one event', async () => {
+            repo.findOne.mockResolvedValue({ id: 'sub-1', triggerSlug: 'GMAIL_NEW_EMAIL' });
+
+            await expect(service.assertEventIsFree('user-1', body)).rejects.toBeInstanceOf(
+                ConflictException,
+            );
+            expect(repo.findOne).toHaveBeenCalledWith({
+                where: {
+                    userId: 'user-1',
+                    toolkitSlug: 'GMAIL',
+                    triggerSlug: 'GMAIL_NEW_EMAIL',
+                },
+            });
+        });
+
+        it('lets the first one through', async () => {
+            repo.findOne.mockResolvedValue(null);
+            await expect(service.assertEventIsFree('user-1', body)).resolves.toBeUndefined();
         });
     });
 

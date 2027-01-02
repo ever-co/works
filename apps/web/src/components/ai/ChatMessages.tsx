@@ -65,7 +65,7 @@ export function ChatMessages({ messages, isStreaming }: ChatMessagesProps) {
             {/* Top gradient - fade in/out based on scroll position */}
             <div
                 className={cn(
-                    'absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-white dark:from-surface-dark to-transparent pointer-events-none z-10',
+                    'absolute top-0 start-0 end-0 h-16 bg-gradient-to-b from-white dark:from-surface-dark to-transparent pointer-events-none z-10',
                     'transition-opacity duration-200',
                     isAtTop ? 'opacity-0' : 'opacity-100',
                 )}
@@ -74,7 +74,7 @@ export function ChatMessages({ messages, isStreaming }: ChatMessagesProps) {
             {/* Bottom gradient - fade in/out based on scroll position */}
             <div
                 className={cn(
-                    'absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white dark:from-surface-dark to-transparent pointer-events-none z-10',
+                    'absolute bottom-0 start-0 end-0 h-16 bg-gradient-to-t from-white dark:from-surface-dark to-transparent pointer-events-none z-10',
                     'transition-opacity duration-200',
                     isAtBottom ? 'opacity-0' : 'opacity-100',
                 )}
@@ -139,7 +139,7 @@ function StreamingIndicator({ label }: { label: string }) {
                             style={{ animationDelay: '300ms' }}
                         />
                     </div>
-                    <span className="text-[10px] text-text-muted dark:text-text-muted-dark ml-1">
+                    <span className="text-[10px] text-text-muted dark:text-text-muted-dark ms-1">
                         {label}
                     </span>
                 </div>

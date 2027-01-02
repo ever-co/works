@@ -166,6 +166,13 @@ export class User {
     @Column({ type: 'varchar', length: 100, nullable: true })
     displayName?: string | null;
 
+    /**
+     * The language the person uses the web app in ("de", "ar"), so the e-mails sent to
+     * them are written in it. NULL = English (migration 1798530000000-AddUserLocale).
+     */
+    @Column({ type: 'varchar', length: 16, nullable: true })
+    locale?: string | null;
+
     // Git committer overrides (optional — fallback to username/email if not set)
     @Column({ type: 'varchar', nullable: true })
     committerName?: string | null;

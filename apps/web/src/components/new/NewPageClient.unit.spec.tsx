@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
 }));
 
@@ -510,10 +511,8 @@ describe('NewPageClient (chat-open + canvas-route on submit)', () => {
 });
 
 describe('NewPageClient chip seeding', () => {
-    const DIRECTORY_SEED =
-        'Directory of AI coding assistants with reviews, pricing tiers, and editor compatibility';
-    const BLOG_SEED =
-        'Personal blog about indie game development with postmortems and tooling tags';
+    const DIRECTORY_SEED = 'dashboard.newPage.examples.directory.codingAssistants';
+    const BLOG_SEED = 'dashboard.newPage.examples.blog.indieGames';
 
     function clickChip(container: HTMLElement, value: string) {
         const chip = container.querySelector(`button[data-testid="new-chip-${value}"]`);
@@ -527,8 +526,7 @@ describe('NewPageClient chip seeding', () => {
 
         clickChip(container, 'directory');
 
-        // The `e.g. "…"` wrapper is stripped — what lands in the box is a
-        // prompt the user can send as-is.
+        // The bare sentence without the `e.g. "…"` around it, so the user can send it as it is.
         expect(getTextarea(container).value).toBe(DIRECTORY_SEED);
     });
 

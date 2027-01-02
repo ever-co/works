@@ -10,6 +10,7 @@ import { Plus, Pencil, Trash2, Search, Tags } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
 import { TagModal } from './TagModal';
 import { createTag, updateTag, deleteTag } from '@/app/actions/dashboard/taxonomy';
+import { taxonomyEntryKey } from '@/lib/works/taxonomy-entry.shared';
 import { toast } from 'sonner';
 
 interface TagsTabProps {
@@ -31,6 +32,7 @@ export function TagsTab({ workId, initialTags, items, canEdit }: TagsTabProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingTag, setEditingTag] = useState<Tag | null>(null);
     const [isDeleting, setIsDeleting] = useState<string | null>(null);
+    const editingKey = editingTag && taxonomyEntryKey(editingTag);
 
     const itemCounts = useMemo(() => {
         const counts: Record<string, number> = {};
@@ -72,11 +74,12 @@ export function TagsTab({ workId, initialTags, items, canEdit }: TagsTabProps) {
             return;
         }
 
-        setIsDeleting(tag.id);
+        const key = taxonomyEntryKey(tag);
+        setIsDeleting(key);
         try {
-            const result = await deleteTag(workId, tag.id);
+            const result = await deleteTag(workId, tag.id, tag.name);
             if (result.success) {
-                setTags((prev) => prev.filter((t) => t.id !== tag.id));
+                setTags((prev) => prev.filter((t) => taxonomyEntryKey(t) !== key));
                 toast.success(t('tags.deleteSuccess'));
                 router.refresh();
             } else {
@@ -93,9 +96,11 @@ export function TagsTab({ workId, initialTags, items, canEdit }: TagsTabProps) {
         try {
             if (editingTag) {
                 // Update existing tag
-                const result = await updateTag(workId, editingTag.id, data);
+                const result = await updateTag(workId, editingTag.id, data, editingTag.name);
                 if (result.success && result.tag) {
-                    setTags((prev) => prev.map((t) => (t.id === editingTag.id ? result.tag! : t)));
+                    setTags((prev) =>
+                        prev.map((t) => (taxonomyEntryKey(t) === editingKey ? result.tag! : t)),
+                    );
                     toast.success(t('tags.updateSuccess'));
                     router.refresh();
                     return true;
@@ -127,14 +132,14 @@ export function TagsTab({ workId, initialTags, items, canEdit }: TagsTabProps) {
             {/* Header with search and add button */}
             <div className="flex flex-col @sm/main:flex-row gap-4 items-start @sm/main:items-center justify-between">
                 <div className="relative flex-1 max-w-md">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
                     <Input
                         type="text"
                         placeholder={t('tags.searchPlaceholder')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         variant="form"
-                        className="pl-10"
+                        className="ps-10"
                     />
                 </div>
                 {canEdit && (
@@ -178,14 +183,14 @@ export function TagsTab({ workId, initialTags, items, canEdit }: TagsTabProps) {
                     <table className="w-full">
                         <thead>
                             <tr className="bg-muted/40 dark:bg-muted/10 border-b border-border dark:border-border-dark">
-                                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                                <th className="text-start px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                     {t('tags.columns.name')}
                                 </th>
                                 <th className="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
                                     {t('tags.columns.items')}
                                 </th>
                                 {canEdit && (
-                                    <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
+                                    <th className="text-end px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
                                         {t('tags.columns.actions')}
                                     </th>
                                 )}
@@ -196,7 +201,7 @@ export function TagsTab({ workId, initialTags, items, canEdit }: TagsTabProps) {
                                 const count = itemCounts[tag.id.toLowerCase().trim()] || 0;
                                 return (
                                     <tr
-                                        key={tag.id}
+                                        key={taxonomyEntryKey(tag)}
                                         className="hover:bg-muted/20 dark:hover:bg-muted/10 transition-colors"
                                     >
                                         <td className="px-4 py-3">
@@ -242,7 +247,9 @@ export function TagsTab({ workId, initialTags, items, canEdit }: TagsTabProps) {
                                                         variant="ghost"
                                                         size="sm"
                                                         onClick={() => handleDelete(tag)}
-                                                        disabled={isDeleting === tag.id}
+                                                        disabled={
+                                                            isDeleting === taxonomyEntryKey(tag)
+                                                        }
                                                         className="p-2 text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-900/20"
                                                     >
                                                         <Trash2
@@ -271,7 +278,7 @@ export function TagsTab({ workId, initialTags, items, canEdit }: TagsTabProps) {
                 onSave={handleSave}
                 tag={editingTag}
                 existingNames={tags
-                    .filter((t) => t.id !== editingTag?.id)
+                    .filter((t) => taxonomyEntryKey(t) !== editingKey)
                     .map((t) => t.name.toLowerCase())}
             />
         </div>

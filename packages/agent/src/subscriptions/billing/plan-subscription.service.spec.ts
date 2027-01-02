@@ -49,7 +49,7 @@ const STANDARD_PLAN = {
     active: true,
 };
 
-// The only row sold as a one-off perpetual commercial licence — and the only one whose "annual"
+// The only row sold for one payment — and the only one whose "annual"
 // slot and one-time slot both exist, which is precisely the pair the catalog has to keep apart.
 const SELFHOSTED_PRO_PLAN = {
     id: 'plan-selfhosted-pro',

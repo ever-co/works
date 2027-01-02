@@ -56,16 +56,16 @@ When the platform needs AI -- generating a work listing, running the conversatio
 
 ## Prerequisites
 
-- **Node.js** >= 20
+- **Node.js** >= 26
 - **pnpm** as the package manager (never npm or yarn)
 - The Ever Works monorepo cloned and dependencies installed (`pnpm install`)
 - Familiarity with TypeScript and async/await
 
 ## Project Scaffolding
 
-Every AI provider plugin lives in its own work under `packages/plugins/`. The structure is identical across all providers.
+Every AI provider plugin lives in its own folder under `packages/plugins/`. The structure is identical across all providers.
 
-### Work Layout
+### Folder Layout
 
 ```
 packages/plugins/my-ai/
@@ -89,7 +89,7 @@ packages/plugins/my-ai/
 	"description": "My AI provider plugin for Ever Works platform",
 	"private": false,
 	"type": "module",
-	"license": "AGPL-3.0",
+	"license": "Apache-2.0",
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -130,7 +130,7 @@ packages/plugins/my-ai/
 			"author": {
 				"name": "Your Name"
 			},
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"builtIn": true,
 			"autoEnable": false
 		}
@@ -439,7 +439,7 @@ export class MyAiPlugin extends BaseAiProvider {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: false,
 			visibility: 'public',
@@ -1009,7 +1009,7 @@ pnpm build
 
 ### Registering the Plugin
 
-1. **Add to pnpm workspace.** The `pnpm-workspace.yaml` at the repo root already includes `packages/plugins/*`, so your new work is automatically discovered.
+1. **Add to pnpm workspace.** The `pnpm-workspace.yaml` at the repo root already includes `packages/plugins/*`, so your new folder is automatically discovered.
 
 2. **Install dependencies.** Run `pnpm install` from the repo root to link your new package.
 

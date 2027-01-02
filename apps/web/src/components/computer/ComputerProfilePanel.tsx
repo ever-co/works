@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { NodeAgentProfileView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import {
@@ -57,6 +57,7 @@ export function ComputerProfilePanel({
     fetchImpl,
 }: Props) {
     const t = useTranslations('dashboard.computer.profile');
+    const locale = useLocale();
     const [view, setView] = useState<NodeAgentProfileView | null>(profile ?? null);
     const [load, setLoad] = useState<ProfileLoad>(profile === undefined ? 'pending' : 'known');
     const [loadAttempt, setLoadAttempt] = useState(0);
@@ -182,7 +183,7 @@ export function ComputerProfilePanel({
                         <dt className="text-text-muted dark:text-text-muted-dark">
                             {t('diskUsed')}
                         </dt>
-                        <dd>{formatBytes(view.diskBytes) ?? '—'}</dd>
+                        <dd>{formatBytes(view.diskBytes, locale) ?? '—'}</dd>
                         <dt className="text-text-muted dark:text-text-muted-dark">
                             {t('lastReset')}
                         </dt>

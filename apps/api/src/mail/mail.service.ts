@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { config } from '../config/constants';
 import { MailerService } from './providers/mailer.service';
 import {
@@ -14,8 +15,54 @@ import {
     WorkInvitationIssuedEvent,
 } from '../events';
 import { stripHtmlTags as stripTagsToText } from '../common/strip-html-tags';
+import {
+    DEFAULT_EMAIL_LOCALE,
+    intlLocaleOf,
+    isRightToLeft,
+    pickEmailLocale,
+    type EmailLocale,
+} from './email-locale';
+import {
+    emailPhrase,
+    formatPercent,
+    hasEmailPhrase,
+    lengthOfTime,
+    withOwnSentence,
+    writtenEmail,
+    type EmailTextOptions,
+    type TextValues,
+    type TranslatedEmailTemplate,
+    type WrittenEmail,
+} from './email-texts';
 
 const OWNER_CLAIM_ROLE = 'owner-claim';
+
+/** The account e-mails keep the person's address out of every log line. */
+const PERSONAL_MAIL = { redactRecipient: true };
+
+type BudgetThreshold = '75' | '90' | '100' | 'overage';
+
+/** The budget-alert-states sentences that say how far the spending went. */
+const BUDGET_HEADINGS: Record<BudgetThreshold, string> = {
+    '75': 'heading75',
+    '90': 'heading90',
+    '100': 'heading100',
+    overage: 'headingOverage',
+};
+/** The notification e-mail sets the event its reason names in bold, in every language. */
+const NOTIFICATION_TEXT: EmailTextOptions = { strong: ['eventTitle'] };
+
+const BUDGET_SUBTITLES: Record<BudgetThreshold, string> = {
+    '75': 'subtitleUsed',
+    '90': 'subtitleUsed',
+    '100': 'subtitle100',
+    overage: 'subtitleOverage',
+};
+
+/** How long a link lasts when the event does not say it in minutes, as in the English default. */
+const PASSWORD_RESET_DEFAULT_MINUTES = 60;
+const MAGIC_LINK_DEFAULT_MINUTES = 15;
+const ACCOUNT_DELETION_DEFAULT_MINUTES = 24 * 60;
 
 @Injectable()
 export class MailService {
@@ -67,28 +114,41 @@ export class MailService {
     async sendOrganizationInvitation(data: {
         recipientEmail: string;
         organizationName: string;
-        inviterName: string;
+        /** None: "A teammate", in the e-mail's language. */
+        inviterName: string | null;
         acceptUrl: string;
         expiresAt: Date;
+        /** The language stored for the account at the invited address; none means English. */
+        locale?: string | null;
     }): Promise<void> {
         try {
-            await this.mailerService.sendMail({
-                to: data.recipientEmail,
-                subject: `You've been invited to ${data.organizationName}`,
-                template: 'organization-invitation',
-                context: {
-                    ...this.getBrandingContext(),
+            const locale = pickEmailLocale(data.locale);
+            const inviterName = data.inviterName ?? emailPhrase('defaults', 'inviter', locale);
+            const written = this.writtenIn(
+                'organization-invitation',
+                locale,
+                {
                     organizationName: data.organizationName,
-                    inviterName: data.inviterName,
+                    inviterName,
                     acceptUrl: data.acceptUrl,
                     recipientEmail: data.recipientEmail,
-                    expiresAtFormatted: this.formatDateTime(data.expiresAt),
+                    expiresAtFormatted: this.formatDateTime(data.expiresAt, locale),
                 },
-            });
+                { strong: ['organizationName', 'recipientEmail'] },
+            );
+            await this.mailerService.sendMail(
+                {
+                    to: data.recipientEmail,
+                    subject: written.subject,
+                    template: 'organization-invitation',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             // Never interpolate `data` — it holds the raw token.
             this.logger.error(
-                `Failed to send organization invitation to ${data.recipientEmail}`,
+                'Failed to send an organization invitation',
                 error instanceof Error ? error.stack : String(error),
             );
             throw error;
@@ -104,31 +164,44 @@ export class MailService {
         };
     }
 
+    /** The subject and the template values of an e-mail whose sentences are translated. */
+    private writtenIn(
+        template: TranslatedEmailTemplate,
+        locale: EmailLocale,
+        values: TextValues,
+        options: EmailTextOptions = {},
+    ): WrittenEmail {
+        return writtenEmail(template, locale, { ...this.getBrandingContext(), ...values }, options);
+    }
+
     /**
      * Send signup confirmation email
      */
     @OnEvent(UserCreatedEvent.EVENT_NAME)
     async sendSignupConfirmation(data: UserCreatedEvent): Promise<void> {
         try {
-            const appName = config.branding.appName();
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Confirm your ${appName} account`,
-                template: 'signup-confirmation',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    confirmationUrl: data.confirmationUrl,
-                    confirmationToken: data.confirmationToken,
-                },
+            const locale = pickEmailLocale(data.user.locale);
+            const written = this.writtenIn('signup-confirmation', locale, {
+                firstName: data.user.username,
+                confirmationUrl: data.confirmationUrl,
+                confirmationToken: data.confirmationToken,
             });
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: written.subject,
+                    template: 'signup-confirmation',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send signup confirmation to ${data.user.email}`,
+                `Failed to send signup confirmation to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -140,28 +213,36 @@ export class MailService {
     @OnEvent(UserForgotPasswordEvent.EVENT_NAME)
     async sendForgotPassword(data: UserForgotPasswordEvent): Promise<void> {
         try {
-            const resetUrl = data.resetUrl;
-            const appName = config.branding.appName();
-
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Reset your ${appName} password`,
-                template: 'forgot-password',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    resetUrl,
-                    resetToken: data.resetToken,
-                    expiresIn: data.expiresIn || '1 hour',
-                },
+            // Someone who lost their password may have no language stored yet: the page
+            // they asked from decides then.
+            const locale = pickEmailLocale(data.user.locale, data.requestLocale);
+            const expiresIn = lengthOfTime(
+                locale,
+                data.expiresIn || '1 hour',
+                data.expiresInMinutes ?? PASSWORD_RESET_DEFAULT_MINUTES,
+            );
+            const written = this.writtenIn('forgot-password', locale, {
+                firstName: data.user.username,
+                resetUrl: data.resetUrl,
+                resetToken: data.resetToken,
+                expiresIn,
             });
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: written.subject,
+                    template: 'forgot-password',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send forgot-password email to ${data.user.email}`,
+                `Failed to send forgot-password email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -178,25 +259,33 @@ export class MailService {
     @OnEvent(UserMagicLinkRequestedEvent.EVENT_NAME)
     async sendMagicLink(data: UserMagicLinkRequestedEvent): Promise<void> {
         try {
-            const appName = config.branding.appName();
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Sign in to ${appName}`,
-                template: 'magic-link',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    magicLinkUrl: data.magicLinkUrl,
-                    expiresIn: data.expiresIn || '15 minutes',
-                },
+            const locale = pickEmailLocale(data.user.locale, data.requestLocale);
+            const expiresIn = lengthOfTime(
+                locale,
+                data.expiresIn || '15 minutes',
+                data.expiresInMinutes ?? MAGIC_LINK_DEFAULT_MINUTES,
+            );
+            const written = this.writtenIn('magic-link', locale, {
+                firstName: data.user.username,
+                magicLinkUrl: data.magicLinkUrl,
+                expiresIn,
             });
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: written.subject,
+                    template: 'magic-link',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send magic-link email to ${data.user.email}`,
+                `Failed to send magic-link email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -208,33 +297,36 @@ export class MailService {
     @OnEvent(UserPasswordChangedEvent.EVENT_NAME)
     async sendPasswordChanged(data: UserPasswordChangedEvent): Promise<void> {
         try {
-            const secureAccountUrl = data.secureAccountUrl;
-            const appName = config.branding.appName();
-
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Your ${appName} password has been changed`,
-                template: 'password-changed',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    changedAt: this.formatDateTime(data.changedAt),
-                    // Security: strip HTML tags from header-derived fields before
-                    // passing them into the Handlebars context (defence-in-depth).
-                    ipAddress: this.stripHtmlTags(data.ipAddress),
-                    location: this.stripHtmlTags(data.location),
-                    device: this.stripHtmlTags(data.device),
-                    browser: this.stripHtmlTags(data.browser),
-                    secureAccountUrl,
-                },
+            // The language stored for the account, also when the change was made from a
+            // page shown in another one.
+            const locale = pickEmailLocale(data.user.locale);
+            const written = this.writtenIn('password-changed', locale, {
+                firstName: data.user.username,
+                changedAt: this.formatDateTime(data.changedAt, locale),
+                // Security: strip HTML tags from header-derived fields before
+                // passing them into the Handlebars context (defence-in-depth).
+                ipAddress: this.stripHtmlTags(data.ipAddress),
+                location: this.stripHtmlTags(data.location),
+                device: this.stripHtmlTags(data.device),
+                browser: this.stripHtmlTags(data.browser),
+                secureAccountUrl: data.secureAccountUrl,
             });
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: written.subject,
+                    template: 'password-changed',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send password-changed email to ${data.user.email}`,
+                `Failed to send password-changed email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -247,25 +339,28 @@ export class MailService {
     async sendWelcomeEmail(data: UserConfirmedEvent): Promise<void> {
         try {
             const dashboardUrl = data.dashboardUrl || `${config.webAppUrl()}/works/new`;
-            const appName = config.branding.appName();
 
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Welcome to ${appName}!`,
-                template: 'welcome',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    dashboardUrl,
-                },
+            const locale = pickEmailLocale(data.user.locale);
+            const written = this.writtenIn('welcome', locale, {
+                firstName: data.user.username,
+                dashboardUrl,
             });
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: written.subject,
+                    template: 'welcome',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send welcome email to ${data.user.email}`,
+                `Failed to send welcome email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -277,36 +372,36 @@ export class MailService {
     @OnEvent(UserNewDeviceLoginEvent.EVENT_NAME)
     async sendNewDeviceAlert(data: UserNewDeviceLoginEvent): Promise<void> {
         try {
-            const verifyUrl = data.verifyUrl;
-            const secureAccountUrl = data.secureAccountUrl;
-            const appName = config.branding.appName();
-
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `New login to your ${appName} account`,
-                template: 'new-device-login',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    loginTime: this.formatDateTime(data.loginTime),
-                    // Security: strip HTML tags from header-derived fields before
-                    // passing them into the Handlebars context (defence-in-depth).
-                    device: this.stripHtmlTags(data.device),
-                    browser: this.stripHtmlTags(data.browser),
-                    location: this.stripHtmlTags(data.location),
-                    ipAddress: this.stripHtmlTags(data.ipAddress),
-                    verifyUrl,
-                    verifyToken: data.verifyToken,
-                    secureAccountUrl,
-                },
+            const locale = pickEmailLocale(data.user.locale);
+            const written = this.writtenIn('new-device-login', locale, {
+                firstName: data.user.username,
+                loginTime: this.formatDateTime(data.loginTime, locale),
+                // Security: strip HTML tags from header-derived fields before
+                // passing them into the Handlebars context (defence-in-depth).
+                device: this.stripHtmlTags(data.device),
+                browser: this.stripHtmlTags(data.browser),
+                location: this.stripHtmlTags(data.location),
+                ipAddress: this.stripHtmlTags(data.ipAddress),
+                verifyUrl: data.verifyUrl,
+                verifyToken: data.verifyToken,
+                secureAccountUrl: data.secureAccountUrl,
             });
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: written.subject,
+                    template: 'new-device-login',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send new-device-login email to ${data.user.email}`,
+                `Failed to send new-device-login email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -318,29 +413,41 @@ export class MailService {
     @OnEvent(UserAccountDeletionEvent.EVENT_NAME)
     async sendAccountDeletionConfirmation(data: UserAccountDeletionEvent): Promise<void> {
         try {
-            const deleteUrl = data.deleteUrl;
-            const keepAccountUrl = data.keepAccountUrl;
-
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: 'Confirm account deletion',
-                template: 'account-deletion',
-                context: {
-                    ...this.getBrandingContext(),
+            const locale = pickEmailLocale(data.user.locale);
+            // A length the event names is kept as it came; the default one is written in the language.
+            let expiresIn = lengthOfTime(locale, '24 hours', ACCOUNT_DELETION_DEFAULT_MINUTES);
+            if (data.expiresIn) {
+                expiresIn = data.expiresIn;
+            }
+            const written = this.writtenIn(
+                'account-deletion',
+                locale,
+                {
                     firstName: data.user.username,
-                    deleteUrl,
+                    deleteUrl: data.deleteUrl,
                     deleteToken: data.deleteToken,
-                    keepAccountUrl,
-                    expiresIn: data.expiresIn || '24 hours',
+                    keepAccountUrl: data.keepAccountUrl,
+                    expiresIn,
                 },
-            });
+                // This sender's subject line has always been the page title.
+                { subject: 'title' },
+            );
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: written.subject,
+                    template: 'account-deletion',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send account-deletion email to ${data.user.email}`,
+                `Failed to send account-deletion email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -352,32 +459,35 @@ export class MailService {
     @OnEvent(MemberInvitedEvent.EVENT_NAME)
     async sendMemberInvitation(data: MemberInvitedEvent): Promise<void> {
         try {
-            const appName = config.branding.appName();
-
-            await this.mailerService.sendMail({
-                to: data.invitee.email,
-                subject: `You've been invited to collaborate on ${data.work.name}`,
-                template: 'member-invitation',
-                context: {
-                    ...this.getBrandingContext(),
-                    inviteeName: data.invitee.username,
-                    inviterName: data.inviter.username,
-                    // The member-invitation template renders {{directoryName}}/
-                    // {{directoryUrl}} (legacy naming for the invited Work). The
-                    // context previously passed workName/workUrl, leaving those
-                    // template vars undefined — and with Handlebars strict mode
-                    // (mail.module.ts) that THROWS, so the invitation email
-                    // silently failed to send. Provide both names.
-                    workName: data.work.name,
-                    workUrl: data.workUrl,
-                    directoryName: data.work.name,
-                    directoryUrl: data.workUrl,
-                    roleName: this.formatRoleName(data.role),
-                },
+            const locale = pickEmailLocale(data.invitee.locale);
+            const written = this.writtenIn('member-invitation', locale, {
+                inviteeName: data.invitee.username,
+                // An inviter without a name showed as nothing, and still does.
+                inviterName: data.inviter.username ?? '',
+                // The member-invitation template renders {{directoryName}}/
+                // {{directoryUrl}} (legacy naming for the invited Work). The
+                // context previously passed workName/workUrl, leaving those
+                // template vars undefined — and with Handlebars strict mode
+                // (mail.module.ts) that THROWS, so the invitation email
+                // silently failed to send. Provide both names.
+                workName: data.work.name,
+                workUrl: data.workUrl,
+                directoryName: data.work.name,
+                directoryUrl: data.workUrl,
+                roleName: this.roleName(data.role, locale),
             });
+            await this.mailerService.sendMail(
+                {
+                    to: data.invitee.email,
+                    subject: written.subject,
+                    template: 'member-invitation',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send member-invitation email to ${data.invitee.email}`,
+                `Failed to send member-invitation email to user ${data.invitee.id}`,
                 error?.stack ?? error,
             );
         }
@@ -394,26 +504,37 @@ export class MailService {
         }
         try {
             const isOwnerClaim = data.role === OWNER_CLAIM_ROLE;
-            await this.mailerService.sendMail({
-                to: data.recipientEmail,
-                subject: isOwnerClaim
-                    ? `Claim ownership of ${data.work.name}`
-                    : `You've been invited to ${data.work.name}`,
-                template: 'work-invitation-claim',
-                context: {
-                    ...this.getBrandingContext(),
+            const locale = pickEmailLocale(data.recipientLocale);
+            let subject = 'subject';
+            if (isOwnerClaim) {
+                subject = 'subjectOwner';
+            }
+            const written = this.writtenIn(
+                'work-invitation-claim',
+                locale,
+                {
                     workName: data.work.name,
-                    inviterName: data.inviter.username,
-                    roleName: this.formatRoleName(data.role),
+                    // An inviter without a name showed as nothing, and still does.
+                    inviterName: data.inviter.username ?? '',
+                    roleName: this.roleName(data.role, locale),
                     claimUrl: data.claimUrl,
-                    expiresAtFormatted: this.formatDateTime(data.expiresAt),
-                    isOwnerClaim,
+                    expiresAtFormatted: this.formatDateTime(data.expiresAt, locale),
                     expectedProviderUsername: data.expectedProviderUsername,
                 },
-            });
+                { subject },
+            );
+            await this.mailerService.sendMail(
+                {
+                    to: data.recipientEmail,
+                    subject: written.subject,
+                    template: 'work-invitation-claim',
+                    context: { ...written.context, isOwnerClaim },
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send work-invitation email to ${data.recipientEmail}`,
+                `Failed to send work-invitation email for work ${data.work.id}`,
                 error?.stack ?? error,
             );
         }
@@ -439,6 +560,8 @@ export class MailService {
             currency: string;
             periodLabel: string;
             settingsUrl: string;
+            /** The language stored for the recipient's account; none means English. */
+            locale?: string | null;
         },
     ): Promise<void> {
         try {
@@ -447,74 +570,73 @@ export class MailService {
                 return;
             }
 
-            const appName = config.branding.appName();
-            const percent =
-                context.capCents > 0
-                    ? Math.min(
-                          150,
-                          Math.round((context.currentSpendCents / context.capCents) * 100),
-                      )
-                    : 0;
+            const locale = pickEmailLocale(context.locale);
+            const percent = shownShareOfCap(context.currentSpendCents, context.capCents);
             const isError = context.threshold === '100' || context.threshold === 'overage';
             const thresholdIcon = isError ? '⛔' : '⚠️';
-            const titleByThreshold: Record<typeof context.threshold, string> = {
-                '75': 'You are approaching your budget cap',
-                '90': 'You are about to hit your budget cap',
-                '100': 'Budget cap reached',
-                overage: 'Budget overage in progress',
-            };
-            const subtitleByThreshold: Record<typeof context.threshold, string> = {
-                '75': '75% of this period’s cap is now used.',
-                '90': '90% of this period’s cap is now used.',
-                '100': 'New plugin calls will be blocked until next period unless overage is enabled.',
-                overage: 'Calls are continuing past the cap because overage is enabled.',
-            };
-            const actionGuidance = isError
-                ? 'Raise the cap or toggle "Allow overage" in Budgets & Usage to continue.'
-                : 'Raise the cap, or wait for next period to reset usage.';
+            let guidance = 'guidance';
+            let subject = 'subject';
+            if (isError) {
+                guidance = 'guidanceCapReached';
+                subject = 'subjectCapReached';
+            }
             const progressColor =
                 percent >= 100 ? '#ef4444' : percent >= 90 ? '#f59e0b' : '#3b82f6';
             const formatCents = (cents: number): string => {
                 const dollars = cents / 100;
-                return new Intl.NumberFormat('en-US', {
+                const amount = new Intl.NumberFormat(intlLocaleOf(locale), {
                     style: 'currency',
                     currency: context.currency.toUpperCase(),
                     maximumFractionDigits: 2,
                 }).format(dollars);
+                if (isRightToLeft(locale)) {
+                    // A right-to-left line shows "US$" as "$US" unless a mark ends the amount.
+                    return `${amount}\u200e`;
+                }
+                return amount;
             };
 
-            const subject =
-                context.threshold === '100' || context.threshold === 'overage'
-                    ? `[${appName}] Budget cap reached for ${context.workName}`
-                    : `[${appName}] Budget at ${context.threshold}% for ${context.workName}`;
-
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject,
-                template: 'budget-alert',
-                context: {
-                    ...this.getBrandingContext(),
+            const heading = BUDGET_HEADINGS[context.threshold];
+            const subtitle = BUDGET_SUBTITLES[context.threshold];
+            const percentLabel = formatPercent(locale, percent);
+            const written = this.writtenIn(
+                'budget-alert',
+                locale,
+                {
                     firstName: recipientName,
                     workName: context.workName,
+                    threshold: context.threshold,
                     scopeLabel: context.scopeLabel,
                     pluginId: context.pluginId,
                     capability: context.capability,
                     thresholdIcon,
-                    thresholdTitle: titleByThreshold[context.threshold],
-                    thresholdSubtitle: subtitleByThreshold[context.threshold],
+                    thresholdTitle: emailPhrase('budget-alert-states', heading, locale),
+                    thresholdSubtitle: emailPhrase('budget-alert-states', subtitle, locale, {
+                        percent: percentLabel,
+                    }),
                     spentLabel: formatCents(context.currentSpendCents),
                     capLabel: formatCents(context.capCents),
-                    percentLabel: `${percent}%`,
+                    percentLabel,
                     progressWidth: `${Math.min(100, percent)}%`,
                     progressColor,
                     periodLabel: context.periodLabel,
-                    actionGuidance,
+                    actionGuidance: emailPhrase('budget-alert-states', guidance, locale),
                     settingsUrl: context.settingsUrl,
                 },
-            });
+                { subject },
+            );
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: written.subject,
+                    template: 'budget-alert',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send budget-alert email to ${toEmail}`,
+                `Failed to send budget-alert email (threshold ${context.threshold})`,
                 error?.stack ?? error,
             );
         }
@@ -532,42 +654,55 @@ export class MailService {
     async sendTrialEndingEmail(
         toEmail: string | null,
         recipientName: string,
-        context: { planName: string; trialEnd: Date; lead: '7d' | '3d' },
+        context: {
+            planName: string;
+            trialEnd: Date;
+            lead: '7d' | '3d';
+            /** The language stored for the recipient's account; none means English. */
+            locale?: string | null;
+        },
     ): Promise<boolean> {
         const recipient = this.requireEmail(toEmail, 'trial-ending reminder');
         if (!recipient) {
             return false;
         }
         try {
-            const appName = config.branding.appName();
+            const locale = pickEmailLocale(context.locale);
             const webAppUrl = config.webAppUrl().replace(/\/+$/, '');
-            const planName = this.stripHtmlTags(context.planName) || 'paid plan';
-            const dateLabel = new Intl.DateTimeFormat('en-US', {
+            const planName =
+                this.stripHtmlTags(context.planName) ||
+                emailPhrase('trial-ending', 'paidPlan', locale);
+            const date = new Intl.DateTimeFormat(intlLocaleOf(locale), {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',
                 timeZone: 'UTC',
             }).format(context.trialEnd);
-            const title = `Your free trial ends on ${dateLabel}`;
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `[${appName}] ${title}`,
-                template: 'notification',
-                context: {
-                    ...this.getBrandingContext(),
+            const title = emailPhrase('trial-ending', 'title', locale, { date });
+            const written = this.writtenIn(
+                'notification',
+                locale,
+                {
                     firstName: recipientName,
                     title,
-                    message:
-                        `Your ${planName} free trial ends on ${dateLabel}. On that date the card you ` +
-                        `added at checkout is charged for the plan and billing period you chose, and the ` +
-                        `plan continues without interruption. If you do not want to continue, cancel ` +
-                        `from Settings → Billing before then and you will not be charged.`,
-                    eventTitle: 'Billing',
+                    subjectTitle: title,
+                    message: emailPhrase('trial-ending', 'message', locale, { planName, date }),
+                    eventTitle: emailPhrase('trial-ending', 'eventTitle', locale),
                     actionUrl: toWebAppLink(webAppUrl, '/settings/billing'),
-                    actionLabel: 'Manage billing',
+                    actionLabel: emailPhrase('trial-ending', 'action', locale),
                     settingsUrl: toWebAppLink(webAppUrl, '/settings/billing') ?? webAppUrl,
                 },
-            });
+                NOTIFICATION_TEXT,
+            );
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: written.subject,
+                    template: 'notification',
+                    context: written.context,
+                },
+                PERSONAL_MAIL,
+            );
             return true;
         } catch (error) {
             this.logger.error(
@@ -603,6 +738,16 @@ export class MailService {
             actionUrl?: string | null;
             actionLabel?: string | null;
             settingsPath: string;
+            /**
+             * Replaces the "You get this because {eventTitle} is on for Email." line, for
+             * an email that no switch causes. Plain text, already in the recipient's language.
+             */
+            reason?: string;
+            /**
+             * The language stored for the recipient's account; none means English. Only the
+             * e-mail around them is translated: title and message come from their producer.
+             */
+            locale?: string | null;
         },
         // EW-P4-3 — `strict`: throw when the provider refuses the email (see
         // `MailerService.sendMail`). Off for every existing caller.
@@ -612,28 +757,39 @@ export class MailService {
         if (!recipient) {
             return false;
         }
-        const appName = config.branding.appName();
+        const locale = pickEmailLocale(context.locale);
         const webAppUrl = config.webAppUrl().replace(/\/+$/, '');
         const actionUrl = toWebAppLink(webAppUrl, context.actionUrl);
-        const mail = {
-            to: recipient,
-            subject: `[${appName}] ${this.stripHtmlTags(context.title)}`,
-            template: 'notification',
-            context: {
-                ...this.getBrandingContext(),
+        const actionLabel =
+            context.actionLabel || emailPhrase('defaults', 'notificationAction', locale);
+        const written = this.writtenIn(
+            'notification',
+            locale,
+            {
                 firstName: recipientName,
                 title: context.title,
+                subjectTitle: this.stripHtmlTags(context.title),
                 message: context.message,
                 eventTitle: context.eventTitle,
                 actionUrl,
-                actionLabel: context.actionLabel || 'Open',
+                actionLabel,
                 settingsUrl: toWebAppLink(webAppUrl, context.settingsPath) ?? webAppUrl,
             },
+            NOTIFICATION_TEXT,
+        );
+        const mailContext = context.reason
+            ? withOwnSentence(written, 'reason', context.reason)
+            : written.context;
+        const mail = {
+            to: recipient,
+            subject: written.subject,
+            template: 'notification',
+            context: mailContext,
         };
         if (options.strict) {
-            await this.mailerService.sendMail(mail, { strict: true });
+            await this.mailerService.sendMail(mail, { ...PERSONAL_MAIL, strict: true });
         } else {
-            await this.mailerService.sendMail(mail);
+            await this.mailerService.sendMail(mail, PERSONAL_MAIL);
         }
         return true;
     }
@@ -656,6 +812,15 @@ export class MailService {
         return stripTagsToText(value);
     }
 
+    /** The role on the badge: in the e-mail's language when the texts name it, else as it came. */
+    private roleName(role: string, locale: EmailLocale): string {
+        const key = role.toLowerCase();
+        if (hasEmailPhrase('roles', key)) {
+            return emailPhrase('roles', key, locale);
+        }
+        return this.formatRoleName(role);
+    }
+
     /**
      * Helper method to format role name for display
      */
@@ -666,8 +831,8 @@ export class MailService {
     /**
      * Helper method to format date/time consistently
      */
-    private formatDateTime(date: Date): string {
-        return new Intl.DateTimeFormat('en-US', {
+    private formatDateTime(date: Date, locale: EmailLocale = DEFAULT_EMAIL_LOCALE): string {
+        return new Intl.DateTimeFormat(intlLocaleOf(locale), {
             year: 'numeric',
             month: 'long',
             day: 'numeric',

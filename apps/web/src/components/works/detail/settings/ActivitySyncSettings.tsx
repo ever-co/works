@@ -3,12 +3,13 @@
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Loader2 } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useSettings } from './SettingsContext';
 import { rotateActivitySyncSecret, updateActivitySyncMode } from '@/app/actions/dashboard/works';
 import { useRouter } from '@/i18n/navigation';
 import { toast } from 'sonner';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 
 type Mode = 'pull' | 'push' | 'disabled';
 const MODES: readonly Mode[] = ['pull', 'push', 'disabled'];
@@ -23,6 +24,8 @@ const MODES: readonly Mode[] = ['pull', 'push', 'disabled'];
  */
 export function ActivitySyncSettings() {
     const t = useTranslations('dashboard.workDetail.settings.activitySync');
+    const answerOf = useAnswerOf();
+    const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const { context } = useSettings();
     const { work } = context;
@@ -33,7 +36,9 @@ export function ActivitySyncSettings() {
     const handleModeChange = (next: Mode) => {
         if (next === currentMode) return;
         startTransition(async () => {
-            const result = await updateActivitySyncMode(work.id, next);
+            const result = await answerOf(updateActivitySyncMode(work.id, next), {
+                canRepeat: true,
+            });
             if (result.success) {
                 toast.success(t('modeUpdated', { mode: t(`modes.${next}.label`) }));
                 router.refresh();
@@ -47,7 +52,7 @@ export function ActivitySyncSettings() {
         if (!confirm(t('rotateConfirm'))) return;
         setRotating(true);
         try {
-            const result = await rotateActivitySyncSecret(work.id);
+            const result = await answerOf(rotateActivitySyncSecret(work.id));
             if (result.success) {
                 toast.success(t('rotateSuccess'));
                 router.refresh();
@@ -60,7 +65,7 @@ export function ActivitySyncSettings() {
     };
 
     const lastSuccess = work.platformSyncLastSuccessAt
-        ? formatDistanceToNow(new Date(work.platformSyncLastSuccessAt), { addSuffix: true })
+        ? relativeTimeText(work.platformSyncLastSuccessAt)
         : null;
     const lastError = work.platformSyncLastErrorMessage ?? null;
 
@@ -109,7 +114,7 @@ export function ActivitySyncSettings() {
                                 <div className="text-xs font-medium text-text dark:text-text-dark">
                                     {t(`modes.${mode}.label`)}
                                     {mode === 'pull' && (
-                                        <span className="ml-2 text-[10px] uppercase tracking-wider text-text-muted">
+                                        <span className="ms-2 text-[10px] uppercase tracking-wider text-text-muted">
                                             {t('defaultBadge')}
                                         </span>
                                     )}
@@ -156,7 +161,7 @@ export function ActivitySyncSettings() {
                                     <div>{t('status.lastSuccess', { time: lastSuccess })}</div>
                                 )}
                                 {lastError && (
-                                    <div className="text-error">
+                                    <div className="text-danger">
                                         {t('status.lastError', { error: lastError })}
                                     </div>
                                 )}

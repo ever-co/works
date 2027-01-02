@@ -17,14 +17,14 @@ Connect the MCP server to Claude Desktop, Claude Code, or any MCP-compatible cli
 
 - A running Ever Works API instance
 - An [API key](./api-keys.md) for authentication
-- Node.js 20 or later
+- Node.js 26 or later
 
 ## Architecture
 
 The MCP server is a standalone NestJS application in `apps/mcp/` that:
 
 1. **Fetches** the Ever Works API's OpenAPI spec at startup
-2. **Filters** endpoints through a curated whitelist of 240 operations
+2. **Filters** endpoints through a curated whitelist of 260 operations
 3. **Converts** OpenAPI schemas to MCP tool definitions automatically
 4. **Proxies** tool calls to the API using your API key
 
@@ -34,17 +34,21 @@ This means tool descriptions, parameter names, types, and validation rules are a
 
 ### Environment Variables
 
-| Variable                | Required | Default                 | Description                                                                           |
-| ----------------------- | -------- | ----------------------- | ------------------------------------------------------------------------------------- |
-| `EVER_WORKS_API_KEY`    | Yes      | —                       | API key for authentication                                                            |
-| `EVER_WORKS_API_URL`    | No       | `http://localhost:3100` | Base URL of the Ever Works API                                                        |
-| `EVER_WORKS_MCP_PORT`   | No       | `3200`                  | Port for HTTP transport mode                                                          |
-| `MCP_TRANSPORT`         | No       | `stdio`                 | Transport: `stdio` or `streamable-http`                                               |
-| `EVER_WORKS_SCOPE_SLUG` | No       | — (personal scope)      | Organization slug every tool call runs under, sent as `x-scope-slug` (or `@personal`) |
+| Variable                   | Required | Default                 | Description                                                                                                                                    |
+| -------------------------- | -------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EVER_WORKS_API_KEY`       | Yes      | —                       | API key for authentication. Not needed when `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt`                                                            |
+| `EVER_WORKS_API_URL`       | No       | `http://localhost:3100` | Base URL of the Ever Works API                                                                                                                 |
+| `EVER_WORKS_MCP_PORT`      | No       | `3200`                  | Port for HTTP transport mode                                                                                                                   |
+| `MCP_TRANSPORT`            | No       | `stdio`                 | Transport: `stdio` or `streamable-http`                                                                                                        |
+| `EVER_WORKS_SCOPE_SLUG`    | No       | — (personal scope)      | Organization slug every tool call runs under, sent as `x-scope-slug` (or `@personal`)                                                          |
+| `EVER_WORKS_MCP_AUTH_MODE` | No       | `hybrid`                | `shared-key`, `shared-key-jwt`, `per-user-jwt` or `hybrid`. With `NODE_ENV=production` the server refuses to start in `hybrid` or `shared-key` |
+| `MCP_PRIVILEGED_TOOLS`     | No       | off                     | `true` also registers the privileged tools (see the tool tables below)                                                                         |
 
 ### Organization scope
 
-Every whitelisted route is unprefixed, so without `EVER_WORKS_SCOPE_SLUG` each call runs in the caller's personal scope: lists show personal Tasks / Goals / Agents only, and the Organization-only tools (Fleet node affinity) answer `400`. Set the variable to an Organization slug to run under that Organization; the API resolves and authorises the slug exactly as it does for the web client, so it selects a scope the caller already has and cannot widen one. In HTTP mode the value applies to every caller of the server.
+Every whitelisted route is unprefixed, so without `EVER_WORKS_SCOPE_SLUG` each call runs in the caller's personal scope: lists show personal Tasks / Goals / Agents only, and the Organization-only tools (Fleet node affinity) answer `400`. Set the variable to an Organization slug to run under that Organization; the API resolves and authorises the slug exactly as it does for the web client, so it selects a scope the caller already has and cannot widen one.
+
+In HTTP mode one server serves many people, so each connection can choose for itself: send the header `x-ever-works-scope` with an Organization slug, or `@personal` for the personal workspace. `list_organizations` names the slugs you can use. Without the header the connection runs in the personal scope, as before. A value that cannot be a slug is refused with a `400` that names the header, and an Organization you don't belong to is refused by the API. When the operator set `EVER_WORKS_SCOPE_SLUG`, that value applies to every caller and the header is ignored.
 
 ### From a fleet run
 
@@ -97,7 +101,7 @@ EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:stdio
 EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:http
 ```
 
-In HTTP mode, all requests to the `/mcp` endpoint require an `Authorization: Bearer <API_KEY>` header.
+In HTTP mode, every request to the `/mcp` endpoint needs a credential: an `Authorization: Bearer <API_KEY>` header, a personal API key or user JWT in `x-ever-works-jwt`, or both, as `EVER_WORKS_MCP_AUTH_MODE` requires.
 
 ## Claude Desktop Integration
 
@@ -148,9 +152,9 @@ Add the MCP server to your project's `.mcp.json`:
 > the Agent tools and `ever-works fleet …`: the same confirmation fields, the same typed refusals. See
 > [Fleet tools for Agents, the MCP server and the CLI](./fleet-agent-tools.md).
 
-The MCP server exposes 240 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
+The MCP server exposes 260 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
 
-Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **247 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees fewer. There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision (works-security lane 3a, 2026-10-18); a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
+Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **267 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees 221 tools (260 minus the 46 privileged ones, plus the seven hand-written tools). There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision; a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
 
 ### Human-in-the-loop gates are not tools
 
@@ -167,7 +171,7 @@ The API cannot tell an MCP caller holding the owner's key from the owner. A tool
 | `delete_work`           | Delete a work and its repositories      |
 | `get_work_config`       | Get work configuration and metadata     |
 | `get_work_items`        | Get all items in a work                 |
-| `get_categories_tags`   | Get categories and tags for a work      |
+| `get_categories_tags`   | Get categories, tags and collections    |
 | `get_work_history`      | Get generation history                  |
 | `regenerate_markdown`   | Regenerate markdown files for all items |
 | `update_website`        | Trigger a website rebuild               |
@@ -184,12 +188,28 @@ The API cannot tell an MCP caller holding the owner's key from the owner. A tool
 
 ### Items (4 tools)
 
-| Tool                   | Description                              |
-| ---------------------- | ---------------------------------------- |
-| `submit_item`          | Add a single item to a work              |
-| `remove_item`          | Remove an item from a work               |
-| `update_item`          | Update item metadata (featured, order)   |
-| `extract_item_details` | Extract item details from a URL using AI |
+| Tool                   | Description                                                         |
+| ---------------------- | ------------------------------------------------------------------- |
+| `submit_item`          | Add a single item to a work, or correct one with `replace_existing` |
+| `remove_item`          | Remove an item from a work                                          |
+| `update_item`          | Change the fields you send of an item, the others stay              |
+| `extract_item_details` | Extract item details from a URL using AI                            |
+
+### Categories, tags and collections (9 tools)
+
+| Tool                | Description                                                     |
+| ------------------- | --------------------------------------------------------------- |
+| `create_category`   | Add a category to a work                                        |
+| `update_category`   | Rename a category or change its description, icon or priority   |
+| `delete_category`   | Remove a category (privileged); its items stay                  |
+| `create_tag`        | Add a tag to a work                                             |
+| `update_tag`        | Rename a tag                                                    |
+| `delete_tag`        | Remove a tag (privileged); its items stay                       |
+| `create_collection` | Add a collection to a work                                      |
+| `update_collection` | Rename a collection or change its description, icon or priority |
+| `delete_collection` | Remove a collection (privileged); its items stay                |
+
+The items of a work name their category, tags and collection by id, and a new name leaves the id as it is, so renaming moves nothing. A deleted entry leaves its items where they are, with an id that no list names any more; the dashboard refuses such a delete while items use the entry, these tools do not.
 
 ### Deployment (4 tools)
 
@@ -228,6 +248,50 @@ The API cannot tell an MCP caller holding the owner's key from the owner. A tool
 | `generate_comparison`        | Auto-generate the next comparison          |
 | `generate_manual_comparison` | Generate comparison for two specific items |
 | `delete_comparison`          | Delete a comparison                        |
+
+### Missions (14 tools)
+
+A [Mission](./missions.md) is a long-running goal you give the platform; it proposes Ideas and can build them. Without `MCP_PRIVILEGED_TOOLS`, `create_mission` and `update_mission` drop the `schedule`, `autoBuildWorks` and `guardrailsOverride` fields, so a client can file and edit a one-shot Mission and a person starts it in the app.
+
+| Tool                       | Description                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------- |
+| `list_missions`            | List my Missions                                                                                   |
+| `create_mission`           | Create a Mission                                                                                   |
+| `get_mission`              | Get one Mission                                                                                    |
+| `get_mission_budget`       | This period's spend and cap status for the Mission                                                 |
+| `update_mission`           | Update Mission fields (partial)                                                                    |
+| `delete_mission`           | Delete a Mission, whatever its status (privileged)                                                 |
+| `pause_mission`            | Pause an active Mission                                                                            |
+| `resume_mission`           | Resume a paused Mission (privileged)                                                               |
+| `complete_mission`         | Mark an active or paused Mission complete                                                          |
+| `clone_mission`            | Copy a Mission and its Ideas that were not dismissed, as pending; no Works are copied (privileged) |
+| `run_mission_now`          | Run the Mission once now, outside its schedule (privileged)                                        |
+| `list_mission_works`       | List the Works the Mission relates to                                                              |
+| `attach_work_to_mission`   | Attach an existing Work to the Mission with a relation                                             |
+| `detach_work_from_mission` | Remove one Mission and Work relation; the Work itself is untouched                                 |
+
+### Ideas (16 tools)
+
+An [Idea](./ideas.md) is a proposed Work. The tools use the API's `/api/me/work-proposals` routes.
+
+| Tool                       | Description                                                                      |
+| -------------------------- | -------------------------------------------------------------------------------- |
+| `create_idea`              | Create an Idea yourself                                                          |
+| `list_ideas`               | List my Ideas                                                                    |
+| `get_ideas_refresh_status` | Whether a research run is in progress, and whether a new one can start           |
+| `refresh_ideas`            | Start a fresh research run that proposes Ideas                                   |
+| `get_idea_preferences`     | Get my research preferences                                                      |
+| `update_idea_preferences`  | Update my research preferences                                                   |
+| `get_idea`                 | Get one Idea, whatever its status                                                |
+| `get_idea_budget`          | This period's spend and cap status for the Idea                                  |
+| `dismiss_idea`             | Dismiss a pending Idea                                                           |
+| `get_idea_build_options`   | What the Idea can be built into: Work types, suggested plugins, Works to improve |
+| `set_idea_build_choices`   | Record the type, plugins and target Work of the next build                       |
+| `build_idea`               | Queue the Idea for a build (privileged)                                          |
+| `retry_idea`               | Retry a failed build (privileged)                                                |
+| `rebuild_idea`             | Build a done Idea again into a new Work; the first Work stays (privileged)       |
+| `improve_work_with_idea`   | Improve an existing Work with the Idea, now (privileged)                         |
+| `accept_idea`              | Accept the Idea against a Work (privileged)                                      |
 
 ### Tasks (23 tools)
 
@@ -292,7 +356,7 @@ Goals are outcome-driven autopilot: the platform observes a metric and dispatche
 
 ### Fleet (8 tools)
 
-The Fleet is the owner's own machines enrolled as nodes; node-facing routes (enroll, heartbeat, lease) and enrollment tokens are deliberately not exposed. The three node-affinity tools are Organization-scoped: they need `EVER_WORKS_SCOPE_SLUG` (see [Organization scope](#organization-scope)) and answer `400` in the personal scope.
+The Fleet is the owner's own machines enrolled as nodes; node-facing routes (enroll, heartbeat, lease) and enrollment tokens are deliberately not exposed. The three node-affinity tools are Organization-scoped: they need an Organization, from the `x-ever-works-scope` header or `EVER_WORKS_SCOPE_SLUG` (see [Organization scope](#organization-scope)), and answer `400` in the personal scope.
 
 | Tool                              | Description                                                                                              |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -320,6 +384,26 @@ Agents are the workers; runs are their executions.
 | `pause_agent`      | Pause an Agent                 |
 | `resume_agent`     | Resume a paused Agent          |
 | `get_agent_budget` | Budget and spend of an Agent   |
+
+### Organizations (1 tool)
+
+| Tool                 | Description                                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `list_organizations` | The Organizations you belong to, with the slug for the `x-ever-works-scope` header ([scope](#organization-scope)) |
+
+### Workspace activity (7 tools)
+
+What happened in the workspace, for questions such as "what did my agents do last night, and did a schedule fail?". All seven only read. Running, pausing or resuming a schedule is not a tool: a person does it in the app.
+
+| Tool                   | Description                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `search_workspace`     | Find Missions, Tasks, Agents, Works, Ideas, Skills, Teams and Knowledge documents by text |
+| `list_feed`            | The live feed, newest first; filter by Agent or kind, or show only what failed            |
+| `list_runs`            | The runs of all Agents for a day, week, month or the last 7, 30 or 90 days                |
+| `get_run_stats`        | Totals of that window: runs, success rate, errors, time, spend, tokens                    |
+| `get_run_receipt`      | One run's cost, usage, credits, files touched and Knowledge documents cited               |
+| `list_schedules`       | Every schedule in one list: next run, and the last result where the schedule keeps one    |
+| `get_schedules_health` | The schedules that can never run, each with the repair that would fix it                  |
 
 ### Agent Plugins (4 tools)
 
@@ -400,9 +484,9 @@ The tool's description, parameters, and validation are derived automatically fro
 - **API key authentication** — all requests are authenticated with your Ever Works API key
 - **Whitelist filtering** — only explicitly allowed endpoints are exposed as tools
 - **Human gates stay human** — the routes that answer an approval, resolve an escalation, approve a definition of done, force a Task past its approvers or switch its approver policy off (`requireAllApprovers`) are not tools, so an Agent bound to this server cannot approve its own work; never bind the server to an Agent with the owner's credentials
-- **Scope selection, not widening** — `EVER_WORKS_SCOPE_SLUG` is forwarded as `x-scope-slug` and the API authorises the caller against it the same way it does for the web client
+- **Scope selection, not widening** — `EVER_WORKS_SCOPE_SLUG`, or the caller's own `x-ever-works-scope` header, is forwarded as `x-scope-slug` and the API authorises the caller against it the same way it does for the web client
 - **Fleet run tokens are the narrowest credential here** — a run on one of your machines authenticates with an `ew_run_…` token bound to one job, one run, one Organization and one machine, expiring with that job's lease and revoked when it settles. It reaches the tool surface only: not `/api/auth/**`, not the fleet lease protocol, and not the fleet mutations. See [From a fleet run](#from-a-fleet-run)
-- **Request timeout** — API calls time out after 2 minutes
+- **Request timeout** — API calls time out after 30 seconds
 
 ## Use it from any Agent Plugins client
 

@@ -257,7 +257,7 @@ export class LangfusePlugin implements IPlugin, IPromptProviderPlugin {
 			capabilities: [...this.capabilities],
 			readme: PROMPT_KEY_DOCS,
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			autoEnable: true,
 			visibility: 'user-only',

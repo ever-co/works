@@ -20,6 +20,8 @@ vi.mock('next-intl/server', () => ({
 // structure (the controls have their own specs).
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
+    useFormatter: () => ({ relativeTime: () => '2 hours ago' }),
 }));
 vi.mock('next/navigation', () => ({
     useRouter: () => ({ refresh: () => undefined }),

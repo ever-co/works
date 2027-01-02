@@ -1,7 +1,12 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { EVER_GAUZY_PRESET_SCOPES, type IntegrationKeySummary } from '@ever-works/contracts';
+import {
+    EVER_GAUZY_PRESET_SCOPES,
+    INTEGRATION_OPT_IN_SCOPES,
+    type IntegrationKeySummary,
+} from '@ever-works/contracts';
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
 const createIntegrationKey = vi.fn();
 const rotateApiKey = vi.fn();
 const revokeApiKey = vi.fn();
@@ -9,6 +14,7 @@ const revokeApiKey = vi.fn();
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${JSON.stringify(values)}` : key,
+    useLocale: () => page.locale,
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/i18n/navigation', () => ({
@@ -63,6 +69,8 @@ const KEY: IntegrationKeySummary = {
     previousKeyGraceUntil: null,
 };
 
+const ROTATE_LABEL = `rotate.actionFor:${JSON.stringify({ name: KEY.name })}`;
+
 describe('IntegrationKeysSection', () => {
     beforeEach(() => {
         createIntegrationKey.mockReset();
@@ -78,6 +86,20 @@ describe('IntegrationKeysSection', () => {
         expect(table.textContent).toContain('ew_int_ab12...');
         expect(table.textContent).toContain('Acme');
         expect(table.textContent).toContain('scopeCount:{"count":2}');
+    });
+
+    it('scrolls a table wider than the page, so the last buttons stay reachable', () => {
+        render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
+        const box = screen.getByTestId('integration-keys-table').parentElement;
+        expect(box).toHaveClass('overflow-x-auto');
+        expect(box).not.toHaveClass('overflow-hidden');
+    });
+
+    it('moves the button under the text instead of off the page', () => {
+        render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
+        const text = screen.getByRole('heading', { level: 3, name: 'title' }).parentElement;
+        expect(text).toHaveClass('min-w-0', 'flex-1', 'basis-60');
+        expect(text?.parentElement).toHaveClass('flex-wrap');
     });
 
     it('the deep link opens the dialog with the Ever Gauzy preset (all but the opt-in scopes)', () => {
@@ -98,6 +120,22 @@ describe('IntegrationKeysSection', () => {
         const emailWrite = screen.getByLabelText('email:write') as HTMLInputElement;
         expect(orgWrite.checked).toBe(false);
         expect(emailWrite.checked).toBe(false);
+        const hint = screen.getByText(/^dialog\.presetHint/);
+        for (const scope of INTEGRATION_OPT_IN_SCOPES) expect(hint).toHaveTextContent(scope);
+    });
+
+    it.each([
+        ['en', '30 days'],
+        ['de', '30 Tage'],
+        ['ru', '30 дней'],
+        ['ja', '30 日'],
+    ])('writes how long a key lasts in the language of the page: %s', (locale, text) => {
+        page.locale = locale;
+        render(<IntegrationKeysSection initialKeys={[]} organizations={ORGS} openOnArrival />);
+        fireEvent.click(screen.getByRole('button', { name: 'neverExpires' }));
+        page.locale = 'en';
+
+        expect(screen.getByRole('option', { name: text })).toHaveAttribute('data-value', '30');
     });
 
     it('creates an Ever Gauzy key with the picked pins and shows the secret once', async () => {
@@ -165,7 +203,7 @@ describe('IntegrationKeysSection', () => {
             error: null,
         });
         render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
-        fireEvent.click(screen.getByLabelText(`rotate.action ${KEY.name}`));
+        fireEvent.click(screen.getByLabelText(ROTATE_LABEL));
         fireEvent.click(screen.getByText('rotate.confirm'));
         await waitFor(() => expect(rotateApiKey).toHaveBeenCalledWith('k-1', 24));
         await waitFor(() =>
@@ -190,7 +228,7 @@ describe('IntegrationKeysSection', () => {
             error: null,
         });
         render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
-        fireEvent.click(screen.getByLabelText(`rotate.action ${KEY.name}`));
+        fireEvent.click(screen.getByLabelText(ROTATE_LABEL));
         fireEvent.click(screen.getByText('rotate.confirm'));
         await waitFor(() => expect(screen.getByTestId('integration-key-secret')).toBeTruthy());
         fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
@@ -228,7 +266,7 @@ describe('IntegrationKeysSection', () => {
             error: null,
         });
         render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
-        fireEvent.click(screen.getByLabelText(`rotate.action ${KEY.name}`));
+        fireEvent.click(screen.getByLabelText(ROTATE_LABEL));
         // The custom Select: open it on its current value, pick "None".
         fireEvent.click(screen.getByText('rotate.grace.24'));
         fireEvent.click(screen.getByText('rotate.grace.0'));
@@ -254,6 +292,11 @@ describe('EverGauzyIntegrationCard', () => {
         const card = screen.getByTestId('ever-gauzy-integration');
         expect(card.textContent).toContain('https://api.ever.works/api');
         expect(card.textContent).toContain('Ever Gauzy — Acme');
+    });
+
+    it('keeps the text of an empty key list off the border of its box', () => {
+        render(<IntegrationKeysSection initialKeys={[]} organizations={ORGS} />);
+        expect(screen.getByText('empty').parentElement).toHaveClass('border-dashed', 'px-4');
     });
 
     it('shows the empty state when Ever Gauzy is not connected', () => {

@@ -22,7 +22,7 @@ export const AGENT_RESUME_PROMOTION_BUDGET = 50;
 export const AGENT_HELD_WORK_PAGE_SIZE = 20;
 
 /** Why an agent is not working, as persisted on the agent row. */
-export const AGENT_HALT_REASONS = ['user', 'credential', 'failures', 'cap', 'platform'] as const;
+export const AGENT_HALT_REASONS = ['user', 'credential', 'failures', 'cap', 'platform', 'schedule'] as const;
 
 export type AgentHaltReasonCode = (typeof AGENT_HALT_REASONS)[number];
 
@@ -75,7 +75,10 @@ export interface AgentHeldWorkItemDto {
 	runId: string;
 	/** Which path the held work arrived on. */
 	kind: 'task' | 'chat' | 'email' | 'other';
+	/** The held run's own summary, or the title of the Task it belongs to. */
 	title: string | null;
+	/** The Task the held work belongs to, when the agent's owner owns that Task. */
+	taskId?: string | null;
 	heldAt: string;
 }
 

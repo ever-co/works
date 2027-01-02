@@ -7,7 +7,7 @@
 		"email": "ever@ever.co",
 		"url": "https://ever.co"
 	},
-	"license": "AGPL-3.0",
+	"license": "Apache-2.0",
 	"private": false,
 	"type": "module",
 	"main": "./dist/index.cjs",
@@ -33,7 +33,7 @@
 		"test:coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"@mendable/firecrawl-js": "^4.58.0"
+		"@mendable/firecrawl-js": "^4.61.0"
 	},
 	"peerDependencies": {
 		"@ever-works/plugin": "workspace:*"
@@ -59,7 +59,7 @@
 			"author": {
 				"name": "Ever Works Team"
 			},
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"autoEnable": false,
 			"systemPlugin": false,
 			"builtIn": true,

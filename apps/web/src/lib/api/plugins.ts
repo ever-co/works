@@ -221,6 +221,7 @@ export const pluginsAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

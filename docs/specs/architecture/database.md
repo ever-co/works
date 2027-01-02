@@ -286,6 +286,11 @@ pnpm typeorm migration:run -d typeorm.config.ts
 pnpm typeorm migration:revert -d typeorm.config.ts
 ```
 
+On SQLite the revert switches foreign keys off before its transaction, as
+`migration:run` does, so a `down` that rebuilds a table others point at keeps
+their rows. It is kept only when no row is left pointing at a row that no
+longer exists; otherwise nothing changes and the error names the tables.
+
 CI runs `migration:run` against a fresh DB on every PR to catch
 broken migrations before merge.
 

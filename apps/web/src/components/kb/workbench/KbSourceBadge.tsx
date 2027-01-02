@@ -8,6 +8,7 @@ import {
     type KbDocumentDto,
     type KbMemorySourceBadge,
 } from '@ever-works/contracts';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -35,7 +36,7 @@ const BADGE_ICONS: Record<KbMemorySourceBadge, typeof User> = {
  * decision-status chips next to it.
  */
 const BADGE_STYLES: Record<KbMemorySourceBadge, string> = {
-    human: 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/80',
+    human: 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-secondary-dark/80',
     agent: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
     synthesized: 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
     connector: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
@@ -80,7 +81,11 @@ export function KbSourceBadge({ document, compact, className, testId }: KbSource
             )}
         >
             <Icon className="h-3 w-3" aria-hidden="true" />
-            {compact ? null : <span className="max-w-[8rem] truncate">{label}</span>}
+            {compact ? null : (
+                <span dir={directionOfText(label)} className="max-w-[8rem] truncate">
+                    {label}
+                </span>
+            )}
         </span>
     );
 }

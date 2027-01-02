@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
+import { EnglishTexts } from '@/lib/__tests__/english-texts';
 import { MAX_FAILED_POLLS, type WorkStatusResult } from './generation-console';
 import { useGenerationConsole, type FetchWorkStatus } from './use-generation-console';
 
@@ -8,7 +9,9 @@ const BASE_MS = 1_000;
 
 /** Renders the hook and walks it into a running generation, as the step does. */
 function startRun(fetchStatus: FetchWorkStatus) {
-    const hook = renderHook(() => useGenerationConsole({ fetchStatus, pollIntervalMs: BASE_MS }));
+    const hook = renderHook(() => useGenerationConsole({ fetchStatus, pollIntervalMs: BASE_MS }), {
+        wrapper: EnglishTexts,
+    });
     act(() => {
         hook.result.current.start();
         hook.result.current.started(WORK);

@@ -120,6 +120,7 @@ export const workAppSpecAPI = {
             data: input,
             method: 'POST',
             wrapInData: false,
+            changesNothing: input.source === 'content',
         });
     },
     /**

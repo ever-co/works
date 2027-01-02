@@ -54,11 +54,11 @@ same artifact the MCP server image bundles.
 ## Authentication
 
 All API endpoints require authentication unless explicitly marked as public. The default
-credential is **JWT Bearer authentication**; non-interactive clients can present an
+credential is the **session token** a sign-in returns; non-interactive clients can present an
 [API key](#api-keys) instead, in the same `Authorization` header or in `x-api-key`.
 
 ```
-Authorization: Bearer <your-jwt-token>
+Authorization: Bearer <session-token>
 ```
 
 Obtain a token by calling `POST /api/auth/login` or `POST /api/auth/register`.
@@ -97,13 +97,14 @@ that prefix appears in either slot, the request takes the machine-credential pat
 instead of quietly authenticating as somebody else. Any other `Bearer …` value is parsed as
 a session token. `lastUsedAt` advances on every successful key authentication.
 
-:::note An API key carries the full rights of the user it belongs to
-The key-management routes sit behind the same global auth guard as every other route, and
-there is no session-only restriction on them. A request authenticated with an `ew_live_`
-key can therefore create, list, and revoke keys as well — always within the account the key
-was issued for, and never beyond it. Treat a key as equivalent to the account itself: scope
-it with an `expiresAt`, keep it in a secrets manager, and prefer a session token for key
-management so that a leaked key cannot quietly mint replacements for itself.
+:::note An API key acts as the user it belongs to
+The key-management routes sit behind the same global auth guard as every other route. A
+request authenticated with an `ew_live_` key can list and revoke keys, always within the
+account the key was issued for, and never beyond it. Creating or rotating a key needs a
+session: a key gets `403`, so a leaked key cannot mint replacements for itself. A few other
+actions also need a person in a session, such as changing safety settings or getting a relay
+token. Treat a key as equivalent to the account itself: scope it with an `expiresAt` and keep
+it in a secrets manager.
 :::
 
 :::tip Browser clients must use the `Authorization` header
@@ -124,7 +125,7 @@ The same thing over the API, authenticated with a session token:
 
 ```bash
 curl -X POST http://localhost:3100/api/auth/api-keys \
-  -H "Authorization: Bearer <jwt-token>" \
+  -H "Authorization: Bearer <session-token>" \
   -H "Content-Type: application/json" \
   -d '{"name": "CI Pipeline", "expiresAt": "2027-01-01T00:00:00Z"}'
 ```
@@ -147,13 +148,13 @@ All tiers apply simultaneously. If any tier's limit is exceeded, the API returns
 
 | Tag                        | Prefix                       | Description                                        | Details                                                                                 |
 | -------------------------- | ---------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| **Health**                 | `/api`                       | Health check                                       | `GET /api` returns API status                                                           |
+| **Health**                 | `/api/health`                | Health check                                       | `GET /api/health` returns API status                                                    |
 | **Auth**                   | `/api/auth`                  | Registration, login, email verification            | [Authentication](/api/authentication)                                                   |
 | **API Keys**               | `/api/auth/api-keys`         | Create, list, and revoke `ew_live_` API keys       | [API Keys](/features/api-keys)                                                          |
-| **OAuth**                  | `/api/oauth`                 | OAuth flows (GitHub, Google), plugin connections   | [Authentication](/api/authentication), [Other Modules](/api/other-modules#plugin-oauth) |
+| **OAuth**                  | `/api/oauth`                 | Sign-in with four providers, plugin connections    | [Authentication](/api/authentication), [Other Modules](/api/other-modules#plugin-oauth) |
 | **Works**                  | `/api/works`                 | Work CRUD, items, categories, generation, import   | [Works](/api/works)                                                                     |
 | **Deploy**                 | `/api/deploy`                | Provider-agnostic deployment                       | [Deployment](/api/deployment)                                                           |
-| **AI Conversation**        | `/api/ai-conversations`      | Streaming AI chat                                  | [AI Conversation](/api/ai-conversation)                                                 |
+| **AI Conversation**        | `/api/conversations`         | Streaming AI chat                                  | [AI Conversation](/api/ai-conversation)                                                 |
 | **AI — OpenAI-compatible** | `/api/v1`                    | OpenAI-format chat completions                     | [OpenAI-Compatible Chat Completions](#openai-compatible-chat-completions)               |
 | **Git Providers**          | `/api/git-providers`         | Git provider connections, repos, orgs              | [Other Modules](/api/other-modules#git-provider-api)                                    |
 | **Generator Form**         | `/api/generator-form`        | Dynamic pipeline form schemas                      | [Other Modules](/api/other-modules#generator-form-schema)                               |
@@ -282,7 +283,7 @@ Common status codes:
 
 ## Related
 
-- [Authentication](/api/authentication) — registration, login, refresh, and OAuth
+- [Authentication](/api/authentication) — registration, login, sessions, and OAuth
 - [API Keys](/features/api-keys) — the full lifecycle reference for `ew_live_` keys
 - [AI Conversation API](/api/ai-conversation) — the platform-native streaming chat endpoint
 - [Error Handling](/api/error-handling) — the shared exception envelope and status mapping

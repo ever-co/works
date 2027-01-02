@@ -204,4 +204,15 @@ describe('FleetPanicControls', () => {
 
         await waitFor(() => expect(toastError).toHaveBeenCalledWith('auditFailed'));
     });
+
+    it.each(['fleet-drain-all', 'fleet-cancel-in-flight'])(
+        'lets the label of %s take a second line inside its card',
+        (button) => {
+            render(<FleetPanicControls nodes={[node()]} onNodesDrained={vi.fn()} />);
+
+            const control = screen.getByTestId(button);
+            expect(control).toHaveClass('whitespace-normal', 'max-w-full');
+            expect(control).not.toHaveClass('whitespace-nowrap');
+        },
+    );
 });

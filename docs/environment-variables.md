@@ -7,13 +7,15 @@ sidebar_position: 6
 
 # Environment Variables Reference
 
-Complete reference for all environment variables used by the Ever Works Platform. Variables are sourced from two files:
+The main environment variables of the Ever Works Platform. `apps/api/.env.example` lists more, each with a comment. Variables are sourced from these files:
 
 | File                  | App                        | Committed                      |
 | --------------------- | -------------------------- | ------------------------------ |
 | `apps/api/.env`       | API (NestJS)               | No -- copy from `.env.example` |
 | `apps/web/.env.local` | Web (Next.js)              | No -- copy from `.env.example` |
 | `.env.compose`        | Docker Compose (both apps) | Template only                  |
+
+The Default columns below give what the code uses when a variable is unset. The Compose templates set some values of their own: `.env.compose` has `DATABASE_TYPE=postgres`, `DATABASE_AUTOMIGRATE=true`, `RUN_MIGRATIONS=false` and `SMTP_HOST=smtp.gmail.com`, for example.
 
 :::tip
 Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser. All other variables are server-side only.
@@ -32,6 +34,8 @@ Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser. All other var
 | `WEB_URL`         | Full URL of the web application        | `string`  | `http://localhost:3000`                       | Yes      |
 | `ALLOWED_ORIGINS` | CORS allowed origins (comma-separated) | `string`  | `http://localhost:3000,http://localhost:3001` | Yes      |
 
+When you run the [MCP server](./features/mcp-server.md) over HTTP, give the API its address too: `PUBLIC_MCP_URL`, for example `https://mcp.example.com` (`/mcp` is added when the value has no such path). **Settings → API Keys** then shows people how to connect their assistant to it. Without the setting the page says nothing about assistants, and it never names somebody else's server.
+
 The API and MCP HTTP servers also read two optional keep-alive settings (see [Keep-alive behind the ingress](./devops/kubernetes.md#keep-alive-behind-the-ingress)):
 
 | Variable                     | Description                                                                            | Type     | Default | Required |
@@ -43,9 +47,12 @@ An invalid value is ignored with a startup warning and the default is used. The 
 
 ## Platform Secrets (API)
 
-| Variable                  | Description                                                                 | Type                   | Default | Required |
-| ------------------------- | --------------------------------------------------------------------------- | ---------------------- | ------- | -------- |
-| `PLATFORM_ENCRYPTION_KEY` | 32-byte hex key for per-Work `PLATFORM_SYNC_SECRET` / `WEBHOOK_SECRET` data | `hex string`, 64 chars | --      | Yes      |
+| Variable                       | Description                                                                 | Type                   | Default                  | Required      |
+| ------------------------------ | --------------------------------------------------------------------------- | ---------------------- | ------------------------ | ------------- |
+| `PLATFORM_ENCRYPTION_KEY`      | 32-byte hex key for per-Work `PLATFORM_SYNC_SECRET` / `WEBHOOK_SECRET` data | `hex string`, 64 chars | --                       | Yes           |
+| `PLUGIN_SECRET_ENCRYPTION_KEY` | 32-byte hex key for the plugin keys and tokens people save                  | `hex string`, 64 chars | -- (saved in plain text) | In production |
+
+Keep a copy of both in your secret store, apart from the database backups: without the old value, what they encrypted cannot be read again. See [Backup and Restore](./runbooks/BACKUP_AND_RESTORE.md).
 
 Generate with:
 
@@ -67,14 +74,19 @@ Route handlers that redirect to an absolute URL, such as the GitHub App setup an
 
 ---
 
-## Authentication -- JWT
+## Authentication -- Sessions
 
-| Variable                            | Description                                       | Type      | Default | Required |
-| ----------------------------------- | ------------------------------------------------- | --------- | ------- | -------- |
-| `JWT_SECRET`                        | Secret key for signing JWT tokens                 | `string`  | --      | **Yes**  |
-| `JWT_ACCESS_TOKEN_EXPIRATION`       | Access token TTL (`15m`, `1h`, `7d`, or `never`)  | `string`  | `7d`    | No       |
-| `JWT_REFRESH_TOKEN_EXPIRATION_DAYS` | Refresh token TTL in days (`7`, `30`, or `never`) | `string`  | `14`    | No       |
-| `JWT_DISABLE_EXPIRATION`            | Disable all token expiration (dev only)           | `boolean` | `false` | No       |
+| Variable                     | Description                                                                                          | Type      | Default               | Required |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- | --------- | --------------------- | -------- |
+| `AUTH_SECRET`                | Auth secret of the API; it stops at start without it. At least 32 characters                         | `string`  | --                    | **Yes**  |
+| `AUTH_URL`                   | Public address of the API's auth routes. Unset: `http://localhost:${PORT}/api/internal/auth-runtime` | `string`  | local API             | No       |
+| `REQUIRE_EMAIL_VERIFICATION` | `false` lets people sign in before they confirm their address                                        | `boolean` | `true`                | No       |
+| `MAGIC_LINK_ENABLED`         | `true` offers sign-in by email link                                                                  | `boolean` | `false`               | No       |
+| `BCRYPT_COST`                | Cost of password hashing; values below 10 are raised to 10                                           | `number`  | `12`                  | No       |
+| `LOGIN_LOCKOUT_THRESHOLD`    | Wrong passwords in a row before the account is locked                                                | `number`  | `5`                   | No       |
+| `LOGIN_LOCKOUT_DURATION_MS`  | How long the lock lasts                                                                              | `number`  | `900000` (15 minutes) | No       |
+
+A session lasts 7 days; this is not a setting. `JWT_SECRET` and the other `JWT_*` variables of earlier versions are no longer read. See [Authentication](./api/authentication.md).
 
 ## Authentication -- OAuth Providers
 
@@ -90,11 +102,39 @@ Route handlers that redirect to an absolute URL, such as the GitHub App setup an
 
 The platform GitHub App is configured on the API with `GITHUB_APP_ID`, `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_APP_WEBHOOK_SECRET`, `GITHUB_APP_SLUG`, `GITHUB_APP_SETUP_URL` and `GITHUB_APP_CALLBACK_URL`. The [Connect Integrations guide](./guides/connect-integrations.md#2-github) has the table.
 
+Check results drive the [CI fix loop](./features/ci-auto-resume.md#what-refuses-to-resume) only when they come from `github-actions` or from a GitHub App whose slug is listed in `GITHUB_TRUSTED_CHECK_APPS` (comma-separated, for example `my-ci-app,other-ci-app`). `github-actions` is always trusted.
+
 Give the App the account permission **"Email addresses: read"**. With it, the setup callback reads the user's verified email addresses for account linking. Without it, the callback still completes: it uses the public profile email, treats that email as unverified, and logs a warning.
 
 For Actions runners on computers, also give it the repository permission **"Administration: Read and write"** and the organization permission **"Self-hosted runners: Read and write"** (the hosted App asks for both by default; see [Permissions the GitHub App needs](./features/fleet-actions-runners.md#permissions-the-github-app-needs)).
 
 Also give it the organization permission **"Members: read"**. The setup callback uses it to confirm that whoever links an organization installation is an active admin of that organization. Without it, an organization installation can only be linked by the installer named in GitHub's installation webhook. See [Who can link an installation](./guides/connect-integrations.md#who-can-link-an-installation).
+
+### Service GitHub App
+
+The platform also makes GitHub calls of its own: it creates and syncs the repositories of Works kept in Ever Works Git, and it reads the Agent, skill, Organization and blueprint catalogs. By default those calls use personal access tokens, and a personal token shares one limit of 5,000 calls an hour with everything else its owner does on GitHub. With the service GitHub App they use the App's installation tokens, which have a limit of their own per organization.
+
+| Variable                                        | Description                                                                                                                                          | Type     | Default   | Required |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- | -------- |
+| `EVER_WORKS_SERVICE_GITHUB_APP_ID`              | App ID of the service GitHub App                                                                                                                     | `string` | --        | No       |
+| `EVER_WORKS_SERVICE_GITHUB_APP_PRIVATE_KEY`     | Its private key (PEM). Real line breaks and `\n` both work                                                                                           | `string` | --        | No       |
+| `EVER_WORKS_SERVICE_GITHUB_APP_ADMIN_WORK_ORGS` | Organizations, separated by commas, where the Works of platform administrators use the App too, instead of the administrator's own GitHub connection | `string` | -- (none) | No       |
+
+The [service GitHub App runbook](./runbooks/SERVICE_GITHUB_APP.md) has the steps: creating the App, its permissions, where to install it, how to check it and how to switch it off.
+
+Set them on the API and on the Trigger.dev worker. The service App is separate from the GitHub App above, which people install on their own accounts; a customer's own connection is never replaced by it.
+
+The platform finds the App's installation on each organization by itself. It keeps a token until ten minutes before it expires and shares it between the API and the workers through the cache, encrypted with `PLUGIN_SECRET_ENCRYPTION_KEY`; without that key each process requests its own.
+
+The personal tokens stay in use as before when:
+
+- the App is not configured;
+- the App is not installed on the organization, or its installation is suspended;
+- GitHub refuses a token or does not answer;
+- the call acts as a user, such as listing that user's organizations;
+- the call spans two organizations, because a token reaches one. Creating a repository from a template in another organization is the common case.
+
+The second and third cases log one warning per organization with the reason. Keep the personal tokens set for this.
 
 ### Google OAuth
 
@@ -104,14 +144,27 @@ Also give it the organization permission **"Members: read"**. The setup callback
 | `GOOGLE_CLIENT_SECRET` | Google OAuth Client Secret | `string` | --                                     | No       |
 | `GOOGLE_CALLBACK_URL`  | Google OAuth callback URL  | `string` | `${WEB_URL}/api/oauth/google/callback` | No       |
 
+### Facebook and LinkedIn OAuth
+
+Each provider is offered on the sign-in page once both its client ID and its secret are set.
+
+| Variable                 | Description                 | Type     | Default                                  | Required |
+| ------------------------ | --------------------------- | -------- | ---------------------------------------- | -------- |
+| `FACEBOOK_CLIENT_ID`     | Facebook app ID             | `string` | --                                       | No       |
+| `FACEBOOK_CLIENT_SECRET` | Facebook app secret         | `string` | --                                       | No       |
+| `FACEBOOK_CALLBACK_URL`  | Facebook OAuth callback URL | `string` | `${WEB_URL}/api/oauth/facebook/callback` | No       |
+| `LINKEDIN_CLIENT_ID`     | LinkedIn app client ID      | `string` | --                                       | No       |
+| `LINKEDIN_CLIENT_SECRET` | LinkedIn app client secret  | `string` | --                                       | No       |
+| `LINKEDIN_CALLBACK_URL`  | LinkedIn OAuth callback URL | `string` | `${WEB_URL}/api/oauth/linkedin/callback` | No       |
+
 ## Authentication -- Web (Cookies/Session)
 
-| Variable                | Description                              | Type     | Default               | Required |
-| ----------------------- | ---------------------------------------- | -------- | --------------------- | -------- |
-| `COOKIE_SECRET`         | Secret for encrypting session cookies    | `string` | --                    | **Yes**  |
-| `AUTH_SECRET`           | Alternative name for cookie secret       | `string` | --                    | **Yes**  |
-| `REDIRECT_SEARCH_PARAM` | Query parameter key for redirects        | `string` | `redirect_uri`        | No       |
-| `ALLOWED_REDIRECT_URLS` | Allowed redirect hosts (comma-separated) | `string` | `localhost,127.0.0.1` | No       |
+| Variable                | Description                                                               | Type     | Default               | Required |
+| ----------------------- | ------------------------------------------------------------------------- | -------- | --------------------- | -------- |
+| `COOKIE_SECRET`         | Secret for encrypting session cookies                                     | `string` | `AUTH_SECRET`         | No       |
+| `AUTH_SECRET`           | Used for the cookie when `COOKIE_SECRET` is empty; at least 32 characters | `string` | --                    | **Yes**  |
+| `REDIRECT_SEARCH_PARAM` | Query parameter key for redirects                                         | `string` | `redirect_uri`        | No       |
+| `ALLOWED_REDIRECT_URLS` | Allowed redirect hosts (comma-separated)                                  | `string` | `localhost,127.0.0.1` | No       |
 
 ---
 
@@ -119,18 +172,20 @@ Also give it the organization permission **"Members: read"**. The setup callback
 
 ### Database Type Selection
 
-| Variable        | Description     | Type                              | Default  | Required |
-| --------------- | --------------- | --------------------------------- | -------- | -------- |
-| `DATABASE_TYPE` | Database engine | `sqlite` \| `postgres` \| `mysql` | `sqlite` | Yes      |
+| Variable               | Description                                                                                                  | Type                                                                            | Default                   | Required           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | ------------------------- | ------------------ |
+| `DATABASE_TYPE`        | Database engine. Any other value starts an in-memory SQLite database                                         | `better-sqlite3` \| `sqlite` \| `sqlite3` \| `postgres` \| `mysql` \| `mariadb` | `better-sqlite3` (SQLite) | No                 |
+| `DATABASE_AUTOMIGRATE` | Create and update the tables at start. An empty database needs `true`, and a database made this way keeps it | `boolean`                                                                       | `false`                   | For a new database |
+| `RUN_MIGRATIONS`       | Run the pending migrations at start. Ignored while `DATABASE_AUTOMIGRATE` is on                              | `boolean`                                                                       | `true` (`false` in tests) | No                 |
 
 ### SQLite Configuration
 
 Used when `DATABASE_TYPE=sqlite`:
 
-| Variable             | Description                   | Type      | Default                                             | Required |
-| -------------------- | ----------------------------- | --------- | --------------------------------------------------- | -------- |
-| `DATABASE_PATH`      | File path for SQLite database | `string`  | `:memory:` (dev) or `/tmp/ever-works-api.db` (prod) | No       |
-| `DATABASE_IN_MEMORY` | Force in-memory database      | `boolean` | `true`                                              | No       |
+| Variable             | Description                                                                         | Type      | Default                                     | Required |
+| -------------------- | ----------------------------------------------------------------------------------- | --------- | ------------------------------------------- | -------- |
+| `DATABASE_PATH`      | File path for SQLite database                                                       | `string`  | `ever-works-api.db` in the temporary folder | No       |
+| `DATABASE_IN_MEMORY` | Keep the database in memory when `DATABASE_PATH` is empty; it is lost at every stop | `boolean` | `false`                                     | No       |
 
 ### PostgreSQL Configuration
 
@@ -166,6 +221,17 @@ Used when `DATABASE_TYPE=mysql`:
 | `DATABASE_SSL_MODE` | Enable SSL/TLS for database connections | `boolean` | `false` | No       |
 | `DATABASE_CA_CERT`  | CA certificate for SSL connections      | `string`  | --      | No       |
 
+### Uploads and Redis
+
+| Variable              | Description                                                                              | Type     | Default                                      | Required |
+| --------------------- | ---------------------------------------------------------------------------------------- | -------- | -------------------------------------------- | -------- |
+| `STORAGE_BACKEND`     | Where uploaded files go: `local-fs`, `aws-s3`, `minio` or `github-storage`               | `string` | `local-fs`                                   | No       |
+| `UPLOADS_DIR`         | Folder for `local-fs`. The default is lost when a container is replaced                  | `string` | `ever-works-uploads` in the temporary folder | No       |
+| `UPLOADS_MAX_BYTES`   | Largest upload                                                                           | `number` | `5242880` (5 MB)                             | No       |
+| `THROTTLER_REDIS_URL` | Redis for the rate limits, shared by every API replica. Unset: each replica counts alone | `string` | --                                           | No       |
+
+See [Storage Backends](./features/storage-backends.md).
+
 ---
 
 ## Email / Mailer
@@ -179,14 +245,15 @@ Used when `DATABASE_TYPE=mysql`:
 
 Used when `MAILER_PROVIDER=smtp`:
 
-| Variable          | Description                     | Type      | Default          | Required |
-| ----------------- | ------------------------------- | --------- | ---------------- | -------- |
-| `SMTP_HOST`       | SMTP server hostname            | `string`  | `smtp.gmail.com` | Yes      |
-| `SMTP_PORT`       | SMTP server port                | `number`  | `587`            | Yes      |
-| `SMTP_USER`       | SMTP username / email           | `string`  | --               | Yes      |
-| `SMTP_PASSWORD`   | SMTP password                   | `string`  | --               | Yes      |
-| `SMTP_SECURE`     | Use TLS for SMTP connection     | `boolean` | `false`          | No       |
-| `SMTP_IGNORE_TLS` | Ignore TLS (insecure, dev only) | `boolean` | `false`          | No       |
+| Variable                   | Description                                                                              | Type      | Default     | Required |
+| -------------------------- | ---------------------------------------------------------------------------------------- | --------- | ----------- | -------- |
+| `SMTP_HOST`                | SMTP server hostname                                                                     | `string`  | `127.0.0.1` | Yes      |
+| `SMTP_PORT`                | SMTP server port                                                                         | `number`  | `587`       | Yes      |
+| `SMTP_USER`                | SMTP username / email                                                                    | `string`  | --          | Yes      |
+| `SMTP_PASSWORD`            | SMTP password                                                                            | `string`  | --          | Yes      |
+| `SMTP_SECURE`              | Use TLS for SMTP connection                                                              | `boolean` | `false`     | No       |
+| `SMTP_IGNORE_TLS`          | Ignore TLS (insecure, dev only)                                                          | `boolean` | `false`     | No       |
+| `SMTP_REJECT_UNAUTHORIZED` | `false` accepts a relay whose certificate does not check out, such as a local test relay | `boolean` | `true`      | No       |
 
 ### Resend Configuration
 
@@ -227,26 +294,35 @@ Used when `MAILER_PROVIDER=resend`:
 | `SCHEDULED_UPDATES_MAX_FAILURE_BEFORE_PAUSE`  | Failures before pausing updates for a work | `number`  | `3`     | No       |
 | `PAY_PER_USE_PRICE_USD`                       | Price per on-demand work update            | `number`  | `5`     | No       |
 
+## Community PR Processing
+
+Read by the [Community PR Processing](./features/community-pr-processing.md) job.
+
+| Variable                     | Description                                                                                                     | Type      | Default | Required |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- | --------- | ------- | -------- |
+| `COMMUNITY_PR_AUTO_APPLY`    | `true` lets the job apply PRs on Works that turned the feature on; any other value leaves them for a maintainer | `boolean` | `false` | No       |
+| `COMMUNITY_PR_VERIFIED_ORGS` | GitHub organization logins, separated by commas, whose members' PRs are applied. Unset: any author              | `string`  | --      | No       |
+
 ## Website Template
 
-| Variable                               | Description                                                                                                                                          | Type      | Default | Required |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- | -------- |
-| `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | Enable automatic template updates                                                                                                                    | `boolean` | `true`  | No       |
-| `WEBSITE_TEMPLATE_BETA_BRANCH`         | Git branch for beta template updates                                                                                                                 | `string`  | `stage` | No       |
-| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | Redeploy a managed (server-side k8s) site once its image is rebuilt after a template update changed its website repository; paced, one per 3 minutes | `boolean` | `false` | No       |
+| Variable                               | Description                                                                                                                                         | Type      | Default | Required |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- | -------- |
+| `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | Enable automatic template updates                                                                                                                   | `boolean` | `true`  | No       |
+| `WEBSITE_TEMPLATE_BETA_BRANCH`         | Git branch for beta template updates                                                                                                                | `string`  | `stage` | No       |
+| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | `true`: redeploy every managed (server-side k8s) site after a template update; otherwise only the Works that turned it on. Paced, one per 3 minutes | `boolean` | `false` | No       |
 
 ---
 
 ## Trigger.dev (Background Jobs)
 
-| Variable                   | Description                                   | Type                                                                                          | Default                                  | Required     |
-| -------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------ |
-| `TRIGGER_ENABLED`          | Enable Trigger.dev integration                | `boolean`                                                                                     | `false`                                  | No           |
-| `TRIGGER_SECRET_KEY`       | Trigger.dev API secret key                    | `string`                                                                                      | --                                       | When enabled |
-| `TRIGGER_API_URL`          | Trigger.dev API endpoint                      | `string`                                                                                      | `https://api.trigger.dev`                | No           |
-| `TRIGGER_INTERNAL_SECRET`  | Shared secret for internal trigger callbacks  | `string`                                                                                      | --                                       | When enabled |
-| `TRIGGER_MACHINE`          | Worker machine size                           | `micro` \| `small-1x` \| `small-2x` \| `medium-1x` \| `medium-2x` \| `large-1x` \| `large-2x` | --                                       | No           |
-| `TRIGGER_INTERNAL_API_URL` | Internal callback URL for Trigger.dev workers | `string`                                                                                      | `http://localhost:3100/internal/trigger` | No           |
+| Variable                   | Description                                   | Type                                                                                          | Default                   | Required     |
+| -------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------- | ------------ |
+| `TRIGGER_ENABLED`          | Enable Trigger.dev integration                | `boolean`                                                                                     | `false`                   | No           |
+| `TRIGGER_SECRET_KEY`       | Trigger.dev API secret key                    | `string`                                                                                      | --                        | When enabled |
+| `TRIGGER_API_URL`          | Trigger.dev API endpoint                      | `string`                                                                                      | `https://api.trigger.dev` | No           |
+| `TRIGGER_INTERNAL_SECRET`  | Shared secret for internal trigger callbacks  | `string`                                                                                      | --                        | When enabled |
+| `TRIGGER_MACHINE`          | Worker machine size                           | `micro` \| `small-1x` \| `small-2x` \| `medium-1x` \| `medium-2x` \| `large-1x` \| `large-2x` | --                        | No           |
+| `TRIGGER_INTERNAL_API_URL` | Internal callback URL for Trigger.dev workers | `string`                                                                                      | --                        | No           |
 
 ---
 
@@ -320,6 +396,25 @@ removes expired accounts. See the [zero-friction flow runbook](./runbooks/EVER_W
 
 ---
 
+## Notice About New Terms of Service
+
+Off by default: an installation that sets none of these shows nothing. With all three set, every signed-in person whose
+account is older than the new version sees one strip in the dashboard, with a link to the new Terms, a link to what
+changes, **Accept** and **Later**. Accepting stores the document, its version and the time against the account.
+**Later** hides the strip for three days and blocks nothing. The strip names the day from which the new Terms apply to
+that person: 00:00 UTC once 30 full days have passed since the day the strip was first on their screen (seen on 1 January,
+they apply from 1 February). The strip is gone from then on. The API records that first day once per account and version.
+
+| Variable                      | Description                                                                                                                                                                                                               | Type     | Default | Required |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | -------- |
+| `TERMS_UPDATE_NOTICE_VERSION` | The version of the Terms of Service to announce, for example `1.2.0`. It must be the version this build of the API publishes (`GET /api/terms/required`); any other shows nothing and is named in the API's log at start. | `string` | --      | No       |
+| `TERMS_UPDATE_NOTICE_DATE`    | The day that version was published, `YYYY-MM-DD` (UTC). Nothing is shown before it. Accounts opened on or after it are left out, unless they accepted an earlier version.                                                 | `string` | --      | No       |
+| `TERMS_UPDATE_NOTICE_URL`     | The page that says what changes. A full `https` or `http` address.                                                                                                                                                        | `string` | --      | No       |
+
+The three belong together. With one missing or unreadable nothing is shown, and the API names it in its log at start.
+
+---
+
 ## Anonymous Usage Statistics
 
 Off by default: nothing is sent unless you set `EVER_STATS_ENABLED=true`. Once on, one small, signed report a day (plus one for the closed month on days 1–3 of a month) with counts, monthly totals and feature switches only — never a name, an address, a URL or any content. See [Anonymous usage statistics](./ever-platform/anonymous-statistics.md) for exactly what is sent and how to verify it.
@@ -361,16 +456,14 @@ Compose files, `apps/api/.env` when you run the API from source, or the containe
 
 ## CRM Integration (Twenty CRM)
 
-| Variable                        | Description                                  | Type      | Default                  | Required       |
-| ------------------------------- | -------------------------------------------- | --------- | ------------------------ | -------------- |
-| `TWENTY_CRM_BASE_URL`           | Twenty CRM API base URL                      | `string`  | `https://api.twenty.com` | No             |
-| `TWENTY_CRM_API_KEY`            | Twenty CRM API key                           | `string`  | --                       | When using CRM |
-| `TWENTY_CRM_WORKSPACE_ID`       | Twenty CRM workspace identifier              | `string`  | --                       | When using CRM |
-| `TWENTY_CRM_MAX_RETRIES`        | Maximum retry attempts for failed requests   | `number`  | `3`                      | No             |
-| `TWENTY_CRM_RETRY_DELAY_MS`     | Initial delay between retries (milliseconds) | `number`  | `1000`                   | No             |
-| `TWENTY_CRM_BACKOFF_MULTIPLIER` | Exponential backoff multiplier               | `number`  | `2`                      | No             |
-| `TWENTY_CRM_TIMEOUT_MS`         | Request timeout (milliseconds)               | `number`  | `30000`                  | No             |
-| `TWENTY_CRM_ENABLE_LOGGING`     | Enable CRM request/response logging          | `boolean` | `true`                   | No             |
+| Variable                    | Description                                  | Type     | Default                  | Required       |
+| --------------------------- | -------------------------------------------- | -------- | ------------------------ | -------------- |
+| `TWENTY_CRM_BASE_URL`       | Twenty CRM API base URL                      | `string` | `https://api.twenty.com` | No             |
+| `TWENTY_CRM_API_KEY`        | Twenty CRM API key                           | `string` | --                       | When using CRM |
+| `TWENTY_CRM_WORKSPACE_ID`   | Twenty CRM workspace identifier              | `string` | --                       | When using CRM |
+| `TWENTY_CRM_MAX_RETRIES`    | Maximum retry attempts for failed requests   | `number` | `3`                      | No             |
+| `TWENTY_CRM_RETRY_DELAY_MS` | Initial delay between retries (milliseconds) | `number` | `1000`                   | No             |
+| `TWENTY_CRM_TIMEOUT_MS`     | Request timeout (milliseconds)               | `number` | `30000`                  | No             |
 
 ---
 
@@ -460,10 +553,11 @@ These variables control branding and metadata for the web dashboard. All are opt
 
 ## Web -- Internationalization (i18n)
 
-| Variable                     | Description                         | Type     | Default             |
-| ---------------------------- | ----------------------------------- | -------- | ------------------- |
-| `NEXT_PUBLIC_LOCALES`        | Supported locales (comma-separated) | `string` | `en,ar,de,es,fr,zh` |
-| `NEXT_PUBLIC_DEFAULT_LOCALE` | Default locale                      | `string` | `en`                |
+| Variable                     | Description    | Type     | Default |
+| ---------------------------- | -------------- | -------- | ------- |
+| `NEXT_PUBLIC_DEFAULT_LOCALE` | Default locale | `string` | `en`    |
+
+The 21 languages are fixed in `apps/web/src/lib/constants.ts`: en, ar, bg, de, es, fr, he, hi, id, it, ja, ko, nl, pl, pt, ru, th, tr, uk, vi, zh.
 
 ## Web -- Application Settings
 
@@ -481,7 +575,10 @@ These variables control branding and metadata for the web dashboard. All are opt
 ```bash
 # API
 DATABASE_TYPE=sqlite
-DATABASE_IN_MEMORY=true
+DATABASE_AUTOMIGRATE=true
+AUTH_SECRET=<at-least-32-characters>
+# Only on your own computer: no e-mail is sent here
+REQUIRE_EMAIL_VERIFICATION=false
 HTTP_DEBUG=false
 MAILER_PROVIDER=none
 SUBSCRIPTIONS_ENABLED=false
@@ -498,7 +595,10 @@ NEXT_PUBLIC_WEB_URL=http://localhost:3000
 # API
 DATABASE_TYPE=postgres
 DATABASE_SSL_MODE=true
-JWT_SECRET=<strong-random-secret>
+DATABASE_AUTOMIGRATE=true   # a new database; keep it on a database it created
+AUTH_SECRET=<strong-random-secret>
+PLATFORM_ENCRYPTION_KEY=<64-hex-characters>
+PLUGIN_SECRET_ENCRYPTION_KEY=<64-hex-characters>
 MAILER_PROVIDER=smtp
 SUBSCRIPTIONS_ENABLED=true
 
@@ -512,5 +612,6 @@ NEXT_BUILD_OUTPUT=standalone
 Generate secrets with:
 
 ```bash
-openssl rand -base64 32
+openssl rand -base64 48   # AUTH_SECRET, COOKIE_SECRET
+openssl rand -hex 32      # PLATFORM_ENCRYPTION_KEY, PLUGIN_SECRET_ENCRYPTION_KEY
 ```

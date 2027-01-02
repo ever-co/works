@@ -407,6 +407,15 @@ describe('apps/api auth DTO validation', () => {
             expect(await validate(dto)).toHaveLength(0);
         });
 
+        it('accepts a language of the web app, and no other', async () => {
+            const german = plainToInstance(UpdateProfileDto, { locale: 'de' });
+            expect(await validate(german)).toHaveLength(0);
+
+            const unknown = plainToInstance(UpdateProfileDto, { locale: 'xx' });
+            const errs = await validate(unknown);
+            expect(constraintsFor(errs, 'locale').isIn).toBeDefined();
+        });
+
         it('rejects username shorter than 3 chars via @MinLength(3)', async () => {
             const dto = plainToInstance(UpdateProfileDto, { username: 'ab' });
             const errs = await validate(dto);

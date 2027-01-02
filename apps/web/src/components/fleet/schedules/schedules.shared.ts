@@ -2,8 +2,8 @@ import {
     describeFleetScheduleSkip,
     fleetScheduleCadenceFromForm,
     fleetScheduleFormFromCadence,
+    fleetScheduleZone,
     fleetScheduleZonesDiffer,
-    formatFleetScheduleInstant,
     previewFleetScheduleFires,
     type FleetCommandRunView,
     type FleetScheduleCadence,
@@ -11,6 +11,8 @@ import {
     type FleetScheduleConfirmationDetails,
     type FleetScheduleView,
 } from '@ever-works/contracts';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { fleetDuration } from '../fleet-duration.shared';
 
 /**
  * Schedules on computers (FL-13, spec §5) — the pure half of the computer's
@@ -28,6 +30,18 @@ export function viewerTimeZone(): string {
     }
 }
 
+/** `Tue 02:00`: the weekday in the page's language, the time on a 24-hour clock everywhere. */
+function formatInstant(ms: number, timeZone: string | null, locale: string): string {
+    const formatter = new Intl.DateTimeFormat(locale, {
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+        timeZone: fleetScheduleZone(timeZone),
+    });
+    return formatter.format(ms);
+}
+
 /**
  * `Tue 02:00 (Mon 20:00 yours)` — an instant on the computer's clock, and on
  * the viewer's in parentheses only when the two read differently (spec §5.1).
@@ -36,13 +50,14 @@ export function twoZoneTime(
     at: string | number | null,
     computerZone: string | null,
     viewerZone: string,
+    locale: string,
 ): { computer: string; viewer: string | null } | null {
     if (at === null) return null;
     const ms = typeof at === 'number' ? at : Date.parse(at);
     if (!Number.isFinite(ms)) return null;
-    const computer = formatFleetScheduleInstant(ms, computerZone);
+    const computer = formatInstant(ms, computerZone, locale);
     const viewer = fleetScheduleZonesDiffer(computerZone, viewerZone, ms)
-        ? formatFleetScheduleInstant(ms, viewerZone)
+        ? formatInstant(ms, viewerZone, locale)
         : null;
     return { computer, viewer };
 }
@@ -92,21 +107,32 @@ export function runSkipText(
     return describeFleetScheduleSkip(run.status, computer);
 }
 
-/** `14 m 02 s` · `3.1 s` · `—`. */
-export function formatRunDuration(ms: number | null): string {
+/** `14 min 02 s` · `3.1 s` · `—`. */
+export function formatRunDuration(ms: number | null, locale: string): string {
     if (ms === null || !Number.isFinite(ms) || ms < 0) return '—';
-    if (ms < 60_000) return `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} s`;
+    if (ms < 60_000) {
+        const fraction = ms < 10_000 ? 1 : 0;
+        return fleetDuration(ms / 1000, 'second', locale, {
+            minimumFractionDigits: fraction,
+            maximumFractionDigits: fraction,
+        });
+    }
+    const twoDigits = { minimumIntegerDigits: 2 };
     const minutes = Math.floor(ms / 60_000);
     const seconds = Math.floor((ms % 60_000) / 1000);
-    if (minutes < 60) return `${minutes} m ${String(seconds).padStart(2, '0')} s`;
+    if (minutes < 60) {
+        const rest = fleetDuration(seconds, 'second', locale, twoDigits);
+        return `${fleetDuration(minutes, 'minute', locale)} ${rest}`;
+    }
     const hours = Math.floor(minutes / 60);
-    return `${hours} h ${String(minutes % 60).padStart(2, '0')} m`;
+    const rest = fleetDuration(minutes % 60, 'minute', locale, twoDigits);
+    return `${fleetDuration(hours, 'hour', locale)} ${rest}`;
 }
 
 /** The dialog's editable cadence state: one of the six forms, with every field kept while switching. */
 export interface CadenceDraft {
     form: FleetScheduleCadenceForm['form'];
-    minutes: number;
+    minutes: FieldNumber;
     at: string;
     days: number[];
     expr: string;
@@ -134,6 +160,12 @@ export function draftFromCadence(cadence: FleetScheduleCadence): CadenceDraft {
     return draft;
 }
 
+/** A field without a whole number becomes minutes that every cadence refuses. */
+function minutesOf({ minutes }: CadenceDraft): number {
+    if (typeof minutes === 'number') return minutes;
+    return Number.NaN;
+}
+
 /** The stored cadence a draft makes, or the reason it is not one. */
 export function cadenceFromDraft(draft: CadenceDraft): {
     cadence: FleetScheduleCadence | null;
@@ -141,7 +173,7 @@ export function cadenceFromDraft(draft: CadenceDraft): {
 } {
     switch (draft.form) {
         case 'every':
-            return fleetScheduleCadenceFromForm({ form: 'every', minutes: draft.minutes });
+            return fleetScheduleCadenceFromForm({ form: 'every', minutes: minutesOf(draft) });
         case 'hourly':
             return fleetScheduleCadenceFromForm({ form: 'hourly' });
         case 'daily':
@@ -162,10 +194,11 @@ export function previewFires(
     computerZone: string | null,
     viewerZone: string,
     now: number,
+    locale: string,
 ): Array<{ computer: string; viewer: string | null }> {
     if (!cadence) return [];
     return previewFleetScheduleFires(cadence, computerZone, now, 3)
-        .map((ms) => twoZoneTime(ms, computerZone, viewerZone))
+        .map((ms) => twoZoneTime(ms, computerZone, viewerZone, locale))
         .filter((entry): entry is { computer: string; viewer: string | null } => entry !== null);
 }
 
@@ -190,6 +223,7 @@ export interface AgentSessionScheduleRow {
     taskId: string;
     name: string;
     agentName: string | null;
+    cadenceRaw: string | null;
     cadenceHuman: string;
     nextRunAt: string | null;
     lastRunAt: string | null;
@@ -209,6 +243,7 @@ export function agentSessionsOfPage(page: unknown): AgentSessionScheduleRow[] {
             taskId: typeof item.ownerId === 'string' ? item.ownerId : '',
             name: typeof item.ownerName === 'string' ? item.ownerName : '',
             agentName: typeof item.agentName === 'string' ? item.agentName : null,
+            cadenceRaw: typeof item.cadenceRaw === 'string' ? item.cadenceRaw : null,
             cadenceHuman: typeof item.cadenceHuman === 'string' ? item.cadenceHuman : '',
             nextRunAt: typeof item.nextRunAt === 'string' ? item.nextRunAt : null,
             lastRunAt: typeof item.lastRunAt === 'string' ? item.lastRunAt : null,

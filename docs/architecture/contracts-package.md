@@ -14,7 +14,7 @@ The `@ever-works/contracts` package provides shared TypeScript type definitions 
 | Property          | Value                        |
 | ----------------- | ---------------------------- |
 | **Package name**  | `@ever-works/contracts`      |
-| **License**       | AGPL-3.0                     |
+| **License**       | Apache-2.0                   |
 | **Module format** | Dual ESM/CJS (via tsup)      |
 | **Build tool**    | tsup                         |
 | **Dependencies**  | None (pure type definitions) |
@@ -279,6 +279,7 @@ interface FormFieldValidation {
 	readonly required?: boolean;
 	readonly min?: number;
 	readonly max?: number;
+	readonly decimals?: boolean;
 	readonly pattern?: string;
 	readonly message?: string;
 }

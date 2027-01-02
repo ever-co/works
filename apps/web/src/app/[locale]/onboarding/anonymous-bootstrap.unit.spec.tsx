@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { UnrecognizedActionError } from 'next/dist/client/components/unrecognized-action-error';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { englishTexts, renderInEnglish } from '@/lib/__tests__/english-texts';
 
@@ -8,10 +9,14 @@ const mocks = vi.hoisted(() => ({
     startAnonymousOnboarding: vi.fn(),
     refresh: vi.fn(),
     solve: vi.fn(),
+    returnToOnboardingAfterSignUp: vi.fn(),
 }));
 
 vi.mock('@/app/actions/onboarding/anonymous', () => ({
     startAnonymousOnboarding: mocks.startAnonymousOnboarding,
+}));
+vi.mock('@/app/actions/onboarding/sign-up', () => ({
+    returnToOnboardingAfterSignUp: mocks.returnToOnboardingAfterSignUp,
 }));
 vi.mock('@/components/onboarding/use-turnstile', () => ({
     useTurnstile: () => ({
@@ -20,10 +25,15 @@ vi.mock('@/components/onboarding/use-turnstile', () => ({
     }),
 }));
 vi.mock('@/i18n/navigation', () => ({
-    Link: () => null,
+    Link: ({ href, onClick, children }: React.ComponentProps<'a'>) => (
+        <a href={href} onClick={onClick}>
+            {children}
+        </a>
+    ),
     useRouter: () => ({ refresh: mocks.refresh }),
 }));
 
+import { readFirstRun } from '@/components/onboarding/first-run-memory';
 import { clearGuestStartMark } from '@/lib/anonymous/guest-start-mark';
 import { AnonymousOnboardingBootstrap } from './anonymous-bootstrap';
 
@@ -46,12 +56,45 @@ it('stays on the page with a way on when the server cannot be reached', async ()
     expect(screen.getByRole('button', { name: texts('retry') })).toBeInTheDocument();
 });
 
+it('loads the new version when the page is older than the server, once', async () => {
+    const reload = vi.fn();
+    vi.stubGlobal('location', { hash: '#prompt=Bakeries&corrId=abcdef1234', reload });
+    mocks.startAnonymousOnboarding.mockRejectedValue(new UnrecognizedActionError('not found'));
+
+    renderInEnglish(<AnonymousOnboardingBootstrap />);
+    await waitFor(() => expect(reload).toHaveBeenCalledTimes(1));
+    expect(screen.queryByRole('button', { name: texts('retry') })).toBeNull();
+
+    // The reload reached a server of the old version again.
+    cleanup();
+    renderInEnglish(<AnonymousOnboardingBootstrap />);
+    expect(await screen.findByRole('button', { name: texts('retry') })).toBeInTheDocument();
+    expect(reload).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+});
+
 it('names the reason the server gives', async () => {
     mocks.startAnonymousOnboarding.mockResolvedValue({ success: false, reason: 'throttled' });
 
     renderInEnglish(<AnonymousOnboardingBootstrap />);
 
     expect(await screen.findByText(texts('errors.throttled'))).toBeInTheDocument();
+});
+
+it('keeps the prompt for the account when the refused visitor signs up instead', async () => {
+    window.history.replaceState({}, '', '/onboarding#prompt=Bakeries&corrId=abcdef1234&type=blog');
+    mocks.startAnonymousOnboarding.mockResolvedValue({ success: false, reason: 'throttled' });
+    mocks.returnToOnboardingAfterSignUp.mockRejectedValue(new TypeError('Failed to fetch'));
+
+    renderInEnglish(<AnonymousOnboardingBootstrap />);
+    await userEvent.click(await screen.findByRole('link', { name: texts('signUp') }));
+
+    expect(mocks.returnToOnboardingAfterSignUp).toHaveBeenCalledTimes(1);
+    expect(readFirstRun('new-account')).toMatchObject({
+        prompt: 'Bakeries',
+        kind: 'blog',
+        correlationId: 'abcdef1234',
+    });
 });
 
 it('says in how many minutes the next start is allowed', async () => {

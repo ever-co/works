@@ -1,13 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Brackets, Repository, type SelectQueryBuilder } from 'typeorm';
+import {
+    Brackets,
+    MoreThanOrEqual,
+    Repository,
+    type FindOptionsWhere,
+    type SelectQueryBuilder,
+} from 'typeorm';
 import { ActivityLog } from '../../entities/activity-log.entity';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { ownershipSqlPredicate, type OwnershipScope } from '../ownership-scope';
+import { withoutNulCharacters } from '../../utils/sanitize.util';
 import type {
     ActivityLogQueryOptions,
     ActivityActionType,
     ActivityFeedKindFilter,
+    ActivityFeedPosition,
+    ActivityFeedPositionQuery,
     ActivityFeedQueryOptions,
     ActivityStatus,
     CreateActivityLogDto,
@@ -33,6 +42,27 @@ export interface ActivityFeedPageRows {
      */
     sortKeys: Map<string, string>;
     hasMore: boolean;
+}
+
+/** A row's place in the feed, with its timestamp as every other read hydrates it. */
+export interface ActivityFeedRowPosition extends ActivityFeedPosition {
+    at: Date;
+}
+
+/** What an away summary reads of a row: no `details`, which can be large. */
+export type ActivityFeedScanRow = Pick<
+    ActivityLog,
+    'id' | 'actionType' | 'status' | 'actorKind' | 'actorAgentId' | 'actorLabel' | 'createdAt'
+>;
+
+/** One bounded read of {@link ActivityLogRepository.scanFeedRows}. */
+export interface ActivityFeedScan {
+    /** Newest first; at most `limit` rows. */
+    rows: ActivityFeedScanRow[];
+    hasMore: boolean;
+    /** The places of the newest and the oldest row read, or `null` without rows. */
+    newest: ActivityFeedPosition | null;
+    oldest: ActivityFeedPosition | null;
 }
 
 /** Entries attributed to one agent inside a window. */
@@ -88,6 +118,17 @@ function toSqliteStoredTimestamp(key: string): string {
 /** The shape `encodeFeedCursor` mints and `decodeFeedCursor` accepts. */
 const FEED_SORT_KEY = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?$/;
 
+/**
+ * The row as it is stored. A summary can carry a website's or a tool's text,
+ * and PostgreSQL refuses a NUL character in it.
+ */
+function withStorableSummary<T extends { summary?: string }>(data: T): T {
+    if (typeof data.summary !== 'string') {
+        return data;
+    }
+    return { ...data, summary: withoutNulCharacters(data.summary) };
+}
+
 @Injectable()
 export class ActivityLogRepository {
     constructor(
@@ -100,14 +141,14 @@ export class ActivityLogRepository {
         overrides?: { createdAt?: Date },
     ): Promise<ActivityLog> {
         const entry = this.repository.create({
-            ...data,
+            ...withStorableSummary(data),
             ...(overrides?.createdAt ? { createdAt: overrides.createdAt } : {}),
         });
         return this.repository.save(entry);
     }
 
     async update(id: string, data: Partial<ActivityLog>): Promise<ActivityLog | null> {
-        await this.repository.update(id, data);
+        await this.repository.update(id, withStorableSummary(data));
         return this.findById(id);
     }
 
@@ -125,6 +166,36 @@ export class ActivityLogRepository {
         });
     }
 
+    /**
+     * The entries of one `action` a person wrote since a moment, newest first. `since` keeps the
+     * read on the `(userId, createdAt)` index.
+     */
+    async findRecentByAction(options: {
+        userId: string;
+        action: string;
+        since: Date;
+        limit: number;
+    }): Promise<ActivityLog[]> {
+        const { userId, action, since, limit } = options;
+        return this.repository.find({
+            where: { userId, action, createdAt: MoreThanOrEqual(since) },
+            order: { createdAt: 'DESC', id: 'DESC' },
+            take: limit,
+        });
+    }
+
+    /** Renames an entry only while it still has the old name, so one of two callers wins. */
+    async changeAction(options: {
+        id: string;
+        userId: string;
+        from: string;
+        to: string;
+    }): Promise<boolean> {
+        const { id, userId, from, to } = options;
+        const result = await this.repository.update({ id, userId, action: from }, { action: to });
+        return (result.affected ?? 0) > 0;
+    }
+
     async findByWorkAndIngestEventId(
         workId: string,
         ingestEventId: string,
@@ -132,6 +203,17 @@ export class ActivityLogRepository {
         return this.repository.findOne({
             where: { workId, ingestEventId },
         });
+    }
+
+    /** `since` keeps the lookup on the recent rows of a person with a long history. */
+    async findByUserAndIngestEventId(
+        userId: string,
+        ingestEventId: string,
+        since?: Date,
+    ): Promise<ActivityLog | null> {
+        const where: FindOptionsWhere<ActivityLog> = { userId, ingestEventId };
+        if (since) where.createdAt = MoreThanOrEqual(since);
+        return this.repository.findOne({ where });
     }
 
     /**
@@ -153,6 +235,7 @@ export class ActivityLogRepository {
          * previously multiplied the row budget.
          */
         actionType?: ActivityActionType | ActivityActionType[];
+        dateFrom?: Date;
         dateTo?: Date;
         limit?: number;
         offset?: number;
@@ -175,6 +258,9 @@ export class ActivityLogRepository {
                     actionType: options.actionType,
                 });
             }
+        }
+        if (options.dateFrom) {
+            qb.andWhere('activity.createdAt >= :dateFrom', { dateFrom: options.dateFrom });
         }
         if (options.dateTo) {
             qb.andWhere('activity.createdAt <= :dateTo', { dateTo: options.dateTo });
@@ -266,6 +352,98 @@ export class ActivityLogRepository {
         return { activities, total };
     }
 
+    /**
+     * What everybody did to one record, for a reader the caller already admitted to it. Bounded by
+     * the record's own workspace, so the match on `details` never reads the whole table:
+     *
+     *  - the reader's own rows, exactly as {@link findResourceEvents} finds them;
+     *  - every row filed in the record's Organization since `since`;
+     *  - the owner's rows without any workspace, which writers left before they stamped one.
+     *
+     * A row about the record in another Organization, or in the personal workspace of somebody
+     * else, is in none of the three. The id breaks a tie between two rows of the same second.
+     */
+    async findResourceEventsForReader(options: {
+        readerId: string;
+        ownerId: string;
+        scope: OwnershipScope;
+        since: Date;
+        resourceType: string;
+        resourceId: string;
+        limit?: number;
+        offset?: number;
+    }): Promise<{ activities: ActivityLog[]; total: number }> {
+        const limit = Math.min(options.limit ?? 25, 100);
+        const offset = options.offset ?? 0;
+        const escape = (value: string) => value.replace(/[\\%_]/g, '\\$&');
+        const isInOrganization = Boolean(options.scope.organizationId);
+        const workspace = ownershipSqlPredicate('activity', options.scope, 'resource');
+
+        const [activities, total] = await this.repository
+            .createQueryBuilder('activity')
+            .where("activity.details LIKE :typeNeedle ESCAPE '\\'", {
+                typeNeedle: `%"resourceType":"${escape(options.resourceType)}"%`,
+            })
+            .andWhere("activity.details LIKE :idNeedle ESCAPE '\\'", {
+                idNeedle: `%"resourceId":"${escape(options.resourceId)}"%`,
+            })
+            .andWhere(
+                new Brackets((rows) => {
+                    rows.where('activity.userId = :readerId', { readerId: options.readerId });
+                    if (isInOrganization && workspace) {
+                        rows.orWhere(`(${workspace.clause} AND activity.createdAt >= :since)`, {
+                            ...workspace.parameters,
+                            since: options.since,
+                        });
+                    }
+                    rows.orWhere(
+                        '(activity.userId = :ownerId AND activity.organizationId IS NULL AND activity.tenantId IS NULL)',
+                        { ownerId: options.ownerId },
+                    );
+                }),
+            )
+            .orderBy('activity.createdAt', 'DESC')
+            .addOrderBy('activity.id', 'DESC')
+            .take(limit)
+            .skip(offset)
+            .getManyAndCount();
+        return { activities, total };
+    }
+
+    /**
+     * The records that name one Mission, for the Mission page's Activity box.
+     * Their writers stamp `details.missionId`, matched like the Agent's
+     * `resourceId` in {@link findAgentEvents}. The id breaks a tie between two
+     * records of the same second, so "Show more" never skips one.
+     */
+    async findMissionEvents(options: {
+        userId: string;
+        missionId: string;
+        actionTypes: readonly ActivityActionType[];
+        limit?: number;
+        offset?: number;
+    }): Promise<{ activities: ActivityLog[]; total: number }> {
+        if (options.actionTypes.length === 0) return { activities: [], total: 0 };
+        const limit = Math.min(options.limit ?? 25, 100);
+        const offset = options.offset ?? 0;
+        const escapedMissionId = options.missionId.replace(/[\\%_]/g, '\\$&');
+        const [activities, total] = await this.repository
+            .createQueryBuilder('activity')
+            .where('activity.userId = :userId', { userId: options.userId })
+            .andWhere('activity.actionType IN (:...actionTypes)', {
+                actionTypes: options.actionTypes,
+            })
+            .andWhere("activity.details LIKE :needle ESCAPE '\\'", {
+                needle: `%"missionId":"${escapedMissionId}"%`,
+            })
+            .orderBy('activity.createdAt', 'DESC')
+            .addOrderBy('activity.id', 'DESC')
+            .take(limit)
+            .skip(offset)
+            .getManyAndCount();
+        return { activities, total };
+    }
+
     async findLatestByUserWorkActionStatus(params: {
         userId: string;
         workId: string;
@@ -282,6 +460,32 @@ export class ActivityLogRepository {
             order: { createdAt: 'DESC' },
             relations: ['work'],
         });
+    }
+
+    /**
+     * The rows one deployment opened: its dispatch and, for a rollback, the
+     * rollback's own row. Matched on the `details.deploymentId` they record
+     * (the portable LIKE of {@link findResourceEvents}) and not on the user:
+     * a member's rollback is filed under the member, its dispatch under the
+     * Work's owner.
+     */
+    async findByWorkDeployment(params: {
+        workId: string;
+        deploymentId: string;
+        actionType: ActivityActionType;
+        status: ActivityStatus;
+    }): Promise<ActivityLog[]> {
+        const escapedDeploymentId = params.deploymentId.replace(/[\\%_]/g, '\\$&');
+        return this.repository
+            .createQueryBuilder('activity')
+            .where('activity.workId = :workId', { workId: params.workId })
+            .andWhere('activity.actionType = :actionType', { actionType: params.actionType })
+            .andWhere('activity.status = :status', { status: params.status })
+            .andWhere("activity.details LIKE :needle ESCAPE '\\'", {
+                needle: `%"deploymentId":"${escapedDeploymentId}"%`,
+            })
+            .orderBy('activity.createdAt', 'DESC')
+            .getMany();
     }
 
     async findInProgressGenerationsByUserId(userId: string): Promise<ActivityLog[]> {
@@ -390,79 +594,19 @@ export class ActivityLogRepository {
         options: ActivityFeedQueryOptions,
         ownershipScope: OwnershipScope,
     ): Promise<ActivityFeedPageRows> {
-        const postgres = this.isPostgres();
-        const sqlite = this.isSqlite();
-        // Only these two engines have a known stored text form for the
-        // ordering column, so only they can hand the cursor the store's own
-        // key. Anything else takes the portable path in full.
-        const storedSortKey = postgres || sqlite;
         const qb = this.repository
             .createQueryBuilder('activity')
             .leftJoin('activity.work', 'work')
-            .addSelect(['work.id', 'work.name'])
-            .where('activity.userId = :feedUserId', { feedUserId: options.userId })
-            .andWhere('activity.createdAt >= :feedSince', { feedSince: options.since });
-
-        const ownership = ownershipSqlPredicate('activity', ownershipScope, 'feedOwnership');
-        if (ownership) {
-            qb.andWhere(ownership.clause, ownership.parameters);
-        }
-
-        if (options.agentIds && options.agentIds.length > 0) {
-            this.applyFeedAgentFilter(qb, options.agentIds);
-        }
-
-        if (options.kindFilter && options.kindFilter.kinds.length > 0) {
-            this.applyFeedKindFilter(qb, options.kindFilter);
-        }
-
-        if (options.cursor) {
-            // Both text-keyed engines compare the store's OWN key for the last
-            // row of the previous page, so the predicate compares exactly what
-            // `ORDER BY activity.createdAt` orders by. Postgres: a
-            // microsecond-precise text key the timestamp column parses back to
-            // the same instant. The sqlite family: the stored text verbatim —
-            // the column holds what `datetime('now')` wrote, which has no
-            // fractional second, and a JS `Date` binds as '…:12.000', which
-            // sorts AFTER '…:12' and brings the cursor row back on every page.
-            // Every other driver binds the typed `Date` the key came from,
-            // which its own date column compares as an instant, not as text.
-            const cursorCreatedAt = this.feedCursorBinding(options.cursor.createdAt);
-            qb.andWhere(
-                '(activity.createdAt < :feedCursorCreatedAt OR (activity.createdAt = :feedCursorCreatedAt AND activity.id < :feedCursorId))',
-                { feedCursorCreatedAt: cursorCreatedAt, feedCursorId: options.cursor.id },
-            );
-        }
-
-        // On the two text-keyed engines the key a cursor carries is the
-        // store's own text for the row, never a re-rendering of it through a
-        // JS `Date`. The column reference comes from the builder's own
-        // identifier escaping, so a quoting style can never leak into a
-        // dialect that reads it as something else: `"createdAt"` is an
-        // identifier on Postgres and sqlite but a string literal on MySQL.
-        const createdAtColumn = `activity.${qb.escape('createdAt')}`;
-        if (postgres) {
-            qb.addSelect(
-                `to_char(${createdAtColumn}, 'YYYY-MM-DD"T"HH24:MI:SS.US')`,
-                'feed_sort_key',
-            );
-        } else if (sqlite) {
-            qb.addSelect(`replace(CAST(${createdAtColumn} AS TEXT), ' ', 'T')`, 'feed_sort_key');
-        }
+            .addSelect(['work.id', 'work.name']);
+        this.applyFeedFilters(qb, options, ownershipScope);
+        const storedSortKey = this.addFeedSortKeySelect(qb);
 
         qb.orderBy('activity.createdAt', 'DESC')
             .addOrderBy('activity.id', 'DESC')
             .limit(options.limit + 1);
 
         const { entities, raw } = await qb.getRawAndEntities();
-        const sortKeys = new Map<string, string>();
-        for (const record of raw as Array<Record<string, unknown>>) {
-            const id = record.activity_id;
-            const key = record.feed_sort_key;
-            if (typeof id === 'string' && typeof key === 'string' && FEED_SORT_KEY.test(key)) {
-                sortKeys.set(id, key);
-            }
-        }
+        const sortKeys = storedSortKeys(raw);
         // On the two text-keyed engines, deliberately NO fallback key.
         // Re-deriving one from the hydrated `createdAt` would re-introduce the
         // defect this method exists to fix: `new
@@ -489,6 +633,222 @@ export class ActivityLogRepository {
             }
         }
         return { rows, sortKeys, hasMore: entities.length > options.limit };
+    }
+
+    /**
+     * Live Feed — how many rows match, counted no further than `options.limit`
+     * so a long absence costs no more than a short one.
+     */
+    async countFeedRows(
+        options: ActivityFeedQueryOptions,
+        ownershipScope: OwnershipScope,
+    ): Promise<number> {
+        const matching = this.repository.createQueryBuilder('activity').select('activity.id', 'id');
+        this.applyFeedFilters(matching, options, ownershipScope);
+        matching.limit(options.limit);
+
+        const counted = await this.repository.manager
+            .createQueryBuilder()
+            .select('COUNT(*)', 'count')
+            .from(`(${matching.getQuery()})`, 'matching')
+            .setParameters(matching.getParameters())
+            .getRawOne<{ count: string | number }>();
+        return Number(counted?.count) || 0;
+    }
+
+    /**
+     * Live Feed — the newest matching rows in one narrow read, for counting
+     * them in memory. Reads `limit + 1` rows to answer `hasMore`.
+     */
+    async scanFeedRows(
+        options: ActivityFeedQueryOptions,
+        ownershipScope: OwnershipScope,
+    ): Promise<ActivityFeedScan> {
+        const qb = this.repository
+            .createQueryBuilder('activity')
+            .select([
+                'activity.id',
+                'activity.actionType',
+                'activity.status',
+                'activity.actorKind',
+                'activity.actorAgentId',
+                'activity.actorLabel',
+                'activity.createdAt',
+            ]);
+        this.applyFeedFilters(qb, options, ownershipScope);
+        this.addFeedSortKeySelect(qb);
+        qb.orderBy('activity.createdAt', 'DESC')
+            .addOrderBy('activity.id', 'DESC')
+            .limit(options.limit + 1);
+
+        const { entities, raw } = await qb.getRawAndEntities();
+        const sortKeys = storedSortKeys(raw);
+        const rows = entities.slice(0, options.limit);
+        const positionOf = (row: ActivityLog | undefined) =>
+            row
+                ? { createdAt: sortKeys.get(row.id) ?? toIsoText(row.createdAt), id: row.id }
+                : null;
+        return {
+            rows,
+            hasMore: entities.length > options.limit,
+            newest: positionOf(rows[0]),
+            oldest: positionOf(rows[rows.length - 1]),
+        };
+    }
+
+    /**
+     * Live Feed — where one row stands in the feed. `null` when the owner has
+     * no such row in this scope, whether it exists elsewhere or not.
+     */
+    async findFeedPosition(
+        userId: string,
+        ownershipScope: OwnershipScope,
+        query: ActivityFeedPositionQuery,
+    ): Promise<ActivityFeedRowPosition | null> {
+        const qb = this.repository
+            .createQueryBuilder('activity')
+            .select(['activity.id', 'activity.createdAt'])
+            .where('activity.userId = :feedUserId', { feedUserId: userId });
+        const ownership = ownershipSqlPredicate('activity', ownershipScope, 'feedOwnership');
+        if (ownership) {
+            qb.andWhere(ownership.clause, ownership.parameters);
+        }
+        if ('activityId' in query) {
+            qb.andWhere('activity.id = :feedActivityId', { feedActivityId: query.activityId });
+        } else {
+            qb.andWhere('activity.createdAt <= :feedNotAfter', { feedNotAfter: query.notAfter });
+        }
+        this.addFeedSortKeySelect(qb);
+        qb.orderBy('activity.createdAt', 'DESC').addOrderBy('activity.id', 'DESC').limit(1);
+
+        const { entities, raw } = await qb.getRawAndEntities();
+        const [row] = entities;
+        if (!row) return null;
+        const createdAt = storedSortKeys(raw).get(row.id) ?? toIsoText(row.createdAt);
+        return { id: row.id, createdAt, at: new Date(row.createdAt) };
+    }
+
+    /**
+     * Every condition a feed read is bounded by: the owner, the request's
+     * ownership scope, the history floor and the caller's filters.
+     */
+    private applyFeedFilters(
+        qb: ActivityQueryBuilder,
+        options: ActivityFeedQueryOptions,
+        ownershipScope: OwnershipScope,
+    ): void {
+        qb.where('activity.userId = :feedUserId', { feedUserId: options.userId }).andWhere(
+            'activity.createdAt >= :feedSince',
+            { feedSince: options.since },
+        );
+
+        const ownership = ownershipSqlPredicate('activity', ownershipScope, 'feedOwnership');
+        if (ownership) {
+            qb.andWhere(ownership.clause, ownership.parameters);
+        }
+
+        const agentIds = options.agentIds ?? [];
+        if (agentIds.length > 0 && options.window) {
+            // An away summary counts what an agent did, never what was done to it.
+            qb.andWhere('activity.actorAgentId IN (:...feedAgentIds)', {
+                feedAgentIds: [...new Set(agentIds)],
+            });
+        } else if (agentIds.length > 0) {
+            this.applyFeedAgentFilter(qb, agentIds);
+        }
+
+        if (options.kindFilter && options.kindFilter.kinds.length > 0) {
+            this.applyFeedKindFilter(qb, options.kindFilter);
+        }
+
+        if (options.cursor) {
+            // Both text-keyed engines compare the store's OWN key for the last
+            // row of the previous page, so the predicate compares exactly what
+            // `ORDER BY activity.createdAt` orders by. Postgres: a
+            // microsecond-precise text key the timestamp column parses back to
+            // the same instant. The sqlite family: the stored text verbatim —
+            // the column holds what `datetime('now')` wrote, which has no
+            // fractional second, and a JS `Date` binds as '…:12.000', which
+            // sorts AFTER '…:12' and brings the cursor row back on every page.
+            // Every other driver binds the typed `Date` the key came from,
+            // which its own date column compares as an instant, not as text.
+            const cursorCreatedAt = this.feedCursorBinding(options.cursor.createdAt);
+            qb.andWhere(
+                '(activity.createdAt < :feedCursorCreatedAt OR (activity.createdAt = :feedCursorCreatedAt AND activity.id < :feedCursorId))',
+                { feedCursorCreatedAt: cursorCreatedAt, feedCursorId: options.cursor.id },
+            );
+        }
+
+        if (options.newerThan) {
+            // The id is excluded outright as well: a driver without a stored
+            // text key rounds the mark down, and its own row would come back.
+            qb.andWhere(
+                '((activity.createdAt > :feedSeenCreatedAt OR (activity.createdAt = :feedSeenCreatedAt AND activity.id > :feedSeenId)) AND activity.id <> :feedSeenId)',
+                {
+                    feedSeenCreatedAt: this.feedCursorBinding(options.newerThan.createdAt),
+                    feedSeenId: options.newerThan.id,
+                },
+            );
+        }
+
+        if (options.window) {
+            const { oldest, newest } = options.window;
+            qb.andWhere(
+                '(activity.createdAt > :feedOldestCreatedAt OR (activity.createdAt = :feedOldestCreatedAt AND activity.id >= :feedOldestId))',
+                {
+                    feedOldestCreatedAt: this.feedCursorBinding(oldest.createdAt),
+                    feedOldestId: oldest.id,
+                },
+            ).andWhere(
+                '(activity.createdAt < :feedNewestCreatedAt OR (activity.createdAt = :feedNewestCreatedAt AND activity.id <= :feedNewestId) OR activity.id = :feedNewestId)',
+                {
+                    feedNewestCreatedAt: this.feedCursorBinding(newest.createdAt),
+                    feedNewestId: newest.id,
+                },
+            );
+        }
+
+        if (options.exceptPersonActionTypes) {
+            // Spelled out for rows without a stamp: `NOT (NULL = 'user')` is
+            // NULL in SQL and would drop every one of them.
+            qb.andWhere(
+                '((activity.actorKind IS NOT NULL AND activity.actorKind <> :feedPersonActorKind) OR (activity.actorKind IS NULL AND (activity.actorAgentId IS NOT NULL OR activity.actionType NOT IN (:...feedExceptActionTypes))))',
+                {
+                    feedPersonActorKind: 'user',
+                    feedExceptActionTypes:
+                        options.exceptPersonActionTypes.length > 0
+                            ? [...options.exceptPersonActionTypes]
+                            : NO_MATCH,
+                },
+            );
+        }
+    }
+
+    /**
+     * Select the ordering timestamp of each row as the store holds it.
+     * Answers whether this engine has a known stored text form at all: only
+     * those two can hand the cursor the store's own key. Anything else takes
+     * the portable path in full.
+     */
+    private addFeedSortKeySelect(qb: ActivityQueryBuilder): boolean {
+        const postgres = this.isPostgres();
+        const sqlite = this.isSqlite();
+        // On the two text-keyed engines the key a cursor carries is the
+        // store's own text for the row, never a re-rendering of it through a
+        // JS `Date`. The column reference comes from the builder's own
+        // identifier escaping, so a quoting style can never leak into a
+        // dialect that reads it as something else: `"createdAt"` is an
+        // identifier on Postgres and sqlite but a string literal on MySQL.
+        const createdAtColumn = `activity.${qb.escape('createdAt')}`;
+        if (postgres) {
+            qb.addSelect(
+                `to_char(${createdAtColumn}, 'YYYY-MM-DD"T"HH24:MI:SS.US')`,
+                'feed_sort_key',
+            );
+        } else if (sqlite) {
+            qb.addSelect(`replace(CAST(${createdAtColumn} AS TEXT), ' ', 'T')`, 'feed_sort_key');
+        }
+        return postgres || sqlite;
     }
 
     /**
@@ -777,6 +1137,23 @@ export class ActivityLogRepository {
 
         return counts;
     }
+}
+
+/** The store's own ordering text per row id, for the rows that carry a usable one. */
+function storedSortKeys(raw: unknown[]): Map<string, string> {
+    const sortKeys = new Map<string, string>();
+    for (const record of raw as Array<Record<string, unknown>>) {
+        const id = record.activity_id;
+        const key = record.feed_sort_key;
+        if (typeof id === 'string' && typeof key === 'string' && FEED_SORT_KEY.test(key)) {
+            sortKeys.set(id, key);
+        }
+    }
+    return sortKeys;
+}
+
+function toIsoText(value: Date): string {
+    return new Date(value).toISOString();
 }
 
 /**

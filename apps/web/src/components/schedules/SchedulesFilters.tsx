@@ -113,7 +113,7 @@ export function SchedulesFilters({
             </select>
 
             <div className="relative min-w-[12rem] flex-1">
-                <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark" />
+                <Search className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark" />
                 <input
                     type="search"
                     aria-label={t('filters.searchLabel')}
@@ -121,7 +121,7 @@ export function SchedulesFilters({
                     placeholder={t('filters.search')}
                     value={draft}
                     onChange={(event) => setDraft(event.target.value)}
-                    className="h-8 w-full rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark pl-7 pr-2 text-xs text-text dark:text-text-dark"
+                    className="h-8 w-full rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark ps-7 pe-2 text-xs text-text dark:text-text-dark"
                 />
             </div>
 

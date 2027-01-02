@@ -1,17 +1,25 @@
 import {
     isRunLedgerCalendarDate,
+    RUN_FAILURE_CODES,
     RUN_LEDGER_GRANULARITIES,
     RUN_LEDGER_SEARCH_MAX_LENGTH,
     RUN_LEDGER_SEARCH_MIN_LENGTH,
     RUN_LEDGER_STATUSES,
+    RUN_LEDGER_TOOL_MAX_LENGTH,
     RUN_LEDGER_TRIGGER_KINDS,
+    RUN_LEDGER_WINDOW_DAYS,
+    type RunFailureCode,
     type RunLedgerFilters,
     type RunLedgerGranularity,
     type RunLedgerRow,
     type RunLedgerStatus,
     type RunLedgerTriggerKind,
     type RunLedgerWindow,
+    type RunLedgerWindowDays,
 } from '@ever-works/contracts';
+import { ROUTES } from '@/lib/constants';
+import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
+import { formatMoneyCents } from '@/lib/utils/money';
 
 /**
  * Runs ledger (AW-09) — pure, client-safe helpers for the Runs page: the
@@ -33,10 +41,15 @@ export interface RunsViewState {
     granularity: RunLedgerGranularity;
     /** Anchor `YYYY-MM-DD`; null means "today" (resolved by the server). */
     date: string | null;
+    /** The last 7, 30 or 90 days instead of a day, week or month. */
+    windowDays?: RunLedgerWindowDays;
     filters: RunLedgerFilters;
     /** The run whose receipt is open, if any. */
     runId: string | null;
 }
+
+/** The part of a view that says which runs' time it shows. */
+type RunsWindowView = Pick<RunsViewState, 'granularity' | 'date' | 'windowDays'>;
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -59,6 +72,20 @@ function isGranularity(value: unknown): value is RunLedgerGranularity {
     return (RUN_LEDGER_GRANULARITIES as readonly unknown[]).includes(value);
 }
 
+function windowDaysOf(value: string | null): RunLedgerWindowDays | undefined {
+    return RUN_LEDGER_WINDOW_DAYS.find((days) => String(days) === value);
+}
+
+/** False for a reason that came after this page was built. */
+export function isKnownFailureCode(value: string): value is RunFailureCode {
+    return (RUN_FAILURE_CODES as readonly string[]).includes(value);
+}
+
+/** The reasons to filter by. A run a person cancelled has its own outcome, never this reason. */
+export const FAILURE_CODES_TO_FILTER = RUN_FAILURE_CODES.filter(
+    (code) => code !== 'cancelled-by-user',
+);
+
 /** Read the view state from URL search params, dropping anything invalid. */
 export function parseRunsViewState(
     source: ParamSource,
@@ -80,18 +107,24 @@ export function parseRunsViewState(
         (RUN_LEDGER_STATUSES as readonly string[]).includes(status),
     );
     if (statuses.length > 0) filters.statuses = statuses;
+    const reasons = list(source, 'reason').filter(isKnownFailureCode);
+    if (reasons.length > 0) filters.failureCodes = reasons;
     const work = source.get('work');
     if (work && UUID_PATTERN.test(work)) filters.workId = work;
     const mission = source.get('mission');
     if (mission && UUID_PATTERN.test(mission)) filters.missionId = mission;
+    const tool = source.get('tool')?.trim();
+    if (tool && tool.length <= RUN_LEDGER_TOOL_MAX_LENGTH) filters.tool = tool;
     if (isSearchUsable(q)) filters.search = q;
 
+    const windowDays = windowDaysOf(source.get('days'));
     return {
         granularity: isGranularity(g) ? g : fallbackGranularity,
         // A well-shaped but impossible day (`2026-02-31`) is dropped like any
         // other invalid value — the API rejects it, so passing it on would
         // turn a mistyped link into an error instead of today's window.
         date: isRunLedgerCalendarDate(d) ? d : null,
+        windowDays,
         filters,
         runId: run && UUID_PATTERN.test(run) ? run : null,
     };
@@ -102,15 +135,28 @@ export function buildRunsSearch(state: RunsViewState): string {
     const params = new URLSearchParams();
     params.set('g', state.granularity);
     if (state.date) params.set('d', state.date);
+    if (state.windowDays) params.set('days', String(state.windowDays));
     const { filters } = state;
     if (filters.agentIds?.length) params.set('agent', filters.agentIds.join(','));
     if (filters.triggerKinds?.length) params.set('kind', filters.triggerKinds.join(','));
     if (filters.statuses?.length) params.set('status', filters.statuses.join(','));
+    if (filters.failureCodes?.length) params.set('reason', filters.failureCodes.join(','));
     if (filters.workId) params.set('work', filters.workId);
     if (filters.missionId) params.set('mission', filters.missionId);
+    if (filters.tool) params.set('tool', filters.tool);
     if (filters.search) params.set('q', filters.search);
     if (state.runId) params.set('run', state.runId);
     return params.toString();
+}
+
+/** A run's receipt in the Runs ledger — the Activity page's `Runs` view. */
+export function runReceiptHref(runId: string): string {
+    return `${ROUTES.DASHBOARD_ACTIVITY_RUNS}&${buildRunsSearch({
+        granularity: 'day',
+        date: null,
+        filters: {},
+        runId,
+    })}`;
 }
 
 /** A search the API accepts: at least 2 and at most 200 characters. */
@@ -128,8 +174,10 @@ export function countActiveFilters(filters: RunLedgerFilters): number {
         filters.agentIds?.length,
         filters.triggerKinds?.length,
         filters.statuses?.length,
+        filters.failureCodes?.length,
         filters.workId,
         filters.missionId,
+        filters.tool,
         filters.search,
     ].filter(Boolean).length;
 }
@@ -165,10 +213,11 @@ export function stepAnchorDate(
 }
 
 /**
- * Which window a view asks for: its granularity and anchor. Filters, the open
+ * Which window a view asks for: its last days, or its granularity and anchor. Filters, the open
  * receipt and the search never move the window, so they are not part of it.
  */
-export function runsWindowKey(view: Pick<RunsViewState, 'granularity' | 'date'>): string {
+export function runsWindowKey(view: RunsWindowView): string {
+    if (view.windowDays) return `days|${view.windowDays}`;
     return `${view.granularity}|${view.date ?? ''}`;
 }
 
@@ -215,10 +264,22 @@ export function calendarDateIn(timeZone: string, now: Date = new Date()): string
  * also keeps the live refresh off until the server's answer lands.
  */
 export function requestedRunWindow(
-    view: Pick<RunsViewState, 'granularity' | 'date'>,
+    view: RunsWindowView,
     timeZone: string,
     now: Date = new Date(),
 ): RunLedgerWindow {
+    if (view.windowDays) {
+        return {
+            granularity: view.granularity,
+            windowDays: view.windowDays,
+            // The last days are counted in UTC, as the server and the spending pages do.
+            anchorDate: calendarDateIn('UTC', now),
+            from: '',
+            to: '',
+            timezone: timeZone,
+            clamped: false,
+        };
+    }
     return {
         granularity: view.granularity,
         anchorDate: view.date ?? calendarDateIn(timeZone, now),
@@ -256,14 +317,19 @@ export function mergeRefreshedRows(current: RunLedgerRow[], fresh: RunLedgerRow[
 }
 
 /** `1h 04m`, `4m 55s`, `31s` — run-scale durations. */
-export function formatRunDuration(ms: number | null | undefined): string | null {
+export function formatRunDuration(
+    ms: number | null | undefined,
+    unitText: DurationUnitText,
+): string | null {
     if (ms == null || !Number.isFinite(ms) || ms < 0) return null;
     const seconds = Math.floor(ms / 1000);
-    if (seconds < 60) return `${seconds}s`;
+    if (seconds < 60) return unitText(seconds, 'second');
     const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes}m ${String(seconds % 60).padStart(2, '0')}s`;
+    if (minutes < 60) {
+        return `${unitText(minutes, 'minute')} ${unitText(seconds % 60, 'second', { integer: 2 })}`;
+    }
     const hours = Math.floor(minutes / 60);
-    return `${hours}h ${String(minutes % 60).padStart(2, '0')}m`;
+    return `${unitText(hours, 'hour')} ${unitText(minutes % 60, 'minute', { integer: 2 })}`;
 }
 
 /** Elapsed time of a run: its recorded duration, else start → end (or now). */
@@ -283,11 +349,9 @@ export function runElapsedMs(
  * Integer cents → money text, or null when the value was not measured.
  * Callers render null as "—" with an explanation, never as `$0.00`.
  */
-export function formatCents(cents: number | null | undefined, locale?: string): string | null {
+export function formatCents(cents: number | null | undefined, locale: string): string | null {
     if (cents == null || !Number.isFinite(cents)) return null;
-    return new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(
-        cents / 100,
-    );
+    return formatMoneyCents(cents, 'usd', locale);
 }
 
 /** Compact token count (`412k`), or null when not measured. */

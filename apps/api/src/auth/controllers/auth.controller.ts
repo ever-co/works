@@ -59,6 +59,7 @@ import { ThrottleRefusal } from '../../config/throttle-refusal';
 import { Inject } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { toHeaders } from '../providers/request-headers';
+import { readRequestLocale } from '../utils/request-locale';
 import { SocialAuthService } from '../services/social-auth.service';
 import { TermsAcceptanceService } from '../../terms/terms-acceptance.service';
 import {
@@ -200,6 +201,9 @@ export class AuthController {
             }
         }
 
+        // Before the confirmation e-mail below, which is written in this language.
+        await this.authService.rememberLocale(response.user.id, readRequestLocale(req.headers));
+
         // EW-743 Phase A — dev-mode platform-admin bootstrap. When
         // EVER_WORKS_BOOTSTRAP_PLATFORM_ADMIN_EMAILS lists this email,
         // elevate the freshly-created user so e2e specs gated by
@@ -306,6 +310,7 @@ export class AuthController {
             ipAddress,
             userAgent,
         });
+        await this.authService.rememberLocale(response.user.id, readRequestLocale(req.headers));
 
         this.activityLogService
             .log({
@@ -405,6 +410,9 @@ export class AuthController {
             }
         }
 
+        // Before the claim, which sends the confirmation e-mail in this language.
+        await this.authService.rememberLocale(userId, readRequestLocale(req.headers));
+
         const claimed = await this.claimAccountService.claim({
             userId,
             email: claimDto.email,
@@ -501,6 +509,7 @@ export class AuthController {
             loginDto.password,
             toHeaders(req.headers || {}),
         );
+        await this.authService.rememberLocale(result.user.id, readRequestLocale(req.headers));
         this.activityLogService
             .log({
                 userId: result.user.id,
@@ -625,6 +634,7 @@ export class AuthController {
             updatePasswordDto.newPassword,
             toHeaders(req.headers || {}),
         );
+        await this.authService.notifyPasswordChanged(req.user.userId, trustedClientIp(req));
         return { message: 'Password updated successfully' };
     }
 
@@ -638,7 +648,8 @@ export class AuthController {
     })
     @ApiResponse({ status: 200, description: 'Profile successfully updated' })
     async updateProfile(@Request() req, @Body() updateProfileDto: UpdateProfileDto) {
-        return this.authService.updateUserProfile(req.user.userId, updateProfileDto);
+        const isCallerGone = () => req.socket?.destroyed === true;
+        return this.authService.updateUserProfile(req.user.userId, updateProfileDto, isCallerGone);
     }
 
     @UseGuards(AuthSessionGuard)
@@ -724,8 +735,8 @@ export class AuthController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({ summary: 'Forgot password', description: 'Request a password reset email' })
     @ApiResponse({ status: 200, description: 'Password reset email sent if email exists' })
-    async forgotPassword(@Body() forgotPasswordDto: ForgotPasswordDto) {
-        return this.authService.forgotPassword(forgotPasswordDto);
+    async forgotPassword(@Body() forgotPasswordDto: ForgotPasswordDto, @Request() req?) {
+        return this.authService.forgotPassword(forgotPasswordDto, readRequestLocale(req?.headers));
     }
 
     @Public()
@@ -743,11 +754,12 @@ export class AuthController {
     })
     @ApiResponse({ status: 200, description: 'Password reset successfully' })
     @ApiResponse({ status: 400, description: 'Invalid or expired token' })
-    async resetPassword(@Body() resetPasswordDto: ResetPasswordDto) {
+    async resetPassword(@Body() resetPasswordDto: ResetPasswordDto, @Request() req) {
         const user = await this.authService.getUserByPasswordResetToken(resetPasswordDto.token);
         await this.authProvider.setPassword(user.id, resetPasswordDto.newPassword);
         await this.authService.consumePasswordResetToken(resetPasswordDto.token);
         await this.authProvider.signOutAll(user.id);
+        await this.authService.notifyPasswordChanged(user.id, trustedClientIp(req));
         return { message: 'Password reset successfully' };
     }
 
@@ -813,8 +825,8 @@ export class AuthController {
             'Generates a one-time login link and emails it to the supplied address. Response is identical regardless of whether the email exists.',
     })
     @ApiResponse({ status: 200, description: 'Issuance accepted' })
-    async requestMagicLink(@Body() dto: RequestMagicLinkDto) {
-        return this.authService.requestMagicLink(dto);
+    async requestMagicLink(@Body() dto: RequestMagicLinkDto, @Request() req?) {
+        return this.authService.requestMagicLink(dto, readRequestLocale(req?.headers));
     }
 
     /**
@@ -839,6 +851,7 @@ export class AuthController {
     @ApiResponse({ status: 400, description: 'Invalid or expired token' })
     async redeemMagicLink(@Body() dto: RedeemMagicLinkDto, @Request() req) {
         const user = await this.authService.redeemMagicLink(dto.token);
+        await this.authService.rememberLocale(user.id, readRequestLocale(req.headers));
         const ipAddress = trustedClientIp(req);
         const userAgent =
             typeof req.headers['user-agent'] === 'string'

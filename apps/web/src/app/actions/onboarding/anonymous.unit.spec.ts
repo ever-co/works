@@ -8,10 +8,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/api', () => ({ authAPI: { createAnonymous: mocks.createAnonymous } }));
-vi.mock('@/lib/auth', () => ({
-    getAuthFromCookieOrThrow: mocks.getAuthFromCookie,
-    isNetworkError: (error: unknown) => error instanceof TypeError,
-}));
+vi.mock('@/lib/auth', () => ({ getAuthFromCookie: mocks.getAuthFromCookie }));
 vi.mock('@/lib/auth/cookies', () => ({ setAuthAccessCookie: mocks.setAuthAccessCookie }));
 vi.mock('@/lib/api/server-api', () => ({
     ApiResponseError: class ApiResponseError extends Error {
@@ -27,6 +24,7 @@ vi.mock('@/lib/api/server-api', () => ({
 }));
 
 import { ApiResponseError } from '@/lib/api/server-api';
+import { NoAnswerError } from '@/lib/no-answer-error';
 import { startAnonymousOnboarding } from './anonymous';
 
 beforeEach(() => {
@@ -65,7 +63,7 @@ describe('a start that fails', () => {
             reason: 'error',
         },
         { answer: new ApiResponseError('gateway', 502), reason: 'unreachable' },
-        { answer: new TypeError('fetch failed'), reason: 'unreachable' },
+        { answer: new NoAnswerError('no answer', new TypeError('x')), reason: 'unreachable' },
         { answer: new ApiResponseError('fault', 500), reason: 'error' },
     ])('says $reason', async ({ answer, reason }) => {
         mocks.createAnonymous.mockRejectedValue(answer);
@@ -99,7 +97,7 @@ describe('a session that is already there', () => {
     });
 
     it('is not replaced by a guest while the API gives no answer', async () => {
-        mocks.getAuthFromCookie.mockRejectedValue(new TypeError('fetch failed'));
+        mocks.getAuthFromCookie.mockRejectedValue(new NoAnswerError('no answer', new Error()));
 
         await expect(startAnonymousOnboarding({})).resolves.toEqual({
             success: false,

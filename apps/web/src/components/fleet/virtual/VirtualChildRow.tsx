@@ -59,7 +59,7 @@ export function VirtualChildRow({ node }: { node: FleetNodeView }) {
 
     return (
         <div
-            className="mt-1 ml-6 text-xs text-text-muted dark:text-text-muted-dark"
+            className="mt-1 ms-6 text-xs text-text-muted dark:text-text-muted-dark"
             data-testid="fleet-virtual-row"
         >
             <p>
@@ -98,7 +98,9 @@ export function VirtualChildRow({ node }: { node: FleetNodeView }) {
                 </p>
             ) : null}
             {live.state === 'gone' ? (
-                <p className="mt-1">{t('row.gone', { host: live.hostName ?? '' })}</p>
+                <p className="mt-1">
+                    {t('row.gone', { host: live.hostName ?? t('create.theHost') })}
+                </p>
             ) : null}
             {live.state === 'not-enrolled' ? <p className="mt-1">{t('row.notEnrolled')}</p> : null}
         </div>

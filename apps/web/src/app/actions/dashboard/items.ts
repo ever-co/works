@@ -1,21 +1,33 @@
 'use server';
 
 import { itemsGeneratorAPI, SubmitItemDto, UpdateItemDto } from '@/lib/api';
-import type { Category, Collection, ItemData, Tag } from '@/lib/api';
+import type {
+    BulkItemsAnswer,
+    BulkItemsChange,
+    Category,
+    Collection,
+    ItemData,
+    Tag,
+} from '@/lib/api';
 import { screenshotAPI } from '@/lib/api';
 import { workAPI } from '@/lib/api';
 import { getAuthFromCookie } from '@/lib/auth';
+import { signedOutMessage } from '@/lib/auth/signed-out-message';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '@/lib/constants';
 import { revalidatePath } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { WorkScheduleCadence } from '@/lib/api/enums';
+import { itemAnswerText } from './item-answer-text';
 
 export type LoadItemsForListResult = {
     items: ItemData[];
     categories: Category[];
     tags: Tag[];
     collections: Collection[];
+    /** The repository could not be read, so an empty list here says nothing about the Work. */
+    itemsFailed: boolean;
+    taxonomyFailed: boolean;
 };
 
 // Security: SSRF guard for client-supplied source URLs that the API fetches
@@ -135,12 +147,8 @@ export async function loadItemsForList(workId: string): Promise<LoadItemsForList
     }
 
     const [itemsRes, taxonomyRes] = await Promise.all([
-        workAPI.getItems(workId).catch(() => ({ items: [] as ItemData[] })),
-        workAPI.getCategoriesTags(workId).catch(() => ({
-            categories: [] as Array<string | Category>,
-            tags: [] as Array<string | Tag>,
-            collections: [] as Array<string | Collection>,
-        })),
+        workAPI.getItems(workId).catch(() => null),
+        workAPI.getCategoriesTags(workId).catch(() => null),
     ]);
 
     const normalize = <T extends { id: string; name: string }>(
@@ -149,10 +157,12 @@ export async function loadItemsForList(workId: string): Promise<LoadItemsForList
         raw.map((entry) => (typeof entry === 'string' ? ({ id: entry, name: entry } as T) : entry));
 
     return {
-        items: itemsRes.items ?? [],
-        categories: normalize<Category>(taxonomyRes.categories ?? []),
-        tags: normalize<Tag>(taxonomyRes.tags ?? []),
-        collections: normalize<Collection>(taxonomyRes.collections ?? []),
+        items: itemsRes?.items ?? [],
+        categories: normalize<Category>(taxonomyRes?.categories ?? []),
+        tags: normalize<Tag>(taxonomyRes?.tags ?? []),
+        collections: normalize<Collection>(taxonomyRes?.collections ?? []),
+        itemsFailed: !itemsRes || itemsRes.unavailable === true,
+        taxonomyFailed: !taxonomyRes || taxonomyRes.unavailable === true,
     };
 }
 
@@ -172,10 +182,10 @@ export async function addItem(workId: string, data: SubmitItemDto) {
             revalidatePath(`/works/${workId}`);
         }
 
+        const answerText = await itemAnswerText(response);
         return {
             status: response.status,
-            message:
-                response.message || (response.status === 'success' ? t('success') : t('failed')),
+            message: answerText || (response.status === 'success' ? t('success') : t('failed')),
             item: response.item,
             item_slug: response.item_slug,
             auto_merged: response.auto_merged,
@@ -227,6 +237,37 @@ export async function removeItem(
             status: 'error',
             message: error instanceof Error ? error.message : t('deleteError'),
         };
+    }
+}
+
+function bulkCall(workId: string, change: BulkItemsChange, itemSlugs: string[]) {
+    if (change === 'delete') {
+        return itemsGeneratorAPI.bulkDeleteItems(workId, itemSlugs);
+    }
+    return itemsGeneratorAPI.bulkFeatureItems(workId, itemSlugs, change === 'feature');
+}
+
+/** Change several items together and answer the ones that stayed as they were, with the reason. */
+export async function changeItemsTogether(
+    workId: string,
+    change: BulkItemsChange,
+    itemSlugs: string[],
+): Promise<BulkItemsAnswer> {
+    const user = await getAuthFromCookie();
+    if (!user) {
+        redirect(ROUTES.AUTH_LOGIN);
+    }
+
+    try {
+        const { errors } = await bulkCall(workId, change, itemSlugs);
+        revalidatePath(`/works/${workId}/items`);
+        revalidatePath(`/works/${workId}`);
+        return { failures: errors };
+    } catch (error) {
+        console.error('Bulk item change error:', error);
+        const t = await getTranslations('dashboard.workDetail.items');
+        const refusal = error instanceof Error ? error.message : t('updateError');
+        return { failures: [], refusal };
     }
 }
 
@@ -314,10 +355,11 @@ export async function updateItem(workId: string, data: UpdateItemDto) {
             revalidatePath(`/works/${workId}`);
         }
 
+        const answerText = await itemAnswerText(response);
         return {
             status: response.status,
             message:
-                response.message ||
+                answerText ||
                 (response.status === 'success' ? t('updateSuccess') : t('updateFailed')),
             item: response,
         };
@@ -468,7 +510,7 @@ export async function updateSourceValidationSettings(
 ) {
     const user = await getAuthFromCookie();
     if (!user) {
-        return { status: 'error' as const, message: 'Not authenticated' };
+        return { status: 'error' as const, message: await signedOutMessage() };
     }
 
     try {

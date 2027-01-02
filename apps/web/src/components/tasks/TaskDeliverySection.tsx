@@ -28,6 +28,7 @@ import {
     getTaskDeliveryAction,
     openDeliveryFollowUpAction,
 } from '@/app/actions/tasks';
+import { isTaskPartRefusal } from '@/lib/tasks/task-refusal-text.shared';
 import { AppDeployNowButton } from '@/components/works/detail/deploy/app/AppDeployNowButton';
 import {
     TaskDeliveryChips,
@@ -113,6 +114,8 @@ type Load =
     | { kind: 'loading' }
     /** `retry`: the failure may pass (no answer, a 5xx, 408 or 429) — ask again on the poll. */
     | { kind: 'unavailable'; retry: boolean }
+    /** The reader of the Task is not in the Work the change belongs to. */
+    | { kind: 'refused' }
     | { kind: 'ready'; view: TaskDeliveryView; retryEscalationId: string | null };
 
 /** A failed read worth repeating: the request never got an answer, or the server may recover. */
@@ -120,6 +123,13 @@ export function isTransientDeliveryFailure(statusCode: number | undefined): bool
     return (
         statusCode === undefined || statusCode >= 500 || statusCode === 408 || statusCode === 429
     );
+}
+
+type DeliveryRefusal = { code: string; statusCode?: number };
+
+function failedLoad(refusal: DeliveryRefusal): Load {
+    if (isTaskPartRefusal(refusal.code)) return { kind: 'refused' };
+    return { kind: 'unavailable', retry: isTransientDeliveryFailure(refusal.statusCode) };
 }
 
 /** The section's first answer, read by the Task page on the server. */
@@ -160,12 +170,16 @@ export function TaskDeliverySection({
     taskId,
     workId,
     initial = null,
+    canAct = true,
 }: {
     taskId: string;
     workId: string | null;
     initial?: TaskDeliveryInitial | null;
+    /** The API takes every action of this section from the Task's owner only. */
+    canAct?: boolean;
 }) {
     const t = useTranslations('dashboard.tasksPage.delivery');
+    const tAccess = useTranslations('dashboard.tasksPage.partAccess');
     const tStatus = useTranslations('dashboard.tasksPage.status');
     const chipText = useDeliveryChipText();
     const format = useFormatter();
@@ -209,10 +223,8 @@ export function TaskDeliverySection({
                 });
             } else {
                 // A failed poll keeps the last answer; only a failed FIRST read says so.
-                const retry = isTransientDeliveryFailure(result.statusCode);
-                setLoad((previous) =>
-                    previous.kind === 'ready' ? previous : { kind: 'unavailable', retry },
-                );
+                const failed = failedLoad(result);
+                setLoad((previous) => (previous.kind === 'ready' ? previous : failed));
             }
         } catch {
             // The action itself failed (network, a crashed render): nothing answered.
@@ -344,13 +356,14 @@ export function TaskDeliverySection({
     };
 
     const view = load.kind === 'ready' ? load.view : null;
-    const retryEscalationId =
-        load.kind === 'ready' && state && FAILED_STATES.has(state) ? load.retryEscalationId : null;
-    const closable = Boolean(state && CLOSABLE_STATES.has(state));
+    const actionState = canAct ? state : null;
+    const failed = Boolean(actionState && FAILED_STATES.has(actionState));
+    const retryEscalationId = load.kind === 'ready' && failed ? load.retryEscalationId : null;
+    const closable = Boolean(actionState && CLOSABLE_STATES.has(actionState));
     // While the change's Inbox item is open, Try once more IS the fix-Task offer.
-    const fixable = Boolean(state && FAILED_STATES.has(state) && !retryEscalationId && !fixResult);
+    const fixable = failed && !retryEscalationId && !fixResult;
     const deployNow =
-        view?.state === 'built' && view.canDeployNow === true && view.build && workId
+        actionState === 'built' && view?.canDeployNow === true && view.build && workId
             ? { workId, buildId: view.build.id }
             : null;
     const closeLabel =
@@ -404,6 +417,15 @@ export function TaskDeliverySection({
                     data-testid="task-delivery-unavailable"
                 >
                     {t('unavailable')}
+                </p>
+            )}
+
+            {load.kind === 'refused' && (
+                <p
+                    className="text-xs text-text-muted dark:text-text-muted-dark"
+                    data-testid="task-delivery-refused"
+                >
+                    {tAccess('delivery')}
                 </p>
             )}
 
@@ -592,7 +614,7 @@ export function TaskDeliverySection({
 
             {followUpOpened && (
                 <p
-                    className="mt-3 text-xs text-text-secondary"
+                    className="mt-3 text-xs text-text-secondary dark:text-text-secondary-dark"
                     role="status"
                     data-testid="task-delivery-follow-up-opened"
                 >
@@ -680,7 +702,7 @@ export function TaskDeliverySection({
                 <DialogContent className="max-w-md">
                     <DialogClose onClose={() => (closing ? undefined : setConfirmOpen(false))} />
                     <DialogHeader className="mb-0">
-                        <DialogTitle className="text-base font-semibold text-text dark:text-text-dark pr-6">
+                        <DialogTitle className="text-base font-semibold text-text dark:text-text-dark pe-6">
                             {t('closeConfirm')}
                         </DialogTitle>
                     </DialogHeader>
@@ -720,7 +742,7 @@ export function TaskDeliverySection({
                         onClose={() => (creatingFix ? undefined : setFixConfirmOpen(false))}
                     />
                     <DialogHeader className="mb-0">
-                        <DialogTitle className="text-base font-semibold text-text dark:text-text-dark pr-6">
+                        <DialogTitle className="text-base font-semibold text-text dark:text-text-dark pe-6">
                             {t('createFixTaskConfirm')}
                         </DialogTitle>
                     </DialogHeader>

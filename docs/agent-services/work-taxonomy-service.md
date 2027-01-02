@@ -25,11 +25,11 @@ WorkTaxonomyService
        |
        +-- UserRepository.findById()
        |
-       +-- DataGeneratorService.getCategoriesTags()  <-- read from git
+       +-- DataGeneratorService.getCategoriesTags()  <-- read from git (list endpoints)
        |
-       +-- [in-memory mutation: create/update/delete]
-       |
-       +-- DataGeneratorService.saveCategories/saveTags/saveCollections()  --> write to git
+       +-- DataGeneratorService.changeCategories/changeTags/changeCollections()  --> write to git
+              |
+              +-- [create/update/delete on the list the checkout holds, again after a refused push]
        |
        v
 Response DTO
@@ -55,7 +55,7 @@ Creates a new category. Requires editor access. Enforces unique names (case-inse
 
 **Returns:** `Promise<{ status: string; category: Category }>`
 
-#### `updateCategory(workId, categoryId, dto, userId)`
+#### `updateCategory(workId, categoryId, dto, userId, currentName?)`
 
 Updates an existing category by ID. Requires editor access.
 
@@ -66,7 +66,7 @@ Updates an existing category by ID. Requires editor access.
 
 **Returns:** `Promise<{ status: string; category: Category }>`
 
-#### `deleteCategory(workId, categoryId, userId)`
+#### `deleteCategory(workId, categoryId, userId, currentName?)`
 
 Removes a category by ID. Requires editor access.
 
@@ -96,6 +96,8 @@ Same CRUD pattern as categories. Collections support `name`, `description`, `ico
 
 All taxonomy entities use slugified names as their IDs via `slugifyText(name)`. This ensures IDs are URL-friendly and match item references (items reference categories/tags by slugified ID).
 
+Names without Latin letters can share an ID (`""` or `-`). `update…` and `delete…` take the current name as the optional last argument `currentName` to find the right entry; `findTaxonomyEntry()` in `taxonomy-entry.ts` holds the rule. An ID that only one entry has needs no name.
+
 ### Duplicate Detection
 
 Before creating any entity, the service normalizes the name to lowercase and checks for existing entries with the same normalized name. During updates, it also checks for conflicts while excluding the entity being updated.
@@ -120,12 +122,12 @@ All string inputs are trimmed. Names and descriptions pass through the `sanitize
 
 ## Database Interactions
 
-| Repository / Service   | Method                                          | Purpose                                  |
-| ---------------------- | ----------------------------------------------- | ---------------------------------------- |
-| `WorkOwnershipService` | `ensureAccess`, `ensureCanEdit`                 | Authorization checks                     |
-| `UserRepository`       | `findById`                                      | Load the User entity for git operations  |
-| `DataGeneratorService` | `getCategoriesTags`                             | Read current taxonomy from git data repo |
-| `DataGeneratorService` | `saveCategories`, `saveTags`, `saveCollections` | Write updated taxonomy to git data repo  |
+| Repository / Service   | Method                                                | Purpose                                                                                  |
+| ---------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `WorkOwnershipService` | `ensureAccess`, `ensureCanEdit`                       | Authorization checks                                                                     |
+| `UserRepository`       | `findById`                                            | Load the User entity for git operations                                                  |
+| `DataGeneratorService` | `getCategoriesTags`                                   | Read current taxonomy from git data repo                                                 |
+| `DataGeneratorService` | `changeCategories`, `changeTags`, `changeCollections` | Change one entry on the list the git data repo holds when it is saved, and push the list |
 
 ## Event System
 
@@ -139,6 +141,7 @@ This service does not directly emit events. Changes to taxonomy are persisted th
 | Duplicate name on create          | `BadRequestException`                        | 400         |
 | Duplicate name on update          | `BadRequestException`                        | 400         |
 | Entity not found on update/delete | `NotFoundException`                          | 404         |
+| Several entries share the ID      | `ConflictException`                          | 409         |
 | Insufficient permissions          | `ForbiddenException` (via ownership service) | 403         |
 
 ## Usage Examples

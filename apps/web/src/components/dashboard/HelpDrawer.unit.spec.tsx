@@ -71,6 +71,14 @@ describe('HelpDrawer — the Manual tab (AW-25) beside the existing four', () =>
         );
     });
 
+    it('fits a phone in a language with long tab names', () => {
+        render(<HelpDrawer open onClose={vi.fn()} />);
+        const panel = screen.getByRole('dialog').querySelector('.w-screen');
+
+        expect(panel).toHaveClass('min-w-0');
+        expect(screen.getByRole('tablist')).toHaveClass('overflow-x-auto');
+    });
+
     it('keeps every existing tab rendering its own content', () => {
         render(<HelpDrawer open onClose={vi.fn()} onboarding={onboarding} />);
         fireEvent.click(screen.getByRole('tab', { name: 'dashboard.header.help.tabs.tips' }));
@@ -95,5 +103,39 @@ describe('HelpDrawer — the Manual tab (AW-25) beside the existing four', () =>
 
         fireEvent.click(screen.getByRole('tab', { name: 'dashboard.header.help.tabs.tips' }));
         expect(screen.getByText(label)).toBeInTheDocument();
+    });
+
+    it('brings the setup checklist back from the Manual and from Tips', () => {
+        const onClose = vi.fn();
+        const onShowChecklist = vi.fn();
+        render(<HelpDrawer open onClose={onClose} onShowChecklist={onShowChecklist} />);
+
+        fireEvent.click(screen.getByRole('button', { name: /help\.setUp\.action/ }));
+        expect(onShowChecklist).toHaveBeenCalledTimes(1);
+        expect(onClose).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole('tab', { name: 'dashboard.header.help.tabs.tips' }));
+        expect(screen.getByText('dashboard.header.help.setUp.action')).toBeInTheDocument();
+    });
+
+    it('shows the article asked for from the palette, and otherwise keeps what is open', () => {
+        const drawer = (target: string, articleRequest: number) => (
+            <HelpDrawer
+                open
+                onClose={vi.fn()}
+                initialTarget={target}
+                articleRequest={articleRequest}
+            />
+        );
+        const view = render(drawer('goals', 1));
+        const shown = screen.getByTestId('help-center-panel');
+
+        view.rerender(drawer('goals', 1));
+        expect(screen.getByTestId('help-center-panel')).toBe(shown);
+
+        view.rerender(drawer('missions', 2));
+        const next = screen.getByTestId('help-center-panel');
+        expect(next).not.toBe(shown);
+        expect(next).toHaveAttribute('data-initial-target', 'missions');
     });
 });

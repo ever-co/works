@@ -1,14 +1,20 @@
 'use client';
 
 import { useEffect, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { CircleDollarSign } from 'lucide-react';
+import { FLEET_MAX_DAILY_COST_CEILING_CENTS } from '@ever-works/contracts';
+import { AmountChoice } from '@/components/ui/amount-choice';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { FleetCostCeilingView } from '@/lib/api/fleet';
 import { getFleetCostCeilingAction, setFleetCostCeilingAction } from '@/app/actions/settings/fleet';
 import { centsToUsdInput, formatCeilingCents, usdInputToCents } from './fleet-cost-ceiling.shared';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
+import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * Fleet cost accounting (EW-777) — the account's FLEET-WIDE daily
@@ -29,30 +35,32 @@ import { centsToUsdInput, formatCeilingCents, usdInputToCents } from './fleet-co
  */
 export function FleetCostCeiling() {
     const t = useTranslations('dashboard.settings.fleet.costCeiling');
+    const answerOf = useAnswerOf();
+    const locale = useLocale();
     const [view, setView] = useState<FleetCostCeilingView | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
-    const [draft, setDraft] = useState('');
+    const { draft, changeDraft, readDraft, choices } = useMoneyDraft(usdInputToCents);
     const [isPending, startTransition] = useTransition();
 
     useEffect(() => {
         startTransition(async () => {
-            const result = await getFleetCostCeilingAction();
+            const result = await answerOf(getFleetCostCeilingAction(), { canRepeat: true });
             if (result.success) {
                 setView(result.data);
-                setDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents, locale));
                 setLoadError(null);
             } else {
                 setLoadError(result.error);
             }
         });
-    }, []);
+    }, [answerOf, changeDraft, locale]);
 
     const submit = (cents: number | null) => {
         startTransition(async () => {
-            const result = await setFleetCostCeilingAction(cents);
+            const result = await answerOf(setFleetCostCeilingAction(cents), { canRepeat: true });
             if (result.success) {
                 setView(result.data);
-                setDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents, locale));
                 toast.success(cents === null ? t('cleared') : t('saved'));
             } else {
                 toast.error(result.error);
@@ -61,15 +69,18 @@ export function FleetCostCeiling() {
     };
 
     const handleSave = () => {
-        const cents = usdInputToCents(draft);
-        if (cents === undefined) {
-            toast.error(t('invalid'));
-            return;
-        }
+        const typed = readDraft();
+        if (typed.kind === 'invalid') toast.error(t('invalid'));
+        if (typed.kind === 'empty') submit(null);
+        if (typed.kind === 'amount') submit(typed.cents);
+    };
+
+    const handleChoice = (cents: number) => {
+        changeDraft(centsToUsdInput(cents, locale));
         submit(cents);
     };
 
-    const effective = view ? formatCeilingCents(view.effectiveDailyCeilingCents) : null;
+    const effective = view ? formatCeilingCents(view.effectiveDailyCeilingCents, locale) : null;
     const sourceLabel = view
         ? view.source === 'owner'
             ? t('sourceOwner')
@@ -117,13 +128,14 @@ export function FleetCostCeiling() {
                     </div>
                     <div>
                         <dt className="text-text-muted dark:text-text-muted-dark text-xs">
-                            {t('todaySpend', { day: view.day })}
+                            {t('todaySpend', { day: isolateLeftToRight(view.day) })}
                         </dt>
                         <dd
                             className="text-text dark:text-text-dark"
                             data-testid="fleet-cost-ceiling-today"
                         >
-                            {formatCeilingCents(view.todaySpendCents) ?? '$0.00'}
+                            {formatCeilingCents(view.todaySpendCents, locale) ??
+                                formatCeilingCents(0, locale)}
                         </dd>
                     </div>
                     <div>
@@ -144,22 +156,24 @@ export function FleetCostCeiling() {
                 >
                     {t('inputLabel')}
                 </label>
-                <div className="flex items-center gap-2">
-                    <Input
-                        id="fleet-cost-ceiling-input"
-                        inputMode="decimal"
-                        value={draft}
-                        onChange={(event) => setDraft(event.target.value)}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Enter') {
-                                event.preventDefault();
-                                handleSave();
-                            }
-                        }}
-                        placeholder={t('inputPlaceholder')}
-                        disabled={isPending || !view}
-                        data-testid="fleet-cost-ceiling-input"
-                    />
+                <div className="flex flex-wrap items-center gap-2">
+                    <div className="min-w-0 flex-[1_1_18rem]">
+                        <Input
+                            id="fleet-cost-ceiling-input"
+                            inputMode="decimal"
+                            value={draft}
+                            onChange={(event) => changeDraft(event.target.value)}
+                            onKeyDown={(event) => {
+                                if (event.key === 'Enter') {
+                                    event.preventDefault();
+                                    handleSave();
+                                }
+                            }}
+                            placeholder={t('inputPlaceholder')}
+                            disabled={isPending || !view}
+                            data-testid="fleet-cost-ceiling-input"
+                        />
+                    </div>
                     <Button
                         onClick={handleSave}
                         loading={isPending}
@@ -177,7 +191,22 @@ export function FleetCostCeiling() {
                         {t('clear')}
                     </Button>
                 </div>
-                <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('hint')}</p>
+                <AmountChoice
+                    choices={choices}
+                    currency="usd"
+                    disabled={isPending}
+                    onChoose={handleChoice}
+                />
+                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                    {t('hint', {
+                        max: formatMoneyCents(
+                            FLEET_MAX_DAILY_COST_CEILING_CENTS,
+                            'usd',
+                            locale,
+                            WHOLE_AMOUNT,
+                        ),
+                    })}
+                </p>
             </div>
         </div>
     );

@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { OnEvent } from '@nestjs/event-emitter';
 import { Cron, CronExpression } from '@nestjs/schedule';
@@ -6,6 +6,7 @@ import { CacheEntryRepository, DistributedTaskLockService } from '@ever-works/ag
 import { WorkRepository, WorkGenerationHistoryRepository } from '@ever-works/agent/database';
 import { Work, GenerateStatusType } from '@ever-works/agent/entities';
 import { WorkGenerationCompletedEvent } from '@ever-works/agent/events';
+import { NotificationService } from '@ever-works/agent/notifications';
 import { config } from '@src/config/constants';
 
 @Injectable()
@@ -18,6 +19,7 @@ export class WorkCleanupService {
         private readonly generationHistoryRepository: WorkGenerationHistoryRepository,
         private readonly eventEmitter: EventEmitter2,
         private readonly taskLockService: DistributedTaskLockService,
+        @Optional() private readonly notificationService?: NotificationService,
     ) {}
 
     // Runs every 10 minutes
@@ -27,6 +29,8 @@ export class WorkCleanupService {
             'works:cleanup',
             async () => {
                 try {
+                    await this.undoLostStarts();
+
                     // Milliseconds, not setHours(): the timeout may be fractional (0.5 = 30 min).
                     const staleThreshold = new Date(
                         Date.now() - config.work.staleTimeoutHours() * 3_600_000,
@@ -78,6 +82,17 @@ export class WorkCleanupService {
             });
     }
 
+    /** A start whose server stopped made no run yet: the work goes back to what it said before. */
+    private async undoLostStarts(): Promise<void> {
+        const lostStarts = await this.repository.getLostGenerationStarts();
+        for (const work of lostStarts) {
+            await this.repository.undoLostGenerationStart(work);
+        }
+        if (lostStarts.length > 0) {
+            this.logger.log(`Undid ${lostStarts.length} lost generation start(s)`);
+        }
+    }
+
     private async recoverStuckHistoryRecords(): Promise<void> {
         const stuckRecords = await this.generationHistoryRepository.findOrphanedGenerating();
 
@@ -98,8 +113,9 @@ export class WorkCleanupService {
 
     private async handleStalledWork(work: Work) {
         const promises = [this.repository.recordGenerationFinishTime(work.id, new Date())];
+        const isStillGenerating = work.generateStatus.status === GenerateStatusType.GENERATING;
 
-        if (work.generateStatus.status === GenerateStatusType.GENERATING) {
+        if (isStillGenerating) {
             promises.push(
                 this.repository.updateGenerateStatus(work.id, {
                     status: GenerateStatusType.ERROR,
@@ -117,6 +133,23 @@ export class WorkCleanupService {
                 WorkGenerationCompletedEvent.EVENT_NAME,
                 new WorkGenerationCompletedEvent(updatedWork),
             );
+        }
+
+        if (updatedWork && isStillGenerating) {
+            await this.tellOwner(updatedWork);
+        }
+    }
+
+    /** One Work that cannot be told about must not keep the others from being closed. */
+    private async tellOwner(work: Work): Promise<void> {
+        try {
+            await this.notificationService?.notifyGenerationFailed({
+                userId: work.userId,
+                workId: work.id,
+                workName: work.name,
+            });
+        } catch (error) {
+            this.logger.warn(`Failed to tell the owner of the stalled work ${work.id}: ${error}`);
         }
     }
 }

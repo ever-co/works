@@ -845,7 +845,7 @@ export class StandardPipelinePlugin implements IPipelinePlugin<BuiltInStepId>, I
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			systemPlugin: true,
 			autoEnable: true,
@@ -872,7 +872,8 @@ export class StandardPipelinePlugin implements IPipelinePlugin<BuiltInStepId>, I
 				'- **Checkpoint resume** — progress is saved after each step and can be resumed on failure',
 				'- **Step-level progress** — reports current step name, index, and percentage to the UI in real time',
 				'- **Extensible** — pipeline-modifier plugins can inject, replace, or disable individual steps',
-				'- **Provider-agnostic** — works with any AI, search, screenshot, or content-extractor plugin'
+				'- **Provider-agnostic** — works with any AI, search, screenshot, or content-extractor plugin',
+				'- **Reads the documents of the Work**: attached files and Knowledge Base documents shape the subject, the search queries and the AI-first items, and the items they list become items of the Work'
 			].join('\n'),
 			icon: {
 				type: 'svg',

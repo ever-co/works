@@ -1,7 +1,9 @@
 'use client';
 
+import { useLocale, useTranslations } from 'next-intl';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { formatCents, type UsageSummaryGroupRow } from '@/lib/api/credits.shared';
+import type { UsageSummaryGroupRow } from '@/lib/api/credits.shared';
+import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
 
 interface UsageByDayChartProps {
     rows: UsageSummaryGroupRow[];
@@ -14,6 +16,8 @@ interface UsageByDayChartProps {
  * ResponsiveContainer + cents→$ tick formatter + dark tooltip).
  */
 export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
+    const t = useTranslations('dashboard.budgets');
+    const locale = useLocale();
     const chartData = rows.map((row) => ({
         day: row.label.slice(5), // YYYY-MM-DD → MM-DD
         costCents: row.costCents,
@@ -33,7 +37,7 @@ export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
     return (
         <div className="h-48 w-full" data-testid="usage-by-day-chart">
             <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 0, right: 0, left: -10, bottom: 0 }}>
+                <BarChart data={chartData} margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
                     <XAxis
                         dataKey="day"
                         tick={{ fontSize: 10 }}
@@ -43,13 +47,15 @@ export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
                     />
                     <YAxis
                         tick={{ fontSize: 10 }}
-                        width={36}
+                        width="auto"
                         axisLine={false}
                         tickLine={false}
-                        tickFormatter={(v: number) => `$${(v / 100).toFixed(0)}`}
+                        tickFormatter={(cents: number) =>
+                            formatMoneyCents(cents, 'usd', locale, WHOLE_AMOUNT)
+                        }
                     />
                     <Tooltip
-                        formatter={(value) => formatCents(Number(value))}
+                        formatter={(value) => formatMoneyCents(Number(value), 'usd', locale)}
                         contentStyle={{
                             background: 'rgba(15, 23, 42, 0.9)',
                             border: '1px solid rgba(148, 163, 184, 0.2)',
@@ -59,7 +65,12 @@ export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
                         labelStyle={{ color: '#cbd5e1' }}
                         itemStyle={{ color: '#f1f5f9' }}
                     />
-                    <Bar dataKey="costCents" fill="#3b82f6" radius={[2, 2, 0, 0]} />
+                    <Bar
+                        dataKey="costCents"
+                        name={t('spend')}
+                        fill="#3b82f6"
+                        radius={[2, 2, 0, 0]}
+                    />
                 </BarChart>
             </ResponsiveContainer>
         </div>

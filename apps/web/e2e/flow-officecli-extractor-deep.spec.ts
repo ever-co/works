@@ -99,7 +99,7 @@ test.describe('OfficeCLI extractor — registration & metadata', () => {
         expect(p.distribution).toBe('registry');
         expect(p.configurationMode).toBe('hybrid');
         expect(p.state).toBe('loaded');
-        expect(p.license).toBe('AGPL-3.0');
+        expect(p.license).toBe('Apache-2.0');
         expect(p.author).toMatchObject({ name: 'Ever Works Team' });
     });
 

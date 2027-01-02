@@ -6,6 +6,7 @@ import {
     chatComposer,
     chatSendButton,
     isAiProviderConfigured,
+    isChatAnswer,
 } from './helpers/chat';
 import { isSessionCookieName } from './helpers/auth';
 
@@ -106,11 +107,11 @@ async function authCookieToken(page: Page): Promise<string | null> {
 }
 
 function userBubble(page: Page, text: string) {
-    return page.locator('div.justify-end').filter({ hasText: text }).first();
+    return page.locator('[data-message-role="user"]').filter({ hasText: text }).first();
 }
 
 function lastAssistantBubble(page: Page) {
-    return page.locator('div.justify-start').last();
+    return page.locator('[data-message-role="assistant"]').last();
 }
 
 async function listConversations(
@@ -336,7 +337,7 @@ test.describe('AI Chat — SSE streaming events (web tier + API tier)', () => {
             const prompt = `e2e stop ${Date.now().toString(36)} — write a long detailed multi-paragraph essay about software testing`;
 
             const respPromise = page
-                .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
+                .waitForResponse(isChatAnswer, { timeout: 60_000 })
                 .catch(() => null);
 
             // DEV hydration race under workers=4: ChatInput tracks the value via an
@@ -345,7 +346,7 @@ test.describe('AI Chat — SSE streaming events (web tier + API tier)', () => {
             // so the send becomes a silent no-op and no bubble renders. Drive the value
             // through the native setter + dispatched 'input' (so React registers it),
             // confirm the textarea holds it, then submit — retried until the strict
-            // justify-end user bubble actually appears.
+            // user bubble actually appears.
             await expect(async () => {
                 await composer.click();
                 await composer.evaluate((el, val) => {
@@ -527,7 +528,7 @@ test.describe('AI Chat — SSE streaming events (web tier + API tier)', () => {
             const prompt = `persist after stream ${stamp} reply with PONG`;
 
             const respPromise = page
-                .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
+                .waitForResponse(isChatAnswer, { timeout: 60_000 })
                 .catch(() => null);
 
             // DEV hydration race under workers=4: ChatInput tracks the value via an
@@ -536,7 +537,7 @@ test.describe('AI Chat — SSE streaming events (web tier + API tier)', () => {
             // so the send becomes a silent no-op and no bubble renders. Drive the value
             // through the native setter + dispatched 'input' (so React registers it),
             // confirm the textarea holds it, then submit — retried until the strict
-            // justify-end user bubble actually appears.
+            // user bubble actually appears.
             await expect(async () => {
                 await composer.click();
                 await composer.evaluate((el, val) => {

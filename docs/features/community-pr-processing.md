@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Community PR Processing
 
-Community PR Processing automates the handling of pull requests submitted by external contributors to a work's GitHub repository. When someone opens a PR that adds new tools, resources, or listings, the platform uses AI to extract structured items from the PR diff and commits them directly to the data repository — no manual review needed.
+Community PR Processing automates the handling of pull requests submitted by external contributors to a work's GitHub repository. When someone opens a PR that adds new tools, resources, or listings, the platform uses AI to extract structured items from the PR diff and commits them directly to the data repository, with no manual review, once auto-apply is switched on (see [Prerequisites](#prerequisites)).
 
 :::tip When to use this
 Enable Community PR Processing on works that accept public contributions. Contributors open PRs against the main (Markdown) repository, and the platform takes care of parsing, categorizing, and storing the new items automatically.
@@ -21,16 +21,18 @@ Before enabling Community PR Processing, make sure the following are in place:
 2. **Main repository linked** — The work must have a connected GitHub main repository.
 3. **Data repository linked** — The work must have a connected GitHub data repository where items are stored.
 4. **AI provider active** — At least one AI provider plugin must be enabled for item extraction (see [AI & Generation](/ai-agents)).
+5. **Auto-apply switched on**: the API must run with `COMMUNITY_PR_AUTO_APPLY=true`. While it is off (the default), open PRs are left untouched for a maintainer.
+6. **Optional, trusted authors only**: set `COMMUNITY_PR_VERIFIED_ORGS` to a comma-separated list of GitHub organization logins (for example `my-org,my-other-org`). Only PRs whose author is a member of one of those organizations are then applied; the others are left untouched for a maintainer. While it is unset, a PR from any author is applied.
 
 ## How It Works
 
-1. **Discovery** — The system queries GitHub for open PRs on the work's main repository. PRs that have already been processed are skipped (tracked internally by PR number).
+1. **Discovery** — The system queries GitHub for open PRs on the work's main repository. PRs that have already been processed are skipped unless they were updated since (tracked by PR number and last update time).
 2. **Analysis** — For each new PR, file diffs are fetched and combined with the work's context (name, description, existing categories) and the PR's title and body.
 3. **AI Extraction** — The combined context is sent to the configured AI provider, which returns structured item data: name, description, source URL, category, and tags.
 4. **Data Sync** — Extracted items are written to the data repository, committed with a message linking back to the original PR, and pushed.
 5. **Feedback** — A comment is posted on the PR listing the items that were added. If auto-close is enabled, the PR is closed automatically.
 
-Processing runs **automatically every hour** for all works that have the feature enabled. You can also trigger it manually via the API.
+Processing runs **automatically every hour** for all works that have the feature enabled. You can also start it yourself with **Check now** in the Work's settings, or via the API.
 
 ## Configuration
 
@@ -41,7 +43,33 @@ Community PR Processing is configured per-work through the Settings page or the 
 | `communityPrEnabled`   | boolean | `false` | Master switch — enables automatic PR processing   |
 | `communityPrAutoClose` | boolean | `true`  | Automatically close PRs after items are extracted |
 
+### Is it working?
+
+Under the switches, the Settings page shows the repository that is watched, when it was last checked, how many items were added so far, and what stopped the last check, for example a Git account that is no longer connected. **Check now** looks at the open PRs at once and then shows the new state. It is offered to people who may edit the Work.
+
+While auto-apply is off, the page says so and does not offer **Check now**, because a check then adds nothing.
+
 ## API
+
+### Read the State
+
+| Method | Endpoint                              | Auth |
+| ------ | ------------------------------------- | ---- |
+| `GET`  | `/api/works/:id/community-prs/status` | Yes  |
+
+**Response** (`200 OK`):
+
+```json
+{
+	"repository": "acme/tools",
+	"lastCheckedAt": "2026-05-08T12:00:00.000Z",
+	"totalItemsAdded": 12,
+	"problem": null,
+	"isApplyingOn": true
+}
+```
+
+`problem` is `null` or `{ "reason", "message" }`. The reason is `git_connection`, `repository_access`, `ai_credits`, `ai_provider` or `unknown`; only `unknown` carries the text of the error. Everyone who can open the Work can read this state.
 
 ### Manually Trigger Processing
 
@@ -49,7 +77,7 @@ Process all unhandled community PRs for a work on demand.
 
 | Method | Endpoint                               | Auth |
 | ------ | -------------------------------------- | ---- |
-| `POST` | `/api/works/:id/process-community-prs` | JWT  |
+| `POST` | `/api/works/:id/process-community-prs` | Yes  |
 
 **Path parameters:**
 
@@ -101,14 +129,14 @@ Contributors open a pull request against the work's main GitHub repository. The 
 
 > Thank you for your contribution! The following items have been added to the work:
 >
-> - **Acme Tool** — A modern build system for JavaScript projects
-> - **WidgetKit** — Open-source UI component library
+> - Acme Tool
+> - WidgetKit
 >
 > The data repository has been updated automatically.
 
 **No items found:**
 
-> Thank you for your pull request! After analyzing the changes, no new work items could be extracted. This may happen if the PR contains formatting changes, documentation updates, or content that doesn't match the work's scope.
+No comment is posted, and the PR is left open.
 
 ## Related
 

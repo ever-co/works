@@ -242,6 +242,27 @@ describe('UsageStatisticsSettings', () => {
         expect(toastSuccess).toHaveBeenCalledWith('toggle.turnedOff');
     });
 
+    it('shows the switch as saved when the status cannot be read again', async () => {
+        actions.setInstanceStatsEnabledAction.mockResolvedValue({
+            success: true,
+            data: { enabled: false },
+        });
+        actions.getInstanceStatsStatusAction.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(
+            <UsageStatisticsSettings
+                state="loaded"
+                initialStatus={operator()}
+                initialLast={null}
+            />,
+        );
+        const toggle = screen.getByTestId('usage-statistics-toggle');
+        expect(toggle.getAttribute('aria-checked')).toBe('true');
+
+        await userEvent.click(toggle);
+
+        await waitFor(() => expect(toggle.getAttribute('aria-checked')).toBe('false'));
+    });
+
     it('disables Send now while statistics are switched off', () => {
         render(
             <UsageStatisticsSettings

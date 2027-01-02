@@ -1,9 +1,15 @@
-import { requireOrdinaryChat } from './ordinary-chat.guard';
-import { Injectable, Logger } from '@nestjs/common';
+import {
+    DisplayOnlyContextException,
+    ordinaryChatError,
+    requireOrdinaryChat,
+} from './ordinary-chat.guard';
+import { HttpStatus, Injectable, Logger } from '@nestjs/common';
+import { budgetRefusal, type WorkBudgetReader } from './budget-refusal';
 import { config } from '@ever-works/agent/config';
 import { DemoError } from '@ever-works/agent/demo';
 import { AiFacadeService, type FacadeOptions } from '@ever-works/agent/facades';
-import { WorkRepository } from '@ever-works/agent/database';
+import { WorkMemberRepository, WorkRepository } from '@ever-works/agent/database';
+import { WorkMemberRole } from '@ever-works/agent/entities';
 import {
     KbMentionResolverService,
     formatKbContext,
@@ -103,6 +109,7 @@ export class OpenAiCompatService {
         private readonly aiFacade: AiFacadeService,
         private readonly workRepository: WorkRepository,
         private readonly kbMentionResolver: KbMentionResolverService,
+        private readonly workMembers: WorkMemberRepository,
     ) {}
 
     /**
@@ -121,9 +128,14 @@ export class OpenAiCompatService {
                 ? baseOptions
                 : await this.injectKbContext(baseOptions, resolved);
 
-        const response = await this.aiFacade.createChatCompletion(options, resolved);
-
-        return this.mapToOpenAiResponse(response);
+        try {
+            const response = await this.aiFacade.createChatCompletion(options, resolved);
+            requireOrdinaryChat(response);
+            return this.mapToOpenAiResponse(response);
+        } catch (error) {
+            // Direct consumers such as the chat bridge bypass the HTTP error mapping.
+            throw ordinaryChatError(error);
+        }
     }
 
     /**
@@ -149,12 +161,14 @@ export class OpenAiCompatService {
             );
 
             for await (const chunk of stream) {
+                requireOrdinaryChat(chunk);
                 const sseChunk = this.mapToOpenAiStreamChunk(chunk);
                 res.write(`data: ${JSON.stringify(sseChunk)}\n\n`);
             }
 
             res.write('data: [DONE]\n\n');
-        } catch (error) {
+        } catch (cause) {
+            const error = ordinaryChatError(cause);
             if (isDemoRefusal(error)) {
                 if (!res.headersSent) {
                     // Nothing is written yet: the filter answers with the status and `code`.
@@ -171,6 +185,16 @@ export class OpenAiCompatService {
                         error: { message: error.message, type: 'demo_error', code: error.code },
                     })}\n\n`,
                 );
+                return;
+            }
+
+            const refusal = await budgetRefusal(error, (id) =>
+                this.workBudgetReader(id, resolved.userId),
+            );
+            if (refusal && !res.headersSent) {
+                res.status(HttpStatus.PAYMENT_REQUIRED);
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify({ error: refusal }));
                 return;
             }
 
@@ -192,12 +216,33 @@ export class OpenAiCompatService {
                 return;
             }
 
-            res.destroy(error instanceof Error ? error : new Error(message));
+            if (error instanceof DisplayOnlyContextException) res.destroy();
+            else res.destroy(error instanceof Error ? error : new Error(message));
         } finally {
             // A refusal left for the filter leaves the response to it, unended.
             if (!demoRefusal && !res.destroyed && !res.writableEnded) {
                 res.end();
             }
+        }
+    }
+
+    /**
+     * Who reads and who raises the caps of a Work, as on its page Budgets &
+     * Usage: its members read, its owner and managers raise. `null` for
+     * everybody else, and when it can't be found out.
+     */
+    async workBudgetReader(workId: string, userId: string): Promise<WorkBudgetReader | null> {
+        try {
+            const work = await this.workRepository.findById(workId);
+            if (!work) return null;
+            const isOwner = work.userId === userId;
+            if (!isOwner && !(await this.workMembers.isMember(workId, userId))) return null;
+            const canRaiseCap =
+                isOwner || (await this.workMembers.hasRole(workId, userId, WorkMemberRole.MANAGER));
+            return { workName: work.name, canRaiseCap };
+        } catch (error) {
+            this.logger.warn(`Could not read who may see the caps of Work ${workId}: ${error}`);
+            return null;
         }
     }
 
@@ -449,6 +494,7 @@ export class OpenAiCompatService {
             if (mentions.length === 0) return options;
 
             const resolved = await this.kbMentionResolver.resolveMentions(workId, userId, mentions);
+            requireOrdinaryChat(resolved);
             const docs: KbDocumentBodyDto[] = resolved
                 .map((r) => r.document)
                 .filter((d): d is KbDocumentBodyDto => d !== null);
@@ -474,12 +520,14 @@ export class OpenAiCompatService {
                 ...options,
                 messages: [kbSystemMessage, ...options.messages],
             };
-        } catch (err) {
+        } catch (cause) {
+            const error = ordinaryChatError(cause);
+            if (error instanceof DisplayOnlyContextException) throw error;
             // Any unexpected failure → log + carry on with the
             // unmodified options. The user's conversation continues;
             // the LLM just doesn't get the extra KB grounding.
             this.logger.warn(
-                `KB context injection failed for work=${workId}: ${(err as Error).message}. Continuing without injected KB.`,
+                `KB context injection failed for work=${workId}: ${(error as Error).message}. Continuing without injected KB.`,
             );
             return options;
         }

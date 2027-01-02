@@ -4,6 +4,7 @@ import {
     type FleetNodeJobHistoryEntry,
     type FleetNodeView,
 } from '@ever-works/contracts';
+import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 
 /**
  * Node drawer — job-history presentation rules, as pure functions.
@@ -90,15 +91,20 @@ export function fleetJobDurationMs(job: FleetJobView, now: number = Date.now()):
  * worse than "1h 34m". Null for an unknown span so the caller renders a
  * dash rather than "0ms", which would read as "finished instantly".
  */
-export function formatFleetJobDuration(ms: number | null | undefined): string | null {
+export function formatFleetJobDuration(
+    ms: number | null | undefined,
+    unitText: DurationUnitText,
+): string | null {
     if (ms == null || !Number.isFinite(ms) || ms < 0) return null;
-    if (ms < 1000) return `${Math.round(ms)}ms`;
+    if (ms < 1000) return unitText(ms, 'millisecond');
     const totalSeconds = Math.round(ms / 1000);
-    if (totalSeconds < 60) return `${totalSeconds}s`;
+    if (totalSeconds < 60) return unitText(totalSeconds, 'second');
     const totalMinutes = Math.floor(totalSeconds / 60);
-    if (totalMinutes < 60) return `${totalMinutes}m ${totalSeconds % 60}s`;
+    if (totalMinutes < 60) {
+        return `${unitText(totalMinutes, 'minute')} ${unitText(totalSeconds % 60, 'second')}`;
+    }
     const hours = Math.floor(totalMinutes / 60);
-    return `${hours}h ${totalMinutes % 60}m`;
+    return `${unitText(hours, 'hour')} ${unitText(totalMinutes % 60, 'minute')}`;
 }
 
 /**

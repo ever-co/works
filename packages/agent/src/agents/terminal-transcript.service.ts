@@ -17,6 +17,7 @@ import {
     RETENTION_FOREVER,
     RETENTION_NONE,
 } from '../subscriptions/credits/entitlements.service';
+import { withoutNulCharacters } from '../utils/sanitize.util';
 import { redactTerminalText } from './terminal-transcript-redaction';
 
 /** One replayable transcript chunk as returned to a client. */
@@ -80,6 +81,20 @@ type RetentionSlot = { days: number; expiresAt: number };
  * worker transport flushes a batch roughly every 150ms and the tier
  * cannot meaningfully change mid-session.
  */
+/**
+ * A chunk's text as it is stored: redacted and cut to the cap. Terminal output
+ * can carry a NUL character, which PostgreSQL refuses in a text column (one
+ * would lose the whole batch). It is dropped before the redaction, so a secret
+ * it splits is still found.
+ */
+function storableChunkText(output: string, maxChars: number): string {
+    const { text } = redactTerminalText(withoutNulCharacters(output));
+    if (text.length > maxChars) {
+        return text.slice(0, maxChars);
+    }
+    return text;
+}
+
 @Injectable()
 export class TerminalTranscriptService {
     private readonly logger = new Logger(TerminalTranscriptService.name);
@@ -148,12 +163,11 @@ export class TerminalTranscriptService {
                 if (decoded === null) {
                     continue;
                 }
-                const { text } = redactTerminalText(decoded.text);
                 writes.push({
                     runId,
                     seq: frame.seq,
                     direction: 'out',
-                    text: text.length > maxChars ? text.slice(0, maxChars) : text,
+                    text: storableChunkText(decoded.text, maxChars),
                     byteLength: decoded.byteLength,
                 });
             }
@@ -403,12 +417,11 @@ export class TerminalTranscriptService {
                     frame.data.byteOffset,
                     frame.data.byteLength,
                 ).toString('utf-8');
-                const { text } = redactTerminalText(decoded);
                 writes.push({
                     fleetSessionId,
                     seq: frame.seq,
                     direction: 'out' as const,
-                    text: text.length > maxChars ? text.slice(0, maxChars) : text,
+                    text: storableChunkText(decoded, maxChars),
                     byteLength: frame.data.byteLength,
                 });
             }

@@ -6,6 +6,7 @@ import { AlertTriangle } from 'lucide-react';
 import type { NotificationMatrixDto } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { loadNotificationMatrix } from '@/app/actions/notification-preferences';
 import { NotificationMatrix } from './notifications/NotificationMatrix';
 
@@ -22,6 +23,7 @@ interface Props {
  */
 export function NotificationPreferencesSettings({ initialMatrix }: Props) {
     const t = useTranslations('notifications-v2.preferences');
+    const answerOf = useAnswerOf();
     const [matrix, setMatrix] = useState<NotificationMatrixDto | null>(initialMatrix);
     const [pending, startTransition] = useTransition();
 
@@ -43,7 +45,9 @@ export function NotificationPreferencesSettings({ initialMatrix }: Props) {
                         className="font-medium underline disabled:opacity-50"
                         onClick={() =>
                             startTransition(async () => {
-                                const result = await loadNotificationMatrix();
+                                const result = await answerOf(loadNotificationMatrix(), {
+                                    canRepeat: true,
+                                });
                                 if (result.success && result.data) setMatrix(result.data);
                             })
                         }

@@ -398,9 +398,8 @@ test.describe('Org Memory UI — seeded documents & facets', () => {
         await gotoOrgMemory(page);
         const row = page.getByTestId(`memory-doc-${brandDoc.id}`);
         await expect(row).toBeVisible({ timeout: 15_000 });
-        // Class chip carries the exact class text (rendered lowercase in the
-        // DOM, uppercased via CSS) — distinct from the title's "Brand".
-        await expect(row.getByText('brand', { exact: true }).first()).toBeVisible();
+        // The class chip is the only element that reads "Brand" and nothing else.
+        await expect(row.getByText('Brand', { exact: true })).toBeVisible();
         // Row links to the Work KB, labelled by the resolved workName.
         const workLink = row.locator('a[href*="/kb"]');
         await expect(workLink).toHaveCount(1);

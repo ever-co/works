@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import {
     Boxes,
@@ -25,9 +25,13 @@ import { ROUTES } from '@/lib/constants';
 // 'use client' module takes a VALUE from one. Types are erased, so these
 // three imports are safe; the runtime calls all go through the Server
 // Actions imported below.
-import type { Agent, AgentPermissions } from '@/lib/api/agents';
+import type { Agent } from '@/lib/api/agents';
 import type { AgentMcpServerState } from '@/lib/api/mcp-connections';
 import type { AgentRepoDto } from '@/lib/api/repo-connections';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { agentToolRowId } from '@/lib/skill-readiness';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { listAgentSkillsAction, updateAgentAction } from '@/app/actions/agents';
 import {
     clearAgentMcpBindingAction,
@@ -45,6 +49,7 @@ import type { AgentFleetData } from './agent-fleet.shared';
 import { AgentFleetToolsSection } from './AgentFleetToolsSection';
 import type { AgentFleetToolsData } from './agent-fleet-tools.shared';
 import { AgentAccessLevelsSection } from './AgentAccessLevelsSection';
+import { AGENT_PERMISSION_KEYS } from './agent-permissions.shared';
 import type { AgentAccessLevelRow } from './agent-access-levels.shared';
 import {
     bindSkillToAgentAction,
@@ -152,18 +157,6 @@ interface Props {
     fleetTools?: AgentFleetToolsData;
 }
 
-/** Same labels the Settings tab uses for the 8 flags. */
-const permissionLabels: Array<{ key: keyof AgentPermissions; label: string }> = [
-    { key: 'canCreateAgents', label: 'Create agents' },
-    { key: 'canAssignTasks', label: 'Assign tasks' },
-    { key: 'canEditSkills', label: 'Edit skills' },
-    { key: 'canEditAgentFiles', label: 'Edit instructions' },
-    { key: 'canSpend', label: 'Spend budget' },
-    { key: 'canCommitToRepo', label: 'Commit to repo' },
-    { key: 'canOpenPullRequests', label: 'Open pull requests' },
-    { key: 'canCallExternalTools', label: 'Call external tools' },
-];
-
 const INIT_SCRIPT_MAX_BYTES = 16 * 1024;
 
 function byteLength(value: string): number {
@@ -187,6 +180,15 @@ export function AgentCapabilitiesClient({
     fleetTools = null,
 }: Props) {
     const t = useTranslations('dashboard.agentsPage.capabilities');
+    const tPermissions = useTranslations('dashboard.agentsPage.permissions');
+    const tSkills = useTranslations('dashboard.agentsPage.skillBindings');
+    const tSettings = useTranslations('dashboard.agentsPage.settings.toast');
+    const answerOf = useAnswerOf();
+    const locale = useLocale();
+    const oneDecimal = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+    });
     const router = useRouter();
     const [caps, setCaps] = useState(initialCapabilities);
     const [boundSkills, setBoundSkills] = useState(initialBoundSkills);
@@ -246,7 +248,7 @@ export function AgentCapabilitiesClient({
                     setCaps(await setAgentToolGrantAction(agent.id, grant));
                     refreshAccessLevels();
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusyTool(null);
                 }
@@ -264,7 +266,7 @@ export function AgentCapabilitiesClient({
                     setCaps(await resetAgentToolGrantAction(agent.id, row.id));
                     refreshAccessLevels();
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusyTool(null);
                 }
@@ -297,6 +299,15 @@ export function AgentCapabilitiesClient({
         return [...installable, ...fromCatalog];
     }, [agentBindings, installedSkills, catalogSkills, t]);
 
+    /** Reads a list again after a saved change: when that fails, the change itself did not. */
+    const readAgain = async (read: () => Promise<void>) => {
+        try {
+            await read();
+        } catch {
+            toast.error(t('savedNotShown'));
+        }
+    };
+
     const refreshSkills = async () => {
         const next = await listAgentSkillsAction(agent.id);
         setBoundSkills(next.data);
@@ -314,10 +325,10 @@ export function AgentCapabilitiesClient({
                     } else if (value.startsWith('skill:')) {
                         await bindSkillToAgentAction(agent.id, value.slice('skill:'.length));
                     }
-                    await refreshSkills();
+                    await readAgain(refreshSkills);
                     setSkillPick('');
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusySkill(null);
                 }
@@ -332,9 +343,9 @@ export function AgentCapabilitiesClient({
             void (async () => {
                 try {
                     await unbindSkillFromAgentAction(agent.id, bindingId);
-                    await refreshSkills();
+                    await readAgain(refreshSkills);
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusySkill(null);
                 }
@@ -346,6 +357,11 @@ export function AgentCapabilitiesClient({
 
     const [mcpRows, setMcpRows] = useState(initialMcpServers);
     const [busyMcp, setBusyMcp] = useState<string | null>(null);
+
+    const refreshMcp = async () => {
+        const next = await listAgentMcpServersAction(agent.id);
+        setMcpRows(next.data);
+    };
 
     /**
      * Every MCP mutation re-reads the list instead of patching the row
@@ -361,10 +377,9 @@ export function AgentCapabilitiesClient({
             void (async () => {
                 try {
                     await fn();
-                    const next = await listAgentMcpServersAction(agent.id);
-                    setMcpRows(next.data);
+                    await readAgain(refreshMcp);
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusyMcp(null);
                 }
@@ -384,8 +399,12 @@ export function AgentCapabilitiesClient({
             void (async () => {
                 try {
                     const result = next
-                        ? await setAgentRepoAttachment(agent.id, repo.id, true)
-                        : await removeAgentRepoAttachment(agent.id, repo.id);
+                        ? await answerOf(setAgentRepoAttachment(agent.id, repo.id, true), {
+                              canRepeat: true,
+                          })
+                        : await answerOf(removeAgentRepoAttachment(agent.id, repo.id), {
+                              canRepeat: true,
+                          });
                     if (!result.success) {
                         toast.error(result.error || t('repositories.toggleError'));
                         return;
@@ -429,7 +448,7 @@ export function AgentCapabilitiesClient({
                     toast.success(t('environment.saved'));
                 } catch (err) {
                     setEnvironmentId(previous);
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setSavingEnvironment(false);
                 }
@@ -452,11 +471,13 @@ export function AgentCapabilitiesClient({
             void (async () => {
                 try {
                     const trimmedEmpty = script.trim().length === 0;
-                    const result = await updateAgentInitScriptAction(
-                        agent.id,
-                        trimmedEmpty ? null : script,
+                    const result = await answerOf(
+                        updateAgentInitScriptAction(agent.id, trimmedEmpty ? null : script),
+                        { canRepeat: true },
                     );
-                    if (result.ok) {
+                    if (isLostAnswer(result)) {
+                        toast.error(result.error);
+                    } else if (result.ok) {
                         const persisted = result.agent.initScript ?? '';
                         setSavedScript(persisted);
                         setScript(persisted);
@@ -521,7 +542,8 @@ export function AgentCapabilitiesClient({
                                 return (
                                     <article
                                         key={tool.name}
-                                        className="p-4 flex items-center gap-4"
+                                        id={agentToolRowId(tool.name)}
+                                        className="p-4 flex items-center gap-4 scroll-mt-6"
                                         data-testid={`capabilities-tool-${tool.name}`}
                                     >
                                         <div className="min-w-0 flex-1">
@@ -532,7 +554,9 @@ export function AgentCapabilitiesClient({
                                                 {state.kind === 'upstream-denied' && (
                                                     <span className="inline-flex items-center rounded-full bg-danger/10 text-danger px-2 py-0.5 text-[11px]">
                                                         {t('tools.inheritedDeny', {
-                                                            scope: state.scope,
+                                                            scope: t(
+                                                                `accessLevels.scopes.${state.scope}`,
+                                                            ),
                                                         })}
                                                     </span>
                                                 )}
@@ -552,7 +576,10 @@ export function AgentCapabilitiesClient({
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-2">
+                                            <p
+                                                dir="auto"
+                                                className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-2"
+                                            >
                                                 {tool.description}
                                             </p>
                                         </div>
@@ -620,12 +647,12 @@ export function AgentCapabilitiesClient({
                     </Link>
                 </div>
                 <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-1">
-                    {permissionLabels.map(({ key, label }) => (
+                    {AGENT_PERMISSION_KEYS.map((key) => (
                         <Switch
                             key={key}
                             checked={Boolean(caps.permissions[key])}
                             disabled
-                            label={label}
+                            label={tPermissions(key)}
                             data-testid={`capabilities-permission-${key}`}
                         />
                     ))}
@@ -669,14 +696,17 @@ export function AgentCapabilitiesClient({
                             data-testid={`capabilities-skill-${row.skill.slug}`}
                         >
                             <div className="min-w-0 flex-1">
-                                <div className="text-sm text-text dark:text-text-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="text-sm text-text dark:text-text-dark truncate"
+                                >
                                     {row.skill.title}{' '}
                                     <span className="text-text-muted dark:text-text-muted-dark text-xs font-mono">
                                         {row.skill.slug} · v{row.skill.version}
                                     </span>
                                 </div>
                                 <div className="mt-0.5 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                    priority {row.priority}
+                                    {tSkills('priority', { priority: row.priority })}
                                 </div>
                             </div>
                             <Switch
@@ -695,14 +725,17 @@ export function AgentCapabilitiesClient({
                             data-testid={`capabilities-skill-inherited-${row.skill.slug}`}
                         >
                             <div className="min-w-0 flex-1">
-                                <div className="text-sm text-text dark:text-text-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="text-sm text-text dark:text-text-dark truncate"
+                                >
                                     {row.skill.title}{' '}
                                     <span className="text-text-muted dark:text-text-muted-dark text-xs font-mono">
                                         {row.skill.slug} · v{row.skill.version}
                                     </span>
                                 </div>
                                 <div className="mt-0.5 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                    priority {row.priority}
+                                    {tSkills('priority', { priority: row.priority })}
                                 </div>
                             </div>
                             <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-2 py-0.5 text-[11px] shrink-0">
@@ -750,7 +783,10 @@ export function AgentCapabilitiesClient({
                         >
                             <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="text-sm text-text dark:text-text-dark truncate">
+                                    <span
+                                        dir="auto"
+                                        className="text-sm text-text dark:text-text-dark truncate"
+                                    >
                                         {row.connection.name}
                                     </span>
                                     <span className="text-text-muted dark:text-text-muted-dark text-xs font-mono">
@@ -775,7 +811,10 @@ export function AgentCapabilitiesClient({
                                         </span>
                                     )}
                                 </div>
-                                <div className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate"
+                                >
                                     {row.connection.url}
                                 </div>
                             </div>
@@ -862,7 +901,10 @@ export function AgentCapabilitiesClient({
                             >
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                        <span className="text-sm text-text dark:text-text-dark truncate">
+                                        <span
+                                            dir="auto"
+                                            className="text-sm text-text dark:text-text-dark truncate"
+                                        >
                                             {repo.name}
                                         </span>
                                         {readOnly && (
@@ -876,7 +918,10 @@ export function AgentCapabilitiesClient({
                                             </span>
                                         )}
                                     </div>
-                                    <div className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate">
+                                    <div
+                                        dir="auto"
+                                        className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate"
+                                    >
                                         {repo.url}
                                     </div>
                                 </div>
@@ -970,12 +1015,13 @@ export function AgentCapabilitiesClient({
                 </div>
                 <div className="p-4 space-y-2">
                     <textarea
+                        dir="ltr"
                         value={script}
                         onChange={(event) => setScript(event.target.value)}
                         placeholder={t('initScript.placeholder')}
                         rows={10}
                         spellCheck={false}
-                        className="w-full rounded-lg border border-border/60 dark:border-border-dark/60 bg-background dark:bg-background-dark p-3 font-mono text-xs text-text dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-ring dark:focus:ring-ring-dark resize-y"
+                        className="w-full rounded-lg border border-border/60 dark:border-border-dark/60 bg-background dark:bg-background-dark p-3 font-mono text-xs text-text dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-ring resize-y"
                         data-testid="capabilities-init-script"
                     />
                     <div className="flex items-center justify-between gap-3">
@@ -989,7 +1035,7 @@ export function AgentCapabilitiesClient({
                             {scriptTooLong
                                 ? t('initScript.tooLong')
                                 : t('initScript.bytes', {
-                                      used: (scriptBytes / 1024).toFixed(1),
+                                      used: oneDecimal.format(scriptBytes / 1024),
                                       max: INIT_SCRIPT_MAX_BYTES / 1024,
                                   })}
                         </span>

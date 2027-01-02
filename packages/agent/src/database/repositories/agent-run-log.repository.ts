@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { isAgentRunTimelineInsertionOrderTieBreak } from '@ever-works/contracts';
 import { AgentRunLog } from '../../entities/agent-run-log.entity';
 import { addInsertionOrderTieBreak, isSqliteFamilyDriver } from '../insertion-order';
+import { withoutNulCharacters } from '../../utils/sanitize.util';
 import {
     keysetTieBreakSql,
     timeSortKeyColumnSql,
@@ -134,7 +135,7 @@ export class AgentRunLogRepository {
             runId: args.runId,
             level: args.level,
             step: args.step,
-            message: args.message,
+            message: withoutNulCharacters(args.message),
             metadata: args.metadata ?? null,
         });
         return this.repository.save(row);
@@ -147,6 +148,11 @@ export class AgentRunLogRepository {
             take: limit,
             skip: offset,
         });
+    }
+
+    /** The newest line this step wrote in the run's log, if it wrote any. */
+    async findLatestByStep(runId: string, step: string): Promise<AgentRunLog | null> {
+        return this.repository.findOne({ where: { runId, step }, order: { createdAt: 'DESC' } });
     }
 
     /**

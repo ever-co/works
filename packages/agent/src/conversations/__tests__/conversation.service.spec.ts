@@ -45,6 +45,21 @@ describe('ConversationService', () => {
         );
     });
 
+    it('guards the original request before projecting the fields used for creation and rename', async () => {
+        const handling = 'urn:ever:conversation:display-only:v1';
+        const request = { agentId: 'a1', title: 'temporary', metadata: { handling } };
+        await expect(service.create('u1', request, SCOPE)).rejects.toBeInstanceOf(
+            BadRequestException,
+        );
+        await expect(service.rename('c1', 'u1', handling, SCOPE)).rejects.toBeInstanceOf(
+            BadRequestException,
+        );
+        expect(agents.findByIdAndUser).not.toHaveBeenCalled();
+        expect(conversations.createWithParticipants).not.toHaveBeenCalled();
+        expect(conversations.findByIdForUser).not.toHaveBeenCalled();
+        expect(conversations.setName).not.toHaveBeenCalled();
+    });
+
     describe('create', () => {
         it('opens a direct Conversation addressed at a visible Agent and seeds both participants', async () => {
             const created = await service.create('u1', { agentId: 'a1' }, SCOPE);

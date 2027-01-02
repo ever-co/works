@@ -5,6 +5,7 @@ export * from './ownership-scope';
 // Pricing Wave 9 M2 — run-cost settlement seam (token + contract).
 export * from './run-cost-settler';
 // The event every terminal `agent_runs` write raises (escalation auto-close).
+export * from './agent-run-started.event';
 export * from './agent-run-terminal.event';
 // The per-DataSource write queue for single-connection drivers (better-sqlite3:
 // local/self-hosted installs, CI and e2e). Queue a whole transaction with it when
@@ -13,6 +14,7 @@ export { serializeOnSingleConnection } from './repositories/single-connection-wr
 export * from './repositories/api-key.repository';
 export * from './repositories/work.repository';
 export * from './repositories/work-deployment.repository';
+export * from './repositories/site-build-secret-record.repository';
 export * from './repositories/work-custom-domain.repository';
 export * from './repositories/work-member.repository';
 export * from './repositories/user.repository';
@@ -46,6 +48,7 @@ export * from './repositories/github-app-installation.repository';
 export * from './repositories/github-app-installation-repository.repository';
 export * from './repositories/github-app-user-link.repository';
 export * from './repositories/onboarding-checklist.repository';
+export * from './repositories/onboarding-facts.repository';
 export * from './repositories/onboarding-request.repository';
 export * from './repositories/template.repository';
 export * from './repositories/template-customization.repository';
@@ -69,6 +72,7 @@ export * from './repositories/agent-run.repository';
 export * from './repositories/agent-run-log.repository';
 export * from './repositories/agent-budget.repository';
 export * from './repositories/agent-membership.repository';
+export * from './repositories/context-file-revision.repository';
 export * from './repositories/agent-collaborator.repository';
 // Agents/Skills/Tasks PR #1017 — Phase 8. Skill catalog repositories.
 export * from './repositories/skill.repository';
@@ -88,6 +92,7 @@ export * from './repositories/organization-member.repository';
 // Notifications v2 (EW-650 / EW-663 / EW-664) — email + multi-channel
 // + per-user preference repositories.
 export * from './repositories/tenant-email-address.repository';
+export * from './repositories/terms-notice-seen.repository';
 export * from './repositories/agent-email-assignment.repository';
 export * from './repositories/email-conversation.repository';
 export * from './repositories/email-message.repository';
@@ -104,6 +109,7 @@ export * from './repositories/notification-channel-delivery-log.repository';
 export * from './repositories/notification-event-type.repository';
 export * from './repositories/user-notification-subscription.repository';
 export * from './repositories/user-notification-preference.repository';
+export * from './repositories/user-home-preference.repository';
 export * from './repositories/user-notification-category-mute.repository';
 export * from './repositories/organization-notification-default.repository';
 export * from './repositories/organization-onboarding-profile.repository';

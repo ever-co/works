@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { tasksAPI } from '@/lib/api/tasks';
+import { readScopedTasks, type ScopedTasksAddress } from '@/lib/api/scoped-tasks';
 import { missionsAPI } from '@/lib/api/missions';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
 
-export const metadata: Metadata = { title: 'Tasks' };
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.tasksPage');
+    return { title: t('title') };
+}
 
 /**
  * Tasks feature — Phase 14.4. Tasks tab under
@@ -24,22 +28,27 @@ export const metadata: Metadata = { title: 'Tasks' };
  * caught it either. A bad id in a URL is an ordinary client error; it
  * must render the not-found surface, not a server error.
  */
-export default async function MissionTasksTabPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function MissionTasksTabPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ id: string }>;
+    searchParams?: Promise<ScopedTasksAddress>;
+}) {
     const { id } = await params;
+    const query = (await searchParams) ?? {};
 
     // Mirrors `/missions/[id]`: resolve the Mission, 404 when it does not
-    // resolve. `missionsAPI.get` maps every failure to null, so a
-    // malformed id (400 from ParseUUIDPipe), an unknown id (404) and
-    // another user's id (the endpoint is owner-scoped) all land here —
-    // and all three are 404s, which is what the Overview tab of this very
-    // same Mission already answers for them.
+    // resolve. `missionsAPI.get` answers null for a malformed id (400 from
+    // ParseUUIDPipe), an unknown id (404) and another user's id (the
+    // endpoint is owner-scoped), and all three are 404s, which is what the
+    // Overview tab of this very same Mission already answers for them. A
+    // read that failed throws, and the error page offers to try again.
     const mission = await missionsAPI.get(id);
 
     if (!mission) {
         // Logged, not swallowed: an unresolvable id is a 404 the operator
-        // should still be able to see in the logs. (`serverFetch` already
-        // console.errors every non-404 API response, so a transient
-        // failure behind this null is recorded too.)
+        // should still be able to see in the logs.
         console.warn(
             `[missions/[id]/tasks] no Mission resolves for id "${id}" — rendering not-found`,
         );
@@ -51,11 +60,15 @@ export default async function MissionTasksTabPage({ params }: { params: Promise<
     // failure and must reach the dashboard error boundary (which offers a
     // retry) rather than render as an empty Tasks tab — "the API is down"
     // and "this Mission has no tasks" must never look the same.
-    const result = await tasksAPI.list({ missionId: id, limit: 100, includeRun: true });
+    const result = await readScopedTasks(
+        { missionId: id },
+        { includeRun: true, includeDecisions: true },
+        query,
+    );
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto">
-            <TasksScopedSection tasks={result.data} scopeLabel="Mission" scopeId={id} />
+            <TasksScopedSection {...result} scopeLabel="Mission" scopeId={id} />
         </div>
     );
 }

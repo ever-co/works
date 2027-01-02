@@ -6,6 +6,7 @@ import {
     Get,
     HttpCode,
     HttpStatus,
+    Inject,
     NotFoundException,
     Optional,
     Param,
@@ -16,13 +17,16 @@ import {
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type {
+    AgentStoredToolGrant,
+    AgentToolCatalogEntry,
     ConnectionScopePresetProviderDto,
     ConnectionScopePresetStateDto,
     ResolvedToolGrants,
+    ScopeToolAccessPayload,
     ToolGrantDecision,
     ToolGrantScope,
 } from '@ever-works/contracts';
-import { ToolGrantService } from '@ever-works/agent/policy';
+import { decideToolGrant, ToolGrantService } from '@ever-works/agent/policy';
 import type { ToolGrant } from '@ever-works/agent/entities';
 import {
     AgentRepository,
@@ -36,16 +40,19 @@ import {
     ApplyToolGrantPresetDto,
     CheckToolGrantQueryDto,
     ResolveToolGrantsQueryDto,
+    ScopeToolAccessQueryDto,
     ToolGrantPresetStateQueryDto,
     UpsertToolGrantDto,
 } from './dto/tool-grant.dto';
-import { ToolGrantPresetsService } from './tool-grant-presets.service';
+import { resolveInputFor, ToolGrantPresetsService } from './tool-grant-presets.service';
+import { AGENT_TOOL_CATALOG, type AgentToolCatalogReader } from './agent-tool-catalog.token';
 
 /**
  * Tool-grant matrix (audit item G4) — the customer-facing surface.
  *
  *   GET    /api/tool-grants/resolve?workId=&agentId=&organizationId=
  *   GET    /api/tool-grants/check?toolName=&workId=&agentId=
+ *   GET    /api/tool-grants/tools?scopeType=&scopeId=
  *   GET    /api/tool-grants
  *   PUT    /api/tool-grants
  *   DELETE /api/tool-grants/:id
@@ -89,6 +96,9 @@ export class ToolGrantsController {
         private readonly organizations: OrganizationRepository,
         private readonly users: UserRepository,
         @Optional() private readonly presets?: ToolGrantPresetsService,
+        @Optional()
+        @Inject(AGENT_TOOL_CATALOG)
+        private readonly toolCatalog?: AgentToolCatalogReader,
     ) {}
 
     // ── access-level presets (AW-15) ──────────────────────────────────
@@ -192,6 +202,54 @@ export class ToolGrantsController {
             },
             query.toolName,
         );
+    }
+
+    @Get('tools')
+    @ApiOperation({
+        summary:
+            'Every agent tool as it stands at one scope: the verdict and the scope that decided it, the resolution chain up to that scope, and the caller’s stored grant row there.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listScopeTools(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query() query: ScopeToolAccessQueryDto,
+    ): Promise<ScopeToolAccessPayload> {
+        const catalog = this.requireToolCatalog();
+        const { scopeType, scopeId } = query;
+        await this.assertWritableScope(auth, scopeType, scopeId);
+
+        const [grants, storedRows] = await Promise.all([
+            this.toolGrants.resolve(resolveInputFor({ userId: auth.userId, scopeType, scopeId })),
+            this.toolGrants.list(auth.userId),
+        ]);
+        // `resolve` answers a failed read with the permissive default and an
+        // empty chain. Shown as is, every blocked tool would look allowed.
+        if (grants.chain.length === 0) {
+            throw new ServiceUnavailableException('The tool grants could not be read.');
+        }
+
+        const row = storedRows.find(
+            (stored) => stored.scopeType === scopeType && stored.scopeId === scopeId,
+        );
+        return {
+            scopeType,
+            scopeId,
+            tools: catalog.map(({ name, description, source }) => ({
+                name,
+                description,
+                source,
+                decision: decideToolGrant(grants, name),
+            })),
+            grants,
+            grantRow: row ? toStoredGrant(row) : null,
+        };
+    }
+
+    private requireToolCatalog(): AgentToolCatalogEntry[] {
+        if (!this.toolCatalog) {
+            throw new ServiceUnavailableException('The tool catalog is not available.');
+        }
+        return this.toolCatalog();
     }
 
     @Get()
@@ -311,4 +369,13 @@ export class ToolGrantsController {
             throw new NotFoundException(`Organization with id '${organizationId}' not found`);
         }
     }
+}
+
+function toStoredGrant(row: ToolGrant): AgentStoredToolGrant {
+    return {
+        id: row.id,
+        allow: row.allow ?? null,
+        deny: row.deny ?? null,
+        note: row.note ?? null,
+    };
 }

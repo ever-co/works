@@ -21,26 +21,11 @@ import { seedOrgKbDoc, setWorkOrganizationId } from './helpers/kb-fixtures';
  * inherited doc, that path comes back as a Work-OWNED row (`workId !== null`).
  *
  * ───────────────────────────────────────────────────────────────────────
- * WORKBENCH-UI MIGRATION (EW-641 slices A/C):
- *
- * The OLD KB tree (`components/works/detail/kb/KbTreePanel.tsx`) rendered a
- * dedicated "Inherited from organization" section with per-row testids
- * (`kb-tree-inherited`, `kb-tree-inherited-<class>-<slug>`). The NEW
- * workbench tree (`components/kb/workbench/KbTreePanel.tsx`, line ~46)
- * explicitly defers inherited-scope tree affordances to slices C and E —
- * it ONLY fetches Work-owned docs (`/api/works/:id/kb/documents`) and groups
- * them by class. There is NO inherited section and NO `kb-tree-inherited-*`
- * testids in the workbench today.
- *
- * Consequently the API-level inheritance assertions below remain fully
- * valid and run as-is (only the data-setup seeding fix is applied: a REAL
- * org via `createOrganizationViaAPI` instead of a fabricated UUID, because
- * the org-KB endpoint now validates the org exists). The inherited-TREE-UI
- * assertions are split out into companion `test.skip(...)` tests so the
- * suite stays green until slices C/E build the inherited section. Those
- * skipped tests carry the migrated workbench selectors (kb-workbench-shell,
- * kb-workbench-tree, kb-workbench-group-<class>, kb-workbench-row-<id>) so
- * they are ready to re-enable once the inherited section exists.
+ * WORKBENCH UI: the tree of the workbench
+ * (`components/kb/workbench/KbTreePanel.tsx`) shows the Organization's
+ * documents that apply to the Work in a group of their own
+ * (`KbInheritedGroup.tsx`), under the Work's documents. The API flows below
+ * check the resolution, their "(UI)" companions check what the tree shows.
  *
  * ───────────────────────────────────────────────────────────────────────
  * SHAPES VERIFIED AGAINST THE LIVE API BEFORE WRITING:
@@ -73,14 +58,11 @@ import { seedOrgKbDoc, setWorkOrganizationId } from './helpers/kb-fixtures';
  *   - kb-workbench-tree                     (KbTreePanel root; data-work-id)
  *   - kb-workbench-group-<class>            (data-kb-class) per-class Work-owned group
  *   - kb-workbench-row-<documentId>         (data-doc-path) Work-owned doc row
- *   NOT YET BUILT (deferred to slices C/E): the inherited section and its
- *   kb-tree-inherited-* row testids.
+ *   - kb-tree-inherited                     the Organization's documents of the Work
+ *   - kb-tree-inherited-<class>-<slug>      (data-doc-path) one of them
  */
 
 const KB_PAGE_TIMEOUT = 180_000;
-
-const INHERITED_TREE_DEFERRED =
-    'workbench inherited-tree UI deferred to EW-641 slices C/E — re-enable when built';
 
 type InheritableDoc = {
     id: string;
@@ -223,17 +205,10 @@ test.describe('Knowledge Base — inherited override matrix (#1192)', () => {
         expect(ownedPaths, 'un-overridden terms is not Work-owned').not.toContain('legal/terms.md');
     });
 
-    // The OLD test asserted the inherited TREE UI (kb-tree-inherited section,
-    // kb-tree-inherited-legal-privacy / -terms rows, and the overridden doc
-    // moving into the Work-owned tree). The workbench has not built the
-    // inherited section yet (KbTreePanel.tsx line ~46 → slices C/E), so this
-    // UI half is skipped but kept (with migrated workbench selectors) for
-    // re-enablement once the section lands.
     test('partial override (UI): inherited section shows terms, drops overridden privacy', async ({
         page,
         request,
     }) => {
-        test.skip(true, INHERITED_TREE_DEFERRED);
         test.setTimeout(KB_PAGE_TIMEOUT);
 
         const seeded = loadSeededTestUser();
@@ -271,14 +246,16 @@ test.describe('Knowledge Base — inherited override matrix (#1192)', () => {
         await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
         await expect(page.getByTestId('kb-workbench-tree')).toBeVisible({ timeout: 30_000 });
 
-        // TODO(EW-641 slices C/E): once the workbench builds the inherited
-        // section, assert here that the inherited list shows legal/terms.md
-        // and DROPS the overridden legal/privacy.md, and that the override
-        // surfaces as a Work-owned row:
-        //   const overrideRow = page.locator(
-        //       '[data-testid^="kb-workbench-row-"][data-doc-path="legal/privacy.md"]',
-        //   );
-        //   await expect(overrideRow).toBeVisible();
+        await expect(page.getByTestId('kb-tree-inherited-legal-terms')).toBeVisible({
+            timeout: 15_000,
+        });
+        await expect(page.getByTestId('kb-tree-inherited-legal-privacy')).toHaveCount(0);
+
+        // The class groups are closed on the start page.
+        await page.getByTestId('kb-workbench-group-toggle-legal').click();
+        await expect(
+            page.locator('[data-testid^="kb-workbench-row-"][data-doc-path="legal/privacy.md"]'),
+        ).toBeVisible({ timeout: 15_000 });
     });
 
     test('full override (API): every former-inherited doc becomes Work-owned, none stay inherited', async ({
@@ -375,17 +352,10 @@ test.describe('Knowledge Base — inherited override matrix (#1192)', () => {
         }
     });
 
-    // The OLD test asserted that, with zero org-scoped docs remaining, the
-    // inherited TREE section unmounts entirely while both former-inherited
-    // docs render as Work-owned rows under the legal group. The workbench
-    // inherited section is not built yet (slices C/E), so the inherited-
-    // section-unmount assertion cannot run; the Work-owned-group half IS
-    // supported by the workbench and is kept here for re-enablement.
     test('full override (UI): inherited section empties, Work owns every former inherited doc', async ({
         page,
         request,
     }) => {
-        test.skip(true, INHERITED_TREE_DEFERRED);
         test.setTimeout(KB_PAGE_TIMEOUT);
 
         const seeded = loadSeededTestUser();
@@ -428,9 +398,8 @@ test.describe('Knowledge Base — inherited override matrix (#1192)', () => {
         await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
         await expect(page.getByTestId('kb-workbench-tree')).toBeVisible({ timeout: 30_000 });
 
-        // The Work-owned group + both overridden rows are supported by the
-        // workbench tree today.
         await expect(page.getByTestId('kb-workbench-group-legal')).toBeVisible({ timeout: 15_000 });
+        await page.getByTestId('kb-workbench-group-toggle-legal').click();
         await expect(
             page.locator('[data-testid^="kb-workbench-row-"][data-doc-path="legal/privacy.md"]'),
         ).toBeVisible({ timeout: 15_000 });
@@ -438,8 +407,7 @@ test.describe('Knowledge Base — inherited override matrix (#1192)', () => {
             page.locator('[data-testid^="kb-workbench-row-"][data-doc-path="legal/terms.md"]'),
         ).toBeVisible({ timeout: 15_000 });
 
-        // TODO(EW-641 slices C/E): once the inherited section is built, assert
-        // it has fully unmounted here (no inherited rows remain).
+        await expect(page.getByTestId('kb-tree-inherited')).toHaveCount(0);
     });
 
     test('inheritance isolation (API): org-A doc inherited by Work A is not inherited by unrelated Work B', async ({
@@ -504,15 +472,10 @@ test.describe('Knowledge Base — inherited override matrix (#1192)', () => {
         expect(inheritedByB.length, 'org B owns no inheritable docs').toBe(0);
     });
 
-    // The OLD test asserted the inherited TREE section listed the isolation
-    // doc for Work A and was absent for Work B. The workbench inherited
-    // section is not built yet (slices C/E), so the UI half is skipped but
-    // kept with migrated workbench selectors for re-enablement.
     test('inheritance isolation (UI): inherited section shows org-A doc only for Work A', async ({
         page,
         request,
     }) => {
-        test.skip(true, INHERITED_TREE_DEFERRED);
         test.setTimeout(KB_PAGE_TIMEOUT);
 
         const seeded = loadSeededTestUser();
@@ -541,18 +504,19 @@ test.describe('Knowledge Base — inherited override matrix (#1192)', () => {
         await setWorkOrganizationId(request, token, workAId, orgA);
         await setWorkOrganizationId(request, token, workBId, orgB);
 
-        // Work A workbench loads.
         await page.goto(`/en/works/${workAId}/kb`, { waitUntil: 'domcontentloaded' });
         await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
         await expect(page.getByTestId('kb-workbench-tree')).toBeVisible({ timeout: 30_000 });
 
-        // Work B workbench loads.
+        await expect(
+            page.locator(`[data-source="inherited"][data-doc-path="${isoPath}"]`),
+        ).toBeVisible({ timeout: 15_000 });
+
         await page.goto(`/en/works/${workBId}/kb`, { waitUntil: 'domcontentloaded' });
         await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
         await expect(page.getByTestId('kb-workbench-tree')).toBeVisible({ timeout: 30_000 });
 
-        // TODO(EW-641 slices C/E): once the inherited section is built, assert
-        // Work A's inherited list contains the isolation doc and Work B's does
-        // not (and never mounts the section at all).
+        await expect(page.getByTestId('kb-workbench-tree-loading')).toHaveCount(0);
+        await expect(page.getByTestId('kb-tree-inherited')).toHaveCount(0);
     });
 });

@@ -1,5 +1,7 @@
+import { createFormatter } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import type { RunLedgerRow } from '@ever-works/contracts';
+import { durationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import {
     buildRunsSearch,
     calendarDateIn,
@@ -26,6 +28,9 @@ import {
  * a refresh never reorders what is on screen, and "not measured" never
  * formats as zero.
  */
+
+const english = durationUnitText(createFormatter({ locale: 'en' }));
+const german = durationUnitText(createFormatter({ locale: 'de' }));
 
 const AGENT = '0b7e7c1e-6f6a-4c55-9a4c-1f2b3c4d5e6f';
 const RUN = '9f9f9f9f-6f6a-4c55-9a4c-1f2b3c4d5e6f';
@@ -68,6 +73,14 @@ function row(id: string, over: Partial<RunLedgerRow> = {}): RunLedgerRow {
 
 describe('runs.shared', () => {
     describe('URL view state', () => {
+        it('keeps the reason a run failed for, and drops one that does not exist', () => {
+            const state = parseRunsViewState(params('g=day&reason=timeout,bad-luck'));
+
+            expect(state.filters).toEqual({ failureCodes: ['timeout'] });
+            expect(buildRunsSearch(state)).toBe('g=day&reason=timeout');
+            expect(countActiveFilters(state.filters)).toBe(1);
+        });
+
         it('round-trips granularity, date, filters and the open receipt', () => {
             const state = parseRunsViewState(
                 params(
@@ -87,6 +100,29 @@ describe('runs.shared', () => {
                 runId: RUN,
             });
             expect(parseRunsViewState(params(buildRunsSearch(state)))).toEqual(state);
+        });
+
+        it('round-trips the last days and a tool with signs in its name', () => {
+            const tool = 'mcp.a&b=c, d/e?';
+            const state = parseRunsViewState(
+                params(`g=day&days=30&tool=${encodeURIComponent(tool)}`),
+            );
+
+            expect(state).toEqual({
+                granularity: 'day',
+                date: null,
+                windowDays: 30,
+                filters: { tool },
+                runId: null,
+            });
+            expect(parseRunsViewState(params(buildRunsSearch(state)))).toEqual(state);
+            expect(countActiveFilters(state.filters)).toBe(1);
+        });
+
+        it('drops last days that are not offered and a tool name that is too long', () => {
+            const state = parseRunsViewState(params(`g=week&days=31&tool=${'x'.repeat(65)}`));
+
+            expect(state).toEqual({ granularity: 'week', date: null, filters: {}, runId: null });
         });
 
         it('defaults to Day / today with no filters and drops invalid values', () => {
@@ -243,11 +279,16 @@ describe('runs.shared', () => {
         });
 
         it('formats run durations and refuses nonsense', () => {
-            expect(formatRunDuration(31_000)).toBe('31s');
-            expect(formatRunDuration(295_000)).toBe('4m 55s');
-            expect(formatRunDuration(3_840_000)).toBe('1h 04m');
-            expect(formatRunDuration(null)).toBeNull();
-            expect(formatRunDuration(-1)).toBeNull();
+            expect(formatRunDuration(31_000, english)).toBe('31s');
+            expect(formatRunDuration(295_000, english)).toBe('4m 55s');
+            expect(formatRunDuration(3_840_000, english)).toBe('1h 04m');
+            expect(formatRunDuration(null, english)).toBeNull();
+            expect(formatRunDuration(-1, english)).toBeNull();
+        });
+
+        it('writes a run duration with the units of the page', () => {
+            expect(formatRunDuration(295_000, german)).toBe('4 Min. 55 Sek.');
+            expect(formatRunDuration(3_840_000, german)).toBe('1h 04 Min.');
         });
 
         it('derives a live elapsed time for a run without a recorded duration', () => {

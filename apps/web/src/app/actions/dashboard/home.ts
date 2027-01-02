@@ -1,13 +1,19 @@
 'use server';
 
-import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
+import { redirect, unstable_rethrow } from 'next/navigation';
 import type { HomeBlockId, HomeSummaryDto } from '@ever-works/contracts';
+import { replyToInboxItemAction } from '@/app/actions/dashboard/inbox';
 import { createTaskAction } from '@/app/actions/tasks';
 import { canSubmitComposer, deriveTaskTitle } from '@/components/home/home.shared';
 import { homeAPI, type HomeSummaryParams } from '@/lib/api/home';
+import { inboxAPI } from '@/lib/api/inbox';
+import type { InboxReplyOutcome } from '@/lib/api/inbox.shared';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+
+const HOME_PATH = '/[locale]/(dashboard)/(home)';
 
 // Security: defense-in-depth auth guard at the web layer, the same one every
 // sibling action file uses. It rejects unauthenticated callers before any
@@ -25,7 +31,7 @@ async function requireHomeAuth() {
  * `tz` is an explicit override (it wins over the profile). `browserTz` is the
  * browser's own zone, which the API uses ONLY when the profile has no
  * timezone — the dashboard always sends it, so the profile keeps winning when
- * set.
+ * set. `blocks` narrows the read to those blocks; omitted = every block.
  *
  * A `400` is retried, never shown as a blank screen: first without the `tz` a
  * runtime may not know, then without `browserTz` too — an API older than the
@@ -36,9 +42,10 @@ async function requireHomeAuth() {
 export async function getHomeSummaryAction(
     tz?: string | null,
     browserTz?: string | null,
+    blocks?: readonly HomeBlockId[],
 ): Promise<HomeSummaryDto> {
     await requireHomeAuth();
-    const attempts = homeSummaryAttempts(tz, browserTz);
+    const attempts = homeSummaryAttempts(tz, browserTz, blocks);
     for (let i = 0; ; i += 1) {
         const params = attempts[i];
         try {
@@ -57,7 +64,11 @@ export async function getHomeSummaryAction(
  * may refuse: an unknown `tz`, then a `browserTz` an older API does not know.
  * Never empty; no set is tried twice.
  */
-function homeSummaryAttempts(tz?: string | null, browserTz?: string | null): HomeSummaryParams[] {
+function homeSummaryAttempts(
+    tz?: string | null,
+    browserTz?: string | null,
+    blocks?: readonly HomeBlockId[],
+): HomeSummaryParams[] {
     const candidates: HomeSummaryParams[] = [{ tz, browserTz }, { browserTz }, { tz }, {}];
     const seen = new Set<string>();
     const attempts: HomeSummaryParams[] = [];
@@ -65,6 +76,7 @@ function homeSummaryAttempts(tz?: string | null, browserTz?: string | null): Hom
         const params: HomeSummaryParams = {};
         if (candidate.tz) params.tz = candidate.tz;
         if (candidate.browserTz) params.browserTz = candidate.browserTz;
+        if (blocks) params.blocks = blocks;
         const key = JSON.stringify(params);
         if (seen.has(key)) continue;
         seen.add(key);
@@ -118,4 +130,44 @@ export async function createHomeTaskAction(text: string): Promise<CreateHomeTask
         console.error('[home] composer: POST /api/tasks failed', error);
         return { ok: false, reason: 'failed' };
     }
+}
+
+export type AnswerHomeDecisionResult =
+    ({ ok: true } & Pick<InboxReplyOutcome, 'routed' | 'restart'>) | { ok: false };
+
+/**
+ * Needs you: answers one decision with one of the choices it came with,
+ * through the reply every other Inbox surface uses.
+ *
+ * A failure comes back as a value for the same reason as in the composer, and
+ * a decision someone answered in the meantime is not a failure: the API
+ * refuses it with a 409, and the person only has to be told so.
+ */
+export async function answerHomeDecisionAction(
+    id: string,
+    optionId: string,
+): Promise<AnswerHomeDecisionResult> {
+    await requireHomeAuth();
+    try {
+        const { routed, restart } = await replyToInboxItemAction(id, { optionId });
+        return { ok: true, routed, restart };
+    } catch (error) {
+        unstable_rethrow(error);
+        // Home may be showing an old list: whatever went wrong, read it again.
+        revalidatePath(HOME_PATH, 'page');
+        if (await isAnsweredElsewhere(id, error)) {
+            return { ok: true, routed: 'already-decided' };
+        }
+        console.error('[home] Needs you: POST /api/inbox/:id/reply failed', error);
+        return { ok: false };
+    }
+}
+
+async function isAnsweredElsewhere(id: string, error: unknown): Promise<boolean> {
+    if (!(error instanceof ApiResponseError)) return false;
+    if (error.statusCode !== 409) return false;
+    // A 409 can also come from the work behind an item that is still open.
+    const item = await inboxAPI.get(id).catch(() => null);
+    if (!item) return false;
+    return item.status !== 'open';
 }

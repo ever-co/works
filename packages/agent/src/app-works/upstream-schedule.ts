@@ -194,7 +194,8 @@ export function upstreamSyncBranch(
  *      slot.
  *
  * Returns `null` only when the cron engine finds no slot at all (a valid
- * expression with no occurrence in its ~13-month lookahead) — the caller stores
+ * expression with no occurrence in its lookahead, ~13 months or eight years for a
+ * rule on 29 February) — the caller stores
  * `null`, which is the same "nothing scheduled" state a paused Work has.
  */
 export function computeNextUpstreamSync(
@@ -274,7 +275,7 @@ export function fnv1a(input: string): number {
  * The first slot at or after `from` whose successor is at least
  * `APP_UPSTREAM_SYNC_MIN_INTERVAL_MS` later (FR-32's hourly floor).
  *
- * The walk is bounded by the same 400-day horizon the heartbeat reader uses, so
+ * The walk is bounded by the same horizon the heartbeat reader uses, so
  * a pathological expression cannot spin: a schedule with no slot ≥ 1 h after its
  * first one does not exist in practice (a five-field cron with a fixed hour
  * fires at most once a day), and if one somehow did, the walk ends and `null`
@@ -308,7 +309,7 @@ function slotFor(expression: string, from: Date): Date | null {
 
 /**
  * How many slots the clamp may walk before giving up — one per hour of the
- * heartbeat reader's own 400-day horizon, which makes the bound unreachable for
+ * heartbeat reader's usual 400-day horizon, which makes the bound unreachable for
  * any real expression and finite for any other.
  */
 const MAX_CLAMP_STEPS = 24 * 400;

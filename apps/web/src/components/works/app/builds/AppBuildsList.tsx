@@ -20,6 +20,9 @@ import {
     type AppBuildsList as AppBuildsListData,
     type AppBuildsListState,
 } from '@/lib/works/app-builds.shared';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { AppBuildStatusChip } from './AppBuildStatusChip';
 import { AppBuildBlockedNotice } from './AppBuildBlockedNotice';
 import { AppBuildDrawer } from './AppBuildDrawer';
@@ -41,10 +44,19 @@ export interface AppBuildsListProps {
     workId: string;
     initialState: AppBuildsListState;
     canEdit: boolean;
+    /** The operator has switched new App Work changes off (APW-08 T49). */
+    changesPaused?: boolean;
 }
 
-export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListProps) {
+export function AppBuildsList({
+    workId,
+    initialState,
+    canEdit,
+    changesPaused = false,
+}: AppBuildsListProps) {
     const t = useTranslations('dashboard.workDetail.builds');
+    const answerOf = useAnswerOf();
+    const unitText = useDurationUnitText();
     const [state, setState] = useState<AppBuildsListState>(initialState);
     const [tick, setTick] = useState(0);
     const [openBuild, setOpenBuild] = useState<AppBuildSummary | null>(null);
@@ -115,7 +127,9 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
         if (!canEdit || cancelling) return;
         setCancelling(build.id);
         try {
-            const result = await cancelAppBuildAction(workId, build.id);
+            const result = await answerOf(cancelAppBuildAction(workId, build.id), {
+                canRepeat: true,
+            });
             if (result.success) {
                 toast.success(t('toasts.cancelled'));
                 if (result.data?.build) {
@@ -127,6 +141,8 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
                     );
                 }
                 await refresh();
+            } else if (isLostAnswer(result)) {
+                toast.error(result.error);
             } else {
                 const refusal = appBuildRefusalMessage(result);
                 toast.error(
@@ -276,7 +292,7 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
                                         }}
                                         onClick={() => setOpenBuild(build)}
                                         aria-label={t('openDetails', { number: build.number })}
-                                        className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 rounded text-left text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                        className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 rounded text-start text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                     >
                                         <AppBuildStatusChip status={build.status} />
                                         <span className="font-medium text-text dark:text-text-dark">
@@ -295,7 +311,10 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
                                         </code>
                                         {build.durationSeconds !== null && (
                                             <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                                                {formatAppBuildDuration(build.durationSeconds)}
+                                                {formatAppBuildDuration(
+                                                    build.durationSeconds,
+                                                    unitText,
+                                                )}
                                             </span>
                                         )}
                                         {build.status === 'succeeded' && build.imageDigest && (
@@ -391,6 +410,7 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
                 canEdit={canEdit}
                 workflowPullRequestUrl={list?.workflow.pullRequestUrl ?? null}
                 repositoryFullName={list?.repository?.fullName ?? null}
+                changesPaused={changesPaused}
                 onRebuild={(commitSha) => start(commitSha)}
             />
         </div>

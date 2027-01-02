@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import {
     FLEET_COMMAND_DEFAULT_TIMEOUT_SEC,
@@ -15,9 +15,11 @@ import {
 import { listNodeCheckoutsAction } from '@/app/actions/fleet-checkouts';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { typedTextDirection } from '../typed-text-direction';
 import type { FleetHubTabProps } from '../registry';
 import { CommandConfirmDialog } from './CommandConfirmDialog';
 import { CommandRunCard } from './CommandRunCard';
+import { fleetDuration } from '../fleet-duration.shared';
 import { commandsClient } from './commands.client';
 import {
     commandIsLive,
@@ -43,17 +45,17 @@ function snapTimeout(seconds: number): number {
 /** Most computers whose checkouts the folder picker reads at once (P3). */
 const FOLDER_PICKER_MAX_COMPUTERS = 5;
 
-function agoLabel(iso: string | null, now: number): string | null {
+function agoLabel(iso: string | null, now: number, locale: string): string | null {
     if (!iso) return null;
     const at = Date.parse(iso);
     if (!Number.isFinite(at)) return null;
     const seconds = Math.max(0, Math.round((now - at) / 1000));
-    if (seconds < 90) return `${seconds} s`;
+    if (seconds < 90) return fleetDuration(seconds, 'second', locale);
     const minutes = Math.round(seconds / 60);
-    if (minutes < 90) return `${minutes} min`;
+    if (minutes < 90) return fleetDuration(minutes, 'minute', locale);
     const hours = Math.round(minutes / 60);
-    if (hours < 36) return `${hours} h`;
-    return `${Math.round(hours / 24)} d`;
+    if (hours < 36) return fleetDuration(hours, 'hour', locale);
+    return fleetDuration(Math.round(hours / 24), 'day', locale);
 }
 
 /**
@@ -70,6 +72,7 @@ function agoLabel(iso: string | null, now: number): string | null {
  */
 export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
     const t = useTranslations('fleet.commands');
+    const locale = useLocale();
     const searchParams = useSearchParams();
     const onlyNode = searchParams?.get('node') ?? null;
     const rows = useMemo(() => commandPickRows(nodes), [nodes]);
@@ -302,7 +305,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
         );
     }
 
-    const summary = current ? commandSummaryLine(current.summary) : null;
+    const summary = current ? commandSummaryLine(current.summary, locale) : null;
 
     return (
         <div className="space-y-4" data-testid="fleet-commands-panel">
@@ -327,6 +330,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                     autoComplete="off"
                     disabled={selectable.length === 0}
                     className="w-full rounded-md border border-border bg-transparent px-3 py-2 font-mono text-sm text-text outline-none focus:border-primary dark:border-border-dark dark:text-text-dark"
+                    dir={typedTextDirection(command)}
                     data-testid="fleet-command-input"
                 />
 
@@ -343,9 +347,10 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                         {rows.map((row) => {
                             const reason = row.reason
                                 ? row.reason === 'offline'
-                                    ? agoLabel(row.lastHeartbeatAt, now)
+                                    ? agoLabel(row.lastHeartbeatAt, now, locale)
                                         ? t('picker.reasons.offline', {
-                                              time: agoLabel(row.lastHeartbeatAt, now) ?? '',
+                                              time:
+                                                  agoLabel(row.lastHeartbeatAt, now, locale) ?? '',
                                           })
                                         : t('picker.reasons.offlineNever')
                                     : t(`picker.reasons.${row.reason}`, { name: row.name })
@@ -397,6 +402,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                             spellCheck={false}
                             list={folders.length > 0 ? 'fleet-command-folders' : undefined}
                             className="mt-1 rounded-md border border-border bg-transparent px-2 py-1 font-mono text-sm text-text dark:border-border-dark dark:text-text-dark"
+                            dir={typedTextDirection(cwd)}
                             data-testid="fleet-command-folder"
                         />
                         {folders.length > 0 && (
@@ -465,7 +471,10 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
             {current && (
                 <section data-testid="fleet-command-result" data-command-id={current.id}>
                     <header className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-                        <code className="truncate font-mono text-sm text-text dark:text-text-dark">{`$ ${current.command}`}</code>
+                        <code
+                            dir="ltr"
+                            className="truncate font-mono text-sm text-text dark:text-text-dark"
+                        >{`$ ${current.command}`}</code>
                         {commandIsLive(current.runs) ? (
                             <Button
                                 variant="secondary"
@@ -488,7 +497,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                             </Button>
                         )}
                     </header>
-                    <div className="grid gap-3 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                         {current.runs.map((run) => (
                             <CommandRunCard key={run.id} run={run} />
                         ))}
@@ -528,7 +537,8 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                                 <button
                                     type="button"
                                     onClick={() => void openRecent(entry.id)}
-                                    className="max-w-[18rem] truncate rounded-l border border-border px-2 py-1 font-mono text-xs text-text hover:bg-black/5 dark:border-border-dark dark:text-text-dark dark:hover:bg-white/5"
+                                    dir="ltr"
+                                    className="max-w-[18rem] truncate rounded-l border rtl:rounded-l-none rtl:rounded-r border-border px-2 py-1 font-mono text-xs text-text hover:bg-black/5 dark:border-border-dark dark:text-text-dark dark:hover:bg-white/5"
                                     title={entry.command}
                                     data-testid="fleet-command-recent-item"
                                 >
@@ -538,7 +548,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                                     type="button"
                                     onClick={() => void onRerun(entry)}
                                     disabled={pending}
-                                    className="rounded-r border border-l-0 border-border px-1.5 text-xs text-text-muted hover:bg-black/5 disabled:opacity-50 dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-white/5"
+                                    className="rounded-e border border-s-0 border-border px-1.5 text-xs text-text-muted hover:bg-black/5 disabled:opacity-50 dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-white/5"
                                     aria-label={t('rerun.label', { command: entry.command })}
                                     title={t('rerun.action')}
                                     data-testid="fleet-command-recent-rerun"

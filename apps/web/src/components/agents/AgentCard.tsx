@@ -2,11 +2,15 @@
 
 import type { ReactNode } from 'react';
 import { Bot } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import type { AgentStatusDto } from '@ever-works/contracts';
 import type { Agent } from '@/lib/api/agents';
+import { AgentStatusDot } from './AgentStatusDot';
 import { agentDriveOf, agentLastRunStatusKey } from './agent-card.shared';
+import { AGENT_STATUS_KEYS } from './agent-status-keys';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 5. Minimal first-pass card,
@@ -19,24 +23,30 @@ import { agentDriveOf, agentLastRunStatusKey } from './agent-card.shared';
  * optional `actions` slot (the archived view's ⋯ menu) OUTSIDE the
  * link, since a button nested in an anchor is invalid markup and
  * swallows keyboard activation.
+ *
+ * `liveStatus` is the Agent's status with its reason, and the only status the
+ * card shows: "Active" says nothing about an Agent that is stopped at its cap.
+ * `null` keeps its line free while it loads, so the cards do not jump. Without
+ * it (never asked for, or not readable) the stored status is all there is.
  */
-export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNode }) {
+export function AgentCard({
+    agent,
+    actions,
+    liveStatus,
+}: {
+    agent: Agent;
+    actions?: ReactNode;
+    liveStatus?: AgentStatusDto | null;
+}) {
     const t = useTranslations('dashboard.agentsPage.card');
-    const format = useFormatter();
+    const relativeTimeText = useRelativeTimeText();
+    const hasLiveStatus = liveStatus !== undefined;
 
     const scopeLabel: Record<Agent['scope'], string> = {
         tenant: t('scopeTenant'),
         mission: t('scopeMission'),
         work: t('scopeWork'),
         idea: t('scopeIdea'),
-    };
-    const statusLabel: Record<Agent['status'], string> = {
-        draft: t('statusDraft'),
-        active: t('statusActive'),
-        paused: t('statusPaused'),
-        running: t('statusRunning'),
-        error: t('statusError'),
-        archived: t('statusArchived'),
     };
     const statusToneClass: Record<Agent['status'], string> = {
         draft: 'bg-text-muted/10 text-text-muted',
@@ -58,7 +68,7 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
         driveLabel = `${t('cadencePrefix')} ${drive.cadence}`;
     } else if (drive.kind === 'schedule') {
         driveLabel = drive.nextRunAt
-            ? t('runsOnScheduleNext', { time: format.relativeTime(drive.nextRunAt) })
+            ? t('runsOnScheduleNext', { time: relativeTimeText(drive.nextRunAt) })
             : t('runsOnSchedule');
     } else if (drive.kind === 'assigned') {
         driveLabel = t('runsWhenAssigned');
@@ -68,14 +78,14 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
     // "Last run" is the Agent's most recent ENDED run of any kind (Task,
     // fleet, heartbeat, chat), read from its runs by the list. Not
     // `lastRunAt`: that is the heartbeat's own last run. A run in progress is
-    // not an ended run — the status pill already says "Running".
+    // not an ended run — the status already says so.
     const latestRun = agent.latestRun ?? null;
     const lastRunAt = latestRun ? new Date(latestRun.finishedAt) : null;
     const lastRunStatusKey = agentLastRunStatusKey(latestRun?.status);
     const lastRunLabel =
         lastRunAt && !Number.isNaN(lastRunAt.getTime())
             ? t('lastRun', {
-                  time: format.relativeTime(lastRunAt),
+                  time: relativeTimeText(lastRunAt),
                   status: lastRunStatusKey
                       ? t(lastRunStatusKey)
                       : (latestRun?.status ?? t('lastRunUnknown')),
@@ -112,21 +122,40 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
                 </div>
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-sm font-semibold text-text dark:text-text-dark truncate">
+                        <h3
+                            dir="auto"
+                            className="text-sm font-semibold text-text dark:text-text-dark truncate"
+                        >
                             {agent.name}
                         </h3>
                         <div className="flex items-center gap-1 shrink-0">
-                            <span
-                                className={`text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded ${statusToneClass[agent.status]}`}
-                            >
-                                {statusLabel[agent.status]}
-                            </span>
+                            {hasLiveStatus ? null : (
+                                <span
+                                    className={`text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded ${statusToneClass[agent.status]}`}
+                                >
+                                    {t(AGENT_STATUS_KEYS[agent.status])}
+                                </span>
+                            )}
                             {actions ? <div className="relative z-10">{actions}</div> : null}
                         </div>
                     </div>
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 truncate">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-muted dark:text-text-muted-dark mt-1 truncate"
+                    >
                         {agent.title ?? t('noTitle')}
                     </p>
+                    {hasLiveStatus ? (
+                        <div className="mt-2 h-4" data-testid="agent-card-live-status">
+                            {liveStatus ? (
+                                <AgentStatusDot
+                                    status={liveStatus}
+                                    isDraft={agent.status === 'draft'}
+                                    compact
+                                />
+                            ) : null}
+                        </div>
+                    ) : null}
                     <div className="flex items-center gap-2 mt-3 text-[11px] text-text-secondary dark:text-text-secondary-dark">
                         <span className="px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark">
                             {scopeLabel[agent.scope]}

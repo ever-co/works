@@ -6,6 +6,8 @@ import { useRouter } from '@/i18n/navigation';
 import { Archive, Check, Loader2, ShieldQuestion } from 'lucide-react';
 import type { KbDocumentDto } from '@ever-works/contracts';
 import { acceptKbDocumentAction, archiveKbDocumentAction } from '@/app/actions/works/kb-review';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 /**
  * Memory upgrades M8 — the "edit then accept" half of the review queue.
@@ -28,6 +30,7 @@ export interface KbReviewBannerProps {
 
 export function KbReviewBanner({ workId, document: doc }: KbReviewBannerProps) {
     const t = useTranslations('dashboard.workDetail.kb');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [resolved, setResolved] = useState(false);
     const [busy, setBusy] = useState<'accept' | 'archive' | null>(null);
@@ -41,9 +44,10 @@ export function KbReviewBanner({ workId, document: doc }: KbReviewBannerProps) {
                 const args = { workId, docId: doc.id, path: doc.path };
                 const result =
                     kind === 'accept'
-                        ? await acceptKbDocumentAction(args)
-                        : await archiveKbDocumentAction(args);
+                        ? await answerOf(acceptKbDocumentAction(args))
+                        : await answerOf(archiveKbDocumentAction(args));
                 if (result.success) {
+                    noteLibraryChange();
                     setResolved(true);
                     try {
                         router.refresh();
@@ -52,11 +56,11 @@ export function KbReviewBanner({ workId, document: doc }: KbReviewBannerProps) {
                     }
                     return;
                 }
-                setError(result.error ?? 'Action failed');
+                setError(result.error ?? t('workbench.contextMenu.updateFailed'));
                 setBusy(null);
             })();
         },
-        [workId, doc.id, doc.path, router],
+        [answerOf, workId, doc.id, doc.path, router, t],
     );
 
     // Additive by construction: `null` / `accepted` renders nothing, so

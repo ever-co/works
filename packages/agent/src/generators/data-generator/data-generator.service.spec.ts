@@ -12,6 +12,7 @@ import { CategoryIconService } from '../../services/category-icon';
 import { WorksConfigWriterService } from '../../works-config/services/works-config-writer.service';
 import { DataGeneratorService, isRepositoryNotFoundError } from './data-generator.service';
 import { DataRepository, RuntimeYamlCompatibilityError } from './data-repository';
+import type { ReadCopy } from '../../utils/shared-checkout-reader.utils';
 
 describe('DataGeneratorService runtime YAML certification', () => {
     let service: DataGeneratorService;
@@ -68,7 +69,13 @@ describe('DataGeneratorService runtime YAML certification', () => {
         };
         const dir = await mkdtemp(join(tmpdir(), 'work-website-chat-'));
         gitFacade.cloneOrPull.mockResolvedValue(dir);
-        Object.assign(gitFacade, { addAll: jest.fn(), commit: jest.fn(), push: jest.fn() });
+        Object.assign(gitFacade, {
+            addAll: jest.fn(),
+            commit: jest.fn(),
+            push: jest.fn(),
+            resolveRef: jest.fn().mockResolvedValue('sha-0'),
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
+        });
         jest.spyOn(service, 'refreshDataCache').mockResolvedValue(null);
         await (await DataRepository.create(dir)).writeConfig(current);
 
@@ -311,6 +318,50 @@ describe('DataGeneratorService runtime YAML certification', () => {
         expect(assertRuntimeCompatible).not.toHaveBeenCalled();
     });
 
+    describe('getItems when the clone fails', () => {
+        const unauthorized = Object.assign(new Error('HTTP Error: 401 Unauthorized'), {
+            code: 'HttpError',
+            data: { statusCode: 401 },
+        });
+
+        it('answers an empty list, and throws for a caller who has to know', async () => {
+            gitFacade.cloneOrPull.mockRejectedValue(unauthorized);
+
+            await expect(service.getItems(work, user)).resolves.toEqual([]);
+            await expect(
+                service.getItems(work, user, { failWhenUnreadable: true }),
+            ).rejects.toThrow('401');
+        });
+
+        it('answers an empty list for a repository that does not exist yet', async () => {
+            gitFacade.cloneOrPull.mockRejectedValue(new Error('HTTP Error: 404 Not Found'));
+            gitFacade.repositoryExists.mockResolvedValue(false);
+
+            await expect(
+                service.getItems(work, user, { failWhenUnreadable: true }),
+            ).resolves.toEqual([]);
+        });
+    });
+
+    describe('isDataRepositoryAbsent', () => {
+        const notFound = new Error('HTTP Error: 404 Not Found');
+
+        it('says yes only when the provider confirms that the repository does not exist', async () => {
+            gitFacade.repositoryExists.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+
+            await expect(service.isDataRepositoryAbsent(work, notFound)).resolves.toBe(true);
+            await expect(service.isDataRepositoryAbsent(work, notFound)).resolves.toBe(false);
+        });
+
+        it('says no without asking the provider when the Git account has to be reconnected', async () => {
+            gitFacade.repositoryExists.mockClear();
+            const disconnected = new Error('Please reconnect your Git account to continue.');
+
+            await expect(service.isDataRepositoryAbsent(work, disconnected)).resolves.toBe(false);
+            expect(gitFacade.repositoryExists).not.toHaveBeenCalled();
+        });
+    });
+
     it('never clones a derived data repository for a Work with no repository (EW-P2-4 Project Work)', async () => {
         const projectWork = { ...work, kind: 'project' } as unknown as Work;
         // A tolerant read answers empty; a direct repository read is refused.
@@ -519,6 +570,15 @@ describe('DataGeneratorService runtime YAML certification', () => {
     });
 
     describe('refreshDataCache — kinds with no directory corpus (live e2e 2026-10-18)', () => {
+        const directoryData = () =>
+            ({
+                getConfig: jest.fn().mockResolvedValue({ company_name: 'Acme' }),
+                getCategories: jest.fn().mockResolvedValue([{}, {}]),
+                getTags: jest.fn().mockResolvedValue([]),
+                countItems: jest.fn().mockResolvedValue(3),
+                countComparisons: jest.fn().mockResolvedValue(0),
+            }) as unknown as DataRepository;
+
         it.each(['app', 'repo', 'project'])(
             'answers null for a %s Work without cloning and without a WARN',
             async (kind) => {
@@ -538,18 +598,28 @@ describe('DataGeneratorService runtime YAML certification', () => {
         it('still refreshes a directory Work (control)', async () => {
             const updateWork = jest.fn();
             (service as any).workOperations.updateWork = updateWork;
-            jest.spyOn(DataRepository, 'create').mockResolvedValue({
-                getConfig: jest.fn().mockResolvedValue({ company_name: 'Acme' }),
-                getCategories: jest.fn().mockResolvedValue([{}, {}]),
-                getTags: jest.fn().mockResolvedValue([]),
-                countItems: jest.fn().mockResolvedValue(3),
-                countComparisons: jest.fn().mockResolvedValue(0),
-            } as unknown as DataRepository);
+            jest.spyOn(DataRepository, 'create').mockResolvedValue(directoryData());
 
             await expect(
                 service.refreshDataCache({ ...work, kind: 'directory' } as unknown as Work, user),
             ).resolves.toMatchObject({ categoriesCount: 2, itemsCount: 3 });
             expect(updateWork).toHaveBeenCalledTimes(1);
+        });
+
+        it('stores nothing from a copy a run may still write in', async () => {
+            const updateWork = jest.fn();
+            (service as any).workOperations.updateWork = updateWork;
+            jest.spyOn(DataRepository, 'create').mockResolvedValue(directoryData());
+            const readAsItIs: ReadCopy = ({ read }) => read('/tmp/field-notes-data', false);
+
+            await expect(
+                service.refreshDataCache(
+                    { ...work, kind: 'directory' } as unknown as Work,
+                    user,
+                    readAsItIs,
+                ),
+            ).resolves.toBeNull();
+            expect(updateWork).not.toHaveBeenCalled();
         });
     });
 });

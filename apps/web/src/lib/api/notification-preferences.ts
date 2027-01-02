@@ -2,6 +2,7 @@ import 'server-only';
 import type {
     NotificationMatrixDto,
     NotificationMatrixResetResultDto,
+    NotificationTestEmailResultDto,
 } from '@ever-works/contracts';
 import { serverFetch, serverMutation } from './server-api';
 
@@ -83,6 +84,16 @@ export const notificationPreferencesAPI = {
             method: 'PUT',
             endpoint: `/notifications/matrix/event/${encodeURIComponent(eventKey)}`,
             data: { channelIds },
+            wrapInData: false,
+        });
+    },
+    /** AW-13 — one test email to the caller's own address; the API limits how many. */
+    sendTestEmail: async () => {
+        return serverMutation<NotificationTestEmailResultDto>({
+            method: 'POST',
+            endpoint: '/notifications/test-email',
+            data: {},
+            changesNothing: true,
             wrapInData: false,
         });
     },

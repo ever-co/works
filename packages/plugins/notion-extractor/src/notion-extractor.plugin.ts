@@ -310,7 +310,7 @@ export class NotionExtractorPlugin implements IPlugin, IContentExtractorPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Ever Works Team' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: false,
 			systemPlugin: false,
 			supplementary: true,

@@ -7,14 +7,12 @@ import { ROUTES } from '@/lib/constants';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Settings, Power, PowerOff, ExternalLink } from 'lucide-react';
+import { EventSourceFailureLabel } from './EventSourceFailure';
 import { PluginIcon } from './PluginIcon';
 import { PluginEnablePanel } from './PluginEnablePanel';
 import { PluginDisableWarning } from './PluginDisableWarning';
-import {
-    getCategoryLabel,
-    getCapabilityLabel,
-    HIDDEN_CAPABILITIES,
-} from '@/lib/utils/plugin-category-icons';
+import { HIDDEN_CAPABILITIES } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from './use-plugin-names';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
 
 interface PluginCardProps {
@@ -42,6 +40,7 @@ function safeExternalUrl(raw: string | undefined | null): string | undefined {
 
 export function PluginCard({ plugin }: PluginCardProps) {
     const t = useTranslations('dashboard.plugins');
+    const { categoryName, capabilityName } = usePluginNames();
 
     const {
         isPending,
@@ -89,18 +88,22 @@ export function PluginCard({ plugin }: PluginCardProps) {
                         <p className="text-[11px] text-text-muted dark:text-text-muted-dark mt-0.5">
                             v{plugin.version}
                             {plugin.systemPlugin && (
-                                <span className="ml-1 text-primary">&middot; {t('system')}</span>
+                                <span className="ms-1 text-primary">&middot; {t('system')}</span>
                             )}
                             {plugin.builtIn && !plugin.systemPlugin && (
-                                <span className="ml-1">&middot; {t('builtIn')}</span>
+                                <span className="ms-1">&middot; {t('builtIn')}</span>
                             )}
+                            <EventSourceFailureLabel plugin={plugin} className="ms-1.5" />
                         </p>
                     </div>
                 </div>
 
                 {/* Description */}
                 {plugin.description && (
-                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark leading-relaxed line-clamp-2 mb-3">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark leading-relaxed line-clamp-2 mb-3"
+                    >
                         {plugin.description}
                     </p>
                 )}
@@ -108,14 +111,14 @@ export function PluginCard({ plugin }: PluginCardProps) {
                 {/* Capability tags */}
                 <div className="flex flex-wrap gap-1 mb-auto">
                     <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark">
-                        {getCategoryLabel(plugin.category)}
+                        {categoryName(plugin.category)}
                     </span>
                     {visibleCaps.slice(0, 2).map((cap) => (
                         <span
                             key={cap}
                             className="text-[11px] px-1.5 py-0.5 rounded-md bg-surface-tertiary dark:bg-white/6 text-text-muted dark:text-text-muted-dark"
                         >
-                            {getCapabilityLabel(cap)}
+                            {capabilityName(cap)}
                         </span>
                     ))}
                     {visibleCaps.length > 2 && (
@@ -155,7 +158,7 @@ export function PluginCard({ plugin }: PluginCardProps) {
                             disabled={isPending}
                             loading={isPending}
                             className={cn(
-                                'ml-auto shrink-0 px-2.5 py-1 text-xs rounded-md gap-1',
+                                'ms-auto shrink-0 px-2.5 py-1 text-xs rounded-md gap-1',
                                 optimisticEnabled &&
                                     'text-danger hover:text-danger hover:bg-danger/10',
                             )}

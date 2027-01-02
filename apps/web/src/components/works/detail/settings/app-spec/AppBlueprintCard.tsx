@@ -12,6 +12,8 @@ import {
 } from '@/app/actions/dashboard/app-spec';
 import { AppBlueprintUpgradeDialog } from './AppBlueprintUpgradeDialog';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer, type LostAnswer } from '@/lib/lost-answer';
 
 /**
  * APW-03 T31 (lane aw-blueprints) — the Blueprint card on the App spec settings tab
@@ -111,10 +113,11 @@ type DialogState =
 
 export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppBlueprintCardProps) {
     const t = useTranslations('dashboard.workDetail.settings.appSpec.blueprint');
+    const answerOf = useAnswerOf();
     const inputId = useId();
     const [dialog, setDialog] = useState<DialogState>(null);
     const [busy, setBusy] = useState(false);
-    const [refusal, setRefusal] = useState<BlueprintRefusalCode | null>(null);
+    const [refusal, setRefusal] = useState<string | null>(null);
     const [chosenId, setChosenId] = useState('');
 
     const notice = blueprintUpgradeNotice(state);
@@ -123,7 +126,9 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
     const running = blueprintRunActive(state);
 
     // Message leaves are camelCase (plan §8), so the API's `not_found` reads `notFound`.
-    const refusalText = (code: BlueprintRefusalCode) => {
+    const refusalText = (failed: { code: BlueprintRefusalCode } | LostAnswer) => {
+        if (isLostAnswer(failed)) return failed.error;
+        const { code } = failed;
         const leaf = code === 'not_found' ? 'notFound' : code;
         return t.has(`refusal.${leaf}`) ? t(`refusal.${leaf}`) : t('refusal.unknown');
     };
@@ -135,10 +140,10 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
         try {
             const result =
                 dialog.variant === 'apply'
-                    ? await applyBlueprintAction(workId, dialog.blueprintId)
-                    : await upgradeBlueprintAction(workId, dialog.version);
+                    ? await answerOf(applyBlueprintAction(workId, dialog.blueprintId))
+                    : await answerOf(upgradeBlueprintAction(workId, dialog.version));
             if (!result.success) {
-                setRefusal(result.code);
+                setRefusal(refusalText(result));
                 return;
             }
             setDialog(null);
@@ -168,9 +173,11 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
         setBusy(true);
         setRefusal(null);
         try {
-            const result = await dismissBlueprintUpgradeAction(workId, version);
+            const result = await answerOf(dismissBlueprintUpgradeAction(workId, version), {
+                canRepeat: true,
+            });
             if (!result.success) {
-                setRefusal(result.code);
+                setRefusal(refusalText(result));
                 return;
             }
             onStateChange({ blueprintUpgradeDismissedVersion: result.data.version });
@@ -205,7 +212,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                         {matchChip && (
                             <span
                                 data-testid="app-blueprint-match"
-                                className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs dark:bg-gray-800"
+                                className="ms-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs dark:bg-gray-800"
                             >
                                 {matchChip}
                             </span>
@@ -288,7 +295,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                         </span>
                     )}
                     {canEdit && (
-                        <span className="ml-auto flex gap-2">
+                        <span className="ms-auto flex gap-2">
                             <Button
                                 size="sm"
                                 disabled={busy || running}
@@ -344,7 +351,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                                   })}
                         </a>
                         {proposal.breaking && (
-                            <span className="ml-2 text-xs font-medium">{t('breaking')}</span>
+                            <span className="ms-2 text-xs font-medium">{t('breaking')}</span>
                         )}
                     </p>
                     {proposal.baseKnown === false && <p>{t('baseUnknown')}</p>}
@@ -353,7 +360,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                             <p data-testid="app-blueprint-conflict-count">
                                 {t('conflicts', { count: proposal.conflictCount ?? 0 })}
                             </p>
-                            <ul className="list-disc pl-5" data-testid="app-blueprint-conflicts">
+                            <ul className="list-disc ps-5" data-testid="app-blueprint-conflicts">
                                 {(proposal.conflicts ?? []).map((conflict) => (
                                     <li key={conflict.path}>
                                         <code>{conflict.path}</code>
@@ -391,7 +398,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                     data-testid="app-blueprint-refusal"
                     role="alert"
                 >
-                    {refusalText(refusal)}
+                    {refusal}
                 </p>
             )}
 

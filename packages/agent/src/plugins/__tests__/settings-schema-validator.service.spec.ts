@@ -3,7 +3,7 @@ import {
     SettingsSchemaValidatorService,
     SettingsScope,
 } from '../services/settings-schema-validator.service';
-import type { JsonSchema } from '@ever-works/plugin';
+import { labeledChoices, type JsonSchema } from '@ever-works/plugin';
 
 describe('SettingsSchemaValidatorService', () => {
     let service: SettingsSchemaValidatorService;
@@ -86,6 +86,23 @@ describe('SettingsSchemaValidatorService', () => {
 
             const invalidResult = service.validateSettings({ theme: 'blue' }, schema, 'global');
             expect(invalidResult.valid).toBe(false);
+        });
+
+        it('accepts every labeled choice and refuses any other value', () => {
+            const choices = labeledChoices([
+                { value: 'light', label: 'Light' },
+                { value: 'dark', label: 'Dark' },
+            ]);
+            const schema: JsonSchema = {
+                type: 'object',
+                properties: {
+                    theme: { type: 'string', ...choices },
+                },
+            };
+
+            expect(service.validateSettings({ theme: 'light' }, schema, 'global').valid).toBe(true);
+            expect(service.validateSettings({ theme: 'dark' }, schema, 'global').valid).toBe(true);
+            expect(service.validateSettings({ theme: 'Dark' }, schema, 'global').valid).toBe(false);
         });
 
         it('should filter properties by scope', () => {
@@ -630,6 +647,201 @@ describe('SettingsSchemaValidatorService', () => {
     // CodeQL js/resource-exhaustion-from-deep-object-traversal: settings are a
     // request body, and Ajv runs with `allErrors: true`, so it walks the whole
     // value and reports one error per offending element.
+    describe('a wrong choice of a setting with labelled choices', () => {
+        const databaseChoices = labeledChoices([
+            { value: 'managed', label: 'Managed database' },
+            { value: 'custom', label: 'My own database' },
+        ]);
+        const oneOfError = '/choice: must match exactly one schema in oneOf';
+
+        function errorsFor(settings: Record<string, unknown>, property: JsonSchema): string[] {
+            const schema: JsonSchema = { type: 'object', properties: { choice: property } };
+            return service.validateSettings(settings, schema, 'global').errors;
+        }
+
+        it('answers one error, with the allowed values', () => {
+            const property: JsonSchema = { type: 'string', ...databaseChoices };
+
+            const errors = errorsFor({ choice: 'shared' }, property);
+
+            expect(errors).toEqual([
+                '/choice: must be equal to one of the allowed values. Allowed values: managed, custom',
+            ]);
+        });
+
+        it('keeps the other errors of the same setting', () => {
+            const property: JsonSchema = { type: 'string', ...databaseChoices };
+
+            const errors = errorsFor({ choice: 7 }, property);
+
+            expect(errors).toHaveLength(2);
+            expect(errors).toContain('/choice: must be string (expected string)');
+        });
+
+        it('answers one error for each wrong item of a list', () => {
+            const items: JsonSchema = { type: 'string', ...databaseChoices };
+
+            const errors = errorsFor(
+                { choice: ['managed', 'shared', 'none'] },
+                { type: 'array', items },
+            );
+
+            expect(errors).toEqual([
+                expect.stringMatching(/^\/choice\/1: .*Allowed values: managed, custom$/),
+                expect.stringMatching(/^\/choice\/2: .*Allowed values: managed, custom$/),
+            ]);
+        });
+
+        it('counts a wrong setting once among the errors it does not list', () => {
+            const property: JsonSchema = { type: 'string', ...databaseChoices };
+            const names = Array.from({ length: 25 }, (_, index) => `choice${index}`);
+            const properties = Object.fromEntries(names.map((name) => [name, property]));
+            const settings = Object.fromEntries(names.map((name) => [name, 'shared']));
+
+            const { errors } = service.validateSettings(
+                settings,
+                { type: 'object', properties },
+                'global',
+            );
+
+            expect(errors).toHaveLength(21);
+            expect(errors.at(-1)).toBe('…and 5 more errors');
+        });
+
+        it('answers the same, and as fast, when the setting has a long name', () => {
+            const choices = labeledChoices(
+                Array.from({ length: 10 }, (_, index) => ({
+                    value: `size-${index}`,
+                    label: `Size ${index}`,
+                })),
+            );
+            const sizesByName: JsonSchema = {
+                type: 'object',
+                additionalProperties: { type: 'array', items: { type: 'string', ...choices } },
+            };
+            const wrongSizes = Array.from({ length: 1000 }, (_, index) => `wrong-${index}`);
+            const longName = 'n'.repeat(20_000);
+
+            const forShortName = errorsFor({ choice: { shirts: wrongSizes } }, sizesByName);
+            const startedAt = performance.now();
+            const forLongName = errorsFor({ choice: { [longName]: wrongSizes } }, sizesByName);
+            const elapsedMs = performance.now() - startedAt;
+
+            expect(forShortName).toHaveLength(21);
+            expect(forShortName.at(-1)).toBe('…and 980 more errors');
+            const renamed = forLongName.map((error) => error.replace(longName, 'shirts'));
+            expect(renamed).toEqual(forShortName);
+            expect(elapsedMs).toBeLessThan(2000);
+        });
+
+        it('keeps the oneOf error of a value that the enum allows but no label names', () => {
+            const errors = errorsFor(
+                { choice: ['none', 'shared'] },
+                {
+                    type: 'array',
+                    items: { ...databaseChoices, enum: ['managed', 'custom', 'shared'] },
+                },
+            );
+
+            expect(errors).toEqual([
+                expect.stringMatching(/^\/choice\/0: .*Allowed values: managed, custom, shared$/),
+                '/choice/1: must be equal to constant',
+                '/choice/1: must be equal to constant',
+                '/choice/1: must match exactly one schema in oneOf',
+            ]);
+        });
+
+        it('keeps every error of a oneOf whose branches are rules of their own', () => {
+            const errors = errorsFor(
+                { choice: { kind: 'unknown' } },
+                {
+                    type: 'object',
+                    oneOf: [
+                        { properties: { kind: { const: 'github' } }, required: ['kind'] },
+                        { properties: { kind: { const: 'dockerhub' } }, required: ['kind'] },
+                    ],
+                },
+            );
+
+            expect(errors).toEqual([
+                '/choice/kind: must be equal to constant',
+                '/choice/kind: must be equal to constant',
+                oneOfError,
+            ]);
+        });
+
+        it('keeps the oneOf errors beside an enum when a branch is more than a choice', () => {
+            const errors = errorsFor(
+                { choice: 'c' },
+                {
+                    type: 'string',
+                    enum: ['a', 'b'],
+                    oneOf: [{ const: 'a' }, { const: 'b', minLength: 2 }],
+                },
+            );
+
+            expect(errors).toContain(oneOfError);
+            expect(errors).toContain('/choice: must be equal to constant');
+        });
+
+        it('keeps the oneOf errors of labelled choices without an enum', () => {
+            const errors = errorsFor(
+                { choice: 'shared' },
+                { type: 'string', oneOf: databaseChoices.oneOf },
+            );
+
+            expect(errors).toContain(oneOfError);
+        });
+    });
+
+    describe('a value that is stored already', () => {
+        const schema = {
+            type: 'object',
+            properties: {
+                count: { type: 'number', maximum: 10 },
+                hosts: { type: 'array', items: { type: 'string', maxLength: 5 } },
+                'a/b~c': { type: 'number', maximum: 10 },
+                token: { type: 'string', maxLength: 5, 'x-secret': true },
+            },
+            additionalProperties: false,
+        } as unknown as JsonSchema;
+
+        const isAccepted = (settings: Record<string, unknown>, stored = settings) =>
+            service.validateSettings(settings, schema, 'user', {
+                storedSettings: structuredClone(stored),
+            }).valid;
+
+        it.each([
+            ['a number', { count: 50 }],
+            ['a list', { hosts: ['far.too.long'] }],
+            ['a setting with a slash in its name', { 'a/b~c': 50 }],
+        ])('passes unchanged: %s', (_case, settings) => {
+            expect(service.validateSettings(settings, schema, 'user').valid).toBe(false);
+            expect(isAccepted(settings)).toBe(true);
+        });
+
+        it.each([
+            ['another number', { count: 51 }, { count: 50 }],
+            ['a number stored as text', { count: 50 }, { count: '50' }],
+            ['a longer list', { hosts: ['far.too.long', 'a'] }, { hosts: ['far.too.long'] }],
+            ['a value nobody stored', { count: 50 }, {}],
+            ['the value of another setting', { count: 50 }, { 'a/b~c': 50 }],
+            ['a secret', { token: 'too long' }, { token: 'too long' }],
+            ['an unknown setting', { other: 1 }, { other: 1 }],
+        ])('is refused as before: %s', (_case, settings, stored) => {
+            expect(isAccepted(settings, stored)).toBe(false);
+        });
+
+        it('reports only the errors of the changed values', () => {
+            const settings = { count: 50, hosts: ['far.too.long'] };
+            const { errors } = service.validateSettings(settings, schema, 'user', {
+                storedSettings: { count: 50 },
+            });
+            expect(errors).toHaveLength(1);
+            expect(errors[0]).toContain('hosts');
+        });
+    });
+
     describe('bounded work on a hostile settings body', () => {
         const schema: JsonSchema = {
             type: 'object',

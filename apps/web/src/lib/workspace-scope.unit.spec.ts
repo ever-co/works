@@ -5,6 +5,7 @@ import {
     getLegacyOrganizationDashboardRedirect,
     parseWorkspacePath,
     toApiScopeHeader,
+    withoutWorkspacePrefix,
 } from './workspace-scope';
 
 describe('workspace URL contract', () => {
@@ -25,6 +26,17 @@ describe('workspace URL contract', () => {
         '/org/@personal/dashboard',
     ])('rejects malformed canonical Organization path %s', (pathname) => {
         expect(() => parseWorkspacePath(pathname)).toThrow('Invalid Organization workspace path');
+    });
+
+    it.each([
+        ['/org/ever', '/'],
+        ['/org/ever/', '/'],
+        ['/org/ever/works/w1/items', '/works/w1/items'],
+        ['/works/w1/items', '/works/w1/items'],
+        ['/org-invite/token', '/org-invite/token'],
+        ['/', '/'],
+    ])('reads the page of %s without its Organization', (pathname, page) => {
+        expect(withoutWorkspacePrefix(pathname)).toBe(page);
     });
 
     it('uses a reserved personal sentinel that cannot collide with an Organization slug', () => {

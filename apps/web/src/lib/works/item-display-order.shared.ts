@@ -1,3 +1,6 @@
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
+
 /**
  * An item's display order as the API takes it. `UpdateItemDto.order`
  * (`packages/agent/src/items-generator/dto/update-item.dto.ts`) is
@@ -9,14 +12,14 @@
  */
 export type ItemDisplayOrderInput = { ok: true; value: number | undefined } | { ok: false };
 
-/** Read the dialog's text field: empty, or a whole number of 0 or more. */
-export function parseItemDisplayOrder(raw: string): ItemDisplayOrderInput {
-    const trimmed = raw.trim();
-    if (trimmed === '') {
+/** Read the dialog's number field: empty, or a whole number of 0 or more. */
+export function parseItemDisplayOrder(value: FieldNumber): ItemDisplayOrderInput {
+    if (value === null) {
         return { ok: true, value: undefined };
     }
-    const value = Number(trimmed);
-    // `Number.isInteger` is false for NaN, Infinity and fractions.
+    if (value instanceof UnreadableNumber) {
+        return { ok: false };
+    }
     if (!Number.isInteger(value) || value < 0) {
         return { ok: false };
     }

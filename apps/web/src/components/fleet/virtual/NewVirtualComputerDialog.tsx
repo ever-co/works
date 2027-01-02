@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
     FLEET_VIRTUAL_CPU_CHOICES,
@@ -24,6 +24,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import {
     effectiveHost,
     formatGiB,
@@ -31,6 +32,7 @@ import {
     VIRTUAL_REASON_KEYS,
     type VirtualForm,
 } from './virtual.shared';
+import { sizeText } from '@/lib/utils/size-text';
 
 const FIELD =
     'h-8 w-full rounded-md border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2 text-sm';
@@ -60,6 +62,7 @@ export function NewVirtualComputerDialog({
     onCreated?: (created: FleetVirtualCreateResponse) => void;
 }) {
     const t = useTranslations('fleet.virtual');
+    const locale = useLocale();
     const [form, setForm] = useState<VirtualForm>(() =>
         initialVirtualForm(DEFAULT_SYSTEM, hostNodeId),
     );
@@ -67,13 +70,17 @@ export function NewVirtualComputerDialog({
     const [loadError, setLoadError] = useState<FleetLinkError | null>(null);
     const [error, setError] = useState<FleetLinkError | null>(null);
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
 
     // Load (and re-judge) the hosts whenever the dialog opens or the system changes.
     useEffect(() => {
         if (!open) return;
         let live = true;
         setLoadError(null);
-        void fleetVirtualOptionsAction(hostNodeId ?? 'auto', form.systemId).then((result) => {
+        const load = answerOf(fleetVirtualOptionsAction(hostNodeId ?? 'auto', form.systemId), {
+            canRepeat: true,
+        });
+        void load.then((result) => {
             if (!live) return;
             if (result.ok) setOptions(result.data);
             else setLoadError(result.error);
@@ -81,7 +88,7 @@ export function NewVirtualComputerDialog({
         return () => {
             live = false;
         };
-    }, [open, hostNodeId, form.systemId]);
+    }, [open, hostNodeId, form.systemId, answerOf]);
 
     useEffect(() => {
         if (open) {
@@ -119,7 +126,7 @@ export function NewVirtualComputerDialog({
         if (!canCreate || !system) return;
         setError(null);
         startTransition(async () => {
-            const result = await createFleetVirtualAction(
+            const answer = createFleetVirtualAction(
                 form.hostNodeId === 'auto' ? 'auto' : form.hostNodeId,
                 {
                     name: form.name,
@@ -131,6 +138,7 @@ export function NewVirtualComputerDialog({
                     confirm: true,
                 },
             );
+            const result = await answerOf(answer);
             if (result.ok) {
                 toast.success(t('create.created', { name: form.name, host: host?.name ?? '' }));
                 onCreated?.(result.data);
@@ -229,8 +237,9 @@ export function NewVirtualComputerDialog({
                                     {option.eligible
                                         ? t('create.hostLine', {
                                               name: option.name,
-                                              memory: formatGiB(option.freeMemoryMiB) ?? '—',
-                                              disk: formatGiB(option.freeDiskMiB) ?? '—',
+                                              memory:
+                                                  formatGiB(option.freeMemoryMiB, locale) ?? '—',
+                                              disk: formatGiB(option.freeDiskMiB, locale) ?? '—',
                                           })
                                         : `${option.name} — ${reason(option)}`}
                                 </option>
@@ -258,7 +267,7 @@ export function NewVirtualComputerDialog({
                             legend={t('create.memory')}
                             choices={FLEET_VIRTUAL_MEMORY_GIB_CHOICES}
                             value={form.memoryGiB}
-                            format={(value) => `${value} GB`}
+                            format={(value) => sizeText(value, 'GB', locale)}
                             onChange={(value) => set('memoryGiB', value)}
                         />
                         {isVm ? (
@@ -266,7 +275,7 @@ export function NewVirtualComputerDialog({
                                 legend={t('create.disk')}
                                 choices={FLEET_VIRTUAL_DISK_GIB_CHOICES}
                                 value={form.diskGiB}
-                                format={(value) => `${value} GB`}
+                                format={(value) => sizeText(value, 'GB', locale)}
                                 onChange={(value) => set('diskGiB', value)}
                             />
                         ) : null}
@@ -277,7 +286,9 @@ export function NewVirtualComputerDialog({
                         data-testid="fleet-virtual-note"
                     >
                         {isVm
-                            ? t('create.noteVm', { host: host?.name ?? '' })
+                            ? t('create.noteVm', {
+                                  host: host?.name ?? t('create.theHost'),
+                              })
                             : t('create.noteContainer', {
                                   host: host?.name ?? t('create.theHost'),
                               })}
@@ -287,7 +298,7 @@ export function NewVirtualComputerDialog({
                             className="text-xs text-text-muted dark:text-text-muted-dark"
                             data-testid="fleet-virtual-summary"
                         >
-                            {summary}
+                            <bdi>{summary}</bdi>
                         </p>
                     ) : null}
                     {error ? (

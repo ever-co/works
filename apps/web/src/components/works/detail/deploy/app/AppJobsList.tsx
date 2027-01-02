@@ -148,7 +148,7 @@ export function AppJobsList({
                                         data-testid="app-job-logs"
                                     >
                                         <ScrollText
-                                            className="mr-1 h-3.5 w-3.5"
+                                            className="me-1 h-3.5 w-3.5"
                                             aria-hidden="true"
                                         />
                                         {t('logs')}
@@ -171,7 +171,7 @@ export function AppJobsList({
                                         aria-label={t('runAria', { name: job.name })}
                                         data-testid="app-job-run-open"
                                     >
-                                        <Play className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                                        <Play className="me-1 h-3.5 w-3.5" aria-hidden="true" />
                                         {t('run')}
                                     </Button>
                                 </div>

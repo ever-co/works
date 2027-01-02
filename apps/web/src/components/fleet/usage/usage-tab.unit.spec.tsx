@@ -20,6 +20,7 @@ import {
 } from './usage-tab.shared';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (namespace: string) => (key: string, vars?: Record<string, unknown>) => {
         let node: unknown = en;
         for (const part of `${namespace}.${key}`.split('.'))
@@ -187,7 +188,7 @@ describe('the Usage tab blocks', () => {
         fireEvent.click(screen.getByText('claude-sonnet-4-5'));
         expect(onModel).toHaveBeenCalledWith('claude-sonnet-4-5');
         expect(screen.getByTestId('fleet-usage-catching-up').textContent).toContain(
-            'catching up · 42 % scanned on build-01',
+            'catching up · 42% scanned on build-01',
         );
         expect(screen.getByTestId('fleet-usage-sessions').textContent).toContain(
             'other (not started from Ever Works) 7',

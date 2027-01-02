@@ -7,9 +7,14 @@ import React, { type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en' });
+    return {
+        useTranslations: () => (key: string) => key,
+        useFormatter: () => format,
+    };
+});
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: ReactNode; href: string }) => (
@@ -116,5 +121,15 @@ describe('MeetingsList — page variant (default)', () => {
         expect(screen.getByText('filterBar.reset').closest('a')?.getAttribute('href')).toBe(
             '/meetings',
         );
+    });
+});
+
+describe('MeetingsList: the head of the panel on a phone', () => {
+    it('moves the button under the text instead of squeezing the text', () => {
+        render(<MeetingsList meetings={[]} variant="panel" basePath="/memory" hash="#meetings" />);
+        const text = screen.getByRole('heading', { level: 2, name: 'title' }).parentElement
+            ?.parentElement;
+        expect(text).toHaveClass('min-w-0', 'flex-1', 'basis-60');
+        expect(text?.parentElement).toHaveClass('flex-wrap');
     });
 });

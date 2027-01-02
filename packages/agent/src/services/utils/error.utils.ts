@@ -1,4 +1,9 @@
-import { BadRequestException, HttpException, Logger } from '@nestjs/common';
+import {
+    BadRequestException,
+    HttpException,
+    InternalServerErrorException,
+    Logger,
+} from '@nestjs/common';
 import { redactErrorText } from '../../utils/error-text-redaction';
 
 // Security: upstream API / git error strings flow back to users (on app.ever.works, possibly an
@@ -44,6 +49,44 @@ function collectErrorMessages(error: unknown): string[] {
     return [...new Set(messages)];
 }
 
+/** What the AI providers say, in lower case, when an account or its free models are used up. */
+const AI_REFUSALS: readonly { said: readonly string[]; message: string }[] = [
+    {
+        said: ['free-models-per-'],
+        message:
+            'The free AI models have reached their limit for now. Try again later, or add your own AI key in the plugin settings.',
+    },
+    {
+        said: [
+            'insufficient credits',
+            'insufficient_quota',
+            'exceeded your current quota',
+            'requires more credits',
+            'credit balance is too low',
+        ],
+        message:
+            'The account at the AI provider has run out of credits. Add credits there or choose another AI provider in the plugin settings. If you use the built-in one, try again later.',
+    },
+    {
+        said: ['no endpoints found for', 'is not a valid model id', 'model_not_found'],
+        message: 'This AI model is no longer offered. Choose another model and try again.',
+    },
+];
+
+/** A self-hosted provider names the model it does not have: `model "llama3" not found`. */
+const UNKNOWN_LOCAL_MODEL = /\bmodel ['"`][^'"`\n]{1,200}['"`] not found/;
+
+function aiRefusalMessage(lowerMessage: string): string | undefined {
+    const refusal = AI_REFUSALS.find(({ said }) =>
+        said.some((text) => lowerMessage.includes(text)),
+    );
+    if (refusal) return refusal.message;
+    if (UNKNOWN_LOCAL_MODEL.test(lowerMessage)) {
+        return 'The AI provider does not have this model. Choose another model and try again.';
+    }
+    return undefined;
+}
+
 export function rethrowAsNormalized(
     error: unknown,
     logger: Logger,
@@ -63,6 +106,20 @@ export function rethrowAsNormalized(
     });
 }
 
+/** {@link rethrowAsNormalized} for a request that was right: the failure is ours, so it is a 500. */
+export function rethrowAsServerFailure(error: unknown, logger: Logger, context: string): never {
+    if (error instanceof HttpException) {
+        throw error;
+    }
+
+    logger.error(`Error ${context}:`, error);
+
+    throw new InternalServerErrorException({
+        status: 'error',
+        message: normalizeGeneratorError(error),
+    });
+}
+
 export function normalizeGeneratorError(error: any): string {
     if (!error) {
         return 'Unknown error';
@@ -73,6 +130,16 @@ export function normalizeGeneratorError(error: any): string {
     const detailedMessage = messages.join(': ');
 
     const lowerMessage = detailedMessage.toLowerCase();
+
+    // Before "not found", which would blame a missing model on the repository.
+    const aiRefusal = aiRefusalMessage(lowerMessage);
+    if (aiRefusal) {
+        // The provider's own words name the model, or the page to add credits on.
+        const answer = redactCredentials(detailedMessage);
+        const isExplained = answer.includes(aiRefusal);
+        if (isExplained) return answer;
+        return `${aiRefusal} The AI provider said: ${answer}`;
+    }
 
     if (lowerMessage.includes('not found')) {
         return 'Repository not found. Please verify the repository exists and try again.';

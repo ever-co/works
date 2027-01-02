@@ -3,13 +3,16 @@
 import { useState, useCallback } from 'react';
 import { AlertCircle, AlertTriangle, ArrowRight, Check, Clipboard } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
+
+type SettingsAction = 'configureAi' | 'connectGithub' | 'updateGit' | 'viewBudgets' | 'openPlugins';
 
 /** Map a known error message to the most relevant settings page. */
 export function getSettingsLink(
     error: string,
     workId: string,
-): { label: string; href: string } | null {
+): { action: SettingsAction; href: string } | null {
     const m = error.toLowerCase();
     if (
         m.includes('ai provider') ||
@@ -19,7 +22,7 @@ export function getSettingsLink(
         m.includes('openai') ||
         m.includes('anthropic')
     ) {
-        return { label: 'Configure AI provider', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
+        return { action: 'configureAi', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
     }
     if (
         m.includes('no connected account') ||
@@ -27,7 +30,7 @@ export function getSettingsLink(
         m.includes('github app') ||
         m.includes('installation')
     ) {
-        return { label: 'Connect GitHub', href: ROUTES.DASHBOARD_SETTINGS_GITHUB_APP };
+        return { action: 'connectGithub', href: ROUTES.DASHBOARD_SETTINGS_GITHUB_APP };
     }
     if (
         m.includes('git provider') ||
@@ -35,11 +38,11 @@ export function getSettingsLink(
         m.includes('authentication') ||
         m.includes('unauthorized')
     ) {
-        return { label: 'Update Git settings', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
+        return { action: 'updateGit', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
     }
     if (m.includes('quota') || m.includes('budget') || m.includes('limit exceeded')) {
         return {
-            label: 'View usage & budgets',
+            action: 'viewBudgets',
             href: ROUTES.DASHBOARD_WORK_SETTINGS_BUDGETS(workId),
         };
     }
@@ -49,23 +52,9 @@ export function getSettingsLink(
         m.includes('plugin') ||
         m.includes('missing')
     ) {
-        return { label: 'Go to plugins', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
+        return { action: 'openPlugins', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
     }
     return null;
-}
-
-/** Returns a compact relative time string, e.g. "3h ago", "2d ago". */
-function relativeTime(dateStr: string): string {
-    const diff = Date.now() - new Date(dateStr).getTime();
-    const s = Math.floor(diff / 1000);
-    if (s < 60) return 'just now';
-    const m = Math.floor(s / 60);
-    if (m < 60) return `${m}m ago`;
-    const h = Math.floor(m / 60);
-    if (h < 24) return `${h}h ago`;
-    const d = Math.floor(h / 24);
-    if (d < 30) return `${d}d ago`;
-    return new Date(dateStr).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 
 interface WorkErrorPopupProps {
@@ -92,6 +81,7 @@ export function WorkErrorPopup({
     updatedAt,
 }: WorkErrorPopupProps) {
     const t = useTranslations('dashboard.workCard');
+    const relativeTimeText = useRelativeTimeText();
     const [copied, setCopied] = useState(false);
     const settingsLink = message ? getSettingsLink(message, workId) : null;
     const activityHref = ROUTES.DASHBOARD_WORK_ACTIVITY(workId);
@@ -132,7 +122,7 @@ export function WorkErrorPopup({
                 </div>
                 {updatedAt && (
                     <span className="text-[10px] text-text-muted dark:text-zinc-500 shrink-0">
-                        {relativeTime(updatedAt)}
+                        {relativeTimeText(updatedAt)}
                     </span>
                 )}
             </div>
@@ -143,12 +133,12 @@ export function WorkErrorPopup({
             {/* Message / warnings + copy button */}
             <div className="px-3 py-2 group relative">
                 {message && !isWarn && (
-                    <p className="text-[11px] leading-relaxed text-text-secondary dark:text-zinc-400 wrap-break-word pr-6">
+                    <p className="text-[11px] leading-relaxed text-text-secondary dark:text-zinc-400 wrap-break-word pe-6">
                         {message}
                     </p>
                 )}
                 {isWarn && warnings && (
-                    <ul className="flex flex-col gap-0.5 pr-6">
+                    <ul className="flex flex-col gap-0.5 pe-6">
                         {warnings.map((w, i) => (
                             <li
                                 key={i}
@@ -165,8 +155,8 @@ export function WorkErrorPopup({
                 <button
                     type="button"
                     onClick={handleCopy}
-                    title={copied ? 'Copied!' : 'Copy error'}
-                    className="absolute top-2 right-0 p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity text-text-muted dark:text-zinc-500 hover:text-text dark:hover:text-zinc-200"
+                    title={copied ? t('statusPopup.copied') : t('statusPopup.copy')}
+                    className="absolute top-2 end-0 p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity text-text-muted dark:text-zinc-500 hover:text-text dark:hover:text-zinc-200"
                 >
                     {copied ? (
                         <Check className="w-3 h-3 text-green-500" />
@@ -184,8 +174,8 @@ export function WorkErrorPopup({
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1 text-[11px] text-blue-600 dark:text-blue-400 hover:underline underline-offset-2"
                     >
-                        {settingsLink.label}
-                        <ArrowRight className="w-3 h-3 shrink-0" />
+                        {t(`statusPopup.actions.${settingsLink.action}`)}
+                        <ArrowRight className="w-3 h-3 shrink-0 rtl:rotate-180" />
                     </a>
                 )}
                 <a
@@ -194,7 +184,7 @@ export function WorkErrorPopup({
                     className="inline-flex items-center gap-1 text-[11px] text-text-muted dark:text-zinc-500 hover:underline underline-offset-2"
                 >
                     {t('statusPopup.viewDetails')}
-                    <ArrowRight className="w-3 h-3 shrink-0" />
+                    <ArrowRight className="w-3 h-3 shrink-0 rtl:rotate-180" />
                 </a>
             </div>
         </div>

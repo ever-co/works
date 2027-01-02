@@ -1,7 +1,7 @@
 'use client';
 
 import { RECORD_TAB_PARAM, withRecordTab, type RecordListView } from '@/lib/record-visibility';
-import { useState, useTransition, useEffect, type ReactNode } from 'react';
+import { useState, useTransition, useEffect, useMemo, type ReactNode } from 'react';
 import { HelpLink } from '@/components/help/HelpLink';
 import { Target, Search, PenLine } from 'lucide-react';
 import { Select } from '@/components/ui/select';
@@ -57,14 +57,15 @@ interface MissionsListProps {
  * Mission-only composer.
  */
 
-const MISSION_PLACEHOLDERS: ReadonlyArray<string> = [
-    'e.g. "Curate the best AI coding assistants and refresh the list weekly"',
-    'e.g. "Maintain a directory of remote-friendly climate-tech companies"',
-    'e.g. "Track new MCP servers shipped each week and tag the standout ones"',
-    'e.g. "Publish a fresh investor-targeted comparison of OSS observability tools every month"',
-    'e.g. "Keep an awesome-list of TypeScript ESLint rules in sync with the latest releases"',
-    'e.g. "Spin up a niche directory of Tailwind component libraries and refresh metadata"',
-];
+/** Example prompts the composer types out, under `dashboard.missionsPage.quickAdd.examples`. */
+const MISSION_EXAMPLE_KEYS = [
+    'aiCodingAssistants',
+    'climateTech',
+    'mcpServers',
+    'observability',
+    'eslintRules',
+    'tailwindLibraries',
+] as const;
 
 export function MissionsList({
     missions,
@@ -75,6 +76,12 @@ export function MissionsList({
     tab = 'mine',
 }: MissionsListProps) {
     const t = useTranslations('dashboard.missionsPage');
+    const tPages = useTranslations('common.pagination');
+    // The composer restarts its typing animation whenever this list changes, so it is kept stable.
+    const placeholderExamples = useMemo(
+        () => MISSION_EXAMPLE_KEYS.map((key) => t(`quickAdd.examples.${key}`)),
+        [t],
+    );
     const [draft, setDraft] = useState('');
     const [attachments, setAttachments] = useState<ReadonlyArray<ComposerAttachment>>([]);
     const [submitting, startSubmit] = useTransition();
@@ -94,14 +101,14 @@ export function MissionsList({
             (a) => (a.kind === 'file' || a.kind === 'folder-file') && a.uploading,
         );
         if (uploadsInProgress) {
-            toast.error('Wait for attachments to finish uploading before starting the chat.');
+            toast.error(t('quickAdd.uploading'));
             return;
         }
         const failedUploads = attachments.some(
             (a) => (a.kind === 'file' || a.kind === 'folder-file') && a.error,
         );
         if (failedUploads) {
-            toast.error('Remove failed attachments before starting the chat.');
+            toast.error(t('quickAdd.uploadFailed'));
             return;
         }
         // The quick-add composer no longer creates a Mission inline.
@@ -151,9 +158,9 @@ export function MissionsList({
                     onChange={setDraft}
                     onSubmit={submit}
                     submitting={submitting}
-                    placeholderExamples={MISSION_PLACEHOLDERS}
+                    placeholderExamples={placeholderExamples}
                     ariaLabel={t('quickAdd.label')}
-                    submitTitle="Start in chat"
+                    submitTitle={t('quickAdd.startInChat')}
                     testId="missions-quick-add"
                     onAttachmentsChange={setAttachments}
                 />
@@ -178,22 +185,22 @@ export function MissionsList({
                 </div>
             </div>
 
-            <form className="mb-5 flex flex-col gap-2 @lg/main:flex-row @lg/main:items-end">
+            <form className="mb-5 flex flex-col gap-2 @lg/main:flex-row @lg/main:flex-wrap @lg/main:items-end">
                 {tab !== 'mine' ? (
                     <input type="hidden" name={RECORD_TAB_PARAM} value={tab} />
                 ) : null}
-                <label className="flex-1 min-w-0">
+                <label className="min-w-0 flex-1 @lg/main:min-w-32">
                     <span className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                         {t('filterBar.search')}
                     </span>
                     <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted dark:text-text-muted-dark pointer-events-none" />
+                        <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted dark:text-text-muted-dark pointer-events-none" />
                         <input
                             name="search"
                             defaultValue={filters?.search ?? ''}
                             placeholder={t('filterBar.searchPlaceholder')}
                             maxLength={500}
-                            className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark pl-9 pr-4 py-2 h-9 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
+                            className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark ps-9 pe-4 py-1.5 h-8 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
                         />
                     </div>
                 </label>
@@ -211,7 +218,7 @@ export function MissionsList({
                         <option value="">{t('filterBar.anyStatus')}</option>
                         {MISSION_STATUSES.map((status) => (
                             <option key={status} value={status}>
-                                {status}
+                                {t(`statuses.${status}`)}
                             </option>
                         ))}
                     </Select>
@@ -235,7 +242,7 @@ export function MissionsList({
                     role="alert"
                     className="mb-5 rounded-lg border border-danger/30 bg-danger/5 p-4"
                 >
-                    <p className="text-sm font-medium text-danger">Could not load Missions.</p>
+                    <p className="text-sm font-medium text-danger">{t('loadFailed')}</p>
                     <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                         {loadError}
                     </p>
@@ -274,10 +281,13 @@ export function MissionsList({
                 <nav className="mt-5 flex items-center justify-between gap-3 text-xs text-text-muted dark:text-text-muted-dark">
                     {missions.length > 0 ? (
                         <span>
-                            Showing {pagination.offset + 1}-{pagination.offset + missions.length}
+                            {tPages('showing', {
+                                from: pagination.offset + 1,
+                                to: pagination.offset + missions.length,
+                            })}
                         </span>
                     ) : (
-                        <span>No results on this page</span>
+                        <span>{tPages('emptyPage')}</span>
                     )}
                     <div className="flex items-center gap-2">
                         {pagination.hasPrevious ? (
@@ -285,7 +295,7 @@ export function MissionsList({
                                 href={pagination.previousHref}
                                 className="rounded-md border border-border/60 dark:border-border-dark/60 px-3 py-1.5 text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark"
                             >
-                                Previous
+                                {tPages('previous')}
                             </Link>
                         ) : null}
                         {pagination.hasNext ? (
@@ -293,7 +303,7 @@ export function MissionsList({
                                 href={pagination.nextHref}
                                 className="rounded-md border border-border/60 dark:border-border-dark/60 px-3 py-1.5 text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark"
                             >
-                                Next
+                                {tPages('next')}
                             </Link>
                         ) : null}
                     </div>

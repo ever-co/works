@@ -109,6 +109,7 @@ import { PrReviewApiModule } from './pr-review/pr-review.module';
 import { TelemetryModule } from './telemetry/telemetry.module';
 import { UsersModule } from './users/users.module';
 import { ScopeModule } from './scope/scope.module';
+import { AccountRequiredGuard } from './auth/account-required/account-required.guard';
 import { ScopeOwnershipGuard } from './scope/scope-ownership.guard';
 import { SessionScopeGuard } from './scope/session-scope.guard';
 import { IntegrationPrincipalGuard } from './auth/integration/integration-principal.guard';
@@ -120,6 +121,7 @@ import { SafetyApiModule } from './safety/safety.module';
 import { FunnelAnalyticsBindingModule } from './telemetry/funnel-analytics-binding.module';
 import { AppWorksTelemetryBindingModule } from './telemetry/app-works-telemetry-binding.module';
 import { AppsTierPolicyBindingModule } from './app-works/apps-tier-policy-binding.module';
+import { MultipartNamesModule } from './uploads/multipart-names.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { MemoryFilesApiModule } from './memory-files/memory-files.module';
 import { MemoryFactsApiModule } from './memory-facts/memory-facts.module';
@@ -202,6 +204,8 @@ import { DemoModule } from './demo/demo.module';
         // KnowledgeBaseService's DI graph is resolved (WorksModule
         // imports KnowledgeBaseModule, which depends on the token).
         KbStorageModule,
+        // Global: every multipart route reads the names of uploaded files the same way.
+        MultipartNamesModule,
         WorksModule,
         MailModule,
         // Notifications v2 (EW-650 + EW-663) — additive surfaces. v1
@@ -409,7 +413,7 @@ import { DemoModule } from './demo/demo.module';
         SchedulesModule,
         // Home (AW-19) — read-only GET /api/home/summary: the morning read
         // composed from decisions, the Runs ledger, schedules, costs and the
-        // Live Feed, one status per block. Additive; no new schema.
+        // Live Feed, one status per block, and the blocks a person has hidden.
         HomeModule,
         // Workspace search (AW-01) — read-only GET /api/workspace-search
         // behind the dashboard command palette. Additive; reads existing
@@ -623,6 +627,13 @@ import { DemoModule } from './demo/demo.module';
         {
             provide: APP_GUARD,
             useClass: ScopeOwnershipGuard,
+        },
+        // Publishing, inviting, paying, domains, API keys and schedules need a saved account:
+        // refused to a temporary one with `403 ACCOUNT_REQUIRED`. Runs after the session guard
+        // (who is calling) and the scope checks (so it never answers for someone else's Work).
+        {
+            provide: APP_GUARD,
+            useClass: AccountRequiredGuard,
         },
         {
             provide: APP_GUARD,

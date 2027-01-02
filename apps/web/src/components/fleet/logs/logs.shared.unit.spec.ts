@@ -142,25 +142,29 @@ describe('footer (spec §5.1 … §5.4)', () => {
     };
 
     it('reads following, held, bytes, redactions', () => {
-        expect(logFooterParts(base).map((part) => part.key)).toEqual([
+        expect(logFooterParts(base, 'en').map((part) => part.key)).toEqual([
             'footerFollowing',
             'footerHeld',
             'footerBytes',
             'footerRedactions',
         ]);
-        expect(logFooterParts(base)[2]?.values).toEqual({ bytes: '1.2 MB' });
+        expect(logFooterParts(base, 'en')[2]?.values).toEqual({ bytes: '1.2 MB' });
+        expect(logFooterParts(base, 'ru')[2]?.values).toEqual({ bytes: '1,2 МБ' });
     });
 
     it('reads paused with its count, the filter, drops and discards', () => {
-        const parts = logFooterParts({
-            ...base,
-            paused: true,
-            pausedCount: 12,
-            filter: 'nginx',
-            shown: 37,
-            dropped: 1240,
-            discarded: 3,
-        });
+        const parts = logFooterParts(
+            {
+                ...base,
+                paused: true,
+                pausedCount: 12,
+                filter: 'nginx',
+                shown: 37,
+                dropped: 1240,
+                discarded: 3,
+            },
+            'en',
+        );
         expect(parts.map((part) => part.key)).toEqual([
             'footerPaused',
             'footerFiltered',

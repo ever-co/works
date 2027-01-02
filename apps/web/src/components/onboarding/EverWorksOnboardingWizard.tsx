@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { ArrowRight, Check } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
@@ -18,6 +19,7 @@ import { PluginsCatalogStep } from './steps/PluginsCatalogStep';
 import { ProfileStep } from './steps/ProfileStep';
 import { RosterStep } from './steps/RosterStep';
 import { CommunicationStep, SLACK_CONNECTOR_PLUGIN_ID } from './steps/CommunicationStep';
+import { discordPluginOf } from './steps/discord-webhook';
 import { CreateWorkStep, type QuickCreateStarted } from './steps/CreateWorkStep';
 import { CaptchaBox } from './CaptchaBox';
 import { useTurnstile } from './use-turnstile';
@@ -39,11 +41,31 @@ import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import { quickCreateSlugFromPrompt } from '@/lib/works/work-slug.shared';
-import { readPromptHandoff, workKindLabel } from './prompt-handoff';
-import type { StartedWork } from './generation-console';
+import {
+    forgetFirstRun,
+    readFirstRun,
+    saveFirstRun,
+    updateFirstRun,
+    type FirstRun,
+} from './first-run-memory';
+import {
+    newCorrelationId,
+    readCorrelationId,
+    readPromptHandoff,
+    withoutLinkLines,
+} from './prompt-handoff';
+import { useCatalogCardTexts } from './use-catalog-card-texts';
+import type { ResumedRun, StartedWork } from './generation-console';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { useAnonymousAccount } from '@/lib/anonymous/anonymous-account-context';
+import { loadNewVersion, PAGE_IS_LEAVING } from '@/lib/utils/load-new-version';
+import { findLostStart, LONGEST_CREATION_MS } from './lost-start';
+import { START_RUNNING_CODE } from '@/lib/works/start-refusal';
+import type { quickCreateWorkAction } from '@/app/actions/works/quick-create';
+import type { QuickCreateWorkResponse } from '@/lib/api/works';
+import { fetchWorkStatusFromApi, type FetchWorkStatus } from './use-generation-console';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 export interface EverWorksOnboardingWizardProps {
     readonly open: boolean;
@@ -61,6 +83,11 @@ export interface EverWorksOnboardingWizardProps {
      * for everyone else. Never a step of its own, and nothing waits for it.
      */
     readonly connectSuggestion?: ConnectSuggestion | null;
+    /**
+     * Set only on the standalone /onboarding page: after a reload or Back, the prompt and the
+     * Work of this account are there again. The dashboard's copy of the wizard keeps nothing.
+     */
+    readonly accountId?: string;
     readonly onClose: () => void;
     /**
      * "Open your Work" from the generation console. `href` is where to land
@@ -83,9 +110,12 @@ export function EverWorksOnboardingWizard({
     initialConnections,
     initialDeviceAuthStatuses,
     connectSuggestion = null,
+    accountId,
     onClose,
     onOpenWork,
 }: EverWorksOnboardingWizardProps) {
+    const t = useTranslations('onboarding.setup');
+    const answerOf = useAnswerOf();
     const mounted = useMounted();
     const router = useRouter();
     // EW-617: set only on the standalone /onboarding page for a temporary account. The wizard
@@ -111,6 +141,8 @@ export function EverWorksOnboardingWizard({
     // CAPTCHA_PROVIDER is unset.
     const turnstile = useTurnstile();
 
+    const [resumed] = useState(() => runToResume(accountId));
+
     // EW-617 G8 — correlation UUID minted on wizard mount, threaded
     // into telemetry events server-side so ops can trace the full
     // funnel (landing → wizard → work created → deploy ready). If the
@@ -118,29 +150,22 @@ export function EverWorksOnboardingWizard({
     // re-use it so the funnel chain is continuous from
     // `landing_prompt_submit` onwards.
     const correlationId = useMemo(() => {
-        if (typeof window !== 'undefined') {
-            const fromHash = readHashParam(window.location.hash, 'corrId');
-            if (fromHash && /^[A-Za-z0-9_-]{8,64}$/.test(fromHash)) return fromHash;
-        }
-        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-            return crypto.randomUUID();
-        }
-        // Fallback for environments without crypto.randomUUID — only
-        // used in legacy browsers / older Node test envs.
-        return `corr-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    }, []);
+        const fromHash =
+            typeof window === 'undefined' ? null : readCorrelationId(window.location.hash);
+        return fromHash ?? resumed?.correlationId ?? newCorrelationId();
+    }, [resumed]);
 
     const flow = useOnboardingFlow({
         initial: initialState,
         catalog,
         patchState: async (patch) => {
-            const result = await patchOnboardingState(patch);
+            const result = await answerOf(patchOnboardingState(patch), { canRepeat: true });
             // If the server-action wrapper reports `success: false` (e.g. API
             // 4xx/5xx, validation error), surface it so the user knows their
             // progress wasn't saved. Silent failures previously let the user
             // click through the whole wizard with nothing persisted.
             if (!result.success) {
-                toast.error(result.error ?? 'Failed to save your onboarding progress');
+                toast.error(result.error ?? t('saveFailed'));
             }
         },
         trackEvent: (event, props) => {
@@ -159,7 +184,8 @@ export function EverWorksOnboardingWizard({
     // generation starts by itself (`autoStart` below: they pressed Start on the
     // home page already). Until it starts, "Customize setup" opens the full
     // wizard. Removing the hand-off from the URL below is also what keeps a
-    // reload or Back from starting a second Work. This used to jump straight to
+    // reload or Back from starting a second Work; the tab's first run (`resumed`)
+    // is what brings the prompt back then. This used to jump straight to
     // step 11 of 11 with every earlier step shown as done, which read as the
     // wizard skipping itself. Once per mount, and only while open: the
     // dashboard mounts this wizard closed on every page, and pages such as
@@ -170,31 +196,56 @@ export function EverWorksOnboardingWizard({
     // sanitises and bounds it (control chars stripped, 5000-char cap — the same
     // limit the contract and QuickCreateWorkDto enforce).
     const promptHydratedRef = useRef(false);
+    const filesNoteRef = useRef<string | undefined>(undefined);
+    const leftFilesRef = useRef<readonly string[]>([]);
+    const notAddedText = useCallback(
+        (names: readonly string[]) => t('quickStart.filesNotAdded', { names: names.join(', ') }),
+        [t],
+    );
+    const [promptNotes, setPromptNotes] = useState<readonly string[]>([]);
+    const [fileNotes, setFileNotes] = useState<readonly string[]>([]);
     const startQuickStart = flow.startQuickStart;
     useEffect(() => {
         if (!mounted || !open || promptHydratedRef.current) return;
         if (typeof window === 'undefined') return;
         promptHydratedRef.current = true;
         const handoff = readPromptHandoff(window.location.href);
+        const opening = resumed ?? handoff;
+        if (!opening) return;
+
+        const { prompt, kind, filesNote } = opening;
+        filesNoteRef.current = filesNote;
+        startQuickStart(prompt, kind);
+        if (accountId && !resumed) {
+            saveFirstRun({ accountId, prompt, kind, filesNote, correlationId });
+        }
         if (!handoff) return;
 
-        startQuickStart(handoff.prompt, handoff.kind);
+        const { shortened, filesLeft, leftFiles = [] } = handoff;
+        leftFilesRef.current = leftFiles;
+        if (shortened) setPromptNotes([t('quickStart.promptShortened')]);
+        setFileNotes([
+            ...(handoff.filesNote ? [t('quickStart.filesComing')] : []),
+            ...(filesLeft ? [t('quickStart.filesLeft')] : []),
+            ...(leftFiles.length > 0 ? [notAddedText(leftFiles)] : []),
+        ]);
 
-        // Strip what the hand-off consumed (prompt, corrId, type) so a reload
+        // Strip what the hand-off consumed (prompt, corrId, type, repos, attachments, files) so a reload
         // doesn't re-trigger it and the prompt doesn't leak to analytics
         // referers. corrId was already read into `correlationId` above.
         window.history.replaceState({}, '', handoff.cleanedHref);
-    }, [mounted, open, startQuickStart]);
+    }, [accountId, correlationId, mounted, notAddedText, open, resumed, startQuickStart, t]);
 
     // A started generation pins the wizard to its console: leaving the step
     // would drop the live view, and the Work exists now.
     const [runBusy, setRunBusy] = useState(false);
-    const [startedWork, setStartedWork] = useState<StartedWork | null>(null);
+    const [startedWork, setStartedWork] = useState<StartedWork | null>(resumed?.work ?? null);
     const runLocked = runBusy || startedWork !== null;
     const finishFlow = flow.finish;
 
     const openWork = useCallback(
         (work: StartedWork, href: string) => {
+            updateFirstRun({ opened: true });
             if (onOpenWork) {
                 onOpenWork(work, href);
                 return;
@@ -215,21 +266,37 @@ export function EverWorksOnboardingWizard({
             );
             return;
         }
+        // Closed before the generation was asked for: Back must not start it by itself.
+        updateFirstRun({ tried: true });
         onClose();
     }, [onClose, openWork, startedWork]);
 
     // A "Try again" after a failed run starts another generation; onboarding is
     // completed (and `onboarding_completed` sent) for the first one only.
-    const onboardingCompletedRef = useRef(false);
+    const onboardingCompletedRef = useRef(Boolean(resumed?.work));
+    const { handoffKind } = flow;
+    const startedPrompt = flow.state.prompt;
     const handleGenerationStarted = useCallback(
         (work: StartedWork) => {
             setStartedWork(work);
+            if (accountId) {
+                // Written whole: "Customize setup" dropped what was kept before.
+                saveFirstRun({
+                    accountId,
+                    prompt: startedPrompt || work.name,
+                    kind: handoffKind,
+                    correlationId,
+                    tried: true,
+                    work,
+                    startedAt: new Date().toISOString(),
+                });
+            }
             if (onboardingCompletedRef.current) return;
             onboardingCompletedRef.current = true;
             // Onboarding is done; the wizard stays open on the console.
             finishFlow({ close: false });
         },
-        [finishFlow],
+        [accountId, correlationId, finishFlow, handoffKind, startedPrompt],
     );
 
     const refreshConnections = async (pluginId?: string) => {
@@ -237,8 +304,11 @@ export function EverWorksOnboardingWizard({
         if (target.length === 0) return;
         setIsStatusLoading(true);
         try {
-            const result = await getOnboardingPluginStatuses(
-                target.map((p) => ({ pluginId: p.pluginId, capabilities: p.capabilities })),
+            const result = await answerOf(
+                getOnboardingPluginStatuses(
+                    target.map((p) => ({ pluginId: p.pluginId, capabilities: p.capabilities })),
+                ),
+                { canRepeat: true },
             );
             if (result.success && result.data) {
                 setConnections((prev) => ({ ...prev, ...result.data!.connections }));
@@ -252,7 +322,70 @@ export function EverWorksOnboardingWizard({
         }
     };
 
-    const handoffKind = flow.handoffKind;
+    /** Goes on with the Work of a start whose own answer does not name it. */
+    const followStart = async (waitedMs: number): ReturnType<typeof quickCreateWorkAction> => {
+        const work = await findLostStart(correlationId, waitedMs);
+        if (!work) return { success: false, error: t('console.errors.start') };
+        const generation = { historyId: '', message: '' };
+        return { success: true, data: { status: 'pending', work, generation } };
+    };
+
+    /**
+     * Sends the start. A page older than the server is loaded again and then starts by itself.
+     * When any other start gets no answer, or was sent before and is still creating its Work, that
+     * Work is looked for.
+     */
+    const askForWork = async (
+        input: Parameters<typeof quickCreateWorkAction>[0],
+    ): ReturnType<typeof quickCreateWorkAction> => {
+        const askedAt = Date.now();
+        try {
+            const actions = await import('@/app/actions/works/quick-create');
+            const answer = await actions.quickCreateWorkAction(input);
+            if (answer.code !== START_RUNNING_CODE) return answer;
+            return await followStart(LONGEST_CREATION_MS);
+        } catch (error) {
+            if (accountId && loadNewVersion(error)) {
+                saveFirstRun({
+                    accountId,
+                    prompt: input.prompt,
+                    kind: handoffKind,
+                    filesNote: input.filesNote,
+                    correlationId,
+                });
+                return PAGE_IS_LEAVING;
+            }
+            return followStart(Date.now() - askedAt);
+        }
+    };
+
+    /** The console of the standalone page goes on in the new version: the tab remembers its Work. */
+    const fetchWorkStatus: FetchWorkStatus = async (workId) => {
+        try {
+            return await fetchWorkStatusFromApi(workId);
+        } catch (error) {
+            if (!accountId || !loadNewVersion(error)) throw error;
+            return PAGE_IS_LEAVING;
+        }
+    };
+
+    /** Says under the prompt which of the announced files the new Work really has. */
+    const noteAddedFiles = (files: QuickCreateWorkResponse['files']) => {
+        const comingText = t('quickStart.filesComing');
+        if (!files) {
+            // A start whose own answer got lost: nobody told the page whether a file was left out.
+            setFileNotes((notes) => notes.filter((note) => note !== comingText));
+            return;
+        }
+        const names = [...leftFilesRef.current, ...files.left];
+        // The API refuses the whole note when it is more than an hour old, and then names no file.
+        const isNoteRefused = files.added === 0 && files.left.length === 0;
+        setFileNotes([
+            ...(files.added > 0 ? [comingText] : []),
+            ...(isNoteRefused ? [t('quickStart.filesLeft')] : []),
+            ...(names.length > 0 ? [notAddedText(names)] : []),
+        ]);
+    };
 
     // EW-617 G4: anonymous + claimed users alike can one-click finish. The
     // endpoint reads provider defaults from onboarding state.
@@ -275,10 +408,11 @@ export function EverWorksOnboardingWizard({
                 },
             }),
         );
-        const { quickCreateWorkAction } = await import('@/app/actions/works/quick-create');
-        const result = await quickCreateWorkAction({
-            slug: slugifyPrompt(prompt),
-            name: deriveNameFromPrompt(prompt),
+        updateFirstRun({ prompt, tried: true });
+        const subject = withoutLinkLines(prompt);
+        const result = await askForWork({
+            slug: slugifyPrompt(subject),
+            name: deriveNameFromPrompt(subject),
             description: prompt.slice(0, 500),
             prompt,
             organization: false,
@@ -288,10 +422,13 @@ export function EverWorksOnboardingWizard({
             ...(handoffKind ? { kind: handoffKind } : {}),
             captchaToken: captchaToken || undefined,
             correlationId,
+            ...(filesNoteRef.current ? { filesNote: filesNoteRef.current } : {}),
         });
         if (!result.success) {
-            throw new Error(result.error ?? 'Failed to start generation');
+            // The message is in the page's language, so the code tells the console what went wrong.
+            throw new Error(result.error ?? t('console.errors.start'), { cause: result.code });
         }
+        noteAddedFiles(result.data?.files);
         return {
             workId: result.data?.work.id,
             workSlug: result.data?.work.slug,
@@ -303,6 +440,7 @@ export function EverWorksOnboardingWizard({
     const runHandlers: RunHandlers = {
         onBusyChange: setRunBusy,
         onGenerationStarted: handleGenerationStarted,
+        onWorkMissing: forgetStartedWork,
         onOpenWork: openWork,
     };
 
@@ -315,14 +453,15 @@ export function EverWorksOnboardingWizard({
     const isConfigStep = isConfigKind(currentStep.kind);
 
     const skipLabel = isConfigStep
-        ? 'Skip step'
+        ? t('footer.skipStep')
         : currentStep.kind === 'plugins-catalog'
-          ? 'Skip — set up later'
+          ? t('footer.skipForNow')
           : flow.isLastStep
-            ? 'Finish later'
-            : 'Skip step';
+            ? t('footer.finishLater')
+            : t('footer.skipStep');
 
-    const nextLabel = flow.isLastStep ? 'Finish' : 'Next';
+    const nextLabel = flow.isLastStep ? t('footer.finish') : t('footer.next');
+    const kindLabel = handoffKind ? t(`kinds.${handoffKind}`) : undefined;
 
     return (
         <Dialog open={open} onOpenChange={(next) => !next && handleDismiss()}>
@@ -331,30 +470,20 @@ export function EverWorksOnboardingWizard({
                 {quickStart ? null : (
                     <div
                         className={cn(
-                            'left-0 right-0 h-[3px] bg-border dark:bg-border-dark z-10',
+                            'start-0 end-0 h-[3px] bg-border dark:bg-border-dark z-10',
                             // Under the strip when there is one, instead of painting over its top edge.
                             saveAccountStrip ? 'relative' : 'absolute top-0 rounded-t-lg',
                         )}
                     >
                         <div
-                            className="h-full w-full origin-left bg-text dark:bg-white/70 transition-transform duration-500 ease-out rounded-t-2xl"
+                            className="h-full w-full origin-left rtl:origin-right bg-text dark:bg-white/70 transition-transform duration-500 ease-out rounded-t-2xl"
                             style={{ transform: `scaleX(${progressPercent / 100})` }}
                         />
                     </div>
                 )}
 
-                <div className="grid gap-0 md:grid-cols-[260px_1fr] min-h-[88dvh]">
-                    {quickStart ? (
-                        <QuickStartNav
-                            catalog={catalog}
-                            state={flow.state}
-                            stage={startedWork ? 'open' : runBusy ? 'generating' : 'generate'}
-                            fullStepCount={flow.steps.length}
-                            canCustomize={!runLocked}
-                            onCustomize={flow.customizeSetup}
-                            onClose={handleDismiss}
-                        />
-                    ) : (
+                <div className="grid grid-cols-1 gap-0 md:grid-cols-[260px_minmax(0,1fr)] min-h-[88dvh]">
+                    {quickStart ? null : (
                         <SideNav
                             steps={flow.steps}
                             activeIndex={stepIndex}
@@ -364,21 +493,28 @@ export function EverWorksOnboardingWizard({
                         />
                     )}
 
-                    <section className="flex flex-col">
+                    <section className="flex min-w-0 flex-col">
                         <div className="flex-1 overflow-y-auto px-8 pt-10 pb-6">
                             {quickStart ? (
                                 <CreateWorkStep
                                     onLeave={() => flow.finish()}
                                     prompt={flow.state.prompt}
-                                    onPromptChange={flow.setPrompt}
-                                    intro="Review or tweak your prompt, then generate. We create the Work with the setup on the left and build its content — you can follow every step below."
-                                    kindLabel={workKindLabel(handoffKind)}
+                                    onPromptChange={(prompt) => {
+                                        flow.setPrompt(prompt);
+                                        updateFirstRun({ prompt });
+                                    }}
+                                    intro={t('quickStart.intro')}
+                                    promptNotes={[...promptNotes, ...fileNotes]}
+                                    kindLabel={kindLabel}
                                     onQuickCreate={flow.state.prompt ? quickCreate : undefined}
                                     // Only the home-page hand-off opens the quick start, so
                                     // this visitor already pressed Start: generate without
                                     // a second click, once the captcha script has loaded
-                                    // or turned out to be blocked.
-                                    autoStart={turnstile.ready}
+                                    // or turned out to be blocked. After a reload it never
+                                    // starts what was already asked for.
+                                    autoStart={turnstile.ready && !resumed?.tried}
+                                    resumed={resumedRunOf(resumed)}
+                                    fetchWorkStatus={fetchWorkStatus}
                                     {...runHandlers}
                                 />
                             ) : (
@@ -391,7 +527,7 @@ export function EverWorksOnboardingWizard({
                                     deviceAuthStatuses={deviceAuthStatuses}
                                     isStatusLoading={isStatusLoading}
                                     quickCreate={quickCreate}
-                                    kindLabel={workKindLabel(handoffKind)}
+                                    kindLabel={kindLabel}
                                     runHandlers={runHandlers}
                                     connectSuggestion={connectSuggestion}
                                     onPluginConnected={(pluginId) =>
@@ -437,6 +573,21 @@ export function EverWorksOnboardingWizard({
                             />
                         )}
                     </section>
+
+                    {quickStart ? (
+                        <QuickStartNav
+                            catalog={catalog}
+                            state={flow.state}
+                            stage={startedWork ? 'open' : runBusy ? 'generating' : 'generate'}
+                            fullStepCount={flow.steps.length}
+                            canCustomize={!runLocked}
+                            onCustomize={() => {
+                                forgetFirstRun();
+                                flow.customizeSetup();
+                            }}
+                            onClose={handleDismiss}
+                        />
+                    ) : null}
                 </div>
             </DialogContent>
         </Dialog>
@@ -446,7 +597,30 @@ export function EverWorksOnboardingWizard({
 interface RunHandlers {
     readonly onBusyChange: (busy: boolean) => void;
     readonly onGenerationStarted: (work: StartedWork) => void;
+    readonly onWorkMissing: () => void;
     readonly onOpenWork: (work: StartedWork, href: string) => void;
+}
+
+/** The run this tab was busy with, unless the address brings a new prompt. */
+function runToResume(accountId: string | undefined): FirstRun | null {
+    if (typeof window === 'undefined' || !accountId) return null;
+    const run = readFirstRun(accountId);
+    if (!run) return null;
+
+    const { hash, href } = window.location;
+    const isAnotherPrompt = readHashParam(hash, 'corrId') !== run.correlationId;
+    if (readPromptHandoff(href) && isAnotherPrompt) return null;
+    return run;
+}
+
+/** The prompt stays: a reload shows it again, ready to be generated anew. */
+function forgetStartedWork(): void {
+    updateFirstRun({ work: undefined, startedAt: undefined, opened: undefined });
+}
+
+function resumedRunOf(run: FirstRun | null): ResumedRun | undefined {
+    if (!run?.work) return undefined;
+    return { work: run.work, startedAt: run.startedAt, opened: run.opened };
 }
 
 // ─── Subcomponents ─────────────────────────────────────────────────────────
@@ -454,7 +628,8 @@ interface RunHandlers {
 /**
  * The prompt-first quick start's side panel: a three-stage path instead of
  * the eleven wizard steps, the defaults the Work will be created with, and
- * the way into the full wizard.
+ * the way into the full wizard. It follows the step in the document, so a
+ * phone shows the running generation first; from `md` on it stands beside it.
  */
 function QuickStartNav({
     catalog,
@@ -473,38 +648,45 @@ function QuickStartNav({
     onCustomize: () => void;
     onClose: () => void;
 }) {
+    const t = useTranslations('onboarding.setup.quickStart');
+    const translateCards = useCatalogCardTexts();
     const stages: Array<{ label: string; status: 'done' | 'active' | 'todo' }> = [
-        { label: 'Your idea', status: 'done' },
+        { label: t('idea'), status: 'done' },
         {
-            label: stage === 'generating' ? 'Generating' : 'Generate',
+            label: stage === 'generating' ? t('generating') : t('generate'),
             status: stage === 'open' ? 'done' : 'active',
         },
-        { label: 'Open your Work', status: stage === 'open' ? 'active' : 'todo' },
+        { label: t('open'), status: stage === 'open' ? 'active' : 'todo' },
     ];
     const defaults = [
-        { label: 'AI', value: cardTitle(catalog.ai, state.ai.choice) },
-        { label: 'Git storage', value: cardTitle(catalog.storage, state.storage.choice) },
-        { label: 'Hosting', value: cardTitle(catalog.deploy, state.deploy.choice) },
+        { label: t('ai'), value: cardTitle(translateCards('ai', catalog.ai), state.ai.choice) },
+        {
+            label: t('storage'),
+            value: cardTitle(translateCards('storage', catalog.storage), state.storage.choice),
+        },
+        {
+            label: t('hosting'),
+            value: cardTitle(translateCards('deploy', catalog.deploy), state.deploy.choice),
+        },
     ];
 
     return (
         <aside
             data-testid="onboarding-quick-start"
-            className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-r border-border dark:border-border-dark"
+            className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-t border-border dark:border-border-dark md:order-first md:border-t-0 md:border-e"
         >
             <div className="px-5 pt-8 pb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-white/5 px-2.5 py-1 rounded-full mb-3">
-                    Quick start
+                    {t('badge')}
                 </span>
                 <h2 className="text-sm font-semibold text-text dark:text-text-dark leading-snug">
-                    Build from your idea
+                    {t('title')}
                 </h2>
                 <p className="text-[11px] leading-relaxed mt-1 text-text-muted dark:text-text-muted-dark">
-                    You started with a prompt, so your Work is set up with the defaults below. You
-                    can change any of them later in Settings.
+                    {t('description')}
                 </p>
             </div>
-            <ol className="px-3 pb-2 space-y-0.5" aria-label="Quick start progress">
+            <ol className="px-3 pb-2 space-y-0.5" aria-label={t('progress')}>
                 {stages.map((item, index) => (
                     <li
                         key={item.label}
@@ -525,7 +707,7 @@ function QuickStartNav({
                             )}
                         >
                             {item.status === 'done' ? (
-                                <Check className="h-3.5 w-3.5" aria-label="done" />
+                                <Check className="h-3.5 w-3.5" aria-label={t('done')} />
                             ) : (
                                 index + 1
                             )}
@@ -550,7 +732,7 @@ function QuickStartNav({
                 {defaults.map((row) => (
                     <div key={row.label} className="flex items-baseline justify-between gap-3">
                         <dt className="text-text-muted dark:text-text-muted-dark">{row.label}</dt>
-                        <dd className="truncate text-right text-text dark:text-text-dark">
+                        <dd className="truncate text-end text-text dark:text-text-dark">
                             {row.value}
                         </dd>
                     </div>
@@ -564,8 +746,8 @@ function QuickStartNav({
                         onClick={onCustomize}
                         className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark hover:underline"
                     >
-                        Customize setup instead ({fullStepCount} steps)
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                        {t('customize', { count: fullStepCount })}
+                        <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden />
                     </button>
                 </div>
             ) : null}
@@ -576,7 +758,7 @@ function QuickStartNav({
                     onClick={onClose}
                     className="w-4/5 mx-auto text-xs py-2.5 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 >
-                    Close
+                    {t('close')}
                 </Button>
             </div>
         </aside>
@@ -604,17 +786,19 @@ function SideNav({
     locked?: boolean;
     onClose: () => void;
 }) {
+    const t = useTranslations('onboarding.setup');
+
     return (
-        <aside className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-r border-border dark:border-border-dark">
+        <aside className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-e border-border dark:border-border-dark">
             <div className="px-5 pt-8 pb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-white/5 px-2.5 py-1 rounded-full mb-3">
-                    Setup
+                    {t('badge')}
                 </span>
                 <h2 className="text-sm font-semibold text-text dark:text-text-dark leading-snug">
-                    Get started with Ever Works
+                    {t('title')}
                 </h2>
                 <p className="text-[11px] leading-relaxed mt-1 text-text-muted dark:text-text-muted-dark">
-                    A guided multi-step walkthrough. You can change any choice later from Settings.
+                    {t('subtitle')}
                 </p>
             </div>
             <nav className="flex-1 px-3 pb-2 space-y-0.5 overflow-y-auto">
@@ -628,7 +812,7 @@ function SideNav({
                             onClick={() => onJump(index)}
                             disabled={locked && !isActive}
                             className={cn(
-                                'w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60',
+                                'w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-start transition-colors disabled:cursor-not-allowed disabled:opacity-60',
                                 isActive
                                     ? 'bg-surface dark:bg-white/5'
                                     : 'hover:bg-surface dark:hover:bg-surface-dark',
@@ -648,13 +832,13 @@ function SideNav({
                             </span>
                             <span
                                 className={cn(
-                                    'text-sm truncate transition-colors',
+                                    'min-w-0 text-sm transition-colors',
                                     isActive
                                         ? 'font-medium text-text dark:text-text-dark'
                                         : 'text-text-secondary dark:text-text-secondary-dark',
                                 )}
                             >
-                                {labelForStep(step)}
+                                {t(`steps.${step.kind}`)}
                             </span>
                         </button>
                     );
@@ -667,7 +851,7 @@ function SideNav({
                     onClick={onClose}
                     className="w-4/5 mx-auto text-xs py-2.5 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 >
-                    Close wizard
+                    {t('closeWizard')}
                 </Button>
             </div>
         </aside>
@@ -701,11 +885,16 @@ function StepBody({
     connectSuggestion: ConnectSuggestion | null;
     onPluginConnected: (pluginId: string) => void;
 }) {
+    const t = useTranslations('onboarding.setup');
+    const translateCards = useCatalogCardTexts();
+
     switch (step.kind) {
         case 'welcome':
             return (
                 <WelcomeStep
-                    upcomingSteps={flow.steps.filter((s) => s.kind !== 'welcome').map(labelForStep)}
+                    upcomingSteps={flow.steps
+                        .filter((s) => s.kind !== 'welcome')
+                        .map((s) => t(`steps.${s.kind}`))}
                     connectSuggestion={connectSuggestion}
                     onConnectNotNow={flow.goNext}
                 />
@@ -713,9 +902,9 @@ function StepBody({
         case 'ai-choice':
             return (
                 <ChoiceStep
-                    title="Your AI choice"
-                    description="Pick the AI provider that powers content generation."
-                    cards={catalog.ai}
+                    title={t('steps.ai-choice')}
+                    description={t('choices.ai.description')}
+                    cards={translateCards('ai', catalog.ai)}
                     selected={flow.state.ai.choice}
                     columns={3}
                     icons={AI_ICONS}
@@ -728,8 +917,8 @@ function StepBody({
             const plugin = pluginsById[pluginId] ?? null;
             return (
                 <ConfigStep
-                    title={`Configure ${plugin?.name ?? pluginId}`}
-                    description="Paste your credentials below. Skip to come back later."
+                    title={t('choices.configure', { name: plugin?.name ?? pluginId })}
+                    description={t('choices.ai.configDescription')}
                     plugin={plugin}
                     connection={connections[pluginId] ?? null}
                     deviceAuthStatus={deviceAuthStatuses[pluginId] ?? null}
@@ -740,9 +929,9 @@ function StepBody({
         case 'storage-choice':
             return (
                 <ChoiceStep
-                    title="Your Git Storage"
-                    description="Where do you want your Work repos to live?"
-                    cards={catalog.storage}
+                    title={t('steps.storage-choice')}
+                    description={t('choices.storage.description')}
+                    cards={translateCards('storage', catalog.storage)}
                     selected={flow.state.storage.choice}
                     icons={STORAGE_ICONS}
                     onSelect={(choice) => flow.setStorageChoice(choice as OnboardingStorageChoice)}
@@ -759,8 +948,8 @@ function StepBody({
             if (dbPlugin) {
                 return (
                     <ConfigStep
-                        title="Your DB Storage"
-                        description="Choose where your Works store data — the managed Ever Works DB (a database is provisioned per Work) or your own Postgres server."
+                        title={t('steps.db-choice')}
+                        description={t('choices.db.configDescription')}
                         plugin={dbPlugin}
                         connection={connections['postgres-db'] ?? null}
                         isStatusLoading={isStatusLoading}
@@ -769,9 +958,9 @@ function StepBody({
             }
             return (
                 <ChoiceStep
-                    title="Your DB Storage"
-                    description="Where should your Work's database live? Ever Works DB is fully managed; with Custom DB you enter connection details on the Deploy page after your Work is created."
-                    cards={catalog.db}
+                    title={t('steps.db-choice')}
+                    description={t('choices.db.description')}
+                    cards={translateCards('db', catalog.db)}
                     selected={flow.state.db?.choice ?? 'ever-works-db'}
                     icons={DB_ICONS}
                     onSelect={(choice) => flow.setDbChoice(choice as OnboardingDbChoice)}
@@ -784,8 +973,8 @@ function StepBody({
             const plugin = pluginsById['github'] ?? null;
             return (
                 <ConfigStep
-                    title="Connect your GitHub"
-                    description="Sign in with GitHub so we can create your Work repos."
+                    title={t('choices.storage.configTitle')}
+                    description={t('choices.storage.configDescription')}
                     plugin={plugin}
                     connection={connections['github'] ?? null}
                     isStatusLoading={isStatusLoading}
@@ -795,9 +984,9 @@ function StepBody({
         case 'deploy-choice':
             return (
                 <ChoiceStep
-                    title="Your deployment"
-                    description="Where do you want your Works to be deployed?"
-                    cards={catalog.deploy}
+                    title={t('steps.deploy-choice')}
+                    description={t('choices.deploy.description')}
+                    cards={translateCards('deploy', catalog.deploy)}
                     selected={flow.state.deploy.choice}
                     columns={3}
                     icons={DEPLOY_ICONS}
@@ -808,9 +997,9 @@ function StepBody({
         case 'desktop-choice':
             return (
                 <ChoiceStep
-                    title="Where Ever Works runs"
-                    description="This one is not about a provider — it decides what we point you at once the wizard is done."
-                    cards={catalog.desktop}
+                    title={t('choices.desktop.title')}
+                    description={t('choices.desktop.description')}
+                    cards={translateCards('desktop', catalog.desktop)}
                     selected={flow.state.desktop?.choice ?? 'cloud'}
                     columns={3}
                     onSelect={(choice) => flow.setDesktopChoice(choice as OnboardingDesktopChoice)}
@@ -822,8 +1011,8 @@ function StepBody({
             const plugin = pluginsById[pluginId] ?? null;
             return (
                 <ConfigStep
-                    title={`Configure ${plugin?.name ?? pluginId}`}
-                    description="Add deployment credentials. You can change this later."
+                    title={t('choices.configure', { name: plugin?.name ?? pluginId })}
+                    description={t('choices.deploy.configDescription')}
                     plugin={plugin}
                     connection={connections[pluginId] ?? null}
                     isStatusLoading={isStatusLoading}
@@ -843,8 +1032,9 @@ function StepBody({
             // AW-20 — the one step that hands the user a team rather than
             // more plumbing. It owns its own primary action ("Create my
             // agents") the same way ProfileStep owns its seeding block;
-            // the footer's Skip is what makes it skippable.
-            return <RosterStep />;
+            // the footer's Skip is what makes it skippable. Its "See plans"
+            // leaves for the billing page, which this dialog would cover.
+            return <RosterStep onLeave={() => flow.finish({ dismissed: true })} />;
         case 'communication':
             // Audit item (b) — connect in place. The connector plugin is
             // passed in so the card can render its settings panel + enable
@@ -856,6 +1046,7 @@ function StepBody({
                     slackConnection={connections[SLACK_CONNECTOR_PLUGIN_ID] ?? null}
                     isStatusLoading={isStatusLoading}
                     onConnected={onPluginConnected}
+                    discordPlugin={discordPluginOf(pluginsById)}
                 />
             );
         case 'plugins-catalog':
@@ -929,39 +1120,4 @@ function pluginIdForStep(
     if (step.kind === 'storage-config') return 'github';
     if (step.kind === 'deploy-config') return state.deploy.choice;
     return undefined;
-}
-
-function labelForStep(step: WizardStep): string {
-    switch (step.kind) {
-        case 'welcome':
-            return 'Welcome';
-        case 'ai-choice':
-            return 'Your AI choice';
-        case 'ai-config':
-            return 'Configure AI';
-        case 'storage-choice':
-            return 'Your Git Storage';
-        case 'storage-config':
-            return 'Configure storage';
-        case 'db-choice':
-            return 'Your DB Storage';
-        case 'deploy-choice':
-            return 'Your deployment';
-        case 'deploy-config':
-            return 'Configure deployment';
-        case 'desktop-choice':
-            return 'Where it runs';
-        case 'profile':
-            return 'What do you do';
-        case 'roster':
-            return 'Your agents';
-        case 'communication':
-            return 'Communication';
-        case 'plugins-catalog':
-            return 'Plugins & Integrations';
-        case 'create-work':
-            return 'Create your first Work';
-        default:
-            return step.kind;
-    }
 }

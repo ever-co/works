@@ -192,18 +192,23 @@ describe('CreateWorkDto — App Work fields (APW-01 T5)', () => {
             }
         });
 
-        it('PRE-EXISTING (unchanged by T5): `campaign` is still refused by the kind whitelist', async () => {
-            // `WORK_KINDS` includes `campaign` and `normalizeCreateWorkKind`
-            // returns it unchanged, but the DTO's `@IsIn` list is
-            // `USER_SELECTABLE_WORK_KINDS + 'default'`, which excludes it — so a
-            // `kind: 'campaign'` create answers
-            // `400 kind must be one of the following values: website, …, app,
-            // default`. Pinned here because T5 touches this property's
-            // neighbours and a reader must not mistake it for a T5 regression:
-            // it is the behaviour before this change too.
-            const constraints = await constraintsOf({ ...bareBase, kind: 'campaign' });
-            expect(constraints.kind).toEqual(['isIn']);
-            expect(constraints.repositoryMode).toBeUndefined();
+        it('refuses `campaign` and `project` with the route that creates them', async () => {
+            // Both are in `WORK_KINDS` but minted by their own flows. As a
+            // `default` Work they would get repositories the caller never asked
+            // for, so the 400 names the route that makes them instead.
+            const routes: Record<string, string> = {
+                campaign: 'POST /api/works/from-campaign-template',
+                project: 'POST /api/works/projects',
+            };
+            for (const kind of ['campaign', 'project', 'Campaign']) {
+                const dto = instance({ ...bareBase, kind });
+                const canonical = kind.toLowerCase();
+                const errors = await validate(dto);
+                expect(dto.kind).toBe(canonical);
+                expect(errors.map((error) => error.constraints?.isIn)).toEqual([
+                    `kind "${canonical}" is not created by this endpoint: use ${routes[canonical]}`,
+                ]);
+            }
         });
     });
 

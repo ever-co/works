@@ -80,23 +80,54 @@ describe('IdlePolicyEditor (FL-17 P2)', () => {
         expect(toast.success).toHaveBeenCalled();
     });
 
-    it('says the range and disables Save outside 1–72 hours', async () => {
+    it.each(['80', '1,5', '2.5'])(
+        'says the range and disables Save for "%s" hours',
+        async (typed) => {
+            const user = userEvent.setup();
+            render(
+                <IdlePolicyEditor
+                    nodeId={NODE}
+                    name="fra-nina"
+                    policy={{ mode: 'tell-me', afterHours: 3 }}
+                />,
+            );
+            const hours = screen.getByTestId('fleet-cloud-idle-hours-tell-me');
+            await user.clear(hours);
+            await user.type(hours, typed);
+            expect(hours).toHaveDisplayValue(typed);
+            expect(screen.getByTestId('fleet-cloud-idle-range').textContent).toBe('range:1,72');
+            expect(
+                (screen.getByTestId('fleet-cloud-idle-save') as HTMLButtonElement).disabled,
+            ).toBe(true);
+            expect(actions.setFleetCloudIdlePolicyAction).not.toHaveBeenCalled();
+        },
+    );
+
+    it('keeps the hours that were typed when the connection is lost, and Save works again', async () => {
         const user = userEvent.setup();
+        const done = vi.fn();
+        actions.setFleetCloudIdlePolicyAction.mockRejectedValueOnce(
+            new TypeError('Failed to fetch'),
+        );
         render(
             <IdlePolicyEditor
                 nodeId={NODE}
                 name="fra-nina"
                 policy={{ mode: 'tell-me', afterHours: 3 }}
+                onDone={done}
             />,
         );
         const hours = screen.getByTestId('fleet-cloud-idle-hours-tell-me');
         await user.clear(hours);
-        await user.type(hours, '80');
-        expect(screen.getByTestId('fleet-cloud-idle-range').textContent).toBe('range:1,72');
-        expect((screen.getByTestId('fleet-cloud-idle-save') as HTMLButtonElement).disabled).toBe(
-            true,
-        );
-        expect(actions.setFleetCloudIdlePolicyAction).not.toHaveBeenCalled();
+        await user.type(hours, '12');
+        await user.click(screen.getByTestId('fleet-cloud-idle-save'));
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('noAnswer'));
+        expect(done).not.toHaveBeenCalled();
+        expect(screen.getByTestId('fleet-cloud-idle-hours-tell-me')).toHaveDisplayValue('12');
+
+        await user.click(screen.getByTestId('fleet-cloud-idle-save'));
+        await waitFor(() => expect(done).toHaveBeenCalled());
     });
 
     it('shows the server’s refusal', async () => {

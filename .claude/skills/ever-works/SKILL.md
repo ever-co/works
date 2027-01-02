@@ -32,7 +32,7 @@ builds via `^build`.
 - `apps/admin` — admin interface; `apps/mcp` — Model Context Protocol server; `apps/docs` — Docusaurus 3 site (renders the root `docs/`).
 - `packages/plugin` — plugin-system contracts & utilities (ESM, tsup); `packages/contracts` — shared TypeScript types (ESM, tsup).
 - `packages/agent` — `@ever-works/agent`, the core AI agent logic (NestJS + SWC), 21 sub-module exports; consumed by the API.
-- `packages/plugins/*` — 39 provider plugins (ai-provider, ai-gateway, search, content-extractor, screenshot, git-provider, deployment, pipeline, …). Each is ESM, built with tsup, tested with Vitest.
+- `packages/plugins/*` — 117 plugins in 23 categories (ai-provider, search, content-extractor, screenshot, git-provider, deployment, pipeline, connector, job-runtime, storage, …; the full list is in `CLAUDE.md`). Each is ESM, built with tsup, tested with Vitest.
 - `packages/tasks` — Trigger.dev background jobs; `packages/monitoring` — Sentry + PostHog; `packages/cli-shared` — shared CLI utilities.
 - `docs/` — markdown docs content; `.specify/` — GitHub Spec Kit (feature specs live under `docs/specs/features/`).
 
@@ -58,7 +58,7 @@ Package manager is pinned: `pnpm@10.33.3`. Run `pnpm install` after adding deps.
 Ever Works uses Jest **and** Vitest, split by build tooling (see the repo's own
 `docs/testing/overview.md`), plus Playwright for web e2e:
 
-- **Jest** — `packages/agent` (~26 suites / ~719 tests, `packages/agent/jest.config.js`) and `apps/api` (`apps/api/jest.config.js`). These are the SWC/NestJS packages. Test files are `*.spec.ts`.
+- **Jest** — `packages/agent` (~1,400 suites, `packages/agent/jest.config.js`) and `apps/api` (`apps/api/jest.config.js`). These are the SWC/NestJS packages. Test files are `*.spec.ts`.
   - `cd packages/agent && pnpm test` · `pnpm test:cov` · `npx jest --testPathPatterns='generators'`
   - `cd apps/api && pnpm test`
 - **Vitest** — `packages/plugin`, every `packages/plugins/*`, and `apps/web` unit tests. Test files are `*.spec.ts`.

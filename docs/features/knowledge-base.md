@@ -9,24 +9,25 @@ description: The per-Work Knowledge Base — typed, Git-backed documents, file i
 
 Every [Work](./creating-a-work.md) in Ever Works has its own **Knowledge Base (KB)** — a structured, typed, Git-backed store of institutional context: brand voice, legal copy, SEO conventions, glossary, competitor lists, audience personas, prior research, and the artifacts your [Agents](./agents.md) produce. It's the memory that makes the "maintain" half of _research → generate → deploy → maintain_ mean something. Without it, every scheduled run starts from a blank prompt; with it, the runtime accumulates a durable, owned understanding of what your business actually is.
 
-This is the built-in equivalent of an internal wiki and a long-term memory layer — owned by you, versioned in Git, and read by every pipeline automatically.
+This is the built-in equivalent of an internal wiki and a long-term memory layer — owned by you and versioned in Git. [How Agents use it](#how-agents-use-it) says which runs read it today.
 
 ## What lives in the KB
 
 A **KB document** is one piece of institutional context. Each has a markdown body, a metadata sidecar, a hierarchical path, a class, tags, and a status. Documents are **typed** by class, and the class drives how Agents use the document:
 
-| Class         | How Agents treat it                                                       |
-| ------------- | ------------------------------------------------------------------------- |
-| `brand`       | Soft guidance — "follow these brand guidelines".                          |
-| `legal`       | Verbatim-or-omitted — copied exactly, never paraphrased.                  |
-| `seo`         | Constraints — target keywords and structured-data patterns per page type. |
-| `glossary`    | Term substitution — always use these terms, never invent synonyms.        |
-| `competitors` | Inclusion / exclusion — drives comparisons and the do-not-mention rule.   |
-| `personas`    | Audience definitions — write for these readers.                           |
-| `style`       | Editorial style guide — grammar, banned words, voice, tense.              |
-| `research`    | Reference material — retrieved opportunistically and cited.               |
-| `output`      | Agent-authored artifacts — reports, summaries, decks.                     |
-| `freeform`    | Catch-all notes — retrieved by similarity or explicit mention.            |
+| Class         | How Agents treat it                                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `brand`       | Soft guidance — "follow these brand guidelines".                                                                                  |
+| `legal`       | Verbatim-or-omitted — copied exactly, never paraphrased.                                                                          |
+| `seo`         | Constraints — target keywords and structured-data patterns per page type.                                                         |
+| `glossary`    | Term substitution — always use these terms, never invent synonyms.                                                                |
+| `competitors` | Inclusion / exclusion — drives comparisons and the do-not-mention rule.                                                           |
+| `personas`    | Audience definitions — write for these readers.                                                                                   |
+| `style`       | Editorial style guide — grammar, banned words, voice, tense.                                                                      |
+| `research`    | Reference material — retrieved opportunistically and cited.                                                                       |
+| `output`      | Agent-authored artifacts — reports, summaries, decks.                                                                             |
+| `freeform`    | Catch-all notes — retrieved by similarity or explicit mention.                                                                    |
+| `decision`    | Recorded decisions with a lifecycle: proposed, accepted, superseded or archived. See [Memory & Decisions](./memory-decisions.md). |
 
 Two more axes travel with every document and are filterable everywhere the KB is listed:
 
@@ -46,10 +47,15 @@ Because the agent-readable layer is always in Git, you own it, you can inspect i
 
 A dedicated page at **`/works/:id/kb`** gives you:
 
-- A two-pane tree — the **KB** (agent-readable extracts) and the **Originals** (your uploaded source files).
+- A tree with three tabs: **Knowledge Base** (agent-readable extracts), **Originals** (your uploaded source files) and **Agent Memory** (what agents remember from their runs).
 - A center editor — a WYSIWYG markdown editor for `.md` documents, and inline viewers for PDFs, spreadsheets, video, and other originals.
 - An **AI side panel** scoped to the KB — `@mention` any document (`@kb:brand/voice`) to pin it into context; answers come back with citations.
 - A top bar with search and filters by class, tag, status, and lock state.
+- A **New document** button above the tree, for everyone who may edit the Work. It asks for a class, a title and, if you like, a description and tags, then opens the new document in the editor. When the tree is filtered to one class, or a document is open, the dialog starts on that class.
+
+A Work without any document shows starter cards in the middle instead: brand voice, legal text, your buyers, glossary and writing style. **Create document** on a card opens the same dialog with the class and a title filled in, and the document starts with a short outline to complete. Somebody who may only view the Work sees neither the button nor the cards: the page tells them that they can read here, and to ask a manager of the Work for the Editor role to add documents. A file they drag over the tree is not taken.
+
+On a phone an open document, or the review queue, stands in the place of the tree. **All documents** above it leads back.
 
 A sibling page at **`/works/:id/kb/review`** holds the review queue for agent-written material — see [Memory & Decisions](./memory-decisions.md).
 
@@ -123,7 +129,9 @@ Both plugins are additive: enabling one never removes the default processor, it 
 
 ## Search: lexical, semantic, and both
 
-The workbench search box and `GET /api/works/:id/kb/documents` accept a `q` query. By default `q` matches **title and description**; pass `searchBody=true` to search the body text as well. Filters stack on top: `class` (repeatable), `source` (repeatable), `status`, `tag`, `locked`, `language`, `reviewState`, plus `limit` / `offset`.
+The workbench search box and `GET /api/works/:id/kb/documents` accept a `q` query. By default `q` matches **title and description**; pass `searchBody=true` to search the body text as well. Filters stack on top: `class` (one value) or `classes` (repeatable), `sources` (repeatable), `status` or `statuses`, `tag` or `tags`, `locked`, `language`, `reviewState`, plus `limit` / `offset`.
+
+The search box also looks into the text of the documents the Work inherits from the organization (`GET /api/works/:id/kb/inheritable?q=…&searchBody=true`). If that part fails, they are matched by title and the list says **Company documents: only titles were searched.**
 
 Underneath, KB retrieval is **hybrid**. A lexical filter and a vector nearest-neighbour search each produce a ranked list, and the two are fused with **Reciprocal Rank Fusion** — `score(doc) = Σ 1 / (k + rank + 1)`, with `k = 60`. RRF uses ordinal rank rather than raw scores, so swapping the embedding model does not force a re-tune of any weighting, and ties break deterministically by document id so the search palette never flickers between renders.
 
@@ -131,10 +139,10 @@ Underneath, KB retrieval is **hybrid**. A lexical filter and a vector nearest-ne
 
 Document chunks are embedded and stored through a pluggable **vector-store** capability, so semantic search is not tied to one backend. Configure it at **Settings → Plugins → Vector Stores** (`/settings/plugins/vector-store`); a Work can override the choice on its own plugin list at `/works/:id/plugins` (managers and owners only).
 
-| Vector store | Ships enabled                           | Where chunks live                                                                                      | Notable settings                                                                                                                          |
-| ------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `pgvector`   | Yes — the default                       | The API's own Postgres, in `work_knowledge_chunks`; every query is row-filtered by `work_id`           | `embeddingModel` (default `text-embedding-3-small`), `embeddingDimensions` (1536), `indexType` (`ivfflat` or `hnsw`), `lists`, `efSearch` |
-| `qdrant`     | No — installed from the plugin registry | A Qdrant cluster, managed or self-hosted, with one collection per Work (`{collectionPrefix}-{workId}`) | `qdrantUrl`, `qdrantApiKey` (secret), `collectionPrefix`, `vectorSize`, `distance` (`cosine`, `dot`, `euclid`), `upsertBatchSize`         |
+| Vector store | Ships enabled                                                                           | Where chunks live                                                                                      | Notable settings                                                                                                                          |
+| ------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `pgvector`   | Yes — the default                                                                       | The API's own Postgres, in `work_knowledge_chunks`; every query is row-filtered by `work_id`           | `embeddingModel` (default `text-embedding-3-small`), `embeddingDimensions` (1536), `indexType` (`ivfflat` or `hnsw`), `lists`, `efSearch` |
+| `qdrant`     | No. The default image ships it; a dynamic-mode deployment installs it from the registry | A Qdrant cluster, managed or self-hosted, with one collection per Work (`{collectionPrefix}-{workId}`) | `qdrantUrl`, `qdrantApiKey` (secret), `collectionPrefix`, `vectorSize`, `distance` (`cosine`, `dot`, `euclid`), `upsertBatchSize`         |
 
 Neither backend embeds on write — the platform vectorizes chunks through the AI provider first, then writes them. Which store a query uses is resolved by a fixed chain: a caller-pinned provider, then the operator pin `KB_VECTOR_STORE_PROVIDER_ID`, then the vector-store plugin enabled for that Work, then the registry default (`pgvector`). If nothing resolves, the platform raises a "vector store not configured" error instead of silently degrading. `KB_EMBEDDING_MODE` (`auto` by default, or `pgvector` / `external`) decides whether retrieval takes the built-in Postgres path or the plugin-routed one.
 
@@ -144,7 +152,7 @@ Stored vectors were produced by a specific model at a specific dimension. Change
 
 ### How to move a Work's embeddings to Qdrant
 
-1. Install the Qdrant plugin from the registry — it is not bundled into the platform image.
+1. Make sure the Qdrant plugin is available. The default image ships every plugin; a deployment in dynamic distribution mode installs it from the registry first.
 2. Go to **Settings → Plugins → Vector Stores** (`/settings/plugins/vector-store`) and open **Ever Works Qdrant Vector Store**.
 3. Fill in `qdrantUrl`, and `qdrantApiKey` for a managed cluster or anything behind auth. Leave `collectionPrefix` at `ever-works-kb` unless you share the cluster.
 4. Match `vectorSize` and `embeddingModel` to whatever produced your existing vectors — or accept that you are re-embedding from scratch.
@@ -155,19 +163,27 @@ How this differs from file storage — and why one never implies the other — i
 
 ## How Agents use it
 
-- **Deterministic injection** — `brand`, `legal`, `glossary`, `style`, `personas`, and page-matched `seo` documents are injected into every relevant run, capped by a token budget with class-precedence truncation.
-- **Query-driven retrieval** — `research`, `freeform`, and `output` documents are retrieved by semantic similarity for the task at hand, and every use is recorded as a **citation** so you can audit exactly what context produced a given output.
+- **Pull request review** puts documents into its prompt: the `brand`, `legal`, `style` and `glossary` documents, the accepted decisions and the documents that fit the subject of the pull request best, up to 16,000 characters together.
+- **On demand**: Agents search and read documents with their KB tools (below), and the AI chat reads the documents you name with `@kb`.
+- **Generation of items** reads the `brand`, `legal`, `style` and `glossary` documents, the ones most similar to the prompt and the files attached to the start of the Work, up to 16,000 characters together. The standard pipeline reads them when it works out the subject, writes the search queries and lets the AI name items first. The items a document lists become items of the Work.
+- **Generation of a blog, website, landing page or knowledge base** reads the same documents, picked the same way and with the same limit, for the home page, for the plan of posts, pages or articles and for each of them. So a post can name the price or the supplier an attached file states. When the documents cannot be read at that moment, the content is written from the prompt, the name and the description.
+- **Not yet**: an agent run gets no documents in its prompt; a Task run can recall from an outside agent-memory provider when one is configured.
 - **Agents write back** — research notes and generated artifacts land in the KB as `output`-class documents, under the same governance (locks, audit trail, Git history) as your own documents.
 
-In-platform Agents reach the KB through their own tool names — `kb_search`, `kb_read`, `kb_write`, `kb_lock`, `kb_unlock` — which are separate from the MCP `kb.*` tools below. `kb_unlock` always refuses: unlocking is a person's decision (works-security lane 3a, 2026-10-18). A `kb_write` that edits an existing document puts it back to `proposed`, out of agent context until a person accepts it. `kb_write` upserts by path, so an Agent creating and then updating the same document is one idempotent call.
+In-platform Agents reach the KB through their own tool names — `kb_search`, `kb_read`, `kb_write`, `kb_lock`, `kb_unlock` — which are separate from the MCP `kb.*` tools below. `kb_unlock` always refuses: unlocking is a person's decision. A `kb_write` that edits an existing document puts it back to `proposed`, out of agent context until a person accepts it. `kb_write` upserts by path, so an Agent creating and then updating the same document is one idempotent call.
 
 ## Locks, inheritance, and audit
 
 - **Per-document locks** (`full` or `additions-only`) protect a document from being changed by scheduled regeneration or Agent runs.
 - **Org-level inheritance** — `legal`, `style`, and `seo` documents can be published once at the organization level and inherited by every Work, with per-Work override. (See [Tenants & Organizations](../advanced/multi-tenancy.md).)
+- **Company documents in every prompt** — when a Work generates content or a pull request is reviewed, the AI reads the organization's active `legal` and `style` documents right after the Work's own. A document of the Work at the same path stands in for the company's; one that waits for review, a draft or an archived one is left out. Together they fill at most 8,000 of the 16,000 characters, so there is room for the Work's documents and for attached files: the short texts are kept whole first, and what no longer fits of the longest ones is left out. `seo` documents of the organization are listed in the Work and not read automatically.
+- **A Work decides per type** — **Company documents** under the Knowledge Base of a Work has one choice for `legal`, `style` and `seo`. _Use company documents_ is the default. _Only this Work's documents_ leaves the organization's out, for example when the Work for another country has its own legal text under another path. _Use none_ keeps the type out of every prompt, the Work's own documents included; a document you attach or name with `@kb` is still read. People who may edit the Work can change it, and a Work without an organization does not show it. Over the API: `GET` and `PATCH /api/works/:id/kb/inheritance` with `inherit`, `override` or `disabled` per type.
+- **One file per document** — a document created at a path that is taken gets the next free name (`terms-2.md`), in a Work and in an organization, so no document replaces another one in a repository. Two names that differ only in their extension (`voice.md` and `voice.txt`) count as taken too: both would keep their details in `voice.yml`.
 - **Full audit** — every KB mutation flows through the activity log and Git history.
 
-Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate and only the three inheritable classes are accepted. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
+Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate, and only the three inheritable classes reach the Works. The same address with the document's id reads (`GET`), changes (`PATCH`) or deletes (`DELETE`) one of them; `GET` takes its path too. Every Work that inherits the document reads the change. `PATCH` with `status: archived` takes it away from all of them until another status brings it back, and a Work's own version is never touched. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
+
+In the workbench of a Work, these documents stand in the tree under **Inherited from organization**, each with an **Inherited** badge. Opening one shows it read only, with a line that says it belongs to the organization. **Override in this Work** copies it to the same path of the Work, where the copy can be edited: from then on the Work uses its own version, and deleting that version brings the organization's document back. Somebody who may only view the Work can read the document and gets no override.
 
 ### Beyond one Work: org-wide Memory
 
@@ -181,8 +197,8 @@ The KB is exposed over REST, the [MCP server](./mcp-server.md), and the [CLI](..
 | ------------- | ------------------------------------------------ | ----------- | ---------------------------------- |
 | List docs     | `GET /api/works/:id/kb/documents`                | `kb.list`   | `ever-works kb list`               |
 | Read one doc  | `GET /api/works/:id/kb/documents/:docIdOrPath`   | `kb.get`    | `ever-works kb get`                |
-| Create a doc  | `POST /api/works/:id/kb/documents`               | `kb.create` | —                                  |
-| Update a doc  | `PATCH /api/works/:id/kb/documents/:docId`       | `kb.update` | —                                  |
+| Create a doc  | `POST /api/works/:id/kb/documents`               | `kb.create` | `ever-works kb create`             |
+| Update a doc  | `PATCH /api/works/:id/kb/documents/:docId`       | `kb.update` | `ever-works kb update`             |
 | Lock a doc    | `POST /api/works/:id/kb/documents/:docId/lock`   | `kb.lock`   | `ever-works kb lock --mode <mode>` |
 | Unlock a doc  | `POST /api/works/:id/kb/documents/:docId/unlock` | —           | `ever-works kb unlock`             |
 | Upload source | `POST /api/works/:id/kb/uploads` (multipart)     | —           | `ever-works kb upload`             |
@@ -190,7 +206,7 @@ The KB is exposed over REST, the [MCP server](./mcp-server.md), and the [CLI](..
 `kb.list` and `kb.get` are annotated read-only. Every tool takes a `workId` UUID; the document-scoped tools take an `idOrPath` that resolves either a document UUID or a slash-separated KB path such as `brand/voice` — the tool resolves a path to an id before issuing a mutation, so you never have to look one up by hand.
 
 :::note Lock modes differ by surface
-The API and the `kb.lock` MCP tool accept exactly two modes, `full` and `additions-only`. The CLI's own validator accepts `full` and `content`, so `ever-works kb lock … --mode full` is the combination that works end to end today. For an additions-only lock, use the workbench toggle, the `kb.lock` MCP tool, or `POST /api/works/:id/kb/documents/:docId/lock` directly.
+The API and the `kb.lock` MCP tool accept exactly two modes, `full` and `additions-only`. The CLI accepts the same two modes.
 :::
 
 ### How to drive the KB from an MCP client
@@ -207,10 +223,12 @@ The API and the `kb.lock` MCP tool accept exactly two modes, `full` and `additio
 ever-works auth login
 ever-works kb list <workId> --class brand --limit 50
 ever-works kb list <workId> --q "tone of voice"
-ever-works kb get <workId> brand/voice --json | jq '.tags'
+ever-works kb get <workId> brand/voice.md --json | jq '.tags'
+ever-works kb create <workId> brand/tone.md --title "Tone" --file ./tone.md
+ever-works kb update <workId> brand/tone.md --file ./tone.md
 ever-works kb upload <workId> ./calls/2026-09-01.mp3 --class research
-ever-works kb lock <workId> legal/disclaimer --mode full
-ever-works kb unlock <workId> legal/disclaimer
+ever-works kb lock <workId> legal/disclaimer.md --mode full
+ever-works kb unlock <workId> legal/disclaimer.md
 ```
 
 The binary is `ever-works` (published as `ever-works-cli`), `kb` is a top-level command group, and auth reuses the same token store as the rest of the CLI. Field-by-field tables for both machine surfaces live in the [MCP & CLI Reference](../kb/mcp-cli-reference.md).

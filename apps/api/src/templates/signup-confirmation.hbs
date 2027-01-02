@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}"{{#if rtl}} dir="rtl"{{/if}}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confirm your {{appName}} account</title>
+    <title>{{{text.title}}}</title>
     <style>
         body {
             margin: 0;
@@ -104,28 +104,28 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container"{{#if rtl}} dir="rtl"{{/if}}>
         <!-- Logo Section -->
         <div class="logo-section">
             <h1 class="logo-title">{{appName}}</h1>
-            <p class="logo-subtitle">by {{companyOwner}}</p>
+            <p class="logo-subtitle">{{{text.byline}}}</p>
         </div>
 
         <!-- Main Card -->
         <div class="main-card">
             <!-- Welcome Message -->
             <h2 class="title">
-                Welcome to {{appName}}{{#if firstName}}, {{firstName}}{{/if}}
+                {{{text.heading}}}
             </h2>
 
             <p class="subtitle">
-                Please confirm your email address to get started.
+                {{{text.intro}}}
             </p>
 
             <!-- CTA Button -->
             <div class="button-container">
                 <a href="{{confirmationUrl}}" class="button">
-                    Confirm Email Address
+                    {{{text.button}}}
                 </a>
             </div>
 
@@ -134,7 +134,7 @@
 
             <!-- Alternative Link -->
             <p class="help-text">
-                Having trouble? Copy and paste this link:
+                {{{text.linkHelp}}}
             </p>
             <p class="link-text">
                 <a href="{{confirmationUrl}}">
@@ -146,10 +146,10 @@
         <!-- Footer -->
         <div class="footer">
             <p class="footer-text">
-                If you didn't create an account, you can safely ignore this email.
+                {{{text.ignore}}}
             </p>
             <p class="footer-copyright">
-                © {{currentYear}} {{companyOwner}} All rights reserved.
+                {{{text.copyright}}}
             </p>
         </div>
     </div>

@@ -15,6 +15,8 @@ export interface Credentials {
     isActive?: boolean;
     avatar?: string | null;
     expiresAt?: string;
+    /** Short name of the organization chosen with `works org use`; absent = personal workspace. */
+    organization?: string;
 }
 
 const CREDENTIALS_DIR = path.join(os.homedir(), '.ever-works');
@@ -65,14 +67,8 @@ export class CredentialsService {
                 return null;
             }
 
-            // Validate token format (basic JWT structure check)
-            const tokenParts = credentials.token.split('.');
-            if (tokenParts.length !== 3) {
-                await this.remove();
-                return null;
-            }
-
-            // Check if JWT token is expired
+            // The API signs people in with opaque session tokens, and API keys are opaque
+            // too, so only a token that is a JWT carries an expiry we can read here.
             try {
                 if (isJWTExpired(credentials.token)) {
                     await this.remove();
@@ -145,9 +141,7 @@ export class CredentialsService {
     static async requireAuth(): Promise<Credentials> {
         const credentials = await this.get();
         if (!credentials) {
-            console.error(
-                chalk.red('\n✗ Not authenticated. Please run "ever-works auth login" first.'),
-            );
+            console.error(chalk.red('\n✗ Not authenticated. Please run "works auth login" first.'));
             process.exit(1);
         }
 

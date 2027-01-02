@@ -1,10 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Pause, Play, Trash2 } from 'lucide-react';
 import type { FleetDesktopRecordingView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { formatFileBytes } from '../files/files.shared';
 import { DesktopPainter } from './desktop-painter';
 import { DesktopRecordingPlayback, formatRecordingTime } from './desktop-recording-playback';
@@ -23,6 +24,8 @@ const PLAY_TICK_MS = 100;
 
 export function DesktopRecordings({ nodeId, nodeName }: { nodeId: string; nodeName: string }) {
     const t = useTranslations('fleet.desktop.recordings');
+    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
     const [items, setItems] = useState<FleetDesktopRecordingView[] | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [openId, setOpenId] = useState<string | null>(null);
@@ -61,15 +64,17 @@ export function DesktopRecordings({ nodeId, nodeName }: { nodeId: string; nodeNa
                         key={item.viewId}
                         className="flex flex-wrap items-center gap-2 rounded-md border border-border px-2 py-1"
                     >
-                        <span>{new Date(item.startedAt).toLocaleString()}</span>
+                        <span>{dateTimeText(item.startedAt)}</span>
                         <span className="text-muted-foreground">
                             {formatRecordingTime(item.durationMs)}
                         </span>
-                        <span className="text-muted-foreground">{formatFileBytes(item.bytes)}</span>
+                        <span className="text-muted-foreground">
+                            {formatFileBytes(item.bytes, locale)}
+                        </span>
                         {item.expiresAt ? (
                             <span className="text-xs text-muted-foreground">
                                 {t('expires', {
-                                    date: new Date(item.expiresAt).toLocaleDateString(),
+                                    date: dateTimeText(item.expiresAt, SHORT_DATE),
                                 })}
                             </span>
                         ) : null}
@@ -77,7 +82,7 @@ export function DesktopRecordings({ nodeId, nodeName }: { nodeId: string; nodeNa
                             type="button"
                             size="sm"
                             variant="secondary"
-                            className="ml-auto"
+                            className="ms-auto"
                             onClick={() => setOpenId(openId === item.viewId ? null : item.viewId)}
                         >
                             {openId === item.viewId ? t('close') : t('watch')}
@@ -113,6 +118,8 @@ export function DesktopRecordingPlayer({
     onDeleted: () => void;
 }) {
     const t = useTranslations('fleet.desktop.recordings');
+    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
     const [recording, setRecording] = useState<FleetDesktopRecordingView | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [position, setPosition] = useState(0);
@@ -225,14 +232,17 @@ export function DesktopRecordingPlayer({
             </div>
             <div className="relative h-2 rounded bg-muted" aria-hidden="true">
                 {recording.spans.map((span, index) => {
-                    const left = duration > 0 ? (span.startMs / duration) * 100 : 0;
+                    const start = duration > 0 ? (span.startMs / duration) * 100 : 0;
                     const end = span.endMs ?? duration;
                     const width = duration > 0 ? ((end - span.startMs) / duration) * 100 : 0;
                     return (
                         <span
                             key={index}
                             className="absolute top-0 h-2 rounded bg-amber-500"
-                            style={{ left: `${left}%`, width: `${Math.max(0.5, width)}%` }}
+                            style={{
+                                insetInlineStart: `${start}%`,
+                                width: `${Math.max(0.5, width)}%`,
+                            }}
                         />
                     );
                 })}
@@ -294,7 +304,9 @@ export function DesktopRecordingPlayer({
                     {t('forward10')}
                 </Button>
                 <span className="text-xs tabular-nums text-muted-foreground">
-                    {formatRecordingTime(position)} / {formatRecordingTime(duration)}
+                    <bdi dir="ltr">
+                        {formatRecordingTime(position)} / {formatRecordingTime(duration)}
+                    </bdi>
                 </span>
             </div>
             <p className="text-xs text-muted-foreground">
@@ -302,9 +314,9 @@ export function DesktopRecordingPlayer({
                     display: recording.displayId ?? t('primary'),
                     quality: recording.quality,
                     storage: recording.storage,
-                    size: formatFileBytes(recording.bytes),
+                    size: formatFileBytes(recording.bytes, locale),
                     date: recording.expiresAt
-                        ? new Date(recording.expiresAt).toLocaleDateString()
+                        ? dateTimeText(recording.expiresAt, SHORT_DATE)
                         : t('never'),
                 })}
             </p>
@@ -347,7 +359,7 @@ export function DesktopRecordingPlayer({
                     className="self-start"
                     onClick={() => setConfirming(true)}
                 >
-                    <Trash2 className="mr-1 h-4 w-4" aria-hidden="true" />
+                    <Trash2 className="me-1 h-4 w-4" aria-hidden="true" />
                     {t('delete')}
                 </Button>
             )}

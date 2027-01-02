@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import type { MergePolicyChainEntry } from '@ever-works/contracts';
+import type { MergePolicy, MergePolicyChainEntry } from '@ever-works/contracts';
 import {
     clearField,
-    describeFieldOrigin,
+    fieldOriginKey,
     formatBranchList,
     isOverridden,
     isResolvedMergePolicy,
     parseBranchList,
+    policySummaryKey,
     resolveFieldOrigins,
     setField,
-    summarizePolicy,
     toggleMergeMethod,
 } from './merge-policy';
 
@@ -76,24 +76,20 @@ describe('resolveFieldOrigins', () => {
     });
 });
 
-describe('describeFieldOrigin', () => {
-    it('says "Set here" only for the card’s own scope', () => {
-        expect(describeFieldOrigin({ source: 'work', ownedHere: true, id: 'w' })).toBe('Set here');
+describe('fieldOriginKey', () => {
+    it('says "set here" only for the card’s own scope', () => {
+        expect(fieldOriginKey({ source: 'work', ownedHere: true, id: 'w' })).toBe('here');
     });
 
     it('names the ancestor it was inherited from', () => {
-        expect(describeFieldOrigin({ source: 'organization', ownedHere: false, id: 'o' })).toBe(
-            'Inherited from organization',
+        expect(fieldOriginKey({ source: 'organization', ownedHere: false, id: 'o' })).toBe(
+            'organization',
         );
-        expect(describeFieldOrigin({ source: 'tenant', ownedHere: false, id: 't' })).toBe(
-            'Inherited from tenant',
-        );
+        expect(fieldOriginKey({ source: 'tenant', ownedHere: false, id: 't' })).toBe('tenant');
     });
 
     it('names the platform default rather than calling it inheritance', () => {
-        expect(describeFieldOrigin({ source: 'default', ownedHere: false, id: null })).toBe(
-            'Platform default',
-        );
+        expect(fieldOriginKey({ source: 'default', ownedHere: false, id: null })).toBe('default');
     });
 });
 
@@ -164,42 +160,37 @@ describe('parseBranchList / formatBranchList', () => {
     });
 });
 
-describe('summarizePolicy', () => {
-    const base = {
-        allowAgentMerge: false,
-        requireGreenGate: true,
-        requireHumanApproval: true,
-        allowedMergeMethods: ['squash'] as const,
+describe('policySummaryKey', () => {
+    const merging: MergePolicy = {
+        allowAgentMerge: true,
+        requireGreenGate: false,
+        requireHumanApproval: false,
+        allowedMergeMethods: ['squash'],
         protectedBranches: ['main'],
     };
 
+    it('waits for the policy instead of guessing one', () => {
+        expect(policySummaryKey(undefined)).toBe('loading');
+    });
+
     it('states the conservative default plainly', () => {
-        expect(summarizePolicy({ ...base, allowedMergeMethods: ['squash'] })).toContain(
-            'may not merge them',
+        expect(policySummaryKey({ ...merging, allowAgentMerge: false })).toBe('notAllowed');
+    });
+
+    it('names every condition that applies', () => {
+        const gate = { ...merging, requireGreenGate: true };
+        const approval = { ...merging, requireHumanApproval: true };
+
+        expect(policySummaryKey(merging)).toBe('always');
+        expect(policySummaryKey(gate)).toBe('afterGate');
+        expect(policySummaryKey(approval)).toBe('afterApproval');
+        expect(policySummaryKey({ ...gate, requireHumanApproval: true })).toBe(
+            'afterGateAndApproval',
         );
     });
 
-    it('names the conditions when agent merges are on', () => {
-        const summary = summarizePolicy({
-            ...base,
-            allowAgentMerge: true,
-            allowedMergeMethods: ['squash'],
-        });
-        expect(summary).toContain('squash');
-        expect(summary).toContain('quality gate is green');
-        expect(summary).toContain('human has approved');
-    });
-
     it('does not pretend a merge is possible with no allowed method', () => {
-        expect(
-            summarizePolicy({
-                ...base,
-                allowAgentMerge: true,
-                requireGreenGate: false,
-                requireHumanApproval: false,
-                allowedMergeMethods: [],
-            }),
-        ).toContain('no method');
+        expect(policySummaryKey({ ...merging, allowedMergeMethods: [] })).toBe('noMethod');
     });
 });
 

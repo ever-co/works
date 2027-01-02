@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/navigation';
+import { keepLanguage } from '@/i18n/keep-language';
 import { LOCALES } from '@/lib/constants';
 import {
     DropdownMenu,
@@ -119,6 +120,7 @@ export function LanguageSelector({ className }: LanguageSelectorProps) {
 
     const handleLocaleChange = (newLocale: Locale) => {
         router.replace(pathname, { locale: newLocale });
+        keepLanguage(newLocale);
     };
 
     const currentLocaleName = LOCALE_NAMES[locale] || LOCALE_NAMES.en;
@@ -145,12 +147,12 @@ export function LanguageSelector({ className }: LanguageSelectorProps) {
                     )}
                     aria-label={t('selectLanguage')}
                 >
-                    <FlagImage locale={locale} className="mr-2" width={18} height={14} />
+                    <FlagImage locale={locale} className="me-2" width={18} height={14} />
                     <span className="text-xs leading-tight whitespace-nowrap">
                         {currentLocaleName}
                     </span>
                     <ChevronDown
-                        className="ml-2 w-3.5 h-3.5 opacity-60 shrink-0"
+                        className="ms-2 w-3.5 h-3.5 opacity-60 shrink-0"
                         aria-hidden="true"
                     />
                 </button>

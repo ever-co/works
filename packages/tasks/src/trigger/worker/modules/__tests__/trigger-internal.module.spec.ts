@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { AppWorkIsolationBackfillRunner } from '@ever-works/agent/tasks-domain';
+import { GeneratorSkillsService } from '@ever-works/agent/skills';
+import { GenerationAdvancedPromptsService } from '@ever-works/agent/services';
 import {
     APP_UPSTREAM_STATE_SERVICE,
     APP_UPSTREAM_SYNC_DISPATCHER_SERVICE,
@@ -137,5 +139,61 @@ describe('TriggerInternalModule — the APW-08 T50 backfill runner proxy', () =>
         expect(client.callRemote).toHaveBeenCalledTimes(1);
         expect(client.callRemote.mock.calls[0][0]).toBe('AppWorkIsolationBackfillRunner');
         expect(client.callRemote.mock.calls[0][1]).toBe('run');
+    });
+});
+
+/**
+ * Skills feature: a Work generation this worker runs reads the skills bound for the
+ * generator through this proxy; the API publishes them as `GeneratorSkillsService`.
+ */
+describe('TriggerInternalModule: the generator skills proxy', () => {
+    it('dials the API-side GeneratorSkillsService.resolveForGeneration and is exported', async () => {
+        const entry = providers().find(
+            (candidate) => candidate?.provide === GeneratorSkillsService,
+        );
+        expect(entry, 'no provider is registered for GeneratorSkillsService').toBeDefined();
+        expect(entry?.inject).toHaveLength(1);
+        const exports = (Reflect.getMetadata('exports', TriggerInternalModule) as unknown[]) ?? [];
+        expect(exports).toContain(GeneratorSkillsService);
+
+        const client = fakeApiClient();
+        const proxy = entry!.useFactory!(client) as {
+            resolveForGeneration: (userId: string, workId: string) => Promise<unknown>;
+        };
+        await proxy.resolveForGeneration('user-1', 'work-1');
+
+        expect(client.callRemote).toHaveBeenCalledTimes(1);
+        expect(client.callRemote.mock.calls[0][0]).toBe('GeneratorSkillsService');
+        expect(client.callRemote.mock.calls[0][1]).toBe('resolveForGeneration');
+    });
+});
+
+/**
+ * Advanced prompts feature: a Work generation this worker runs reads the Work's saved
+ * custom prompts through this proxy; the API publishes them as
+ * `GenerationAdvancedPromptsService`.
+ */
+describe('TriggerInternalModule: the advanced prompts proxy', () => {
+    it('dials the API-side GenerationAdvancedPromptsService.resolveForGeneration and is exported', async () => {
+        const entry = providers().find(
+            (candidate) => candidate?.provide === GenerationAdvancedPromptsService,
+        );
+        expect(
+            entry,
+            'no provider is registered for GenerationAdvancedPromptsService',
+        ).toBeDefined();
+        expect(entry?.inject).toHaveLength(1);
+        const exports = (Reflect.getMetadata('exports', TriggerInternalModule) as unknown[]) ?? [];
+        expect(exports).toContain(GenerationAdvancedPromptsService);
+
+        const client = fakeApiClient();
+        const proxy = entry!.useFactory!(client) as {
+            resolveForGeneration: (workId: string) => Promise<unknown>;
+        };
+        await proxy.resolveForGeneration('work-coffee');
+
+        expect(client.callRemote).toHaveBeenCalledTimes(1);
+        expect(client.callRemote.mock.calls[0][0]).toBe('GenerationAdvancedPromptsService');
+        expect(client.callRemote.mock.calls[0][1]).toBe('resolveForGeneration');
     });
 });

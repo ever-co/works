@@ -57,20 +57,21 @@ describe('runnerDotClass', () => {
 
 describe('formatBytes', () => {
     it('formats with SI units the way a desktop OS reports free space', () => {
-        expect(formatBytes(0)).toBe('0 B');
-        expect(formatBytes(999)).toBe('999 B');
-        expect(formatBytes(1000)).toBe('1.0 KB');
-        expect(formatBytes(1_500_000_000)).toBe('1.5 GB');
-        expect(formatBytes(45_000_000_000)).toBe('45 GB');
+        expect(formatBytes(0, 'en')).toBe('0 B');
+        expect(formatBytes(999, 'en')).toBe('999 B');
+        expect(formatBytes(1000, 'en')).toBe('1.0 KB');
+        expect(formatBytes(1_500_000_000, 'en')).toBe('1.5 GB');
+        expect(formatBytes(45_000_000_000, 'en')).toBe('45 GB');
+        expect(formatBytes(1_500_000_000, 'de')).toBe('1,5 GB');
     });
 
     it('returns null for unknown so the caller can render a dash', () => {
         // Not "0 B" — that reads as a FULL disk, which is the opposite of
         // "we have no reading".
-        expect(formatBytes(null)).toBeNull();
-        expect(formatBytes(undefined)).toBeNull();
-        expect(formatBytes(-1)).toBeNull();
-        expect(formatBytes(Number.NaN)).toBeNull();
+        expect(formatBytes(null, 'en')).toBeNull();
+        expect(formatBytes(undefined, 'en')).toBeNull();
+        expect(formatBytes(-1, 'en')).toBeNull();
+        expect(formatBytes(Number.NaN, 'en')).toBeNull();
     });
 });
 

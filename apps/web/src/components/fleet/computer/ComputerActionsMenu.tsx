@@ -30,6 +30,7 @@ import {
 import { useRouter } from '@/i18n/navigation';
 import { SHORTCUT_PRIORITY } from '@/lib/keyboard/shortcut-registry';
 import { useShortcut } from '@/lib/hooks/use-shortcut';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { ROUTES } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import {
@@ -88,6 +89,7 @@ export function ComputerActionsMenu({
     const tCloud = useTranslations('fleet.cloud');
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     const [renaming, setRenaming] = useState(false);
     const [renameValue, setRenameValue] = useState(node.name);
     const [renameError, setRenameError] = useState<string | null>(null);
@@ -142,7 +144,9 @@ export function ComputerActionsMenu({
             return;
         }
         startTransition(async () => {
-            const result = await updateFleetNodeAction(node.id, { name });
+            const result = await answerOf(updateFleetNodeAction(node.id, { name }), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 setRenameError(result.error || t('renameFailed', { name: node.name }));
                 return;
@@ -165,7 +169,9 @@ export function ComputerActionsMenu({
         const next = !node.isFavorite;
         captureFleetEvent({ name: 'fleet_favorite_toggled', properties: { on: next } });
         startTransition(async () => {
-            const result = await setFleetNodeFavoriteAction(node.id, next);
+            const result = await answerOf(setFleetNodeFavoriteAction(node.id, next), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 toast.error(result.error || t('favouriteFailed'));
                 return;
@@ -201,7 +207,9 @@ export function ComputerActionsMenu({
     const togglePaused = () => {
         const next = !paused;
         startTransition(async () => {
-            const result = await updateFleetNodeAction(node.id, { paused: next });
+            const result = await answerOf(updateFleetNodeAction(node.id, { paused: next }), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 toast.error(result.error || t('pauseFailed', { name: node.name }));
                 return;
@@ -218,7 +226,9 @@ export function ComputerActionsMenu({
         setDrainCount({ state: 'counting' });
         setDrainOpen(true);
         startTransition(async () => {
-            const result = await fetchFleetComputerInFlightAction(node.id);
+            const result = await answerOf(fetchFleetComputerInFlightAction(node.id), {
+                canRepeat: true,
+            });
             setDrainCount(
                 result.success && result.data !== null
                     ? { state: 'known', count: result.data }
@@ -228,7 +238,7 @@ export function ComputerActionsMenu({
     };
     const drain = (on: boolean) => {
         startTransition(async () => {
-            const result = await drainFleetNodeAction(node.id, on);
+            const result = await answerOf(drainFleetNodeAction(node.id, on));
             if (!result.success) {
                 toast.error(result.error || t('drainFailed', { name: node.name }));
                 return;
@@ -266,7 +276,7 @@ export function ComputerActionsMenu({
         // Only from the open dialog, and only with the name typed.
         if (!removeOpen || !nameMatches) return;
         startTransition(async () => {
-            const result = await deleteFleetNodeAction(node.id, removeName);
+            const result = await answerOf(deleteFleetNodeAction(node.id, removeName));
             if (!result.success) {
                 setRemoveError(result.error || t('removeFailed', { name: node.name }));
                 return;
@@ -330,14 +340,14 @@ export function ComputerActionsMenu({
         denied: string | null = null,
     ) => (
         <DropdownMenuItem onClick={onClick} disabled={denied !== null || isPending}>
-            <span className="flex flex-col items-start text-left" data-testid={testId}>
+            <span className="flex flex-col items-start text-start" data-testid={testId}>
                 <span className="flex items-center gap-2">
                     {icon}
                     {label}
                 </span>
                 {denied && (
                     <span
-                        className="pl-6 text-xs text-text-muted dark:text-text-muted-dark"
+                        className="ps-6 text-xs text-text-muted dark:text-text-muted-dark"
                         data-testid={`${testId}-denied`}
                     >
                         {denied}

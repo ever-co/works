@@ -157,6 +157,30 @@ describe('AppEnvImportDialog', () => {
     });
 });
 
+describe('AppEnvImportDialog and the size of a paste', () => {
+    const LIMIT = 'This file is larger than 64 KiB or has more than 500 lines.';
+
+    it.each([
+        ['at the limit of the API', 65_536, null],
+        ['one character above it', 65_537, LIMIT],
+    ])('%s', (_case, length, sentence) => {
+        wrap(
+            <AppEnvImportDialog
+                workId={WORK_ID}
+                onOpenChange={() => undefined}
+                onImported={vi.fn()}
+            />,
+        );
+        const paste = 'A='.padEnd(length, 'x');
+        fireEvent.change(screen.getByTestId('app-env-import-text'), { target: { value: paste } });
+
+        const refused = sentence !== null;
+        expect(screen.queryAllByText(LIMIT)).toHaveLength(refused ? 1 : 0);
+        const preview = screen.getByTestId<HTMLButtonElement>('app-env-import-preview');
+        expect(preview.disabled).toBe(refused);
+    });
+});
+
 describe('AppEnvRotateDialog', () => {
     const entry = {
         name: 'SESSION',
@@ -257,7 +281,7 @@ describe('AppDependencyConfigureDialog', () => {
         await waitFor(() => expect(onConfigured).toHaveBeenCalled());
     });
 
-    it('refuses a smaller volume before anything is sent', () => {
+    function typeSize(size: string) {
         wrap(
             <AppDependencyConfigureDialog
                 workId={WORK_ID}
@@ -268,8 +292,22 @@ describe('AppDependencyConfigureDialog', () => {
             />,
         );
         fireEvent.change(screen.getByTestId('app-dependency-configure-size'), {
-            target: { value: '5' },
+            target: { value: size },
         });
+    }
+
+    it('reads a size the way the page writes it', async () => {
+        configureMock.mockResolvedValueOnce({ success: true, data: { dependency: null } });
+        typeSize('1,000');
+        fireEvent.click(screen.getByTestId('app-dependency-configure-save'));
+
+        await waitFor(() =>
+            expect(configureMock).toHaveBeenCalledWith(WORK_ID, 'smtp', { sizeGiB: 1000 }),
+        );
+    });
+
+    it.each(['5', '12.5', '12,5'])('refuses a size of "%s" before anything is sent', (size) => {
+        typeSize(size);
         expect(screen.getByTestId('app-dependency-configure-save')).toBeDisabled();
         expect(screen.getByText(/at least 10 GiB/)).toBeInTheDocument();
         expect(configureMock).not.toHaveBeenCalled();

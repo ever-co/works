@@ -30,12 +30,20 @@ import {
 import {
     checkDocument,
     describeIssue as describeSharedIssue,
+    newestAppSpecVersion,
     readDocument,
     type AppFacts,
     type AppIssue,
 } from '@ever-works/contracts/app-spec';
 import { RE2JS } from 're2js';
-import { displayPathFor, pointerToPath, type AppSpecRuleContext } from '../app-spec.rules';
+import { describeIssue } from '../app-spec.issues';
+import { APP_SPEC_PATTERN_MAX_SIZE, isAppSpecPatternTooLarge } from '../app-spec.pattern-size';
+import {
+    displayPathFor,
+    isRe2Pattern,
+    pointerToPath,
+    type AppSpecRuleContext,
+} from '../app-spec.rules';
 
 const ON_VALUES = new Set(['true', '1', 'on', 'yes', 'enabled']);
 
@@ -54,9 +62,11 @@ export function readAppSpecV2Switch(env: EnvLike = process.env): boolean {
 /**
  * Whether a pattern of the file finds a whole text, with the engine and the anchoring of the value check at run
  * time (`re2js`, `^(?:…)$`, APW-07), so the shared rules judge a generated value as the platform will. Undefined
- * when the engine cannot read the pattern: the shared rules then report `pattern_unsupported`.
+ * when the engine cannot read the pattern or it is too large: the shared rules then report `pattern_unsupported`,
+ * which {@link issueOf} turns into a warning for a pattern that is only too large.
  */
 function matchesPattern(pattern: string, text: string): boolean | undefined {
+    if (isAppSpecPatternTooLarge(pattern)) return undefined;
     try {
         return RE2JS.compile(`^(?:${pattern})$`).matches(text);
     } catch {
@@ -116,6 +126,11 @@ export interface AppSpecV2ReadInput {
     readonly positionOf: AppSpecV2PositionOf;
     /** Errors of the file itself, listed first. */
     readonly fileProblems?: readonly AppSpecV2FileProblem[];
+    /**
+     * APW-18 T6 (FR-6): a manager accepted this exact file as it is read. For a file newer than the shared rules know,
+     * their one `newer_version_not_effective` is left out; every unknown block stays a warning.
+     */
+    readonly acceptNewer?: boolean;
 }
 
 /** `/spec/needs/0/name` → `needs › db › name`: the version 1 rule, with indexes replaced by names. */
@@ -127,8 +142,45 @@ function displayPathOf(document: Readonly<Record<string, unknown>>, pointer: str
     return pointer.split('/').filter(Boolean).join(' › ');
 }
 
+/** The text at a JSON Pointer of the document, if there is one. */
+function textAt(document: unknown, pointer: string): string | undefined {
+    const keys = pointer
+        .split('/')
+        .slice(1)
+        .map((key) => key.replace(/~1/g, '/').replace(/~0/g, '~'));
+    const value = keys.reduce<unknown>(
+        (at, key) => (at as Record<string, unknown>)?.[key],
+        document,
+    );
+    return typeof value === 'string' ? value : undefined;
+}
+
+/** Whether only the size limit of this product rules a pattern out. The shared rules know no such limit. */
+function isOnlyTooLarge(issue: AppIssue, input: AppSpecV2ReadInput): boolean {
+    if (issue.code !== 'pattern_unsupported') return false;
+    const pattern = textAt(input.document, issue.path);
+    if (pattern === undefined) return false;
+    return isRe2Pattern(pattern) && isAppSpecPatternTooLarge(pattern);
+}
+
+/** This product's own finding, a warning as in version 1: the file stays valid. */
+function tooLargePatternIssueOf(pointer: string, input: AppSpecV2ReadInput): AppSpecV2Issue {
+    const params = { maxSize: APP_SPEC_PATTERN_MAX_SIZE };
+    return {
+        code: 'pattern_unsupported',
+        severity: 'warning',
+        path: pointerToPath(pointer),
+        pointer,
+        displayPath: displayPathOf(input.document, pointer),
+        ...input.positionOf(pointer),
+        params,
+        ...describeIssue('pattern_unsupported', params),
+    };
+}
+
 /** The issue of the shared rules unchanged, with the place in the file and its English sentence. */
 function issueOf(issue: AppIssue, input: AppSpecV2ReadInput): AppSpecV2Issue {
+    if (isOnlyTooLarge(issue, input)) return tooLargePatternIssueOf(issue.path, input);
     return {
         code: issue.code,
         ...(issue.rule === undefined ? {} : { rule: issue.rule }),
@@ -163,12 +215,10 @@ export interface AppSpecV2ReadResult {
     readonly errorCount: number;
     readonly warningCount: number;
     readonly truncated: boolean;
+    /** `true` when {@link AppSpecV2ReadInput.acceptNewer} left a `newer_version_not_effective` out. */
+    readonly newerAccepted: boolean;
 }
 
-/**
- * Read a version 2 file. The shared rules run once on the document as it stands (no target, no environment: those
- * readings come with the comparison, T10 to T12).
- */
 /** The typed document of a file the shared rules found no error in, or `null`. Never throws (FR-8). */
 function typedDocumentOf(
     document: Readonly<Record<string, unknown>>,
@@ -180,24 +230,59 @@ function typedDocumentOf(
     }
 }
 
+/**
+ * The one error of a file the shared rules failed to check: at the root of the file, with this product's own code
+ * `spec_not_checked`. Its sentence never quotes what failed (that text may hold anything the file held).
+ */
+function notCheckedIssueOf(input: AppSpecV2ReadInput): AppSpecV2Issue {
+    return {
+        code: 'spec_not_checked',
+        severity: 'error',
+        path: pointerToPath(''),
+        pointer: '',
+        displayPath: displayPathOf(input.document, ''),
+        ...input.positionOf(''),
+        ...describeIssue('spec_not_checked'),
+    };
+}
+
+/**
+ * Read a version 2 file. The shared rules run once on the document as it stands (no target, no environment: those
+ * readings come with the comparison, T10 to T12).
+ *
+ * A file the shared rules could not check fails closed: it gets the error `spec_not_checked`, so its status is
+ * `invalid` and the works.yml check refuses it.
+ */
 export function readAppSpecV2(input: AppSpecV2ReadInput): AppSpecV2ReadResult {
-    let shared: readonly AppIssue[];
+    let shared: readonly AppSpecV2Issue[];
     let checked = true;
+    let newerAccepted = false;
     try {
-        shared = checkDocument(input.document, input.facts);
+        shared = checkDocument(input.document, input.facts).map((issue) => issueOf(issue, input));
+        if (input.acceptNewer === true) {
+            const kept = shared.filter((issue) => issue.code !== 'newer_version_not_effective');
+            newerAccepted = kept.length < shared.length;
+            shared = kept;
+        }
     } catch {
-        // FR-8: the file of a user must not take the reader down. Never expected: the shared rules do not throw.
-        shared = [];
+        // FR-8: the file of a user must not take the reader down, and a file nobody checked is never valid. Never
+        // expected: the shared rules, and the place and sentence this product adds to their issues, do not throw.
+        shared = [notCheckedIssueOf(input)];
         checked = false;
     }
     const all = [
         ...(input.fileProblems ?? []).map((problem) => fileIssueOf(problem, input)),
-        ...shared.map((issue) => issueOf(issue, input)),
+        ...shared,
     ];
     const errorCount = all.filter((issue) => issue.severity === 'error').length;
     const warningCount = all.filter((issue) => issue.severity === 'warning').length;
-    // Only a file the shared rules checked, without an error, has a typed document.
-    const document = checked && errorCount === 0 ? typedDocumentOf(input.document) : null;
+    // Only a file the shared rules checked, without an error, has a typed document. A file that declares a version
+    // newer than the shared rules know never has one, accepted or not (FR-6): its unknown blocks were ignored, so a
+    // typed document of it could make an App less restricted than its author wrote. The standing rule of plan §1
+    // (decided by the lead on 2026-12-20) is held here, in code; only APW-15 (a) may change this line, on purpose and
+    // under that rule.
+    const newer = input.declaredVersion > newestAppSpecVersion;
+    const document = checked && errorCount === 0 && !newer ? typedDocumentOf(input.document) : null;
     return {
         reading: {
             appSpecVersion: input.declaredVersion,
@@ -207,6 +292,7 @@ export function readAppSpecV2(input: AppSpecV2ReadInput): AppSpecV2ReadResult {
         errorCount,
         warningCount,
         truncated: all.length > APP_SPEC_MAX_ISSUES,
+        newerAccepted,
     };
 }
 
@@ -214,9 +300,10 @@ const PRODUCT_CODES: ReadonlySet<string> = new Set(APP_SPEC_ISSUE_CODES);
 
 /**
  * The errors and warnings of a reading whose code is one of {@link APP_SPEC_ISSUE_CODES}, as the result's `issues`.
- * The other codes of the shared rules are appended to that list, with their sentences in every language, by T5;
- * until then they are in `appSpecV2.issues` only, and counted in the result either way. Notes (`info`) have no place
- * in the version 1 list.
+ * Since T5 every code of the shared rules is in that list (a contracts test holds it), so this keeps every error and
+ * warning; the filter only matters for a code that a newer copy of the shared rules adds before the list has it,
+ * which then stays in `appSpecV2.issues` and is counted in the result either way. Notes (`info`) have no place in the
+ * version 1 list.
  */
 export function productIssuesOf(reading: AppSpecV2Reading): readonly AppSpecIssue[] {
     return reading.issues.flatMap((issue): AppSpecIssue[] => {

@@ -17,6 +17,21 @@ import { Work } from '@src/entities/work.entity';
 import { Mission } from '@src/entities/mission.entity';
 import { ownershipSqlPredicate, type OwnershipScope } from '../ownership-scope';
 
+/** The column of a usage row that names each kind of owner. An Idea has none. */
+const OWNER_COLUMNS: Readonly<Record<string, string>> = {
+    work: 'e.workId',
+    mission: 'e.missionId',
+    agent: 'e.agentId',
+};
+
+/** The rows of one owner, for the parameters `ownerType` and `ownerId`. */
+function ownedBySql(ownerType: string): string {
+    const ownerPair = '(e.ownerType = :ownerType AND e.ownerId = :ownerId)';
+    const ownerColumn = OWNER_COLUMNS[ownerType];
+    if (!ownerColumn) return ownerPair;
+    return `(${ownerPair} OR ${ownerColumn} = :ownerId)`;
+}
+
 export type PerPluginSpend = {
     pluginId: string;
     capability: PluginUsageCapability;
@@ -127,6 +142,8 @@ export type UserMeteredGroupRow = {
     calls: number;
     costCents: number;
     credits: number;
+    /** How many runs made these calls. A chat or a build of a Work calls outside a run. */
+    runs?: number;
 };
 
 /** AW-17 — one user's rows in a window grouped by meter × outcome × payer. */
@@ -250,14 +267,12 @@ export class PluginUsageRepository {
 
     /**
      * Phase 7 PR T — polymorphic-owner spend rollup. Same
-     * period-window + currency filter as `getTotalSpendCents`, but
-     * keyed on the `ownerType + ownerId` pair so per-Mission and
-     * per-Idea budgets can compute their current-period spend.
+     * period-window + currency filter as `getTotalSpendCents`, for a
+     * Work, a Mission, an Agent or an Idea.
      *
-     * For the Work owner case (`ownerType='work', ownerId=workId`)
-     * this returns the same number as `getTotalSpendCents(workId,
-     * ...)` because the PR 0.3 backfill populated both columns
-     * consistently.
+     * Only the rows the PR 0.3 migration backfilled carry the
+     * `ownerType + ownerId` pair. A recorded call names its Work, Mission
+     * and Agent in their own columns, so both are matched.
      */
     async getTotalSpendCentsForOwner(
         ownerType: string,
@@ -270,8 +285,7 @@ export class PluginUsageRepository {
         const qb = this.repository
             .createQueryBuilder('e')
             .select('COALESCE(SUM(e.costCents), 0)', 'total')
-            .where('e.ownerType = :ownerType', { ownerType })
-            .andWhere('e.ownerId = :ownerId', { ownerId })
+            .where(ownedBySql(ownerType), { ownerType, ownerId })
             .andWhere('e.occurredAt >= :start', { start: periodStart })
             .andWhere('e.occurredAt < :end', { end: periodEnd });
         excludeFailedCalls(qb);
@@ -285,6 +299,37 @@ export class PluginUsageRepository {
 
         const row = await qb.getRawOne<{ total: string }>();
         return Number(row?.total ?? 0);
+    }
+
+    /**
+     * The spend of one owner in each of several periods, in their order: the
+     * same rows as {@link getTotalSpendCentsForOwner}, read once for all of
+     * them. The sums compare instants, so a month is the same month on every
+     * database.
+     */
+    async getSpendCentsForOwnerByPeriod(
+        ownerType: string,
+        ownerId: string,
+        periods: readonly { start: Date; end: Date }[],
+    ): Promise<number[]> {
+        if (periods.length === 0) return [];
+        const qb = this.repository
+            .createQueryBuilder('e')
+            .select([])
+            .where(ownedBySql(ownerType), { ownerType, ownerId })
+            .andWhere('e.occurredAt >= :start', { start: periods[0].start })
+            .andWhere('e.occurredAt < :end', { end: periods[periods.length - 1].end });
+        excludeFailedCalls(qb);
+        periods.forEach((period, index) => {
+            const isInside = `e.occurredAt >= :start${index} AND e.occurredAt < :end${index}`;
+            qb.addSelect(
+                `COALESCE(SUM(CASE WHEN ${isInside} THEN e.costCents ELSE 0 END), 0)`,
+                `period${index}`,
+            ).setParameters({ [`start${index}`]: period.start, [`end${index}`]: period.end });
+        });
+
+        const row = await qb.getRawOne<Record<string, string>>();
+        return periods.map((_, index) => Number(row?.[`period${index}`] ?? 0));
     }
 
     /**
@@ -315,6 +360,32 @@ export class PluginUsageRepository {
         }
         const row = await qb.getRawOne<{ total: string }>();
         return Number(row?.total ?? 0);
+    }
+
+    /**
+     * {@link getTotalSpendCentsForAgent} for a page of Agents in one query. An
+     * Agent that spent nothing in the period is absent.
+     */
+    async getTotalSpendCentsForAgents(
+        userId: string,
+        agentIds: readonly string[],
+        periodStart: Date,
+        periodEnd: Date,
+        currency: string,
+    ): Promise<Map<string, number>> {
+        if (agentIds.length === 0) return new Map();
+        const qb = this.repository
+            .createQueryBuilder('e')
+            .select('e.agentId', 'agentId')
+            .addSelect('COALESCE(SUM(e.costCents), 0)', 'total')
+            .where('e.userId = :userId', { userId })
+            .andWhere('e.agentId IN (:...agentIds)', { agentIds: [...agentIds] })
+            .andWhere('e.occurredAt >= :start', { start: periodStart })
+            .andWhere('e.occurredAt < :end', { end: periodEnd })
+            .andWhere('e.currency = :currency', { currency });
+        excludeFailedCalls(qb);
+        const rows = await qb.groupBy('e.agentId').getRawMany<{ agentId: string; total: string }>();
+        return new Map(rows.map((row) => [row.agentId, Number(row.total)]));
     }
 
     /**
@@ -935,6 +1006,7 @@ export class PluginUsageRepository {
             .addSelect('COUNT(e.id)', 'calls')
             .addSelect('COALESCE(SUM(e.costCents), 0)', 'costCents')
             .addSelect('COALESCE(SUM(e.creditsCharged), 0)', 'credits')
+            .addSelect('COUNT(DISTINCT e.runId)', 'runs')
             .where('e.userId = :userId', { userId })
             .andWhere('e.occurredAt >= :start', { start: periodStart })
             .andWhere('e.occurredAt < :end', { end: periodEnd })
@@ -949,6 +1021,7 @@ export class PluginUsageRepository {
                 calls: Number(row.calls ?? 0) || 0,
                 costCents: Number(row.costCents ?? 0) || 0,
                 credits: Number(row.credits ?? 0) || 0,
+                runs: Number(row.runs ?? 0) || 0,
             }))
             .sort(
                 (a, b) =>

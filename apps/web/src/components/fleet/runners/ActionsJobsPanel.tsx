@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { toast } from 'sonner';
 import { ExternalLink, ListChecks } from 'lucide-react';
 import {
@@ -41,7 +42,7 @@ import {
  * Actions jobs                         3 queued · 2 running · 2 of 3 runners busy
  *   ◐ acme/api   test · ubuntu    #4821   build-01-2 · running 4 min
  *   ◷ acme/api   e2e · windows    #4822   queued 6 min
- *                ⚠ no runner can take it — no runner has the label windows   [Cancel workflow run…]
+ *                ⚠ no runner can take it · no runner has the label windows   [Cancel workflow run…]
  * checked 09:41 · watching acme/api, acme/web  [Change]
  * ```
  *
@@ -61,6 +62,7 @@ import {
  */
 export default function ActionsJobsPanel(_props: FleetOverviewBlockProps) {
     const t = useTranslations('fleet.runners.jobs');
+    const timeZone = usePageTimeZone();
     const { data, error, loading, refresh } = useMachineList(
         listFleetActionsJobsAction,
         FLEET_ACTIONS_RUNNERS_OPEN_REFRESH_MS,
@@ -103,8 +105,8 @@ export default function ActionsJobsPanel(_props: FleetOverviewBlockProps) {
 
     const jobs = data?.jobs ?? [];
     const counts = jobCounts(jobs);
-    const checked = formatClock(data?.checkedAt);
-    const next = data?.rateLimitedUntil ? formatClock(data.rateLimitedUntil) : null;
+    const checked = formatClock(data?.checkedAt, timeZone);
+    const next = data?.rateLimitedUntil ? formatClock(data.rateLimitedUntil, timeZone) : null;
     const killSwitch = data?.killSwitch === true;
     const watched = data?.watched ?? [];
     const highlightGone = Boolean(
@@ -173,7 +175,7 @@ export default function ActionsJobsPanel(_props: FleetOverviewBlockProps) {
                 </h3>
                 {data ? (
                     <span
-                        className="ml-auto text-xs text-text-muted dark:text-text-muted-dark"
+                        className="ms-auto text-xs text-text-muted dark:text-text-muted-dark"
                         data-testid="fleet-actions-jobs-counts"
                     >
                         {t('counts', counts)}

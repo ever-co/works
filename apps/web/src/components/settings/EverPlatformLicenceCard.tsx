@@ -4,15 +4,8 @@ import { useId } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Copy, ExternalLink, ScrollText } from 'lucide-react';
-import {
-    EVER_LICENCE_EXTRA_MEMBER_MONTHLY_USD,
-    EVER_LICENCE_INCLUDED_MEMBERS,
-    everLicenceNoticeOf,
-    type EverAiSummaryView,
-    type EverLicenceSummaryView,
-} from '@ever-works/contracts';
+import type { EverAiSummaryView, EverLicenceSummaryView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
-import { LicenceNoticeText } from '@/components/dashboard/LicenceNoticeText';
 import { connectionSectionHref } from '@/lib/ever-platform/licence-suggestions';
 import { everPageUrl, openEverPage } from '@/lib/ever-platform/open-ever-page';
 import { EverHostLink } from './EverHostLink';
@@ -26,13 +19,15 @@ const OUTLINE = 'border border-border dark:border-border-dark';
  * member gets no summary and the page shows no section).
  *
  * **It only informs.** Whether the installation is connected to Ever Platform,
- * the licence its entitlement document names, and how many members it has next
- * to how many the licence covers. Nothing on the installation depends on any of
- * it: there is no key to enter, nothing to confirm and no state in which
- * something stops working.
+ * the membership its entitlement document names, and how many members it has. The
+ * members of an installation are unlimited, so their number is stated and
+ * compared with nothing, whatever an API of an earlier version answers in
+ * `members.covered` or as the state `over`. Nothing on the installation depends
+ * on any of it: there is no key to enter, nothing to confirm and no state in
+ * which something stops working.
  *
- * The two addresses on Ever hosts (where members are added, and the list of
- * licences) are shown as text, each with **Open**, a button that opens it in a
+ * The two addresses on Ever hosts (where the membership is managed, and the list of
+ * memberships) are shown as text, each with **Open**, a button that opens it in a
  * new tab (`openEverPage`), and a small copy button for a person who opens it
  * from another computer. Neither is a link: a self-hosted installation renders
  * no link to an Ever host (the egress audit's browser leg,
@@ -44,18 +39,15 @@ const OUTLINE = 'border border-border dark:border-border-dark';
  *
  * At most one button of the section is filled, the step its state suggests:
  * **Connect to Ever Platform** where the person can connect, **Open** next to
- * "Add members" with more members than the licence covers, **Open** next to
- * "See licences" on a connected installation with no licence. The others are
+ * "See memberships" on a connected installation with no membership. The others are
  * outlined.
  */
 export function EverPlatformLicenceCard({ summary }: { summary: EverLicenceSummaryView }) {
     const t = useTranslations('dashboard.settings.everPlatform.licence');
     const headingId = useId();
-    const notice = everLicenceNoticeOf(summary);
-    const { used, covered } = summary.members;
     const { licence } = summary;
     // `null`: not an address a browser may open, so its row is left out.
-    const addMembersUrl =
+    const manageUrl =
         summary.connected && licence !== null ? everPageUrl(summary.links.addMembers) : null;
     const pricingUrl = everPageUrl(summary.links.pricing);
 
@@ -127,9 +119,7 @@ export function EverPlatformLicenceCard({ summary }: { summary: EverLicenceSumma
                     <dt className="text-text-muted dark:text-text-muted-dark">{t('members')}</dt>
                     <dd className="text-text dark:text-text-dark">
                         <span className="tabular-nums" data-testid="ever-platform-licence-members">
-                            {covered === null
-                                ? t('membersOnly', { used })
-                                : t('membersOf', { used, covered })}
+                            {t('membersOnly', { used: summary.members.used })}
                         </span>
                         <span className="block text-xs text-text-muted dark:text-text-muted-dark">
                             {t('membersCounted')}
@@ -138,17 +128,17 @@ export function EverPlatformLicenceCard({ summary }: { summary: EverLicenceSumma
 
                     {summary.everAi ? <EverAiRow everAi={summary.everAi} /> : null}
 
-                    {addMembersUrl !== null ? (
+                    {manageUrl !== null ? (
                         <>
                             <dt className="text-text-muted dark:text-text-muted-dark sm:self-center">
-                                {t('addMembers')}
+                                {t('manage')}
                             </dt>
                             <dd>
                                 <EverAddress
-                                    url={addMembersUrl}
-                                    label={t('addMembers')}
-                                    testId="ever-platform-licence-add-members"
-                                    filled={summary.state === 'over'}
+                                    url={manageUrl}
+                                    label={t('manage')}
+                                    testId="ever-platform-licence-manage"
+                                    filled={false}
                                 />
                             </dd>
                         </>
@@ -170,25 +160,6 @@ export function EverPlatformLicenceCard({ summary }: { summary: EverLicenceSumma
                         </>
                     ) : null}
                 </dl>
-
-                {notice !== null ? (
-                    <p
-                        className="text-sm text-text dark:text-text-dark max-w-3xl"
-                        data-testid="ever-platform-licence-note"
-                    >
-                        <LicenceNoticeText notice={notice} />
-                    </p>
-                ) : licence === null ? (
-                    <p
-                        className="text-sm text-text-muted dark:text-text-muted-dark max-w-3xl"
-                        data-testid="ever-platform-licence-hint"
-                    >
-                        {t('licenceHint', {
-                            included: EVER_LICENCE_INCLUDED_MEMBERS,
-                            price: EVER_LICENCE_EXTRA_MEMBER_MONTHLY_USD,
-                        })}
-                    </p>
-                ) : null}
 
                 {summary.connectAction === 'connect' && (
                     <Button href={connectionSectionHref(summary)} variant="secondary" size="sm">

@@ -1,5 +1,6 @@
 import type { FleetRunnerNodeView, FleetRunnerStatusView } from '@ever-works/contracts';
 import { summarizeRunnerStatus, type FleetRunnerSummaryState } from '@ever-works/contracts';
+import { sizeText, type SizeUnit } from '@/lib/utils/size-text';
 
 /**
  * Pure presentation helpers for the runner status pill.
@@ -54,9 +55,9 @@ export function runnerDotClass(state: RunnerRowState): string {
  * Returns null for unknown so the caller renders a dash rather than
  * "0 B", which would read as a full disk.
  */
-export function formatBytes(bytes: number | null | undefined): string | null {
+export function formatBytes(bytes: number | null | undefined, locale: string): string | null {
     if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes < 0) return null;
-    const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+    const units: SizeUnit[] = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
     let value = bytes;
     let unit = 0;
     while (value >= 1000 && unit < units.length - 1) {
@@ -66,7 +67,7 @@ export function formatBytes(bytes: number | null | undefined): string | null {
     // One decimal below TB-scale, none for raw bytes: "1.5 GB" is useful,
     // "1.5 B" is noise.
     const decimals = unit === 0 ? 0 : value < 10 ? 1 : 0;
-    return `${value.toFixed(decimals)} ${units[unit]}`;
+    return sizeText(value, units[unit], locale, decimals);
 }
 
 /**

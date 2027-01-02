@@ -1,5 +1,6 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { WorkRepository } from '@src/database/repositories/work.repository';
+import { WorkPublishedNoticeService } from './work-published-notice.service';
 import { ZeroFrictionFunnelService } from './zero-friction-funnel.service';
 import { ZERO_FRICTION_FUNNEL_EVENTS } from '@ever-works/contracts/telemetry';
 
@@ -111,6 +112,7 @@ export class DeployReadyPollerService {
     constructor(
         private readonly workRepository: WorkRepository,
         private readonly funnel: ZeroFrictionFunnelService,
+        @Optional() private readonly publishedNotice?: WorkPublishedNoticeService,
     ) {}
 
     async pollOnce(
@@ -195,6 +197,7 @@ export class DeployReadyPollerService {
                     continue;
                 }
                 summary.ready += 1;
+                await this.publishedNotice?.onSiteAnswers(work.id, websiteUrl);
 
                 if (work.lastDeployCorrelationId) {
                     this.funnel.emit({

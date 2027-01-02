@@ -72,7 +72,7 @@ export function ProviderSelectionSection({
                                 <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                                     <Sliders className="w-4 h-4 text-primary" />
                                 </div>
-                                <div className="text-left">
+                                <div className="text-start">
                                     <h3 className="text-sm font-semibold text-text dark:text-text-dark leading-tight">
                                         {t('providerSelection')}
                                     </h3>

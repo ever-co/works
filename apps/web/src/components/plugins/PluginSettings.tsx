@@ -19,26 +19,33 @@ import {
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { updatePluginSettings } from '@/app/actions/plugins';
+import { BringInOlderItems } from './BringInOlderItems';
+import { EventSourceFailureNotice } from './EventSourceFailure';
 import { PluginIcon } from './PluginIcon';
 import { PluginSettingsFormFields } from './PluginSettingsFormFields';
 import { PluginReadme } from './PluginReadme';
 import { PluginEnablePanel } from './PluginEnablePanel';
+import { PluginLoadFailure } from './PluginLoadFailure';
 import { PluginDisableWarning } from './PluginDisableWarning';
 import { PluginDeviceAuthConnection } from '@/components/settings/PluginDeviceAuthConnection';
 import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnection';
 import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganizationsSettings';
 import { PluginOnboardingWizard } from '@/components/settings/PluginOnboardingWizard';
 import { ComposioConnectionsPanel } from './composio/ComposioConnectionsPanel';
-import { ComposioTriggersPanel } from './composio/ComposioTriggersPanel';
-import { getCategoryLabel, getCapabilityLabel } from '@/lib/utils/plugin-category-icons';
+import { COMPOSIO_CONNECTIONS_ID, ComposioTriggersPanel } from './composio/ComposioTriggersPanel';
+import { usePluginNames } from './use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
+import { PluginSaveError } from '@/lib/plugin-save-error';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface PluginSettingsProps {
     plugin: UserPlugin;
     oauthConnection?: OAuthConnectionInfo | null;
     deviceAuthStatus?: PluginDeviceAuthStatus | null;
+    /** Where the API can be reached from outside, for the webhook address of a plugin. */
+    apiBaseUrl?: string;
 }
 
 // Security: `plugin.uiHints.setupLink.url` originates from an untrusted
@@ -63,11 +70,21 @@ function isSafeSetupLinkUrl(value: string | undefined | null): boolean {
     }
 }
 
-export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: PluginSettingsProps) {
+export function PluginSettings({
+    plugin,
+    oauthConnection,
+    deviceAuthStatus,
+    apiBaseUrl,
+}: PluginSettingsProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
+    const answerOf = useAnswerOf();
+    const { categoryName, capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
+    // `resolvedSettings` leaves out the secrets a person saved, `settings` those of the installation.
+    const isSet = (key: string) =>
+        Boolean(plugin.settings?.[key] || plugin.resolvedSettings?.[key]);
     const [byokRevealed, setByokRevealed] = useState(
         !plugin.uiHints?.byok || Boolean(byokTrigger && displaySettings[byokTrigger]),
     );
@@ -77,13 +94,15 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
             settings?: Record<string, unknown>;
             secretSettings?: Record<string, unknown>;
         }) => {
-            const result = await updatePluginSettings(plugin.pluginId, data);
+            const result = await answerOf(updatePluginSettings(plugin.pluginId, data), {
+                canRepeat: true,
+            });
             if (!result.success) {
                 const errorMessage = result.error || t('saveError');
                 if (errorMessage.includes('not installed for this user')) {
                     return { validationError: t('enableFirstToSave') };
                 }
-                throw new Error(errorMessage);
+                throw new PluginSaveError(result);
             }
 
             const validation = (result.data as Record<string, unknown>)?.validation as
@@ -96,7 +115,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 return { validationSuccess: validation.message };
             }
         },
-        [plugin.pluginId, t],
+        [answerOf, plugin.pluginId, t],
     );
 
     const {
@@ -164,7 +183,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 href={ROUTES.DASHBOARD_PLUGINS}
                 className="inline-flex items-center gap-1.5 text-sm text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
             >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
                 {t('backToPlugins')}
             </Link>
 
@@ -180,10 +199,11 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                         />
 
                         <div className="flex-1 min-w-0">
-                            <div className="flex items-start justify-between gap-4">
-                                <div>
+                            <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
+                                <div className="min-w-0 max-w-full">
                                     <div className="flex items-center gap-2.5 flex-wrap">
                                         <h1
+                                            dir="auto"
                                             className="text-xl font-semibold text-text dark:text-text-dark truncate"
                                             title={plugin.name}
                                         >
@@ -205,7 +225,10 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                     </div>
 
                                     {plugin.description && (
-                                        <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed">
+                                        <p
+                                            dir="auto"
+                                            className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed"
+                                        >
                                             {plugin.description}
                                         </p>
                                     )}
@@ -226,12 +249,12 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                     >
                                         {optimisticEnabled ? (
                                             <>
-                                                <PowerOff className="w-4 h-4 mr-2" />
+                                                <PowerOff className="w-4 h-4 me-2" />
                                                 {t('disable')}
                                             </>
                                         ) : (
                                             <>
-                                                <Power className="w-4 h-4 mr-2" />
+                                                <Power className="w-4 h-4 me-2" />
                                                 {t('enable')}
                                             </>
                                         )}
@@ -248,7 +271,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                             key={cap}
                                             className="text-xs px-2 py-0.5 rounded-full bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                                         >
-                                            {getCapabilityLabel(cap)}
+                                            {capabilityName(cap)}
                                         </span>
                                     ))}
                             </div>
@@ -280,7 +303,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                 </a>
                             )}
                             <span className="text-border dark:text-border-dark">|</span>
-                            <span>{getCategoryLabel(plugin.category)}</span>
+                            <span>{categoryName(plugin.category)}</span>
                         </div>
                     </div>
                 )}
@@ -301,6 +324,8 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 onConfirm={handleToggle}
                 isPending={isPending}
             />
+
+            <EventSourceFailureNotice plugin={plugin} />
 
             {/* OAuth Connection Section */}
             {plugin.capabilities.includes('oauth') && oauthConnection !== undefined && (
@@ -327,14 +352,17 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 />
             )}
 
-            {plugin.pluginId === 'composio' &&
-                optimisticEnabled &&
-                Boolean(displaySettings.apiKey) && (
-                    <>
+            {plugin.pluginId === 'composio' && optimisticEnabled && isSet('apiKey') && (
+                <>
+                    <div id={COMPOSIO_CONNECTIONS_ID} className="scroll-mt-20">
                         <ComposioConnectionsPanel />
-                        <ComposioTriggersPanel />
-                    </>
-                )}
+                    </div>
+                    <ComposioTriggersPanel
+                        apiBaseUrl={apiBaseUrl}
+                        hasWebhookSecret={isSet('webhookSecret')}
+                    />
+                </>
+            )}
 
             {/* Settings Form */}
             {hasSettings ? (
@@ -430,7 +458,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                 disabled={!hasChanges || isSaving || saveBlockedByEnableState}
                                 loading={isSaving}
                             >
-                                <Save className="w-4 h-4 mr-2" />
+                                <Save className="w-4 h-4 me-2" />
                                 {t('saveSettings')}
                             </Button>
 
@@ -451,6 +479,10 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 </div>
             ) : null}
 
+            {!hasSettings && plugin.state === 'error' && <PluginLoadFailure />}
+
+            <BringInOlderItems plugin={plugin} />
+
             {/* Readme Section */}
             {plugin.readme && (
                 <div className="bg-surface dark:bg-surface-dark rounded-xl border border-border dark:border-border-dark">
@@ -460,7 +492,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                             {t('about')}
                         </h2>
                     </div>
-                    <div className="py-10 pl-12 pr-24">
+                    <div className="py-10 ps-12 pe-24">
                         <PluginReadme content={plugin.readme} />
                     </div>
                 </div>

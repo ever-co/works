@@ -6,7 +6,12 @@ jest.mock('@src/generators/data-generator/data-generator.service', () => ({
     DataGeneratorService: class MockDataGeneratorService {},
 }));
 
-import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import {
+    BadRequestException,
+    ConflictException,
+    ForbiddenException,
+    NotFoundException,
+} from '@nestjs/common';
 import { WorkTaxonomyService } from '../work-taxonomy.service';
 import { GenerateStatusType } from '@src/entities/types';
 import { WorkHistoryActivityType } from '@ever-works/contracts/api';
@@ -20,6 +25,9 @@ describe('WorkTaxonomyService', () => {
         saveCategories: jest.Mock;
         saveTags: jest.Mock;
         saveCollections: jest.Mock;
+        changeCategories: jest.Mock;
+        changeTags: jest.Mock;
+        changeCollections: jest.Mock;
     };
     let ownershipService: {
         ensureAccess: jest.Mock;
@@ -63,6 +71,47 @@ describe('WorkTaxonomyService', () => {
         ...overrides,
     });
 
+    /**
+     * A list change of the data service, as its checkout answers it here: the change gets the list
+     * `getCategoriesTags` reads, and the list it answers is saved with `save`.
+     */
+    const changeThrough = (
+        list: 'categories' | 'tags' | 'collections',
+        save: 'saveCategories' | 'saveTags' | 'saveCollections',
+    ) =>
+        jest.fn(
+            async (
+                work: Work,
+                user: User,
+                change: (entries: unknown[]) => { entries: unknown[]; result: unknown },
+            ) => {
+                const lists = await dataGenerator.getCategoriesTags(work, user);
+                const changed = change(lists[list]);
+                await dataGenerator[save](work, user, changed.entries);
+                return changed.result;
+            },
+        );
+
+    /**
+     * Let `changer` answer its change on `entries`, as the data repository's checkout holds them
+     * when the change is saved, and give back what the change wrote.
+     */
+    const holdInCheckout = (changer: jest.Mock, entries: unknown[]) => {
+        let written: unknown[] = [];
+        changer.mockImplementation(
+            async (
+                _work: Work,
+                _user: User,
+                change: (list: unknown[]) => { entries: unknown[]; result: unknown },
+            ) => {
+                const changed = change(structuredClone(entries));
+                written = changed.entries;
+                return changed.result;
+            },
+        );
+        return () => written;
+    };
+
     beforeEach(() => {
         dataGenerator = {
             getCategoriesTags: jest.fn().mockResolvedValue({
@@ -73,6 +122,9 @@ describe('WorkTaxonomyService', () => {
             saveCategories: jest.fn().mockResolvedValue(undefined),
             saveTags: jest.fn().mockResolvedValue(undefined),
             saveCollections: jest.fn().mockResolvedValue(undefined),
+            changeCategories: changeThrough('categories', 'saveCategories'),
+            changeTags: changeThrough('tags', 'saveTags'),
+            changeCollections: changeThrough('collections', 'saveCollections'),
         };
         ownershipService = {
             ensureAccess: jest.fn().mockResolvedValue({ work: buildWork() }),
@@ -196,6 +248,13 @@ describe('WorkTaxonomyService', () => {
     // Categories — create
     // ============================================================================
     describe('createCategory', () => {
+        it('stores no priority when the dto carries null', async () => {
+            await service.createCategory('w-1', { name: 'Tools', priority: null }, 'u-1');
+
+            const [, , saved] = dataGenerator.saveCategories.mock.calls[0];
+            expect(saved[0].priority).toBeUndefined();
+        });
+
         it('runs ensureCanEdit (NOT ensureAccess) before everything', async () => {
             const order: string[] = [];
             ownershipService.ensureCanEdit.mockImplementation(async () => {
@@ -502,6 +561,21 @@ describe('WorkTaxonomyService', () => {
             expect(result.category.priority).toBe(5);
         });
 
+        it('removes the priority when the dto carries null', async () => {
+            dataGenerator.getCategoriesTags.mockResolvedValue({
+                categories: [buildCategory({ id: 'a', priority: 5 })],
+                tags: [],
+                collections: [],
+            });
+
+            await service.updateCategory('w-1', 'a', { priority: null }, 'u-1');
+
+            const [, , saved] = dataGenerator.saveCategories.mock.calls[0];
+            expect(saved[0].priority).toBeUndefined();
+            const [entry] = generationHistoryRepository.createEntry.mock.calls[0];
+            expect(entry.changelog.entries[0].fieldsChanged).toEqual(['priority']);
+        });
+
         it('does NOT update name when empty-string passed (`if (dto.name)` short-circuit)', async () => {
             // Pinned current behaviour: empty-string name is treated as
             // "no change requested" rather than "clear name". A future
@@ -720,6 +794,68 @@ describe('WorkTaxonomyService', () => {
         });
     });
 
+    describe('a category change on the list the data repository holds when it is saved', () => {
+        const coasts = buildCategory({ id: 'coasts', name: 'Coasts' });
+
+        it('adds the category next to one somebody else added meanwhile', async () => {
+            const written = holdInCheckout(dataGenerator.changeCategories, [coasts]);
+
+            await service.createCategory('w-1', { name: 'Maps' } as any, 'u-1');
+
+            expect(written()).toEqual([
+                coasts,
+                expect.objectContaining({ id: 'maps', name: 'Maps' }),
+            ]);
+            expect(dataGenerator.getCategoriesTags).not.toHaveBeenCalled();
+        });
+
+        it('refuses a name that list already has', async () => {
+            holdInCheckout(dataGenerator.changeCategories, [
+                buildCategory({ id: 'maps', name: 'Maps' }),
+            ]);
+
+            await expect(
+                service.createCategory('w-1', { name: 'maps' } as any, 'u-1'),
+            ).rejects.toBeInstanceOf(BadRequestException);
+        });
+
+        it('renames the category in that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeCategories, [
+                buildCategory(),
+                coasts,
+            ]);
+
+            const result = await service.updateCategory(
+                'w-1',
+                'cat-1',
+                { name: 'Renamed' } as any,
+                'u-1',
+            );
+
+            expect(result.category.name).toBe('Renamed');
+            expect(written()).toEqual([buildCategory({ name: 'Renamed' }), coasts]);
+        });
+
+        it('answers that the category is gone when that list no longer has it', async () => {
+            holdInCheckout(dataGenerator.changeCategories, [coasts]);
+
+            await expect(
+                service.updateCategory('w-1', 'cat-1', { name: 'Renamed' } as any, 'u-1'),
+            ).rejects.toBeInstanceOf(NotFoundException);
+        });
+
+        it('removes the category from that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeCategories, [
+                buildCategory(),
+                coasts,
+            ]);
+
+            await service.deleteCategory('w-1', 'cat-1', 'u-1');
+
+            expect(written()).toEqual([coasts]);
+        });
+    });
+
     describe('createTag', () => {
         it('rejects on duplicate name (case-insensitive)', async () => {
             dataGenerator.getCategoriesTags.mockResolvedValue({
@@ -884,6 +1020,35 @@ describe('WorkTaxonomyService', () => {
     // ============================================================================
     // Collections
     // ============================================================================
+    describe('a tag change on the list the data repository holds when it is saved', () => {
+        const coasts = buildTag({ id: 'coasts', name: 'Coasts' });
+
+        it('adds the tag next to one somebody else added meanwhile', async () => {
+            const written = holdInCheckout(dataGenerator.changeTags, [coasts]);
+
+            await service.createTag('w-1', { name: 'Maps' } as any, 'u-1');
+
+            expect(written()).toEqual([coasts, { id: 'maps', name: 'Maps' }]);
+            expect(dataGenerator.getCategoriesTags).not.toHaveBeenCalled();
+        });
+
+        it('renames the tag in that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeTags, [buildTag(), coasts]);
+
+            await service.updateTag('w-1', 'tag-1', { name: 'Renamed' } as any, 'u-1');
+
+            expect(written()).toEqual([buildTag({ name: 'Renamed' }), coasts]);
+        });
+
+        it('removes the tag from that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeTags, [buildTag(), coasts]);
+
+            await service.deleteTag('w-1', 'tag-1', 'u-1');
+
+            expect(written()).toEqual([coasts]);
+        });
+    });
+
     describe('getCollections', () => {
         it('runs ensureAccess and returns collections array', async () => {
             const cols = [buildCollection({ id: 'a' })];
@@ -911,7 +1076,52 @@ describe('WorkTaxonomyService', () => {
         });
     });
 
+    describe('a collection change on the list the data repository holds when it is saved', () => {
+        const coasts = buildCollection({ id: 'coasts', name: 'Coasts' });
+
+        it('adds the collection next to one somebody else added meanwhile', async () => {
+            const written = holdInCheckout(dataGenerator.changeCollections, [coasts]);
+
+            await service.createCollection('w-1', { name: 'Maps' } as any, 'u-1');
+
+            expect(written()).toEqual([
+                coasts,
+                expect.objectContaining({ id: 'maps', name: 'Maps' }),
+            ]);
+            expect(dataGenerator.getCategoriesTags).not.toHaveBeenCalled();
+        });
+
+        it('renames the collection in that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeCollections, [
+                buildCollection(),
+                coasts,
+            ]);
+
+            await service.updateCollection('w-1', 'col-1', { name: 'Renamed' } as any, 'u-1');
+
+            expect(written()).toEqual([buildCollection({ name: 'Renamed' }), coasts]);
+        });
+
+        it('removes the collection from that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeCollections, [
+                buildCollection(),
+                coasts,
+            ]);
+
+            await service.deleteCollection('w-1', 'col-1', 'u-1');
+
+            expect(written()).toEqual([coasts]);
+        });
+    });
+
     describe('createCollection', () => {
+        it('stores no priority when the dto carries null', async () => {
+            await service.createCollection('w-1', { name: 'Picks', priority: null }, 'u-1');
+
+            const [, , saved] = dataGenerator.saveCollections.mock.calls[0];
+            expect(saved[0].priority).toBeUndefined();
+        });
+
         it('rejects on duplicate name', async () => {
             dataGenerator.getCategoriesTags.mockResolvedValue({
                 categories: [],
@@ -1051,6 +1261,31 @@ describe('WorkTaxonomyService', () => {
             });
         });
 
+        it('removes the priority when the dto carries null', async () => {
+            dataGenerator.getCategoriesTags.mockResolvedValue({
+                categories: [],
+                tags: [],
+                collections: [buildCollection({ id: 'a', priority: 5 })],
+            });
+
+            await service.updateCollection('w-1', 'a', { priority: null }, 'u-1');
+
+            const [, , saved] = dataGenerator.saveCollections.mock.calls[0];
+            expect(saved[0].priority).toBeUndefined();
+        });
+
+        it('keeps the priority when the dto leaves it out', async () => {
+            dataGenerator.getCategoriesTags.mockResolvedValue({
+                categories: [],
+                tags: [],
+                collections: [buildCollection({ id: 'a', priority: 5 })],
+            });
+
+            const result = await service.updateCollection('w-1', 'a', { name: 'New' }, 'u-1');
+
+            expect(result.collection.priority).toBe(5);
+        });
+
         it('writes COLLECTION_CHANGE history with whitelist-filtered fieldsChanged', async () => {
             dataGenerator.getCategoriesTags.mockResolvedValue({
                 categories: [],
@@ -1147,6 +1382,86 @@ describe('WorkTaxonomyService', () => {
             const [entry] = generationHistoryRepository.createEntry.mock.calls[0];
             // Pinned: both are set to a single `now = new Date()` capture.
             expect(entry.startedAt).toBe(entry.finishedAt);
+        });
+    });
+
+    // ============================================================================
+    // Entries that share an id
+    // ============================================================================
+    describe('entries that share an id', () => {
+        const KINDS = [
+            {
+                kind: 'categories',
+                rename: (...args: unknown[]) => (service.updateCategory as any)(...args),
+                remove: (...args: unknown[]) => (service.deleteCategory as any)(...args),
+                saved: () => dataGenerator.saveCategories.mock.calls[0]?.[2],
+            },
+            {
+                kind: 'tags',
+                rename: (...args: unknown[]) => (service.updateTag as any)(...args),
+                remove: (...args: unknown[]) => (service.deleteTag as any)(...args),
+                saved: () => dataGenerator.saveTags.mock.calls[0]?.[2],
+            },
+            {
+                kind: 'collections',
+                rename: (...args: unknown[]) => (service.updateCollection as any)(...args),
+                remove: (...args: unknown[]) => (service.deleteCollection as any)(...args),
+                saved: () => dataGenerator.saveCollections.mock.calls[0]?.[2],
+            },
+        ];
+
+        describe.each(KINDS)('$kind', ({ kind, rename, remove, saved }) => {
+            const namesSaved = () => saved()?.map((entry: { name: string }) => entry.name);
+
+            beforeEach(() => {
+                const lists: Record<string, unknown[]> = {
+                    categories: [],
+                    tags: [],
+                    collections: [],
+                };
+                lists[kind] = [
+                    { id: '-', name: 'Новые заметки' },
+                    { id: '-', name: 'Старые заметки' },
+                    { id: '', name: 'メモ' },
+                ];
+                dataGenerator.getCategoriesTags.mockResolvedValue(lists);
+            });
+
+            it('deletes the one with the name that was sent', async () => {
+                await remove('w-1', '-', 'u-1', 'Старые заметки');
+
+                expect(namesSaved()).toEqual(['Новые заметки', 'メモ']);
+            });
+
+            it('renames the one with the name that was sent', async () => {
+                await rename('w-1', '-', { name: 'Архив' }, 'u-1', 'Старые заметки');
+
+                expect(namesSaved()).toEqual(['Новые заметки', 'Архив', 'メモ']);
+            });
+
+            it('reaches the one with an empty id', async () => {
+                await rename('w-1', '-', { name: '覚え書き' }, 'u-1', 'メモ');
+
+                expect(namesSaved()).toEqual(['Новые заметки', 'Старые заметки', '覚え書き']);
+                expect(saved()[2].id).toBe('');
+            });
+
+            it('changes nothing when the id alone could mean two of them', async () => {
+                await expect(remove('w-1', '-', 'u-1')).rejects.toBeInstanceOf(ConflictException);
+                await expect(rename('w-1', '-', { name: 'X' }, 'u-1')).rejects.toBeInstanceOf(
+                    ConflictException,
+                );
+
+                expect(saved()).toBeUndefined();
+            });
+
+            it('does not give the name of the other one with the same id', async () => {
+                await expect(
+                    rename('w-1', '-', { name: 'Старые заметки' }, 'u-1', 'Новые заметки'),
+                ).rejects.toBeInstanceOf(BadRequestException);
+
+                expect(saved()).toBeUndefined();
+            });
         });
     });
 });

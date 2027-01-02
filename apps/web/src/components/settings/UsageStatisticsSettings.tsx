@@ -30,6 +30,8 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer, type LostAnswer } from '@/lib/lost-answer';
 
 /** The public page that explains the report, the schema and how to verify it. */
 export const USAGE_STATISTICS_DOCS_URL =
@@ -139,7 +141,7 @@ function NeverIncluded() {
             <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                 {t('neverIncluded.title')}
             </h3>
-            <ul className="list-disc pl-5 text-sm text-text-muted dark:text-text-muted-dark space-y-1">
+            <ul className="list-disc ps-5 text-sm text-text-muted dark:text-text-muted-dark space-y-1">
                 {NEVER_INCLUDED.map((key) => (
                     <li key={key}>{t(`neverIncluded.items.${key}`)}</li>
                 ))}
@@ -165,6 +167,7 @@ function OperatorView({
     initialLast: InstanceStatsReportView | null;
 }) {
     const t = useTranslations('dashboard.settings.everPlatform.statistics');
+    const answerOf = useAnswerOf();
     const format = useFormatter();
     const [status, setStatus] = useState(initialStatus);
     const [last, setLast] = useState(initialLast);
@@ -172,14 +175,18 @@ function OperatorView({
     const [resetOpen, setResetOpen] = useState(false);
     const [isPending, startTransition] = useTransition();
 
-    const fail = (code: InstanceStatsActionCode): void => {
-        toast.error(t(`errors.${code}`));
+    const fail = (answer: LostAnswer | { code: InstanceStatsActionCode }): void => {
+        if (isLostAnswer(answer)) {
+            toast.error(answer.error);
+            return;
+        }
+        toast.error(t(`errors.${answer.code}`));
     };
 
     const refresh = async () => {
         const [nextStatus, nextLast] = await Promise.all([
-            getInstanceStatsStatusAction(),
-            getInstanceStatsLastAction(),
+            answerOf(getInstanceStatsStatusAction(), { canRepeat: true }),
+            answerOf(getInstanceStatsLastAction(), { canRepeat: true }),
         ]);
         if (nextStatus.success && isInstanceStatsOperatorStatus(nextStatus.data))
             setStatus(nextStatus.data);
@@ -188,20 +195,23 @@ function OperatorView({
 
     const toggle = (enabled: boolean) =>
         startTransition(async () => {
-            const result = await setInstanceStatsEnabledAction(enabled);
+            const result = await answerOf(setInstanceStatsEnabledAction(enabled), {
+                canRepeat: true,
+            });
             if (!result.success) {
-                fail(result.code);
+                fail(result);
                 return;
             }
             toast.success(enabled ? t('toggle.turnedOn') : t('toggle.turnedOff'));
+            setStatus((before) => ({ ...before, uiEnabled: enabled }));
             await refresh();
         });
 
     const sendNow = () =>
         startTransition(async () => {
-            const result = await sendInstanceStatsNowAction();
+            const result = await answerOf(sendInstanceStatsNowAction());
             if (!result.success) {
-                fail(result.code);
+                fail(result);
                 return;
             }
             const first = result.data[0];
@@ -212,9 +222,9 @@ function OperatorView({
 
     const showPreview = () =>
         startTransition(async () => {
-            const result = await previewInstanceStatsAction();
+            const result = await answerOf(previewInstanceStatsAction(), { canRepeat: true });
             if (!result.success) {
-                fail(result.code);
+                fail(result);
                 return;
             }
             setPreview(result.data);
@@ -222,10 +232,10 @@ function OperatorView({
 
     const resetIdentity = () =>
         startTransition(async () => {
-            const result = await resetInstanceStatsIdentityAction();
+            const result = await answerOf(resetInstanceStatsIdentityAction());
             setResetOpen(false);
             if (!result.success) {
-                fail(result.code);
+                fail(result);
                 return;
             }
             toast.success(t('reset.done'));
@@ -271,7 +281,7 @@ function OperatorView({
                         disabled={isPending || sendNowBlocked}
                         data-testid="usage-statistics-send-now"
                     >
-                        <Send className="w-4 h-4" aria-hidden="true" />
+                        <Send className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
                         {t('sendNow.button')}
                     </Button>
                     <Button
@@ -336,7 +346,7 @@ function OperatorView({
                                 <h4 className="text-xs font-semibold text-text dark:text-text-dark">
                                     {t('last.refusedFields')}
                                 </h4>
-                                <ul className="list-disc pl-5 text-xs text-text-muted dark:text-text-muted-dark">
+                                <ul className="list-disc ps-5 text-xs text-text-muted dark:text-text-muted-dark">
                                     {last.errors.map((error, index) => (
                                         <li key={`${error.path}-${index}`}>
                                             <code className="break-all">{error.path || '/'}</code>

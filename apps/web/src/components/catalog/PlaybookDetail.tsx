@@ -9,9 +9,10 @@ import type {
 } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import { getCategoryLabel } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { PlaybookIcon } from './PlaybookCard';
 import { ReadinessChip } from './ReadinessChip';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 const ARTEFACT_KEYS = {
     kb_document: 'kbDocument',
@@ -38,8 +39,8 @@ const CAP_KEYS = [
 ] as const satisfies readonly (keyof PlaybookCaps)[];
 
 /** The link that takes a person to the existing Plugins page, pre-searched for a capability. */
-export function connectHref(capability: string): string {
-    return `${ROUTES.DASHBOARD_PLUGINS}?q=${encodeURIComponent(getCategoryLabel(capability))}`;
+export function connectHref(capabilityName: string): string {
+    return `${ROUTES.DASHBOARD_PLUGINS}?q=${encodeURIComponent(capabilityName)}`;
 }
 
 function Block({ label, children }: { label: string; children: ReactNode }) {
@@ -61,6 +62,7 @@ function Block({ label, children }: { label: string; children: ReactNode }) {
  */
 export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
     const t = useTranslations('dashboard.catalogPage');
+    const { categoryName } = usePluginNames();
     const { entry, readiness } = detail;
     const actionLabel = (type: string) =>
         type in ACTION_TYPE_KEYS
@@ -91,7 +93,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                 href={ROUTES.DASHBOARD_CATALOG}
                 className="text-xs text-text-muted hover:text-text"
             >
-                ← {t('detail.back')}
+                <TextArrow to="back" /> {t('detail.back')}
             </Link>
 
             <header className="flex items-start gap-4">
@@ -112,6 +114,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                         </span>
                     </div>
                     <p
+                        dir="auto"
                         lang="en"
                         className="text-sm text-text-secondary dark:text-text-secondary-dark"
                     >
@@ -119,6 +122,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                     </p>
                     {entry.summary && (
                         <p
+                            dir="auto"
                             lang="en"
                             className="max-w-3xl text-sm text-text-secondary dark:text-text-secondary-dark"
                         >
@@ -166,12 +170,12 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                                 <div className="min-w-0">
                                     <p className="font-medium">
                                         {!status.required && (
-                                            <span className="mr-1 text-xs font-normal text-text-muted">
+                                            <span className="me-1 text-xs font-normal text-text-muted">
                                                 {t('detail.optional')}:
                                             </span>
                                         )}
-                                        {getCategoryLabel(status.capability)}
-                                        <span className="ml-2 text-xs font-normal text-text-muted">
+                                        {categoryName(status.capability)}
+                                        <span className="ms-2 text-xs font-normal text-text-muted">
                                             {status.satisfiedBy
                                                 ? t('detail.providedBy', {
                                                       name: status.satisfiedBy.name,
@@ -190,13 +194,13 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                                 </div>
                                 {!status.satisfiedBy && (
                                     <Link
-                                        href={connectHref(status.capability)}
+                                        href={connectHref(categoryName(status.capability))}
                                         className="text-xs font-medium text-primary hover:underline"
                                     >
                                         {t('detail.connectAction', {
-                                            capability: getCategoryLabel(status.capability),
+                                            capability: categoryName(status.capability),
                                         })}{' '}
-                                        →
+                                        <TextArrow />
                                     </Link>
                                 )}
                             </li>
@@ -207,7 +211,9 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
 
             <div>
                 <Block label={t('detail.whenItRuns')}>
-                    <p lang="en">{entry.trigger.description}</p>
+                    <p dir="auto" lang="en">
+                        {entry.trigger.description}
+                    </p>
                 </Block>
                 <Block label={t('detail.whatItCosts')}>
                     <p title={t('cost.tooltip')}>
@@ -222,7 +228,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                     <ol className="space-y-2" data-testid="playbook-steps">
                         {entry.steps.map((step) => (
                             <li key={step.position} className="flex gap-3">
-                                <span className="w-5 shrink-0 text-right tabular-nums text-text-muted">
+                                <span className="w-5 shrink-0 text-end tabular-nums text-text-muted">
                                     {step.position}
                                 </span>
                                 <div className="min-w-0">
@@ -231,7 +237,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                                         {step.requiresApproval && (
                                             <span
                                                 data-testid="step-asks-you"
-                                                className="ml-2 inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning"
+                                                className="ms-2 inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning"
                                             >
                                                 <Flag className="h-3 w-3" aria-hidden="true" />
                                                 {t('detail.asksYouFlag')}

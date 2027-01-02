@@ -1,15 +1,22 @@
 'use client';
 
+import { Fragment } from 'react';
 import { useTranslations } from 'next-intl';
 import { Loader2 } from 'lucide-react';
 import type { FeedEntryDto } from '@ever-works/contracts';
 import type { FeedEndReason } from '@/lib/hooks/use-feed-paging';
+import { FeedNewDivider, FeedStopLine } from './FeedNewDivider';
 import { FeedRow } from './FeedRow';
 import { FeedEndCard } from './FeedStates';
 import { feedTargetHref } from './feed-href';
+import type { FeedNews } from './feed-news';
 
 interface FeedListProps {
     entries: FeedEntryDto[];
+    /** What is new on this visit, or `null` when nothing is. */
+    news: FeedNews | null;
+    marking: boolean;
+    onMarkAllSeen: () => void;
     selectedId: string | null;
     now: Date;
     hasMore: boolean;
@@ -30,6 +37,9 @@ interface FeedListProps {
  */
 export function FeedList({
     entries,
+    news,
+    marking,
+    onMarkAllSeen,
     selectedId,
     now,
     hasMore,
@@ -47,6 +57,13 @@ export function FeedList({
 
     return (
         <div>
+            {news ? (
+                <FeedNewDivider
+                    count={news.count}
+                    marking={marking}
+                    onMarkAllSeen={onMarkAllSeen}
+                />
+            ) : null}
             <div
                 role="feed"
                 aria-busy={loadingOlder}
@@ -55,16 +72,18 @@ export function FeedList({
                 className="space-y-0.5"
             >
                 {entries.map((entry, index) => (
-                    <FeedRow
-                        key={entry.id}
-                        entry={entry}
-                        href={feedTargetHref(entry.target)}
-                        selected={entry.id === selectedId}
-                        position={index + 1}
-                        setSize={setSize}
-                        now={now}
-                        onFocusEntry={onFocusEntry}
-                    />
+                    <Fragment key={entry.id}>
+                        {news?.stopIndex === index ? <FeedStopLine /> : null}
+                        <FeedRow
+                            entry={entry}
+                            href={feedTargetHref(entry.target)}
+                            selected={entry.id === selectedId}
+                            position={index + 1}
+                            setSize={setSize}
+                            now={now}
+                            onFocusEntry={onFocusEntry}
+                        />
+                    </Fragment>
                 ))}
             </div>
 

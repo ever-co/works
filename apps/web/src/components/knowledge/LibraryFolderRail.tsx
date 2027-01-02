@@ -6,25 +6,30 @@ import {
     Archive,
     ChevronDown,
     ChevronRight,
+    Download,
     FolderClosed,
     FolderPlus,
     Inbox,
     Library,
     Loader2,
+    MailOpen,
     MoreHorizontal,
     Pencil,
     Trash2,
 } from 'lucide-react';
 import {
+    KB_EXPORT_SYNC_MAX_DOCS,
     KB_LIBRARY_FOLDER_MAX_DEPTH,
     KB_LIBRARY_FOLDER_NAME_MAX,
     KB_LIBRARY_FOLDERS_MAX_PER_ORG,
 } from '@ever-works/contracts';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import type { KbLibraryFolderNodeDto, KbLibraryTreeDto } from '@/lib/api/knowledge-library-types';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import { folderErrorKey } from './library-client';
 import { RowMenuItem } from './LibraryDocumentRow';
+import { UnreadDot } from './ReadStateBadge';
 
 /** What the shelf is showing. */
 export type LibrarySelection =
@@ -39,6 +44,14 @@ export interface LibraryFolderRailProps {
     onCreateFolder: (name: string, parentId: string | null) => Promise<void>;
     onRenameFolder: (folderId: string, name: string) => Promise<void>;
     onDeleteFolder: (folderId: string) => Promise<void>;
+    /** Mark the folder and everything below it as read, for this person. */
+    onMarkFolderRead?: (folderId: string) => void;
+    /** Download the folder and everything below it as one `.zip`. */
+    onDownloadFolder?: (folderId: string) => void;
+    /** A download of the library is being prepared; the next one waits for it. */
+    isDownloading?: boolean;
+    /** The folder that download is for. */
+    downloadingFolderId?: string | null;
     /** Bumped by the parent to open the top-level New folder dialog. */
     createRequest?: number;
 }
@@ -50,13 +63,16 @@ type NameDialog =
 /**
  * The library's folder rail: All documents, the shared folder tree with
  * document counts, Unfiled, and the Archived view — plus New folder and a
- * per-folder menu (Rename…, New subfolder…, Delete folder…).
+ * per-folder menu (Mark folder as read, Download folder, Rename…, New
+ * subfolder…, Delete folder…). A dot says that something in the folder or below it is new or
+ * changed for this person; Shift+A on a folder marks it as read.
  *
  * Folder writes need organization admin access; everyone else sees the same
- * controls disabled with the reason. The 5-level depth cap disables New
- * subfolder at the deepest level, and the 500-folder cap disables New folder
- * with a note. Deleting a folder never deletes a document — they move to
- * Unfiled, which the confirmation says in so many words.
+ * controls disabled with the reason. Marking as read is personal, so it does
+ * not. The 5-level depth cap disables New subfolder at the deepest level, and
+ * the 500-folder cap disables New folder with a note. Deleting a folder never
+ * deletes a document — they move to Unfiled, which the confirmation says in so
+ * many words.
  */
 export function LibraryFolderRail({
     tree,
@@ -67,6 +83,10 @@ export function LibraryFolderRail({
     onCreateFolder,
     onRenameFolder,
     onDeleteFolder,
+    onMarkFolderRead,
+    onDownloadFolder,
+    isDownloading = false,
+    downloadingFolderId = null,
     createRequest = 0,
 }: LibraryFolderRailProps) {
     const t = useTranslations('dashboard.memoryPage.library');
@@ -133,11 +153,24 @@ export function LibraryFolderRail({
         (candidate.kind !== 'folder' ||
             (selection.kind === 'folder' && selection.id === candidate.id));
 
+    /** Why a folder cannot be downloaded right now; `undefined` when it can. */
+    const downloadBlockReason = (node: KbLibraryFolderNodeDto): string | undefined => {
+        const count = node.subtreeDocumentCount;
+        if (isDownloading) return t('downloadRunning');
+        if (count === 0) return t('downloadFolderEmpty');
+        if (count > KB_EXPORT_SYNC_MAX_DOCS) {
+            return t('downloadFolderLimit', { max: KB_EXPORT_SYNC_MAX_DOCS, count });
+        }
+        return undefined;
+    };
+
     const renderFolder = (node: KbLibraryFolderNodeDto) => {
         const open = expanded.has(node.id);
         const Chevron = open ? ChevronDown : ChevronRight;
         const atDepthLimit = node.depth >= KB_LIBRARY_FOLDER_MAX_DEPTH;
         const manageReason = canManage ? undefined : t('noManageFolders');
+        const downloadReason = downloadBlockReason(node);
+        const isPreparing = downloadingFolderId === node.id;
         return (
             <li key={node.id} data-testid={`library-folder-${node.id}`}>
                 <div
@@ -145,6 +178,12 @@ export function LibraryFolderRail({
                     onContextMenu={(event) => {
                         event.preventDefault();
                         setMenuFor(node.id);
+                    }}
+                    onKeyDown={(event) => {
+                        const isShortcut = event.shiftKey && event.key.toLowerCase() === 'a';
+                        if (!isShortcut || !node.hasUnread || !onMarkFolderRead) return;
+                        event.preventDefault();
+                        if (!event.repeat) onMarkFolderRead(node.id);
                     }}
                 >
                     {node.children.length > 0 ? (
@@ -158,7 +197,7 @@ export function LibraryFolderRail({
                             onClick={() => toggle(node.id)}
                             className="inline-flex h-6 w-5 shrink-0 items-center justify-center text-text-muted dark:text-text-muted-dark"
                         >
-                            <Chevron className="h-3 w-3" aria-hidden="true" />
+                            <Chevron className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                         </button>
                     ) : (
                         <span className="w-5 shrink-0" aria-hidden="true" />
@@ -175,6 +214,7 @@ export function LibraryFolderRail({
                         }
                         label={node.name}
                         count={node.subtreeDocumentCount}
+                        hasUnread={node.hasUnread}
                         onClick={() => onSelect({ kind: 'folder', id: node.id })}
                     />
                     <button
@@ -188,10 +228,44 @@ export function LibraryFolderRail({
                         }
                         className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-text-muted opacity-70 hover:bg-surface-secondary hover:opacity-100 dark:text-text-muted-dark dark:hover:bg-white/5"
                     >
-                        <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                        {isPreparing ? (
+                            <Loader2
+                                data-testid={`library-folder-downloading-${node.id}`}
+                                className="h-3.5 w-3.5 animate-spin"
+                                aria-hidden="true"
+                            />
+                        ) : (
+                            <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
                     </button>
                     {menuFor === node.id ? (
                         <FolderMenu onClose={() => setMenuFor(null)}>
+                            {onMarkFolderRead ? (
+                                <RowMenuItem
+                                    testId={`library-folder-mark-read-${node.id}`}
+                                    icon={<MailOpen className="h-3.5 w-3.5" aria-hidden="true" />}
+                                    label={t('markFolderRead')}
+                                    disabled={!node.hasUnread}
+                                    disabledReason={t('nothingUnread')}
+                                    onClick={() => {
+                                        setMenuFor(null);
+                                        onMarkFolderRead(node.id);
+                                    }}
+                                />
+                            ) : null}
+                            {onDownloadFolder ? (
+                                <RowMenuItem
+                                    testId={`library-folder-download-${node.id}`}
+                                    icon={<Download className="h-3.5 w-3.5" aria-hidden="true" />}
+                                    label={t('downloadFolder')}
+                                    disabled={downloadReason !== undefined}
+                                    disabledReason={downloadReason}
+                                    onClick={() => {
+                                        setMenuFor(null);
+                                        onDownloadFolder(node.id);
+                                    }}
+                                />
+                            ) : null}
                             <RowMenuItem
                                 testId={`library-folder-rename-${node.id}`}
                                 icon={<Pencil className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -243,7 +317,7 @@ export function LibraryFolderRail({
                     ) : null}
                 </div>
                 {open && node.children.length > 0 ? (
-                    <ul className="ml-3 border-l border-card-border pl-1 dark:border-white/9">
+                    <ul className="ms-3 border-s border-card-border ps-1 dark:border-white/9">
                         {node.children.map(renderFolder)}
                     </ul>
                 ) : null}
@@ -290,6 +364,7 @@ export function LibraryFolderRail({
                         icon={<Library className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
                         label={t('allDocuments')}
                         count={tree?.documentCount ?? 0}
+                        hasUnread={tree?.hasUnread}
                         onClick={() => onSelect({ kind: 'all' })}
                     />
                     {tree && tree.folders.length > 0 ? (
@@ -301,6 +376,7 @@ export function LibraryFolderRail({
                         icon={<Inbox className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
                         label={t('unfiled')}
                         count={tree?.unfiled.documentCount ?? 0}
+                        hasUnread={tree?.unfiled.hasUnread}
                         onClick={() => onSelect({ kind: 'unfiled' })}
                     />
                     <p className="mt-3 px-2 text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
@@ -325,7 +401,7 @@ export function LibraryFolderRail({
                             setNameDialog({ mode: 'create', parent: null });
                         }}
                         className={cn(
-                            'mt-3 inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-sm text-text dark:text-text-dark',
+                            'mt-3 inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-start text-sm text-text dark:text-text-dark',
                             'hover:bg-surface-secondary dark:hover:bg-white/5',
                             (!canManage || atFolderLimit) && 'cursor-not-allowed opacity-50',
                         )}
@@ -422,6 +498,7 @@ function RailButton({
     icon,
     label,
     count,
+    hasUnread = false,
     onClick,
 }: {
     testId: string;
@@ -429,6 +506,7 @@ function RailButton({
     icon: ReactNode;
     label: string;
     count: number;
+    hasUnread?: boolean;
     onClick: () => void;
 }) {
     return (
@@ -438,15 +516,18 @@ function RailButton({
             aria-current={active ? 'true' : undefined}
             onClick={onClick}
             className={cn(
-                'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors',
+                'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-start transition-colors',
                 active
                     ? 'bg-primary/10 text-text dark:bg-primary/20 dark:text-text-dark'
                     : 'text-text-secondary hover:bg-surface-secondary dark:text-text-secondary-dark/80 dark:hover:bg-white/5',
             )}
         >
             <span className="shrink-0 text-text-muted dark:text-text-muted-dark">{icon}</span>
-            <span className="truncate">{label}</span>
-            <span className="ml-auto shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
+            <span dir={directionOfText(label)} className="truncate">
+                {label}
+            </span>
+            <UnreadDot visible={hasUnread} className="ms-auto" />
+            <span className="shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
                 {count}
             </span>
         </button>
@@ -477,7 +558,7 @@ function FolderMenu({ children, onClose }: { children: ReactNode; onClose: () =>
         <div
             ref={ref}
             role="menu"
-            className="absolute right-0 top-7 z-20 min-w-[12rem] rounded-md border border-border bg-surface p-1 shadow-lg dark:border-border-dark dark:bg-surface-dark"
+            className="absolute end-0 top-7 z-20 min-w-[12rem] rounded-md border border-border bg-surface p-1 shadow-lg dark:border-border-dark dark:bg-surface-dark"
         >
             {children}
         </div>

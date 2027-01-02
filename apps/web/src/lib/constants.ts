@@ -160,6 +160,7 @@ export const ROUTES = {
     DASHBOARD_IDEA: (id: string) => `/ideas/${id}`,
     DASHBOARD_WORKS: '/works',
     DASHBOARD_WORKS_NEW: '/works/new',
+    DASHBOARD_PROJECT_NEW: '/works/new/project',
     DASHBOARD_WORK: (id: string) => `/works/${id}`,
     DASHBOARD_WORK_ACTIVITY: (id: string) => `/works/${id}/activity`,
     // APW-02 T30 (Resolution R-8) — the ONE Upstream tab: relation, readiness,
@@ -171,6 +172,8 @@ export const ROUTES = {
     DASHBOARD_WORK_BUILDS: (id: string) => `/works/${id}/builds`,
     // Wave 7 feature h — the in-platform PR review surface.
     DASHBOARD_WORK_PULL_REQUESTS: (id: string) => `/works/${id}/pull-requests`,
+    // The home page copy of a blog, website, landing page or knowledge base.
+    DASHBOARD_WORK_HOME_PAGE: (id: string) => `/works/${id}/home-page`,
     DASHBOARD_WORK_ITEMS: (id: string) => `/works/${id}/items`,
     DASHBOARD_WORK_KB: (id: string) => `/works/${id}/kb`,
     DASHBOARD_WORK_GENERATOR: (id: string) => `/works/${id}/generator`,
@@ -178,7 +181,7 @@ export const ROUTES = {
     DASHBOARD_WORK_HISTORY: (id: string) => `/works/${id}/generator/history`,
     DASHBOARD_WORK_COMPARISONS: (id: string) => `/works/${id}/generator/comparisons`,
     DASHBOARD_WORK_COMPARISON: (id: string, slug: string) =>
-        `/works/${id}/generator/comparisons/${slug}`,
+        `/works/${id}/generator/comparisons/${encodeURIComponent(slug)}`,
     DASHBOARD_WORK_DEPLOY: (id: string) => `/works/${id}/deploy`,
     DASHBOARD_WORK_MEMBERS: (id: string) => `/works/${id}/settings/members`,
     DASHBOARD_WORK_SETTINGS: (id: string) => `/works/${id}/settings`,
@@ -190,6 +193,7 @@ export const ROUTES = {
     // route itself is T17's page; this constant exists so the tab, the page and
     // `recheckAppSpecAction`'s `revalidatePath` all build the same href.
     DASHBOARD_WORK_SETTINGS_APP_SPEC: (id: string) => `/works/${id}/settings/app-spec`,
+    DASHBOARD_WORK_SKILLS: (id: string) => `/works/${id}/skills`,
     DASHBOARD_WORK_PLUGINS: (id: string) => `/works/${id}/plugins`,
     // Plugins
     DASHBOARD_PLUGINS: '/plugins',
@@ -199,6 +203,9 @@ export const ROUTES = {
     // documents. Sits BELOW Agents in the sidebar. Session-scoped
     // (`/memory`); the org is resolved from the active scope context.
     DASHBOARD_MEMORY: '/memory',
+    // What's new (AW-14) — every product update of this version. `?category=`
+    // shares a filtered list, `?entry=<slug>` is the link to one update.
+    DASHBOARD_WHATS_NEW: '/whats-new',
     // Meetings (Wave 8, feature a) — owner-scoped captured meetings with
     // their transcripts + AI summaries. Provider-synced recordings land
     // through the ingest spine; these routes are the human surface over
@@ -218,6 +225,8 @@ export const ROUTES = {
     // Knowledge library — the organization shelf over the Knowledge Base,
     // a view of the Memory page rather than a route of its own.
     DASHBOARD_MEMORY_LIBRARY: '/memory?view=library',
+    // One company document: the Knowledge Base text of the organization itself.
+    DASHBOARD_MEMORY_DOCUMENT: (id: string) => `/memory/documents/${id}`,
     // Templates
     DASHBOARD_TEMPLATES: '/templates',
     // Capability & playbook catalogue (AW-21) — one index over playbooks,
@@ -263,6 +272,7 @@ export const ROUTES = {
     DASHBOARD_AGENT_CAPABILITIES: (id: string) => `/agents/${id}/capabilities`,
     DASHBOARD_AGENT_COLLABORATORS: (id: string) => `/agents/${id}/collaborators`,
     DASHBOARD_AGENT_BUDGETS: (id: string) => `/agents/${id}/budgets`,
+    DASHBOARD_AGENT_SAFETY: (id: string) => `/agents/${id}/safety`,
     DASHBOARD_AGENT_SETTINGS: (id: string) => `/agents/${id}/settings`,
     // Agent email (AW-05) — the per-Agent inbox (list, drafts, sending policy).
     DASHBOARD_AGENT_INBOX: (id: string) => `/agents/${id}/inbox`,
@@ -305,6 +315,8 @@ export const ROUTES = {
     DASHBOARD_TASK: (id: string) => `/tasks/${id}`,
     // Phase 18.6 — Tasks templates browser (ADR-010 scaffold).
     DASHBOARD_TASK_TEMPLATES: '/tasks/templates',
+    DASHBOARD_TASK_TEMPLATE_NEW: '/tasks/templates/new',
+    DASHBOARD_TASK_TEMPLATE: (id: string) => `/tasks/templates/${id}`,
     // Skills
     DASHBOARD_SKILLS: '/skills',
     DASHBOARD_SKILL_NEW: '/skills/new',
@@ -326,6 +338,7 @@ export const ROUTES = {
     // EW-P1-7 — Settings → Integrations → Ever Gauzy (manual connection card).
     DASHBOARD_SETTINGS_INTEGRATIONS_EVER_GAUZY: '/settings/integrations/ever-gauzy',
     DASHBOARD_SETTINGS_INTEGRATIONS_WEBHOOKS: '/settings/integrations/webhooks',
+    DASHBOARD_SETTINGS_SAFETY: '/settings/safety',
     DASHBOARD_SETTINGS_DANGER_ZONE: '/settings/danger',
     DASHBOARD_SETTINGS_DATA: '/settings/data',
     DASHBOARD_SETTINGS_GITHUB_APP: '/settings/github-app',
@@ -351,6 +364,7 @@ export const ROUTES = {
      * (A3) and language (A5), in that order.
      */
     DASHBOARD_SETTINGS_PREFERENCES: '/settings/preferences',
+    DASHBOARD_SETTINGS_SHARING: '/settings/sharing',
     DASHBOARD_SETTINGS_JOB_RUNTIME: '/settings/job-runtime',
     // Agent Plugins (EW-772) — packages in the open cross-vendor format.
     // Sits beside Connections: both are about capabilities the platform
@@ -360,6 +374,8 @@ export const ROUTES = {
     // has existed since the MCP slice; the Skills shelf links a Skill's
     // missing connection here, so it gets a constant instead of a literal.
     DASHBOARD_SETTINGS_CONNECTIONS: '/settings/connections',
+    // Models (Settings → Models): the workspace's accounts per AI provider.
+    DASHBOARD_SETTINGS_MODELS: '/settings/models',
     // Fleet — enrolled local runners. The page has existed since Wave 12;
     // it simply had no route constant, so every link to it was a literal.
     DASHBOARD_SETTINGS_FLEET: '/settings/fleet',
@@ -367,17 +383,19 @@ export const ROUTES = {
     DASHBOARD_SETTINGS_BILLING: '/settings/billing',
     // Payment-method management (billing PRD §3.3, audit B10 + B25).
     DASHBOARD_SETTINGS_PAYMENT_METHOD: '/settings/billing/payment-method',
+    DASHBOARD_SETTINGS_PRICE_LIST: '/settings/billing/price-list',
     DASHBOARD_USAGE: '/settings/usage',
     // Costs dashboard — a tab of the Usage & Credits page, not its own
     // route, so the settings nav keeps ONE entry for the whole surface.
     DASHBOARD_USAGE_COSTS: '/settings/usage?tab=costs',
+    DASHBOARD_USAGE_BREAKDOWN: '/settings/usage?tab=breakdown',
     // Dynamic plugin settings routes
     DASHBOARD_SETTINGS_PLUGIN_CATEGORY: (category: string) => `/settings/plugins/${category}`,
     // Profile (alias of settings — `/profile` redirects to `/settings`)
     DASHBOARD_PROFILE: '/settings',
     DASHBOARD_ANALYTICS: '/analytics',
     DASHBOARD_NOTIFICATIONS: '/notifications',
-    // The page that actually exists — /notifications has no route and soft-404s.
+    // What reaches the person and where; the notifications themselves are above.
     DASHBOARD_SETTINGS_NOTIFICATIONS: '/settings/notifications',
     // AW-13 — the two pages the notification matrix links to: chat channels
     // (each connected one adds a column) and the digest cadence.
@@ -444,6 +462,12 @@ export const ROUTES = {
     ORG_INVITE: '/org-invite/:token',
     /** Concrete href for a given token. */
     orgInvite: (token: string) => `/org-invite/${token}`,
+    // The published, read-only view of a workspace. Anyone with the link reads it, with or
+    // without an account, so it is public. The token is the last segment of this address and
+    // nowhere else: the page trades it for a short-lived view session in a request body.
+    SHARE_VIEW: '/share/:token',
+    /** Concrete href for a given share token. */
+    shareView: (token: string) => `/share/${token}`,
     // EW-P4-3 — where a tenant email address's confirmation link lands,
     // straight from that mailbox, often in another browser with no session.
     // Public (the token is the proof); the page confirms only on a click, so
@@ -527,6 +551,8 @@ export const PUBLIC_ROUTES = [
     // segment. The page itself grants nothing: it renders a preview and
     // sends the visitor to register or sign in.
     ROUTES.ORG_INVITE,
+    // The published view behind a share link (see ROUTES).
+    ROUTES.SHARE_VIEW,
     // EW-P4-3 — tenant email address confirmation link (see ROUTES).
     ROUTES.EMAIL_ADDRESS_VERIFY,
     // Self-serve account deletion — request form and email-link confirm page.

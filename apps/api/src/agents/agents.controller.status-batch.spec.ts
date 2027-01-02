@@ -73,8 +73,6 @@ import { BadRequestException, InternalServerErrorException } from '@nestjs/commo
 import { AGENT_STATUS_BATCH_MAX } from '@ever-works/contracts';
 import { AgentsController } from './agents.controller';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 const uuid = (n: number) => `00000000-0000-0000-0000-${String(n).padStart(12, '0')}`;
 
 /**
@@ -157,12 +155,14 @@ describe('AgentsController — the status batch, the identity card and held work
         };
         agentRuns = {};
         identity = {
-            buildStatus: jest.fn().mockImplementation((row: any) => ({
-                agentId: row.id,
-                reason: 'pausedByYou',
-                inFlightCount: 0,
-                heldCount: 0,
-            })),
+            buildStatuses: jest.fn().mockImplementation(async (_userId: string, rows: any[]) =>
+                rows.map((row) => ({
+                    agentId: row.id,
+                    reason: 'pausedByYou',
+                    inFlightCount: 0,
+                    heldCount: 0,
+                })),
+            ),
             build: jest.fn().mockResolvedValue({
                 agent: { id: agentId },
                 status: { agentId, reason: 'pausedByYou', inFlightCount: 0, heldCount: 0 },

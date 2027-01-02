@@ -53,6 +53,8 @@ import { PolicyFamiliesEditor } from '../computer/PolicyFamiliesEditor';
 import { FleetSettingsLinkCard } from '../FleetSettingsLinkCard';
 
 const NAME = 'build-01';
+/** Why a list did not load. The page hands it over ready, in its own language. */
+const REASON = 'The server is busy.';
 const COMMAND = 'ever-works-node start --manage';
 
 const node = (over: Partial<FleetNodeView> = {}): FleetNodeView =>
@@ -91,10 +93,10 @@ describe('Fleet states — every variant is a sentence from a key (FR-35, FR-36)
     });
 
     it.each([
-        ['needs a look — empty', { items: [], partial: false }, null],
-        ['needs a look — partial', { items: [], partial: true }, null],
-        ['needs a look — failed', null, 'boom'],
-    ] as const)('%s', (_label, initial, initialError) => {
+        ['needs a look — empty', { items: [], partial: false }, null, [NAME]],
+        ['needs a look — partial', { items: [], partial: true }, null, [NAME]],
+        ['needs a look — failed', null, REASON, [NAME, REASON]],
+    ] as const)('%s', (_label, initial, initialError, data) => {
         const { container } = render(
             <NeedsALookList
                 initial={initial as never}
@@ -103,7 +105,8 @@ describe('Fleet states — every variant is a sentence from a key (FR-35, FR-36)
             />,
         );
         expect(container.textContent).toMatch(/⟦/);
-        expect(literalText(container, [NAME])).toEqual([]);
+        expect(container.textContent).toContain(initialError ?? '');
+        expect(literalText(container, data)).toEqual([]);
     });
 
     it('the empty fleet', () => {

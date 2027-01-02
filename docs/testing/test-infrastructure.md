@@ -144,7 +144,7 @@ turbo test --filter=ever-works-api
 
 ### Environment Requirements
 
-- **Node.js >= 20** is required for all test suites.
+- **Node.js >= 26** is required for all test suites.
 - **pnpm** must be used as the package manager.
 - No external services (database, Redis) are required for agent unit tests -- all external dependencies are mocked.
 
@@ -168,7 +168,7 @@ pnpm test:cov
 Output:
 
 - **Console** -- summary table showing statement, branch, function, and line coverage.
-- **`coverage/`** -- work containing JSON data and an HTML report.
+- **`coverage/`** -- folder containing JSON data and an HTML report.
 
 ### Plugin Coverage
 

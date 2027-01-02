@@ -19,7 +19,11 @@ jest.mock('@ever-works/agent/entities', () => ({
         SCHEDULE_DELETED: 'SCHEDULE_DELETED',
         SCHEDULE_EXECUTED: 'SCHEDULE_EXECUTED',
     },
-    ActivityStatus: { COMPLETED: 'COMPLETED', IN_PROGRESS: 'IN_PROGRESS' },
+    ActivityStatus: {
+        COMPLETED: 'COMPLETED',
+        IN_PROGRESS: 'IN_PROGRESS',
+        CANCELLED: 'CANCELLED',
+    },
     // Pin the WorkScheduleStatus values that the controller branches on.
     WorkScheduleStatus: { ACTIVE: 'ACTIVE', PAUSED: 'PAUSED' },
 }));
@@ -42,7 +46,7 @@ interface Stubs {
     cacheEntryRepository: { typeormAdapter: { deleteUnscopedEntriesLike: Mock } };
     workQueryService: Record<string, never>;
     workLifecycleService: Record<string, never>;
-    workGenerationService: { runScheduledUpdate: Mock };
+    workGenerationService: { runScheduledUpdate: Mock; skipOfManualRun: Mock };
     authService: { getUser: Mock };
     workDetailService: Record<string, never>;
     workScheduleService: {
@@ -78,7 +82,10 @@ function makeStubs(): Stubs {
         },
         workQueryService: {} as any,
         workLifecycleService: {} as any,
-        workGenerationService: { runScheduledUpdate: jest.fn() },
+        workGenerationService: {
+            runScheduledUpdate: jest.fn(),
+            skipOfManualRun: jest.fn().mockResolvedValue(null),
+        },
         authService: { getUser: jest.fn() },
         workDetailService: {} as any,
         workScheduleService: {
@@ -142,6 +149,12 @@ function makeController(s: Stubs): WorksController {
         { emit: jest.fn() } as any,
     );
 }
+
+const PAUSED_WORK_SKIP = {
+    reason: 'work_paused',
+    record: 'Work is paused',
+    message: 'Not started: this Work is paused.',
+};
 
 const auth: AuthenticatedUser = { userId: 'auth-1' } as any;
 
@@ -235,6 +248,54 @@ describe('WorksController — schedule endpoints', () => {
             expect(s.workGenerationService.runScheduledUpdate).not.toHaveBeenCalled();
             // Activity log still emitted.
             expect(s.activityLogService.log).toHaveBeenCalledTimes(1);
+        });
+
+        it('says that the update it was asked to run at once did not start', async () => {
+            const schedule: any = { id: 's-1', status: 'ACTIVE' };
+            s.workScheduleService.updateSchedule.mockResolvedValue(schedule);
+            s.workScheduleService.getScheduleEntity.mockResolvedValue(schedule);
+            s.workGenerationService.skipOfManualRun.mockResolvedValue(PAUSED_WORK_SKIP);
+
+            const result = await controller.updateWorkSchedule(auth, 'w-1', {
+                runImmediately: true,
+            } as any);
+
+            expect(s.workGenerationService.runScheduledUpdate).not.toHaveBeenCalled();
+            expect(result).toEqual({
+                status: 'success',
+                schedule,
+                run: {
+                    status: 'skipped',
+                    reason: 'work_paused',
+                    message: PAUSED_WORK_SKIP.message,
+                },
+            });
+        });
+
+        it('answers the schedule as it is after the plan paused it again', async () => {
+            const saved: any = { id: 's-1', status: 'ACTIVE' };
+            const pausedAgain: any = { id: 's-1', status: 'PAUSED', nextRunAt: null };
+            s.workScheduleService.updateSchedule.mockResolvedValue(saved);
+            s.workScheduleService.getScheduleEntity.mockResolvedValue(saved);
+            s.workScheduleService.getSchedule.mockResolvedValue({
+                workId: 'w-1',
+                schedule: pausedAgain,
+            });
+            s.workGenerationService.skipOfManualRun.mockResolvedValue({
+                reason: 'plan',
+                record: 'Entitlement check failed',
+                message: 'Not started: the plan does not cover this schedule.',
+            });
+
+            const result = await controller.updateWorkSchedule(auth, 'w-1', {
+                runImmediately: true,
+            } as any);
+
+            expect(result).toMatchObject({
+                status: 'success',
+                schedule: { status: 'PAUSED', nextRunAt: null },
+                run: { status: 'skipped', reason: 'plan' },
+            });
         });
 
         it('does NOT run immediate update when runImmediately=false (even if ACTIVE)', async () => {
@@ -361,6 +422,34 @@ describe('WorksController — schedule endpoints', () => {
                 slug: 'my-slug',
                 message: 'Scheduled update started',
             });
+        });
+
+        it('says that nothing starts for a paused Work, and records no finished run', async () => {
+            s.workScheduleService.getScheduleEntity.mockResolvedValue({
+                id: 's-1',
+                status: 'ACTIVE',
+                work: { slug: 'my-slug' },
+            });
+            s.workGenerationService.skipOfManualRun.mockResolvedValue(PAUSED_WORK_SKIP);
+
+            const result = await controller.runScheduledUpdate(auth, 'w-1');
+
+            expect(result).toEqual({
+                status: 'skipped',
+                reason: 'work_paused',
+                slug: 'my-slug',
+                message: 'Not started: this Work is paused.',
+            });
+            expect(s.workGenerationService.runScheduledUpdate).not.toHaveBeenCalled();
+            expect(s.activityLogService.log).toHaveBeenCalledTimes(1);
+            expect(s.activityLogService.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: 'SCHEDULE_EXECUTED',
+                    action: 'schedule.not_started',
+                    status: 'CANCELLED',
+                    details: { reason: 'work_paused' },
+                }),
+            );
         });
 
         it('falls back to the work id when work.slug is missing', async () => {

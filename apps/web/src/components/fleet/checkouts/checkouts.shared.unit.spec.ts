@@ -146,9 +146,10 @@ describe('checkoutActionState (spec U1–U4, U9, FR-13, FR-26)', () => {
 
 describe('formatters', () => {
     it('formats sizes and totals without the bin (spec FR-14)', () => {
-        expect(formatCheckoutSize(420 * 1024 * 1024)).toBe('420 MB');
-        expect(formatCheckoutSize(1.5 * 1024 * 1024 * 1024)).toBe('1.5 GB');
-        expect(formatCheckoutSize(null)).toBeNull();
+        expect(formatCheckoutSize(420 * 1024 * 1024, 'en')).toBe('420 MB');
+        expect(formatCheckoutSize(1.5 * 1024 * 1024 * 1024, 'en')).toBe('1.5 GB');
+        expect(formatCheckoutSize(null, 'en')).toBeNull();
+        expect(formatCheckoutSize(1.5 * 1024 * 1024 * 1024, 'fr')).toBe('1,5 Go');
         expect(
             totalCheckoutBytes([
                 { state: 'ready', sizeBytes: 10 },

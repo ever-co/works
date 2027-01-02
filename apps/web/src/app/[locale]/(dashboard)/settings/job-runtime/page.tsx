@@ -5,6 +5,7 @@ import {
     type TenantJobRuntimeConfigResponse,
     type TenantJobRuntimeProviderId,
 } from '@/lib/api/tenant-job-runtime';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { JobRuntimeSettings } from '@/components/settings/JobRuntimeSettings';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -76,10 +77,7 @@ export default async function JobRuntimeSettingsPage() {
         initialConfig = configResult.value;
     } else {
         initialConfig = inheritFallback();
-        loadError =
-            configResult.reason instanceof Error
-                ? configResult.reason.message
-                : 'Failed to load configuration';
+        loadError = await loadErrorText(configResult.reason);
     }
 
     if (providersResult.status === 'fulfilled') {
@@ -87,10 +85,7 @@ export default async function JobRuntimeSettingsPage() {
     } else {
         availableProviders = BUNDLED_PROVIDERS;
         if (!loadError) {
-            loadError =
-                providersResult.reason instanceof Error
-                    ? providersResult.reason.message
-                    : 'Failed to load available providers';
+            loadError = await loadErrorText(providersResult.reason);
         }
     }
 

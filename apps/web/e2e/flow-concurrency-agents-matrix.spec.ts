@@ -24,12 +24,13 @@
  *     • POST /:id/resume  → 200 full AgentDto (draft/paused/error → active). An
  *       illegal edge (active→active, archived→active) → 400 "Cannot transition Agent
  *       from <from> to <to>."
- *     • POST /:id/pause   → 200 (active → paused). paused→paused → 400 (NOT idempotent
- *       — contrast the Trigger pause contract which IS idempotent).
+ *     • POST /:id/pause   → 200 (active → paused). paused→paused → 200 with
+ *       `alreadyPaused: true`, and nothing changes.
  *     • The transition is a CAS (`transitionStatus` WHERE status IN(from)). A burst of
- *       N identical transitions → EXACTLY ONE 200; every loser re-reads the advanced
+ *       N identical transitions → EXACTLY ONE winner; every loser re-reads the advanced
  *       row and is a client-level conflict: 400 (read-time — the source state no
- *       longer has that edge) or 409 (the CAS lost between read & write). Never a 5xx.
+ *       longer has that edge) or 409 (the CAS lost between read & write), except a
+ *       pause, whose losers find the agent paused: 200 with `alreadyPaused`. Never a 5xx.
  *     • DELETE /:id (archive) → 200 {archived:true}. UNCONDITIONAL (no from-guard) so
  *       it is idempotent AND always wins a race against a CAS transition. Archived
  *       rows are excluded from the list but still GET-able (200, status 'archived');
@@ -230,17 +231,19 @@ test.describe('Agent status transitions are a CAS — one winner per contended e
             Array.from({ length: BURST }, () => pause(request, u.access_token, agent.id)),
         );
         const statuses = results.map((r) => r.status());
-        const { winners, server5xx } = classify(statuses);
+        const { server5xx } = classify(statuses);
         expect(server5xx, `no pause 5xx'd (statuses=${statuses})`).toEqual([]);
-        expect(winners.length, 'exactly one pause wins the active→paused CAS').toBe(1);
-        // Every loser is a client-level conflict — 400 (read-time: already paused) or
-        // 409 (CAS lost between read & write). Never anything else.
+        const bodies = await Promise.all(results.map((r) => r.json()));
+        const changedStatus = bodies.filter(
+            (body, i) => statuses[i] === 200 && body.alreadyPaused !== true,
+        );
+        expect(changedStatus.length, 'exactly one pause wins the active→paused CAS').toBe(1);
+        // Every loser finds the agent paused already (200 with `alreadyPaused`) or is a
+        // client-level conflict: 400 (read-time) or 409 (CAS lost between read & write).
         for (const s of statuses) {
             expect([200, 400, 409], `pause status ${s} is a known outcome`).toContain(s);
         }
-        expect(statuses.filter((s) => s === 400 || s === 409).length, 'the rest all lose').toBe(
-            BURST - 1,
-        );
+        expect(bodies.length - changedStatus.length, 'the rest all lose').toBe(BURST - 1);
 
         const after = await getAgent(request, u.access_token, agent.id);
         expect(after.status, 'the row advanced to paused exactly once (no double-advance)').toBe(
@@ -300,7 +303,7 @@ test.describe('Agent status transitions are a CAS — one winner per contended e
         expect(await getAgentStatus(request, u.access_token, agent.id)).toBe('active');
     });
 
-    test('pause is NOT idempotent — a second pause on a paused agent is a 400 read-time conflict (distinct from the Trigger contract)', async ({
+    test('a second pause on a paused agent answers 200 and changes nothing', async ({
         request,
     }) => {
         const u = await registerUserViaAPI(request);
@@ -312,12 +315,10 @@ test.describe('Agent status transitions are a CAS — one winner per contended e
         const first = await pause(request, u.access_token, agent.id);
         expect(first.status(), 'first pause succeeds').toBe(200);
         const second = await pause(request, u.access_token, agent.id);
-        expect(second.status(), 'the SECOND pause is a 400 — not a silent idempotent 200').toBe(
-            400,
-        );
+        expect(second.status(), 'the SECOND pause is no error for the person').toBe(200);
         const body = await second.json();
-        expect(body.message).toMatch(/cannot transition Agent from paused to paused/i);
-        expect(body.statusCode).toBe(400);
+        expect(body.status).toBe('paused');
+        expect(body.alreadyPaused).toBe(true);
     });
 
     test('every edge OUT of an ARCHIVED agent is a 400 (terminal), never a 5xx', async ({

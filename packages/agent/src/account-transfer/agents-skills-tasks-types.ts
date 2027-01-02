@@ -1,5 +1,6 @@
 import type { TaskAcceptanceCheck, TaskExtraRepo } from '@ever-works/contracts';
 import type { AgentExportEnvelope } from '../agents/agent-export.service';
+import type { TaskChatAuthorType } from '../entities/task-chat-message.entity';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 19 (ADR-008 v1 requirement).
@@ -73,11 +74,20 @@ export interface ExportedSkill {
      */
     invocationSlug?: string | null;
     files?: ExportedSkillFile[];
+    /** A Skill drafted from a run that no person accepted yet. Absent for every other one. */
+    awaitsReview?: boolean;
 }
 
 export interface ExportedTaskChatMessage {
-    authorType: 'user' | 'agent';
+    /** The message's author type as stored: system and integration lines are exported too. */
+    authorType: TaskChatAuthorType;
     authorIdentifier: string;
+    /**
+     * The author's name as the app shows it: a person's display name or username, never
+     * an e-mail address, or an Agent's name. Absent when there is none, and in exports
+     * written before it existed.
+     */
+    authorName?: string;
     body: string;
     createdAt: string;
 }
@@ -155,10 +165,17 @@ export interface ExportedTask {
     startedAt?: string | null;
     completedAt?: string | null;
     chat?: ExportedTaskChatMessage[];
+    /**
+     * How many older chat messages the export left out: it writes the newest 500 of a Task.
+     * Absent when none were left out, and in exports written before the count existed.
+     */
+    chatMessagesLeftOut?: number;
     // NOTE — the Task BRANCH columns (`branchRef`, `branchState`,
     // `baseSha`, `prNumber`, `prUrl`, `conflictPaths`), the PR-status
     // cache (`prState`, `ciState`, `ciCheckedAt`, `prChecks` — kanban M5,
-    // and the sweep's retry memory `prReadRetryAt` / `prNotFoundSince`)
+    // and the sweep's retry memory `prReadRetryAt` / `prNotFoundSince`),
+    // the branch clean-up's memory (`branchCleanupCheckedAt` /
+    // `branchCleanupFailedAt`)
     // and the latest-run denorm (`latestRunId`, `latestRunStatus`) are
     // DELIBERATELY absent,
     // and that omission is correct rather than the usual "new column

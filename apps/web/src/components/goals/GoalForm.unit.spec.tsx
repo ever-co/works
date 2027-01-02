@@ -1,10 +1,13 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { Editor } from '@tiptap/react';
+
+const page = vi.hoisted(() => ({ locale: 'en' }));
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
+    useLocale: () => page.locale,
 }));
 
 const toastSuccess = vi.fn();
@@ -147,6 +150,12 @@ describe('GoalForm — kind switch', () => {
         expect(screen.queryByText('sections.definitionOfDone')).toBeNull();
     });
 
+    it('keeps the target fields inside their card when an option is longer than the screen', () => {
+        render(<GoalForm />);
+        const card = screen.getByText('sections.target').parentElement;
+        expect(card?.querySelector('.grid')).toHaveClass('grid-cols-1');
+    });
+
     it('switching to delivery hides every metric field and shows the Definition of Done', () => {
         render(<GoalForm />);
         switchKind('delivery');
@@ -281,6 +290,92 @@ describe('GoalForm — kind switch', () => {
         });
         expect('goalKind' in payload).toBe(false);
         expect('dodCriteria' in payload).toBe(false);
+    });
+
+    describe('the target value in the language of the page', () => {
+        afterEach(() => {
+            page.locale = 'en';
+        });
+
+        const openWithTarget = (locale: string, target: string) => {
+            page.locale = locale;
+            render(<GoalForm />);
+            setField('fields.title', 'Income');
+            setField('fields.pluginId', 'stripe');
+            setField('fields.metricId', 'income');
+            setField('fields.unit', 'users');
+            setField('fields.targetValue', target);
+        };
+        const expectTarget = async (targetValue: number) => {
+            await waitFor(() => expect(createGoalAction).toHaveBeenCalledTimes(1));
+            expect(createGoalAction).toHaveBeenCalledWith(expect.objectContaining({ targetValue }));
+        };
+
+        it.each([
+            ['de', '12,5', 12.5],
+            ['de', '-12,5', -12.5],
+            ['de', '1.234,567', 1234.567],
+            ['en', '12.5', 12.5],
+            ['en', '1.234', 1.234],
+            ['en', '1,234', 1234],
+            ['en', '25 %', 25],
+            ['en', '1000 users', 1000],
+        ])('sends the target of a %s page typed as %s', async (locale, typed, value) => {
+            openWithTarget(locale, typed);
+            clickCreate();
+            await expectTarget(value);
+        });
+
+        it.each([
+            ['1234', 1234],
+            ['1,234', 1.234],
+        ])('asks what 1.234 means on a German page and sends %s', async (answer, value) => {
+            openWithTarget('de', '1.234');
+            clickCreate();
+            expect(createGoalAction).not.toHaveBeenCalled();
+
+            fireEvent.click(within(screen.getByTestId('number-choice')).getByText(answer));
+            await expectTarget(value);
+        });
+
+        it('does not ask again when something else is missing after the answer', async () => {
+            openWithTarget('de', '1.234');
+            clickCreate();
+            setField('fields.title', '');
+            fireEvent.click(within(screen.getByTestId('number-choice')).getByText('1,234'));
+            expect(toastError).toHaveBeenCalledWith('errors.titleRequired');
+
+            setField('fields.title', 'Income');
+            clickCreate();
+            await expectTarget(1.234);
+        });
+
+        it('says so when the target is not a number', () => {
+            openWithTarget('de', '12k');
+            clickCreate();
+            expect(toastError).toHaveBeenCalledWith('errors.targetInvalid');
+            expect(createGoalAction).not.toHaveBeenCalled();
+        });
+
+        it('does not let an unclear target stop a delivery Goal', async () => {
+            openWithTarget('de', '1.234');
+            switchKind('delivery');
+            setField('fields.dodCriteria', 'One criterion');
+            clickCreate();
+            await waitFor(() => expect(createGoalAction).toHaveBeenCalledTimes(1));
+        });
+
+        it('counts up and down by one', () => {
+            openWithTarget('de', '12,5');
+            const input = screen.getByLabelText('fields.targetValue');
+
+            fireEvent.keyDown(input, { key: 'ArrowUp' });
+            expect(input).toHaveDisplayValue('13,5');
+
+            const field = within(input.parentElement as HTMLElement);
+            fireEvent.mouseDown(field.getByRole('button', { name: 'decrement' }));
+            expect(input).toHaveDisplayValue('12,5');
+        });
     });
 
     it('a metric submit still refuses a blank target (EW-044) and sends nothing', () => {
@@ -454,6 +549,12 @@ describe('GoalForm — the Goal’s Work (APW-08 T33)', () => {
         expect(screen.getByText('work.hint')).toBeInTheDocument();
     });
 
+    it('writes the amount of the example for the reader', () => {
+        render(<GoalForm />);
+        const example = 'fields.titlePlaceholder:{"amount":"$1,000"}';
+        expect(screen.getByPlaceholderText(example)).toBeInTheDocument();
+    });
+
     // Review of #3164 — the Goals API files a Goal only on a Work the caller owns.
     it('offers only the Works the caller owns', () => {
         render(<GoalForm />);
@@ -498,5 +599,56 @@ describe('GoalForm — the Goal’s Work (APW-08 T33)', () => {
             'workId',
         );
         expect(buildCreateGoalPayload('delivery', base)).not.toHaveProperty('workId');
+    });
+});
+
+describe('GoalForm — how often a Goal is checked', () => {
+    beforeEach(() => {
+        page.locale = 'de';
+        toastError.mockClear();
+        createGoalAction.mockReset();
+        createGoalAction.mockResolvedValue({ id: 'goal-1' });
+    });
+    afterEach(() => {
+        page.locale = 'en';
+    });
+
+    const frequency = () => screen.getByLabelText('fields.checkFrequency');
+
+    function openWithFrequency(value: string) {
+        render(<GoalForm />);
+        switchKind('delivery');
+        setField('fields.title', 'Ship feature X');
+        setField('fields.dodCriteria', 'Merged');
+        setField('fields.checkFrequency', value);
+    }
+
+    it.each([
+        ['1.440', 1440],
+        ['1440', 1440],
+        ['90', 90],
+        ['', 60],
+    ])('creates the Goal with "%s" as %s minutes', async (typed, minutes) => {
+        openWithFrequency(typed);
+        clickCreate();
+        await waitFor(() => expect(createGoalAction).toHaveBeenCalledTimes(1));
+        expect(createGoalAction.mock.calls[0][0]).toMatchObject({ checkFrequencyMinutes: minutes });
+    });
+
+    it('shows the shortest time instead of a shorter one before the Goal is created', () => {
+        openWithFrequency('5');
+        expect(frequency()).toHaveDisplayValue('5');
+        fireEvent.blur(frequency());
+        expect(frequency()).toHaveDisplayValue('15');
+        expect(createGoalAction).not.toHaveBeenCalled();
+    });
+
+    it('creates nothing for 1,5 and leaves it in the field', () => {
+        openWithFrequency('1,5');
+        fireEvent.blur(frequency());
+        clickCreate();
+        expect(createGoalAction).not.toHaveBeenCalled();
+        expect(frequency()).toHaveDisplayValue('1,5');
+        expect(toastError).toHaveBeenCalledWith(expect.stringContaining('wholeNumbersNeeded'));
     });
 });

@@ -2,14 +2,16 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { authAPI } from '@/lib/api';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { operatorTenantRuntimeAllowlistAPI } from '@/lib/api/operator-tenant-runtime-allowlist';
 import { TenantRuntimeAllowlistManager } from '@/components/admin/TenantRuntimeAllowlistManager';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-    title: 'Tenant runtime allow-list',
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.adminTenantRuntimeAllowlist');
+    return { title: t('title') };
+}
 
 interface PageProps {
     params: Promise<{ tenantId: string }>;
@@ -54,12 +56,10 @@ export default async function TenantRuntimeAllowlistAdminPage({ params }: PagePr
     let initial;
     try {
         initial = await operatorTenantRuntimeAllowlistAPI.list(tenantId);
-    } catch {
-        // Treat any fetch failure (403 from a backend-side guard
-        // mismatch, 404 from an unknown tenant, etc.) as "not allowed"
-        // so the route stays invisible. The page is operator-only and
-        // the error detail is not useful to non-operators.
-        notFound();
+    } catch (error) {
+        // A refusal (403 from the guard, 404 from an unknown tenant) shows the
+        // ordinary 404 page, so the route stays invisible.
+        notFoundOrThrow(error);
     }
 
     return (

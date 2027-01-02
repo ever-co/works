@@ -13,6 +13,7 @@ import {
     type TeamSideChange,
 } from '../record-visibility/record-visibility.service';
 import { InjectRepository } from '@nestjs/typeorm';
+import isEqual from 'lodash/isEqual';
 import { In, IsNull, Not, Repository, type EntityManager, type FindOptionsWhere } from 'typeorm';
 import {
     DomainEventPublisher,
@@ -24,7 +25,13 @@ import {
     recordGoalProgress,
     rescoreFromExternalValues,
 } from './goal-domain-events';
-import { DEFAULT_GOAL_KIND, GOAL_KINDS, isGoalKind, type GoalKind } from '@ever-works/contracts';
+import {
+    DEFAULT_GOAL_KIND,
+    GOAL_KINDS,
+    isGoalKind,
+    type GoalKind,
+    type WorkMetricsSourceStatus,
+} from '@ever-works/contracts';
 import {
     Goal,
     GoalStatus,
@@ -625,11 +632,19 @@ export class GoalsService {
         if (input.description !== undefined) {
             existing.description = input.description?.trim() || null;
         }
+        let failuresOfOldSource = 0;
         if (input.metricSource !== undefined) {
-            existing.metricSource = this.validateMetricSource(input.metricSource, {
+            const metricSource = this.validateMetricSource(input.metricSource, {
                 // An ACTIVE goal must keep an evaluable source.
                 requireProvider: existing.status === GoalStatus.ACTIVE,
             });
+            // What went wrong with another source says nothing about this one.
+            if (!isEqual(metricSource, existing.metricSource)) {
+                failuresOfOldSource = existing.failedChecks ?? 0;
+                existing.lastCheckError = null;
+                existing.failedChecks = 0;
+            }
+            existing.metricSource = metricSource;
         }
         if (input.comparator !== undefined) {
             this.assertComparator(input.comparator);
@@ -741,6 +756,9 @@ export class GoalsService {
                 },
             ),
         );
+        if (failuresOfOldSource > 0) {
+            await this.evaluationService.takeBackFailingNotice(existing, failuresOfOldSource);
+        }
         // Review of #3061 — the answer names the Work, like the single-Goal read.
         return this.withWorkName(dto, userId);
     }
@@ -874,6 +892,20 @@ export class GoalsService {
         const entry = await this.evaluationService.evaluateOne(existing);
         const fresh = await this.findOrThrow(userId, goalId, scope);
         return { entry, goal: await this.withWorkName(toGoalDto(fresh), userId) };
+    }
+
+    /**
+     * Whether the Goal's Work number can be read now (`GET /me/goals/:id/metric-source`), so the
+     * page can say what is missing before anybody presses Evaluate now. The owner's own Goals only,
+     * like every write: the answer names the owner's analytics plugin.
+     */
+    async getMetricSourceStatus(
+        userId: string,
+        goalId: string,
+        scope?: OwnershipScope,
+    ): Promise<WorkMetricsSourceStatus> {
+        const goal = await this.findOrThrow(userId, goalId, scope);
+        return this.evaluationService.metricSourceStatus(goal);
     }
 
     // ─── Mission ↔ Goal links ───────────────────────────────────────

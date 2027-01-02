@@ -24,6 +24,7 @@
 // or i18n mocks needed.
 
 import { describe, expect, it } from 'vitest';
+import en from '../../../messages/en.json';
 import {
     JOB_RUNTIME_CREDENTIAL_SCHEMAS,
     JOB_RUNTIME_PROVIDER_MODE_BANNERS,
@@ -317,5 +318,27 @@ describe('isFieldVisibleForMode', () => {
     it('Trigger.dev apiUrl is visible in every mode (always-optional override field)', () => {
         const apiUrl = JOB_RUNTIME_CREDENTIAL_SCHEMAS.trigger.find((f) => f.name === 'apiUrl')!;
         for (const m of ALL_MODES) expect(isFieldVisibleForMode(apiUrl, m)).toBe(true);
+    });
+});
+
+describe('the English help the credentials form falls back to', () => {
+    const texts = en.dashboard.settings.jobRuntime;
+    const helpOf = (provider: TenantJobRuntimeProviderId, name: string) =>
+        JOB_RUNTIME_CREDENTIAL_SCHEMAS[provider].find((field) => field.name === name)?.description;
+
+    it.each([
+        ['trigger', 'accessToken', texts.trigger.fields.accessTokenHelper],
+        ['trigger', 'secretKey', texts.trigger.fields.secretKeyHelper],
+        ['trigger', 'projectRef', texts.trigger.fields.projectRefHelper],
+        ['bullmq', 'redisUrl', texts.bullmq.fields.redisUrlHelper],
+        ['pgboss', 'connectionString', texts.pgboss.fields.connectionStringHelper],
+    ] as const)('%s %s reads as the page does in English', (provider, name, english) => {
+        expect(helpOf(provider, name)).toBe(english);
+    });
+
+    it('the override banner reads as the page does in English', () => {
+        expect(JOB_RUNTIME_PROVIDER_MODE_BANNERS.trigger?.override).toBe(
+            texts.trigger.banner.override,
+        );
     });
 });

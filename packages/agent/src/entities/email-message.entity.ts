@@ -156,6 +156,13 @@ export class EmailMessage {
     @Column({ type: 'simple-json', nullable: true })
     bccAddresses?: string[] | null;
 
+    /**
+     * Where the sender of an inbound message wants answers to go (`Reply-To`), bare. NULL when the
+     * message named nowhere: an answer then goes to `from`.
+     */
+    @Column({ type: 'simple-json', nullable: true })
+    replyToAddresses?: string[] | null;
+
     /** RFC 5322 line max. */
     @Column({ type: 'varchar', length: 998 })
     subject: string;

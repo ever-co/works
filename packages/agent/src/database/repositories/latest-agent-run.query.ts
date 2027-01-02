@@ -41,17 +41,51 @@ export async function findLatestEndedRunsByAgent(
     agentIds: readonly string[],
 ): Promise<Map<string, LatestEndedAgentRun>> {
     const out = new Map<string, LatestEndedAgentRun>();
+    const rows = await latestEndedRows(manager, agentIds);
+    for (const run of rows) {
+        if (!run.agentId || !run.finishedAt || out.has(run.agentId)) continue;
+        out.set(run.agentId, { runId: run.id, status: run.status, finishedAt: run.finishedAt });
+    }
+    return out;
+}
+
+/**
+ * Per Agent, the AI account behind the last ended run that got an answer from a
+ * model. An Agent that never got one, or that was answered without an account
+ * of the workspace, is absent.
+ */
+export async function findLastModelAccountByAgent(
+    manager: EntityManager,
+    agentIds: readonly string[],
+): Promise<Map<string, string>> {
+    const out = new Map<string, string>();
+    const rows = await latestEndedRows(manager, agentIds, { onlyAnswered: true });
+    for (const run of rows) {
+        const accountId = run.modelRouting?.accountId;
+        if (!run.agentId || !accountId || out.has(run.agentId)) continue;
+        out.set(run.agentId, accountId);
+    }
+    return out;
+}
+
+async function latestEndedRows(
+    manager: EntityManager,
+    agentIds: readonly string[],
+    options: { onlyAnswered?: boolean } = {},
+): Promise<AgentRun[]> {
     const ids = [...new Set(agentIds)].filter((id) => typeof id === 'string' && id.length > 0);
-    if (ids.length === 0) return out;
     const e = (identifier: string) => manager.connection.driver.escape(identifier);
+    const columns = ['run.id', 'run.agentId', 'run.status', 'run.finishedAt'];
+    if (options.onlyAnswered) columns.push('run.modelRouting');
+    const found: AgentRun[] = [];
 
     for (let offset = 0; offset < ids.length; offset += CHUNK) {
         const chunk = ids.slice(offset, offset + CHUNK);
         const rows = await manager
             .createQueryBuilder(AgentRun, 'run')
-            .select(['run.id', 'run.agentId', 'run.status', 'run.finishedAt'])
+            .select(columns)
             .innerJoin(
-                (latest) =>
+                (latest) => {
                     latest
                         .select('ended.agentId', 'agentId')
                         .addSelect('MAX(ended.finishedAt)', 'finishedAt')
@@ -59,17 +93,17 @@ export async function findLatestEndedRunsByAgent(
                         .where('ended.agentId IN (:...latestRunAgentIds)')
                         .andWhere('ended.status IN (:...latestRunStatuses)')
                         .andWhere('ended.finishedAt IS NOT NULL')
-                        .groupBy('ended.agentId'),
+                        .groupBy('ended.agentId');
+                    if (options.onlyAnswered) latest.andWhere('ended.modelRouting IS NOT NULL');
+                    return latest;
+                },
                 'latest',
                 `${e('latest')}.${e('agentId')} = run.agentId AND ${e('latest')}.${e('finishedAt')} = run.finishedAt`,
             )
             .where('run.status IN (:...latestRunStatuses)')
             .setParameters({ latestRunAgentIds: chunk, latestRunStatuses: [...ENDED_STATUSES] })
             .getMany();
-        for (const run of rows) {
-            if (!run.agentId || !run.finishedAt || out.has(run.agentId)) continue;
-            out.set(run.agentId, { runId: run.id, status: run.status, finishedAt: run.finishedAt });
-        }
+        found.push(...rows);
     }
-    return out;
+    return found;
 }

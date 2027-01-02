@@ -64,6 +64,14 @@ describe('agent-not-ready producer', () => {
                 kind: 'agent-not-ready',
                 title: "everserv1-vm can't run Agents: Claude Code and Codex are not installed",
                 detail: 'Install an Agent CLI on this computer; until then it takes no Agent tasks.',
+                message: {
+                    code: 'agent-not-ready',
+                    facts: {
+                        name: 'everserv1-vm',
+                        notInstalled: ['Claude Code', 'Codex'],
+                        next: 'install',
+                    },
+                },
                 action: { label: 'Open', route: '/fleet/computers/n1?tab=overview' },
                 since: '2026-11-20T08:00:00.000Z',
             },

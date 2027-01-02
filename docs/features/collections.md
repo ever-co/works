@@ -15,11 +15,17 @@ The platform supports three taxonomy dimensions for organizing items:
 
 | Taxonomy       | Purpose                     | Cardinality             | Example                                   |
 | -------------- | --------------------------- | ----------------------- | ----------------------------------------- |
-| **Category**   | Primary functional grouping | 1 per item (required)   | "Design Tools", "Databases"               |
-| **Tag**        | Descriptive keywords        | 0–3 per item            | "open-source", "free-tier", "self-hosted" |
+| **Category**   | Primary functional grouping | At least 1 per item     | "Design Tools", "Databases"               |
+| **Tag**        | Descriptive keywords        | 0 or more per item      | "open-source", "free-tier", "self-hosted" |
 | **Collection** | Curated editorial group     | 0–1 per item (optional) | "Editor's Picks", "Best for Beginners"    |
 
-An item belongs to exactly one category, can have multiple tags, and may optionally belong to one collection.
+An item belongs to at least one category, can have multiple tags, and may optionally belong to one collection.
+
+## Putting an item into a collection
+
+As soon as the Work has a collection, the **Add Item** form and the **Edit details** dialog of an item show a **Collection** field with all of them. Choose one, or **No collection** to take the item out. The number next to the collection on the **Collections** tab follows the save.
+
+Through the API, send the collection's id as `collection` to `POST /api/works/:id/submit-item` or `POST /api/works/:id/update-item`. An empty text in an update takes the item out, and leaving the field out keeps the item where it is. An id the Work does not have is refused.
 
 ## Enabling Collections
 
@@ -43,6 +49,7 @@ Collections can be created and managed from the **Items** page in the Web Dashbo
 | `name`        | string | Yes      | Display name (max 100 characters), e.g. "Editor's Picks" |
 | `description` | string | No       | Short description (max 500 characters)                   |
 | `icon_url`    | string | No       | URL to an icon image (max 500 characters)                |
+| `icon_svg`    | string | No       | Inline SVG icon markup (max 4000 characters)             |
 | `priority`    | number | No       | Display order — lower numbers appear first (min 0)       |
 
 :::info
@@ -51,7 +58,7 @@ The collection **ID** is generated automatically from the name by slugifying it.
 
 ## API
 
-All collection endpoints require JWT authentication.
+All collection endpoints require [authentication](../api/authentication.md).
 
 ### Create a Collection
 
@@ -86,6 +93,8 @@ curl -X PUT http://localhost:3100/api/works/<work-id>/collections/editors-picks 
   }'
 ```
 
+A field you leave out keeps its value. Send `"priority": null` to remove the priority.
+
 ### Delete a Collection
 
 | Method   | Endpoint                                   | Description         |
@@ -98,7 +107,7 @@ curl -X DELETE http://localhost:3100/api/works/<work-id>/collections/editors-pic
 ```
 
 :::warning
-Deleting a collection does not remove items — it only removes the grouping. Items that belonged to the deleted collection will have their `collection` field cleared.
+Deleting a collection does not remove items: it only removes the grouping. The dashboard refuses to delete a collection while items are assigned to it, so move them first. A delete through the API removes it from `collections.yml` and leaves each item's `collection` value as it was.
 :::
 
 ### List Collections

@@ -5,7 +5,8 @@ import { useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { WorkPlugin } from '@/lib/api/plugins';
 import { setActiveCapability } from '@/app/actions/plugins';
-import { getCapabilityLabel, getCategoryIcon } from '@/lib/utils/plugin-category-icons';
+import { getCategoryIcon } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { WorkPluginSettingsModal } from './WorkPluginSettingsModal';
 import { ProviderChoiceButton } from './ProviderChoiceButton';
 import { ActiveProviderModels } from './ActiveProviderModels';
@@ -26,6 +27,7 @@ export function CapabilitySelector({
     scope = 'work',
 }: CapabilitySelectorProps) {
     const t = useTranslations('dashboard.workPlugins');
+    const { capabilityName } = usePluginNames();
     const router = useRouter();
     const CapabilityIcon = getCategoryIcon(capability);
     const [isPending, startTransition] = useTransition();
@@ -70,7 +72,7 @@ export function CapabilitySelector({
                 <div className="flex min-w-0 items-center gap-2">
                     <CapabilityIcon className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-muted-dark" />
                     <span className="truncate text-xs font-medium text-text-secondary dark:text-text-secondary-dark">
-                        {getCapabilityLabel(capability)}
+                        {capabilityName(capability)}
                     </span>
                 </div>
                 <div className="flex-1 text-xs text-text-secondary dark:text-text-secondary-dark italic">
@@ -85,7 +87,7 @@ export function CapabilitySelector({
             <div className="flex min-w-0 items-center gap-2">
                 <CapabilityIcon className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-muted-dark" />
                 <span className="truncate text-xs font-medium text-text-secondary dark:text-text-secondary-dark">
-                    {getCapabilityLabel(capability)}
+                    {capabilityName(capability)}
                 </span>
             </div>
 
@@ -93,7 +95,7 @@ export function CapabilitySelector({
                 <div
                     className="flex min-w-0 flex-wrap gap-1.5"
                     role="group"
-                    aria-label={getCapabilityLabel(capability)}
+                    aria-label={capabilityName(capability)}
                 >
                     {plugins.map((plugin) => {
                         const isActive = plugin.pluginId === selectedPluginId;

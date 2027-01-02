@@ -50,10 +50,11 @@ describe('app-source-reasons', () => {
     });
 
     it('formats GitHub KB sizes for the copy', () => {
-        expect(formatRepositorySizeKb(512_000)).toBe('500 MB');
-        expect(formatRepositorySizeKb(2 * 1024 * 1024)).toBe('2.0 GB');
-        expect(formatRepositorySizeKb(1024)).toBe('1.0 MB');
-        expect(formatRepositorySizeKb(null)).toBe('—');
-        expect(formatRepositorySizeKb(Number.NaN)).toBe('—');
+        expect(formatRepositorySizeKb(512_000, 'en')).toBe('500 MB');
+        expect(formatRepositorySizeKb(2 * 1024 * 1024, 'en')).toBe('2.0 GB');
+        expect(formatRepositorySizeKb(1024, 'en')).toBe('1.0 MB');
+        expect(formatRepositorySizeKb(1024, 'fr')).toBe('1,0 Mo');
+        expect(formatRepositorySizeKb(null, 'en')).toBe('—');
+        expect(formatRepositorySizeKb(Number.NaN, 'en')).toBe('—');
     });
 });

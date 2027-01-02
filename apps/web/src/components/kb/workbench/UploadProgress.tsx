@@ -78,7 +78,7 @@ export function UploadProgress({ uploads, onAutoDismiss, dismissMs = 3000 }: Upl
             data-testid="kb-workbench-upload-progress"
             aria-live="polite"
             className={cn(
-                'pointer-events-none fixed bottom-4 right-4 z-40 flex flex-col gap-2',
+                'pointer-events-none fixed bottom-4 end-4 z-40 flex flex-col gap-2',
                 'w-80 max-w-full',
             )}
         >
@@ -112,10 +112,13 @@ export function UploadProgress({ uploads, onAutoDismiss, dismissMs = 3000 }: Upl
                                 aria-hidden="true"
                             />
                         )}
-                        <span className="truncate text-xs font-medium text-text dark:text-text-dark">
+                        <span
+                            dir="auto"
+                            className="truncate text-xs font-medium text-text dark:text-text-dark"
+                        >
                             {entry.filename}
                         </span>
-                        <span className="ml-auto text-[10px] uppercase tracking-wider text-text-muted dark:text-text-muted-dark/70">
+                        <span className="ms-auto text-[10px] uppercase tracking-wider text-text-muted dark:text-text-muted-dark/70">
                             {entry.status === 'uploading'
                                 ? t('progress.uploading')
                                 : entry.status === 'done'

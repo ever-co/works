@@ -16,6 +16,7 @@ import type {
     RosterLaneLabelKey,
     RosterLaneOption,
 } from '@/lib/api/onboarding';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type { RosterBlueprintSlug, RosterLaneKey } from '@ever-works/contracts/api';
 import { RosterProvisionProgress } from '@/components/get-started/RosterProvisionProgress';
 
@@ -36,6 +37,8 @@ export interface RosterStepProps {
     readonly initialBlueprints?: RosterBlueprintsResponse;
     /** Fires when a provisioning run reaches a terminal state. */
     readonly onProvisioned?: () => void;
+    /** Fires when the step sends the person to another page; see `RosterProvisionProgress`. */
+    readonly onLeave?: () => void;
 }
 
 /**
@@ -50,8 +53,9 @@ export interface RosterStepProps {
  * Always skippable through the wizard's own footer: skipping records the
  * skip and creates nothing. Nothing downstream is gated on it.
  */
-export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps) {
+export function RosterStep({ initialBlueprints, onProvisioned, onLeave }: RosterStepProps) {
     const t = useTranslations('onboarding.rosterStep');
+    const answerOf = useAnswerOf();
 
     const [blueprints, setBlueprints] = useState<RosterBlueprintsResponse | null>(
         initialBlueprints ?? null,
@@ -71,7 +75,10 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
         if (initialBlueprints) return;
         let cancelled = false;
         void (async () => {
-            const [proposal, state] = await Promise.all([getRosterBlueprints(), getRosterState()]);
+            const [proposal, state] = await Promise.all([
+                answerOf(getRosterBlueprints(), { canRepeat: true }),
+                answerOf(getRosterState(), { canRepeat: true }),
+            ]);
             if (cancelled) return;
             if (proposal.success && proposal.data) {
                 setBlueprints(proposal.data);
@@ -91,7 +98,7 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
         return () => {
             cancelled = true;
         };
-    }, [initialBlueprints]);
+    }, [answerOf, initialBlueprints]);
 
     const maxLanes = blueprints?.maxLanes ?? 8;
     const nameMax = blueprints?.nameMax ?? 60;
@@ -117,17 +124,19 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
         if (blocked || submitting || !canCreateAgents) return;
         setSubmitting(true);
         setSubmitError(null);
-        const result = await provisionRoster({
-            blueprintSlug: blueprints?.blueprintSlug as RosterBlueprintSlug | undefined,
-            lanes: lanes.map((lane) => ({ laneKey: lane.laneKey, name: lane.name.trim() })),
-        });
+        const result = await answerOf(
+            provisionRoster({
+                blueprintSlug: blueprints?.blueprintSlug as RosterBlueprintSlug | undefined,
+                lanes: lanes.map((lane) => ({ laneKey: lane.laneKey, name: lane.name.trim() })),
+            }),
+        );
         setSubmitting(false);
         if (result.success && result.data) {
             setRunId(result.data.runId);
             return;
         }
         setSubmitError(result.error ?? t('provisionFailed'));
-    }, [blocked, blueprints, canCreateAgents, lanes, submitting, t]);
+    }, [answerOf, blocked, blueprints, canCreateAgents, lanes, submitting, t]);
 
     // Ctrl/Cmd+Enter is the primary action anywhere in the step. Esc is
     // deliberately NOT bound: it already closes the wizard dialog, and
@@ -155,6 +164,7 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
                 runId={runId}
                 onRetry={() => setRunId(null)}
                 onFinished={onProvisioned}
+                onLeave={onLeave}
             />
         );
     }
@@ -287,7 +297,7 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
                     data-testid="onboarding-roster-add"
                     onClick={() => setAddOpen((open) => !open)}
                 >
-                    <Plus className="mr-1.5 h-3.5 w-3.5" />
+                    <Plus className="me-1.5 h-3.5 w-3.5" />
                     {t('addLane')}
                 </Button>
                 {lanes.length >= maxLanes ? (
@@ -308,7 +318,7 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
                                 <button
                                     type="button"
                                     className={cn(
-                                        'w-full rounded-md px-2 py-1.5 text-left text-sm',
+                                        'w-full rounded-md px-2 py-1.5 text-start text-sm',
                                         'hover:bg-surface-secondary/60 dark:hover:bg-white/5',
                                     )}
                                     data-testid={`onboarding-roster-add-${option.laneKey}`}
@@ -347,9 +357,9 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
                     onClick={() => void submit()}
                 >
                     {submitting ? (
-                        <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                        <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />
                     ) : (
-                        <Check className="mr-1.5 h-3.5 w-3.5" />
+                        <Check className="me-1.5 h-3.5 w-3.5" />
                     )}
                     {t('primary')}
                 </Button>

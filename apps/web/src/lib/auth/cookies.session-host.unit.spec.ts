@@ -466,6 +466,16 @@ describe('signing out clears both names', () => {
         expect(jar.sets.map((s) => s.name)).toEqual(['everworks_auth_token']);
     });
 
+    it('logout forgets the time zone the person had chosen', async () => {
+        const cookies = await load('https://app.ever.works');
+        await cookies.setAuthAccessCookie('mine');
+        jar.values.set('ew-saved-tz', { value: 'Asia/Tokyo' });
+
+        await cookies.removeAuthAccessCookies();
+
+        expect(jar.values.has('ew-saved-tz')).toBe(false);
+    });
+
     it('the proxy gate expires both names on a response', async () => {
         const cookies = await load('https://app.ever.works');
         const pair = proxyPair({});

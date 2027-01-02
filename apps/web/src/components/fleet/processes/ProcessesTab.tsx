@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AlertTriangle, Cpu } from 'lucide-react';
 import type {
@@ -42,6 +42,7 @@ const REFRESH_MS = 5_000;
 export default function ProcessesTab({ node }: FleetComputerTabProps) {
     const t = useTranslations('fleet.processes');
     const tActions = useTranslations('fleet.actions');
+    const locale = useLocale();
     const [find, setFind] = useState('');
     const [sort, setSort] = useState<FleetProcessSort>('cpu');
     const [stopped, setStopped] = useState<Record<number, number>>({});
@@ -160,7 +161,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                     data-testid="fleet-processes-gpus"
                 >
                     {data.gpus.map((gpu, index) => {
-                        const parts = gpuParts(gpu);
+                        const parts = gpuParts(gpu, locale);
                         return (
                             <li
                                 key={`${gpu.model ?? gpu.vendor}-${index}`}
@@ -180,16 +181,18 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                 {parts.memory ? (
                                     <span>
                                         ·{' '}
-                                        {parts.shared
-                                            ? t('gpu.shared', { memory: parts.memory })
-                                            : parts.memory}
+                                        {parts.shared ? (
+                                            t('gpu.shared', { memory: parts.memory })
+                                        ) : (
+                                            <bdi dir="ltr">{parts.memory}</bdi>
+                                        )}
                                     </span>
                                 ) : null}
                                 <span>
                                     ·{' '}
                                     {parts.utilization === null
                                         ? t('gpu.utilizationUnavailable')
-                                        : formatPercent(parts.utilization)}
+                                        : formatPercent(parts.utilization, locale)}
                                 </span>
                             </li>
                         );
@@ -222,7 +225,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                         <option value="mem">{t('columns.memory')}</option>
                     </select>
                 </label>
-                <span className="ml-auto text-xs text-text-muted dark:text-text-muted-dark">
+                <span className="ms-auto text-xs text-text-muted dark:text-text-muted-dark">
                     {t('every5s')}
                 </span>
             </div>
@@ -234,14 +237,14 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                     {t('ownerOnly', { name: node.name })}
                 </p>
             ) : null}
-            <div className="overflow-x-auto rounded-xl border border-border dark:border-border-dark">
-                <table className="w-full text-sm" data-testid="fleet-processes-table">
-                    <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
+            <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
+                <table className="w-full text-sm break-keep" data-testid="fleet-processes-table">
+                    <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
                         <tr>
                             <th className="px-3 py-2">{t('columns.pid')}</th>
                             <th className="px-3 py-2">{t('columns.name')}</th>
-                            <th className="px-3 py-2 text-right">{t('columns.cpu')}</th>
-                            <th className="px-3 py-2 text-right">{t('columns.memory')}</th>
+                            <th className="px-3 py-2 text-end">{t('columns.cpu')}</th>
+                            <th className="px-3 py-2 text-end">{t('columns.memory')}</th>
                             <th className="px-3 py-2">{t('columns.owner')}</th>
                             <th className="px-3 py-2">{t('columns.runtime')}</th>
                             <th className="px-3 py-2">{t('columns.command')}</th>
@@ -267,19 +270,22 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                     data-pid={process.pid}
                                 >
                                     <td className="px-3 py-1.5 tabular-nums">{process.pid}</td>
-                                    <td className="px-3 py-1.5 font-medium">{process.name}</td>
-                                    <td className="px-3 py-1.5 text-right tabular-nums">
-                                        {formatPercent(process.cpuPercent)}
+                                    <td className="px-3 py-1.5 font-medium whitespace-nowrap">
+                                        {process.name}
                                     </td>
-                                    <td className="px-3 py-1.5 text-right tabular-nums">
-                                        {formatBytes(process.memBytes)}
+                                    <td className="px-3 py-1.5 text-end tabular-nums">
+                                        {formatPercent(process.cpuPercent, locale)}
+                                    </td>
+                                    <td className="px-3 py-1.5 text-end tabular-nums">
+                                        {formatBytes(process.memBytes, locale)}
                                     </td>
                                     <td className="px-3 py-1.5">{process.owner ?? '—'}</td>
                                     <td className="px-3 py-1.5 tabular-nums">
-                                        {formatRuntime(process.runtimeSec)}
+                                        {formatRuntime(process.runtimeSec, locale)}
                                     </td>
                                     <td
-                                        className="px-3 py-1.5 max-w-md truncate font-mono text-xs"
+                                        dir="ltr"
+                                        className="px-3 py-1.5 w-full min-w-[9rem] max-w-0 truncate font-mono text-xs rtl:text-right"
                                         title={process.command}
                                     >
                                         {process.command}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import {
     Archive,
     Building2,
@@ -10,12 +10,19 @@ import {
     FileText,
     FolderClosed,
     FolderInput,
+    Mail,
+    MailOpen,
     MoreHorizontal,
+    Pin,
+    PinOff,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { ROUTES } from '@/lib/constants';
+import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { libraryDocumentHref } from '@/lib/kb/document-href';
 import { cn } from '@/lib/utils/cn';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
+import { ReadStateBadge } from './ReadStateBadge';
 
 export interface LibraryDocumentRowProps {
     document: KbLibraryDocumentDto;
@@ -24,37 +31,26 @@ export interface LibraryDocumentRowProps {
     onFile: (document: KbLibraryDocumentDto) => void;
     onArchive: (document: KbLibraryDocumentDto) => void;
     onExport: (document: KbLibraryDocumentDto) => void;
+    onTogglePin?: (document: KbLibraryDocumentDto) => void;
+    onMarkRead?: (document: KbLibraryDocumentDto) => void;
+    onMarkUnread?: (document: KbLibraryDocumentDto) => void;
     /** An action on this row is in flight. */
     busy?: boolean;
 }
 
-/** Workbench route of a Work document; organization documents have none. */
-export function libraryDocumentHref(document: KbLibraryDocumentDto): string | null {
-    return document.workId ? `${ROUTES.DASHBOARD_WORK_KB(document.workId)}/${document.path}` : null;
-}
-
 /**
- * A shelf date in the application's active locale. `locale` comes from
- * `useLocale()` at the call site — the runtime default (`undefined`) would
- * show a person reading the app in one language dates in another.
- */
-export function formatLibraryDate(iso: string | null | undefined, locale?: string): string {
-    if (!iso) return '';
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '';
-    return d.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
-/**
- * One document on the shelf: selection box, title (linked to its workbench),
- * class, folder breadcrumb, Work, a one-line description and when it last
- * changed substantively. The File button and the overflow menu (Open, Export
- * as Markdown, Archive) sit at the end of the row.
+ * One document on the shelf: selection box, title (linked to where it opens),
+ * class, New or Updated badge, folder breadcrumb, Work, a one-line description
+ * and when it last changed substantively. The Pin and File buttons and the
+ * overflow menu (Open, Export as Markdown, Mark as read or unread, Pin,
+ * Archive) sit at the end of the row; on a phone Pin is in the menu only.
  *
  * A member without edit access sees File and Archive disabled with the reason
  * as their tooltip — never hidden, so the shelf reads the same to everyone.
+ * Pinning and read marks are personal, so they need no edit access.
  *
- * Keyboard, on the focused row: `f` files, `a` archives, Enter opens.
+ * Keyboard, on the focused row: `p` pins or unpins, `r` marks as read,
+ * Shift+R marks as unread, `f` files, `a` archives, Enter opens.
  */
 export function LibraryDocumentRow({
     document,
@@ -63,17 +59,26 @@ export function LibraryDocumentRow({
     onFile,
     onArchive,
     onExport,
+    onTogglePin,
+    onMarkRead,
+    onMarkUnread,
     busy = false,
 }: LibraryDocumentRowProps) {
     const t = useTranslations('dashboard.memoryPage.library');
-    const locale = useLocale();
+    const valueLabel = useKbValueLabel();
+    const dateTimeText = useDateTimeText();
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement | null>(null);
     const href = libraryDocumentHref(document);
     const folder = formatFolderPath(document.folderPath) ?? t('unfiled');
-    const changed = formatLibraryDate(document.revisionAt ?? document.updatedAt, locale);
+    const changedAt = document.revisionAt ?? document.updatedAt;
+    const changed = changedAt ? dateTimeText(changedAt, SHORT_DATE) : '';
     const fileBlocked = !document.canEdit;
     const archiveBlocked = !document.canEdit;
+    const isPinned = document.pinnedAt !== null;
+    const isRead = document.readState === 'read';
+    const pinLabel = isPinned ? t('unpin') : t('pin');
+    const onMark = isRead ? onMarkUnread : onMarkRead;
 
     useEffect(() => {
         if (!menuOpen) return;
@@ -92,15 +97,32 @@ export function LibraryDocumentRow({
         };
     }, [menuOpen]);
 
+    /** The keys that change only what this person sees. */
+    const personalActionFor = (event: KeyboardEvent<HTMLDivElement>) => {
+        const key = event.key.toLowerCase();
+        if (key === 'p') return onTogglePin;
+        // Only a document the person has read can be marked as unread: a new one
+        // would otherwise claim that it changed since they last read it.
+        const isMarkKey = key === 'r' && event.shiftKey === isRead;
+        return isMarkKey ? onMark : undefined;
+    };
+
     const onRowKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         if (event.target !== event.currentTarget || event.metaKey || event.ctrlKey) return;
+        const personalAction = personalActionFor(event);
+        if (personalAction) {
+            event.preventDefault();
+            // A key held down would pin and unpin until the API refuses.
+            if (!event.repeat) personalAction(document);
+            return;
+        }
         if (event.key === 'f' && !fileBlocked && !busy) {
             event.preventDefault();
             onFile(document);
         } else if (event.key === 'a' && !archiveBlocked && !busy) {
             event.preventDefault();
             onArchive(document);
-        } else if (event.key === 'Enter' && href) {
+        } else if (event.key === 'Enter') {
             const link = event.currentTarget.querySelector<HTMLAnchorElement>('a[data-row-link]');
             link?.click();
         }
@@ -137,43 +159,52 @@ export function LibraryDocumentRow({
             </span>
             <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                    {href ? (
-                        <Link
-                            href={href}
-                            data-row-link
-                            data-testid={`library-doc-title-${document.id}`}
-                            className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
-                        >
-                            {document.title}
-                        </Link>
-                    ) : (
-                        <span
-                            data-testid={`library-doc-title-${document.id}`}
-                            className="truncate text-sm font-medium text-text dark:text-text-dark"
-                        >
-                            {document.title}
-                        </span>
-                    )}
+                    <Link
+                        dir="auto"
+                        href={href}
+                        data-row-link
+                        data-testid={`library-doc-title-${document.id}`}
+                        className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
+                    >
+                        {document.title}
+                    </Link>
                     <span className="inline-flex items-center rounded border border-card-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:border-white/9 dark:text-text-muted-dark">
-                        {document.class}
+                        {valueLabel('type', document.class)}
                     </span>
+                    <ReadStateBadge
+                        state={document.readState}
+                        testId={`library-doc-badge-${document.id}`}
+                    />
                 </div>
                 {document.description ? (
-                    <p className="mt-0.5 line-clamp-1 text-xs text-text-muted dark:text-text-muted-dark">
+                    <p
+                        dir="auto"
+                        className="mt-0.5 line-clamp-1 text-xs text-text-muted dark:text-text-muted-dark"
+                    >
                         {document.description}
                     </p>
                 ) : null}
                 <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-text-muted dark:text-text-muted-dark">
                     <span
                         data-testid={`library-doc-folder-${document.id}`}
-                        className="inline-flex items-center gap-1"
+                        className="inline-flex max-w-full items-center gap-1"
                     >
-                        <FolderClosed className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
-                        <span className="max-w-[14rem] truncate">{folder}</span>
+                        <FolderClosed
+                            className="h-3 w-3 shrink-0"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                        />
+                        <span dir="auto" className="max-w-[14rem] truncate">
+                            {folder}
+                        </span>
                     </span>
-                    <span className="inline-flex items-center gap-1">
-                        <Building2 className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
-                        <span className="max-w-[14rem] truncate">
+                    <span className="inline-flex max-w-full items-center gap-1">
+                        <Building2
+                            className="h-3 w-3 shrink-0"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                        />
+                        <span dir="auto" className="max-w-[14rem] truncate">
                             {document.workName ?? t('orgScoped')}
                         </span>
                     </span>
@@ -181,6 +212,28 @@ export function LibraryDocumentRow({
                 </div>
             </div>
             <div className="flex shrink-0 items-center gap-1">
+                {onTogglePin ? (
+                    <button
+                        type="button"
+                        data-testid={`library-doc-pin-${document.id}`}
+                        aria-label={pinLabel}
+                        title={pinLabel}
+                        onClick={() => onTogglePin(document)}
+                        className={cn(
+                            'hidden h-8 w-8 items-center justify-center rounded-md sm:inline-flex',
+                            'hover:bg-surface-secondary hover:text-text dark:hover:bg-white/5 dark:hover:text-text-dark',
+                            isPinned
+                                ? 'text-text dark:text-text-dark'
+                                : 'text-text-muted dark:text-text-muted-dark',
+                        )}
+                    >
+                        <Pin
+                            className={cn('h-4 w-4', isPinned && 'fill-current')}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                        />
+                    </button>
+                ) : null}
                 <button
                     type="button"
                     data-testid={`library-doc-file-${document.id}`}
@@ -214,19 +267,17 @@ export function LibraryDocumentRow({
                         <div
                             role="menu"
                             data-testid={`library-doc-menu-panel-${document.id}`}
-                            className="absolute right-0 top-9 z-20 min-w-[13rem] rounded-md border border-border bg-surface p-1 text-sm shadow-lg dark:border-border-dark dark:bg-surface-dark"
+                            className="absolute end-0 top-9 z-20 min-w-[13rem] rounded-md border border-border bg-surface p-1 text-sm shadow-lg dark:border-border-dark dark:bg-surface-dark"
                         >
-                            {href ? (
-                                <Link
-                                    href={href}
-                                    role="menuitem"
-                                    data-testid={`library-doc-open-${document.id}`}
-                                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-text hover:bg-surface-hover dark:text-text-dark dark:hover:bg-surface-hover-dark"
-                                >
-                                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                                    {t('open')}
-                                </Link>
-                            ) : null}
+                            <Link
+                                href={href}
+                                role="menuitem"
+                                data-testid={`library-doc-open-${document.id}`}
+                                className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-text hover:bg-surface-hover dark:text-text-dark dark:hover:bg-surface-hover-dark"
+                            >
+                                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                {t('open')}
+                            </Link>
                             <RowMenuItem
                                 testId={`library-doc-export-${document.id}`}
                                 icon={<Download className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -237,6 +288,28 @@ export function LibraryDocumentRow({
                                     onExport(document);
                                 }}
                             />
+                            {onMark ? (
+                                <RowMenuItem
+                                    testId={`library-doc-mark-${document.id}`}
+                                    icon={<MarkIcon isRead={isRead} />}
+                                    label={isRead ? t('markUnread') : t('markRead')}
+                                    onClick={() => {
+                                        setMenuOpen(false);
+                                        onMark(document);
+                                    }}
+                                />
+                            ) : null}
+                            {onTogglePin ? (
+                                <RowMenuItem
+                                    testId={`library-doc-menu-pin-${document.id}`}
+                                    icon={<PinIcon isPinned={isPinned} />}
+                                    label={pinLabel}
+                                    onClick={() => {
+                                        setMenuOpen(false);
+                                        onTogglePin(document);
+                                    }}
+                                />
+                            ) : null}
                             <RowMenuItem
                                 testId={`library-doc-archive-${document.id}`}
                                 icon={<Archive className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -256,6 +329,18 @@ export function LibraryDocumentRow({
             </div>
         </div>
     );
+}
+
+/** What the read mark of a document turns into: unread when it is read. */
+export function MarkIcon({ isRead }: { isRead: boolean }) {
+    const Icon = isRead ? Mail : MailOpen;
+    return <Icon className="h-3.5 w-3.5" aria-hidden="true" />;
+}
+
+/** What the pin of a document turns into: off when it is pinned. */
+export function PinIcon({ isPinned }: { isPinned: boolean }) {
+    const Icon = isPinned ? PinOff : Pin;
+    return <Icon className="h-3.5 w-3.5" aria-hidden="true" />;
 }
 
 export function RowMenuItem({
@@ -284,7 +369,7 @@ export function RowMenuItem({
                 if (!disabled) onClick();
             }}
             className={cn(
-                'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-text dark:text-text-dark',
+                'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-start text-text dark:text-text-dark',
                 'hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                 disabled && 'cursor-not-allowed opacity-50',
             )}

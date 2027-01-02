@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { Slot } from 'radix-ui';
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { Link } from '@/i18n/navigation';
@@ -9,6 +10,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'unstyled';
     size?: 'sm' | 'md' | 'lg' | 'icon';
     fullWidth?: boolean;
+    /** Draws the one child, a link for example, as the button itself. */
     asChild?: boolean;
     href?: string;
     loading?: boolean;
@@ -45,11 +47,23 @@ const buttonVariants = {
 
 /** Control heights aligned with the Input (h-8/h-9) and Select (h-8/h-9) primitives. */
 const buttonSizes = {
-    sm: 'h-8 px-3 text-xs',
-    md: 'h-9 px-4 text-sm',
-    lg: 'h-11 px-6 text-base',
+    sm: 'h-8 px-3 text-xs in-data-dialog-footer:min-h-8',
+    md: 'h-9 px-4 text-sm in-data-dialog-footer:min-h-9',
+    lg: 'h-11 px-6 text-base in-data-dialog-footer:min-h-11',
     icon: 'p-2',
 };
+
+/** A label wider than its dialog takes a second line there. A label that fits keeps the button's height. */
+const IN_DIALOG_FOOTER =
+    'in-data-dialog-footer:h-auto in-data-dialog-footer:max-w-full in-data-dialog-footer:py-1 in-data-dialog-footer:whitespace-normal';
+
+/** A link has no `disabled`: it stays visible, and neither a click nor the Tab key reaches it. */
+const NOT_FOLLOWED = 'opacity-50 cursor-not-allowed pointer-events-none';
+
+function stopFollowing(event: React.MouseEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+}
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     (
@@ -78,6 +92,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 dark:focus-visible:ring-white/20',
                       'disabled:opacity-50 disabled:cursor-not-allowed',
                       '[&_svg]:shrink-0',
+                      IN_DIALOG_FOOTER,
                       buttonVariants[variant],
                       buttonSizes[size],
                       fullWidth && 'w-full',
@@ -98,6 +113,24 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                     {spinner}
                     {content}
                 </LinkComponent>
+            );
+        }
+
+        if (asChild) {
+            const isBlocked = disabled || loading;
+            const blockedProps = isBlocked
+                ? { 'aria-disabled': true, tabIndex: -1, onClickCapture: stopFollowing }
+                : {};
+            return (
+                <Slot.Root
+                    ref={ref}
+                    className={cn(classes, isBlocked && NOT_FOLLOWED)}
+                    {...props}
+                    {...blockedProps}
+                >
+                    {spinner}
+                    <Slot.Slottable>{content}</Slot.Slottable>
+                </Slot.Root>
             );
         }
 

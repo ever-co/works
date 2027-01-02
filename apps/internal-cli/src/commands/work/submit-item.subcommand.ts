@@ -1,4 +1,4 @@
-import { SubCommand, CommandRunner } from 'nest-commander';
+import { SubCommand, CommandRunner, Option } from 'nest-commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import inquirer from 'inquirer';
@@ -8,9 +8,13 @@ import { WorkPromptService } from './work-prompt.service';
 import { ConfigCheckService } from './config-check.service';
 import { handleCliError } from './error';
 
+interface SubmitItemOptions {
+    replaceExisting?: boolean;
+}
+
 @SubCommand({
     name: 'submit-item',
-    description: 'Submit an item to a work',
+    description: 'Submit an item to a Work',
 })
 export class SubmitItemSubCommand extends CommandRunner {
     constructor(
@@ -23,7 +27,16 @@ export class SubmitItemSubCommand extends CommandRunner {
         super();
     }
 
-    async run(): Promise<void> {
+    @Option({
+        flags: '--replace-existing',
+        description:
+            'Write over the item that already has this slug, instead of adding a second one; tags, brand and images you leave out stay as they are',
+    })
+    parseReplaceExisting(): boolean {
+        return true;
+    }
+
+    async run(_inputs: string[] = [], options: SubmitItemOptions = {}): Promise<void> {
         try {
             console.log(chalk.cyan.bold('\nSubmit Item to Work\n'));
 
@@ -43,12 +56,13 @@ export class SubmitItemSubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
             // Prompt for item details
-            const itemData = await this.promptItemDetails();
+            const answers = await this.promptItemDetails();
+            const itemData = { ...answers, replace_existing: options.replaceExisting };
 
             // Show confirmation
             console.log(chalk.cyan('\n--- Item Submission Summary ---'));

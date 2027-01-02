@@ -3,6 +3,8 @@ import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { InboxController } from '../inbox.controller';
 import {
+    ArchiveInboxDecisionsDto,
+    InboxDecisionFiltersQueryDto,
     ListInboxDecisionsQueryDto,
     ListInboxQueryDto,
     ReplyInboxItemDto,
@@ -42,16 +44,26 @@ function makeService() {
             counts: { open: 4, blocking: 2, lastRaisedAt: '2026-08-01T00:00:00.000Z' },
         })),
         decisionCounts: jest.fn(async () => ({ open: 4, blocking: 2, lastRaisedAt: null })),
+        previewArchiveAll: jest.fn(async () => ({ total: 2, ids: ['d1', 'd2'] })),
+        archiveDecisions: jest.fn(async () => ({ archived: 1, skipped: 1 })),
     };
 }
 
 describe('InboxController', () => {
     let service: ReturnType<typeof makeService>;
+    let undoAnswers: { undo: jest.Mock };
     let controller: InboxController;
 
     beforeEach(() => {
         service = makeService();
-        controller = new InboxController(service as never);
+        undoAnswers = {
+            undo: jest.fn(async () => ({
+                item: { id: 'i1', status: 'open' },
+                runCancelled: true,
+                alreadyOpen: false,
+            })),
+        };
+        controller = new InboxController(service as never, undoAnswers as never);
     });
 
     it('is mounted under the api/ prefix', () => {
@@ -260,6 +272,7 @@ describe('InboxController', () => {
 
         it('forwards every filter, trimming the search term', async () => {
             await controller.listDecisions(auth, {
+                id: 'd1',
                 status: 'answered',
                 kind: 'approval',
                 agentId: 'a1',
@@ -271,6 +284,7 @@ describe('InboxController', () => {
             });
 
             expect(service.listDecisions).toHaveBeenCalledWith('u1', {
+                id: 'd1',
                 status: 'answered',
                 kind: 'approval',
                 agentId: 'a1',
@@ -343,6 +357,89 @@ describe('InboxController', () => {
             });
             expect(service.delete).toHaveBeenCalledWith('i1', 'u1');
         });
+    });
+
+    describe('archive all decisions', () => {
+        const DECISION_ID = '11111111-1111-4111-8111-111111111111';
+
+        const errorsOf = async (body: unknown) => {
+            const dto = plainToInstance(ArchiveInboxDecisionsDto, body);
+            const errors = await validate(dto);
+            return errors.map((error) => error.property);
+        };
+
+        it('previews with every filter of the queue', async () => {
+            const query = plainToInstance(InboxDecisionFiltersQueryDto, {
+                kind: 'approval',
+                agentId: DECISION_ID,
+                taskId: DECISION_ID,
+                missionId: DECISION_ID,
+                q: '  budget  ',
+            });
+            await expect(validate(query)).resolves.toEqual([]);
+
+            await expect(controller.previewArchiveAll(auth, query)).resolves.toEqual({
+                total: 2,
+                ids: ['d1', 'd2'],
+            });
+            expect(service.previewArchiveAll).toHaveBeenCalledWith('u1', {
+                kind: 'approval',
+                agentId: DECISION_ID,
+                taskId: DECISION_ID,
+                missionId: DECISION_ID,
+                search: 'budget',
+            });
+        });
+
+        it('archives the confirmed ids for the caller', async () => {
+            await expect(controller.archiveAll(auth, { ids: [DECISION_ID] })).resolves.toEqual({
+                archived: 1,
+                skipped: 1,
+            });
+            expect(service.archiveDecisions).toHaveBeenCalledWith('u1', [DECISION_ID]);
+        });
+
+        it('takes between 1 and 200 ids', async () => {
+            await expect(errorsOf({ ids: Array(200).fill(DECISION_ID) })).resolves.toEqual([]);
+            await expect(errorsOf({ ids: Array(201).fill(DECISION_ID) })).resolves.toEqual(['ids']);
+            await expect(errorsOf({ ids: [] })).resolves.toEqual(['ids']);
+            await expect(errorsOf({ ids: ['not-an-id'] })).resolves.toEqual(['ids']);
+            await expect(errorsOf({})).resolves.toEqual(['ids']);
+        });
+
+        it('is for a person: a machine credential is refused before anything is written', async () => {
+            const machine = { userId: 'u1', authMethod: 'api-key' } as AuthenticatedUser;
+            await expect(
+                controller.archiveAll(machine, { ids: [DECISION_ID] }),
+            ).rejects.toMatchObject({ status: 403 });
+            expect(service.archiveDecisions).not.toHaveBeenCalled();
+        });
+
+        it('is declared before the :id routes, which would swallow it', () => {
+            const methods = Object.getOwnPropertyNames(InboxController.prototype);
+            expect(methods.indexOf('previewArchiveAll')).toBeLessThan(methods.indexOf('getOne'));
+            expect(methods.indexOf('archiveAll')).toBeLessThan(methods.indexOf('archive'));
+        });
+    });
+
+    describe('POST /api/inbox/:id/undo', () => {
+        it('takes back the answer of the person in the session', async () => {
+            await expect(controller.undo(auth, 'i1')).resolves.toMatchObject({
+                runCancelled: true,
+            });
+            expect(undoAnswers.undo).toHaveBeenCalledWith('u1', 'i1');
+        });
+
+        it.each([['api-key'], ['assistant-relay']])(
+            'refuses a %s: only the person may withdraw their word',
+            async (authMethod) => {
+                const machine = { userId: 'u1', authMethod } as unknown as AuthenticatedUser;
+                await expect(controller.undo(machine, 'i1')).rejects.toMatchObject({
+                    status: 403,
+                });
+                expect(undoAnswers.undo).not.toHaveBeenCalled();
+            },
+        );
     });
 
     // Works-security lane 3a — answering an approval decides the proposal (the

@@ -13,8 +13,11 @@ import {
     cloudPowerChoice,
     cloudRemoveAvailability,
     createLabelPrice,
+    formatMemory,
     formatSince,
+    hourly,
     initialCloudForm,
+    money,
     sizesForRegion,
     withOptionDefaults,
 } from './cloud.shared';
@@ -186,9 +189,20 @@ describe('cloud.shared (FL-17)', () => {
         ]);
     });
 
+    it('writes a price in the language of the page and keeps the currency of the provider', () => {
+        expect(money(2_400, 'USD', 'en')).toBe('$24');
+        expect(money(284, 'USD', 'en')).toBe('$2.84');
+        expect(money(Number.NaN, 'USD', 'en')).toBe('$0.00');
+        expect(hourly(3.6, 'USD', 'en')).toBe('$0.036');
+        expect(hourly(119, undefined, 'en')).toBe('$1.19');
+        expect(money(284, 'EUR', 'de')).toBe('2,84\u00a0€');
+        expect(hourly(3.6, 'USD', 'de')).toBe('0,036\u00a0$');
+    });
+
     it('puts the price on the Create button and reads a changed price', () => {
-        expect(createLabelPrice(OPTIONS.sizes[1], 'USD')).toBe('$24');
-        expect(createLabelPrice(null)).toBeNull();
+        expect(createLabelPrice(OPTIONS.sizes[1], 'USD', 'en')).toBe('$24');
+        expect(createLabelPrice(OPTIONS.sizes[1], 'USD', 'de')).toBe('24\u00a0$');
+        expect(createLabelPrice(null, 'USD', 'en')).toBeNull();
         expect(
             changedPriceOf({
                 code: 'invalid',
@@ -200,10 +214,10 @@ describe('cloud.shared (FL-17)', () => {
     });
 
     it('formats how long ago', () => {
-        expect(formatSince('2026-10-21T11:48:00.000Z', NOW)).toBe('12 min');
-        expect(formatSince('2026-10-21T08:00:00.000Z', NOW)).toBe('4 h');
-        expect(formatSince('2026-10-18T05:00:00.000Z', NOW)).toBe('3 d 7 h');
-        expect(formatSince(null, NOW)).toBeNull();
+        expect(formatSince('2026-10-21T11:48:00.000Z', 'en', NOW)).toBe('12 min');
+        expect(formatSince('2026-10-21T08:00:00.000Z', 'en', NOW)).toBe('4 h');
+        expect(formatSince('2026-10-18T05:00:00.000Z', 'en', NOW)).toBe('3 d 7 h');
+        expect(formatSince(null, 'en', NOW)).toBeNull();
     });
 });
 
@@ -310,6 +324,12 @@ describe('cloud computers P2 (idle policy and usage)', () => {
         });
         expect(rows.map((entry) => entry.name)).toEqual(['b', 'a', 'new', 'old']);
         expect(cloudUsageRows(null)).toEqual([]);
+    });
+
+    it('writes the memory of a size in the language of the page', () => {
+        expect(formatMemory(512, 'en')).toBe('512 MB');
+        expect(formatMemory(1536, 'en')).toBe('1.5 GB');
+        expect(formatMemory(1536, 'fr')).toBe('1,5 Go');
     });
 
     it('opens an act from a needs-a-look link', () => {

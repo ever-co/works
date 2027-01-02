@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (ns: string) => (key: string, values?: Record<string, unknown>) =>
         values ? `${ns}.${key}(${JSON.stringify(values)})` : `${ns}.${key}`,
 }));

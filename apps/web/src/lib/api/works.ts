@@ -32,12 +32,16 @@ export interface QuickCreateWorkRequest {
     /** EW-617 G8 — funnel correlation UUID minted at wizard mount.
      *  Threaded into telemetry events. */
     readonly correlationId?: string;
+    /** Signed note of the files attached on the home page. */
+    readonly filesNote?: string;
 }
 
 export interface QuickCreateWorkResponse {
     readonly status: 'pending';
     readonly work: { readonly id: string; readonly slug: string; readonly name: string };
     readonly generation: { readonly historyId: string; readonly message: string };
+    /** Only when the request had a `filesNote`; `left` names the files that were not added. */
+    readonly files?: { readonly added: number; readonly left: readonly string[] };
 }
 
 export const worksAPI = {

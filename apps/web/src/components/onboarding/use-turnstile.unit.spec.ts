@@ -60,6 +60,35 @@ describe('useTurnstile: one token per question', () => {
         expect(remove).toHaveBeenCalledWith('widget');
     });
 
+    it('answers nobody who asks for a token alone when the page is left, so nothing is sent', async () => {
+        render.mockReturnValue('widget');
+        const { result, unmount } = renderHook(useTurnstileInBox);
+        const send = vi.fn();
+        void result.current.getToken().then(send);
+        await waitFor(() => expect(render).toHaveBeenCalled());
+
+        unmount();
+        await act(async () => {});
+
+        expect(remove).toHaveBeenCalledWith('widget');
+        expect(send).not.toHaveBeenCalled();
+    });
+
+    it('answers only the newest of two questions for a token alone', async () => {
+        render.mockReturnValue('widget');
+        const { result } = renderHook(useTurnstileInBox);
+        const sendFirst = vi.fn();
+        void result.current.getToken().then(sendFirst);
+        await waitFor(() => expect(render).toHaveBeenCalledTimes(1));
+        const second = result.current.getToken();
+        await waitFor(() => expect(render).toHaveBeenCalledTimes(2));
+
+        act(() => render.mock.calls[1][1].callback('token-2'));
+
+        await expect(second).resolves.toBe('token-2');
+        expect(sendFirst).not.toHaveBeenCalled();
+    });
+
     it('says that the script is blocked, and getToken stays an empty string then', async () => {
         delete window.turnstile;
         const { result } = renderHook(useTurnstileInBox);

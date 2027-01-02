@@ -12,6 +12,7 @@ import { MemoryFactSearchService } from './memory-fact-search.service';
 import { MemoryFactVectorIndexService } from './memory-fact-vector-index.service';
 import { MemoryFactEmbedService } from './memory-fact-embed.service';
 import { MemoryFactSweepService } from './memory-fact-sweep.service';
+import { MemoryFactRecallService } from './memory-fact-recall.service';
 
 /**
  * AW-07 — Memory facts: the atomic tier of Memory.
@@ -47,6 +48,7 @@ import { MemoryFactSweepService } from './memory-fact-sweep.service';
         MemoryFactSearchService,
         MemoryFactEmbedService,
         MemoryFactSweepService,
+        MemoryFactRecallService,
         MemoryFactService,
     ],
     exports: [
@@ -55,6 +57,7 @@ import { MemoryFactSweepService } from './memory-fact-sweep.service';
         MemoryFactSearchService,
         MemoryFactEmbedService,
         MemoryFactSweepService,
+        MemoryFactRecallService,
     ],
 })
 export class MemoryFactsModule {}

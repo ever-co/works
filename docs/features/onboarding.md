@@ -71,7 +71,8 @@ hop from the marketing site into the guest session.
 
 The wizard opens by itself the first time you reach the dashboard with no
 Works yet, and stays out of your way afterwards: once you complete it — or
-close it — it does not reopen on its own.
+close it — it does not reopen on its own. When your Works cannot be
+counted at that moment, it stays closed too.
 
 It is a dialog with a **stepper down the left-hand side**. The stepper is
 not just a progress bar: every entry is clickable, so you can jump
@@ -94,13 +95,13 @@ Three things are worth knowing before you start:
   change any choice later from Settings. See
   [The Settings Map](./settings-map.md) for where each one lives.
 
-If you close the wizard before finishing, a **Setup** badge appears in the
+If you close the wizard before finishing, an **Onboarding** badge (for example _Onboarding 3/11_) appears in the
 dashboard header showing which step you are on, so you can pick it up
 again. Dismissing that badge does not mark setup as complete.
 
-### The ten steps
+### The eleven steps {#the-ten-steps}
 
-With the Ever Works defaults kept, the wizard is ten steps:
+With the Ever Works defaults kept, the wizard is eleven steps:
 
 | #   | Step                       | What you choose                                                              |
 | --- | -------------------------- | ---------------------------------------------------------------------------- |
@@ -111,9 +112,10 @@ With the Ever Works defaults kept, the wizard is ten steps:
 | 5   | **Your deployment**        | Where your Works get deployed.                                               |
 | 6   | **Where it runs**          | Whether Ever Works itself runs hosted, on your machine, or on your machines. |
 | 7   | **What do you do**         | Your roles and team size — used to suggest starting points.                  |
-| 8   | **Communication**          | The chat workspace your team lives in.                                       |
-| 9   | **Plugins & Integrations** | Optional power-user integrations.                                            |
-| 10  | **Create your first Work** | The prompt, and the button that generates it.                                |
+| 8   | **Your agents**            | A starting team of Agents built from your roles and team size.               |
+| 9   | **Communication**          | The chat workspace your team lives in.                                       |
+| 10  | **Plugins & Integrations** | Optional power-user integrations.                                            |
+| 11  | **Create your first Work** | The prompt, and the button that generates it.                                |
 
 Picking a bring-your-own option adds a configuration step immediately
 after the choice it belongs to, so the wizard gets **longer** as you move
@@ -250,20 +252,36 @@ those roles. You can create one at a time with **Create agent**, or take
 the lot with **Set up my starter agents**. Both are optional, and the
 block hides itself if the suggestions cannot be loaded.
 
-### Step 8 — Communication
+### Step 8 — Your agents
 
-Connect the chat workspace your team lives in, so you can talk to the
-platform without leaving the conversation.
+A starting team of [Agents](./agents.md), proposed from the roles and team size you gave on the step before: a coordinator to hand open-ended work to, plus one Agent per lane. You can rename any of them, **Remove** the ones you do not need and **Add a lane**, up to 8 Agents at once. Each one asks you before it sends, spends or publishes anything. **Create my agents** sets them up; **Skip for now** creates nothing. If the proposal cannot be loaded, the step says so and you can set up Agents later from **Agents**.
+
+### Step 9 — Communication {#step-8--communication}
+
+Connect the chat workspace your team lives in, so you can follow the
+platform, and in Slack also talk to it, without leaving the conversation.
 
 - **Slack** — expand the card to enter the connector's settings and enable
-  it in place, without leaving the wizard. A link to the full plugin
-  settings page is offered as well.
-- **Discord** — shown with a **Coming soon** chip.
+  it in place, without leaving the wizard. Once it is enabled, the card asks
+  Slack whether it accepts the token, and again after each save: it says
+  **Connected to** and the name of the workspace, or what is still missing.
+  A token of the installation counts too. When Slack can't be asked, the card
+  says so and you can go on. A link to the full plugin settings page opens in
+  a new tab.
+- **Discord** — expand the card, paste the webhook URL of a channel
+  (in Discord: the settings of the channel → **Integrations** →
+  **Webhooks**) and press **Connect and send a test message**. The channel
+  is saved as a [notification channel](./notifications.md#the-five-providers)
+  once the test message has arrived; an address Discord refuses is not kept.
+  It only posts: Ever Works does not read the channel or answer there.
+  Nothing but the test message is posted until you choose which events go to
+  it in **Settings → Notifications**.
 
-If your installation ships without the Slack connector, the card links out
-to **Settings → Plugins** instead of connecting inline.
+If your installation ships without the Slack connector, its card links out
+to **Settings → Plugins** in a new tab instead of connecting inline. Without the
+`discord-channel` plugin, the Discord card says so and offers no button.
 
-### Step 9 — Plugins & Integrations
+### Step 10 — Plugins & Integrations {#step-9--plugins--integrations}
 
 A short catalogue of power-user integrations, presented for discovery
 rather than configuration — the step's own copy says most people skip it.
@@ -280,14 +298,18 @@ The list is built from the plugins your installation has, minus anything
 already used by an earlier step, so it can be shorter — or empty, in which
 case the step says there are no additional integrations available.
 
-### Step 10 — Create your first Work
+### Step 11 — Create your first Work {#step-10--create-your-first-work}
 
 The last step. If you arrived with a prompt — typed on the marketing site,
 or carried in from earlier — the step reads _Ready to generate_ and shows
 the prompt in an editable box with a **Generate now** button that creates
 the Work and starts generation in one click, using the choices you just
-made. Without a prompt it reads _Create your first Work_ and links into the
-full [Create a Work](./creating-a-work.md) form instead.
+made. Without a prompt it reads _Create your first Work_ and links to the
+[+ New page](./new-page.md) instead.
+
+Once a generation starts, the step follows it live and offers to open the Work when it is ready.
+
+A visitor who presses Start on the Ever Works home page with a prompt does not land on step 1. A short **Quick start** opens instead, with three stages (**Your idea**, **Generate**, **Open your Work**), the default AI, Git storage and hosting it will use, and the Work type picked there. The generation starts by itself. Until it does, **Customize setup instead** opens the full wizard with the prompt kept.
 
 Below the primary action sits the follow-on guidance chosen by
 [step 6](#step-6--where-it-runs), when there is any. The footer's
@@ -305,7 +327,9 @@ the plugin categories in Settings:
 | Your DB Storage        | **Settings → Database**                |
 | Your deployment        | **Settings → Deployment**              |
 | Where it runs          | **Settings → Fleet** / **Job Runtime** |
-| Communication          | **Settings → Plugins**                 |
+| Your agents            | **Agents** (`/agents`)                 |
+| Communication: Slack   | **Settings → Plugins**                 |
+| Communication: Discord | **Settings → Channels**                |
 | Plugins & Integrations | **Settings → Plugins**                 |
 
 See [The Settings Map](./settings-map.md) for the full layout.
@@ -325,6 +349,33 @@ See [The Settings Map](./settings-map.md) for the full layout.
 - **Plugins** — only plugins flagged `uiHints.includeInOnboarding` appear,
   ordered by `onboardingPriority`, minus the ids already claimed by the
   AI / storage / database / deployment / communication steps.
+- **Roster**: `GET /api/onboarding/roster/blueprints` proposes the starting team for the Your agents step, and `POST /api/onboarding/roster/provision` creates it.
+
+## First-hour checklist data
+
+The **Get set up** card on the [Dashboard](./dashboard.md#get-set-up) shows this data.
+`GET /api/onboarding/checklist` answers how far a new person got after the wizard. It holds five
+milestones per person and per workspace, each `pending`, `done` or `skipped`:
+
+| Milestone         | Done when                                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `connectProvider` | The AI provider your Agents would use answered a live check in the last 24 hours                      |
+| `meetAgents`      | **Create my agents** set up your team, and you read its introduction                                  |
+| `shipTask`        | One of your Tasks is done, or an Agent completed a run on it                                          |
+| `resolveDecision` | You approved or rejected a request, resolved an escalation, or answered an Agent's question, yourself |
+| `scheduleJob`     | At least one schedule of yours is on                                                                  |
+
+- **You cannot mark a milestone done**, and neither can a client of the API: only the facts above
+  can. A done one stays done.
+- `POST /api/onboarding/checklist/skip` and `/unskip` with `{ "milestone": "shipTask" }` take a
+  milestone out of the count and back in.
+- `POST /api/onboarding/checklist/hide`, `/dismiss` and `/show` put the checklist away and bring it
+  back. A completed one is put away by itself after seven days.
+- An answer is served again for up to 60 seconds. Any of the calls above checks again right away.
+- A milestone with `"unknown": true` could not be checked this time. It stays pending, and the rest
+  of the answer is still correct.
+- The provider check is a real, very short call to the provider. It stops once it has worked. After
+  a failed one it runs again when you change a plugin, or ten minutes later.
 
 ## Related pages
 

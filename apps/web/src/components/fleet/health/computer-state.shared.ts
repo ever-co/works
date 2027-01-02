@@ -5,6 +5,7 @@ import {
     type ComputerStateResolution,
     type FleetNodeView,
 } from '@ever-works/contracts';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Computer health (FL-03) — pure presentation of a computer's STATE: which
@@ -102,16 +103,16 @@ const MIB = 1024 ** 2;
  * its own floor in. Null for an unknown figure so the caller renders "—",
  * never "0 B" (which would read as a full disk).
  */
-export function formatBinaryBytes(bytes: number | null | undefined): string | null {
+export function formatBinaryBytes(bytes: number | null | undefined, locale: string): string | null {
     if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes < 0) return null;
-    if (bytes >= 10 * GIB) return `${Math.round(bytes / GIB)} GiB`;
-    if (bytes >= GIB) return `${(bytes / GIB).toFixed(1).replace(/\.0$/, '')} GiB`;
-    return `${Math.round(bytes / MIB)} MiB`;
+    if (bytes >= 10 * GIB) return sizeText(Math.round(bytes / GIB), 'GiB', locale);
+    if (bytes >= GIB) return sizeText(Number((bytes / GIB).toFixed(1)), 'GiB', locale);
+    return sizeText(Math.round(bytes / MIB), 'MiB', locale);
 }
 
 /** {@link formatBinaryBytes} for a MiB figure (what the snapshot carries). */
-export function formatMiB(mib: number | null | undefined): string | null {
-    return typeof mib === 'number' ? formatBinaryBytes(mib * MIB) : null;
+export function formatMiB(mib: number | null | undefined, locale: string): string | null {
+    return typeof mib === 'number' ? formatBinaryBytes(mib * MIB, locale) : null;
 }
 
 /** Uptime as a key under `fleet.health.duration` and its values; null for an unknown figure. */
@@ -131,7 +132,11 @@ export function uptimeCopy(
  * A reset or check-in instant in the VIEWER's zone (FR-11), and the same
  * instant in UTC for the tooltip. Null for an unparseable instant.
  */
-export function formatInstant(iso: string, locale: string): { local: string; utc: string } | null {
+export function formatInstant(
+    iso: string,
+    locale: string,
+    timeZone?: string,
+): { local: string; utc: string } | null {
     const date = new Date(iso);
     if (!Number.isFinite(date.getTime())) return null;
     const options: Intl.DateTimeFormatOptions = {
@@ -140,7 +145,7 @@ export function formatInstant(iso: string, locale: string): { local: string; utc
         minute: '2-digit',
     };
     return {
-        local: new Intl.DateTimeFormat(locale, options).format(date),
+        local: new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(date),
         utc: new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(date),
     };
 }
@@ -160,7 +165,10 @@ export interface ComputerStateCopy {
 }
 
 /** The copy for one resolved state. */
-export function computerStateCopy(resolution: ComputerStateResolution): ComputerStateCopy {
+export function computerStateCopy(
+    resolution: ComputerStateResolution,
+    locale: string,
+): ComputerStateCopy {
     const { state, params, action } = resolution;
     const values: Record<string, string | number> = {};
     let sentenceKey: ComputerStateSentenceKey = stateKey(state);
@@ -184,11 +192,11 @@ export function computerStateCopy(resolution: ComputerStateResolution): Computer
                 sentenceKey = THROTTLE_SENTENCE[params.dimension];
                 values.value =
                     params.dimension === 'disk'
-                        ? (formatBinaryBytes(params.value) ?? '')
+                        ? (formatBinaryBytes(params.value, locale) ?? '')
                         : params.value;
                 values.limit =
                     params.dimension === 'disk'
-                        ? (formatBinaryBytes(params.limit) ?? '')
+                        ? (formatBinaryBytes(params.limit, locale) ?? '')
                         : params.limit;
             } else if (params.reason) {
                 values.reason = params.reason;
@@ -230,7 +238,8 @@ export function preferredStateResolution(
 /** Resolve and present in one call — what a card or header needs. */
 export function computerStateCopyFor(
     node: FleetNodeView,
+    locale: string,
     options: { now?: number; canWake?: boolean } = {},
 ): ComputerStateCopy {
-    return computerStateCopy(resolveComputerState(node, options));
+    return computerStateCopy(resolveComputerState(node, options), locale);
 }

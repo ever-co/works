@@ -21,6 +21,15 @@ describe('PostgresDbPlugin', () => {
 		expect(p.isAvailable()).toBe(true);
 	});
 
+	it('labels the database choices the way the description names them', () => {
+		const mode = new PostgresDbPlugin().settingsSchema.properties?.mode;
+		expect(mode?.enum).toEqual(['ever-works-db', 'custom']);
+		expect(mode?.oneOf).toEqual([
+			{ const: 'ever-works-db', title: 'Ever Works DB' },
+			{ const: 'custom', title: 'Custom' }
+		]);
+	});
+
 	it('rejects a non-postgres connection string without connecting', async () => {
 		const p = new PostgresDbPlugin();
 		const r = await p.testDatabaseConnection('mysql://u:pw@h/db');

@@ -126,7 +126,11 @@ interface DialogFooterProps {
 }
 
 export function DialogFooter({ children, className }: DialogFooterProps) {
-    return <div className={cn('flex justify-end gap-3 mt-6', className)}>{children}</div>;
+    return (
+        <div data-dialog-footer className={cn('flex flex-wrap justify-end gap-3 mt-6', className)}>
+            {children}
+        </div>
+    );
 }
 
 interface DialogCloseProps {
@@ -139,7 +143,7 @@ export function DialogClose({ onClose }: DialogCloseProps) {
         <button
             onClick={onClose}
             className={cn(
-                'absolute right-4 top-4',
+                'absolute end-4 top-4',
                 'rounded-sm opacity-70 ring-offset-background transition-opacity',
                 'hover:opacity-100',
                 'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',

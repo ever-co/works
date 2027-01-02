@@ -28,7 +28,7 @@ export default async function FleetComputerNotFound() {
                 href={ROUTES.DASHBOARD_FLEET}
                 className="inline-flex items-center gap-1 text-sm font-medium text-info hover:underline"
             >
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                 {t('back')}
             </Link>
         </div>

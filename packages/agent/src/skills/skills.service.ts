@@ -14,6 +14,7 @@ import { Repository } from 'typeorm';
 import {
     deriveSkillCardState,
     normalizeSkillTags,
+    SKILL_REVIEW_STATE_PROPOSED,
     type SkillCardState,
 } from '@ever-works/contracts';
 import type { Skill, SkillFrontmatter, SkillOwnerType } from '../entities/skill.entity';
@@ -28,8 +29,14 @@ import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
 import { assertNoInjectionTokens } from '../utils/content-policy';
-import { slugifyText } from '../utils/text.utils';
+import { isUniqueConstraintError } from '../utils/db-error.utils';
+import { findFreeSlug } from '../utils/free-slug';
+import { hasLetterOrDigit, slugifyOrHash, slugifyText } from '../utils/text.utils';
+import { newDraftMark } from './skill-capture-mark';
+import type { SkillDraft } from './skill-capture-draft';
+import { hashCatalogContent } from './catalog-update';
 import { normalizeInvocationSlug } from './skill-invocation';
+import { skillBadRequest, skillConflict } from './skill-refusals';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
@@ -52,6 +59,19 @@ export interface CreateSkillInput {
     version?: string;
     /** Optional slash command (`plan` or `/plan`); unique per user. */
     invocationSlug?: string | null;
+    /** Restored from an export where no person had accepted it yet: no run reads it before that. */
+    awaitsReview?: boolean;
+}
+
+/** The empty Skill a finished run is written into. */
+export interface CreateRunDraftInput {
+    ownerType: SkillOwnerType;
+    ownerId: string;
+    runId: string;
+    /** What the person typed, else what the Skill is called until it is written. */
+    title: string;
+    /** The person typed the title, so the Skill takes its slug from it at once. */
+    titleIsTyped: boolean;
 }
 
 export interface UpdateSkillInput {
@@ -80,6 +100,13 @@ export interface InstallFromCatalogInput {
     };
 }
 
+export interface UpdateFromCatalogInput {
+    /** The newer catalog entry, from `SkillsFacadeService.getEntry`. */
+    entry: InstallFromCatalogInput['entry'];
+    /** `contentHash` of the text the person saw when they confirmed: a later edit refuses the update. */
+    seenContentHash?: string;
+}
+
 export interface CreateBindingInput {
     skillId: string;
     targetType: SkillBindingTargetType;
@@ -87,9 +114,49 @@ export interface CreateBindingInput {
     priority?: number;
     injectIntoAgent?: boolean;
     injectIntoGenerator?: boolean;
+    /** For a caller outside a request. Within one, the row belongs to the workspace of the request. */
+    workspace?: { tenantId: string | null; organizationId: string | null };
+}
+
+/** What a run takes a bound Skill for. A value that is left out stays as it is. */
+export interface UpdateBindingInput {
+    priority?: number;
+    injectIntoAgent?: boolean;
+    injectIntoGenerator?: boolean;
+}
+
+export interface TargetSkillBindings {
+    /** The Skills attached to the target itself. */
+    attached: SkillBinding[];
+    /** The Skills attached to the whole account, which reach every target. */
+    inherited: SkillBinding[];
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
+
+/** What the slug starts with when the title has no Latin letter or digit. */
+const SKILL_SLUG_PREFIX = 'skill';
+
+/** The account itself has no id in a binding. */
+function bindingTargetId(input: CreateBindingInput): string | null {
+    if (input.targetType === 'tenant') return null;
+    return input.targetId ?? null;
+}
+
+function alreadyAttached(): ConflictException {
+    return skillConflict('skill_already_attached', 'This Skill is attached there already.');
+}
+
+/** The slug a new Skill takes: the one it asks for, else the one its title gives. */
+function skillSlugOf(input: { slug?: string; title: string }): string {
+    if (input.slug !== undefined && input.slug !== null) {
+        return input.slug;
+    }
+    if (hasLetterOrDigit(input.title)) {
+        return slugifyOrHash(input.title, SKILL_SLUG_PREFIX);
+    }
+    return slugifyText(input.title);
+}
 
 /** Skills shelf — the result of the on/off switch. */
 export interface SkillSwitchResult {
@@ -154,9 +221,59 @@ export class SkillsService {
         return skill;
     }
 
+    /**
+     * Whether creating this Skill on the account would be refused because the account already
+     * has a Skill with the slug it takes, which an account import counts as skipped. The preview
+     * of an account import counts these.
+     */
+    async isAccountSlugTaken(
+        userId: string,
+        input: { slug?: string; title: string },
+    ): Promise<boolean> {
+        const wantedSlug = skillSlugOf(input);
+        if (!wantedSlug) {
+            return false;
+        }
+        const slug = await this.findFreeSlugFor(input, wantedSlug, 'tenant', userId);
+        return slug === null;
+    }
+
+    /** The slug the Skill can take there, or `null` when it is taken. One that was asked for stays. */
+    private async findFreeSlugFor(
+        input: { slug?: string; title: string },
+        slug: string,
+        ownerType: SkillOwnerType,
+        ownerId: string,
+    ): Promise<string | null> {
+        const findHolder = async (candidate: string) => {
+            const holder = await this.skills.findByOwnerSlug(ownerType, ownerId, candidate);
+            return holder && { id: holder.id, name: holder.title };
+        };
+        const isAskedFor = input.slug !== undefined && input.slug !== null;
+        if (isAskedFor) {
+            const holder = await findHolder(slug);
+            return holder ? null : slug;
+        }
+        return findFreeSlug({
+            name: input.title,
+            slug,
+            prefix: SKILL_SLUG_PREFIX,
+            findEntries: async () => {
+                const skills = await this.skills.findTitlesOfOwner(ownerType, ownerId);
+                return skills.map(({ id, title }) => ({ id, name: title }));
+            },
+            findHolder,
+        });
+    }
+
+    /** The slug a Skill created on the account from this input takes. */
+    accountSlugOf(input: { slug?: string; title: string }): string {
+        return skillSlugOf(input);
+    }
+
     async create(userId: string, input: CreateSkillInput): Promise<Skill> {
-        const slug = input.slug ?? slugifyText(input.title);
-        if (!slug) {
+        const wantedSlug = skillSlugOf(input);
+        if (!wantedSlug) {
             throw new BadRequestException(
                 'Skill title must contain at least one alphanumeric character.',
             );
@@ -164,10 +281,11 @@ export class SkillsService {
         assertBody(input.instructionsMd, 'instructionsMd');
         await this.assertOwnedScope(userId, input.ownerType, input.ownerId);
 
-        const conflict = await this.skills.findByOwnerSlug(input.ownerType, input.ownerId, slug);
-        if (conflict) {
-            throw new ConflictException(
-                `A Skill with slug "${slug}" already exists at ${input.ownerType}:${input.ownerId}.`,
+        const slug = await this.findFreeSlugFor(input, wantedSlug, input.ownerType, input.ownerId);
+        if (slug === null) {
+            throw skillConflict(
+                'skill_slug_taken',
+                `A Skill with slug "${wantedSlug}" already exists at ${input.ownerType}:${input.ownerId}.`,
             );
         }
 
@@ -181,7 +299,7 @@ export class SkillsService {
             name: slug,
             description: input.description,
         };
-        const created = await this.skills.create({
+        const row: Partial<Skill> = {
             userId,
             ownerType: input.ownerType,
             ownerId: input.ownerId,
@@ -193,7 +311,9 @@ export class SkillsService {
             contentHash: hashBody(input.instructionsMd),
             version: input.version ?? '1.0.0',
             invocationSlug,
-        });
+        };
+        if (input.awaitsReview) row.reviewState = SKILL_REVIEW_STATE_PROPOSED;
+        const created = await this.skills.create(row);
         await this.afterSkillWrite(created);
         return created;
     }
@@ -222,6 +342,138 @@ export class SkillsService {
         if (!refreshed) throw new NotFoundException(`Skill ${id} vanished after update.`);
         await this.afterSkillWrite(refreshed);
         return refreshed;
+    }
+
+    // ── Skills drafted from a run ─────────────────────────────────
+
+    /**
+     * An empty Skill for the text of a run, waiting for a review. No run reads
+     * it before a person accepts it.
+     */
+    async createRunDraft(userId: string, input: CreateRunDraftInput): Promise<Skill> {
+        await this.assertOwnedScope(userId, input.ownerType, input.ownerId);
+        const slug = await this.runDraftSlug(input);
+        return this.skills.create({
+            userId,
+            ownerType: input.ownerType,
+            ownerId: input.ownerId,
+            slug,
+            title: input.title,
+            description: '',
+            instructionsMd: '',
+            frontmatter: { name: slug, description: '' },
+            contentHash: newDraftMark('waiting'),
+            version: '1.0.0',
+            reviewState: SKILL_REVIEW_STATE_PROPOSED,
+            capturedFromRunId: input.runId,
+        });
+    }
+
+    /**
+     * Take over a draft nobody writes any more, under the title and the owner
+     * the person asks for now. Returns `null` when somebody else took it over
+     * or deleted it in the meantime.
+     */
+    async restartRunDraft(
+        userId: string,
+        stranded: Skill,
+        input: CreateRunDraftInput,
+    ): Promise<Skill | null> {
+        await this.assertOwnedScope(userId, input.ownerType, input.ownerId);
+        const slug = await this.restartedDraftSlug(stranded, input);
+        const asked = {
+            ownerType: input.ownerType,
+            ownerId: input.ownerId,
+            slug,
+            title: input.title,
+            frontmatter: { name: slug, description: '' },
+            contentHash: newDraftMark('waiting'),
+        };
+        const isTaken = await this.skills.updateUnwrittenDraft(
+            stranded.id,
+            userId,
+            stranded.contentHash,
+            asked,
+        );
+        if (!isTaken) return null;
+        return { ...stranded, ...asked };
+    }
+
+    /**
+     * Write the text of a run into its empty Skill. Returns `null` when the
+     * Skill was deleted, taken over or written by a person since `mark` was
+     * read: their version stays.
+     */
+    async fillRunDraft(
+        userId: string,
+        id: string,
+        mark: string,
+        draft: SkillDraft,
+    ): Promise<Skill | null> {
+        assertBody(draft.body, 'instructionsMd');
+        const empty = await this.skills.findByIdAndUser(id, userId);
+        if (!empty) return null;
+        const slug = await this.writtenDraftSlug(empty, draft.title);
+        const typedDescription = empty.description;
+        const description = typedDescription || draft.description;
+        const written = await this.skills.updateUnwrittenDraft(id, userId, mark, {
+            slug,
+            title: draft.title,
+            description,
+            instructionsMd: draft.body,
+            frontmatter: { name: slug, description, tags: draft.tags },
+            contentHash: hashBody(draft.body),
+        });
+        if (!written) return null;
+        const skill = await this.skills.findByIdAndUser(id, userId);
+        if (!skill) return null;
+        await this.afterSkillWrite(skill);
+        return skill;
+    }
+
+    /** A person read the draft: from now on every run it is attached to reads it. */
+    async acceptRunDraft(userId: string, skill: Skill): Promise<Skill> {
+        await this.skills.updateByIdAndUser(skill.id, userId, { reviewState: null });
+        await this.logActivity({
+            userId,
+            skillId: skill.id,
+            actionType: ActivityActionType.SKILL_ENABLED,
+        });
+        await this.refreshReadiness(userId, skill.id);
+        return this.getOne(userId, skill.id);
+    }
+
+    private async runDraftSlug(input: CreateRunDraftInput): Promise<string> {
+        const ownSlug = `run-${input.runId.slice(0, 8)}`;
+        if (!input.titleIsTyped) return ownSlug;
+        return this.titleSlugOr(ownSlug, input.title, input.ownerType, input.ownerId);
+    }
+
+    /** Asked for the same again, the draft keeps its slug: only the draft itself has it. */
+    private async restartedDraftSlug(stranded: Skill, input: CreateRunDraftInput): Promise<string> {
+        const hasSameOwner =
+            stranded.ownerType === input.ownerType && stranded.ownerId === input.ownerId;
+        const isSameRequest = hasSameOwner && stranded.title === input.title;
+        if (isSameRequest) return stranded.slug;
+        return this.runDraftSlug(input);
+    }
+
+    private async writtenDraftSlug(empty: Skill, title: string): Promise<string> {
+        if (empty.title === title) return empty.slug;
+        return this.titleSlugOr(empty.slug, title, empty.ownerType, empty.ownerId);
+    }
+
+    /** The slug the title gives, or `fallback` when another Skill there has it. */
+    private async titleSlugOr(
+        fallback: string,
+        title: string,
+        ownerType: SkillOwnerType,
+        ownerId: string,
+    ): Promise<string> {
+        const wantedSlug = skillSlugOf({ title });
+        if (!wantedSlug) return fallback;
+        const slug = await this.findFreeSlugFor({ title }, wantedSlug, ownerType, ownerId);
+        return slug ?? fallback;
     }
 
     async remove(userId: string, id: string): Promise<{ deleted: true }> {
@@ -256,6 +508,7 @@ export class SkillsService {
             contentHash: hashBody(input.entry.body),
             sourceCatalogSlug: input.entry.slug,
             sourceCatalogVersion: input.entry.version,
+            sourceContentHash: hashCatalogContent(input.entry),
             sourcePath: input.catalogProviderId,
             version: input.entry.version,
         });
@@ -269,6 +522,48 @@ export class SkillsService {
         return created;
     }
 
+    /**
+     * Replaces what the catalog wrote in an installed Skill by its newer version. What the person
+     * attached it to, its command, its files and its switch stay.
+     */
+    async updateFromCatalog(
+        userId: string,
+        id: string,
+        input: UpdateFromCatalogInput,
+    ): Promise<Skill> {
+        const { entry, seenContentHash } = input;
+        assertBody(entry.body, 'catalog body');
+        const skill = await this.getOne(userId, id);
+        const isEditedMeanwhile =
+            seenContentHash !== undefined && seenContentHash !== skill.contentHash;
+        if (isEditedMeanwhile) {
+            throw skillConflict(
+                'skill_changed_meanwhile',
+                'This Skill was changed in the meantime. Reload the page, then update it.',
+            );
+        }
+        await this.skills.updateByIdAndUser(id, userId, {
+            title: entry.title,
+            description: entry.description,
+            frontmatter: entry.frontmatter,
+            instructionsMd: entry.body,
+            contentHash: hashBody(entry.body),
+            version: entry.version,
+            sourceCatalogVersion: entry.version,
+            sourceContentHash: hashCatalogContent(entry),
+        });
+        const updated = await this.getOne(userId, id);
+        await this.logActivity({
+            userId,
+            skillId: id,
+            actionType: ActivityActionType.SKILL_UPDATED,
+            summary: `Updated the skill “${updated.title}” to version ${entry.version}`,
+            details: { skillName: updated.title, version: entry.version },
+        });
+        await this.afterSkillWrite(updated);
+        return updated;
+    }
+
     // ── Bindings CRUD ─────────────────────────────────────────────
 
     async listBindings(userId: string, skillId: string): Promise<SkillBinding[]> {
@@ -276,6 +571,27 @@ export class SkillsService {
         // Security: forward userId so the repository scopes the lookup to the
         // owner in the WHERE clause (defense-in-depth vs. cross-user IDOR).
         return this.bindings.findBySkillId(skillId, userId);
+    }
+
+    /** The Skills the caller attached to one target, or 404 when the target is not theirs. */
+    async listTargetBindings(
+        userId: string,
+        targetType: SkillBindingTargetType,
+        targetId?: string,
+    ): Promise<TargetSkillBindings> {
+        if (targetType === 'tenant') {
+            const attached = await this.bindings.findByTargetAndUser(userId, 'tenant', null);
+            return { attached, inherited: [] };
+        }
+        if (!targetId) {
+            throw new BadRequestException(`targetId is required when targetType=${targetType}.`);
+        }
+        await this.assertOwnedScope(userId, targetType, targetId);
+        const [attached, inherited] = await Promise.all([
+            this.bindings.findByTargetAndUser(userId, targetType, targetId),
+            this.bindings.findByTargetAndUser(userId, 'tenant', null),
+        ]);
+        return { attached, inherited };
     }
 
     async createBinding(userId: string, input: CreateBindingInput): Promise<SkillBinding> {
@@ -286,14 +602,21 @@ export class SkillsService {
             );
         }
         await this.assertOwnedScope(userId, input.targetType, input.targetId ?? userId);
-        const binding = await this.bindings.create({
+        const targetId = bindingTargetId(input);
+        const existing = await this.bindings.findBySkillId(input.skillId, userId);
+        const isAttached = existing.some(
+            (row) => row.targetType === input.targetType && (row.targetId ?? null) === targetId,
+        );
+        if (isAttached) throw alreadyAttached();
+        const binding = await this.insertBinding({
             skillId: input.skillId,
             targetType: input.targetType,
-            targetId: input.targetType === 'tenant' ? null : input.targetId,
+            targetId,
             userId,
             priority: input.priority ?? 100,
             injectIntoAgent: input.injectIntoAgent ?? true,
             injectIntoGenerator: input.injectIntoGenerator ?? false,
+            ...input.workspace,
         });
 
         await this.logActivity({
@@ -303,6 +626,35 @@ export class SkillsService {
         });
         await this.refreshReadiness(userId, input.skillId);
         return binding;
+    }
+
+    /** Two clicks at once both pass the look before; the unique index then stops the second one. */
+    private async insertBinding(row: Partial<SkillBinding>): Promise<SkillBinding> {
+        try {
+            return await this.bindings.create(row);
+        } catch (error) {
+            if (isUniqueConstraintError(error)) throw alreadyAttached();
+            throw error;
+        }
+    }
+
+    async updateBinding(
+        userId: string,
+        bindingId: string,
+        input: UpdateBindingInput,
+    ): Promise<SkillBinding> {
+        const binding = await this.bindings.findByIdAndUser(bindingId, userId);
+        if (!binding) throw new NotFoundException(`Skill binding ${bindingId} not found.`);
+        const patch: UpdateBindingInput = {};
+        if (input.priority !== undefined) patch.priority = input.priority;
+        if (input.injectIntoAgent !== undefined) patch.injectIntoAgent = input.injectIntoAgent;
+        if (input.injectIntoGenerator !== undefined) {
+            patch.injectIntoGenerator = input.injectIntoGenerator;
+        }
+        if (Object.keys(patch).length === 0) return binding;
+        await this.bindings.updateByIdAndUser(bindingId, userId, patch);
+        await this.refreshReadiness(userId, binding.skillId);
+        return Object.assign(binding, patch);
     }
 
     async removeBinding(userId: string, bindingId: string): Promise<{ deleted: true }> {
@@ -460,13 +812,15 @@ export class SkillsService {
         if (raw === undefined || raw === null || raw.trim() === '') return null;
         const normalized = normalizeInvocationSlug(raw);
         if (!normalized) {
-            throw new BadRequestException(
+            throw skillBadRequest(
+                'skill_command_invalid',
                 'invocationSlug must be lowercase letters, digits and hyphens, starting with a letter or digit (max 64 chars).',
             );
         }
         const conflict = await this.skills.findByUserAndInvocationSlug(userId, normalized);
         if (conflict && conflict.id !== excludeSkillId) {
-            throw new ConflictException(
+            throw skillConflict(
+                'skill_command_taken',
                 `Invocation slug "/${normalized}" is already used by skill "${conflict.title}".`,
             );
         }
@@ -524,6 +878,8 @@ export class SkillsService {
         userId: string;
         skillId: string;
         actionType: ActivityActionType;
+        summary?: string;
+        details?: Record<string, string>;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -534,8 +890,8 @@ export class SkillsService {
                 action: args.actionType,
                 actionType: args.actionType,
                 status: ActivityStatus.COMPLETED,
-                summary: `Skill ${args.skillId} — ${args.actionType}`,
-                details: { resourceType: 'skill', resourceId: args.skillId },
+                summary: args.summary ?? `Skill ${args.skillId} — ${args.actionType}`,
+                details: { ...args.details, resourceType: 'skill', resourceId: args.skillId },
             });
         } catch (err) {
             this.logger.warn(`Failed to log activity ${args.actionType}: ${err}`);

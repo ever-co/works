@@ -1,4 +1,8 @@
-import { buildAgentStatus, resolveAgentStatusReason } from '../agent-status-reason';
+import {
+    buildAgentStatus,
+    resolveAgentStatusReason,
+    type AgentStatusReasonInput,
+} from '../agent-status-reason';
 import { AgentHaltReason, AgentStatus } from '../../entities/agent.entity';
 
 /**
@@ -32,6 +36,24 @@ describe('resolveAgentStatusReason', () => {
         expect(resolveAgentStatusReason({ ...base, status: AgentStatus.RUNNING })).toBe('working');
     });
 
+    it('2b. a paused agent states its pause while its last run is still finishing', () => {
+        const status = buildAgentStatus('agent-1', {
+            ...base,
+            status: AgentStatus.PAUSED,
+            haltReason: AgentHaltReason.USER,
+            haltNote: 'holding until the rebrand ships',
+            haltedAt: new Date('2026-09-02T10:00:00.000Z'),
+            inFlightRunId: 'run-1',
+            inFlightCount: 1,
+        });
+
+        expect(status).toMatchObject({
+            reason: 'pausedByYou',
+            note: 'holding until the rebrand ships',
+            inFlightCount: 1,
+        });
+    });
+
     it('3. a paused agent halted on a credential names the credential, not the pause', () => {
         expect(
             resolveAgentStatusReason({
@@ -57,6 +79,16 @@ describe('resolveAgentStatusReason', () => {
                 haltReason: AgentHaltReason.PLATFORM,
             }),
         ).toBe('stoppedByThePlatform');
+    });
+
+    it('5b. a schedule halt says the schedule stopped it, not a person', () => {
+        expect(
+            resolveAgentStatusReason({
+                ...base,
+                status: AgentStatus.PAUSED,
+                haltReason: AgentHaltReason.SCHEDULE,
+            }),
+        ).toBe('blockedOnSchedule');
     });
 
     it('6. a paused agent with NO stored reason still reads "paused by you"', () => {
@@ -163,6 +195,22 @@ describe('buildAgentStatus', () => {
         expect(JSON.stringify(status)).not.toContain('sk-');
     });
 
+    it('dates a schedule halt and counts its repeats', () => {
+        const status = buildAgentStatus('agent-1', {
+            status: AgentStatus.PAUSED,
+            haltReason: AgentHaltReason.SCHEDULE,
+            haltedAt: new Date('2028-02-29T09:00:30.000Z'),
+            haltRepeatCount: 2,
+            lastRunAt: new Date('2028-02-29T09:00:00.000Z'),
+        });
+        expect(status).toMatchObject({
+            reason: 'blockedOnSchedule',
+            since: '2028-02-29T09:00:30.000Z',
+            repeatCount: 2,
+        });
+        expect(status.note).toBeUndefined();
+    });
+
     it('points a waiting agent at its oldest open decision when one is known', () => {
         expect(
             buildAgentStatus('agent-1', {
@@ -172,6 +220,79 @@ describe('buildAgentStatus', () => {
                 lastRunAt: new Date(),
             }),
         ).toMatchObject({ reason: 'waitingOnYou', linkKind: 'decision', linkId: 'escalation-7' });
+    });
+
+    describe('what refuses every run although nobody paused the agent', () => {
+        const base = {
+            status: AgentStatus.ACTIVE as AgentStatus | string,
+            lastRunAt: new Date('2026-09-01T10:00:00.000Z'),
+        };
+        const ownCap = { kind: 'cap', scope: 'agent' } as const;
+        const refusedKey = {
+            kind: 'credential',
+            accountId: 'account-1',
+            accountLabel: 'Team key',
+        } as const;
+
+        it('an agent that has spent its whole budget is stopped, not idle', () => {
+            const status = buildAgentStatus('agent-1', {
+                ...base,
+                nextHeartbeatAt: new Date('2026-09-01T11:00:00.000Z'),
+                liveBlock: ownCap,
+            });
+            expect(status).toMatchObject({ reason: 'stoppedAtACap', capScope: 'agent' });
+            expect(status.since).toBeUndefined();
+        });
+
+        it('says when the cap is the one of the whole account', () => {
+            const status = buildAgentStatus('agent-1', {
+                ...base,
+                liveBlock: { kind: 'cap', scope: 'account' },
+            });
+            expect(status).toMatchObject({ reason: 'stoppedAtACap', capScope: 'account' });
+        });
+
+        it('names the AI account that is refused, and never an older halt', () => {
+            const status = buildAgentStatus('agent-1', {
+                ...base,
+                status: AgentStatus.ERROR,
+                haltedRunId: 'run-old',
+                haltSubjectLabel: 'Another provider',
+                haltRepeatCount: 4,
+                liveBlock: refusedKey,
+            });
+            expect(status).toMatchObject({
+                reason: 'blockedOnCredential',
+                subjectLabel: 'Team key',
+                linkKind: 'connection',
+                linkId: 'account-1',
+            });
+            expect(status.repeatCount).toBeUndefined();
+        });
+
+        it('comes before a decision that waits: answering it starts nothing', () => {
+            expect(
+                resolveAgentStatusReason({ ...base, openDecisionCount: 2, liveBlock: ownCap }),
+            ).toBe('stoppedAtACap');
+        });
+
+        it('a run that is still going, a pause and a draft keep their own sentence', () => {
+            const reasonOf = (over: Partial<AgentStatusReasonInput>) =>
+                resolveAgentStatusReason({ ...base, liveBlock: ownCap, ...over });
+
+            expect(reasonOf({ inFlightRunId: 'run-1' })).toBe('working');
+            expect(reasonOf({ status: AgentStatus.DRAFT })).toBe('notStarted');
+            const paused = { status: AgentStatus.PAUSED, haltReason: AgentHaltReason.USER };
+            expect(reasonOf(paused)).toBe('pausedByYou');
+            const refusedAndPaused = buildAgentStatus('agent-1', {
+                ...base,
+                status: AgentStatus.PAUSED,
+                haltReason: AgentHaltReason.CAP,
+                liveBlock: refusedKey,
+            });
+            expect(refusedAndPaused.reason).toBe('stoppedAtACap');
+            expect(refusedAndPaused.subjectLabel).toBeUndefined();
+        });
     });
 
     it('always reports counts, never undefined', () => {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Settings2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
@@ -25,26 +26,32 @@ export interface PluginsCatalogStepProps {
  * recognise these names yet.
  */
 export function PluginsCatalogStep({ cards, pluginsById, onExpand }: PluginsCatalogStepProps) {
+    const t = useTranslations('onboarding.setup.integrations');
     const [openId, setOpenId] = useState<string | null>(null);
 
     return (
         <div className="space-y-5 max-w-3xl">
             <header>
                 <h3 className="text-lg font-semibold text-text dark:text-text-dark">
-                    Power-user integrations
+                    {t('title')}
                 </h3>
                 <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
-                    Most people skip this. You can wire any of these later from{' '}
-                    <Link href={ROUTES.DASHBOARD_PLUGINS} className="underline hover:text-primary">
-                        Settings → Plugins
-                    </Link>
-                    . Click a card if you want a peek now.
+                    {t.rich('description', {
+                        link: (chunks) => (
+                            <Link
+                                href={ROUTES.DASHBOARD_PLUGINS}
+                                className="underline hover:text-primary"
+                            >
+                                {chunks}
+                            </Link>
+                        ),
+                    })}
                 </p>
             </header>
 
             {cards.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-border dark:border-border-dark p-6 text-center text-sm text-text-muted dark:text-text-muted-dark">
-                    No additional integrations available right now.
+                    {t('empty')}
                 </div>
             ) : (
                 <div className="space-y-2">
@@ -88,7 +95,7 @@ export function PluginsCatalogStep({ cards, pluginsById, onExpand }: PluginsCata
                                                     if (!expanded) onExpand(card.pluginId);
                                                 }}
                                             >
-                                                {expanded ? 'Close' : 'Configure'}
+                                                {expanded ? t('close') : t('configure')}
                                             </Button>
                                         </div>
                                         <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed">

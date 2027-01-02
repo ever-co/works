@@ -27,6 +27,7 @@ import {
     targetKey,
     watchableTargets,
 } from './runners.shared';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 
 const FIELD =
     'h-8 w-full rounded-md border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2 text-sm';
@@ -62,6 +63,7 @@ export function WatchedTargetsEditor({
     const [adding, setAdding] = useState('');
     const [error, setError] = useState<FleetLinkError | null>(null);
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
 
     // The list as the panel watches it, each time the editor opens.
     useEffect(() => {
@@ -82,7 +84,9 @@ export function WatchedTargetsEditor({
     const save = (targets: FleetActionsWatchedTarget[]) => {
         setError(null);
         startTransition(async () => {
-            const result = await setFleetActionsWatchedTargetsAction(targets);
+            const result = await answerOf(setFleetActionsWatchedTargetsAction(targets), {
+                canRepeat: true,
+            });
             if (result.ok) {
                 toast.success(t('saved'));
                 onSaved(result.data.watched);
@@ -124,7 +128,7 @@ export function WatchedTargetsEditor({
                                     </span>
                                     <button
                                         type="button"
-                                        className="ml-auto rounded p-1 hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                                        className="ms-auto rounded p-1 hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                                         onClick={() =>
                                             setList((previous) =>
                                                 removeWatchedTarget(previous, entry),

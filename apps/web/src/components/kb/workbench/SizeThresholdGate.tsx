@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
@@ -103,6 +103,7 @@ export function SizeThresholdGate({
     children,
 }: SizeThresholdGateProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.viewer.sizeBlocked');
+    const locale = useLocale();
     if (fileSize === undefined) {
         return (
             <span data-testid="kb-workbench-size-gate" data-mode="passthrough">
@@ -122,8 +123,8 @@ export function SizeThresholdGate({
             </span>
         );
     }
-    const sizeLabel = formatBytes(fileSize);
-    const capLabel = formatBytes(cap);
+    const sizeLabel = formatBytes(fileSize, locale);
+    const capLabel = formatBytes(cap, locale);
     return (
         <div
             data-testid="kb-workbench-size-blocked"

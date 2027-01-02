@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     fleetNodeScheduleRowId,
     type FleetNodeView,
@@ -12,7 +13,11 @@ import {
 import { getFleetUsageTaskCostsAction } from '@/app/actions/fleet/usage';
 import { pauseSchedule, resumeSchedule, runScheduleNow } from '@/app/actions/dashboard/schedules';
 import { runScheduleNowAskingPastLimit } from '@/components/schedules/run-schedule-now';
+import { useCadenceText } from '@/components/schedules/use-cadence-text';
 import { Button } from '@/components/ui/button';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useMounted } from '@/lib/hooks/use-mounted';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { NewNodeScheduleDialog } from './NewNodeScheduleDialog';
 import { ScheduleRunHistory } from './ScheduleRunHistory';
 import { ScheduleUsageCost } from './ScheduleUsageCost';
@@ -25,6 +30,7 @@ import {
     viewerTimeZone,
     type AgentSessionScheduleRow,
 } from './schedules.shared';
+import { useNodeCadenceText } from './use-node-cadence-text';
 
 /** How often the list is read again while something runs or waits to sync; otherwise. */
 const FAST_POLL_MS = 10_000;
@@ -56,6 +62,10 @@ export function SchedulesPanel({
     const t = useTranslations('fleet.schedules');
     // The Schedules workspace's own wording for a recurring Task at its open-instance limit.
     const tSchedules = useTranslations('dashboard.schedules');
+    const locale = useLocale();
+    const cadenceText = useCadenceText();
+    const nodeCadenceText = useNodeCadenceText();
+    const answerOf = useAnswerOf();
     const search = useSearchParams();
     const [rows, setRows] = useState<FleetScheduleView[] | null>(null);
     // FL-13 P2 — Agent-session schedules (pinned recurring Tasks) and the breaker's Undo.
@@ -97,10 +107,17 @@ export function SchedulesPanel({
               }
             : null,
     );
-    const viewerZone = useMemo(() => viewerTimeZone(), []);
+    const viewerZone = usePageTimeZone() ?? viewerTimeZone();
+    const mounted = useMounted();
     const computerZone = node.timeZone ?? null;
     const managed = node.consents?.manage === true;
     const supported = node.kind === 'node';
+
+    /** A reason this app does not know yet keeps the sentence of the API. */
+    const neverRunsText = ({ reason, hint }: NonNullable<FleetScheduleView['neverRuns']>) => {
+        const known = t.has(`neverRuns.${reason}`);
+        return known ? t(`neverRuns.${reason}`, { computer: node.name }) : hint;
+    };
     const candidates = useMemo(() => {
         const list = nodes.some((candidate) => candidate.id === node.id) ? nodes : [node, ...nodes];
         return list.filter((candidate) => candidate.kind === 'node');
@@ -121,6 +138,19 @@ export function SchedulesPanel({
         void load();
     }, [load]);
 
+    // The menu of the Schedules list opens a schedule's form here: `?duplicate=<id>` or `?edit=<id>`.
+    const duplicateId = search?.get('duplicate') ?? null;
+    const linkedId = duplicateId ?? search?.get('edit') ?? null;
+    const linkOpened = useRef(false);
+    useEffect(() => {
+        if (!rows || !linkedId || linkOpened.current) return;
+        linkOpened.current = true;
+        const linked = rows.find((row) => row.id === linkedId);
+        if (!linked) return;
+        const mode = duplicateId ? 'duplicate' : 'edit';
+        setDialog({ mode, initial: linked, prefill: null });
+    }, [rows, linkedId, duplicateId]);
+
     const busy = rows?.some((row) => row.running || row.syncState === 'pending') ?? false;
     useEffect(() => {
         const timer = setInterval(() => void load(), busy ? FAST_POLL_MS : SLOW_POLL_MS);
@@ -138,14 +168,20 @@ export function SchedulesPanel({
             if (action === 'run') {
                 if (!window.confirm(t('confirmRun', { name: schedule.name, computer: node.name })))
                     return;
-                const result = await runScheduleNow(rowId, { confirm: true });
+                const result = await answerOf(runScheduleNow(rowId, { confirm: true }));
+                if (isLostAnswer(result)) {
+                    setNotice(result.error);
+                    return;
+                }
                 setNotice(result.ok ? t('runStarted', { name: schedule.name }) : t('errors.run'));
             } else if (action === 'pause') {
-                const result = await pauseSchedule(rowId);
-                if (!result.ok) setNotice(t('errors.pause'));
+                const result = await answerOf(pauseSchedule(rowId), { canRepeat: true });
+                if (isLostAnswer(result)) setNotice(result.error);
+                else if (!result.ok) setNotice(t('errors.pause'));
             } else if (action === 'resume') {
-                const result = await resumeSchedule(rowId);
-                if (!result.ok) setNotice(t('errors.resume'));
+                const result = await answerOf(resumeSchedule(rowId), { canRepeat: true });
+                if (isLostAnswer(result)) setNotice(result.error);
+                else if (!result.ok) setNotice(t('errors.resume'));
             } else {
                 const first = await schedulesClient.remove(schedule.id, false);
                 if (!first.ok && first.error.code === 'confirmation_required') {
@@ -221,17 +257,24 @@ export function SchedulesPanel({
                     return;
                 // Recurring Tasks overlap limit — like the Schedules menu: too many earlier runs
                 // still open, so ask whether to run it anyway, and only then send `force`.
-                const result = await runScheduleNowAskingPastLimit(row.id, {}, () =>
+                const answer = runScheduleNowAskingPastLimit(row.id, {}, () =>
                     window.confirm(tSchedules('runNow.tooManyOpenConfirm', { name: row.name })),
                 );
+                const result = await answerOf(answer);
                 if (!result) return;
+                if (isLostAnswer(result)) {
+                    setNotice(result.error);
+                    return;
+                }
                 setNotice(result.ok ? t('runStarted', { name: row.name }) : t('errors.run'));
             } else if (action === 'pause') {
-                const result = await pauseSchedule(row.id);
-                if (!result.ok) setNotice(t('errors.pause'));
+                const result = await answerOf(pauseSchedule(row.id), { canRepeat: true });
+                if (isLostAnswer(result)) setNotice(result.error);
+                else if (!result.ok) setNotice(t('errors.pause'));
             } else {
-                const result = await resumeSchedule(row.id);
-                if (!result.ok) setNotice(t('errors.resume'));
+                const result = await answerOf(resumeSchedule(row.id), { canRepeat: true });
+                if (isLostAnswer(result)) setNotice(result.error);
+                else if (!result.ok) setNotice(t('errors.resume'));
             }
         } finally {
             setBusyId(null);
@@ -264,13 +307,15 @@ export function SchedulesPanel({
         );
     }
 
+    const zonesText = computerZone
+        ? t('tab.zones', { computer: node.name, zone: computerZone, viewerZone })
+        : t('tab.zonesUnknown', { computer: node.name, viewerZone });
+
     return (
         <div className="space-y-3" onKeyDown={onKeyDown} data-testid="fleet-schedules-tab">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                    {computerZone
-                        ? t('tab.zones', { computer: node.name, zone: computerZone, viewerZone })
-                        : t('tab.zonesUnknown', { computer: node.name, viewerZone })}
+                    {mounted && zonesText}
                 </p>
                 <div className="flex gap-2">
                     <Button
@@ -359,6 +404,7 @@ export function SchedulesPanel({
                             schedule.nextRunAt,
                             schedule.nodeTimeZone,
                             viewerZone,
+                            locale,
                         );
                         const disabled = busyId === schedule.id;
                         return (
@@ -366,7 +412,7 @@ export function SchedulesPanel({
                                 <div className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm">
                                     <button
                                         type="button"
-                                        className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                                        className="flex min-w-0 flex-[1_1_14rem] items-center gap-2 text-start"
                                         aria-expanded={expanded === schedule.id}
                                         onClick={() =>
                                             setExpanded(
@@ -380,15 +426,22 @@ export function SchedulesPanel({
                                         >
                                             {SCHEDULE_GLYPHS[glyph]}
                                         </span>
-                                        <span className="font-medium">{schedule.name}</span>
-                                        <span className="truncate font-mono text-xs text-text-muted dark:text-text-muted-dark">
+                                        <span className="min-w-0 break-words font-medium">
+                                            {schedule.name}
+                                        </span>
+                                        <span
+                                            dir="ltr"
+                                            className="truncate font-mono text-xs text-text-muted dark:text-text-muted-dark"
+                                        >
                                             {schedule.command}
                                         </span>
                                     </button>
-                                    <span className="text-xs">{schedule.cadenceHuman}</span>
+                                    <span className="text-xs">
+                                        {nodeCadenceText(schedule.cadence, schedule.cadenceHuman)}
+                                    </span>
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {schedule.neverRuns
-                                            ? schedule.neverRuns.hint
+                                            ? neverRunsText(schedule.neverRuns)
                                             : !schedule.enabled
                                               ? schedule.pausedReason === 'failures'
                                                   ? t('row.pausedFailures')
@@ -520,6 +573,7 @@ export function SchedulesPanel({
                                 row.nextRunAt,
                                 node.timeZone ?? null,
                                 viewerZone,
+                                locale,
                             );
                             const disabled = busyId === row.id;
                             return (
@@ -536,7 +590,10 @@ export function SchedulesPanel({
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {t('agentSessions.row', {
                                             agent: row.agentName ?? '—',
-                                            cadence: row.cadenceHuman,
+                                            cadence: cadenceText({
+                                                ...row,
+                                                sourceType: 'recurring_task',
+                                            }),
                                         })}
                                     </span>
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
@@ -545,7 +602,7 @@ export function SchedulesPanel({
                                             : next
                                               ? t('agentSessions.next', {
                                                     when: next.viewer
-                                                        ? t('row.nextTwoZones', {
+                                                        ? t('dialog.twoZones', {
                                                               computer: next.computer,
                                                               viewer: next.viewer,
                                                           })

@@ -82,7 +82,7 @@ Your `package.json` must declare the plugin metadata under `everworks.plugin`:
 			"capabilities": ["git-provider", "oauth"],
 			"description": "GitLab integration for repository management and git operations",
 			"author": { "name": "Your Name" },
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"autoEnable": true,
 			"systemPlugin": true,
 			"builtIn": true,
@@ -346,7 +346,7 @@ export class GitLabPlugin implements IPlugin, IGitProviderPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			systemPlugin: true,
 			autoEnable: true,
@@ -504,7 +504,7 @@ The `package.json` declares the `deployment` category:
 			"capabilities": ["deployment"],
 			"description": "Deploy works to Netlify",
 			"author": { "name": "Your Name" },
-			"license": "AGPL-3.0",
+			"license": "Apache-2.0",
 			"autoEnable": true,
 			"systemPlugin": true,
 			"builtIn": true,
@@ -568,7 +568,7 @@ export class NetlifyPlugin implements IPlugin, IDeploymentPlugin {
 		// - projectName: the site/project name
 		// - sourceDir: path to the built site files
 		// - buildCommand: optional build command
-		// - outputDir: build output work
+		// - outputDir: build output folder
 		// - env: environment variables for the build
 		// - domain: custom domain
 		// - options: provider-specific options
@@ -687,7 +687,7 @@ export class NetlifyPlugin implements IPlugin, IDeploymentPlugin {
 			category: this.category,
 			capabilities: [...this.capabilities],
 			author: { name: 'Your Name' },
-			license: 'AGPL-3.0',
+			license: 'Apache-2.0',
 			builtIn: true,
 			systemPlugin: true,
 			autoEnable: true,
@@ -754,7 +754,7 @@ The `IDeploymentPlugin` interface uses well-defined types for its operations:
 ```typescript
 interface DeploymentConfig {
 	readonly projectName: string; // Site/project name
-	readonly sourceDir: string; // Work containing built files
+	readonly sourceDir: string; // Folder containing built files
 	readonly buildCommand?: string; // e.g., "npm run build"
 	readonly outputDir?: string; // e.g., "dist" or ".next"
 	readonly env?: Record<string, string>;

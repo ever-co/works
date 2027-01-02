@@ -16,6 +16,11 @@ import type {
     KbLibraryListQuery,
     KbLibraryTreeDto,
     KbLibraryUnarchiveResultDto,
+    KbMarkFolderReadResultDto,
+    KbReadMarkUndoEntryDto,
+    KbReadState,
+    KbReaderStateDto,
+    KbUndoFolderReadResultDto,
 } from '@ever-works/contracts';
 
 export type {
@@ -26,6 +31,11 @@ export type {
     KbLibraryListQuery,
     KbLibraryTreeDto,
     KbLibraryUnarchiveResultDto,
+    KbMarkFolderReadResultDto,
+    KbReadMarkUndoEntryDto,
+    KbReadState,
+    KbReaderStateDto,
+    KbUndoFolderReadResultDto,
 };
 
 /** The shelf of a session with no active Organization, or a failed read. */
@@ -90,6 +100,12 @@ export const KNOWLEDGE_LIBRARY_BFF = {
     unarchive: (docId: string) => `/api/knowledge/documents/${encodeURIComponent(docId)}/unarchive`,
     exportMarkdown: (docId: string) =>
         `/api/knowledge/documents/${encodeURIComponent(docId)}/export?format=md`,
+    exportArchive: '/api/knowledge/documents/export',
+    markRead: (docId: string) => `/api/knowledge/documents/${encodeURIComponent(docId)}/read`,
+    markUnread: (docId: string) => `/api/knowledge/documents/${encodeURIComponent(docId)}/unread`,
+    pin: (docId: string) => `/api/knowledge/documents/${encodeURIComponent(docId)}/pin`,
+    markFolderRead: '/api/knowledge/read-all',
+    undoFolderRead: '/api/knowledge/read-all/undo',
     createSharedFolder: '/api/memory/files/folders',
     sharedFolder: (folderId: string) =>
         `/api/memory/files/folders/${encodeURIComponent(folderId)}?scope=organization`,

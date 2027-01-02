@@ -26,6 +26,7 @@ import { WorkBuild } from '../entities/work-build.entity';
 import { WorkDeployment } from '../entities/work-deployment.entity';
 import { WorkAppRuntimeState } from '../entities/work-app-runtime-state.entity';
 import { AgentEscalation } from '../entities/agent-escalation.entity';
+import { InboxItem } from '../entities/inbox-item.entity';
 import { TaskDeliveryService } from '../app-works/task-delivery.service';
 import { DeliveryFollowUpService } from '../app-works/delivery-follow-up.service';
 import { TASK_DELIVERY_TRACKER } from './task-delivery.port';
@@ -36,6 +37,7 @@ import { TASK_APP_CHECKS } from './task-app-checks.port';
 import { TaskAppChecksService } from '../app-works/task-app-checks.service';
 import { APP_WORK_RUN_STOP_HANDLER } from './task-run-stop.port';
 import { AppWorkRunHoldsService } from '../app-works/app-work-run-holds.service';
+import { InboxItemRepository } from '../database/repositories/inbox-item.repository';
 import { TaskRepository } from '../database/repositories/task.repository';
 import { TaskCiAutoResumeAttemptRepository } from '../database/repositories/task-ci-auto-resume-attempt.repository';
 import { TaskAgentReviewRepository } from '../database/repositories/task-agent-review.repository';
@@ -61,10 +63,13 @@ import { TasksService } from './tasks.service';
 import { TaskBoardService } from './task-board.service';
 import { TaskTemplatesService } from './task-templates.service';
 import { TaskChatService } from './task-chat.service';
+import { TaskMentionPeopleService } from './task-mention-people.service';
 import { TaskGateRunnerService } from './task-gate-runner.service';
 import { TaskGateJudgeService } from './task-gate-judge.service';
 import { TaskRecurrenceDispatcherService } from './task-recurrence-dispatcher.service';
 import { TaskGraphFanoutService } from './task-graph-fanout.service';
+import { AgentTaskFailedListener } from '../agents/agent-task-failed.listener';
+import { AgentTaskNoticeService } from './agent-task-notice.service';
 import { TaskNotificationService } from './task-notification.service';
 import { TaskRunDenormService } from './task-run-denorm.service';
 import { TaskReviewRejectionService } from './task-review-rejection.service';
@@ -76,6 +81,7 @@ import { TaskWorkspaceService } from './task-workspace.service';
 import { TaskPrStatusService } from './task-pr-status.service';
 import { TaskCiAutoResumeService } from './task-ci-auto-resume.service';
 import { TaskAgentReviewService } from './task-agent-review.service';
+import { AgentReviewNotRunNotice } from './agent-review-not-run.notice';
 import { FacadesModule } from '../facades/facades.module';
 import { PolicyModule } from '../policy/policy.module';
 import { MergeApprovalModule } from '../agent-approvals/merge-approval.module';
@@ -167,6 +173,8 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
             WorkDeployment,
             WorkAppRuntimeState,
             AgentEscalation,
+            // Task board: what waits for a person on a Task (`InboxItemRepository` below).
+            InboxItem,
         ]),
         ActivityLogModule,
         // Phase 15 — TaskTransitionService + TaskChatService consume
@@ -244,17 +252,25 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         TaskTemplateRepository,
         TaskTransitionService,
         TasksService,
+        // Reads the open decisions of the cards for TaskBoardService. Provided here, not
+        // through InboxModule: importing that one also registers its event listener.
+        InboxItemRepository,
         // Task board read model — true per-column totals and independent
         // column paging over TasksService.list (AW-02).
         TaskBoardService,
         TaskTemplatesService,
         TaskChatService,
+        TaskMentionPeopleService,
         TaskRecurrenceDispatcherService,
         // Task-graph fan-out (slice AH) — starts TODO Tasks whose blockers
         // have cleared, through the same gated dispatch path everything
         // else uses. Off unless TASK_FANOUT_MAX_STARTS_PER_OWNER > 0.
         TaskGraphFanoutService,
         TaskNotificationService,
+        AgentTaskNoticeService,
+        // Tells the owner of a Task that the run of an Agent on it failed.
+        // Here and not in AgentsModule, which has no Tasks to read.
+        AgentTaskFailedListener,
         TaskRunDenormService,
         TaskWorkspaceService,
         // Orchestration M9 - the write half of the rejection loop. Reads
@@ -302,6 +318,7 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         // injection site, and the service refuses to review rather than
         // half-reviewing when one is missing.
         TaskAgentReviewService,
+        AgentReviewNotRunNotice,
         // Wave 3 M2 — acceptance-check runner (quality gates). Needs only
         // AgentRunRepository (exported by AgentsModule above) to persist
         // per-run gate results.
@@ -381,9 +398,11 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         TaskBoardService,
         TaskTemplatesService,
         TaskChatService,
+        TaskMentionPeopleService,
         TaskRecurrenceDispatcherService,
         TaskGraphFanoutService,
         TaskNotificationService,
+        AgentTaskNoticeService,
         TaskRunDenormService,
         TaskWorkspaceService,
         TaskReviewRejectionService,

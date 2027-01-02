@@ -1,12 +1,13 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useCallback, useMemo, useRef, useState, useTransition } from 'react';
 import { AuthUser } from '@/lib/auth';
 import { cn } from '@/lib/utils/cn';
 import { WorkAICreator } from '@/components/works/WorkAICreator';
 import { WorkImportForm } from '@/components/works/WorkImportForm';
 import { RepositoryWorkForm } from '@/components/works/RepositoryWorkForm';
 import { AppWorkForm } from '@/components/works/app/AppWorkForm';
+import { RegisterCompanyDialog } from '@/components/organizations/RegisterCompanyDialog';
 import type { AppBlueprintHandoff } from '@/lib/works/blueprint-handoff.shared';
 import { isHiddenWhenDisabled } from '@/lib/work-kinds/flag-gated-kinds';
 import { GitProviderSelector } from './git-provider-selector';
@@ -32,13 +33,15 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CreateProjectButton } from '@/components/works/CreateProjectButton';
 import {
     PromptComposer,
     buildAttachmentRefs,
     type ComposerAttachment,
 } from '@/components/common/PromptComposer';
 import { PromptChipsRow, type PromptChip } from '@/components/common/PromptChipsRow';
-import { seedFromExample, usePromptSeed } from '@/components/common/composer/use-prompt-seed';
+import { usePromptExamples } from '@/components/common/composer/use-prompt-examples';
+import { usePromptSeed } from '@/components/common/composer/use-prompt-seed';
 import { PageHeader } from '@/components/common/PageHeader';
 import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
 import {
@@ -50,6 +53,15 @@ import type { ProviderWithConnection } from './page';
 import type { WebsiteTemplateOption } from '@/lib/api/work';
 import type { WorkBlueprintEntry } from '@/lib/api/work-templates';
 import type { WorkProposal } from '@/lib/api/work-proposals';
+import { ROUTES } from '@/lib/constants';
+import { useReturnedCreateWorkDraft } from '@/lib/hooks/use-returned-create-work-draft';
+import {
+    createWorkReturnPath,
+    draftFieldsFor,
+    saveCreateWorkDraft,
+    type CreateWorkDraft,
+    type CreateWorkDraftFields,
+} from '@/lib/works/create-work-draft.shared';
 
 export type CreationMode = 'ai' | 'manual' | 'import';
 
@@ -80,65 +92,6 @@ const WORK_KIND_ICONS: Record<InitialWorkKind, LucideIcon> = {
     store: ShoppingBag,
 };
 
-const PLACEHOLDERS_BY_KIND: Record<InitialWorkKind, ReadonlyArray<string>> = {
-    website: [
-        'e.g. "Modern website for a boutique design studio with case studies and a contact form"',
-        'e.g. "Marketing site for a B2B SaaS with pricing, integrations, and a documentation hub"',
-        'e.g. "Portfolio for a freelance photographer with galleries by genre and testimonials"',
-        'e.g. "Five-page site for my dentist practice with services, team, and online booking"',
-    ],
-    'landing-page': [
-        'e.g. "Waitlist landing page for an AI customer-support copilot with a hero demo and FAQ"',
-        'e.g. "Product launch page for noise-cancelling earbuds with specs, video, and pre-order CTA"',
-        'e.g. "Lead-magnet landing page for a free SaaS pricing benchmark report"',
-        'e.g. "Webinar registration page with speaker bios, agenda, and a countdown timer"',
-    ],
-    blog: [
-        'e.g. "Personal blog about indie game development with postmortems and tooling tags"',
-        'e.g. "Engineering blog with RSS, code-highlighting, author pages, and OG previews"',
-        'e.g. "AI research summaries blog — daily 200-word paper rundowns with citations"',
-        'e.g. "Founder journal — weekly progress logs tagged for revenue, hiring, product"',
-    ],
-    directory: [
-        'e.g. "Directory of AI coding assistants with reviews, pricing tiers, and editor compatibility"',
-        'e.g. "Directory of agent skills for Claude Code — categories, install instructions, demos"',
-        'e.g. "Directory of remote-first companies with timezone overlap, perks, and stack tags"',
-        'e.g. "Directory of climate-tech startups by sub-sector with funding stage and team size"',
-    ],
-    'awesome-repo': [
-        'e.g. "Awesome list of React state-management libraries with benchmarks and trade-offs"',
-        'e.g. "Awesome list of TypeScript ESLint rules with examples and when-to-disable guidance"',
-        'e.g. "Awesome list of self-hostable open-source SaaS alternatives — categorized + docker-ready"',
-        'e.g. "Awesome list of agent frameworks (LangChain, AutoGen, CrewAI…) with pros/cons"',
-    ],
-    'knowledge-base': [
-        'e.g. "Help centre for a project-management app — getting started, billing, integrations, troubleshooting"',
-        'e.g. "Knowledge base for our open-source SDK — installation, configuration, API reference, FAQ"',
-        'e.g. "Support articles for a smart thermostat — setup, Wi-Fi pairing, schedules, error codes"',
-        'e.g. "Handbook for a remote team — onboarding, tools, expenses, on-call"',
-    ],
-    repo: [
-        'e.g. "https://github.com/ever-co/works — the platform monorepo"',
-        'e.g. "https://github.com/ever-works/directory-web-template — the directory template"',
-        'e.g. "https://github.com/my-org/my-service — a service repo agents should work in"',
-        'e.g. "https://github.com/my-org/.github — any GitHub repository you can access"',
-    ],
-    // APW-01 §6.1 — the composer placeholder for the App chip.
-    app: [
-        'e.g. "https://github.com/owner/repo — an open-source app you want your own copy of"',
-        'e.g. "https://github.com/calcom/cal.com — scheduling I want to run on my own cluster"',
-        'e.g. "https://github.com/umami-software/umami — analytics I want to host and evolve"',
-    ],
-    // A store is a product catalog (no checkout): each product has a price
-    // and links to its own page.
-    store: [
-        'e.g. "Catalog of handmade ceramic mugs, bowls, and plates with prices and care notes"',
-        'e.g. "Specialty coffee beans by origin and roast, with tasting notes and prices"',
-        'e.g. "Refurbished laptops with specs, condition grades, and prices"',
-        'e.g. "Breads, pastries, and cakes from a neighbourhood bakery, with prices and allergens"',
-    ],
-};
-
 const PROMPT_INPUT_ID = 'new-work-prompt';
 
 interface NewWorkClientProps {
@@ -153,6 +106,8 @@ interface NewWorkClientProps {
     initialMode?: CreationMode | null;
     initialPrompt?: string;
     initialKind?: InitialWorkKind | null;
+    /** The template picked on `/new` for the kind the page opens with. */
+    initialTemplateId?: string;
     /**
      * A Blueprint hand-off from Ever Platform's marketplace, resolved by the
      * page against this installation's Apps catalog: the App form opens with
@@ -175,6 +130,39 @@ interface NewWorkClientProps {
      * shows where repos actually go instead of a "Not connected" prompt.
      */
     managedGitStorage?: boolean;
+    /** Whether this installation creates Projects; only then the button is there. */
+    projectWorksEnabled?: boolean;
+    /**
+     * True when the page is the return of the sidebar's Connect sign-in (the
+     * callback adds `oauth_provider`): only then does the form come back with
+     * the fields typed before it.
+     */
+    returnedFromConnect?: boolean;
+}
+
+/** The form on screen that keeps a draft, mirroring the render below. */
+function draftFormShown(kind: InitialWorkKind, mode: CreationMode | null) {
+    if (mode === null) {
+        return null;
+    }
+    if (mode === 'import') {
+        return 'import';
+    }
+    if (kind === 'repo') {
+        return 'repository';
+    }
+    if (kind === 'app') {
+        return null;
+    }
+    return 'ai-creator';
+}
+
+/** A returned draft remounts the forms once, so they open with its fields. */
+function draftFormKey(hasReturnedDraft: boolean): string {
+    if (hasReturnedDraft) {
+        return 'returned-draft';
+    }
+    return 'blank';
 }
 
 export default function NewWorkClient({
@@ -189,9 +177,12 @@ export default function NewWorkClient({
     initialMode = null,
     initialPrompt,
     initialKind = null,
+    initialTemplateId,
     appBlueprintHandoff = null,
     disabledKinds = [],
     managedGitStorage = false,
+    projectWorksEnabled = false,
+    returnedFromConnect = false,
 }: NewWorkClientProps) {
     const [creationMode, setCreationMode] = useState<CreationMode | null>(
         proposal ? 'ai' : initialMode,
@@ -207,11 +198,14 @@ export default function NewWorkClient({
             null,
     );
     const t = useTranslations('dashboard.workCreation');
+    const tNew = useTranslations('dashboard.newPage');
     const router = useRouter();
+    const [companyDialogOpen, setCompanyDialogOpen] = useState(false);
 
     // Composer state used by the entry view (creationMode === null).
     const [prompt, setPrompt] = useState(initialPrompt ?? '');
-    const [selectedKind, setSelectedKind] = useState<InitialWorkKind>(initialKind ?? 'website');
+    const openingKind: InitialWorkKind = initialKind ?? 'website';
+    const [selectedKind, setSelectedKind] = useState<InitialWorkKind>(openingKind);
     // Repository kind — the composer text (typically the repo URL) is
     // handed to the Repository form instead of the chat AI. Seeded from
     // `?prompt=` when `/new` routed here with `kind=repo`.
@@ -245,10 +239,8 @@ export default function NewWorkClient({
         return selected?.connectionInfo?.connected ?? false;
     }, [selectedProviderId, providers]);
 
-    // `store` is flag-controlled via `works-store` like every other kind
-    // (it renders inert "Soon" while that flag is off). `company` stays a
-    // hardcoded inert "Soon" baseline on this surface — the live company
-    // chip lives on `/new`, not `/works/new`.
+    // `store` and `company` are flag-controlled via `works-<value>` like every
+    // other kind (they render inert "Soon" while that flag is off).
     // `comingSoon` per live kind is purely driven by whether its
     // `works-<value>` PostHog flag resolved to `false` server-side.
     // Missing/undefined flags stay enabled (fail-open).
@@ -265,15 +257,39 @@ export default function NewWorkClient({
         ? (WORK_KIND_ORDER.find((k) => !disabledSet.has(k)) ?? 'website')
         : selectedKind;
 
-    const placeholderExamples = useMemo(
-        () => PLACEHOLDERS_BY_KIND[effectiveKind] ?? PLACEHOLDERS_BY_KIND.website,
-        [effectiveKind],
-    );
+    const returnedDraft = useReturnedCreateWorkDraft(returnedFromConnect);
+    const hasReturnedDraft = returnedDraft !== null;
+    const formKey = draftFormKey(hasReturnedDraft);
+    const formDraftRef = useRef<CreateWorkDraft>(null);
+    const keepCreatorDraft = useCallback((fields: CreateWorkDraftFields) => {
+        formDraftRef.current = { form: 'ai-creator', fields };
+    }, []);
+    const keepRepositoryDraft = useCallback((fields: CreateWorkDraftFields) => {
+        formDraftRef.current = { form: 'repository', fields };
+    }, []);
+    const keepImportDraft = useCallback((fields: CreateWorkDraftFields) => {
+        formDraftRef.current = { form: 'import', fields };
+    }, []);
+    const prepareConnect = (): string => {
+        const shownForm = draftFormShown(effectiveKind, creationMode);
+        const draft = formDraftRef.current;
+        if (draft?.form === shownForm) {
+            saveCreateWorkDraft(draft);
+        } else {
+            saveCreateWorkDraft(null);
+        }
+        if (creationMode === null) {
+            return ROUTES.DASHBOARD_WORKS_NEW;
+        }
+        return createWorkReturnPath(window.location.search, creationMode, effectiveKind);
+    };
+
+    const { placeholderExamples, promptFor } = usePromptExamples(effectiveKind);
 
     // Full work-kind chip catalog, in `WORK_KIND_ORDER`. `store` is the
-    // last kind, flag-controlled via `works-store` like every other kind;
-    // `company` stays a hardcoded inert "Soon" baseline after it (the live
-    // Company chip lives on `/new`).
+    // last kind, flag-controlled via `works-store` like every other kind.
+    // `company` comes after it: it opens the Register-Company dialog, the
+    // same one as the Company chip on `/new`, and is never the selection.
     const workKindChips = useMemo<ReadonlyArray<PromptChip<InitialWorkKind | 'company'>>>(
         () => [
             // APW-01 T23 (FR-47, ACC-01-13) — a fail-closed kind that is
@@ -286,11 +302,14 @@ export default function NewWorkClient({
                     comingSoon: disabledSet.has(k),
                 }),
             ),
-            // `company` stays hardcoded coming-soon here (the live company
-            // chip lives on `/new`, not `/works/new`).
-            { value: 'company' as const, label: 'Company', Icon: Building2, comingSoon: true },
+            {
+                value: 'company' as const,
+                label: tNew('chips.company'),
+                Icon: Building2,
+                comingSoon: disabledSet.has('company'),
+            },
         ],
-        [t, disabledSet],
+        [t, tNew, disabledSet],
     );
 
     const submitPrompt = () => {
@@ -358,11 +377,15 @@ export default function NewWorkClient({
                                 chips={workKindChips}
                                 value={effectiveKind}
                                 onChange={(next) => {
-                                    // "Soon" chips (`company`, and any kind
-                                    // whose flag is off) are never emitted —
-                                    // narrow back to InitialWorkKind before
-                                    // persisting.
-                                    if (next === null || next === 'company') {
+                                    // "Soon" chips (any kind whose flag is
+                                    // off) are never emitted.
+                                    if (next === null) {
+                                        return;
+                                    }
+                                    // Opened in place, so a prompt typed
+                                    // above stays where it is.
+                                    if (next === 'company') {
+                                        setCompanyDialogOpen(true);
                                         return;
                                     }
                                     setSelectedKind(next);
@@ -370,7 +393,7 @@ export default function NewWorkClient({
                                     // example into the input — the chip
                                     // hands over a real prompt to edit,
                                     // not just a hint.
-                                    seedPrompt(seedFromExample(PLACEHOLDERS_BY_KIND[next][0]));
+                                    seedPrompt(promptFor(next));
                                 }}
                                 ariaLabel={t('promptLabel')}
                                 testIdPrefix="new-work-kind"
@@ -422,8 +445,14 @@ export default function NewWorkClient({
                             <Megaphone className="w-3.5 h-3.5" />
                             {t('campaign.chip')}
                         </Button>
+                        {projectWorksEnabled && <CreateProjectButton />}
                     </div>
                 </div>
+
+                <RegisterCompanyDialog
+                    open={companyDialogOpen}
+                    onOpenChange={setCompanyDialogOpen}
+                />
             </div>
         );
     }
@@ -446,7 +475,7 @@ export default function NewWorkClient({
                             'border border-card-border dark:border-border-secondary-dark',
                         )}
                     >
-                        <div className="absolute -top-5 -right-6 w-30 h-30 rounded-full dark:bg-accent-indigo/10 bg-accent-indigo/10 blur-xl pointer-events-none" />
+                        <div className="absolute -top-5 -end-6 w-30 h-30 rounded-full dark:bg-accent-indigo/10 bg-accent-indigo/10 blur-xl pointer-events-none" />
                         <div className="relative z-20 mb-4">
                             <h3 className="font-bold text-sm text-text dark:text-text-dark mb-2">
                                 {t('sidebar.selectedProvider')}
@@ -457,6 +486,7 @@ export default function NewWorkClient({
                                 onSelect={setSelectedProviderId}
                                 managedGitStorage={managedGitStorage}
                                 compact
+                                prepareConnect={prepareConnect}
                             />
                         </div>
                         {deployProviders.length > 0 && (
@@ -476,14 +506,15 @@ export default function NewWorkClient({
                 </div>
             </aside>
             {/* Main Content */}
-            <div className="flex-1 min-w-96">
+            {/* Never wider than the row: a phone has less than 24rem beside the padding. */}
+            <div className="flex-1 min-w-[min(24rem,100%)]">
                 <div className="mb-8">
                     <button
                         onClick={() => setCreationMode(null)}
                         className="flex cursor-pointer items-center gap-2 text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark transition-colors mb-4"
                     >
                         <svg
-                            className="w-5 h-5"
+                            className="w-5 h-5 rtl:rotate-180"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -506,8 +537,11 @@ export default function NewWorkClient({
                     keeps its own form regardless of the selected kind. */}
                 {effectiveKind === 'repo' && creationMode !== 'import' && (
                     <RepositoryWorkForm
+                        key={formKey}
                         gitProvider={selectedProviderId || undefined}
                         initialRepositoryUrl={repositoryUrlSeed || initialPrompt}
+                        draft={draftFieldsFor(returnedDraft, 'repository')}
+                        onDraftChange={keepRepositoryDraft}
                     />
                 )}
                 {/* APW-01 T22/T23 — an App Work: paste a GitHub URL, inspect, choose
@@ -536,6 +570,7 @@ export default function NewWorkClient({
                        and the form starts empty so we don't re-prompt
                        them inside the canvas. */
                         <WorkAICreator
+                            key={formKey}
                             gitProvider={selectedProviderId || undefined}
                             gitConnected={gitConnected}
                             managedGitStorage={managedGitStorage}
@@ -545,13 +580,21 @@ export default function NewWorkClient({
                             proposal={proposal ?? undefined}
                             initialPrompt={initialPrompt}
                             initialKind={effectiveKind || initialKind || undefined}
+                            initialTemplateId={
+                                effectiveKind === openingKind ? initialTemplateId : undefined
+                            }
+                            draft={draftFieldsFor(returnedDraft, 'ai-creator')}
+                            onDraftChange={keepCreatorDraft}
                         />
                     )}
                 {creationMode === 'import' && (
                     <WorkImportForm
+                        key={formKey}
                         user={user}
                         gitProvider={selectedProviderId || undefined}
                         deployProvider={selectedDeployProviderId || undefined}
+                        draft={draftFieldsFor(returnedDraft, 'import')}
+                        onDraftChange={keepImportDraft}
                     />
                 )}
             </div>

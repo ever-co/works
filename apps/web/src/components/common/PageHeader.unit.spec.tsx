@@ -21,4 +21,13 @@ describe('PageHeader', () => {
         expect(screen.getByRole('heading', { level: 2, name: 'Skills' })).toBeTruthy();
         expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
     });
+
+    it('moves the actions under a title that would be cut, at every width', () => {
+        render(<PageHeader icon={Sparkles} title="Skills" actions={<button>New</button>} />);
+        const actions = screen.getByRole('button', { name: 'New' }).parentElement;
+        expect(actions).toHaveClass('flex-wrap', 'max-w-full');
+        expect(actions?.parentElement).toHaveClass('flex-wrap');
+        const title = actions?.parentElement?.firstElementChild;
+        expect(title).toHaveClass('min-w-0', 'grow', 'basis-48');
+    });
 });

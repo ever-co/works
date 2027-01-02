@@ -53,6 +53,10 @@ export function runnerStoppedItems(
                 kind: 'runner-stopped',
                 title: `${runner.name} stopped`,
                 detail: `${runner.target} runner offline for ${minutes} min`,
+                message: {
+                    code: 'runner-stopped',
+                    facts: { runner: runner.name, target: runner.target, minutes },
+                },
                 action: {
                     label: 'Start',
                     route: `/fleet/computers/${node.id}?runner=${runner.id}`,

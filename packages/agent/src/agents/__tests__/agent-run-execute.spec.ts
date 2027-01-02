@@ -7,6 +7,8 @@ import {
     AgentStatus,
 } from '../../entities/agent.entity';
 import type { Agent } from '../../entities/agent.entity';
+import { WorkBudgetScope } from '../../entities/work-budget.entity';
+import { BudgetExceededException } from '../../budgets/budget-exceeded.exception';
 import type { AgentAiDispatchFacade, AgentAiDispatchResult } from '../agent-ai-dispatch-facade';
 import type { AgentToolService } from '../agent-tool.service';
 import type { AgentRunChatBackPoster, AgentRunTaskFinisher } from '../agent-run-post-processor';
@@ -241,11 +243,33 @@ describe('AgentRunService.execute() — LLM dispatch (FU-1)', () => {
         expect(result.status).toBe('dispatch-failed');
         expect(result.outcome?.errored).toBe(true);
         expect(result.outcome?.errorMessage).toBe('provider 429');
-        expect(runs.markFailed).toHaveBeenCalledWith('r1', 'provider 429');
+        expect(runs.markFailed).toHaveBeenCalledWith('r1', 'provider 429', 'provider-error');
         expect(chatBackPoster.postReply).not.toHaveBeenCalled();
         expect(runLogs.append).toHaveBeenCalledWith(
             expect.objectContaining({ level: 'ERROR', step: 'ai-dispatch' }),
         );
+    });
+
+    it('a cap of the Work refuses the call → the failed run carries that cap', async () => {
+        agents.findById.mockResolvedValueOnce(makeAgent());
+        const refusal = new BudgetExceededException({
+            workId: 'w1',
+            scope: WorkBudgetScope.GLOBAL,
+            currentSpendCents: 2_010,
+            capCents: 2_000,
+            currency: 'usd',
+        });
+        ai.dispatch.mockRejectedValueOnce(refusal);
+
+        const result = await makeSvc().execute({
+            runId: 'r1',
+            agentId: 'a1',
+            userId: 'u1',
+            kind: 'chat',
+        });
+
+        expect(result.status).toBe('dispatch-failed');
+        expect(result.budgetStop).toEqual(refusal.details);
     });
 
     it('tool loop hits the 10-iteration cap → run failed + ERROR log', async () => {

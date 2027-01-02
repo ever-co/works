@@ -37,16 +37,16 @@ Used when creating a new work manually.
 
 ### Fields
 
-| Field            | Type                      | Required | Validation                                                                   | Description                                 |
-| ---------------- | ------------------------- | -------- | ---------------------------------------------------------------------------- | ------------------------------------------- |
-| `slug`           | `string`                  | Yes      | Lowercase letters, numbers, hyphens only; regex `^[a-z0-9]+(?:-[a-z0-9]+)*$` | URL-friendly identifier                     |
-| `name`           | `string`                  | Yes      | Max 100 chars, sanitized via `sanitizeName`                                  | Display name                                |
-| `description`    | `string`                  | Yes      | Max 500 chars, sanitized via `sanitizeDescription`                           | Brief description                           |
-| `owner`          | `string`                  | No       | Trimmed                                                                      | Username or organization for repo ownership |
-| `organization`   | `boolean`                 | Yes      | --                                                                           | Whether the owner is an organization        |
-| `gitProvider`    | `string`                  | No       | Default: `'github'`, lowercased                                              | Git provider plugin ID                      |
-| `deployProvider` | `string`                  | No       | Lowercased                                                                   | Deploy provider (e.g., `vercel`)            |
-| `readmeConfig`   | `MarkdownReadmeConfigDto` | No       | Nested validation                                                            | Custom README configuration                 |
+| Field            | Type                      | Required | Validation                                                                                                                  | Description                                 |
+| ---------------- | ------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `slug`           | `string`                  | Yes      | Lowercase letters, numbers, hyphens only; regex `^[a-z0-9]+(?:-[a-z0-9]+)*$`; max 92 chars, except for kind `repo` or `app` | URL-friendly identifier                     |
+| `name`           | `string`                  | Yes      | Max 100 chars, sanitized via `sanitizeName`                                                                                 | Display name                                |
+| `description`    | `string`                  | Yes      | Max 500 chars, sanitized via `sanitizeDescription`                                                                          | Brief description                           |
+| `owner`          | `string`                  | No       | Trimmed                                                                                                                     | Username or organization for repo ownership |
+| `organization`   | `boolean`                 | Yes      | --                                                                                                                          | Whether the owner is an organization        |
+| `gitProvider`    | `string`                  | No       | Default: `'github'`, lowercased                                                                                             | Git provider plugin ID                      |
+| `deployProvider` | `string`                  | No       | Lowercased                                                                                                                  | Deploy provider (e.g., `vercel`)            |
+| `readmeConfig`   | `MarkdownReadmeConfigDto` | No       | Nested validation                                                                                                           | Custom README configuration                 |
 
 ### MarkdownReadmeConfigDto
 
@@ -63,18 +63,19 @@ Used when updating work metadata.
 
 ### Fields
 
-| Field                       | Type                      | Required | Description                        |
-| --------------------------- | ------------------------- | -------- | ---------------------------------- |
-| `name`                      | `string`                  | No       | Max 100 chars                      |
-| `description`               | `string`                  | No       | Max 500 chars                      |
-| `owner`                     | `string`                  | No       | Repository owner override          |
-| `organization`              | `boolean`                 | No       | Organization flag                  |
-| `deployProvider`            | `string`                  | No       | Deploy provider                    |
-| `readmeConfig`              | `MarkdownReadmeConfigDto` | No       | README configuration               |
-| `websiteTemplateAutoUpdate` | `boolean`                 | No       | Auto-update website template       |
-| `websiteTemplateUseBeta`    | `boolean`                 | No       | Use beta website template          |
-| `communityPrEnabled`        | `boolean`                 | No       | Enable community PR processing     |
-| `communityPrAutoClose`      | `boolean`                 | No       | Auto-close processed community PRs |
+| Field                         | Type                      | Required | Description                        |
+| ----------------------------- | ------------------------- | -------- | ---------------------------------- |
+| `name`                        | `string`                  | No       | Max 100 chars                      |
+| `description`                 | `string`                  | No       | Max 500 chars                      |
+| `owner`                       | `string`                  | No       | Repository owner override          |
+| `organization`                | `boolean`                 | No       | Organization flag                  |
+| `deployProvider`              | `string`                  | No       | Deploy provider                    |
+| `readmeConfig`                | `MarkdownReadmeConfigDto` | No       | README configuration               |
+| `websiteTemplateAutoUpdate`   | `boolean`                 | No       | Auto-update website template       |
+| `websiteTemplateAutoRedeploy` | `boolean`                 | No       | Redeploy after template updates    |
+| `websiteTemplateUseBeta`      | `boolean`                 | No       | Use beta website template          |
+| `communityPrEnabled`          | `boolean`                 | No       | Enable community PR processing     |
+| `communityPrAutoClose`        | `boolean`                 | No       | Auto-close processed community PRs |
 
 ## GenerateDataDto
 

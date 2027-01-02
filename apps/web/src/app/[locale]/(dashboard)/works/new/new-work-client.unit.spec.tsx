@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, waitFor } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
 }));
 
@@ -50,6 +51,11 @@ vi.mock('@/components/works/RepositoryWorkForm', () => ({
         <div data-testid="repository-work-form" data-url={initialRepositoryUrl ?? ''} />
     ),
 }));
+vi.mock('@/components/organizations/RegisterCompanyDialog', () => ({
+    RegisterCompanyDialog: ({ open }: { open: boolean }) => (
+        <div data-testid="register-company-dialog" data-open={String(open)} />
+    ),
+}));
 vi.mock('./git-provider-selector', () => ({
     GitProviderSelector: () => null,
 }));
@@ -83,10 +89,8 @@ function getTextarea(container: HTMLElement): HTMLTextAreaElement {
  * never touches words the user wrote.
  */
 describe('NewWorkClient chip seeding', () => {
-    const DIRECTORY_SEED =
-        'Directory of AI coding assistants with reviews, pricing tiers, and editor compatibility';
-    const BLOG_SEED =
-        'Personal blog about indie game development with postmortems and tooling tags';
+    const DIRECTORY_SEED = 'dashboard.newPage.examples.directory.codingAssistants';
+    const BLOG_SEED = 'dashboard.newPage.examples.blog.indieGames';
 
     function clickChip(container: HTMLElement, value: string) {
         // `testIdPrefix="new-work-kind"` on this surface's PromptChipsRow.
@@ -101,8 +105,7 @@ describe('NewWorkClient chip seeding', () => {
 
         clickChip(container, 'directory');
 
-        // The `e.g. "…"` wrapper is stripped — what lands in the box is a
-        // prompt the user can send as-is.
+        // The bare sentence without the `e.g. "…"` around it, so the user can send it as it is.
         expect(getTextarea(container).value).toBe(DIRECTORY_SEED);
     });
 
@@ -150,8 +153,10 @@ describe('NewWorkClient chip seeding', () => {
         expect(getTextarea(container).value).toBe('Prompt carried over from /new');
     });
 
-    it('does not seed from an inert “Soon” chip (store / company are not clickable)', () => {
-        const { container } = render(<NewWorkClient {...BASE_PROPS} disabledKinds={['store']} />);
+    it('does not seed from an inert “Soon” chip (a switched-off kind is not clickable)', () => {
+        const { container } = render(
+            <NewWorkClient {...BASE_PROPS} disabledKinds={['store', 'company']} />,
+        );
 
         for (const value of ['store', 'company']) {
             // Rendered as the inert span, so there is no click handler that
@@ -164,6 +169,33 @@ describe('NewWorkClient chip seeding', () => {
             expect(soon?.getAttribute('aria-disabled')).toBe('true');
         }
         expect(getTextarea(container).value).toBe('');
+    });
+});
+
+describe('NewWorkClient Company chip', () => {
+    function companyChip(container: HTMLElement): Element {
+        const chip = container.querySelector('button[data-testid="new-work-kind-company"]');
+        if (!chip) throw new Error('company chip not found');
+        return chip;
+    }
+
+    it('takes its label from the language files', () => {
+        const { container } = render(<NewWorkClient {...BASE_PROPS} />);
+
+        expect(companyChip(container).textContent).toBe('dashboard.newPage.chips.company');
+    });
+
+    it('opens the company form in place and leaves the prompt and the kind alone', () => {
+        const { container, getByTestId } = render(<NewWorkClient {...BASE_PROPS} />);
+        fireEvent.change(getTextarea(container), { target: { value: 'My own words' } });
+        expect(getByTestId('register-company-dialog').dataset.open).toBe('false');
+
+        fireEvent.click(companyChip(container));
+
+        expect(getByTestId('register-company-dialog').dataset.open).toBe('true');
+        expect(getTextarea(container).value).toBe('My own words');
+        const website = container.querySelector('[data-testid="new-work-kind-website"]');
+        expect(website?.getAttribute('aria-selected')).toBe('true');
     });
 });
 

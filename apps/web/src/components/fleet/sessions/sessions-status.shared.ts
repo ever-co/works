@@ -10,6 +10,7 @@ import {
     type FleetSessionStatusSource,
     type FleetSessionView,
 } from '@ever-works/contracts';
+import { fleetDuration } from '../fleet-duration.shared';
 
 /**
  * Session status, attention & board (FL-05, CONTRACTS §4.8, §5, spec FR-20 …
@@ -202,14 +203,14 @@ export function isAnswerable(attention: FleetSessionAttention | null | undefined
 // ─── Elapsed (FR-20: since finish when done, else since it moved) ──────────
 
 /** `42 s` · `12 min` · `3 h` · `2 d` — a short span. */
-export function shortSpan(ms: number): string {
+export function shortSpan(ms: number, locale: string): string {
     const seconds = Math.max(0, Math.floor(ms / 1000));
-    if (seconds < 60) return `${seconds} s`;
+    if (seconds < 60) return fleetDuration(seconds, 'second', locale);
     const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes} min`;
+    if (minutes < 60) return fleetDuration(minutes, 'minute', locale);
     const hours = Math.floor(minutes / 60);
-    if (hours < 48) return `${hours} h`;
-    return `${Math.floor(hours / 24)} d`;
+    if (hours < 48) return fleetDuration(hours, 'hour', locale);
+    return fleetDuration(Math.floor(hours / 24), 'day', locale);
 }
 
 /**
@@ -223,6 +224,7 @@ export function sessionElapsedSlot(
         attention?: FleetSessionAttention | null;
     },
     now: Date,
+    locale: string,
 ): {
     key: 'waiting' | 'doneAgo' | 'workingFor' | 'idleFor' | 'endedAgo' | 'startingFor';
     span: string;
@@ -235,7 +237,7 @@ export function sessionElapsedSlot(
               : (session.stateChangedAt ?? session.updatedAt ?? session.createdAt);
     const at = Date.parse(since ?? '');
     if (!Number.isFinite(at)) return null;
-    const span = shortSpan(now.getTime() - at);
+    const span = shortSpan(now.getTime() - at, locale);
     switch (session.state) {
         case 'needs_you':
             return { key: 'waiting', span };

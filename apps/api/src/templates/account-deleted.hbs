@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}"{{#if rtl}} dir="rtl"{{/if}}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your account was deleted</title>
+    <title>{{{text.title}}}</title>
     <style>
         body {
             margin: 0;
@@ -101,50 +101,47 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container"{{#if rtl}} dir="rtl"{{/if}}>
         <!-- Logo Section -->
         <div class="logo-section">
             <h1 class="logo-title">{{appName}}</h1>
-            <p class="logo-subtitle">by {{companyOwner}}</p>
+            <p class="logo-subtitle">{{{text.byline}}}</p>
         </div>
 
         <!-- Main Card -->
         <div class="main-card">
             <div class="icon">🗑️</div>
 
-            <h2 class="title">Your account was deleted</h2>
+            <h2 class="title">{{{text.heading}}}</h2>
 
             <p class="subtitle">
-                Your {{appName}} account and the personal data tied to it were deleted on {{deletedAt}}.
+                {{{text.intro}}}
             </p>
 
             <div class="details-box">
                 <p class="details-text">
-                    {{#if workspaceDeleted}}<strong>Workspace:</strong> deleted with its organizations and works.<br>{{/if}}
-                    {{#if workspaceTransferred}}<strong>Workspace:</strong> handed over to another member, who keeps its content.<br>{{/if}}
-                    {{#if worksDeleted}}<strong>Works deleted:</strong> {{worksDeleted}}<br>{{/if}}
-                    {{#if membershipsRemoved}}<strong>Organization memberships removed:</strong> {{membershipsRemoved}}<br>{{/if}}
-                    <strong>Sessions and API keys:</strong> revoked<br>
-                    {{#if subscriptionsCanceled}}<strong>Subscription:</strong> canceled (no further charges)<br>{{/if}}
+                    {{#if workspaceDeleted}}<strong>{{{text.workspaceLabel}}}</strong> {{{text.workspaceDeleted}}}<br>{{/if}}
+                    {{#if workspaceTransferred}}<strong>{{{text.workspaceLabel}}}</strong> {{{text.workspaceTransferred}}}<br>{{/if}}
+                    {{#if worksDeleted}}<strong>{{{text.worksDeletedLabel}}}</strong> {{worksDeleted}}<br>{{/if}}
+                    {{#if membershipsRemoved}}<strong>{{{text.membershipsRemovedLabel}}}</strong> {{membershipsRemoved}}<br>{{/if}}
+                    <strong>{{{text.sessionsLabel}}}</strong> {{{text.sessionsRevoked}}}<br>
+                    {{#if subscriptionsCanceled}}<strong>{{{text.subscriptionLabel}}}</strong> {{{text.subscriptionCanceled}}}<br>{{/if}}
                 </p>
             </div>
 
             <p class="security-alert">
-                We keep only what the law or our payment provider requires: invoices and payment records,
-                and a record of this deletion that holds no name or email address in clear text. Encrypted
-                backups roll over and are gone within their retention period. Git repositories in your own
-                GitHub account were not touched.
+                {{{text.kept}}}
             </p>
 
             <p class="security-alert">
-                If you did not ask for this, reply to this email right away.
+                {{{text.notYou}}}
             </p>
         </div>
 
         <!-- Footer -->
         <div class="footer">
             <p class="footer-text">
-                © {{currentYear}} {{companyOwner}} All rights reserved.
+                {{{text.copyright}}}
             </p>
         </div>
     </div>

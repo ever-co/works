@@ -1,32 +1,37 @@
 'use client';
 
 import { useState, useTransition, type KeyboardEvent } from 'react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { Gauge, RefreshCw } from 'lucide-react';
 import {
     deriveSkillCardState,
     type SkillCardState,
+    type SkillOpenRepair,
     type SkillReadinessDetail,
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import type { Skill } from '@/lib/api/skills';
+import type { Skill, SkillReadiness } from '@/lib/api/skills';
 import { refreshSkillReadiness, setSkillEnabled } from '@/lib/api/skill-shelf-client';
 import {
     SKILL_CARD_STATE_BODY_KEYS,
     SKILL_REQUIREMENT_KIND_KEYS,
+    isSkillMuted,
     skillRequirementFixHref,
     skillRequirementFixLabelKey,
     skillRequirementStatusKey,
 } from '@/lib/skill-readiness';
 import { SkillReadinessBadge } from './SkillReadinessBadge';
+import { SkillRepairActions } from './SkillRepairActions';
 
 interface PanelState {
     cardState: SkillCardState;
     detail: SkillReadinessDetail | null;
     checkedAt: string | null;
     stale: boolean;
+    openRepair: SkillOpenRepair | null;
 }
 
 /**
@@ -41,28 +46,33 @@ interface PanelState {
  */
 export function SkillReadinessPanel({ skill }: { skill: Skill }) {
     const t = useTranslations('dashboard.skillsPage.readiness');
-    const format = useFormatter();
+    const relativeTimeText = useRelativeTimeText();
     const [state, setState] = useState<PanelState>({
         cardState: deriveSkillCardState(skill),
         detail: skill.readinessDetail ?? null,
         checkedAt: skill.readinessCheckedAt ?? null,
         stale: false,
+        openRepair: skill.openRepair ?? null,
     });
     const [error, setError] = useState<string | null>(null);
     const [checking, startChecking] = useTransition();
     const [switching, startSwitching] = useTransition();
 
+    const showReadiness = (next: Omit<SkillReadiness, 'id' | 'readiness'>) => {
+        setState((current) => ({
+            cardState: next.cardState,
+            detail: next.readinessDetail,
+            checkedAt: next.readinessCheckedAt,
+            stale: Boolean(next.stale),
+            openRepair: next.openRepair === undefined ? current.openRepair : next.openRepair,
+        }));
+    };
+
     const recheck = () => {
         setError(null);
         startChecking(async () => {
             try {
-                const result = await refreshSkillReadiness(skill.id);
-                setState({
-                    cardState: result.cardState,
-                    detail: result.readinessDetail,
-                    checkedAt: result.readinessCheckedAt,
-                    stale: Boolean(result.stale),
-                });
+                showReadiness(await refreshSkillReadiness(skill.id));
             } catch {
                 setError(t('recheckFailed'));
             }
@@ -83,6 +93,8 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
 
     const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
         const target = event.target as HTMLElement;
+        // The dialogs are drawn outside the panel, and React still sends their keys here.
+        if (!event.currentTarget.contains(target)) return;
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
         if (
             (event.key === 'r' || event.key === 'R') &&
@@ -96,10 +108,7 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
     };
 
     const requirements = state.detail?.requirements ?? [];
-    const muted =
-        state.cardState === 'needs_setup' &&
-        (state.detail?.boundTargetCount ?? 0) > 0 &&
-        state.detail?.mutedBindingCount === state.detail?.boundTargetCount;
+    const muted = isSkillMuted(state.cardState, state.detail);
 
     return (
         <>
@@ -125,7 +134,7 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                         <span data-testid="skill-readiness-checked">
                             {state.checkedAt
                                 ? t('checkedAgo', {
-                                      ago: format.relativeTime(new Date(state.checkedAt)),
+                                      ago: relativeTimeText(state.checkedAt),
                                   })
                                 : t('neverChecked')}
                         </span>
@@ -163,10 +172,6 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                                 >
                                     {t('fixSwitchOn')}
                                 </button>
-                            ) : state.cardState === 'needs_setup' ? (
-                                <a href="#skill-bindings" className="underline underline-offset-2">
-                                    {t('fixAttach')}
-                                </a>
                             ) : null
                         }
                     />
@@ -186,6 +191,16 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                         </p>
                     ) : null}
                 </div>
+                <SkillRepairActions
+                    skill={skill}
+                    state={state.cardState}
+                    detail={state.detail}
+                    openRepair={state.openRepair}
+                    onRepaired={showReadiness}
+                    onAlreadyOpen={(openRepair) =>
+                        setState((current) => ({ ...current, openRepair }))
+                    }
+                />
             </section>
 
             <section
@@ -205,13 +220,13 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                     </p>
                 ) : (
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs">
+                        <table className="w-full text-start text-xs">
                             <thead className="text-text-muted dark:text-text-muted-dark">
                                 <tr>
-                                    <th scope="col" className="py-1 pr-3 font-medium">
+                                    <th scope="col" className="py-1 pe-3 font-medium">
                                         {t('columnKind')}
                                     </th>
-                                    <th scope="col" className="py-1 pr-3 font-medium">
+                                    <th scope="col" className="py-1 pe-3 font-medium">
                                         {t('columnName')}
                                     </th>
                                     <th scope="col" className="py-1 font-medium">
@@ -229,10 +244,10 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                                             data-status={requirement.status}
                                             className="border-t border-border/40 dark:border-border-dark/40"
                                         >
-                                            <td className="py-1.5 pr-3 text-text-secondary dark:text-text-secondary-dark">
+                                            <td className="py-1.5 pe-3 text-text-secondary dark:text-text-secondary-dark">
                                                 {t(SKILL_REQUIREMENT_KIND_KEYS[requirement.kind])}
                                             </td>
-                                            <td className="py-1.5 pr-3 font-mono text-text dark:text-text-dark">
+                                            <td className="py-1.5 pe-3 font-mono text-text dark:text-text-dark">
                                                 {requirement.id}
                                             </td>
                                             <td className="py-1.5 text-text-secondary dark:text-text-secondary-dark">
@@ -242,7 +257,7 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                                                 {requirement.status !== 'met' && href ? (
                                                     <Link
                                                         href={href}
-                                                        className="ml-2 text-primary underline-offset-2 hover:underline"
+                                                        className="ms-2 text-primary underline-offset-2 hover:underline"
                                                     >
                                                         {t(
                                                             skillRequirementFixLabelKey(
@@ -253,7 +268,7 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                                                 ) : null}
                                                 {requirement.status !== 'met' &&
                                                 requirement.kind === 'credential' ? (
-                                                    <span className="ml-2 text-text-muted dark:text-text-muted-dark">
+                                                    <span className="ms-2 text-text-muted dark:text-text-muted-dark">
                                                         {t('fixCredentialHint')}
                                                     </span>
                                                 ) : null}

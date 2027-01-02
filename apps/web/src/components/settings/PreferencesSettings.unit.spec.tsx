@@ -7,6 +7,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
  */
 
 const replaceMock = vi.hoisted(() => vi.fn());
+const keepLanguageMock = vi.hoisted(() => vi.fn());
 
 vi.mock('next-intl', () => ({
     useTranslations: (namespace: string) => (key: string) => `${namespace}.${key}`,
@@ -20,12 +21,15 @@ vi.mock('@/i18n/navigation', () => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 
+vi.mock('@/i18n/keep-language', () => ({ keepLanguage: keepLanguageMock }));
+
 import { PreferencesSettings } from './PreferencesSettings';
 import { endonym } from './LanguagePreference';
 
 beforeEach(() => {
     window.localStorage.clear();
     replaceMock.mockReset();
+    keepLanguageMock.mockReset();
     window.history.replaceState({}, '', '/settings/preferences');
     vi.stubGlobal(
         'matchMedia',
@@ -86,6 +90,16 @@ describe('PreferencesSettings', () => {
         ).toBe(endonym('de'));
         fireEvent.change(select, { target: { value: 'fr' } });
         expect(replaceMock).toHaveBeenCalledWith('/settings/preferences', { locale: 'fr' });
+    });
+
+    it('switches the page, then keeps the new language on the account', () => {
+        render(<PreferencesSettings appLauncherEnabled={false} />);
+        fireEvent.change(screen.getByTestId('language-preference'), { target: { value: 'de' } });
+        expect(replaceMock).toHaveBeenCalledWith('/settings/preferences', { locale: 'de' });
+        expect(keepLanguageMock).toHaveBeenCalledWith('de');
+        const switchedFirst =
+            replaceMock.mock.invocationCallOrder[0] < keepLanguageMock.mock.invocationCallOrder[0];
+        expect(switchedFirst).toBe(true);
     });
 
     it('keeps the query string when the language changes', () => {

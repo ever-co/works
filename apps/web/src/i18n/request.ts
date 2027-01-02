@@ -1,7 +1,9 @@
 import { Formats, hasLocale } from 'next-intl';
 import { routing } from './routing';
-import deepmerge from 'deepmerge';
+import { mergeMessages } from './merge-messages';
+import { resolvePageTimeZone } from '@/lib/page-time-zone';
 
+import { cookies } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
 
 export const formats = {
@@ -37,10 +39,14 @@ export default getRequestConfig(async ({ requestLocale }) => {
     const safeLocale = SAFE_LOCALE_RE.test(locale) ? locale : routing.defaultLocale;
     const userMessages = (await import(`../../messages/${safeLocale}.json`)).default;
     const defaultMessages = (await import(`../../messages/en.json`)).default;
-    const messages = deepmerge(defaultMessages, userMessages) as any;
+    const messages = mergeMessages(defaultMessages, userMessages) as any;
+
+    const cookieStore = await cookies();
+    const timeZone = resolvePageTimeZone((name) => cookieStore.get(name)?.value);
 
     return {
         locale,
         messages,
+        timeZone,
     };
 });

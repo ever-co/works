@@ -134,14 +134,17 @@ export class FleetCheckoutRepository {
     }
 
     /**
-     * Compare-and-set on `updatedAt` (the reconcile sweep's idempotency, plan
-     * §10): true when this write won, false when someone changed the row first.
+     * Compare-and-set on the state `row` was read in (the reconcile sweep's
+     * idempotency, plan §10): true when this write won, false when the row
+     * moved to another state first. Not on `updatedAt`: Postgres keeps that
+     * time to the microsecond and the app reads it to the millisecond, so a
+     * guard on it never matched there and the sweep closed nothing.
      */
-    async updateIfUnchanged(
-        row: Pick<FleetCheckout, 'id' | 'updatedAt'>,
+    async updateIfStateUnchanged(
+        row: Pick<FleetCheckout, 'id' | 'state'>,
         patch: Partial<FleetCheckout>,
     ): Promise<boolean> {
-        const where: FindOptionsWhere<FleetCheckout> = { id: row.id, updatedAt: row.updatedAt };
+        const where: FindOptionsWhere<FleetCheckout> = { id: row.id, state: row.state };
         const result = await this.repository.update(where, patch);
         return (result.affected ?? 0) > 0;
     }

@@ -3,7 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
+import { runTaskAction } from '@/app/actions/tasks';
 import type { Task, TaskStatus } from '@/lib/api/tasks';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 import { TasksKanbanView, type TasksKanbanViewProps } from './TasksKanbanView';
 
 /**
@@ -70,12 +72,30 @@ const countOf = (status: TaskStatus) =>
 
 const cardsIn = (status: TaskStatus) => within(column(status)).queryAllByTestId('task-kanban-card');
 
+const openMoveMenu = (card: HTMLElement) =>
+    fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
+
 describe('TasksKanbanView', () => {
     beforeEach(() => {
         transitionTaskBoardAction.mockReset();
         listTaskRunCandidatesAction.mockReset().mockResolvedValue([{ source: 'task' }]);
         runTasksBatchAction.mockReset();
         toastError.mockReset();
+    });
+
+    it('says that the runs may have started when "Run all" gets no answer', async () => {
+        runTasksBatchAction.mockRejectedValue(lostConnection());
+        renderBoard({ tasks: [task()] });
+        const runAll = within(column('todo')).getByRole('button', { name: 'Run all' });
+        fireEvent.click(runAll);
+
+        await waitFor(() =>
+            expect(toastError).toHaveBeenCalledWith(
+                noAnswerToChange,
+                expect.objectContaining({ description: 'It may have started all the same.' }),
+            ),
+        );
+        expect(runTasksBatchAction).toHaveBeenCalledTimes(1);
     });
 
     describe('with server totals', () => {
@@ -258,8 +278,8 @@ describe('TasksKanbanView', () => {
             renderBoard({ tasks: [movable], totals: { todo: 5, blocked: 2 }, loadColumn: vi.fn() });
 
             const card = cardsIn('todo')[0];
-            fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-            fireEvent.click(within(card).getByRole('button', { name: 'Blocked' }));
+            openMoveMenu(card);
+            fireEvent.click(screen.getByRole('menuitem', { name: 'Blocked' }));
 
             await waitFor(() => expect(countOf('blocked')).toBe('3'));
             expect(countOf('todo')).toBe('4');
@@ -279,10 +299,30 @@ describe('TasksKanbanView', () => {
             );
         });
 
+        it('shows the translated text of a refusal the server gave a code', async () => {
+            transitionTaskBoardAction.mockResolvedValue({
+                ok: false,
+                code: 'TASK_BLOCKERS_OPEN',
+                message: 'Task cannot transition to in_progress — has 2 open blocker(s).',
+            });
+            renderBoard({ tasks: [task({ title: 'Blocked by two' })], loadColumn: vi.fn() });
+
+            const card = cardsIn('todo')[0];
+            openMoveMenu(card);
+            fireEvent.click(screen.getByRole('menuitem', { name: 'In progress' }));
+
+            await waitFor(() =>
+                expect(within(cardsIn('todo')[0]).getByRole('alert').textContent).toBe(
+                    'This Task still has open blockers. Finish or remove them, then move it again.',
+                ),
+            );
+            expect(screen.queryByRole('menu')).toBeNull();
+        });
+
         const moveCard = (status: TaskStatus, title: string, to: string) => {
             const card = cardsIn(status).find((element) => within(element).queryByText(title))!;
-            fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-            fireEvent.click(within(card).getByRole('button', { name: to }));
+            openMoveMenu(card);
+            fireEvent.click(screen.getByRole('menuitem', { name: to }));
         };
 
         it('reads the next page from the server’s position, not from the cards shown, after a card is moved in', async () => {
@@ -477,26 +517,59 @@ describe('TasksKanbanView', () => {
         });
     });
 
+    it('gives the name of a column its room before the label of its run button', () => {
+        renderBoard({ tasks: [task()], totals: { todo: 1 }, loadColumn: vi.fn() });
+
+        const name = within(column('todo')).getByTestId('task-board-column-name');
+        const runAll = within(column('todo')).getByRole('button', { name: 'Run all' });
+
+        expect(name).toHaveTextContent('To do');
+        expect(name).toHaveClass('min-w-0', 'grow');
+        expect(name).not.toHaveClass('flex-1');
+        expect(runAll).toHaveClass('min-w-3', 'shrink-[9999]');
+        expect(within(runAll).getByText('Run all')).toHaveClass('truncate');
+    });
+
     it('offers only the legal moves, labelled from the status catalogue', () => {
         renderBoard({ tasks: [task({ status: 'backlog' })] });
         const card = cardsIn('backlog')[0];
-        fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-        const targets = within(card)
-            .getAllByRole('button')
-            .filter((button) => button.getAttribute('data-status'))
-            .map((button) => button.textContent);
+        openMoveMenu(card);
+        const targets = screen.getAllByRole('menuitem').map((target) => target.textContent);
         expect(targets).toEqual(['To do', 'Cancelled']);
+    });
+
+    it('opens the moves outside the scrolling column, on a solid background', () => {
+        renderBoard({ tasks: [task({ status: 'backlog' })] });
+        openMoveMenu(cardsIn('backlog')[0]);
+
+        const menu = screen.getByRole('menu');
+        expect(column('backlog')).not.toContainElement(menu);
+        expect(menu).toHaveClass('bg-surface', 'dark:bg-surface-dark');
+    });
+
+    it('does not start the Agent when a letter is typed in the open menu', async () => {
+        vi.mocked(runTaskAction).mockResolvedValue({
+            ok: false,
+            code: 'RUN_FAILED',
+            message: 'No Agent is free.',
+        });
+        renderBoard({ tasks: [task({ status: 'backlog' })] });
+        const card = cardsIn('backlog')[0];
+        openMoveMenu(card);
+
+        fireEvent.keyDown(screen.getByRole('menu'), { key: 'r' });
+        expect(runTaskAction).not.toHaveBeenCalled();
+
+        fireEvent.keyDown(card, { key: 'r' });
+        expect(await within(card).findByText('No Agent is free.')).toBeInTheDocument();
     });
 
     // EW-P1-6 — a cancelled Task re-opens into the backlog or todo, nowhere else.
     it('offers only the re-open moves on a cancelled card', () => {
         renderBoard({ tasks: [task({ status: 'cancelled' })] });
         const card = cardsIn('cancelled')[0];
-        fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-        const targets = within(card)
-            .getAllByRole('button')
-            .filter((button) => button.getAttribute('data-status'))
-            .map((button) => button.textContent);
+        openMoveMenu(card);
+        const targets = screen.getAllByRole('menuitem').map((target) => target.textContent);
         expect(targets).toEqual(['Backlog', 'To do']);
     });
 
@@ -508,13 +581,36 @@ describe('TasksKanbanView', () => {
         });
         renderBoard({ tasks: [task({ status: 'todo' })] });
         const card = cardsIn('todo')[0];
-        fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-        fireEvent.click(within(card).getByRole('button', { name: 'Cancelled' }));
+        openMoveMenu(card);
+        fireEvent.click(screen.getByRole('menuitem', { name: 'Cancelled' }));
 
         await waitFor(() => expect(cardsIn('todo')).toHaveLength(1));
         expect(within(cardsIn('todo')[0]).getByRole('alert').textContent).toBe(
             "Couldn't move this Task.",
         );
+    });
+
+    it('moves the date to a second line when the words of the language are too long for one', () => {
+        renderBoard({ tasks: [task()] });
+        const dateLine = screen.getByText('Sep 9').parentElement;
+        expect(dateLine).toHaveClass('ms-auto', 'flex-wrap');
+        expect(dateLine).not.toHaveClass('shrink-0');
+        expect(dateLine?.parentElement).toHaveClass('flex-wrap');
+    });
+
+    it('keeps the reason of a refused start inside the card', async () => {
+        vi.mocked(runTaskAction).mockResolvedValueOnce({
+            ok: false,
+            code: 'RUN_FAILED',
+            message: 'No job runtime is set up on this install.',
+        });
+        renderBoard({ tasks: [task()] });
+        fireEvent.click(screen.getByTestId('task-run-button'));
+        const reason = await screen.findByText('No job runtime is set up on this install.');
+        // Across the card, below the line with the buttons, which has no room for a sentence.
+        const place = reason.parentElement;
+        expect(place?.parentElement).toBe(screen.getByTestId('task-kanban-card'));
+        expect(place).not.toContainElement(screen.getByTestId('task-run-button'));
     });
 
     it('explains, once per drag, why a cancelled Task can only be dropped on Backlog or To do', () => {
@@ -543,5 +639,121 @@ describe('TasksKanbanView', () => {
         renderBoard({ tasks: [task({ priority: 'p0' })] });
         const chip = within(cardsIn('todo')[0]).getByText('p0');
         expect(chip.getAttribute('title')).toBe('Priority: Urgent');
+    });
+
+    describe('sub-tasks and recurring Tasks', () => {
+        const parent = () =>
+            task({ id: 'page', title: 'Launch page', subtasks: { done: 2, total: 6 } });
+
+        it('shows how much of a Task is done, and opens the list of its sub-tasks', () => {
+            renderBoard({ tasks: [parent(), task({ subtasks: null })] });
+            const chips = screen.getAllByTestId('task-subtasks-chip');
+            expect(chips).toHaveLength(1);
+            expect(chips[0]).toHaveTextContent('2 of 6 done');
+            expect(chips[0]).toHaveAttribute('href', '/tasks/page#sub-tasks');
+        });
+
+        it('names the parent on the card of a sub-task', () => {
+            const named = { id: 'page', slug: 'T-1', title: 'Launch page' };
+            renderBoard({ tasks: [task({ parentTaskId: 'page', parent: named })] });
+            const chip = screen.getByTestId('task-parent-chip');
+            expect(chip).toHaveTextContent('Sub-task of Launch page');
+            expect(chip).toHaveAttribute('href', '/tasks/page');
+        });
+
+        it('counts a sub-task on its parent the moment it is done, and again when that is refused', async () => {
+            let refuse: (value: unknown) => void = () => undefined;
+            transitionTaskBoardAction.mockReturnValue(
+                new Promise((resolve) => {
+                    refuse = resolve;
+                }),
+            );
+            const step = task({ status: 'in_review', parentTaskId: 'page' });
+            renderBoard({ tasks: [parent(), step] });
+
+            openMoveMenu(cardsIn('in_review')[0]);
+            fireEvent.click(screen.getByRole('menuitem', { name: 'Done' }));
+            await waitFor(() =>
+                expect(screen.getByTestId('task-subtasks-chip')).toHaveTextContent('3 of 6 done'),
+            );
+
+            await act(async () => refuse({ ok: false }));
+            expect(screen.getByTestId('task-subtasks-chip')).toHaveTextContent('2 of 6 done');
+        });
+
+        it('marks a recurring Task, which moves from its menu and not by a drag', () => {
+            renderBoard({ tasks: [task({ isRecurring: true })] });
+            const card = cardsIn('todo')[0];
+            expect(within(card).getByTestId('task-recurring-chip')).toHaveTextContent('Recurring');
+            expect(card).toHaveAttribute('draggable', 'false');
+            expect(within(card).getByRole('button', { name: 'Move →' })).toBeTruthy();
+        });
+    });
+
+    describe('what needs a person', () => {
+        const run = {
+            id: 'run-1',
+            status: 'completed' as const,
+            currentActivity: null,
+            totalTokens: null,
+            changedFilesCount: null,
+            startedAt: null,
+        };
+        const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+
+        it('links a card to the decision that waits longest, and never calls its run completed', () => {
+            renderBoard({
+                tasks: [
+                    task({
+                        id: 'asked',
+                        openDecisions: { count: 2, firstId: 'item-7' },
+                        run: { ...run, awaitingInput: true },
+                    }),
+                ],
+            });
+
+            const chip = screen.getByTestId('task-waiting-chip');
+            expect(chip).toHaveTextContent('Waiting for you (2)');
+            expect(chip).toHaveAttribute('href', '/inbox?view=decisions&taskId=asked&id=item-7');
+            expect(screen.getByTestId('task-run-chip')).toHaveTextContent('Waiting');
+            expect(screen.queryByText('Completed')).toBeNull();
+        });
+
+        it('keeps the run chip as it was when nothing waits', () => {
+            renderBoard({ tasks: [task({ openDecisions: null, run })] });
+            expect(screen.queryByTestId('task-waiting-chip')).toBeNull();
+            expect(screen.getByTestId('task-run-chip')).toHaveTextContent('Completed');
+        });
+
+        it('flags a Task in progress that nothing has moved for two days', () => {
+            renderBoard({
+                tasks: [
+                    task({ title: 'Stopped', status: 'in_progress', updatedAt: daysAgo(3.5) }),
+                    task({ title: 'Fresh', status: 'in_progress', updatedAt: daysAgo(1) }),
+                    task({
+                        title: 'Working',
+                        status: 'in_progress',
+                        updatedAt: daysAgo(4),
+                        run: { ...run, status: 'running' },
+                    }),
+                ],
+            });
+            const flags = screen.getAllByTestId('task-stall-flag');
+            expect(flags).toHaveLength(1);
+            expect(flags[0]).toHaveTextContent('No movement for 3 days');
+            expect(flags[0].closest('[data-testid="task-kanban-card"]')).toHaveTextContent(
+                'Stopped',
+            );
+        });
+
+        it('does not flag an old Task the moment it is moved into In progress', async () => {
+            transitionTaskBoardAction.mockReturnValue(new Promise(() => undefined));
+            renderBoard({ tasks: [task({ updatedAt: daysAgo(9) })] });
+            openMoveMenu(cardsIn('todo')[0]);
+            fireEvent.click(screen.getByRole('menuitem', { name: 'In progress' }));
+
+            await waitFor(() => expect(cardsIn('in_progress')).toHaveLength(1));
+            expect(screen.queryByTestId('task-stall-flag')).toBeNull();
+        });
     });
 });

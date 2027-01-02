@@ -7,7 +7,12 @@ import type {
 	PipelineResult,
 	StepStatus
 } from '@ever-works/plugin';
-import { buildCancelledPipelineResult, buildErrorPipelineResult, createEmptyPipelineOutputs } from '@ever-works/plugin';
+import {
+	buildCancelledPipelineResult,
+	buildErrorPipelineResult,
+	createEmptyPipelineOutputs,
+	readScopedSettings
+} from '@ever-works/plugin';
 import type { AgentPipelineStepId, AgentPipelineMetrics, TokenUsageBreakdown } from '../types.js';
 import { AGENT_PIPELINE_STEP_IDS } from '../types.js';
 import { STEP_DEFINITIONS } from '../steps.js';
@@ -84,19 +89,7 @@ export async function resolveSettings(
 	if (!context) return {};
 
 	try {
-		const [userSettings, workSettings] = await Promise.all([
-			context.getSettings('user', userId),
-			context.getSettings('work', workId)
-		]);
-
-		const merged: PluginSettings = { ...userSettings };
-		for (const key in workSettings) {
-			if (workSettings[key] !== undefined && workSettings[key] !== null) {
-				merged[key] = workSettings[key];
-			}
-		}
-
-		return merged;
+		return await readScopedSettings(context, userId, workId);
 	} catch {
 		return {};
 	}

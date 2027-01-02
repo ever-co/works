@@ -3,9 +3,11 @@ import { randomUUID } from 'node:crypto';
 import { WORK_SI_MODEL, type WorkSiTrainingView } from '@ever-works/contracts';
 import { digest, type SiteRegistry } from './bindings';
 import { bad, record } from './evidence';
+import { publicationSecond, wrongDateUnit } from './publication-dates';
 import { publicEnabled, type Directory, type DirectoryLoader } from './runtime';
 import { stale, type ReleaseStore } from './store';
 import { trainingProgress } from './training-progress';
+import type { TrainingGeneration } from './training-store';
 import {
     TrainingRegistry,
     licensedExamples,
@@ -16,6 +18,16 @@ import {
 
 const unavailable = () => new NotFoundException('Training approval is unavailable.');
 
+function advances(previous: TrainingGeneration, next: TrainingGeneration) {
+    if (previous.ownerScopeDigest === next.ownerScopeDigest) {
+        return (
+            previous.ownershipEpoch <= next.ownershipEpoch &&
+            previous.policyEpoch <= next.policyEpoch
+        );
+    }
+    return previous.ownershipEpoch < next.ownershipEpoch && previous.policyEpoch < next.policyEpoch;
+}
+
 function selection(view: WorkSiTrainingView, input: unknown) {
     const {
         digest: reviewed,
@@ -23,6 +35,7 @@ function selection(view: WorkSiTrainingView, input: unknown) {
         confirmRights,
     } = record(input, ['action', 'revision', 'digest', 'sourceRefs', 'confirmRights']);
     if (reviewed !== view.digest) throw stale();
+    if (!publicationSecond(view.licenseExpiry)) throw wrongDateUnit();
     if (
         confirmRights !== true ||
         !Array.isArray(sourceRefs) ||
@@ -56,7 +69,7 @@ export class Training {
     private async context(work: Directory) {
         const binding = this.registry.resolve(work);
         const plan = this.policies.policy(work);
-        if (!binding || !plan || work.pausedAt || !publicEnabled(work, binding))
+        if (!binding?.ownershipEpoch || !plan || work.pausedAt || !publicEnabled(work, binding))
             throw unavailable();
         const key = this.registry.signingKey!;
         const { release } = await this.store.read(binding, key);
@@ -70,14 +83,31 @@ export class Training {
             plan,
             examples,
         ]);
-        return { key, snapshot, examples, plan, releaseId: release.id };
+        const generation = {
+            ownerScopeDigest: digest([work.id, work.userId, work.tenantId, work.organizationId]),
+            ownershipEpoch: binding.ownershipEpoch,
+            policyEpoch: plan.policyEpoch,
+        };
+        return { key, snapshot, examples, plan, releaseId: release.id, generation };
     }
 
-    async preview(work: Directory): Promise<WorkSiTrainingView> {
-        const { key, snapshot, examples, plan, releaseId } = await this.context(work);
+    private async review(work: Directory) {
+        const { key, snapshot, examples, plan, releaseId, generation } = await this.context(work);
         const { revision, decision } = await this.store.training.latest(work.id, key);
-        const approval = decision?.digest === snapshot ? decision.approval : undefined;
-        return {
+        const prior = decision?.generation;
+        const bound =
+            prior?.ownerScopeDigest === generation.ownerScopeDigest &&
+            prior.ownershipEpoch === generation.ownershipEpoch &&
+            prior.policyEpoch === generation.policyEpoch;
+        // A signed pre-generation receipt can still be displayed and withdrawn
+        // by its owner. It cannot authorize reads or progress lookups.
+        const approval =
+            decision?.actor === work.userId &&
+            decision.digest === snapshot &&
+            (bound || prior === undefined)
+                ? decision.approval
+                : undefined;
+        const view: WorkSiTrainingView = {
             revision,
             digest: snapshot,
             releaseId,
@@ -86,6 +116,11 @@ export class Training {
             licenseExpiry: plan.expiresAt,
             ...(approval && approval.expiresAt > nowSeconds() ? { approval } : {}),
         };
+        return { view, bound, prior, generation };
+    }
+
+    async preview(work: Directory): Promise<WorkSiTrainingView> {
+        return (await this.review(work)).view;
     }
 
     private async current(workId: string) {
@@ -96,7 +131,8 @@ export class Training {
 
     async ownerView(work: Directory, actor: string) {
         if (work.userId !== actor) throw unavailable();
-        const view = await this.preview(work);
+        const { view, bound } = await this.review(work);
+        if (!bound) return view;
         const progress = await trainingProgress(work, view);
         if (progress === undefined) return view;
         const latest = await this.current(work.id);
@@ -119,12 +155,13 @@ export class Training {
             'sourceRefs',
             'confirmRights',
         ]);
-        const view = await this.preview(work);
+        const { view, generation, prior } = await this.review(work);
         if (revision !== view.revision) throw stale();
         if (action === 'withdraw') {
             record(input, ['action', 'revision']);
             if (!view.approval) throw stale();
         } else if (action !== 'approve' || view.approval) throw bad();
+        if (prior && !advances(prior, generation)) throw stale();
         const approval = action === 'approve' ? selection(view, input) : undefined;
         await recheck();
         const fresh = await this.current(work.id);
@@ -133,6 +170,7 @@ export class Training {
             actor,
             recordedAt: nowSeconds(),
             digest: view.digest,
+            generation,
             approval,
         });
         return this.current(work.id);
@@ -143,17 +181,36 @@ export class Training {
         if (
             !validWork(workId) ||
             typeof consentRef !== 'string' ||
-            !this.policies.authorized(workId, authorization)
+            !this.policies.allowsLookup(workId, authorization)
         )
             throw unavailable();
-        const view = await this.current(workId);
+        const current = async () => {
+            const work = await this.load(workId);
+            if (!work || work.id !== workId || !this.policies.authorized(work, authorization))
+                throw unavailable();
+            return work;
+        };
+        const approved = async () => {
+            const { view, bound } = await this.review(await current());
+            if (!bound) throw unavailable();
+            return view;
+        };
+        const view = await approved();
         if (view.approval?.consentRef !== consentRef) throw unavailable();
         const selected = new Set(view.approval.sourceRefs);
         const examples = view.examples.filter((x) => selected.has(x.sourceRef));
-        const latest = await this.current(workId);
+        const latest = await approved();
+        // A transfer, pause or token rotation can race the last receipt read.
+        const work = await current();
+        const binding = this.registry.resolve(work);
         if (
+            !binding ||
+            work.pausedAt ||
+            !publicEnabled(work, binding) ||
+            latest.digest !== view.digest ||
             latest.revision !== view.revision ||
             latest.approval?.consentRef !== consentRef ||
+            latest.approval.expiresAt <= nowSeconds() ||
             !examples.length
         )
             throw unavailable();

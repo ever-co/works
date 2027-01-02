@@ -14,6 +14,8 @@
  * lives at the git facade + the Task finalize path.
  */
 
+import { branchWildcardMatches } from './branch-wildcard.js';
+
 /** Merge strategy a provider can be asked to use when landing a pull request. */
 export type MergeMethod = 'merge' | 'squash' | 'rebase';
 
@@ -165,30 +167,6 @@ export function sameMergeBranch(a: string | null | undefined, b: string | null |
 	return left !== null && left === normalizeFloorRef(b);
 }
 
-/** `*` matches any run of characters (including `/` and none); everything else is literal. */
-function wildcardMatches(pattern: string, value: string): boolean {
-	let p = 0;
-	let v = 0;
-	let starP = -1;
-	let starV = 0;
-	while (v < value.length) {
-		if (p < pattern.length && pattern[p] === '*') {
-			starP = p++;
-			starV = v;
-		} else if (p < pattern.length && pattern[p] === value[v]) {
-			p++;
-			v++;
-		} else if (starP !== -1) {
-			p = starP + 1;
-			v = ++starV;
-		} else {
-			return false;
-		}
-	}
-	while (p < pattern.length && pattern[p] === '*') p++;
-	return p === pattern.length;
-}
-
 /**
  * The first entry of `patterns` (a policy's `protectedBranches`) that names
  * `ref`, or `null`. An entry is a branch name or a name with `*` wildcards
@@ -205,7 +183,7 @@ export function findProtectedMergeBranch(ref: string | null | undefined, pattern
 	for (const raw of patterns) {
 		const pattern = normalizeFloorRef(raw);
 		if (pattern === null) continue;
-		if (pattern === target || (pattern.includes('*') && wildcardMatches(pattern, target))) return raw;
+		if (pattern === target || (pattern.includes('*') && branchWildcardMatches(pattern, target))) return raw;
 	}
 	return null;
 }

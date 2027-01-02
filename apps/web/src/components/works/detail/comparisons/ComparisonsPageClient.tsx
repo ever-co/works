@@ -20,7 +20,7 @@ import {
     ComboboxOptions,
     ComboboxOption,
 } from '@headlessui/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
@@ -33,10 +33,13 @@ import {
     DialogClose,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import type { ComparisonData } from '@/lib/api/work';
+import type { ComparisonData, ComparisonResult } from '@/lib/api/work';
 import type { ProviderOption } from '@/lib/api/types-only';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { buildPublicComparisonUrl, formatComparisonDate } from '@/lib/utils/comparison';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
 import { ProviderSelector } from '@/components/works/detail/generator/ProviderSelector';
 import {
     generateNextComparison,
@@ -50,6 +53,7 @@ import {
     type ComparisonPairItem,
 } from '@/app/actions/dashboard/comparisons';
 import { ComparisonGenerationProgress } from './ComparisonGenerationProgress';
+import { ScheduledComparisonsToggle } from './ScheduledComparisonsToggle';
 
 interface ComparisonsPageClientProps {
     workId: string;
@@ -57,6 +61,8 @@ interface ComparisonsPageClientProps {
     initialComparisons: ComparisonData[];
     availableProviders: ProviderOption[];
     initialAiConfig: { provider: string | null; model: string | null; extendedAnalysis?: boolean };
+    /** The Work's scheduled-generation switch; `null` hides it. */
+    scheduledComparisons?: boolean | null;
 }
 
 export function ComparisonsPageClient({
@@ -65,6 +71,7 @@ export function ComparisonsPageClient({
     initialComparisons,
     availableProviders,
     initialAiConfig,
+    scheduledComparisons = null,
 }: ComparisonsPageClientProps) {
     // Items power the manual pair-selector + the "Generate Next"
     // enable check. They're fetched client-side because the API call
@@ -89,6 +96,9 @@ export function ComparisonsPageClient({
     const itemsList: ComparisonPairItem[] = items ?? [];
     const isLoadingItems = items === null;
     const t = useTranslations('dashboard.workDetail.comparisons');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
+    const locale = useLocale();
     const [comparisons, setComparisons] = useState<ComparisonData[]>(initialComparisons);
     const [isPending, startTransition] = useTransition();
     const [selectedItemA, setSelectedItemA] = useState('');
@@ -170,24 +180,35 @@ export function ComparisonsPageClient({
         .filter((item) => queryB === '' || item.name.toLowerCase().includes(queryB.toLowerCase()));
 
     const refreshComparisons = useCallback(async () => {
-        try {
-            const updated = await listComparisons(workId);
-            setComparisons(updated);
-        } catch {
-            // Fallback: reload if fetch fails
-            window.location.reload();
+        const updated = await answerOf(listComparisons(workId), { canRepeat: true });
+        if (isLostAnswer(updated)) {
+            toast.error(updated.error);
+            return;
         }
-    }, [workId]);
+        setComparisons(updated);
+    }, [answerOf, workId]);
+
+    const sayWhySkipped = (result: ComparisonResult) => {
+        if (result.reason === 'already_running') {
+            toast.info(t('toast.alreadyRunning'));
+            return;
+        }
+        toast.info(result.message);
+    };
 
     const handleGenerateNext = () => {
         startTransition(async () => {
-            const result = await generateNextComparison(workId);
+            const result = await answerOf(generateNextComparison(workId));
 
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => void refreshComparisons());
+                return;
+            }
             if (result.status === 'success') {
                 toast.success(result.message);
                 await refreshComparisons();
             } else if (result.status === 'skipped') {
-                toast.info(result.message);
+                sayWhySkipped(result);
             } else {
                 toast.error(result.message);
             }
@@ -206,13 +227,19 @@ export function ComparisonsPageClient({
         }
 
         startTransition(async () => {
-            const result = await generateManualComparison(workId, selectedItemA, selectedItemB);
+            const result = await answerOf(
+                generateManualComparison(workId, selectedItemA, selectedItemB),
+            );
 
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => void refreshComparisons());
+                return;
+            }
             if (result.status === 'success') {
                 toast.success(result.message);
                 await refreshComparisons();
             } else if (result.status === 'skipped') {
-                toast.info(result.message);
+                sayWhySkipped(result);
             } else {
                 toast.error(result.message);
             }
@@ -225,8 +252,12 @@ export function ComparisonsPageClient({
         setDeleteSlug(null);
 
         startTransition(async () => {
-            const result = await deleteComparison(workId, slug);
+            const result = await answerOf(deleteComparison(workId, slug));
 
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             if (result.status === 'success') {
                 toast.success(t('toast.deleted'));
                 setComparisons((prev) => {
@@ -244,7 +275,12 @@ export function ComparisonsPageClient({
     };
 
     const handleGenerateAllClick = async () => {
-        const { count } = await getRemainingComparisonCount(workId);
+        const remaining = await answerOf(getRemainingComparisonCount(workId), { canRepeat: true });
+        if (isLostAnswer(remaining)) {
+            toast.error(remaining.error);
+            return;
+        }
+        const { count } = remaining;
         if (count === 0) {
             toast.info(t('toast.noRemaining'));
             return;
@@ -262,15 +298,23 @@ export function ComparisonsPageClient({
         let completed = 0;
         let errors = 0;
         let consecutiveErrors = 0;
+        let isAlreadyRunning = false;
+        let lostAnswer: string | null = null;
+        let lostText: string | null = null;
 
         while (!cancelRef.current) {
-            const result = await generateNextComparison(workId);
+            const result = await answerOf(generateNextComparison(workId));
 
+            if (isLostAnswer(result)) {
+                lostText = result.error;
+                break;
+            }
             if (result.status === 'success') {
                 completed++;
                 consecutiveErrors = 0;
                 setGenerateAllProgress({ completed, total: remainingCount, errors });
             } else if (result.status === 'skipped') {
+                isAlreadyRunning = result.reason === 'already_running';
                 break;
             } else {
                 errors++;
@@ -285,14 +329,23 @@ export function ComparisonsPageClient({
 
         setIsGeneratingAll(false);
 
-        if (cancelRef.current) {
+        if (lostText) {
+            tellLostStart(lostText, () => void refreshComparisons());
+            // The comparisons that were ready before are shown at once, when they can be read.
+            const updated = await answerOf(listComparisons(workId), { canRepeat: true });
+            if (!isLostAnswer(updated)) setComparisons(updated);
+            return;
+        }
+        if (isAlreadyRunning) {
+            toast.info(t('toast.alreadyRunning'));
+        } else if (cancelRef.current) {
             toast.info(t('progress.stopped', { count: completed, errors }));
         } else {
             toast.success(t('progress.done', { count: completed }));
         }
 
         await refreshComparisons();
-    }, [workId, refreshComparisons, remainingCount, t]);
+    }, [answerOf, tellLostStart, workId, refreshComparisons, remainingCount, t]);
 
     const handleStopGenerateAll = () => {
         cancelRef.current = true;
@@ -322,11 +375,14 @@ export function ComparisonsPageClient({
     const handleSaveAiConfig = async () => {
         setIsSavingAiConfig(true);
         try {
-            const result = await saveComparisonAiConfig(workId, {
-                provider: aiProvider || null,
-                model: aiModel || null,
-                extendedAnalysis,
-            });
+            const result = await answerOf(
+                saveComparisonAiConfig(workId, {
+                    provider: aiProvider || null,
+                    model: aiModel || null,
+                    extendedAnalysis,
+                }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('toast.aiConfigSaved'));
             } else {
@@ -344,7 +400,7 @@ export function ComparisonsPageClient({
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h2 className="text-2xl font-semibold text-text dark:text-text-dark">
                         {t('title')}
@@ -353,7 +409,7 @@ export function ComparisonsPageClient({
                         {t('subtitle')}
                     </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                     <Button
                         variant="secondary"
                         size="sm"
@@ -375,6 +431,10 @@ export function ComparisonsPageClient({
                     </Button>
                 </div>
             </div>
+
+            {scheduledComparisons !== null && (
+                <ScheduledComparisonsToggle workId={workId} initialEnabled={scheduledComparisons} />
+            )}
 
             {/* AI Model */}
             {availableProviders.length > 0 && (
@@ -469,13 +529,15 @@ export function ComparisonsPageClient({
                                         'relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary/20',
                                         extendedAnalysis
                                             ? 'bg-primary'
-                                            : 'bg-surface-hover dark:bg-surface-hover-dark',
+                                            : 'bg-gray-300 dark:bg-gray-600',
                                     )}
                                 >
                                     <span
                                         className={cn(
                                             'pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out',
-                                            extendedAnalysis ? 'translate-x-4' : 'translate-x-0',
+                                            extendedAnalysis
+                                                ? 'translate-x-4 rtl:-translate-x-4'
+                                                : 'translate-x-0',
                                         )}
                                     />
                                 </button>
@@ -498,13 +560,13 @@ export function ComparisonsPageClient({
                                 total: generateAllProgress.total,
                             })}
                             {generateAllProgress.errors > 0 && (
-                                <span className="text-danger ml-2">
+                                <span className="text-danger ms-2">
                                     ({t('progress.error', { count: generateAllProgress.errors })})
                                 </span>
                             )}
                         </p>
                         <Button size="sm" variant="secondary" onClick={handleStopGenerateAll}>
-                            <Square className="w-3 h-3 mr-1 fill-current" />
+                            <Square className="w-3 h-3 me-1 fill-current" />
                             {t('actions.stop')}
                         </Button>
                     </div>
@@ -550,7 +612,7 @@ export function ComparisonsPageClient({
                                     >
                                         <ComboboxInput
                                             className={cn(
-                                                'w-full bg-transparent border-none outline-none px-3 py-2 pr-8',
+                                                'w-full bg-transparent border-none outline-none px-3 py-2 pe-8',
                                                 'text-sm text-text dark:text-text-dark',
                                                 'placeholder:text-text-muted dark:placeholder:text-text-muted-dark',
                                             )}
@@ -560,7 +622,7 @@ export function ComparisonsPageClient({
                                             onChange={(e) => setQueryA(e.target.value)}
                                             placeholder={t('manualForm.searchPlaceholder')}
                                         />
-                                        <ComboboxButton className="absolute inset-y-0 right-0 flex items-center pr-3">
+                                        <ComboboxButton className="absolute inset-y-0 end-0 flex items-center pe-3">
                                             {({ open }) => (
                                                 <ChevronDown
                                                     className={cn(
@@ -591,7 +653,7 @@ export function ComparisonsPageClient({
                                                     value={item}
                                                     className={({ active, selected }) =>
                                                         cn(
-                                                            'relative cursor-pointer select-none py-2 pl-10 pr-4',
+                                                            'relative cursor-pointer select-none py-2 ps-10 pe-4',
                                                             'text-text dark:text-text-dark',
                                                             active &&
                                                                 'bg-surface-hover dark:bg-surface-hover-dark',
@@ -603,6 +665,7 @@ export function ComparisonsPageClient({
                                                     {({ selected }) => (
                                                         <>
                                                             <span
+                                                                dir="auto"
                                                                 className={cn(
                                                                     'block truncate',
                                                                     selected && 'font-medium',
@@ -613,14 +676,17 @@ export function ComparisonsPageClient({
                                                             {(Array.isArray(item.category)
                                                                 ? item.category.length > 0
                                                                 : item.category) && (
-                                                                <span className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                                >
                                                                     {Array.isArray(item.category)
                                                                         ? item.category.join(', ')
                                                                         : item.category}
                                                                 </span>
                                                             )}
                                                             {selected && (
-                                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary dark:text-primary-dark">
+                                                                <span className="absolute inset-y-0 start-0 flex items-center ps-3 text-primary dark:text-primary-dark">
                                                                     <Check className="h-4 w-4" />
                                                                 </span>
                                                             )}
@@ -660,7 +726,7 @@ export function ComparisonsPageClient({
                                     >
                                         <ComboboxInput
                                             className={cn(
-                                                'w-full bg-transparent border-none outline-none px-3 py-2 pr-8',
+                                                'w-full bg-transparent border-none outline-none px-3 py-2 pe-8',
                                                 'text-sm text-text dark:text-text-dark',
                                                 'placeholder:text-text-muted dark:placeholder:text-text-muted-dark',
                                             )}
@@ -670,7 +736,7 @@ export function ComparisonsPageClient({
                                             onChange={(e) => setQueryB(e.target.value)}
                                             placeholder={t('manualForm.searchPlaceholder')}
                                         />
-                                        <ComboboxButton className="absolute inset-y-0 right-0 flex items-center pr-3">
+                                        <ComboboxButton className="absolute inset-y-0 end-0 flex items-center pe-3">
                                             {({ open }) => (
                                                 <ChevronDown
                                                     className={cn(
@@ -701,7 +767,7 @@ export function ComparisonsPageClient({
                                                     value={item}
                                                     className={({ active, selected }) =>
                                                         cn(
-                                                            'relative cursor-pointer select-none py-2 pl-10 pr-4',
+                                                            'relative cursor-pointer select-none py-2 ps-10 pe-4',
                                                             'text-text dark:text-text-dark',
                                                             active &&
                                                                 'bg-surface-hover dark:bg-surface-hover-dark',
@@ -713,6 +779,7 @@ export function ComparisonsPageClient({
                                                     {({ selected }) => (
                                                         <>
                                                             <span
+                                                                dir="auto"
                                                                 className={cn(
                                                                     'block truncate',
                                                                     selected && 'font-medium',
@@ -723,14 +790,17 @@ export function ComparisonsPageClient({
                                                             {(Array.isArray(item.category)
                                                                 ? item.category.length > 0
                                                                 : item.category) && (
-                                                                <span className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                                >
                                                                     {Array.isArray(item.category)
                                                                         ? item.category.join(', ')
                                                                         : item.category}
                                                                 </span>
                                                             )}
                                                             {selected && (
-                                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary dark:text-primary-dark">
+                                                                <span className="absolute inset-y-0 start-0 flex items-center ps-3 text-primary dark:text-primary-dark">
                                                                     <Check className="h-4 w-4" />
                                                                 </span>
                                                             )}
@@ -762,7 +832,7 @@ export function ComparisonsPageClient({
                             variant={viewMode === 'list' ? 'primary' : 'ghost'}
                             size="sm"
                             onClick={() => setViewMode('list')}
-                            className="rounded-r-none"
+                            className="rounded-e-none"
                         >
                             <List className="w-4 h-4" />
                         </Button>
@@ -770,7 +840,7 @@ export function ComparisonsPageClient({
                             variant={viewMode === 'grid' ? 'primary' : 'ghost'}
                             size="sm"
                             onClick={() => setViewMode('grid')}
-                            className="rounded-l-none"
+                            className="rounded-s-none"
                         >
                             <Grid className="w-4 h-4" />
                         </Button>
@@ -780,7 +850,7 @@ export function ComparisonsPageClient({
 
             {/* Comparisons list */}
             {comparisons.length === 0 ? (
-                <div className="text-center py-12 rounded-lg border border-dashed border-border dark:border-border-dark">
+                <div className="text-center px-4 py-12 rounded-lg border border-dashed border-border dark:border-border-dark">
                     <svg
                         className="mx-auto h-12 w-12 text-text-secondary dark:text-text-secondary-dark"
                         fill="none"
@@ -827,10 +897,13 @@ export function ComparisonsPageClient({
                             >
                                 <div className={viewMode === 'grid' ? '' : 'flex-1 min-w-0'}>
                                     <div className="flex items-start justify-between">
-                                        <h3 className="font-medium text-text dark:text-text-dark truncate">
+                                        <h3
+                                            dir="auto"
+                                            className="font-medium text-text dark:text-text-dark truncate"
+                                        >
                                             {comparison.title}
                                         </h3>
-                                        <div className="relative z-10 ml-2 flex shrink-0 items-center gap-1">
+                                        <div className="relative z-10 ms-2 flex shrink-0 items-center gap-1">
                                             {websiteUrl && (
                                                 <Button
                                                     variant="ghost"
@@ -877,9 +950,14 @@ export function ComparisonsPageClient({
                                         <span className="text-border dark:text-border-dark">|</span>
                                         <span>{comparison.category}</span>
                                         <span className="text-border dark:text-border-dark">|</span>
-                                        <span>{formatComparisonDate(comparison.generated_at)}</span>
+                                        <span>
+                                            {formatComparisonDate(comparison.generated_at, locale)}
+                                        </span>
                                     </div>
-                                    <p className="mt-2 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 leading-relaxed">
+                                    <p
+                                        dir="auto"
+                                        className="mt-2 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 leading-relaxed"
+                                    >
                                         {comparison.summary}
                                     </p>
                                     {comparison.verdict_winner && (
@@ -920,10 +998,12 @@ export function ComparisonsPageClient({
                             onClick={() => setCurrentPage((p) => p - 1)}
                             disabled={currentPage <= 1}
                         >
-                            <ChevronLeft className="w-4 h-4" />
+                            <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                         <span className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                            {currentPage} / {totalPages}
+                            <bdi dir="ltr">
+                                {currentPage} / {totalPages}
+                            </bdi>
                         </span>
                         <Button
                             variant="ghost"
@@ -931,7 +1011,7 @@ export function ComparisonsPageClient({
                             onClick={() => setCurrentPage((p) => p + 1)}
                             disabled={currentPage >= totalPages}
                         >
-                            <ChevronRight className="w-4 h-4" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                     </div>
                 </div>

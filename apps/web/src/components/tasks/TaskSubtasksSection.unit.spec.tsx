@@ -1,6 +1,7 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) => {
@@ -202,5 +203,16 @@ describe('TaskSubtasksSection', () => {
     it('renders no badge at all for an ungated row', () => {
         render(<TaskSubtasksSection task={makeParent()} initial={[makeRow()]} />);
         expect(screen.queryByTestId('task-subtask-approval-badge')).toBeNull();
+    });
+
+    it("shows the section's own text when a production build hides the refusal", async () => {
+        createTaskAction.mockRejectedValueOnce(hiddenServerError());
+        render(<TaskSubtasksSection task={makeParent()} initial={[]} />);
+        fireEvent.change(screen.getByTestId('task-subtask-input'), {
+            target: { value: 'Plan implementation' },
+        });
+        fireEvent.submit(screen.getByTestId('task-subtask-input').closest('form')!);
+
+        expect((await screen.findByRole('alert')).textContent).toBe('addError');
     });
 });

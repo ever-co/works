@@ -17,6 +17,7 @@ import {
     type BuildOnAppTemplateValue,
     type ProposeRulesFn,
 } from './BuildOnAppTemplateFields';
+import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
 type CreateMissionFn = (input: CreateMissionInput) => Promise<Mission>;
 
@@ -243,6 +244,7 @@ export function NewMissionForm({
 
                 {type === 'scheduled' && (
                     <div>
+                        <AccountRequiredNote action="schedule" className="mb-3" />
                         <label
                             htmlFor="new-mission-schedule"
                             className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
@@ -252,6 +254,7 @@ export function NewMissionForm({
                         <input
                             id="new-mission-schedule"
                             type="text"
+                            dir="ltr"
                             value={schedule}
                             onChange={(e) => setSchedule(e.target.value)}
                             placeholder={t('schedulePlaceholder')}

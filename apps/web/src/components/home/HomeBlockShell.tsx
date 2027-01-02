@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { AlertTriangle, RotateCw, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { HomeBlockMenu } from './HomeBlockMenu';
 
 export type HomeBlockState = 'loading' | 'ready' | 'empty' | 'failed';
 
@@ -74,15 +75,16 @@ export function HomeBlockShell({
                     />
                     <h2
                         id={headingId}
-                        className="truncate text-sm font-semibold uppercase tracking-wide text-text dark:text-text-dark"
+                        className="text-sm font-semibold uppercase tracking-wide text-text dark:text-text-dark"
                     >
                         {title}
                     </h2>
                     {titleSuffix}
                 </div>
-                {state !== 'failed' && headerAction ? (
-                    <div className="shrink-0 text-xs">{headerAction}</div>
-                ) : null}
+                <div className="flex shrink-0 items-center gap-2 text-xs empty:hidden">
+                    {state !== 'failed' && headerAction}
+                    <HomeBlockMenu blockId={blockId} />
+                </div>
             </div>
 
             {state === 'loading' ? (

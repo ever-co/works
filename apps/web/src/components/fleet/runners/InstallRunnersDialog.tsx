@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useLatestRef } from '@/lib/hooks/use-latest-ref';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Check, Copy } from 'lucide-react';
@@ -32,7 +33,9 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { NumberInput } from '@/components/ui/number-input';
 import { rootRequiredFrom } from '../machine/machine-actions.shared';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import { GrantAccessCard } from './GrantAccessCard';
 import {
     clampInstallCount,
@@ -118,6 +121,7 @@ function CopyableCommand({
     return (
         <div className="flex items-center gap-2 rounded-md bg-surface-secondary p-2 dark:bg-surface-secondary-dark">
             <code
+                dir="ltr"
                 className="flex-1 break-all font-mono text-xs"
                 data-testid="fleet-runners-install-command"
             >
@@ -185,12 +189,15 @@ export function InstallRunnersDialog({
 }) {
     const t = useTranslations('fleet.runners.install');
     const [options, setOptions] = useState<FleetActionsRunnerOptionsView | null>(null);
+    const tNumbers = useTranslations('dashboard.plugins');
     const [form, setForm] = useState<RunnerInstallForm>(EMPTY_FORM);
+    const [typedCount, setTypedCount] = useState<FieldNumber>(EMPTY_FORM.count);
     const [loading, setLoading] = useState(false);
     const [loadError, setLoadError] = useState<FleetLinkError | null>(null);
     const [error, setError] = useState<FleetLinkError | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
     // P2 (FR-26): the App's permission on the organisation picked, asked when one is picked.
     const [permission, setPermission] = useState<FleetActionsRunnersPermissionView | null>(null);
     const [checkingPermission, setCheckingPermission] = useState(false);
@@ -205,12 +212,15 @@ export function InstallRunnersDialog({
         setLoading(true);
         setLoadError(null);
         setError(null);
-        void fleetActionsRunnerOptionsAction(nodeId).then((result) => {
+        const load = answerOf(fleetActionsRunnerOptionsAction(nodeId), { canRepeat: true });
+        void load.then((result) => {
             if (!live) return;
             setLoading(false);
             if (result.ok) {
                 setOptions(result.data);
-                setForm(formFor(result.data, existingNamesRef.current));
+                const nextForm = formFor(result.data, existingNamesRef.current);
+                setForm(nextForm);
+                setTypedCount(nextForm.count);
             } else {
                 setOptions(null);
                 setLoadError(result.error);
@@ -219,7 +229,7 @@ export function InstallRunnersDialog({
         return () => {
             live = false;
         };
-    }, [open, nodeId, reloadKey, existingNamesRef]);
+    }, [open, nodeId, reloadKey, existingNamesRef, answerOf]);
 
     const name = options?.nodeName ?? computer;
     const fit = options ? runnersThatFit(options) : 0;
@@ -266,6 +276,7 @@ export function InstallRunnersDialog({
     const permissionMissing = checked ? !checked.ok : target?.permission === 'missing';
     const awaitingPermission = target?.scope === 'org' && checkingPermission && !checked;
     const root = rootRequiredFrom(error);
+    const hasCount = typeof typedCount === 'number';
     const canInstall = Boolean(
         options &&
         options.canHost &&
@@ -274,6 +285,7 @@ export function InstallRunnersDialog({
         !permissionMissing &&
         !awaitingPermission &&
         modes.includes(form.mode) &&
+        hasCount &&
         names.length === form.count &&
         !nameIssue &&
         !labels.invalid &&
@@ -292,12 +304,18 @@ export function InstallRunnersDialog({
               })
             : null;
 
-    const setCount = (value: unknown) =>
+    const setCount = (value: FieldNumber) => {
+        if (typeof value !== 'number') {
+            setTypedCount(value);
+            return;
+        }
+        const count = clampInstallCount(value, fit);
+        setTypedCount(count);
         setForm((previous) => {
-            const count = clampInstallCount(value, fit);
             const pool = options ? namePool(options, existingNames) : [];
             return { ...previous, count, names: namesForCount(previous.names, count, pool) };
         });
+    };
 
     const setName = (index: number, value: string) =>
         setForm((previous) => {
@@ -310,9 +328,11 @@ export function InstallRunnersDialog({
         if (!canInstall || !target) return;
         setError(null);
         startTransition(async () => {
-            const result = await installFleetActionsRunnersAction(
-                nodeId,
-                installRequestFrom(form, target, labels.labels),
+            const result = await answerOf(
+                installFleetActionsRunnersAction(
+                    nodeId,
+                    installRequestFrom(form, target, labels.labels),
+                ),
             );
             if (result.ok) {
                 toast.success(t('started', { count: form.count }));
@@ -487,19 +507,26 @@ export function InstallRunnersDialog({
                         <label className="flex flex-col gap-1">
                             <span className="font-medium">{t('count')}</span>
                             <span className="flex items-center gap-2">
-                                <input
-                                    type="number"
-                                    min={1}
-                                    max={Math.max(1, fit)}
-                                    className={`${FIELD} w-20`}
-                                    value={form.count}
-                                    onChange={(event) => setCount(event.target.value)}
-                                    data-testid="fleet-runners-install-count"
-                                />
+                                <span className="block w-20">
+                                    <NumberInput
+                                        min={1}
+                                        max={Math.max(1, fit)}
+                                        isWhole
+                                        className={`${FIELD} py-0 pe-8 rtl:pr-2`}
+                                        value={typedCount}
+                                        onChange={setCount}
+                                        data-testid="fleet-runners-install-count"
+                                    />
+                                </span>
                                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                     {t('countHint', { max: fit })}
                                 </span>
                             </span>
+                            {hasCount ? null : (
+                                <span className="text-xs text-danger" role="alert">
+                                    {tNumbers('wholeNumbersNeeded', { fields: t('count') })}
+                                </span>
+                            )}
                         </label>
 
                         <fieldset className="flex flex-col gap-1">
@@ -600,7 +627,7 @@ export function InstallRunnersDialog({
                             )}
                             {form.mode === 'docker' && modes.includes('docker') ? (
                                 <div
-                                    className="mt-1 flex flex-col gap-1 pl-6"
+                                    className="mt-1 flex flex-col gap-1 ps-6"
                                     data-testid="fleet-runners-install-share"
                                 >
                                     <label className="inline-flex items-center gap-2">

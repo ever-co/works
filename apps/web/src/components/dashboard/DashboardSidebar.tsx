@@ -3,9 +3,9 @@
 import { Fragment, useEffect, useState, useTransition } from 'react';
 import Image from 'next/image';
 import { AuthUser } from '@/lib/auth';
-import { logout } from '@/app/actions/auth';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES, getSiteConfig } from '@/lib/constants';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import {
     Home,
@@ -70,16 +70,18 @@ import { useWorkDetail } from '../works/detail/WorkDetailContext';
 import { ChatPanelExpandButton } from '@/components/ai/ChatPanel';
 import { CommandPaletteTrigger } from '@/components/command-palette/CommandPaletteTrigger';
 import { SidebarCreateMenu } from './SidebarCreateMenu';
+import { sidebarPositionClasses, type SidebarOpenState } from './sidebar-open';
 import { SidebarActivityIndicator } from './SidebarActivityIndicator';
 import { SidebarInboxBadge } from './SidebarInboxBadge';
 import { RunnerStatusPill } from './RunnerStatusPill';
 import { useFleetHubEnabled } from '@/components/fleet/FleetHubFlagProvider';
 import { useMounted } from '@/lib/hooks/use-mounted';
+import { useSignOut } from '@/lib/hooks/use-sign-out';
 import type { HelpDrawerTab } from './HelpDrawer';
 
 interface DashboardSidebarProps {
     user: AuthUser;
-    isOpen: boolean;
+    isOpen: SidebarOpenState;
     onToggle: () => void;
     isCollapsed?: boolean;
     onCollapsedChange?: (v: boolean) => void;
@@ -142,8 +144,9 @@ export function DashboardSidebar({
     temporaryAccount = false,
     appLauncherEnabled = false,
 }: DashboardSidebarProps) {
-    const pathname = usePathname();
+    const pathname = withoutWorkspacePrefix(usePathname());
     const router = useRouter();
+    const signOut = useSignOut();
     const [isPending, startTransition] = useTransition();
     const [avatarError, setAvatarError] = useState(false);
     const mounted = useMounted();
@@ -172,7 +175,7 @@ export function DashboardSidebar({
         startTransition(() => {
             void (async () => {
                 if (await offerEverIdSignOut()) return;
-                await logout();
+                await signOut();
             })();
         });
     };
@@ -190,7 +193,13 @@ export function DashboardSidebar({
         icon: LucideIcon | typeof HumanAgentIcon;
         matchPrefixes?: string[];
     }> = [
-        { name: t('navigation.dashboard'), href: ROUTES.DASHBOARD, icon: Home },
+        // The home page of an Organization is `/org/<slug>/dashboard`.
+        {
+            name: t('navigation.dashboard'),
+            href: ROUTES.DASHBOARD,
+            icon: Home,
+            matchPrefixes: [ROUTES.DASHBOARD, '/dashboard'],
+        },
         // Inbox (operator message center) — the one surface carrying
         // messages ADDRESSED TO the human: blocking agent questions
         // (a run is parked until the reply), approval requests,
@@ -293,13 +302,13 @@ export function DashboardSidebar({
         <aside
             className={cn(
                 'fixed lg:relative top-0 h-full z-50',
-                'transition-[left,margin,width] duration-300 ease-in-out',
+                'transition-[inset-inline-start,margin,width] duration-300 ease-in-out',
                 'bg-white dark:bg-surface-dark',
-                'border-r border-border dark:border-border-dark',
+                'border-e border-border dark:border-border-dark',
                 'shrink-0',
                 isCollapsed ? 'w-16' : 'w-60',
-                isOpen ? 'left-0' : '-left-80 lg:-ml-80',
-                'xl:left-0! xl:ml-0!',
+                sidebarPositionClasses(isOpen, isCollapsed),
+                'xl:start-0! xl:ms-0!',
             )}
         >
             <div className="flex flex-col h-full">
@@ -337,7 +346,7 @@ export function DashboardSidebar({
                         <div
                             className={cn(
                                 'flex items-center',
-                                isCollapsed ? 'flex-col justify-center gap-1' : 'gap-0.5 pr-5',
+                                isCollapsed ? 'flex-col justify-center gap-1' : 'gap-0.5 pe-5',
                             )}
                         >
                             <SidebarAppLauncher
@@ -366,8 +375,8 @@ export function DashboardSidebar({
                                 <div
                                     className={cn(
                                         isCollapsed
-                                            ? 'absolute -right-5 top-2'
-                                            : 'absolute -right-1 top-2',
+                                            ? 'absolute -end-5 top-2'
+                                            : 'absolute -end-1 top-2',
                                     )}
                                 >
                                     <Tooltip
@@ -395,12 +404,12 @@ export function DashboardSidebar({
                                         >
                                             {isCollapsed ? (
                                                 <PanelLeftOpen
-                                                    className="w-4 h-4"
+                                                    className="w-4 h-4 rtl:rotate-180"
                                                     strokeWidth={1.3}
                                                 />
                                             ) : (
                                                 <PanelLeftClose
-                                                    className="w-4 h-4"
+                                                    className="w-4 h-4 rtl:rotate-180"
                                                     strokeWidth={1.3}
                                                 />
                                             )}
@@ -411,6 +420,7 @@ export function DashboardSidebar({
                             {!isCollapsed && (
                                 <Button
                                     onClick={onToggle}
+                                    aria-label={t('tooltips.closeSidebar')}
                                     variant="ghost"
                                     size="icon"
                                     className="xl:hidden text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
@@ -494,7 +504,7 @@ export function DashboardSidebar({
                                                 {!isCollapsed && (
                                                     <span className="text-sm">{item.name}</span>
                                                 )}
-                                                <div className="absolute -top-3 -right-0.5">
+                                                <div className="absolute -top-3 -end-0.5">
                                                     {item.href === ROUTES.DASHBOARD_WORKS && (
                                                         <SidebarActivityIndicator />
                                                     )}
@@ -629,11 +639,17 @@ export function DashboardSidebar({
                                             </div>
                                         </ConditionalTooltip>
                                         {!isCollapsed && (
-                                            <div className="flex-1 min-w-0 text-left">
-                                                <p className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                            <div className="flex-1 min-w-0 text-start">
+                                                <p
+                                                    dir="auto"
+                                                    className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                                >
                                                     {user.username}
                                                 </p>
-                                                <p className="text-xs text-text-muted dark:text-text-muted-dark truncate">
+                                                <p
+                                                    dir="auto"
+                                                    className="text-xs text-text-muted dark:text-text-muted-dark truncate"
+                                                >
                                                     {user.email}
                                                 </p>
                                             </div>
@@ -654,8 +670,13 @@ export function DashboardSidebar({
                                     className="w-56 bg-white"
                                 >
                                     <DropdownMenuLabel className="cursor-pointer px-3 rounded-md hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark">
-                                        <p className="truncate">{user.username}</p>
-                                        <p className="text-xs font-normal text-text-muted dark:text-text-muted-dark truncate">
+                                        <p dir="auto" className="truncate">
+                                            {user.username}
+                                        </p>
+                                        <p
+                                            dir="auto"
+                                            className="text-xs font-normal text-text-muted dark:text-text-muted-dark truncate"
+                                        >
                                             {user.email}
                                         </p>
                                     </DropdownMenuLabel>
@@ -668,7 +689,7 @@ export function DashboardSidebar({
                                         className="cursor-pointer px-3 rounded-md hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark"
                                     >
                                         <Settings
-                                            className="w-4 h-4 mr-2 shrink-0"
+                                            className="w-4 h-4 me-2 shrink-0"
                                             strokeWidth={1.5}
                                         />
                                         {t('profileMenu.accountSettings')}
@@ -683,7 +704,7 @@ export function DashboardSidebar({
                                         className="cursor-pointer px-3 rounded-md hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark"
                                     >
                                         <SlidersHorizontal
-                                            className="w-4 h-4 mr-2 shrink-0"
+                                            className="w-4 h-4 me-2 shrink-0"
                                             strokeWidth={1.5}
                                         />
                                         {t('profileMenu.preferences')}
@@ -701,7 +722,7 @@ export function DashboardSidebar({
                                         className="cursor-pointer px-3 rounded-sm hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark"
                                     >
                                         <HelpCircle
-                                            className="w-4 h-4 mr-2 shrink-0"
+                                            className="w-4 h-4 me-2 shrink-0"
                                             strokeWidth={1.5}
                                         />
                                         {t('profileMenu.helpDocs')}
@@ -718,7 +739,7 @@ export function DashboardSidebar({
                                             className="cursor-pointer px-3 rounded-sm hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark"
                                         >
                                             <BookOpen
-                                                className="w-4 h-4 mr-2 shrink-0"
+                                                className="w-4 h-4 me-2 shrink-0"
                                                 strokeWidth={1.5}
                                             />
                                             {t('profileMenu.docsSite')}
@@ -735,7 +756,7 @@ export function DashboardSidebar({
                                         className="cursor-pointer px-3 rounded-md hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark"
                                     >
                                         <MessageSquare
-                                            className="w-4 h-4 mr-2 shrink-0"
+                                            className="w-4 h-4 me-2 shrink-0"
                                             strokeWidth={1.5}
                                         />
                                         {t('profileMenu.support')}
@@ -750,7 +771,7 @@ export function DashboardSidebar({
                                         className="cursor-pointer px-3 rounded-md hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark"
                                     >
                                         <Keyboard
-                                            className="w-4 h-4 mr-2 shrink-0"
+                                            className="w-4 h-4 me-2 shrink-0"
                                             strokeWidth={1.3}
                                         />
                                         {t('profileMenu.keyboardShortcuts')}
@@ -764,7 +785,7 @@ export function DashboardSidebar({
                                         }}
                                         className="cursor-pointer px-3 rounded-md hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark"
                                     >
-                                        <Info className="w-4 h-4 mr-2 shrink-0" strokeWidth={1.5} />
+                                        <Info className="w-4 h-4 me-2 shrink-0" strokeWidth={1.5} />
                                         {t('profileMenu.about')}
                                     </DropdownMenuItem>
                                     {/* Wave 13 — Billing + Usage & Credits (billing/usage PRD §2):
@@ -779,7 +800,7 @@ export function DashboardSidebar({
                                         className="cursor-pointer px-3 rounded-md hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark"
                                     >
                                         <CreditCard
-                                            className="w-4 h-4 mr-2 shrink-0"
+                                            className="w-4 h-4 me-2 shrink-0"
                                             strokeWidth={1.5}
                                         />
                                         {t('profileMenu.billing')}
@@ -793,7 +814,7 @@ export function DashboardSidebar({
                                         className="cursor-pointer px-3 rounded-md hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark"
                                     >
                                         <BarChart3
-                                            className="w-4 h-4 mr-2 shrink-0"
+                                            className="w-4 h-4 me-2 shrink-0"
                                             strokeWidth={1.5}
                                         />
                                         {t('profileMenu.usageCredits')}
@@ -808,7 +829,7 @@ export function DashboardSidebar({
                                         className="text-danger hover:bg-danger/10 cursor-pointer px-3"
                                     >
                                         <LogOut
-                                            className="w-4 h-4 mr-2 shrink-0"
+                                            className="w-4 h-4 me-2 shrink-0"
                                             strokeWidth={1.3}
                                         />
                                         {isPending ? t('signingOut') : t('signOut')}
@@ -839,11 +860,17 @@ export function DashboardSidebar({
                                         </span>
                                     </div>
                                     {!isCollapsed && (
-                                        <div className="flex-1 min-w-0 text-left">
-                                            <p className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                        <div className="flex-1 min-w-0 text-start">
+                                            <p
+                                                dir="auto"
+                                                className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                            >
                                                 {user.username}
                                             </p>
-                                            <p className="text-xs text-text-muted dark:text-text-muted-dark truncate">
+                                            <p
+                                                dir="auto"
+                                                className="text-xs text-text-muted dark:text-text-muted-dark truncate"
+                                            >
                                                 {user.email}
                                             </p>
                                         </div>

@@ -68,6 +68,7 @@ export function createAskWorkSiTool(userConfirmed: UserConfirmationCheck) {
                     method: 'POST',
                     data: { question, releaseId, target: alsoAskEverSi ? 'global' : 'work' },
                     wrapInData: false,
+                    changesNothing: true,
                 });
                 if (result.work_si_release !== releaseId)
                     return { error: 'Work SI is unavailable for this directory.' };

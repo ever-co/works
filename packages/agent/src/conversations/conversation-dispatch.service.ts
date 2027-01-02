@@ -8,6 +8,7 @@ import type { ConversationMessage } from '../entities/conversation-message.entit
 import { RunDispatchGateService } from '../agents/run-dispatch-gate.service';
 import { RUN_STEERING_PORT, type RunSteeringPort } from '../tasks-domain/run-steering-port';
 import { JOB_RUNTIME_NOT_CONFIGURED_REASON } from '../tasks-domain/task-dispatcher';
+import type { AttachedFile } from '../utils/attached-files';
 import {
     AGENT_CONVERSATION_REPLY_DISPATCHER,
     type AgentConversationReplyDispatcher,
@@ -29,6 +30,8 @@ export interface ConversationDispatchRequest {
     userId: string;
     /** The body the Agents receive (unresolved mentions already stripped). */
     agentVisibleBody: string;
+    /** The files of the message, for an Agent that is already working. */
+    attachedFiles?: readonly AttachedFile[];
     /** Resolved Agent mentions, in first-mention order. */
     mentionedAgentIds: readonly string[];
 }
@@ -248,6 +251,7 @@ export class ConversationDispatchService {
                 runId: live.id,
                 userId: request.userId,
                 message: request.agentVisibleBody,
+                attachedFiles: request.attachedFiles,
             });
             return outcome.dispatched === 'injected' ? live.id : null;
         } catch (err) {

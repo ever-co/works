@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { DistributedTaskLockService } from '@src/cache/distributed-task-lock.service';
 import { DatabaseModule } from '@src/database/database.module';
 import { Agent } from '@src/entities/agent.entity';
 import { AgentRun } from '@src/entities/agent-run.entity';
@@ -92,6 +93,8 @@ import { CostsSummaryService } from './credits/costs-summary.service';
         // Seats — employees OR agents (billing spec §3.6): allowance, usage,
         // the admission check, and buying/releasing extras.
         SeatsService,
+        // Lets one seat change of an owner run at a time.
+        DistributedTaskLockService,
         // Trial-ending reminders (2026-10 repricing): the provider's ~3-day notice and the
         // daily sweep's 7-day pass, once per subscription, in-app + email.
         TrialReminderService,

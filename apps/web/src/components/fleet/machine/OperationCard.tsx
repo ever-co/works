@@ -1,12 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useLatestRef } from '@/lib/hooks/use-latest-ref';
-import { useTranslations } from 'next-intl';
+import { isLostAnswer } from '@/lib/lost-answer';
+import { useLocale, useTranslations } from 'next-intl';
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
+import { toast } from 'sonner';
 import { isFleetOperationTerminal, type FleetOperationView } from '@ever-works/contracts';
 import { cancelFleetOperationAction, getFleetOperationAction } from '@/app/actions/fleet/machine';
 import { Button } from '@/components/ui/button';
+import { percentText } from '@/lib/utils/number-text';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 
 /** How often a running operation is re-read. */
 const POLL_MS = 1_000;
@@ -39,16 +44,19 @@ export function OperationCard({
     onDismiss?: () => void;
 }) {
     const t = useTranslations('fleet.operations');
+    const locale = useLocale();
     const [operation, setOperation] = useState<FleetOperationView | null>(null);
     const [reconnecting, setReconnecting] = useState(false);
     const [lines, setLines] = useState<string[]>([]);
     const doneRef = useLatestRef(onDone);
+    const answerOf = useAnswerOf();
+    const readOf = useFleetAnswerOf();
 
     useEffect(() => {
         let cancelled = false;
         let timer: ReturnType<typeof setTimeout> | undefined;
         const tick = async () => {
-            const result = await getFleetOperationAction(operationId);
+            const result = await readOf(getFleetOperationAction(operationId), { canRepeat: true });
             if (cancelled) return;
             if (!result.ok) {
                 setReconnecting(true);
@@ -75,7 +83,14 @@ export function OperationCard({
             cancelled = true;
             if (timer) clearTimeout(timer);
         };
-    }, [operationId, doneRef]);
+    }, [operationId, doneRef, readOf]);
+
+    const stop = async () => {
+        const answer = await answerOf(cancelFleetOperationAction(operationId), {
+            canRepeat: true,
+        });
+        if (isLostAnswer(answer)) toast.error(answer.error);
+    };
 
     const state = operation?.state ?? 'running';
     const percent = operation?.progress?.percent;
@@ -109,19 +124,19 @@ export function OperationCard({
                 </span>
                 {state === 'running' && typeof percent === 'number' ? (
                     <span className="tabular-nums text-text-muted dark:text-text-muted-dark">
-                        {percent}%
+                        {percentText(percent, locale)}
                     </span>
                 ) : null}
                 {reconnecting ? (
                     <span className="text-xs text-warning">{t('reconnecting')}</span>
                 ) : null}
-                <span className="ml-auto flex gap-1">
+                <span className="ms-auto flex gap-1">
                     {state === 'running' ? (
                         <Button
                             type="button"
                             size="sm"
                             variant="secondary"
-                            onClick={() => void cancelFleetOperationAction(operationId)}
+                            onClick={() => void stop()}
                         >
                             {t('stop')}
                         </Button>
@@ -139,7 +154,10 @@ export function OperationCard({
                 </span>
             </div>
             {state === 'running' && lines.length > 0 ? (
-                <pre className="max-h-32 overflow-auto whitespace-pre-wrap font-mono text-xs text-text-muted dark:text-text-muted-dark">
+                <pre
+                    dir="ltr"
+                    className="max-h-32 overflow-auto whitespace-pre-wrap font-mono text-xs text-text-muted dark:text-text-muted-dark"
+                >
                     {lines.join('\n')}
                 </pre>
             ) : null}

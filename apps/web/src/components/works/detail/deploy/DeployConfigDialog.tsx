@@ -95,7 +95,7 @@ export function DeployConfigDialog({
                         variant="ghost"
                         onClick={onCancel}
                         disabled={isSubmitting}
-                        className="sm:mr-auto"
+                        className="sm:me-auto"
                     >
                         {t('cancel')}
                     </Button>

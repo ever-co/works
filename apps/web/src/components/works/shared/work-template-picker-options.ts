@@ -34,9 +34,48 @@ import type { WorkBlueprintEntry } from '@/lib/api/work-templates';
  * listed) do the `isDefault` flags stand.
  */
 
+/** Stable display order + the known `chipType` facet values. */
+export const CHIP_TYPE_ORDER = [
+    'website',
+    'landing',
+    'blog',
+    'directory',
+    'store',
+    'company',
+    'awesome',
+] as const;
+export type ChipTypeName = (typeof CHIP_TYPE_ORDER)[number];
+
+/**
+ * Maps a Work-kind chip value to the manifest `chipType` facet.
+ *
+ * A kind with no facet of its own (`knowledge-base`, `app`, `repo`) is
+ * absent on purpose: the picker then offers no chips and no blueprints, and
+ * says none exist for the kind yet, rather than another kind's blueprints.
+ */
+const KIND_TO_CHIP_TYPE: Record<string, ChipTypeName> = {
+    website: 'website',
+    'landing-page': 'landing',
+    blog: 'blog',
+    directory: 'directory',
+    'awesome-repo': 'awesome',
+    store: 'store',
+    company: 'company',
+};
+
+/** The kind's own chip. No kind yet is the create form's default kind, Website. */
+export function chipTypeForKind(workKind?: string): ChipTypeName | null {
+    if (!workKind) {
+        return 'website';
+    }
+    return KIND_TO_CHIP_TYPE[workKind] ?? null;
+}
+
 export interface PickerOption {
     /** websiteTemplateId — always the id of a Website Template catalog row. */
     value: string;
+    /** What `?template=` carries for this option: the blueprint's slug, else the catalog row id. */
+    slug: string;
     name: string;
     description: string;
     group: 'yours' | 'blueprints';
@@ -90,10 +129,10 @@ export function buildTemplatePickerOptions({
 }: {
     customTemplates: WebsiteTemplateOption[];
     blueprints: WorkBlueprintEntry[];
-    /** The chip the user is looking at; blueprints are filtered by it. */
-    selectedChip: string;
+    /** The chip the user is looking at; blueprints are filtered by it. None lists no blueprint. */
+    selectedChip: string | null;
     /** The chip of the Work kind being created; custom rows are tagged with it. */
-    currentChipType: string;
+    currentChipType: string | null;
     /** The Work kind being created; none is stored as the column default `default`. */
     workKind?: string;
 }): TemplatePickerOptions {
@@ -126,6 +165,7 @@ export function buildTemplatePickerOptions({
         representedCatalogIds.add(catalogId);
         blueprintOptions.push({
             value: catalogId,
+            slug: blueprint.slug,
             name: blueprint.name,
             description: blueprint.description,
             group: 'blueprints',
@@ -144,13 +184,92 @@ export function buildTemplatePickerOptions({
         .filter((template) => !representedCatalogIds.has(template.id))
         .map<PickerOption>((template) => ({
             value: template.id,
+            slug: template.id,
             name: template.name,
             description: template.description,
             group: 'yours',
             featured: false,
             isDefault: isDefaultOption(template.id, template.isDefault),
-            chipType: currentChipType,
+            chipType: currentChipType ?? undefined,
         }));
 
     return { customOptions, blueprintOptions };
+}
+
+/**
+ * The templates `/new` offers for a Work kind: exactly what the create form's
+ * picker lists for it, the one the Work is built with by default first.
+ */
+export function templateChoicesForKind({
+    customTemplates,
+    blueprints,
+    workKind,
+}: {
+    customTemplates: WebsiteTemplateOption[];
+    blueprints: WorkBlueprintEntry[];
+    workKind: string;
+}): PickerOption[] {
+    const chipType = chipTypeForKind(workKind);
+    const { customOptions, blueprintOptions } = buildTemplatePickerOptions({
+        customTemplates,
+        blueprints,
+        selectedChip: chipType,
+        currentChipType: chipType,
+        workKind,
+    });
+    const choices = [...blueprintOptions, ...customOptions];
+    return choices.sort((a, b) => Number(b.isDefault) - Number(a.isDefault));
+}
+
+function findPublishedBlueprint(
+    blueprints: WorkBlueprintEntry[],
+    slug: string,
+): WorkBlueprintEntry | null {
+    const named = blueprints.find((entry) => entry.slug === slug);
+    if (!named || named.status === 'placeholder') {
+        return null;
+    }
+    return named;
+}
+
+export interface TemplateHandoff {
+    /** The catalog row id the form submits as `websiteTemplateId`. */
+    templateId: string;
+    /** The blueprint it was named by, when it was one: it may name providers. */
+    blueprint: WorkBlueprintEntry | null;
+}
+
+/**
+ * The template `/works/new?template=<slug>` names: a catalog row id, or the
+ * slug of a blueprint that has one. Null for an unknown slug, a placeholder, or
+ * a blueprint no catalog row is built from, since the API refuses such a Work.
+ */
+export function resolveTemplateHandoff({
+    slug,
+    customTemplates,
+    blueprints,
+}: {
+    slug: string;
+    customTemplates: WebsiteTemplateOption[];
+    blueprints: WorkBlueprintEntry[];
+}): TemplateHandoff | null {
+    if (!slug) {
+        return null;
+    }
+    const blueprint = findPublishedBlueprint(blueprints, slug);
+    if (customTemplates.some((template) => template.id === slug)) {
+        return { templateId: slug, blueprint };
+    }
+    if (!blueprint) {
+        return null;
+    }
+    const repository = repositoryKey(blueprint.templateRepoOwner, blueprint.templateRepoName);
+    if (!repository) {
+        return null;
+    }
+    const templateId = indexCatalogByRepository(customTemplates).get(repository);
+    if (!templateId) {
+        return null;
+    }
+    return { templateId, blueprint };
 }

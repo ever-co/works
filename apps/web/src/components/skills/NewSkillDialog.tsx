@@ -20,8 +20,11 @@ import { Select } from '@/components/ui/select';
 import { SkillMarkdownEditor } from '@/components/skills/SkillMarkdownEditor';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import type { Skill, SkillFrontmatter, SkillOwnerType } from '@/lib/api/skills';
+import type { CreateSkillResult, SkillCreateRefusal } from '@/app/actions/skills';
+import type { SkillFrontmatter, SkillOwnerType } from '@/lib/api/skills';
 import { listAstTemplates, type AstTemplateEntry } from '@/lib/api/agent-templates';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 type CreateSkillFn = (input: {
     ownerType: SkillOwnerType;
@@ -32,7 +35,7 @@ type CreateSkillFn = (input: {
     frontmatter?: SkillFrontmatter;
     slug?: string;
     invocationSlug?: string | null;
-}) => Promise<Skill>;
+}) => Promise<CreateSkillResult>;
 
 /**
  * Wizard steps. `template` (optional) → `scope` → `details`. The
@@ -78,6 +81,8 @@ export function NewSkillDialog({
     templates = [],
 }: NewSkillDialogProps) {
     const t = useTranslations('dashboard.skillsPage.newPage');
+    const tScope = useTranslations('dashboard.skillsPage.detail');
+    const tCommand = useTranslations('dashboard.skillsPage.detail.invocation');
     const router = useRouter();
     const searchParams = useSearchParams();
     const [step, setStep] = useState<WizardStep>(templates.length > 0 ? 'template' : 'scope');
@@ -117,6 +122,13 @@ export function NewSkillDialog({
         })();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchParams]);
+
+    const scopeName = (value: SkillOwnerType): string => {
+        if (value === 'tenant') {
+            return t('scopeTenantLabel');
+        }
+        return tScope(value);
+    };
 
     const scopeChoices: Array<{
         value: SkillOwnerType;
@@ -190,6 +202,12 @@ export function NewSkillDialog({
         setStep('scope');
     };
 
+    const refusalText = (reason: SkillCreateRefusal, command: string) => {
+        if (reason === 'titleTaken') return t('titleTaken');
+        if (reason === 'commandInvalid') return tCommand('commandInvalid');
+        return tCommand('commandTaken', { command: isolateLeftToRight(`/${command}`) });
+    };
+
     const handleSubmit = () => {
         const trimmedTitle = title.trim();
         if (!trimmedTitle) {
@@ -209,7 +227,7 @@ export function NewSkillDialog({
                         .trim()
                         .replace(/^\//, '')
                         .toLowerCase();
-                    const created = await createSkill({
+                    const result = await createSkill({
                         ownerType: scope,
                         // Tenant ownerId is derived server-side from the
                         // auth cookie (createCustomSkillAction).
@@ -221,9 +239,13 @@ export function NewSkillDialog({
                             defaultInstructions(trimmedTitle, trimmedDescription),
                         ...(trimmedInvocation ? { invocationSlug: trimmedInvocation } : {}),
                     });
-                    router.push(ROUTES.DASHBOARD_SKILL(created.id));
+                    if (!result.success) {
+                        setError(refusalText(result.reason, trimmedInvocation));
+                        return;
+                    }
+                    router.push(ROUTES.DASHBOARD_SKILL(result.skill.id));
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('createFailed'));
+                    setError(readableErrorMessage(err, t('createFailed')));
                 }
             })();
         });
@@ -251,13 +273,16 @@ export function NewSkillDialog({
                                 key={tpl.slug}
                                 type="button"
                                 onClick={() => handlePickTemplate(tpl)}
-                                className="text-left rounded-lg border border-border/60 dark:border-border-dark/60 p-3 transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50"
+                                className="text-start rounded-lg border border-border/60 dark:border-border-dark/60 p-3 transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50"
                                 data-testid={`skill-template-step-${tpl.slug}`}
                             >
                                 <div className="text-xs font-medium text-text dark:text-text-dark">
                                     {tpl.title}
                                 </div>
-                                <div className="mt-0.5 text-[11px] text-text-muted dark:text-text-muted-dark line-clamp-2">
+                                <div
+                                    dir="auto"
+                                    className="mt-0.5 text-[11px] text-text-muted dark:text-text-muted-dark line-clamp-2"
+                                >
                                     {tpl.description}
                                 </div>
                             </button>
@@ -274,7 +299,10 @@ export function NewSkillDialog({
                             className="gap-1.5"
                         >
                             {t('startFromScratch')}
-                            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ChevronRight
+                                className="w-3.5 h-3.5 rtl:rotate-180"
+                                aria-hidden="true"
+                            />
                         </Button>
                     </div>
                 </section>
@@ -295,7 +323,7 @@ export function NewSkillDialog({
                                         setParentId('');
                                     }}
                                     aria-pressed={scope === c.value}
-                                    className={`w-full text-left rounded-lg border p-3 transition-colors ${
+                                    className={`w-full text-start rounded-lg border p-3 transition-colors ${
                                         scope === c.value
                                             ? 'border-border-secondary dark:border-border-secondary-dark bg-surface-secondary dark:bg-surface-secondary-dark'
                                             : 'border-border/60 dark:border-border-dark/60 hover:border-border dark:hover:border-border-dark'
@@ -307,10 +335,8 @@ export function NewSkillDialog({
                                             aria-hidden="true"
                                         />
                                         <div className="min-w-0">
-                                            <div className="text-xs font-medium text-text dark:text-text-dark capitalize">
-                                                {c.value === 'tenant'
-                                                    ? t('scopeTenantLabel')
-                                                    : c.value}
+                                            <div className="text-xs font-medium text-text dark:text-text-dark">
+                                                {scopeName(c.value)}
                                             </div>
                                             <div className="text-[11px] text-text-muted dark:text-text-muted-dark">
                                                 {c.desc}
@@ -333,7 +359,7 @@ export function NewSkillDialog({
                                 htmlFor="skill-scope-parent"
                                 className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                             >
-                                {t('parentLabel', { scope })}
+                                {t('parentLabel', { scope: scopeName(scope) })}
                             </label>
                             <Select
                                 id="skill-scope-parent"
@@ -360,7 +386,10 @@ export function NewSkillDialog({
                                 onClick={() => setStep('template')}
                                 className="gap-1.5"
                             >
-                                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                                <ChevronLeft
+                                    className="w-3.5 h-3.5 rtl:rotate-180"
+                                    aria-hidden="true"
+                                />
                                 {t('back')}
                             </Button>
                         ) : (
@@ -373,8 +402,8 @@ export function NewSkillDialog({
                             silent dead-end. Workspace scope always advances. */}
                         <div className="flex flex-col items-end gap-1">
                             {!canAdvance && (
-                                <p className="text-[11px] text-text-muted dark:text-text-muted-dark text-right">
-                                    {t('pickParentHint', { scope })}
+                                <p className="text-[11px] text-text-muted dark:text-text-muted-dark text-end">
+                                    {t('pickParentHint', { scope: scopeName(scope) })}
                                 </p>
                             )}
                             <Button
@@ -385,7 +414,10 @@ export function NewSkillDialog({
                                 className="gap-1.5"
                             >
                                 {t('next')}
-                                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                <ChevronRight
+                                    className="w-3.5 h-3.5 rtl:rotate-180"
+                                    aria-hidden="true"
+                                />
                             </Button>
                         </div>
                     </div>
@@ -396,8 +428,8 @@ export function NewSkillDialog({
                 <section>
                     {scope !== 'tenant' && parentId && (
                         <div className="mb-4 rounded-md border border-border/60 dark:border-border-dark/60 bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-2 text-[11px] text-text-secondary dark:text-text-secondary-dark">
-                            <span className="font-medium text-text dark:text-text-dark capitalize">
-                                {scope}
+                            <span className="font-medium text-text dark:text-text-dark">
+                                {scopeName(scope)}
                             </span>{' '}
                             {t('scopeSuffix')}{' '}
                             <span className="font-medium text-text dark:text-text-dark">
@@ -439,10 +471,10 @@ export function NewSkillDialog({
                             >
                                 {t('invocationLabel')}
                             </label>
-                            <div className="relative max-w-xs">
+                            <div dir="ltr" className="relative max-w-xs">
                                 <span
                                     aria-hidden="true"
-                                    className="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
+                                    className="absolute start-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
                                 >
                                     /
                                 </span>
@@ -456,7 +488,7 @@ export function NewSkillDialog({
                                     autoComplete="off"
                                     spellCheck={false}
                                     maxLength={64}
-                                    className="h-8 pl-5 pr-2 text-xs font-mono"
+                                    className="h-8 ps-5 pe-2 text-xs font-mono"
                                     data-testid="new-skill-invocation-slug"
                                 />
                             </div>
@@ -499,7 +531,10 @@ export function NewSkillDialog({
                             onClick={() => setStep('scope')}
                             className="gap-1.5"
                         >
-                            <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ChevronLeft
+                                className="w-3.5 h-3.5 rtl:rotate-180"
+                                aria-hidden="true"
+                            />
                             {t('back')}
                         </Button>
                         <Button

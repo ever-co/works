@@ -14,20 +14,22 @@ The **Capabilities** tab is the one page that answers "what can this Agent actua
 :::note Where to find it
 **Sidebar → Teams → Agents** tab → open any Agent → **Capabilities** (`/agents/:id/capabilities`).
 
-An Agent detail page carries ten tabs: **Dashboard**, **Activity**, **Terminal**, **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Settings**.
+An Agent detail page carries these tabs: **Dashboard**, **Activity**, **Terminal**, **Computer** (while the fleet is on, which is the default), **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Safety**, **Inbox**, **Settings**.
 :::
 
-## The seven sections
+## The sections {#the-seven-sections}
 
-| Section             | What it controls                                         | Written through                                            |
-| ------------------- | -------------------------------------------------------- | ---------------------------------------------------------- |
-| **Agent tools**     | Per-tool allow / deny for this Agent (narrowing only)    | `PUT /api/tool-grants` · `DELETE /api/tool-grants/:id`     |
-| **Permissions**     | The eight capability flags — shown read-only here        | `PATCH /api/agents/:id` (edited on the **Settings** tab)   |
-| **Skills**          | Skills bound directly to this Agent, plus inherited ones | The Agent's skill-binding endpoints                        |
-| **MCP Connections** | Which registered MCP servers this Agent may use          | `PUT` / `DELETE /api/agents/:id/mcp-servers/:connectionId` |
-| **Repositories**    | Which registry repositories this Agent may work in       | `PUT` / `DELETE /api/agents/:id/repos/:repoConnectionId`   |
-| **Environment**     | The published Environment the Agent runs in              | `PATCH /api/agents/:id` (`environmentId`)                  |
-| **Init Script**     | A bootstrap script for the Agent's session workspace     | `PATCH /api/agents/:id` (`initScript`)                     |
+| Section             | What it controls                                                                                                                                 | Written through                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| **Agent tools**     | Per-tool allow / deny for this Agent (narrowing only), plus **Access levels** (**Read only** / **Read and write**) per provider that offers them | `PUT /api/tool-grants` · `DELETE /api/tool-grants/:id` · `PUT /api/tool-grants/presets` |
+| **Permissions**     | The eight capability flags — shown read-only here                                                                                                | `PATCH /api/agents/:id` (edited on the **Settings** tab)                                |
+| **Skills**          | Skills bound directly to this Agent, plus inherited ones                                                                                         | The Agent's skill-binding endpoints                                                     |
+| **MCP Connections** | Which registered MCP servers this Agent may use                                                                                                  | `PUT` / `DELETE /api/agents/:id/mcp-servers/:connectionId`                              |
+| **Repositories**    | Which registry repositories this Agent may work in                                                                                               | `PUT` / `DELETE /api/agents/:id/repos/:repoConnectionId`                                |
+| **Environment**     | The published Environment the Agent runs in                                                                                                      | `PATCH /api/agents/:id` (`environmentId`)                                               |
+| **Execution**       | Which of your Fleet computers takes this Agent's work, and the routing rule in force. Shown while the fleet is on                                | `PUT` / `DELETE /api/fleet/agents/:agentId/node-affinity`                               |
+| **Fleet tools**     | What this Agent may read and do on your computers through its tools, and which gate refuses. Shown while the fleet is on                         | Read-only here. See [Fleet tools](./fleet-agent-tools.md)                               |
+| **Init Script**     | A bootstrap script for the Agent's session workspace                                                                                             | `PATCH /api/agents/:id` (`initScript`)                                                  |
 
 One composed read — `GET /api/agents/:id/capabilities` — answers the tools, permissions and init-script sections in a single request; skills, MCP servers, repositories and environments ride their own existing endpoints and are composed server-side.
 
@@ -90,6 +92,19 @@ A tool is only usable when **both** answers are yes: the permission flag is on *
 
 **Reset to inherited** appears only when this Agent has a grant row of its own; it deletes the row so the Agent inherits everything from its Work, organization and tenant again.
 
+### One rule for all your Agents: the Tool access card {#tool-access-card}
+
+To keep a tool away from every Agent at once, open the **Tool access** card one level up:
+
+- **Settings → Organization** (`/settings/organization`) for all the Agents you have in an Organization;
+- the Work's **Settings** for the Agents you have in one Work.
+
+Switch the tool off there. It is blocked for each of your Agents below that level, including the ones you add later, and their Capabilities tab shows the tool as **Denied by** the level that decided. The card counts the blocked tools, can show them alone, and names the level above when a switch is locked because the workspace or the Organization already blocks the tool.
+
+**Rules by name** covers what the list cannot show: the tools of a connected MCP server (`mcp__<server>__<tool>`), or a whole family such as `mcp__crm__*`. The card of a Work also lists the rules by name of the levels above it, with the level that has to remove them. Providers that offer **Access levels** (**Read only** / **Read and write**) have their picker on the card too. **Remove all rules set here** deletes the row of that level, after a question.
+
+A rule belongs to the person who sets it and covers the Agents that person owns. Agents of other members keep their own rules. A change counts from the next run of each Agent.
+
 ### Pattern syntax
 
 Grant patterns are deliberately tiny — three forms and nothing else, matched case-insensitively, because a grant that silently misses on capitalisation is a security bug rather than a nicety:
@@ -104,13 +119,14 @@ A tool name must match `^[A-Za-z0-9_.:-]{1,120}$`; an allow or deny pattern is t
 
 ### The API
 
-| Endpoint                                                        | Purpose                                                                                                               |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/tool-grants/resolve?workId=&agentId=&organizationId=` | The effective matrix, the `source` scope, and the full `chain` (least → most specific, including rejected patterns).  |
-| `GET /api/tool-grants/check?toolName=&workId=&agentId=`         | One tool, one answer: `allowed`, the deciding `source`, a stable `code` and a human-readable reason.                  |
-| `GET /api/tool-grants`                                          | List your own stored grant rows, one per scope.                                                                       |
-| `PUT /api/tool-grants`                                          | Create or update one scope's row. A second write for the same scope **updates** it — a scope never contributes twice. |
-| `DELETE /api/tool-grants/:id`                                   | Delete a row; that scope goes back to inheriting.                                                                     |
+| Endpoint                                                                | Purpose                                                                                                               |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/tool-grants/resolve?workId=&agentId=&organizationId=`         | The effective matrix, the `source` scope, and the full `chain` (least → most specific, including rejected patterns).  |
+| `GET /api/tool-grants/check?toolName=&workId=&agentId=&organizationId=` | One tool, one answer: `allowed`, the deciding `source`, a stable `code` and a human-readable reason.                  |
+| `GET /api/tool-grants/tools?scopeType=&scopeId=`                        | Every tool as it stands at one scope, with the scope that decided it, the chain and your stored row there.            |
+| `GET /api/tool-grants`                                                  | List your own stored grant rows, one per scope.                                                                       |
+| `PUT /api/tool-grants`                                                  | Create or update one scope's row. A second write for the same scope **updates** it — a scope never contributes twice. |
+| `DELETE /api/tool-grants/:id`                                           | Delete a row; that scope goes back to inheriting.                                                                     |
 
 `resolve` and `check` require at least one of `workId`, `agentId` or `organizationId` — a bare call would only echo the permissive default and tell you nothing about your own setup.
 
@@ -130,7 +146,7 @@ The chain is the point. _"That tool isn't available"_ is only actionable if the 
 
 Every read and write is owner-checked against the same rules: a Work you cannot reach, an Agent you do not own, an Organization outside your Tenant, or any Tenant that is not your own all resolve to **404** — never 403, so the endpoint can never become a cross-tenant policy oracle.
 
-Enforcement deliberately **fails open** in one narrow case: if the grant lookup itself throws (a transient database blip), the run falls back to the permission gates rather than stripping every Agent of every tool. An access matrix that failed closed on its own infrastructure hiccup would take the product down; the permission flags and the platform's other guardrails still apply.
+When the grants can't be read at all (a short database outage), enforcement **fails closed**. That run keeps only the tools that read inside your workspace. Every tool that writes, sends, publishes or calls another service is withheld, because nobody knows which of them you had switched off. The run goes on, its log names each withheld tool, and the next run reads the grants again.
 
 ## Permissions — the eight flags
 
@@ -141,7 +157,7 @@ The Capabilities tab shows all eight flags read-only, with an **Edit in Settings
 | `canCreateAgents`      | Create agents       | `createSubAgent` — new Agents are always created in `draft`.                                                                                                         |
 | `canAssignTasks`       | Assign tasks        | The task tools, the workflow-graph runner, and `delegateToAgent`.                                                                                                    |
 | `canEditSkills`        | Edit skills         | Skill editing. It gates no tool descriptor at assembly time today.                                                                                                   |
-| `canEditAgentFiles`    | Edit instructions   | `editAgentFile` — capped at one edit per file per run.                                                                                                               |
+| `canEditAgentFiles`    | Edit instructions   | `editAgentFile`: proposes an edit that waits for your approval in the Inbox, capped at one edit per file per run.                                                    |
 | `canSpend`             | Spend budget        | Reserved. Spend is enforced by the Agent's [budget](./budgets-and-usage.md) row, not by this flag today.                                                             |
 | `canCommitToRepo`      | Commit to repo      | `commitToRepo`. Mission-, Idea- and Tenant-scoped Agents still receive a clear "scope is not a Work" refusal at call time.                                           |
 | `canOpenPullRequests`  | Open pull requests  | `openPullRequest`. Enabling it implies `canCommitToRepo` — the service turns commit rights on automatically, so a pull request can never appear without them.        |
@@ -316,7 +332,7 @@ No built-in tool requires a credential, so the catalog of known keys ships empty
 
 The goal: a Coder Agent that may read the Knowledge Base, commit, and open pull requests — and nothing else — in exactly one repository.
 
-1. **Create the Agent.** Sidebar → **Teams** → **Agents** tab → **+ New Agent**. Give it a name and a Work scope; [Agents](./agents.md) has the full walkthrough.
+1. **Create the Agent.** Sidebar → **Teams** → **Agents** tab → **Create Agent Manually**. Give it a name and a Work scope; [Agents](./agents.md) has the full walkthrough.
 2. **Turn on only the permissions it needs.** Open the Agent's **Settings** tab and enable `canCommitToRepo` and `canOpenPullRequests`. Leave `canCallExternalTools`, `canCreateAgents`, `canAssignTasks` and `canEditAgentFiles` off — those tools are then never assembled, which is stronger than denying them.
 3. **Narrow the tool list.** Open **Capabilities** → **Agent tools** and switch off everything you do not want. Each toggle rewrites this Agent's grant row; parent-scope denials stay locked, as they should.
 4. **Or write the allow list in one call** — clearer than a dozen toggles, and reviewable:

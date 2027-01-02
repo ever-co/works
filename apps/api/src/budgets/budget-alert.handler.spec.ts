@@ -110,6 +110,7 @@ describe('BudgetAlertHandler.handle — happy path', () => {
                 currentSpendCents: 9000,
                 capCents: 10_000,
                 currency: 'usd',
+                periodStart: new Date('2026-05-01T00:00:00Z'),
             }),
         );
         expect(analytics.track).toHaveBeenCalledWith(
@@ -164,6 +165,34 @@ describe('BudgetAlertHandler.handle — happy path', () => {
             'alice@example.com',
             'alice',
             expect.objectContaining({ workName: 'work-1' }),
+        );
+    });
+
+    it('writes the scope and the period in the language stored for the account', async () => {
+        const { handler, mailService } = makeDeps({
+            userRepository: {
+                findById: jest.fn().mockResolvedValue({
+                    id: 'user-1',
+                    username: 'alice',
+                    email: 'alice@example.com',
+                    emailBudgetAlerts: true,
+                    locale: 'de',
+                }),
+            },
+        });
+        await handler.handle(
+            makeEvent({
+                budget: { id: 'b1', scope: 'plugin', pluginId: 'openai', work: { name: 'X' } },
+            }),
+        );
+        expect(mailService.sendBudgetAlertEmail).toHaveBeenCalledWith(
+            'alice@example.com',
+            'alice',
+            expect.objectContaining({
+                scopeLabel: 'Plugin „openai“',
+                periodLabel: 'Mai 2026',
+                locale: 'de',
+            }),
         );
     });
 

@@ -30,6 +30,7 @@ import { WorkSiProposal } from '../entities/work-si-proposal.entity';
 import { WorkSiTraining } from '../entities/work-si-training.entity';
 import { WorkSiFeedback } from '../entities/work-si-feedback.entity';
 import { WorkDeployment } from '../entities/work-deployment.entity';
+import { SiteBuildSecretRecord } from '../entities/site-build-secret-record.entity';
 import { WorkMember } from '../entities/work-member.entity';
 import { WorkInvitation } from '../entities/work-invitation.entity';
 import { OrganizationInvitation } from '../entities/organization-invitation.entity';
@@ -44,6 +45,7 @@ import { WorkBudget } from '../entities/work-budget.entity';
 import { WorkBudgetAlertState } from '../entities/work-budget-alert-state.entity';
 import { Notification } from '../entities/notification.entity';
 import { ActivityLog } from '../entities/activity-log.entity';
+import { FeedReadState } from '../entities/feed-read-state.entity';
 import { Conversation } from '../entities/conversation.entity';
 import { ConversationMessage } from '../entities/conversation-message.entity';
 import { ConversationParticipant } from '../entities/conversation-participant.entity';
@@ -51,6 +53,7 @@ import { AuthAccount } from '../entities/auth-account.entity';
 import { AuthSession } from '../entities/auth-session.entity';
 import { AuthVerification } from '../entities/auth-verification.entity';
 import { TermsAcceptance } from '../entities/terms-acceptance.entity';
+import { TermsNoticeSeen } from '../entities/terms-notice-seen.entity';
 import { GitHubAppInstallation } from '../entities/github-app-installation.entity';
 import { GitHubAppInstallationRepository } from '../entities/github-app-installation-repository.entity';
 import { GitHubAppUserLink } from '../entities/github-app-user-link.entity';
@@ -90,6 +93,7 @@ import { AgentRunLog } from '../entities/agent-run-log.entity';
 import { AgentEscalation } from '../entities/agent-escalation.entity';
 import { AgentBudget } from '../entities/agent-budget.entity';
 import { AgentMembership } from '../entities/agent-membership.entity';
+import { ContextFileRevision } from '../entities/context-file-revision.entity';
 import { AgentCollaborator } from '../entities/agent-collaborator.entity';
 import { Team } from '../entities/team.entity';
 import { TeamMember } from '../entities/team-member.entity';
@@ -129,6 +133,7 @@ import { NotificationChannelDeliveryLog } from '../entities/notification-channel
 import { NotificationEventType } from '../entities/notification-event-type.entity';
 import { UserNotificationSubscription } from '../entities/user-notification-subscription.entity';
 import { UserNotificationPreference } from '../entities/user-notification-preference.entity';
+import { UserHomePreference } from '../entities/user-home-preference.entity';
 import { UserNotificationCategoryMute } from '../entities/user-notification-category-mute.entity';
 import { OrganizationNotificationDefault } from '../entities/organization-notification-default.entity';
 import { OrganizationOnboardingProfile } from '../entities/organization-onboarding-profile.entity';
@@ -265,6 +270,9 @@ export const ENTITIES = [
     WorkSiTraining,
     WorkSiFeedback,
     WorkDeployment,
+    // What the platform last wrote in a website repository's Actions secrets
+    // (keyed hashes), so a redeploy writes only the ones that changed.
+    SiteBuildSecretRecord,
     WorkMember,
     WorkInvitation,
     OrganizationInvitation,
@@ -282,6 +290,7 @@ export const ENTITIES = [
     WorkBudgetAlertState,
     Notification,
     ActivityLog,
+    FeedReadState,
     Conversation,
     ConversationMessage,
     ConversationParticipant,
@@ -289,6 +298,7 @@ export const ENTITIES = [
     AuthSession,
     AuthVerification,
     TermsAcceptance,
+    TermsNoticeSeen,
     GitHubAppInstallation,
     GitHubAppInstallationRepository,
     GitHubAppUserLink,
@@ -328,6 +338,8 @@ export const ENTITIES = [
     AgentEscalation,
     AgentBudget,
     AgentMembership,
+    // Earlier versions of the instruction files (AW-07, FR-38).
+    ContextFileRevision,
     // Agent Collaborators — per-agent sub-agent delegation allow-list.
     AgentCollaborator,
     AgentAttachment,
@@ -406,6 +418,7 @@ export const ENTITIES = [
     NotificationEventType,
     UserNotificationSubscription,
     UserNotificationPreference,
+    UserHomePreference,
     UserNotificationCategoryMute,
     OrganizationNotificationDefault,
     // Onboarding "What do you do" answers, mirrored at org level (A53)

@@ -60,14 +60,14 @@ export function FeedAgentPicker({
                         <span className="sr-only">{t('agentPicker.search')}</span>
                         <Search
                             aria-hidden="true"
-                            className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                            className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                         />
                         <input
                             type="search"
                             value={query}
                             onChange={(event) => setQuery(event.target.value)}
                             placeholder={t('agentPicker.search')}
-                            className="w-full rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark py-1.5 pl-8 pr-3 text-sm text-text dark:text-text-dark"
+                            className="w-full rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark py-1.5 ps-8 pe-3 text-sm text-text dark:text-text-dark"
                         />
                     </label>
                     <ul
@@ -96,7 +96,10 @@ export function FeedAgentPicker({
                                                 onChange={() => onToggle(actor.agentId)}
                                                 className="h-4 w-4"
                                             />
-                                            <span className="min-w-0 flex-1 truncate text-text dark:text-text-dark">
+                                            <span
+                                                dir="auto"
+                                                className="min-w-0 flex-1 truncate text-text dark:text-text-dark"
+                                            >
                                                 {actor.label}
                                             </span>
                                             {statusKey ? (
@@ -104,7 +107,7 @@ export function FeedAgentPicker({
                                                     {tStatus(statusKey as never)}
                                                 </span>
                                             ) : null}
-                                            <span className="w-16 text-right text-xs tabular-nums text-text-muted dark:text-text-muted-dark">
+                                            <span className="w-16 text-end text-xs tabular-nums text-text-muted dark:text-text-muted-dark">
                                                 {t('agentPicker.entryCount', {
                                                     count: actor.count,
                                                 })}

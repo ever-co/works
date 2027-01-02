@@ -17,6 +17,9 @@ vi.mock('next-intl', () => ({
     },
 }));
 
+const { toastInfoMock } = vi.hoisted(() => ({ toastInfoMock: vi.fn() }));
+vi.mock('sonner', () => ({ toast: { info: toastInfoMock } }));
+
 const routerPushMock = vi.fn();
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, ...rest }: { children: React.ReactNode; href?: string }) =>
@@ -226,6 +229,10 @@ describe('RegisterCompanyDialog — EW-662 Phase 10', () => {
             });
         });
 
+        expect(toastInfoMock).toHaveBeenCalledWith(
+            `organizations.switcher.switching name=${newOrg.displayName}`,
+            expect.any(Object),
+        );
         expect(routerPushMock).not.toHaveBeenCalled();
         expect(events).toEqual(['register', 'persist', 'navigate']);
         const registerCall = upstreamCalls.find((call) => call.kind === 'register');
@@ -337,7 +344,7 @@ describe('RegisterCompanyDialog — EW-662 Phase 10', () => {
         });
         fireEvent.click(screen.getByTestId('register-company-submit'));
 
-        await screen.findByText('Failed to persist active Organization (404)');
+        await screen.findByText('organizations.switcher.createdNotOpened');
         expect(events).toEqual(['register', 'persist']);
         expect(navigateToWorkspaceDashboardMock).not.toHaveBeenCalled();
         expect(onOpenChange).not.toHaveBeenCalledWith(false);
@@ -358,7 +365,7 @@ describe('RegisterCompanyDialog — EW-662 Phase 10', () => {
         fireEvent.click(document.getElementById('upgrade-or-create-empty') as HTMLInputElement);
         fireEvent.click(screen.getByText('organizations.upgrade.confirm'));
 
-        await screen.findByText('Failed to persist active Organization (404)');
+        await screen.findByText('organizations.upgrade.errors.notOpened');
         expect(events).toEqual(['register', 'persist']);
         expect(screen.getByText('organizations.upgrade.title')).toBeInTheDocument();
         expect(navigateToWorkspaceDashboardMock).not.toHaveBeenCalled();

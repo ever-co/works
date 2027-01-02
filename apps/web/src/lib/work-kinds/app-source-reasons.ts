@@ -14,6 +14,7 @@ import {
     isAppSourceReasonCode,
     type AppSourceReasonCode,
 } from '@ever-works/contracts';
+import { sizeText } from '@/lib/utils/size-text';
 
 /** The namespace every reason key lives under (`en.json`). */
 export const APP_SOURCE_REASON_NAMESPACE = 'dashboard.workCreation.app.reasons';
@@ -74,12 +75,12 @@ export type AppSourceReasonParams = {
  * Format a KB size the way the preview shows it (`512 MB`, `1.2 GB`).
  * GitHub reports repository size in KB.
  */
-export function formatRepositorySizeKb(sizeKb: number | null | undefined): string {
+export function formatRepositorySizeKb(sizeKb: number | null | undefined, locale: string): string {
     if (typeof sizeKb !== 'number' || !Number.isFinite(sizeKb) || sizeKb < 0) return '—';
     const mb = sizeKb / 1024;
-    if (mb >= 1024) return `${(mb / 1024).toFixed(1)} GB`;
-    if (mb >= 10) return `${Math.round(mb)} MB`;
-    return `${mb.toFixed(1)} MB`;
+    if (mb >= 1024) return sizeText(mb / 1024, 'GB', locale, 1);
+    if (mb >= 10) return sizeText(Math.round(mb), 'MB', locale);
+    return sizeText(mb, 'MB', locale, 1);
 }
 
 /**

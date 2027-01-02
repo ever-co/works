@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     Archive,
     ArrowDownToLine,
@@ -40,6 +40,7 @@ import {
 } from './DeleteCheckoutDialog';
 import { CleanUpButton } from '../sessions/CleanUpButton';
 import { canCleanUp } from '../sessions/session-git.shared';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { GitLine } from './GitLine';
 import { NewCheckoutDialog } from './NewCheckoutDialog';
 import {
@@ -125,6 +126,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
     const [creating, setCreating] = useState(false);
     const [scanning, setScanning] = useState(false);
     const [nodeFilter, setNodeFilter] = useState<string>('all');
+    const answerOf = useCheckoutAnswerOf();
     // Ages ("found 2 h ago") are computed after mount only, so the server's
     // render and the browser's first render agree.
     const [now, setNow] = useState<number | null>(null);
@@ -148,7 +150,9 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
 
     const reload = useCallback(async () => {
         if (mode === 'computer' && single) {
-            const result = await listNodeCheckoutsAction(single.id);
+            const result = await answerOf(listNodeCheckoutsAction(single.id), {
+                canRepeat: true,
+            });
             if (result.success) {
                 setRows(result.data.data);
                 setBin(result.data.meta.bin);
@@ -160,7 +164,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
             }
             return;
         }
-        const result = await listFleetCheckoutsAction();
+        const result = await answerOf(listFleetCheckoutsAction(), { canRepeat: true });
         if (result.success) {
             setRows(result.data.data);
             setBin(result.data.meta.bin);
@@ -168,7 +172,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
         } else {
             setError({ code: result.code, hint: result.hint });
         }
-    }, [mode, single]);
+    }, [mode, single, answerOf]);
 
     const pollMs = checkoutsPollMs(rows);
     useEffect(() => {
@@ -206,7 +210,9 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
         try {
             if (action === 'delete' || action === 'forget') {
                 // First ask: the computer says what would be lost (CONTRACTS §2.2 preview).
-                const result = await deleteCheckoutAction(row.id, { mode: action });
+                const result = await answerOf(deleteCheckoutAction(row.id, { mode: action }), {
+                    canRepeat: true,
+                });
                 if (!result.success && result.code === 'confirmation_required') {
                     const preview = readDeletePreview(result.details);
                     if (preview) {
@@ -228,14 +234,12 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                 action === 'pull' ||
                 action === 'push'
             ) {
-                const result =
+                const answer =
                     action === 'refresh'
-                        ? await refreshCheckoutAction(row.id)
-                        : await syncCheckoutAction(
-                              row.id,
-                              action,
-                              action === 'fetch' ? undefined : true,
-                          );
+                        ? refreshCheckoutAction(row.id)
+                        : syncCheckoutAction(row.id, action, action === 'fetch' ? undefined : true);
+                const isRead = action === 'refresh' || action === 'fetch';
+                const result = await answerOf(answer, { canRepeat: isRead });
                 setConfirming(null);
                 if (result.success) {
                     replaceRow(result.data.checkout);
@@ -270,7 +274,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     }));
                 }
             } else if (action === 'archive') {
-                const result = await archiveCheckoutAction(row.id, true);
+                const result = await answerOf(archiveCheckoutAction(row.id, true));
                 setConfirming(null);
                 if (result.success) {
                     replaceRow(result.data);
@@ -283,7 +287,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     }));
                 }
             } else if (action === 'restore') {
-                const result = await restoreCheckoutAction(row.id);
+                const result = await answerOf(restoreCheckoutAction(row.id));
                 if (result.success) {
                     setBinRows(
                         (current) => current?.filter((entry) => entry.id !== row.id) ?? null,
@@ -314,7 +318,9 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                           mayManageCheckouts(node),
                   );
             for (const node of targets.slice(0, 20)) {
-                const result = await listNodeCheckoutsAction(node.id, { rescan: true });
+                const result = await answerOf(listNodeCheckoutsAction(node.id, { rescan: true }), {
+                    canRepeat: true,
+                });
                 if (!result.success) {
                     setError({ code: result.code, hint: result.hint });
                     break;
@@ -334,9 +340,11 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
         const next = !showBin;
         setShowBin(next);
         if (!next || binRows !== null) return;
-        const result = single
-            ? await listNodeCheckoutsAction(single.id, { state: 'archived' })
-            : await listFleetCheckoutsAction({ state: 'archived' });
+        const readBin = async () => {
+            if (single) return listNodeCheckoutsAction(single.id, { state: 'archived' });
+            return listFleetCheckoutsAction({ state: 'archived' });
+        };
+        const result = await answerOf(readBin(), { canRepeat: true });
         if (result.success) setBinRows(result.data.data);
         else setError({ code: result.code, hint: result.hint });
     };
@@ -354,7 +362,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
     return (
         <section className="space-y-4" data-testid={`fleet-checkouts-${mode}`}>
             <header className="flex flex-wrap items-center gap-2">
-                <h2 className="mr-auto text-sm font-semibold">
+                <h2 className="me-auto text-sm font-semibold">
                     {t(mode === 'hub' ? 'hub.title' : 'tab.title')}
                 </h2>
                 {mode === 'hub' && nodes.length > 1 ? (
@@ -383,7 +391,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     title={canScan ? undefined : t('disabled.scan')}
                     data-testid="fleet-checkouts-scan"
                 >
-                    <ScanSearch className="mr-1 h-4 w-4" aria-hidden />
+                    <ScanSearch className="me-1 h-4 w-4" aria-hidden />
                     {scanning
                         ? t('actions.scanning')
                         : t(mode === 'hub' ? 'actions.scanAll' : 'actions.scan')}
@@ -401,7 +409,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     title={t('disabled.scan')}
                     data-testid="fleet-checkouts-new"
                 >
-                    <Plus className="mr-1 h-4 w-4" aria-hidden />
+                    <Plus className="me-1 h-4 w-4" aria-hidden />
                     {t('actions.new')}
                 </Button>
                 <Button
@@ -411,7 +419,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                     aria-pressed={showBin}
                     data-testid="fleet-checkouts-bin-toggle"
                 >
-                    <Archive className="mr-1 h-4 w-4" aria-hidden />
+                    <Archive className="me-1 h-4 w-4" aria-hidden />
                     {t('bin.toggle', { count: bin })}
                 </Button>
             </header>
@@ -489,15 +497,18 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                 groups.map((group) => (
                     <div key={group.key} className="space-y-1" data-testid="fleet-checkouts-group">
                         <h3 className="flex flex-wrap items-baseline gap-2 text-sm font-medium">
-                            <span>
+                            <bdi>
                                 {group.kind === 'unlinked'
                                     ? t('group.unlinked')
                                     : group.kind === 'work'
                                       ? t('group.work', { name: group.label ?? '' })
                                       : group.label}
-                            </span>
+                            </bdi>
                             {group.kind === 'work' && group.repository ? (
-                                <span className="font-mono text-xs text-text-muted dark:text-text-muted-dark">
+                                <span
+                                    dir="ltr"
+                                    className="font-mono text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {group.repository}
                                 </span>
                             ) : null}
@@ -506,7 +517,7 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                                     {t('group.noWork')}
                                 </span>
                             ) : null}
-                            <span className="ml-auto text-xs text-text-muted dark:text-text-muted-dark">
+                            <span className="ms-auto text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('group.count', {
                                     count: group.rows.length,
                                     computers: group.computers,
@@ -696,8 +707,9 @@ function CodeFolders({
 }) {
     const t = useTranslations('fleet.checkouts.codeFolders');
     const tAge = useTranslations('fleet.checkouts');
+    const locale = useLocale();
     const folders = meta?.codeFolders ?? null;
-    const total = formatCheckoutSize(meta?.totalSizeBytes ?? totalCheckoutBytes(rows));
+    const total = formatCheckoutSize(meta?.totalSizeBytes ?? totalCheckoutBytes(rows), locale);
     const discovered = rows.filter((row) => row.kind === 'discovered').length;
     return (
         <div
@@ -711,7 +723,7 @@ function CodeFolders({
                         {t('total', { size: total })}
                     </span>
                 ) : null}
-                <span className="ml-auto text-xs text-text-muted dark:text-text-muted-dark">
+                <span className="ms-auto text-xs text-text-muted dark:text-text-muted-dark">
                     {meta?.scannedAt
                         ? t('lastScan', {
                               age: formatAge(
@@ -725,7 +737,7 @@ function CodeFolders({
                 </span>
             </div>
             {folders && folders.length > 0 ? (
-                <ul className="space-y-0.5 font-mono text-xs">
+                <ul dir="ltr" className="space-y-0.5 font-mono text-xs rtl:text-right">
                     {folders.map((folder) => (
                         <li key={folder} title={folder}>
                             {homeRelativePath(folder)}
@@ -782,10 +794,11 @@ function CheckoutRow({
     onCancelDelete: () => void;
 }) {
     const t = useTranslations('fleet.checkouts');
+    const locale = useLocale();
     const online = isComputerOnline(node);
     const context = { node };
     const dimmed = !online || row.state === 'missing';
-    const size = formatCheckoutSize(row.sizeBytes);
+    const size = formatCheckoutSize(row.sizeBytes, locale);
     const actions = checkoutRowActions(row);
     const ago = (iso: string | null) => formatAge(t, now === null ? null : ageParts(iso, now));
 
@@ -825,7 +838,11 @@ function CheckoutRow({
                     {node?.name ?? t('row.unknownComputer')}
                 </span>
             ) : null}
-            <span className="min-w-[10rem] font-mono text-xs" title={row.path}>
+            <span
+                dir="ltr"
+                className="min-w-[10rem] font-mono text-xs rtl:text-right"
+                title={row.path}
+            >
                 {homeRelativePath(row.path)}
             </span>
             <GitLine line={row.gitLine} branch={row.branch} />
@@ -866,7 +883,7 @@ function CheckoutRow({
                     nodeName={node?.name ?? ''}
                 />
             ) : null}
-            <span className="ml-auto flex items-center gap-1">
+            <span className="ms-auto flex flex-wrap items-center justify-end gap-1">
                 {confirming ? (
                     <>
                         <span className="text-xs">
@@ -915,7 +932,7 @@ function CheckoutRow({
                                 onClick={() => onAction(action)}
                                 data-testid={`fleet-checkout-${action}`}
                             >
-                                <Icon className="mr-1 h-3.5 w-3.5" aria-hidden />
+                                <Icon className="me-1 h-3.5 w-3.5" aria-hidden />
                                 {t(`actions.${action}`)}
                             </Button>
                         );
