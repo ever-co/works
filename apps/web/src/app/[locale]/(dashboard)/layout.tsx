@@ -10,6 +10,7 @@ import { getWorkStats } from '@/app/actions/dashboard/works';
 import { pluginsAPI } from '@/lib/api/plugins';
 import { onboardingAPI } from '@/lib/api/onboarding';
 import { changelogAPI } from '@/lib/api/changelog';
+import { termsAPI } from '@/lib/api/terms';
 import type { OnboardingCatalogResponse } from '@ever-works/contracts/api';
 import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
@@ -39,12 +40,11 @@ const FALLBACK_CATALOG: OnboardingCatalogResponse = {
 };
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-    const user = await getAuthFromCookie();
+    const [user, locale] = await Promise.all([getAuthFromCookie(), getLocale()]);
 
     if (!user) {
         // Security: defense-in-depth redirect — ensures unauthenticated requests
         // are sent to login even if the proxy middleware matcher is misconfigured.
-        const locale = await getLocale();
         redirect({ href: ROUTES.AUTH_LOGIN, locale });
         // Unreachable at runtime (`redirect()` throws). Present so the type
         // checker narrows `user` to non-null below — next-intl's `redirect`
@@ -61,6 +61,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         apiVersion,
         jobRuntimeConfigured,
         changelogUnreadCount,
+        termsNotice,
         // APW-11 — the App Launcher's switch, computed ONCE for the whole
         // dashboard shell: the API's `features.appLauncherEnabled` AND, when
         // PostHog is configured, the `app-launcher` flag for this person.
@@ -94,6 +95,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         // top-bar badge. Fetched once per shell render; null on any failure
         // so the control renders with no badge and the shell never degrades.
         changelogAPI.unreadCount().catch(() => null),
+        termsAPI.pendingNotice(locale),
         isAppLauncherEnabled(user.id),
         everConnectAPI.licenceSummaryIfAvailable(),
     ]);
@@ -159,6 +161,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             saveAccountStrip={saveAccountStrip}
             licenceSummary={licenceSummary}
             changelogUnreadCount={changelogUnreadCount}
+            termsNotice={termsNotice}
             appLauncherEnabled={appLauncherEnabled}
             fleetHubEnabled={isFleetHubEnabled()}
             fleetMachineFactsEnabled={isFleetMachineFactsEnabled()}
