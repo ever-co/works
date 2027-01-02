@@ -783,7 +783,7 @@ export function DashboardLayoutClient({
                                     />
 
                                     <main
-                                        className="relative flex-1 flex flex-col overflow-y-auto bg-white dark:bg-surface-dark min-h-0"
+                                        className="relative flex-1 flex flex-col overflow-y-auto bg-white dark:bg-surface-dark min-h-0 focus:outline-none"
                                         id="main-content"
                                     >
                                         {/* Help links (AW-25) anywhere in the page open the

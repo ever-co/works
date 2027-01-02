@@ -55,27 +55,32 @@ function PendingNotice({
     const stored = useStored(storageKey);
     // Hides it at once even where the browser refuses to store anything.
     const [isClosed, setClosed] = useState(false);
+    const stripRef = useRef<HTMLElement>(null);
 
     const isStorageRead = stored !== undefined;
     if (isClosed || !isStorageRead || isPutOff(stored, new Date())) return null;
 
     const close = () => {
+        moveFocusToPage(stripRef.current);
         setClosed(true);
     };
     const putOff = () => {
         close();
         setStored(storageKey, new Date().toISOString());
     };
-    return <NoticeStrip notice={notice} onAccepted={close} onLater={putOff} />;
+    return (
+        <NoticeStrip ref={stripRef} notice={notice} onAccepted={close} onLater={putOff} />
+    );
 }
 
 interface NoticeStripProps {
+    ref: RefObject<HTMLElement | null>;
     notice: PendingTermsDocument;
     onAccepted: () => void;
     onLater: () => void;
 }
 
-function NoticeStrip({ notice, onAccepted, onLater }: NoticeStripProps) {
+function NoticeStrip({ ref, notice, onAccepted, onLater }: NoticeStripProps) {
     const t = useTranslations('dashboard.termsNotice');
     const format = useFormatter();
     const titleId = useId();
@@ -106,6 +111,7 @@ function NoticeStrip({ notice, onAccepted, onLater }: NoticeStripProps) {
 
     return (
         <section
+            ref={ref}
             aria-labelledby={titleId}
             data-testid="terms-update-notice"
             className="flex flex-col gap-3 border-b border-border bg-surface-secondary px-4 py-3 text-sm text-text @3xl/main:flex-row @3xl/main:items-center @3xl/main:gap-6 dark:border-border-dark dark:bg-surface-secondary-dark/40 dark:text-text-dark"
@@ -158,6 +164,22 @@ function NoticeLink({ href, label }: { href: string; label: string }) {
             <span className="sr-only">{t('opensInNewTab')}</span>
         </a>
     );
+}
+
+/**
+ * The buttons go away with the strip, and the next Tab would start at the top of the window again. It continues in the
+ * page instead, unless the person has moved on to something else. The page takes the focus for this one time only, so a
+ * click on its background does what it always did.
+ */
+function moveFocusToPage(strip: HTMLElement | null): void {
+    const focused = document.activeElement;
+    const isElsewhere = focused !== document.body && !strip?.contains(focused);
+    const page = document.getElementById('main-content');
+    if (isElsewhere || !page) return;
+
+    page.tabIndex = -1;
+    page.addEventListener('blur', () => page.removeAttribute('tabindex'), { once: true });
+    page.focus({ preventScroll: true });
 }
 
 /** A lost connection rejects the action itself; the person is told the same as for a refused one. */

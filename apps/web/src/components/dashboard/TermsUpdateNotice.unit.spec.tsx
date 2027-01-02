@@ -44,7 +44,10 @@ class FakeIntersectionObserver {
 function show(notice: PendingTermsNotice = NOTICE, userId = 'marie') {
     return render(
         <NextIntlClientProvider locale="en" messages={messages} timeZone="America/Los_Angeles">
-            <TermsUpdateNotice notice={notice} userId={userId} />
+            <input aria-label="Search" />
+            <main id="main-content">
+                <TermsUpdateNotice notice={notice} userId={userId} />
+            </main>
         </NextIntlClientProvider>,
     );
 }
@@ -70,9 +73,9 @@ describe('TermsUpdateNotice', () => {
     });
 
     it('shows nothing when there is nothing to tell', () => {
-        const { container } = show(null);
+        show(null);
 
-        expect(container).toBeEmptyDOMElement();
+        expect(screen.getByRole('main')).toBeEmptyDOMElement();
     });
 
     it('names the day the new Terms apply, the same in every time zone, and links both pages', () => {
@@ -162,6 +165,33 @@ describe('TermsUpdateNotice', () => {
             cleanup();
             show({ ...NOTICE, version: '1.3.0' });
             expect(title()).toBeTruthy();
+        });
+    });
+
+    describe('the focus', () => {
+        it.each(['Accept', 'Later'])('stays in the page after %s', async (name) => {
+            show();
+            button(name).focus();
+            fireEvent.click(button(name));
+            await waitFor(() => expect(title()).toBeNull());
+
+            const page = screen.getByRole('main');
+            expect(document.activeElement).toBe(page);
+            screen.getByRole('textbox', { name: 'Search' }).focus();
+            expect(page.hasAttribute('tabindex')).toBe(false);
+        });
+
+        it('is left alone when the person moved on while it was recorded', async () => {
+            const answer = Promise.withResolvers<{ success: boolean }>();
+            actions.acceptTerms.mockReturnValue(answer.promise);
+            show();
+            fireEvent.click(button('Accept'));
+            const search = screen.getByRole('textbox', { name: 'Search' });
+            search.focus();
+
+            answer.resolve({ success: true });
+            await waitFor(() => expect(title()).toBeNull());
+            expect(document.activeElement).toBe(search);
         });
     });
 
